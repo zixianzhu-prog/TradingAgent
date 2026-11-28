@@ -21,6 +21,7 @@ LEDGER = ROOT / "outputs/opinion-call-ledger.jsonl"
 STATE = ROOT / "state/opinion-benchmark.json"
 REPORT = ROOT / "outputs/opinion-benchmark.md"
 OWNERSHIP = ROOT / "state/institutional-ownership.json"
+FUND_13F = ROOT / "state/fund-13f.json"
 TICKETS = ROOT / "outputs/order-ticket-ledger.jsonl"
 HORIZONS = (20, 60, 120, 250)
 STANCES = {"positive", "negative", "neutral"}
@@ -174,6 +175,21 @@ def specialist_signals(ownership: dict, config: dict) -> list[dict]:
     return sorted(out, key=lambda row: (row.get("filed") or "", row.get("fund") or ""), reverse=True)
 
 
+def specialist_13f_signals(holdings: dict, config: dict) -> list[dict]:
+    """Selected funds' quarterly changes, kept separate from 13D/13G."""
+    funds, out = config.get("capitalBehavior", []), []
+    for ticker, rows in holdings.get("companies", {}).items():
+        for row in rows:
+            name = " ".join(str(row.get(key) or "") for key in ("fund", "filer"))
+            fund = next((item for item in funds if any(alias.lower() in name.lower() for alias in item.get("aliases", []))), None)
+            if fund:
+                out.append({"fundId": fund["id"], "fund": fund["name"], "ticker": ticker,
+                            "period": row.get("period"), "filed": row.get("filed"), "change": row.get("change"),
+                            "shares": row.get("shares"), "sharesBefore": row.get("sharesBefore"),
+                            "valueUsd": row.get("valueUsd"), "url": row.get("url")})
+    return sorted(out, key=lambda row: (row.get("period") or "", row.get("fund") or "", row.get("ticker") or ""), reverse=True)
+
+
 def serenity_context(calls: list[dict], tickets: list[dict]) -> dict[str, dict]:
     out = {}
     for call in calls:
@@ -189,7 +205,8 @@ def render(payload: dict, config: dict) -> str:
     leaders = {row["id"]: row for row in config.get("publicOpinion", [])}
     summary = payload["summary"]
     lines = ["# 生物科技公开观点与专业资金对标", "",
-             f"> 生成：{payload['generatedAt']}。公开观点 {summary['calls']} 条；可计分观察 {summary['scoredObservations']} 条；专业资金申报 {summary['fundSignals']} 条。", "",
+             f"> 生成：{payload['generatedAt']}。公开观点 {summary['calls']} 条；可计分观察 {summary['scoredObservations']} 条；"
+             f"13D/13G {summary['fundSignals']} 条；13F 季度持仓变化 {summary.get('fund13FSignals', 0)} 条。", "",
              "> 观点只在系统首次发现后向前计分；旧文章不会从原发布日期回填收益。基金持仓是背景信息，不是买入建议，也不等于公司获得融资。", "",
              "## 对标角色", "", "| 对象 | 角色 | 本系统如何使用 |", "|---|---|---|"]
     for row in config.get("publicOpinion", []):
@@ -210,13 +227,24 @@ def render(payload: dict, config: dict) -> str:
     else:
         lines.append("| 等待 20 个交易日后的第一批结果 | 0 | — | — |")
     lines += ["", "## 专业资金行为（SEC 13D/13G）", "",
-              "首次申报表示首次跨过申报门槛，不代表刚刚买入全部股份；修订申报表示持股或申报内容变化。13F 尚未接入。", "",
+              "首次申报表示首次跨过申报门槛，不代表刚刚买入全部股份；修订申报表示持股或申报内容变化。", "",
               "| 日期 | 基金 | 股票 | 申报 | 持股 | 首次/修订 | 来源 |", "|---|---|---|---|---:|---|---|"]
     for row in payload["fundSignals"][:60]:
         pct = "—" if row.get("percent") is None else f"{row['percent']:.2f}%"
         lines.append(f"| {row.get('filed') or '—'} | {row['fund']} | {row.get('ticker') or '—'} | {row.get('form') or '—'} | {pct} | {'首次' if row['initial'] else '修订'} | [SEC]({row.get('url') or ''}) |")
     if not payload["fundSignals"]:
         lines.append("| — | 尚无匹配申报 | — | — | — | — | — |")
+    lines += ["", "## 专业资金季度持仓（SEC 13F）", "",
+              "13F 最晚可在季度结束后 45 天披露，只说明季度末持仓；不代表当前仍持有，也不代表公司获得融资。", "",
+              "| 季度末 | 基金 | 股票 | 变化 | 股数 | 上季股数 | 市值 | 来源 |", "|---|---|---|---|---:|---:|---:|---|"]
+    words = {"new": "新建仓", "added": "加仓", "trimmed": "减仓", "exited": "清仓", "held": "持有"}
+    for row in payload.get("fund13FSignals", [])[:80]:
+        lines.append(f"| {row.get('period') or '—'} | {row['fund']} | {row.get('ticker') or '—'} | "
+                     f"{words.get(row.get('change'), row.get('change') or '—')} | {float(row.get('shares') or 0):,.0f} | "
+                     f"{float(row.get('sharesBefore') or 0):,.0f} | ${float(row.get('valueUsd') or 0) / 1e6:,.1f}M | "
+                     f"[SEC]({row.get('url') or ''}) |")
+    if not payload.get("fund13FSignals"):
+        lines.append("| — | 尚无匹配持仓 | — | — | — | — | — | — |")
     lines += ["", "## 判定纪律", "",
               "- 至少 20 个交易日后才产生第一项收益结果；120/250 日用于中长期验证。",
               "- 同一观点同时保存发布时间、发现时间和冻结时间，收益从三者中最晚者开始。",
@@ -226,17 +254,19 @@ def render(payload: dict, config: dict) -> str:
 
 
 def build(config: dict, inbox: dict, ledger: list[dict], ownership: dict, tickets: list[dict], now: datetime,
-          closes: dict[str, dict[str, float]] | None = None) -> tuple[dict, list[dict]]:
+          closes: dict[str, dict[str, float]] | None = None, fund13f: dict | None = None) -> tuple[dict, list[dict]]:
     new, rejected = freeze_calls(inbox.get("calls", []), config, ledger, now)
     calls = ledger + new
     scores = score_calls(calls, closes or {})
     funds = specialist_signals(ownership, config)
+    quarterly = specialist_13f_signals(fund13f or {}, config)
     payload = {"schemaVersion": 1, "generatedAt": now.isoformat(timespec="seconds"),
                "method": "append-only public-opinion calls; later-of publication/discovery/freeze; XBI benchmark",
                "summary": {"calls": len(calls), "newCalls": len(new), "rejected": len(rejected),
-                           "scoredObservations": len(scores), "fundSignals": len(funds)},
+                           "scoredObservations": len(scores), "fundSignals": len(funds),
+                           "fund13FSignals": len(quarterly)},
                "calls": calls, "rejected": rejected, "scores": scores,
-               "scoreSummary": summarize_scores(scores), "fundSignals": funds,
+               "scoreSummary": summarize_scores(scores), "fundSignals": funds, "fund13FSignals": quarterly,
                "serenityContext": serenity_context(calls, tickets)}
     return payload, new
 
@@ -249,6 +279,7 @@ def main() -> None:
     now = datetime.fromisoformat(args.today).replace(tzinfo=timezone.utc) if args.today else datetime.now(timezone.utc)
     config, inbox = load(CONFIG, {}), load(INBOX, {"calls": []})
     ledger, ownership, tickets = read_jsonl(LEDGER), load(OWNERSHIP, {}), read_jsonl(TICKETS)
+    fund13f = load(FUND_13F, {})
     closes = {}
     if (ledger or inbox.get("calls")) and not args.no_market:
         import ticket_ledger as tl
@@ -256,7 +287,7 @@ def main() -> None:
         tickers = sorted({str(row.get("ticker", "")).upper() for row in rows if row.get("ticker")})
         starts = [str(row.get("evaluationStart") or row.get("discoveredAt") or now.date().isoformat())[:10] for row in rows]
         closes = tl.fetch_closes(tickers, min(starts)) if tickers else {}
-    payload, new = build(config, inbox, ledger, ownership, tickets, now, closes)
+    payload, new = build(config, inbox, ledger, ownership, tickets, now, closes, fund13f)
     if new:
         LEDGER.parent.mkdir(parents=True, exist_ok=True)
         with LEDGER.open("a", encoding="utf-8") as handle:

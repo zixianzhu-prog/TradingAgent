@@ -65,3 +65,16 @@ def test_selected_funds_are_context_not_generic_owners():
     ]}
     rows = ob.specialist_signals(ownership, CONFIG)
     assert len(rows) == 1 and rows[0]["fund"] == "RA Capital"
+
+
+def test_selected_fund_13f_changes_are_joined_but_kept_separate():
+    holdings = {"companies": {"IRD": [
+        {"fund": "RA Capital Management", "filer": "RA CAPITAL MANAGEMENT LP", "period": "2026-09-30",
+         "filed": "2026-11-16", "change": "new", "shares": 100, "sharesBefore": 0,
+         "valueUsd": 500000, "url": "https://sec.gov/13f"},
+        {"fund": "Vanguard", "filer": "VANGUARD GROUP", "period": "2026-09-30", "change": "added",
+         "shares": 1000, "sharesBefore": 900, "valueUsd": 5000000, "url": "https://sec.gov/v"},
+    ]}}
+    rows = ob.specialist_13f_signals(holdings, CONFIG)
+    assert len(rows) == 1
+    assert rows[0]["fund"] == "RA Capital" and rows[0]["change"] == "new"

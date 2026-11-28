@@ -332,6 +332,8 @@ PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/uspto_assignment_validat
 PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/institutional_ownership_agent.py
 # Public commentators and specialist-fund behavior are independent benchmarks.
 # Calls score only forward from the day this project first freezes them.
+PYTHONPATH=scripts python3 scripts/opinion_discovery.py \
+  || note_fail "Opinion-leader discovery failed; keeping the last human-review queue"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/opinion_benchmark.py \
   || note_fail "Opinion-leader benchmark failed; keeping the last frozen ledger"
 # Biodefense: ASPR/BARDA contract actions (USAspending) and WHO outbreak reports; no model calls.

@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEY_PEOPLE = ROOT / "state/key-people.json"
 COMPANY_RESEARCH = ROOT / "state/company-research.json"
+CANDIDATE_FILTER = ROOT / "state/candidate-filter.json"
 MANUAL = ROOT / "trend-agent/people-manual-review.json"
 OUT = ROOT / "state/people-signal-tracker.json"
 REPORT = ROOT / "outputs/people-signal-tracker.md"
@@ -86,7 +87,8 @@ def current_snapshot(key_people: dict, company_research: dict) -> dict:
             rows[key] = {
                 "name": person.get("name"), "title": person.get("title") or "",
                 "lastSeen": person.get("lastSeen"), "linkedin": person.get("linkedin"),
-                "founder": bool(person.get("founder")), "publications": list(unique.values()),
+                "founder": bool(person.get("founder")), "scientist": bool(person.get("scientist")),
+                "publications": list(unique.values()),
             }
         departures = []
         for event in company.get("departures", []):
@@ -143,7 +145,8 @@ def changes(current: dict, previous: dict | None) -> list[dict]:
     return out
 
 
-def build(key_people: dict, company_research: dict, previous: dict | None, manual: dict, today: date) -> dict:
+def build(key_people: dict, company_research: dict, previous: dict | None, manual: dict, today: date,
+          deep_review: set[str]) -> dict:
     companies = current_snapshot(key_people, company_research)
     events = changes(companies, previous)
     reviews = manual.get("reviews", {})
@@ -152,17 +155,24 @@ def build(key_people: dict, company_research: dict, previous: dict | None, manua
         for key, person in company.get("people", {}).items():
             saved = reviews.get(f"{ticker}:{key}", {})
             title = person.get("title") or ""
-            priority = "high" if person.get("founder") or SCIENCE_ROLE.search(title) else "medium" if CEO_ROLE.search(title) else "normal"
+            science_person = bool(person.get("founder") or person.get("scientist") or SCIENCE_ROLE.search(title))
+            in_review_scope = ticker in deep_review and science_person
+            priority = "high" if science_person else "medium" if CEO_ROLE.search(title) else "normal"
             cadence = 7 if priority == "high" else 30 if priority == "medium" else 90
             last_reviewed = saved.get("lastReviewedAt")
             try:
-                due = not last_reviewed or (today - date.fromisoformat(last_reviewed)).days >= cadence
-            except ValueError:
-                due = True
+                cadence_due = not last_reviewed or (today - date.fromisoformat(last_reviewed)).days >= cadence
+            except (TypeError, ValueError):
+                cadence_due = True
+            # Everyone remains in the snapshot for delta detection.  Manual
+            # LinkedIn work is deliberately narrower: only founders/scientific
+            # people at companies in the current deep-review queue.
+            due = bool(in_review_scope and cadence_due)
             checklist.append({
                 "ticker": ticker, "person": person.get("name"), "title": title,
                 "linkedin": person.get("linkedin"), "lastReviewedAt": last_reviewed,
-                "notes": saved.get("notes", ""), "priority": priority, "cadenceDays": cadence, "due": due,
+                "notes": saved.get("notes", ""), "priority": priority, "cadenceDays": cadence,
+                "reviewScope": "deep-review-founder-or-science" if in_review_scope else "snapshot-only", "due": due,
             })
     rank = {"high": 0, "medium": 1, "normal": 2}
     checklist.sort(key=lambda row: (not row["due"], rank[row["priority"]], row["ticker"], row["person"] or ""))
@@ -227,9 +237,11 @@ def main() -> None:
     parser.add_argument("--state", type=Path, default=OUT)
     parser.add_argument("--report", type=Path, default=REPORT)
     args = parser.parse_args()
+    candidate_filter = read(CANDIDATE_FILTER, {"deepReview": []})
     payload = build(
         read(args.key_people, {"companies": {}}), read(args.company_research, {"companies": {}}),
         read(args.state, None), read(args.manual, {"reviews": {}}), date.today(),
+        set(candidate_filter.get("deepReview", [])),
     )
     args.state.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)

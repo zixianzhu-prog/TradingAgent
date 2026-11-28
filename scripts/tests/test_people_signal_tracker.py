@@ -30,7 +30,7 @@ def test_snapshot_joins_pubmed_and_openalex_by_person_and_company():
 
 def test_first_run_is_baseline_not_a_false_alert():
     people, research = fixtures()
-    result = build(people, research, None, {"reviews": {}}, date(2026, 11, 24))
+    result = build(people, research, None, {"reviews": {}}, date(2026, 11, 24), {"TST"})
     assert result["events"] == []
     assert result["baselineInitialized"] is False
     assert result["summary"]["manualReviewsDue"] == 1
@@ -56,5 +56,25 @@ def test_later_run_detects_paper_role_and_departure_changes():
 def test_recent_manual_review_is_not_due():
     people, research = fixtures()
     manual = {"reviews": {"TST:jane roe": {"lastReviewedAt": "2026-11-22", "notes": "No change"}}}
-    result = build(people, research, {"companies": current_snapshot(people, research)}, manual, date(2026, 11, 24))
+    result = build(people, research, {"companies": current_snapshot(people, research)}, manual,
+                   date(2026, 11, 24), {"TST"})
     assert result["manualLinkedinReview"][0]["due"] is False
+
+
+def test_manual_queue_is_deep_review_founders_and_scientists_only():
+    people, research = fixtures()
+    people["companies"]["TST"]["people"].append(
+        {"name": "Alex Chief", "title": "Chief Executive Officer", "linkedin": "https://linkedin.test/alex"}
+    )
+    people["companies"]["OUT"] = {"company": "Outside Bio", "people": [
+        {"name": "Sam Science", "title": "Chief Scientific Officer", "scientist": True,
+         "linkedin": "https://linkedin.test/sam"}
+    ], "departures": []}
+    result = build(people, research, None, {"reviews": {}}, date(2026, 11, 24), {"TST"})
+    by_person = {row["person"]: row for row in result["manualLinkedinReview"]}
+    assert by_person["Jane Q. Roe"]["due"] is True
+    assert by_person["Jane Q. Roe"]["reviewScope"] == "deep-review-founder-or-science"
+    assert by_person["Alex Chief"]["due"] is False
+    assert by_person["Alex Chief"]["reviewScope"] == "snapshot-only"
+    assert by_person["Sam Science"]["due"] is False
+    assert result["summary"]["manualReviewsDue"] == 1
