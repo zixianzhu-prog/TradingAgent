@@ -35,6 +35,7 @@ from pathlib import Path
 
 import beneficiary_mapper as mapper
 import serenity_evidence_review as ser
+import claude_cli
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "state/serenity-source-cache/deals-ind"
@@ -45,6 +46,9 @@ UNIVERSE = ROOT / "trend-agent/ai-medicine-universe.json"
 SCREEN = ROOT / "state/ai-medicine-universe-screen.json"
 IND_PHRASES = ["IND clearance", "cleared the IND", "clearance of the IND", "cleared the Investigational New Drug",
                "clearance of its Investigational New Drug", "IND has been cleared"]
+# Peter's stage chain keeps "IND cleared" and "first patient dosed" apart (docs/peter-requirements.md).
+DOSED_PHRASES = ["first patient dosed", "dosed the first patient", "first participant dosed", "dosed the first participant",
+                 "first subject dosed", "first patient has been dosed"]
 PHARMA = {
     "Eli Lilly": ["eli lilly", "lilly"], "Novartis": ["novartis"], "Pfizer": ["pfizer"], "Merck": ["merck"],
     "AstraZeneca": ["astrazeneca"], "Sanofi": ["sanofi"], "Bristol Myers Squibb": ["bristol"], "Roche": ["roche", "genentech", "hoffmann"],
@@ -105,6 +109,9 @@ def collect(start: date, end: date, agent: str) -> dict[str, dict]:
     for phrase in IND_PHRASES:
         for hit in search(f'"{phrase}"', start, end, agent):
             add(hit, "ind")
+    for phrase in DOSED_PHRASES:
+        for hit in search(f'"{phrase}"', start, end, agent):
+            add(hit, "dosed")
     for partner, aliases in PHARMA.items():
         for hit in search(f'"upfront payment" "{aliases[0]}"', start, end, agent, max_hits=100):
             add(hit, "deal", partner)
@@ -127,7 +134,11 @@ FACT = {"type": "object", "properties": {"value": {"type": ["string", "null"]}, 
         "required": ["value", "quote"]}
 SCHEMAS = {
     "ind": {"type": "object", "properties": {"isIndClearance": {"type": "boolean"}, "drug": FACT, "indication": FACT,
-                                             "nextTrial": FACT, "modality": FACT}, "required": ["isIndClearance", "drug", "indication", "nextTrial", "modality"]},
+                                             "nextTrial": FACT, "modality": FACT, "animalEvidence": FACT},
+            "required": ["isIndClearance", "drug", "indication", "nextTrial", "modality", "animalEvidence"]},
+    "dosed": {"type": "object", "properties": {"isFirstPatientDosed": {"type": "boolean"}, "drug": FACT, "indication": FACT,
+                                               "trial": FACT, "modality": FACT},
+              "required": ["isFirstPatientDosed", "drug", "indication", "trial", "modality"]},
     "deal": {"type": "object", "properties": {"isNewDeal": {"type": "boolean"}, "partner": FACT, "upfrontUsdM": FACT,
                                               "milestonesUsdM": FACT, "scope": FACT, "aiPlatformDeal": FACT},
              "required": ["isNewDeal", "partner", "upfrontUsdM", "milestonesUsdM", "scope", "aiPlatformDeal"]},
@@ -135,7 +146,11 @@ SCHEMAS = {
 ASK = {
     "ind": ("Does this press release announce that FDA cleared (or allowed to proceed) an IND for the issuer's own product "
             "in this filing? Extract the drug, the indication, the first trial it enables (phase), and the modality "
-            "(small molecule, antibody, cell therapy, ...)."),
+            "(small molecule, antibody, cell therapy, ...). animalEvidence: the preclinical in-vivo (animal) result the release "
+            "cites for this drug, if any; null when it cites none."),
+    "dosed": ("Does this press release announce that the first patient (participant, subject) was dosed in a clinical trial of "
+              "the issuer's own product? Extract the drug, the indication, the trial (phase and name or NCT number), and the "
+              "modality (small molecule, antibody, cell therapy, ...)."),
     "deal": ("Does this press release announce a NEW collaboration, option or license between the issuer and a large drug "
              "maker (not an old deal mentioned in passing)? Extract the partner, the upfront payment in US$ millions, total "
              "potential milestones in US$ millions, the scope (targets, therapeutic area), and whether the partner is paying "
@@ -152,7 +167,7 @@ def extract(row: dict, text: str, model: str) -> dict:
            "--json-schema", json.dumps(SCHEMAS[row["kind"]]), "--model", model]
     env, answer = {}, None
     for attempt in range(3):
-        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, cwd=CACHE)
+        proc = claude_cli.run(cmd, prompt, 600, cwd=CACHE)   # the whole process group ends on timeout
         try:
             env = json.loads(proc.stdout)
         except json.JSONDecodeError:
@@ -212,10 +227,13 @@ def build(days: int, agent: str, do_extract: bool, model: str, parallel: int) ->
             "summary": {"indFilings": sum(r["kind"] == "ind" for r in rows), "dealFilings": sum(r["kind"] == "deal" for r in rows),
                         "indConfirmed": sum(confirmed(r, "isIndClearance") for r in rows),
                         "dealsConfirmed": sum(confirmed(r, "isNewDeal") for r in rows),
+                        "dosedFilings": sum(r["kind"] == "dosed" for r in rows),
+                        "dosedConfirmed": sum(confirmed(r, "isFirstPatientDosed") for r in rows),
                         "aiPlatformDeals": sum(confirmed(r, "isNewDeal") and ((r["facts"].get("aiPlatformDeal") or {}).get("value") or "").lower().startswith("y") for r in rows)}}
 
 
 HISTORY_DAYS = 3 * 365
+FLAG = {"deal": "isNewDeal", "ind": "isIndClearance", "dosed": "isFirstPatientDosed"}
 
 
 def carry_history(previous: dict, rows: list[dict], start: str, today: date) -> list[dict]:
@@ -225,7 +243,7 @@ def carry_history(previous: dict, rows: list[dict], start: str, today: date) -> 
     current = {r["url"] for r in rows}
     def confirmed(r):
         f = r.get("facts") or {}
-        flag = "isNewDeal" if r.get("kind") == "deal" else "isIndClearance"
+        flag = FLAG.get(r.get("kind"), "isIndClearance")
         v = f.get(flag)
         return (v is True or (isinstance(v, dict) and v.get("value") is True)) and not r.get("duplicateOf")
     out, seen = [], set()
@@ -247,7 +265,7 @@ def dedupe(rows: list[dict]) -> None:
     duplicateOf = url of the earliest filing. Deals match on ticker + partner's first word; INDs on ticker + drug,
     where a missing drug name matches any drug of that company."""
     primaries: dict[tuple, list[dict]] = {}
-    flag = {"deal": "isNewDeal", "ind": "isIndClearance"}
+    flag = FLAG
     for r in sorted(rows, key=lambda r: r["filed"] or ""):
         f = r.get("facts") or {}
         r.pop("duplicateOf", None)
@@ -279,7 +297,8 @@ def report(payload: dict) -> str:
              f"窗口：{payload['window'][0]} 至 {payload['window'][1]}。来源：公司自己的 8-K 新闻稿（SEC 全文检索），事实由 Claude 抽取，"
              "每条事实的引文都逐字核对过原文，对不上的不保留。", "",
              f"IND 生效 {s['indConfirmed']} 条（检索到 {s['indFilings']} 份文件）；大药厂新合作 {s['dealsConfirmed']} 条（检索到 {s['dealFilings']} 份），"
-             f"其中合作方为 AI/计算平台付费的 {s['aiPlatformDeals']} 条。", "",
+             f"其中合作方为 AI/计算平台付费的 {s['aiPlatformDeals']} 条；首位患者入组 {s.get('dosedConfirmed', 0)} 条（检索到 {s.get('dosedFilings', 0)} 份）。"
+             "阶段分开标注：动物证据 → IND 生效 → 首位患者入组，三者不合并。", "",
              "## 大药厂新合作", "",
              "| 日期 | 公司 | 合作方 | 首付款（百万美元） | 里程碑（百万美元） | 范围 | 为 AI 平台付费 | 市值/阶段 | 公告 |",
              "|---|---|---|---|---|---|---|---|---|"]
@@ -292,7 +311,7 @@ def report(payload: dict) -> str:
         lines.append(f"| {r['filed']} | {r['company']} ({r['ticker'] or '—'}) | {_v(f, 'partner')} | {_v(f, 'upfrontUsdM')} | "
                      f"{_v(f, 'milestonesUsdM')} | {_v(f, 'scope')[:80]} | {_v(f, 'aiPlatformDeal')} | {size} | [8-K]({r['url']}) |")
     lines += ["", "## IND 生效（FDA 未阻止进入人体试验；不代表药物有效）", "",
-              "| 日期 | 公司 | 药物 | 适应症 | 下一步试验 | 类型 | 市值/阶段 | 公告 |", "|---|---|---|---|---|---|---|---|"]
+              "| 日期 | 公司 | 药物 | 适应症 | 下一步试验 | 类型 | 动物证据（公告原文） | 市值/阶段 | 公告 |", "|---|---|---|---|---|---|---|---|---|"]
     for r in payload["filings"]:
         f = r.get("facts") or {}
         if r["kind"] != "ind" or f.get("isIndClearance") is not True or r.get("duplicateOf"):
@@ -300,7 +319,17 @@ def report(payload: dict) -> str:
         sc = r.get("smallCap")
         size = f"${sc['marketCapM']}M · {sc['stage']}" if sc else ("AI 医疗池" if r["inUniverse"] else "")
         lines.append(f"| {r['filed']} | {r['company']} ({r['ticker'] or '—'}) | {_v(f, 'drug')} | {_v(f, 'indication')[:60]} | "
-                     f"{_v(f, 'nextTrial')} | {_v(f, 'modality')} | {size} | [8-K]({r['url']}) |")
+                     f"{_v(f, 'nextTrial')} | {_v(f, 'modality')} | {_v(f, 'animalEvidence')[:80]} | {size} | [8-K]({r['url']}) |")
+    lines += ["", "## 首位患者入组（试验已开始给药；不代表安全或有效）", "",
+              "| 日期 | 公司 | 药物 | 适应症 | 试验 | 类型 | 市值/阶段 | 公告 |", "|---|---|---|---|---|---|---|---|"]
+    for r in payload["filings"]:
+        f = r.get("facts") or {}
+        if r["kind"] != "dosed" or f.get("isFirstPatientDosed") is not True or r.get("duplicateOf"):
+            continue
+        sc = r.get("smallCap")
+        size = f"${sc['marketCapM']}M · {sc['stage']}" if sc else ("AI 医疗池" if r["inUniverse"] else "")
+        lines.append(f"| {r['filed']} | {r['company']} ({r['ticker'] or '—'}) | {_v(f, 'drug')} | {_v(f, 'indication')[:60]} | "
+                     f"{_v(f, 'trial')[:50]} | {_v(f, 'modality')} | {size} | [8-K]({r['url']}) |")
     lines += ["", "## 局限", "",
               "- 只覆盖在 SEC 提交 8-K 的公司；外国公司（6-K）和私营公司不在内。",
               "- 检索词是固定短语，措辞不同的公告会漏掉；大药厂名单是手列的 23 家。",

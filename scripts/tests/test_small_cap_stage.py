@@ -58,3 +58,14 @@ def test_signal_candidates_add_ind_and_deal_filers_once():
     assert rows["ZYME"]["signals"][0]["text"] == "Deal with Roche, $55M upfront"
     assert rows["ZYME"]["segment"] == "Medical devices & supplies"   # only therapeutics filers get the drug-developer stage rule
     assert scs.stage({"fiscalYearM": 0, "quarterM": None, "quarterYoY": None, "fiscalYoY": None}, {"highestPhase": None}, "Drug developer") == ("preparation", "preclinical")
+
+
+def test_first_patient_dosed_is_a_stage_signal_and_unknown_kinds_are_skipped():
+    import small_cap_stage as scs
+    sig = {"filings": [
+        {"kind": "dosed", "ticker": "AAA", "company": "Aaa Bio", "filed": "2026-11-20", "url": "u1", "sicGroup": "Therapeutics & vaccines",
+         "facts": {"isFirstPatientDosed": True, "drug": {"value": "AB-101"}, "indication": {"value": "NASH"}, "trial": {"value": "Phase 1"}}},
+        {"kind": "something-new", "ticker": "BBB", "company": "Bbb", "filed": "2026-11-20", "url": "u2", "facts": {}}]}
+    out = scs.signal_candidates(sig, set())
+    assert [r["ticker"] for r in out] == ["AAA"]
+    assert out[0]["signals"][0]["text"].startswith("First patient dosed: AB-101")

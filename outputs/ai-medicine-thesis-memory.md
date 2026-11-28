@@ -2,72 +2,34 @@
 
 > 记录系统在每次运行时知道什么、排名如何变化、哪些事件让 Serenity 门槛失效。它是审计轨迹，不是预测能力证明。
 
-覆盖 16 家公司；保留 22 个不同状态快照；本次 16 家发生变化，共 25 个字段变化。
+覆盖 16 家公司；保留 23 个不同状态快照；本次 5 家发生变化，共 8 个字段变化。
 
 ## 本次变化
 
-### TEM
-- `completenessScore`：`90` → `85`
-- `forecastReturn`：`-0.000251` → `0.023396`
 ### SDGR
-- `completenessScore`：`87` → `82`
-- `forecastReturn`：`0.044995` → `0.054776`
+- `serenityDecision`：`watch` → `research-ready`
+- `completenessScore`：`82` → `90`
 ### RXRX
-- `completenessScore`：`82` → `77`
-- `forecastReturn`：`0.023845` → `0.011503`
-### ABCL
-- `forecastReturn`：`0.002866` → `0.003623`
+- `completenessScore`：`77` → `90`
 ### CERT
-- `completenessScore`：`77` → `72`
-- `forecastReturn`：`0.019792` → `0.026588`
-### NTRA
-- `forecastReturn`：`-0.011053` → `-0.005712`
+- `completenessScore`：`72` → `80`
 ### SOPH
-- `forecastReturn`：`0.050665` → `0.016486`
-### GH
-- `forecastReturn`：`0.014899` → `0.013868`
-### GEHC
-- `forecastReturn`：`0.004408` → `-0.018763`
-### RDNT
-- `completenessScore`：`90` → `85`
-- `forecastReturn`：`-0.017742` → `0.009433`
-### ISRG
-- `forecastReturn`：`0.005404` → `-0.004836`
-### IQV
-- `forecastReturn`：`0.016321` → `0.0207`
-### NVDA
-- `forecastReturn`：`0.082383` → `0.082423`
-- 关联事件：NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee；影响门槛：counter_thesis, earnings_validation, management_governance, reputation_risk
-- 关联事件：NVIDIA Announces Financial Results for Third Quarter Fiscal 2027；影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation
-- 关联事件：Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill；影响门槛：counter_thesis, management_governance, reputation_risk
-- 关联事件：NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director；影响门槛：counter_thesis, earnings_validation, management_governance, reputation_risk
-- 关联事件：Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes；影响门槛：counter_thesis, management_governance, reputation_risk
-- 关联事件：NVIDIA Announces CEO Transition；影响门槛：cash_generation, cash_runway, counter_thesis, customer_dependency, earnings_validation, management_governance, reputation_risk, valuation
-- 关联事件：NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout；影响门槛：counter_thesis, customer_dependency, earnings_validation, integration_execution, management_governance, partner_economics, reputation_risk, valuation
-- 关联事件：Nvidia-Favored Marvell and Lumentum Announce Merger: What Does This Mean for NVDA? - TradingKey；影响门槛：integration_execution, valuation
-- 关联事件：NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing；影响门槛：customer_dependency, integration_execution, partner_economics, valuation
-- 关联事件：Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times；影响门槛：counter_thesis, management_governance, reputation_risk
-### HTFL
-- `forecastReturn`：`0.006804` → `0.005266`
-### CBLL
+- `serenityDecision`：`watch` → `research-ready`
+- `completenessScore`：`77` → `90`
+### CAI
 - `serenityDecision`：`watch` → `research-ready`
 - `completenessScore`：`82` → `95`
-- `forecastReturn`：`-0.023741` → `-0.044579`
-### CAI
-- `serenityDecision`：`research-ready` → `watch`
-- `completenessScore`：`95` → `82`
-- `forecastReturn`：`0.015232` → `0.027915`
 
 ## 当前记忆
 
 | 股票 | 排名 | Serenity | 完整度 | 估值 | 融资风险 | 5日环境 |
 |---|---:|---|---:|---|---|---:|
 | TEM | 1 | research-ready | 85 | growth valuation; requires continued validation | low | +2.34% |
-| SDGR | 2 | watch | 82 | premium; execution-sensitive | medium | +5.48% |
-| CERT | 3 | watch | 72 | growth valuation; requires continued validation | low | +2.66% |
+| SDGR | 2 | research-ready | 90 | premium; execution-sensitive | medium | +5.48% |
+| CERT | 3 | watch | 80 | growth valuation; requires continued validation | low | +2.66% |
 | NTRA | 4 | watch | 72 | premium; execution-sensitive | low | -0.57% |
-| RXRX | 5 | watch | 77 | pipeline optionality; revenue multiple not decision-useful | medium | +1.15% |
-| SOPH | 6 | watch | 77 | growth valuation; requires continued validation | high | +1.65% |
+| RXRX | 5 | watch | 90 | pipeline optionality; revenue multiple not decision-useful | medium | +1.15% |
+| SOPH | 6 | research-ready | 90 | growth valuation; requires continued validation | high | +1.65% |
 | GH | 7 | watch | 38 | premium; execution-sensitive | low | +1.39% |
 | ABCL | 8 | watch | 53 | pipeline optionality; revenue multiple not decision-useful | medium | +0.36% |
 | GEHC | None | watch | 69 | not obviously premium on sales; inspect quality and dilution | low | -1.88% |
@@ -77,7 +39,7 @@
 | NVDA | None | revalidate | 17 | premium; execution-sensitive | low | +8.24% |
 | HTFL | None | research-ready | 90 | premium; execution-sensitive | low | +0.53% |
 | CBLL | None | research-ready | 95 | premium; execution-sensitive | high | -4.46% |
-| CAI | None | watch | 82 | growth valuation; requires continued validation | low | +2.79% |
+| CAI | None | research-ready | 95 | growth valuation; requires continued validation | low | +2.79% |
 
 ## 决策引用记忆
 

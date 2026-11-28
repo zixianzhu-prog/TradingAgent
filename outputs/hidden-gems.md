@@ -2,22 +2,22 @@
 
 > 使用 Serenity 小中盘筛选方法寻找值得深入研究的冷门公司。分数是研究优先级，不是上涨概率或买入信号。
 
-扫描 14 家；14 家具备可复核市值；0 家进入深度研究；5 家观察。
+扫描 14 家；14 家具备可复核市值；3 家进入深度研究；2 家观察。
 
 | 股票 | 主题 | 市值 | 60日平均成交额 | 7日文章 | Serenity角色 | 融资风险 | 分数 | 状态 |
 |---|---|---:|---:|---:|---|---|---:|---|
-| CERT | AI 医疗与智能药物研发 | $1.82B | $26.19M | 0 | model-informed drug-development infrastructure challenger | low | 78 | watch |
-| RXRX | AI 医疗与智能药物研发 | $2.00B | $94.34M | 0 | AI-native discovery platform with asymmetric clinical upside | medium | 73 | watch |
-| SDGR | AI 医疗与智能药物研发 | $2.19B | $60.01M | 0 | drug-discovery software infrastructure | medium | 73 | watch |
-| SOPH | AI 医疗与智能药物研发 | $0.66B | $5.07M | 0 | decentralized clinical-data platform challenger | high | 68 | watch |
-| ABCL | AI 医疗与智能药物研发 | $3.64B | $49.64M | 0 | antibody discovery platform watchlist | medium | 65 | watch |
+| CERT | AI 医疗与智能药物研发 | $1.82B | $26.19M | 0 | model-informed drug-development infrastructure challenger | low | 88 | deep-research |
+| RXRX | AI 医疗与智能药物研发 | $2.00B | $94.35M | 0 | AI-native discovery platform with asymmetric clinical upside | medium | 88 | deep-research |
+| SDGR | AI 医疗与智能药物研发 | $2.19B | $60.01M | 0 | drug-discovery software infrastructure | medium | 83 | deep-research |
+| SOPH | AI 医疗与智能药物研发 | $0.66B | $5.07M | 0 | decentralized clinical-data platform challenger | high | 78 | watch |
+| ABCL | AI 医疗与智能药物研发 | $3.64B | $49.65M | 0 | antibody discovery platform watchlist | medium | 65 | watch |
 
 ## 必须继续验证
 
-- **CERT**：earnings validation
-- **RXRX**：earnings validation
-- **SDGR**：earnings validation
-- **SOPH**：earnings validation
+- **CERT**：无
+- **RXRX**：无
+- **SDGR**：无
+- **SOPH**：无
 - **ABCL**：confirmed customer dependency, earnings validation
 
 ## 解释边界

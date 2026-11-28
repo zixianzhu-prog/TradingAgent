@@ -1,6 +1,6 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-11-27T19:54:30.703263+00:00
+生成时间：2026-11-28T21:46:33.239719+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
@@ -51,7 +51,7 @@
 - [How the Jensen Huang scandal unfolded, from an affair with an alleged spy to his return as Nvidia CEO - Business Insider](https://news.google.com/rss/articles/CBMirwFBVV95cUxPMFpiUVY0T0FrTlJfV25NekZUVEkwTmg2R1N0V3NrakdRVmlHZS1PSzhDeVdpTWtGbHkyS1BVdlYyVnN3cVloRWFXUW85a3dnM3ZRWTZsVWx3ZUlyekdpOXpsUVdiVnllQlBLbnZWMFZsNURpb2wyLVNYTXBaVS00YUFnRk9BT1lsbGdfMnZleVdQYnFwRXZjUThtU0RFeEVvVHFvM1dSYUxJTy1yeFRN?oc=5) — Business Insider · Mon, 23 Nov 2026 23:07:00 GMT
 - [Timeline of a scandal: How Jensen Huang's resignation and return at Nvidia unfolded - CBS News](https://news.google.com/rss/articles/CBMihAFBVV95cUxNWTN3bmdNV3NVS2liaHp3a1BkWlQweUhxc0ZQT0Z1RTItR3dLTzd0OXU4SktsZ1lpRmNWMmloVS1NeFZoTFA4Sm5qcUc3MnpZU3hGTjJsUEpDZUlIQlVxTEY3ajlJU2hyX19GU0JFLTdmLXNsRHl1UnFzUmZJSVNVcjJKdE0?oc=5) — CBS News · Mon, 23 Nov 2026 21:18:41 GMT
 - [Jensen Huang Returns: Timeline Of The Scandal That Led To Resignation And Comeback - Forbes](https://news.google.com/rss/articles/CBMixwFBVV95cUxPVWFXRkhZY2RzUE5maUxaOW11N3NYbXZabWhvZFFiMHdZLUE1aEdPd01uSjNaYjhRazAyVFNWbW0wd28zV2ZlcElaWTZnejJ3SEVNWHBsek9kTEppMjA2REU0ZlhiR1UxZ2NBTWVhZHl4WDFmM3l4MFZqbVZURXdSU2xuU3F5QnE0d3VlVVNqUnNwUEdMc1I4RS1HLXMwRzlwSWV2aTFWSlJlRDliUGsxYmc4UUpZdGlJczdEQjJqcXhSdHM4YnpJ?oc=5) — Forbes · Mon, 23 Nov 2026 16:24:00 GMT
-- [Jensen Huang’s ‘Lying’ Alarmed Nvidia Board Ahead of His Resignation - WIRED](https://news.google.com/rss/articles/CBMimgFBVV95cUxNdDVHY0ZCYnhMdm1mLWdrMDhkNXZ4R1NsN0dvU0JMWHRSSzFzckIycGxkcVlWVUxCVlhmdlhtSkVrNTI5blNBcEdyQlM1aWdNOFBFeGlnQzdpa0RIM3pYLWpJUmNOV0trVC1qOFNqbUhBajVUUTd1dFpwZk45eTk4MDdlQkpueG5SdlZBRmVaSEd1UnpYTl9IaEdR?oc=5) — WIRED · Fri, 20 Nov 2026 19:52:00 GMT
 - [Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season](https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/) — NVIDIA News · Mon, 23 Nov 2026 17:00:08 GMT
+- [Chinese intel may have surveilled Alice Huang amid affair with Nvidia CEO, U.S. agencies tell Congress - CBS News](https://news.google.com/rss/articles/CBMioAFBVV95cUxPZHo3bTZyVUtiZEd3N3p6d1YzM1F4eXhPcWxhNHZRSjVtdlk4SWlIdS14S3czTU1LWEZQNEkyelNITmJRVGpSdDNvTjZfSUtVZElnOWdmZTFfeHNpVzNFbzRPZGtmYVg5VlpCTnZpd2FFNkVZZG9kQm9nR0ltc250NE91TXVjeXBLanh5OS13Rm82VVZYa0hpRElYbnpqQ0li?oc=5) — CBS News · Wed, 25 Nov 2026 21:17:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261127-145427.json`
+市场快照文件：`outputs/nvidia-market/run-20261128-164630.json`

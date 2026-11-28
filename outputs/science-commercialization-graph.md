@@ -1,21 +1,21 @@
 # 科研到商业化证据链
 
-> 已连接 56 家公司；合作或公司收入信号 16 家；研究者/公司关系 16 家；公司披露技术归属 19 家；USPTO 独立核验 10 家；13D/13G 重要股东 43 家；完整链路 0 家。
+> 已连接 56 家公司；合作或公司收入信号 16 家；研究者/公司关系 17 家；公司披露技术归属 19 家；USPTO 独立核验 10 家；13D/13G 重要股东 43 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NTRA | 1 | 52 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
-| RXRX | 1 | 2 | 16 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
+| RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | ODTX | 1 | 1 | 11 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | ALEC | 1 | 1 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| OABI | 0 | 0 | 15 | 1 | 2 | 0 | 0 | 0 | science-linked |
 | PRME | 0 | 0 | 12 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BDSX | 0 | 0 | 6 | 1 | 8 | 0 | 0 | 0 | science-linked |
-| OABI | 0 | 0 | 11 | 1 | 2 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 0 | 0 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -44,6 +44,7 @@
 | NVDA | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
+| CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | IONS | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | evidence-fragment |
 | IQV | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
@@ -55,7 +56,6 @@
 | PCSA | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
 | SOPH | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | evidence-fragment |
 | BHVN | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
-| CARL | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | evidence-fragment |
 | HALO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | IMNM | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | KTTA | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -178,6 +178,26 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75447/730) · uspto_assignment：USPTO recorded assignment 075447/0730 from CHARIZANIS, KONSTANTINOS; SOOCH, MINA; HOFFMANN, BERNHARD; MEYER, ALAN R.; PITLICK, WILLIAM H. to OCUPHIRE PHARMA, INC. on 2026-07-29
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76271/229) · uspto_assignment：USPTO recorded assignment 076271/0229 from OCUPHIRE PHARMA, INC. to OPUS GENETICS, INC. on 2026-07-29
 
+## OABI · OmniAb, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：Through the Ab Initio acquisition in 2019, we obtained an exclusive license from Stanford University directed to screening methods using transmembrane and cell-surface proteins and related compositions and kits.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：We also have an exclusive license from The Scripps Research Institute to technology related to ultralong CDRH3s.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：OmniAb has an exclusive license from the Applied Biomedical Science Institute to a family of patent applications relating to the Picobody® technology.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：We also have a non-exclusive license from Stanford University to two patent families relating to methods for extracting samples from microcapillary arrays, which together include five issued patents in the U.S., two issued patents in Europe, four issued patents in Japan, two issued patents in China, and pending applications in China.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · exclusive_license：Our partners who use the OmniAb patented technology to generate novel antibodies may be entitled to separate, additional patent protection on such antibodies. 17 Table of Contents Antigen Design Through the Ab Initio acquisition in 2019, we obtained an exclusive license from Stanford University directed to screening methods using transmembrane and cell-surface proteins and related compositions and kits.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents granted in other countries.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：Through this acquisition, we own issued patents and pending patent applications relating to screening methods and antibody engineering.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：Our patent portfolio includes five issued U.S. patents and one pending U.S. application, one granted European patent, three granted patents in Japan, one granted patent and one pending patent application in China, and other foreign counterparts.
+
 ## PRME · Prime Medicine, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -235,26 +255,6 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/65174/123) · uspto_assignment：USPTO recorded assignment 065174/0123 from CAMPBELL, THOMAS; GEORGANTAS, ROBERT W., III; RÖDER, HEINRICH; RÖDER, JOANNA; MAGUIRE, LAURA to BIODESIX, INC. on 2023-10-10
 - [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1439725/000119312526449763/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $55.6M (10-K); 2025-01-01 to 2025-12-31: $7.3M (10-K); 2026-01-01 to 2026-09-30: $30.4M (10-Q)
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1439725/000090514826004746/xslSCHEDULE_13D_X02/primary_doc.xml) · schedule_13d：SCHULER JACK W reported beneficial ownership of 22.3% on SCHEDULE 13D/A.
-
-## OABI · OmniAb, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺论文作者/创始人与公司的原始关系证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：Through the Ab Initio acquisition in 2019, we obtained an exclusive license from Stanford University directed to screening methods using transmembrane and cell-surface proteins and related compositions and kits.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：We also have an exclusive license from The Scripps Research Institute to technology related to ultralong CDRH3s.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：OmniAb has an exclusive license from the Applied Biomedical Science Institute to a family of patent applications relating to the Picobody® technology.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · license：We also have a non-exclusive license from Stanford University to two patent families relating to methods for extracting samples from microcapillary arrays, which together include five issued patents in the U.S., two issued patents in Europe, four issued patents in Japan, two issued patents in China, and pending applications in China.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents granted in other countries.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents gr
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71683/569) · uspto_assignment：USPTO recorded assignment 071683/0569 from LI, YUXING; SHANG, XIAORAN to OMNIAB, INC. on 2025-07-11
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71289/187) · uspto_assignment：USPTO recorded assignment 071289/0187 from MECHIN, INGRID; NAIR, ANIL to OMNIAB, INC. on 2025-06-02
 
 ## SDGR · Schrodinger
 

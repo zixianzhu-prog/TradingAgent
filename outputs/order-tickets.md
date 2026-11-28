@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-11-28T08:07；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-11-28T22:02；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -37,7 +37,7 @@
 
 - 理由：Price $6.51 is inside the order range (consider at or below $8.32)
 - Serenity：research-ready，分档 starter
-- 仓位调整：market value $430M, under $1B: smaller cap
+- 仓位调整：market value $446M, under $1B: smaller cap
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $19.96, where even the bull case earns less than 12% a year
 - 认错条件：Revenue growth falls below the mid-teens before profitability；Adjusted EBITDA improvement stalls or reverses；Cash runway falls below two years without financing；open counter-point: repeated dilution；open counter-point: high-cost debt

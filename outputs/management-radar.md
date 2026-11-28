@@ -1,13 +1,12 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-11-27；覆盖 16 家公司、37 名已读取申报人、41 个事件。紧急重审 2 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-11-28；覆盖 16 家公司、37 名已读取申报人、40 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
 | 紧急重审 | NVDA | 2 | 3 | 0 | 1 | counter_thesis, earnings_validation, management_governance, reputation_risk |
-| 紧急重审 | GEHC | 3 | 1 | 0 | 0 | counter_thesis, earnings_validation, management_governance |
 | 监控 | ISRG | 2 | 6 | 0 | 6 | — |
 | 监控 | CBLL | 3 | 5 | 0 | 5 | — |
 | 监控 | HTFL | 3 | 5 | 0 | 5 | — |
@@ -21,6 +20,7 @@
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
 | 监控 | RDNT | 1 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
+| 监控 | GEHC | 3 | 0 | 0 | 0 | — |
 | 监控 | RXRX | 3 | 0 | 0 | 0 | — |
 
 ## NVDA · 紧急重审
@@ -31,11 +31,6 @@
   - Configured material event; verify against the cited primary filing.
 - 2026-11-10 · **Independent board investigation** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
-
-## GEHC · 紧急重审
-
-- 2026-10-28 · **Key management departure: CEO, President** · revalidate · [SEC 8-K Item 5.02](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/gehc-20261022.htm)
-  - On October 22, 2026, Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions.
 
 ## ISRG · 监控
 
@@ -91,12 +86,12 @@
 
 ## TEM · 监控
 
+- 2026-11-24 · **Polovin Andrew open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000202416926000027/xslF345X06/form4-11272026_041101.xml)
+  - 2,643 shares; value $148,193; code S
 - 2026-11-20 · **LEFKOFSKY ERIC P open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000048/xslF345X06/form4-11232026_091158.xml)
   - 11,641 shares; value $756,665; code S
 - 2026-11-19 · **LEFKOFSKY ERIC P open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000048/xslF345X06/form4-11232026_091158.xml)
   - 17,827 shares; value $1,070,690; code S
-- 2026-11-17 · **Polovin Andrew open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000202416926000025/xslF345X06/form4-11192026_111115.xml)
-  - 2,103 shares; value $131,080; code S
 - 2026-11-12 · **LEFKOFSKY ERIC P open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000048/xslF345X06/form4-11232026_091158.xml)
   - 3,307 shares; value $205,067; code S
 

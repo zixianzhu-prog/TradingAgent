@@ -15,10 +15,10 @@
 | HTFL · HTFL | 1 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | HURA · TuHURA Biosciences, Inc./NV | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | IRD · Opus Genetics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
-| OABI · OmniAb, Inc. | 2 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
+| OABI · OmniAb, Inc. | 6 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | ODTX · Odyssey Therapeutics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | PRME · Prime Medicine, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
-| RXRX · Recursion Pharmaceuticals | 6 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
+| RXRX · Recursion Pharmaceuticals | 8 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | TECX · Tectonic Therapeutic, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 
 ## 专利被抵押给债权人（担保权益）

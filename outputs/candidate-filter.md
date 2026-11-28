@@ -1,6 +1,6 @@
 # 深审前硬过滤
 
-> 66 家有 Serenity 门槛审阅的公司中，32 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 27, hard_evidence 1, tradable 0, survivable 6, value_chain 0。
+> 66 家有 Serenity 门槛审阅的公司中，33 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 27, hard_evidence 1, tradable 0, survivable 5, value_chain 0。
 
 ## 深审队列（市值 ≤ $20B，按 Serenity 完整度取前 15）
 
@@ -20,9 +20,9 @@
 | GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $150M a year | 75 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 74 |
 | GENB · Generate Biomedicines, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $17M a year; pharma deal or IND | 69 |
-| IBIO · iBio, Inc. | ai | Drug discovery | AI is core (research_development) | registered clinical trial | 26 |
+| PRCT · PROCEPT BioRobotics Corp | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $308M a year | 5 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, IRD, RMD, ANIK, ELDN, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, PRCT, RNA
+通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, PALI, TECX, SGMT, MDT, PHG, YARW, ALEC, RNA
 
 ## 未通过
 
@@ -34,18 +34,18 @@
 | AGPU · Axe Compute Inc. | AI is core (other) |
 | AIAI · AIAI Holdings Corp | AI is core (other) |
 | ATRC · AtriCure, Inc. | AI is marketing (none) |
-| AVXL · ANAVEX LIFE SCIENCES CORP. | price $0.88, delisting risk |
+| AVXL · ANAVEX LIFE SCIENCES CORP. | price $0.89, delisting risk |
 | BDSX · BIODESIX INC | AI is feature (clinical_workflow) |
 | CCLD · CareCloud, Inc. | AI is feature (clinical_workflow) |
 | CERT · Certara | AI is feature (research_development) |
-| FATE · FATE THERAPEUTICS INC | price $0.98, delisting risk |
 | FRNM · Freenome, Inc. | no FDA device, revenue, pharma deal, IND or trial |
 | GH · Guardant Health | AI is feature (research_development) |
 | GSK · GSK plc | AI is feature (research_development) |
 | HCAT · Health Catalyst, Inc. | AI is feature (clinical_workflow) |
 | HIMS · Hims & Hers Health, Inc. | AI is feature (clinical_workflow) |
 | HURA · TuHURA Biosciences, Inc./NV | cash for 1 months |
-| HYPR · Hyperfine, Inc. | price $0.58, delisting risk |
+| HYPR · Hyperfine, Inc. | price $0.57, delisting risk |
+| IBIO · iBio, Inc. | price $0.97, delisting risk |
 | IMTX · Immatics N.V. | AI is feature (research_development) |
 | IQV · IQVIA HOLDINGS INC. | AI is feature (research_development) |
 | KALA · KALA BIO, Inc. | AI is core (other) |
@@ -54,7 +54,6 @@
 | NVDA · NVIDIA | AI is core (other) |
 | OM · Outset Medical, Inc. | AI is feature (research_development) |
 | OMDA · Omada Health, Inc. | AI is feature (clinical_workflow) |
-| PALI · PALISADE BIO, INC. | price $0.96, delisting risk |
 | PRME · Prime Medicine, Inc. | cash for 5 months |
 | RYTM · RYTM | AI is marketing (none) |
 | SDGR · Schrodinger, Inc. | AI is feature (research_development) |

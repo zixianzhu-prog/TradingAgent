@@ -6068,7 +6068,7 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TEM · complete
 
-审查记录：`state/serenity-reviews/TEM-claude-42c49a1c31df99fb0723.json`
+审查记录：`state/serenity-reviews/TEM-claude-7f02b5a4364e2e5d1b85.json`
 
 ### supply_chain_map: pass
 
@@ -6170,13 +6170,12 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。本批通道（四份Form 4及DEF 14A）显示：Lefkofsky仍以"CEO and Chairman"身份提交Form 4（截至2026年11月20日），Rogers经DEF 14A确认持续担任CFO；通道内无任何开放调查或未定继任披露。结构性治理风险包括：Lefkofsky集CEO、董事长、10%以上股东于一身，以及其对346 Long LLC等多个关联实体的控制关系。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky 在 2026 年 11 月的多份 Form 4 中以"CEO and Chairman"身份申报，DEF 14A 确认 James Rogers 担任 CFO；通道内无开放调查或未定继任披露。结构性治理风险包括：Lefkofsky 集 CEO、董事长、10% 以上股东三职于一身，并控制多个关联实体（346 Long LLC 等）。
 
-- 支持 [ev_bc36a257f372ab47](https://www.sec.gov/Archives/edgar/data/1717115/000202463026000029/xslF345X06/form4-11192026_061107.xml) (primary-document): Chief Financial Officer
 - 支持 [ev_a61c31f55632e4a9](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): Eric Lefkofsky 56 Chief Executive Officer, Founder and Director
 - 支持 [ev_7378b22ab04e98a3](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers 40 Chief Financial Officer
 - 支持 [ev_bd6ff1cb922d867e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers has served as our Chief Financial Officer since April 2021.
-- 支持 [ev_7fd000fd7fc4eff7](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): Each executive officer serves at the discretion of our Board and holds office until the executive officer’s successor is duly elected and qualified or until the executive officer’s earlier resignation or removal.
+- 支持 [ev_bc36a257f372ab47](https://www.sec.gov/Archives/edgar/data/1717115/000202463026000029/xslF345X06/form4-11192026_061107.xml) (primary-document): Chief Financial Officer
 
 ## TLX · complete
 

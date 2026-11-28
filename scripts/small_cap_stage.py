@@ -258,17 +258,20 @@ def signal_text(filing: dict) -> str:
     v = lambda k: ((filing.get("facts") or {}).get(k) or {}).get("value")
     if filing["kind"] == "ind":
         return "IND cleared: " + " · ".join(x for x in (v("drug"), v("indication"), v("nextTrial")) if x)[:120]
+    if filing["kind"] == "dosed":
+        return "First patient dosed: " + " · ".join(x for x in (v("drug"), v("indication"), v("trial")) if x)[:120]
     upfront = f", ${v('upfrontUsdM')}M upfront" if v("upfrontUsdM") else ""
     return f"Deal with {v('partner') or 'big pharma'}{upfront}"[:120]
 
 
 def signal_candidates(signals: dict, known: set[str]) -> list[dict]:
-    """Drug developers with a confirmed IND clearance or new big-pharma deal, shaped like screen rows."""
-    flag = {"ind": "isIndClearance", "deal": "isNewDeal"}
+    """Drug developers with a confirmed IND clearance, first patient dosed or new big-pharma deal, shaped like screen rows."""
+    flag = {"ind": "isIndClearance", "deal": "isNewDeal", "dosed": "isFirstPatientDosed"}
     out: dict[str, dict] = {}
     for f in sorted(signals.get("filings", []), key=lambda f: f.get("filed") or ""):
         t = f.get("ticker")
-        if not t or t in known or f.get("duplicateOf") or (f.get("facts") or {}).get(flag[f["kind"]]) is not True:
+        key = flag.get(f.get("kind"))   # an unknown kind is skipped, not a crash
+        if not t or t in known or not key or f.get("duplicateOf") or (f.get("facts") or {}).get(key) is not True:
             continue
         segment = "Drug developer" if f.get("sicGroup") == "Therapeutics & vaccines" else (f.get("sicGroup") or "Other")
         row = out.setdefault(t, {"ticker": t, "company": f["company"], "segment": segment, "source": "deal-ind",
