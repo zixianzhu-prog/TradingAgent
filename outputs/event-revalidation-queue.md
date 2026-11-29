@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-11-28
+生成日期：2026-11-29
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -94,6 +94,15 @@
 - 日期校验：verified-ordering
 - 重新检查：cash_generation, cash_runway, counter_thesis, customer_dependency, earnings_validation, management_governance, reputation_risk, valuation
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：earnings, leadership
+
+### NVDA · 65/100
+- [Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock. - Barchart.com](https://news.google.com/rss/articles/CBMiigJBVV95cUxPVjhFV25qTkx1YnVKRXoxY0lKZkNWZWhtd3JUZ3VnRUlsZkNiNkpIOThmVFVqbnBjczgxVnY3TnQ2Z0FRcWMtRUQ2LTE2X0hnaXZVcHBVMm9mU0lyZEhMMV9KaDRCNnhYSEtVWkxQQ21vaGVtYVVHbFAyQTB5YklzbnA0eTJ4eWotSUJnaFZYTnVDN1lQUDVleWVSRjFnMjRfbnZjVHFmckZ5LUpIU25LUmFPQUhxOF9SbFN3cVdRMnAwbTNWUUI1RFlpZjVCQkFwWXRlTlZWUW1GS04wMGJNR2h4MVBuTWg0NzFKYkRCcXN3UTZMYmRWUUpFYmpWRDdLVlFIazQyaVdjUQ?oc=5)（媒体报道，无对应公司发布）
+- 同一事件的报道：1 篇
+- 事件类型：financing
+- 信息可用：2026-11-29T21:39:51.027236+00:00；最早进入研究：2026-11-30
+- 日期校验：verified-ordering
+- 重新检查：cash_runway, dilution, valuation
+- 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：financing
 
 ### NVDA · 65/100
 - [NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)（公司一手发布）

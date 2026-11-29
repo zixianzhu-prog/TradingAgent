@@ -2,23 +2,11 @@
 
 > 记录系统在每次运行时知道什么、排名如何变化、哪些事件让 Serenity 门槛失效。它是审计轨迹，不是预测能力证明。
 
-覆盖 16 家公司；保留 23 个不同状态快照；本次 5 家发生变化，共 8 个字段变化。
+覆盖 16 家公司；保留 24 个不同状态快照；本次 0 家发生变化，共 0 个字段变化。
 
 ## 本次变化
 
-### SDGR
-- `serenityDecision`：`watch` → `research-ready`
-- `completenessScore`：`82` → `90`
-### RXRX
-- `completenessScore`：`77` → `90`
-### CERT
-- `completenessScore`：`72` → `80`
-### SOPH
-- `serenityDecision`：`watch` → `research-ready`
-- `completenessScore`：`77` → `90`
-### CAI
-- `serenityDecision`：`watch` → `research-ready`
-- `completenessScore`：`82` → `95`
+- 首次建立基线，或与上一状态相比没有可记录变化。
 
 ## 当前记忆
 
@@ -55,7 +43,7 @@
 - **RDNT：** `mem_03bf6e4f9b56`, `mem_87a3ecb0a0fb`, `mem_962e42552623`, `mem_310c11c3d93d`, `mem_fdb9780d7672`
 - **ISRG：** `mem_699347c1b6ed`, `mem_c2d0b38e7bdf`, `mem_4437c75c3fc7`, `mem_7f45182faade`, `mem_f3920cd05489`
 - **IQV：** `mem_f1c02159b8bd`, `mem_4d092213a4ee`, `mem_6b5d9f20c75b`, `mem_5489f0058ceb`, `mem_8e495ff5e43c`
-- **NVDA：** `mem_2607f6e47c08`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_673b5bbef4c9`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_7f9b383aa469`, `mem_d6431821612b`, `mem_811c04bf0ce0`, `mem_90d4523b3386`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_f4a41f493f93`, `mem_7b2672d16dbd`
+- **NVDA：** `mem_2607f6e47c08`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_673b5bbef4c9`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_7f9b383aa469`, `mem_d6431821612b`, `mem_88f578f1fdf0`, `mem_811c04bf0ce0`, `mem_90d4523b3386`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_f4a41f493f93`, `mem_7b2672d16dbd`
 - **HTFL：** `mem_4c6e28760f99`, `mem_96341927af15`, `mem_b4ccc7ce7f8c`, `mem_58a23b756325`, `mem_158c2a269e33`
 - **CBLL：** `mem_9ec65cb223a4`, `mem_19b2ea2b2f50`, `mem_cc0560e6d954`, `mem_6cd6dc707806`, `mem_6fee13da5d48`
 - **CAI：** `mem_7997ad037f2d`, `mem_9b3d785255fe`, `mem_06c169b9b11f`, `mem_0b1c2ed9ad0c`, `mem_5cf855bc037f`

@@ -399,6 +399,10 @@ trend-agent/.venv/bin/python scripts/event_outcome_evaluator.py \
   --database state/investment-score-history.db \
   --json-output state/event-prediction-validation.json \
   --markdown-output outputs/event-prediction-validation.md
+# Specialist funds' 13D/13G/13F moves against the Serenity grade frozen on the same day, both scored against XBI.
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/fund_vs_serenity.py || note_fail "Fund-vs-Serenity comparison failed; keeping the last result"
+# Who presents at which medical or investor meeting, from the companies' own 8-K releases; key people matched by name.
+PYTHONPATH=scripts python3 scripts/conference_signals.py || note_fail "Conference signals failed; keeping the last result"
 # Freeze Serenity research tiers (weekly or on change) in the same ledger, score them
 # against XBI on real trading days, then rebuild the demo page with the track record.
 (cd scripts && ../ai-fund-lab/.venv/bin/python serenity_call_ledger.py)

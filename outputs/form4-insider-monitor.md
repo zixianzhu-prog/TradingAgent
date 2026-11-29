@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 45 份；本次新增 1 份；已确认公开市场交易 122 笔；读取错误 0。
+模式：`monitor`；近期开表 45 份；本次新增 0 份；已确认公开市场交易 122 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -133,7 +133,7 @@
 
 ## 最近申报（含非市场交易）
 
-- 2026-11-27 · TEM · Polovin Andrew · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000202416926000027/xslF345X06/form4-11272026_041101.xml) **NEW**
+- 2026-11-27 · TEM · Polovin Andrew · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000202416926000027/xslF345X06/form4-11272026_041101.xml)
 - 2026-11-25 · CBLL · Manni Joseph S. · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526478835/xslF345X06/ownership.xml)
 - 2026-11-25 · CBLL · Woo Raymond · S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526478833/xslF345X06/ownership.xml)
 - 2026-11-25 · CBLL · Foehr David · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526478831/xslF345X06/ownership.xml)

@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-11-28T22:02；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-11-29T21:45；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -22,7 +22,7 @@
 | **等待** | RDNT | $72.98 | $58.63 | $34.62 | — | Price $72.98 is 24% above $58.63; it implies 13% growth a year against 9% in the base case |
 | **等待** | GH | $156.04 | $92.78 | $55.00 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
 | **等待** | ABCL | $10.82 | — | — | — | No valuation range: discovery platform; a sales multiple or one-asset rNPV would mislead. Today's price: market value $3,506M less cash $790 |
-| **等待** | IRD | $4.39 | $2.42 | $0.68 | — | Price $4.39 is 81% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
+| **等待** | IRD | $4.36 | $2.42 | $0.68 | — | Price $4.36 is 80% above the rNPV base value $2.42; it implies $2,361M peak sales for the lead asset |
 | **回避** | IQV | $249.39 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 
 ## SDGR · 模拟买入 1.0%（$1,000）

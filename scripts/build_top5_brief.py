@@ -1389,6 +1389,28 @@ def people_activity_block(root: Path) -> str:
             f'<ul class="plain-list">{lis}</ul>')
 
 
+def conference_block(root: Path) -> str:
+    """Who presents at which meeting, from the companies' own 8-K releases (scripts/conference_signals.py)."""
+    data = load(root / "state/conference-signals.json", {})
+    events = data.get("events") or []
+    if not events:
+        return ""
+    kind = {"scientific": "Scientific meeting", "investor": "Investor meeting"}
+    rows = "".join(
+        f'<tr><td class="r">{esc(e.get("filed") or "")}</td><td><strong>{esc(e["ticker"])}</strong></td><td>{esc(e["conference"])}</td>'
+        f'<td>{esc(kind.get(e["kind"], e["kind"]))}</td>'
+        f'<td>{esc("; ".join(p["name"] for p in e.get("people", [])) or "—")}</td>'
+        f'<td><a href="{esc(e["url"])}" rel="noopener" target="_blank">8-K</a></td></tr>' for e in events[:20])
+    s = data.get("summary", {})
+    return ('<h3 class="bucket-h">Conference signals</h3>'
+            f'<p class="bucket-blurb">Meetings our companies announced in their own 8-K press releases in the last {data.get("lookbackDays", 90)} days: '
+            f'{s.get("events", 0)} records from {s.get("companies", 0)} companies, {s.get("scientific", 0)} at scientific meetings. '
+            f'Key people named in the release: {s.get("peopleSignals", 0)}. Data presented at a scientific meeting is a stronger signal than an investor talk; '
+            "releases sent only to newswires are not covered.</p>"
+            '<div class="table-wrap"><table><thead><tr><th>Filed</th><th>Ticker</th><th>Meeting</th><th>Kind</th><th>Key people</th><th>Source</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
 def lab_to_company_section(root: Path) -> str:
     """Peter's chain in one table: research origin -> founders -> specialist money -> pharma/clinic, all from primary filings."""
     founders = load(root / "state/science-founders.json", {}).get("links", [])
@@ -1556,6 +1578,7 @@ def key_people_section(root: Path) -> str:
     <p class="note"><span>Now:</span> {s.get("keyPeople", 0)} people at {s.get("companies", 0)} companies; {s.get("withPapers", 0)} published under the company's name in the last three years; {s.get("departures", 0)} key departure in the management radar.</p>
     <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Key people (LinkedIn search · title · papers)</th><th>Recent departure</th></tr></thead><tbody>{rows}</tbody></table></div>
   {people_activity_block(root)}
+  {conference_block(root)}
   </section>"""
 
 

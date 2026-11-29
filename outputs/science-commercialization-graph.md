@@ -1,6 +1,6 @@
 # 科研到商业化证据链
 
-> 已连接 56 家公司；合作或公司收入信号 16 家；研究者/公司关系 17 家；公司披露技术归属 19 家；USPTO 独立核验 10 家；13D/13G 重要股东 43 家；完整链路 0 家。
+> 已连接 78 家公司；合作或公司收入信号 20 家；研究者/公司关系 18 家；公司披露技术归属 19 家；USPTO 独立核验 9 家；13D/13G 重要股东 62 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
@@ -8,21 +8,22 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NTRA | 1 | 52 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
+| TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ODTX | 1 | 1 | 11 | 1 | 7 | 0 | 0 | 0 | science-linked |
-| TECX | 0 | 0 | 17 | 1 | 3 | 0 | 0 | 0 | science-linked |
-| ALEC | 1 | 1 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | OABI | 0 | 0 | 15 | 1 | 2 | 0 | 0 | 0 | science-linked |
-| PRME | 0 | 0 | 12 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
+| ALEC | 1 | 1 | 3 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
+| PRME | 0 | 0 | 12 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | BDSX | 0 | 0 | 6 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
-| FATE | 1 | 1 | 5 | 1 | 4 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 0 | 0 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
-| PALI | 0 | 0 | 1 | 2 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
 | TEM | 1 | 2 | 0 | 1 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| PALI | 0 | 0 | 1 | 2 | 8 | 0 | 0 | 0 | science-linked |
+| CBIO | 0 | 0 | 0 | 2 | 8 | 0 | 0 | 0 | evidence-fragment |
 | GH | 1 | 1 | 0 | 1 | 6 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | IMTX | 0 | 1 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | NAUT | 0 | 2 | 0 | 0 | 8 | 0 | 0 | 0 | science-linked |
@@ -36,32 +37,53 @@
 | OM | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | OMDA | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | RNA | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| AVBP | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| BIOA | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | CERT | 1 | 1 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| CRBP | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| DTIL | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| EQ | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| KROS | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| MGNX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| MGTX | 0 | 0 | 0 | 0 | 7 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| SRZN | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| STRO | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| ZNTL | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | AGMB | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
+| DCTH | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
+| OCGN | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
 | RDNT | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | NVDA | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| IONS | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | science-linked |
+| AKBA | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | evidence-fragment |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
+| BMEA | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | evidence-fragment |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
+| BDTX | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | evidence-fragment |
 | CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
-| IONS | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | evidence-fragment |
 | IQV | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ISRG | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ZYME | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | commercial-signal-with-ownership-gap |
 | ACET | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
 | AGPU | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | evidence-fragment |
 | IAM | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| NVCT | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | PCSA | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
 | SOPH | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | evidence-fragment |
 | BHVN | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | HALO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | IMNM | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| INBX | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | KTTA | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | MDCX | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | MGX | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| SPRO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | VIR | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| XBIO | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | evidence-fragment |
 
 ## NTRA · Natera
 
@@ -102,6 +124,25 @@
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) · patent_portfolio：Currently, we expect our issued patent related to REC-3964 to expire no earlier than 2042, excluding any patent term adjustment or patent term extension, or other mechanisms for effecting patent term, and assuming payment of all appropriate maintenance, renewal, annuity or other governmental fee. ◦ REC-617: We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617.
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) · patent_portfolio：Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2041, excluding any patent term extension, or other mechanisms for effecting patent term, and assuming payment of all appropriate maintenance, renewal, annuity or other governmental fee. ◦ REC-1245: We own patent applications related to the composition of matter and methods of treating biomarker-enriched solid tumors and lymphoma using REC-1245.
 
+## TECX · Tectonic Therapeutic, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1681087/000119312526076793/tecx-20251231.htm) · license：Specifically, we have exclusively in-licensed one patent family from the President and Fellows of Harvard College and wholly own two patent families, relating to Fc-relaxin fusion protein compositions (including TX45) and methods of use thereof.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1681087/000119312526076793/tecx-20251231.htm) · patent_portfolio：Our patent portfolio includes three patent families relating to Fc-relaxin fusion protein compositions (including TX45) and methods of use thereof, consisting of two granted U.S. patents, three pending U.S. non-provisional applications, and approximately 40 pending foreign applications.
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/216) · uspto_assignment：USPTO recorded assignment 067433/0216 from GRUSWITZ, FRANZ to TECTONIC THERAPEUTIC, INC. on 2024-05-16
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/204) · uspto_assignment：USPTO recorded assignment 067433/0204 from DIENER, JOHN; MUSLIN, ANTHONY J.; ALVES, WASHINGTON; KNIHTILA, RYAN to TECTONIC THERAPEUTIC, INC. on 2024-05-16
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/69261/712) · uspto_assignment：USPTO recorded assignment 069261/0712 from ALPINE MERGER SUBSIDIARY, INC.; TECTONIC THERAPEUTIC, INC. to TECTONIC OPERATING COMPANY, INC. on 2024-11-14
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/216) · uspto_assignment：USPTO recorded assignment 067433/0216 from GRUSWITZ, FRANZ to TECTONIC THERAPEUTIC, INC. on 2024-05-16
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/222) · uspto_assignment：USPTO recorded assignment 067433/0222 from ALVES, WASHINGTON; DIENER, JOHN; KNIHTILA, RYAN; MUSLIN, ANTHONY J. to TECTONIC THERAPEUTIC, INC. on 2024-05-16
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/69261/712) · uspto_assignment：USPTO recorded assignment 069261/0712 from ALPINE MERGER SUBSIDIARY, INC.; TECTONIC THERAPEUTIC, INC. to TECTONIC OPERATING COMPANY, INC. on 2024-11-14
+
 ## ODTX · Odyssey Therapeutics, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -120,44 +161,6 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/904) · uspto_assignment：USPTO recorded assignment 073311/0904 from HUBER, FERDINAND; PREISS, LAURA; KÖNIG, PAUL-ALBERT to ODYSSEY THERAPEUTICS GMBH on 2025-12-24
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/961) · uspto_assignment：USPTO recorded assignment 073311/0961 from ODYSSEY THERAPEUTICS GMBH to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73889/1) · uspto_assignment：USPTO recorded assignment 073889/0001 from STUWE, TOBIAS; HUBER, FERDINAND; SWEE, LEE KIM; PREISS, LAURA to ODYSSEY THERAPEUTICS GMBH on 2026-02-25
-
-## TECX · Tectonic Therapeutic, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺论文作者/创始人与公司的原始关系证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1681087/000119312526076793/tecx-20251231.htm) · license：Specifically, we have exclusively in-licensed one patent family from the President and Fellows of Harvard College and wholly own two patent families, relating to Fc-relaxin fusion protein compositions (including TX45) and methods of use thereof.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1681087/000119312526076793/tecx-20251231.htm) · patent_portfolio：Our patent portfolio includes three patent families relating to Fc-relaxin fusion protein compositions (including TX45) and methods of use thereof, consisting of two granted U.S. patents, three pending U.S. non-provisional applications, and approximately 40 pending foreign applications.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/216) · uspto_assignment：USPTO recorded assignment 067433/0216 from GRUSWITZ, FRANZ to TECTONIC THERAPEUTIC, INC. on 2024-05-16
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/204) · uspto_assignment：USPTO recorded assignment 067433/0204 from DIENER, JOHN; MUSLIN, ANTHONY J.; ALVES, WASHINGTON; KNIHTILA, RYAN to TECTONIC THERAPEUTIC, INC. on 2024-05-16
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/69261/712) · uspto_assignment：USPTO recorded assignment 069261/0712 from ALPINE MERGER SUBSIDIARY, INC.; TECTONIC THERAPEUTIC, INC. to TECTONIC OPERATING COMPANY, INC. on 2024-11-14
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/216) · uspto_assignment：USPTO recorded assignment 067433/0216 from GRUSWITZ, FRANZ to TECTONIC THERAPEUTIC, INC. on 2024-05-16
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/222) · uspto_assignment：USPTO recorded assignment 067433/0222 from ALVES, WASHINGTON; DIENER, JOHN; KNIHTILA, RYAN; MUSLIN, ANTHONY J. to TECTONIC THERAPEUTIC, INC. on 2024-05-16
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/69261/712) · uspto_assignment：USPTO recorded assignment 069261/0712 from ALPINE MERGER SUBSIDIARY, INC.; TECTONIC THERAPEUTIC, INC. to TECTONIC OPERATING COMPANY, INC. on 2024-11-14
-
-## ALEC · Alector, Inc.
-
-已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
-
-**尚缺证据**
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-11-24 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
-- [OpenAlex author affiliation](https://doi.org/10.1186/s13195-024-01599-1) · researcher_company_affiliation：Hua Long, Adam Simmons, Arthur J. Mayorga, Brady Burgess affiliated with Alector (United States) on Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：Tau siRNA Program We own one patent family directed to our ABC-enabled tau siRNA program.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：GCase Program We own two patent families directed to our glucocerebrosidase (GCase) program covering engineered GCase compositions including our ABC platform technology and use of those compositions.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：A-beta Program We own one patent family directed to our ABC-enabled anti-amyloid beta program.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74695/213) · uspto_assignment：USPTO recorded assignment 074695/0213 from BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSENTHAL, ARNON; SOKOLOVSKY, MAYA; TANG, MARGARET L.; TONG, RAYMOND KA-HANG; GONG, BELVIN; YEE, ANGIE GRACE; HADDAD, DOMINIK; LONG, HUA; SUN, JIAHONG; SHAN, LU to ALECTOR LLC on 2026-05-19
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) · uspto_assignment：USPTO recorded assignment 073782/0694 from BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSENTHAL, ARNON; SOKOLOVSKY, MAYA; TANG, MARGARET L.; TONG, RAYMOND KA-HANG; GONG, BELVIN; YEE, ANGIE GRACE; HADDAD, DOMINIK; LONG, HUA; SUN, JIAHONG; SHAN, LU to ALECTOR LLC on 2026-02-13
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $71.1M (10-K); 2025-01-01 to 2025-12-31: $20.0M (10-K)
 
 ## IRD · Opus Genetics, Inc.
 
@@ -198,25 +201,6 @@
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：Through this acquisition, we own issued patents and pending patent applications relating to screening methods and antibody engineering.
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) · patent_portfolio：Our patent portfolio includes five issued U.S. patents and one pending U.S. application, one granted European patent, three granted patents in Japan, one granted patent and one pending patent application in China, and other foreign counterparts.
 
-## PRME · Prime Medicine, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺论文作者/创始人与公司的原始关系证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：In September 2019, we entered into a license agreement with Broad Institute, or the Broad License Agreement, and in May 2020, February 2021, December 2022, September 2024, and September 2025 we entered into amendments to that Broad License Agreement.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · patent_portfolio：The patent applications that we own or in-license may fail to result in issued patents with claims that cover our product candidates or uses thereof in the United States or in other foreign countries.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
-
 ## ABCL · AbCellera Biologics
 
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
@@ -235,6 +219,45 @@
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · founder_company：Hansen is qualified to serve on our Board of Directors because of the perspective and experience he brings as a co-founder and our Chief Executive Officer.
 - [OpenAlex author affiliation](https://doi.org/10.1080/19420862.2024.2394229) · researcher_company_affiliation：Alaa Amash, Gesa Volkers, Patrick J. Farber, Daniel Griffin affiliated with AbCellera (Canada) on Developability considerations for bispecific and multispecific antibodies
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · license：Patent Portfolio We have developed an expansive patent portfolio with claims related to multiple aspects of our discovery and development capabilities, beginning with our first patent applications exclusively licensed from UBC in 2013.
+
+## ALEC · Alector, Inc.
+
+已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
+
+**尚缺证据**
+- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-11-24 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [OpenAlex author affiliation](https://doi.org/10.1186/s13195-024-01599-1) · researcher_company_affiliation：Hua Long, Adam Simmons, Arthur J. Mayorga, Brady Burgess affiliated with Alector (United States) on Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：Tau siRNA Program We own one patent family directed to our ABC-enabled tau siRNA program.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：GCase Program We own two patent families directed to our glucocerebrosidase (GCase) program covering engineered GCase compositions including our ABC platform technology and use of those compositions.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：A-beta Program We own one patent family directed to our ABC-enabled anti-amyloid beta program.
+- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $71.1M (10-K); 2025-01-01 to 2025-12-31: $20.0M (10-K)
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1653087/000134682426000247/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：RA Capital Management, L.P. reported beneficial ownership of 5.1% on SCHEDULE 13G.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1653087/000117266126004680/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Deep Track Capital, LP reported beneficial ownership of 8.61% on SCHEDULE 13G.
+
+## PRME · Prime Medicine, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：In September 2019, we entered into a license agreement with Broad Institute, or the Broad License Agreement, and in May 2020, February 2021, December 2022, September 2024, and September 2025 we entered into amendments to that Broad License Agreement.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · patent_portfolio：The patent applications that we own or in-license may fail to result in issued patents with claims that cover our product candidates or uses thereof in the United States or in other foreign countries.
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
 ## BDSX · BIODESIX INC
 
@@ -274,25 +297,6 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000110465926128339/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Rubric Capital Management LP reported beneficial ownership of 3.02% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000110465926062525/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Rubric Capital Management LP reported beneficial ownership of 9.28% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000121465926005311/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Sumitomo Mitsui Trust Group, Inc. reported beneficial ownership of 4.9% on SCHEDULE 13G/A.
-
-## FATE · FATE THERAPEUTICS INC
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1016/s0140-6736(24)02462-0) · company_authored_research：52 papers since 2023-11-24 list Fate Therapeutics (United States) as an author institution; most cited: Induced pluripotent stem-cell-derived CD19-directed chimeric antigen receptor natural killer cells in B-cell lymphoma: a phase 1, first-in-human trial
-- [OpenAlex author affiliation](https://doi.org/10.1016/s0140-6736(24)02462-0) · researcher_company_affiliation：Carol Wong, Cara Bickers, Lilly Wong, Deepa K. Patel affiliated with Fate Therapeutics (United States) on Induced pluripotent stem-cell-derived CD19-directed chimeric antigen receptor natural killer cells in B-cell lymphoma: a phase 1, first-in-human trial
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：Additionally, we have licensed from the Whitehead Institute for Biomedical Research a portfolio of four patent families, including issued patents and pending applications broadly applicable to the reprogramming of somatic cells.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：We also have exclusive licenses from The Scripps Research Institute to a portfolio of seven patent families relating to compositions and methods for reprogramming mammalian somatic cells, which covers non-genetic and viral-free reprogramming mechanisms, including the use of various small molecule classes and compounds and the introduction of cell-penetrating proteins to reprogram mammalian somatic cells.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：We have also licensed exclusive rights from the Dana-Farber Cancer Institute (DFCI) to certain intellectual property covering novel antibody fragments that uniquely and specifically bind the alpha-3 domain of MICA/B.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：25 Additionally, we have licensed exclusive rights from Baylor College of Medicine (Baylor) to intellectual property covering the composition and use of a novel ADR that selectively targets activated T-cells to protect engineered allogeneic cell products expressing the ADR from elimination in the host immune system.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：Our Material Technology License Agreements The University of Minnesota In December 2016, we entered into a license agreement with the Regents of the University of Minnesota for rights relating to compositions and methods relating to NK cells, to modifications of cytotoxic receptors naturally expressed on NK cells including the CD16 Fc receptor, and to CARs for expression on NK cells.
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1434316/000119312526448543/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $74.5M (10-K); 2026-01-01 to 2026-09-30: $7.6M (10-Q)
 
 ## HURA · TuHURA Biosciences, Inc./NV
 
@@ -352,6 +356,26 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1789972/000008025526000574/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：T. Rowe Price Associates, Inc. reported beneficial ownership of 6.2% on SCHEDULE 13G.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1789972/000009375126000446/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：STATE STREET CORPORATION reported beneficial ownership of 6.0% on SCHEDULE 13G.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1789972/000092189526001387/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：BIOTECHNOLOGY VALUE FUND L P reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
+
+## FATE · FATE THERAPEUTICS INC
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex company institution](https://doi.org/10.1016/s0140-6736(24)02462-0) · company_authored_research：52 papers since 2023-11-24 list Fate Therapeutics (United States) as an author institution; most cited: Induced pluripotent stem-cell-derived CD19-directed chimeric antigen receptor natural killer cells in B-cell lymphoma: a phase 1, first-in-human trial
+- [OpenAlex author affiliation](https://doi.org/10.1016/s0140-6736(24)02462-0) · researcher_company_affiliation：Carol Wong, Cara Bickers, Lilly Wong, Deepa K. Patel affiliated with Fate Therapeutics (United States) on Induced pluripotent stem-cell-derived CD19-directed chimeric antigen receptor natural killer cells in B-cell lymphoma: a phase 1, first-in-human trial
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：Additionally, we have licensed from the Whitehead Institute for Biomedical Research a portfolio of four patent families, including issued patents and pending applications broadly applicable to the reprogramming of somatic cells.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：We also have exclusive licenses from The Scripps Research Institute to a portfolio of seven patent families relating to compositions and methods for reprogramming mammalian somatic cells, which covers non-genetic and viral-free reprogramming mechanisms, including the use of various small molecule classes and compounds and the introduction of cell-penetrating proteins to reprogram mammalian somatic cells.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：We have also licensed exclusive rights from the Dana-Farber Cancer Institute (DFCI) to certain intellectual property covering novel antibody fragments that uniquely and specifically bind the alpha-3 domain of MICA/B.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：25 Additionally, we have licensed exclusive rights from Baylor College of Medicine (Baylor) to intellectual property covering the composition and use of a novel ADR that selectively targets activated T-cells to protect engineered allogeneic cell products expressing the ADR from elimination in the host immune system.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm) · license：Our Material Technology License Agreements The University of Minnesota In December 2016, we entered into a license agreement with the Regents of the University of Minnesota for rights relating to compositions and methods relating to NK cells, to modifications of cytotoxic receptors naturally expressed on NK cells including the CD16 Fc receptor, and to CARs for expression on NK cells.
+- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1434316/000119312526448543/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $74.5M (10-K); 2026-01-01 to 2026-09-30: $7.6M (10-Q)
 
 ## 如何补齐
 

@@ -1,12 +1,12 @@
 # 每日运行数据台账
 
-生成时间：2026-11-28T22:02:51.443527+00:00
+生成时间：2026-11-29T21:45:17.395429+00:00
 
 > 原始运行可以重复保存，但冻结预测按股票和市场日期去重。重复运行不会伪造新的独立预测样本。
 
 ## 总览
 
-- 新闻原始记录：**3632** 条
+- 新闻原始记录：**3717** 条
 - 冻结预测：**218** 条
 - 独立市场日期：**16** 天
 - 最新预测对应市场日：**2026-11-27**
@@ -38,6 +38,7 @@
 | 2026-11-26 | 47 | 35 |
 | 2026-11-27 | 92 | 59 |
 | 2026-11-28 | 11 | 11 |
+| 2026-11-29 | 85 | 53 |
 
 ## 冻结预测日期
 
@@ -91,27 +92,27 @@
 | core-biotech | 13 | 2026-11-02 (4次), 2026-11-04 (2次), 2026-11-09 (1次), 2026-11-10 (1次), 2026-11-11 (3次), 2026-11-12 (2次) |
 | robotics-automation | 10 | 2026-11-02 (1次), 2026-11-04 (2次), 2026-11-09 (1次), 2026-11-10 (1次), 2026-11-11 (3次), 2026-11-12 (2次) |
 | ai-data-center-power | 11 | 2026-11-02 (1次), 2026-11-03 (1次), 2026-11-04 (2次), 2026-11-09 (2次), 2026-11-10 (1次), 2026-11-11 (4次), 2026-11-12 (2次) |
-| ai-medicine | 31 | 2026-11-04 (1次), 2026-11-09 (1次), 2026-11-10 (1次), 2026-11-11 (6次), 2026-11-12 (4次), 2026-11-13 (4次), 2026-11-17 (3次), 2026-11-18 (1次), 2026-11-19 (1次), 2026-11-20 (3次), 2026-11-23 (1次), 2026-11-24 (1次), 2026-11-25 (3次), 2026-11-27 (2次) |
+| ai-medicine | 32 | 2026-11-04 (1次), 2026-11-09 (1次), 2026-11-10 (1次), 2026-11-11 (6次), 2026-11-12 (4次), 2026-11-13 (4次), 2026-11-17 (3次), 2026-11-18 (1次), 2026-11-19 (1次), 2026-11-20 (3次), 2026-11-23 (1次), 2026-11-24 (1次), 2026-11-25 (3次), 2026-11-27 (3次) |
 
 ## 主要报告
 
-- ✅ `outputs/daily-investment-agent.md` · 2026-11-28T22:02:50.839316+00:00
-- ✅ `outputs/hidden-gems.md` · 2026-11-28T21:48:04.265762+00:00
-- ✅ `outputs/market-profile-audit.md` · 2026-11-28T21:48:04.177374+00:00
-- ✅ `outputs/ai-medicine-5-10-year-thesis.md` · 2026-11-28T22:02:50.877787+00:00
-- ✅ `outputs/serenity-gate-audit.md` · 2026-11-28T22:02:50.796564+00:00
-- ✅ `outputs/event-revalidation-queue.md` · 2026-11-28T21:43:14.123018+00:00
+- ✅ `outputs/daily-investment-agent.md` · 2026-11-29T21:42:42.726238+00:00
+- ✅ `outputs/hidden-gems.md` · 2026-11-29T21:44:35.095757+00:00
+- ✅ `outputs/market-profile-audit.md` · 2026-11-29T21:44:34.987302+00:00
+- ✅ `outputs/ai-medicine-5-10-year-thesis.md` · 2026-11-29T21:42:43.638169+00:00
+- ✅ `outputs/serenity-gate-audit.md` · 2026-11-29T21:41:17.781486+00:00
+- ✅ `outputs/event-revalidation-queue.md` · 2026-11-29T21:41:07.946040+00:00
 - ✅ `outputs/finrobot-event-analysis.md` · 2026-11-13T14:24:31.189055+00:00
-- ✅ `outputs/agent-benchmark-validation.md` · 2026-11-28T21:48:08.292635+00:00
-- ✅ `outputs/event-prediction-validation.md` · 2026-11-28T21:48:08.433787+00:00
-- ✅ `outputs/ai-medicine-thesis-memory.md` · 2026-11-28T21:48:42.584457+00:00
-- ✅ `outputs/scientific-frontier.md` · 2026-11-28T21:41:59.824858+00:00
-- ✅ `outputs/science-commercialization-graph.md` · 2026-11-28T21:48:00.112489+00:00
-- ✅ `outputs/technology-ownership.md` · 2026-11-28T21:46:37.157432+00:00
-- ✅ `outputs/uspto-assignment-validation.md` · 2026-11-28T21:46:57.568331+00:00
-- ✅ `outputs/institutional-ownership.md` · 2026-11-28T21:47:47.935653+00:00
-- ✅ `outputs/management-radar.md` · 2026-11-28T21:43:13.499991+00:00
-- ✅ `dashboard/dist/data.json` · 2026-11-28T22:02:51.207984+00:00
+- ✅ `outputs/agent-benchmark-validation.md` · 2026-11-29T21:44:39.264240+00:00
+- ✅ `outputs/event-prediction-validation.md` · 2026-11-29T21:44:39.443535+00:00
+- ✅ `outputs/ai-medicine-thesis-memory.md` · 2026-11-29T21:45:16.852079+00:00
+- ✅ `outputs/scientific-frontier.md` · 2026-11-29T21:40:01.666303+00:00
+- ✅ `outputs/science-commercialization-graph.md` · 2026-11-29T21:44:30.119115+00:00
+- ✅ `outputs/technology-ownership.md` · 2026-11-29T21:42:46.786556+00:00
+- ✅ `outputs/uspto-assignment-validation.md` · 2026-11-29T21:43:06.201126+00:00
+- ✅ `outputs/institutional-ownership.md` · 2026-11-29T21:44:13.120515+00:00
+- ✅ `outputs/management-radar.md` · 2026-11-29T21:41:07.260184+00:00
+- ✅ `dashboard/dist/data.json` · 2026-11-29T21:45:17.167550+00:00
 
 ## 数据完整性规则
 

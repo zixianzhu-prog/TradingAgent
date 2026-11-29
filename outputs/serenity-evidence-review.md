@@ -1,6 +1,6 @@
 # Serenity 自动证据审查
 
-审查方式：Claude review; no model API key; FinRobot disabled。每个门槛均关联支持材料、反证和缺口。引用匹配只是可追溯性检查，不保证推论正确。历史手工评分不作为已验证证据。
+审查方式：Codex subscription; refreshed evidence pending; no model API key; FinRobot disabled。每个门槛均关联支持材料、反证和缺口。引用匹配只是可追溯性检查，不保证推论正确。历史手工评分不作为已验证证据。
 
 ## ABCL · complete
 

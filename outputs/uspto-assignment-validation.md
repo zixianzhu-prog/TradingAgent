@@ -1,12 +1,12 @@
 # USPTO 专利受让独立核验
 
-> 待核验 14 家；已由官方记录核验 10 家；官方记录 61 条。
+> 待核验 14 家；已由官方记录核验 9 家；官方记录 59 条。
 
 > SEC 中的专利/许可说法只负责建立队列。只有 USPTO Assignment Center/Open Data Portal 的受让记录才能把独立核验改为通过。
 
 | 公司 | SEC 说法 | USPTO 状态 | 官方检索 |
 |---|---:|---|---|
-| ALEC · Alector, Inc. | 3 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
+| ALEC · Alector, Inc. | 3 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | ANTX · AN2 Therapeutics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | BDSX · BIODESIX INC | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | CBLL · CBLL | 1 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
@@ -40,8 +40,6 @@
 
 | 公司 | 申请号 | 发明名称 | 受让人 | 转让人 | 登记日 | 卷/帧 |
 |---|---|---|---|---|---|---|
-| ALEC | 19542026 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-05-19 | [074695/0213](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74695/213) |
-| ALEC | 63979679 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-02-13 | [073782/0694](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) |
 | ANTX | 63803388 | BORON HETEROCYCLE CONTAINING COMPOUNDS AS ENPP INHIBITORS, A | AN2 THERAPEUTICS, INC. | AUBREY, MARISSA CAROLINE; NIEMAN, JAMES A. | 2025-08-05 | [071941/0309](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71941/309) |
 | BDSX | 18730197 | SENSITIVE AND ACCURATE FEATURE VALUES FROM DEEP MALDI SPECTR | BIODESIX, INC. | KOC, MATTHEW; RODER, HEINRICH | 2024-07-19 | [068033/0359](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/68033/359) |
 | BDSX | 18171802 | PREDICTIVE TEST FOR PROGNOSIS OF MYELODYSPLASTIC SYNDROME PA | BIODESIX, INC. | RÖDER, HEINRICH; RÖDER, JOANNA; STEINGRIMSSON, ARNI | 2023-05-11 | [063617/0896](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/63617/896) |
@@ -73,8 +71,8 @@
 | ODTX | 63930579 | ANTI-INTERLEUKIN-33 (IL-33) ANTIGEN-BINDING PROTEINS AND USE | ODYSSEY THERAPEUTICS, INC. | ODYSSEY THERAPEUTICS GMBH | 2026-04-13 | [075391/0362](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75391/362) |
 | PRME | 63914011 | GENOME EDITING COMPOSITIONS AND METHODS FOR TREATMENT OF ALP | PRIME MEDICINE, INC. | HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA | 2026-02-27 | [073927/0780](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) |
 | PRME | 63914011 | GENOME EDITING COMPOSITIONS AND METHODS FOR TREATMENT OF ALP | PRIME MEDICINE, INC. | HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA | 2026-07-08 | [075204/0928](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) |
-| PRME | PCTUS2025052253 | BUILDING BLOCKS FOR GAINAC-BASED LIPIDS | PRIME MEDICINE, INC. | GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0722](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/722) |
 | PRME | PCTUS2025052273 | UNIVERSAL LNP COMPOSITIONS | PRIME MEDICINE, INC. | HATIT, MARINE; GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0643](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/643) |
+| PRME | PCTUS2025052253 | BUILDING BLOCKS FOR GAINAC-BASED LIPIDS | PRIME MEDICINE, INC. | GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0722](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/722) |
 | PRME | 19476304 | LIPID NANOPARTICLE (LNP) DELIVERY SYSTEMS AND FORMULATIONS | PRIME MEDICINE, INC. | HATIT, MARINE; GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0322](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/322) |
 | PRME | 19152740 | GENOME EDITING COMPOSITIONS AND METHODS FOR TREATMENT OF CYS | PRIME MEDICINE, INC. | XI, LINGHE; HARJANTO, DEWI | 2026-06-04 | [074850/0614](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74850/614) |
 | RXRX | 19571048 | GENERATING BINDING FREE ENERGY UTILIZING INTELLIGENT RESTRAI | RECURSION PHARMACEUTICALS, INC. | WU, ZHIYI; KOENIG, GERHAD; COSSINS, BENJAMIN PHILIP | 2026-03-18 | [074118/0256](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74118/256) |
