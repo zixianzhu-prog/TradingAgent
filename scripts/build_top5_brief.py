@@ -1400,13 +1400,14 @@ def conference_block(root: Path) -> str:
         f'<tr><td class="r">{esc(e.get("filed") or "")}</td><td><strong>{esc(e["ticker"])}</strong></td><td>{esc(e["conference"])}</td>'
         f'<td>{esc(kind.get(e["kind"], e["kind"]))}</td>'
         f'<td>{esc("; ".join(p["name"] for p in e.get("people", [])) or "—")}</td>'
-        f'<td><a href="{esc(e["url"])}" rel="noopener" target="_blank">8-K</a></td></tr>' for e in events[:20])
+        f'<td><a href="{esc(e["url"])}" rel="noopener" target="_blank">{"8-K" if e.get("source", "SEC 8-K") == "SEC 8-K" else "Newswire (unverified)"}</a></td></tr>'
+        for e in events[:20])
     s = data.get("summary", {})
     return ('<h3 class="bucket-h">Conference signals</h3>'
-            f'<p class="bucket-blurb">Meetings our companies announced in their own 8-K press releases in the last {data.get("lookbackDays", 90)} days: '
+            f'<p class="bucket-blurb">Medical and investor meetings of our companies in the last {data.get("lookbackDays", 90)} days: '
             f'{s.get("events", 0)} records from {s.get("companies", 0)} companies, {s.get("scientific", 0)} at scientific meetings. '
-            f'Key people named in the release: {s.get("peopleSignals", 0)}. Data presented at a scientific meeting is a stronger signal than an investor talk; '
-            "releases sent only to newswires are not covered.</p>"
+            f'From the companies\' own SEC filings: {s.get("fromSec", 0)}; from newswire headlines, not checked against a filing: {s.get("fromNewswire", 0)}. '
+            f'Key people named in a filing: {s.get("peopleSignals", 0)}. Data presented at a scientific meeting is a stronger signal than an investor talk.</p>'
             '<div class="table-wrap"><table><thead><tr><th>Filed</th><th>Ticker</th><th>Meeting</th><th>Kind</th><th>Key people</th><th>Source</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 

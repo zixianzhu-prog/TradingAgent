@@ -980,5 +980,6 @@
   "Investor meeting": "投资者会议",
   "Meeting": "会议",
   "Kind": "类型",
-  "Meetings our companies announced in their own {n}-K press releases in the last {n} days: {n} records from {n} companies, {n} at scientific meetings. Key people named in the release: {n}. Data presented at a scientific meeting is a stronger signal than an investor talk; releases sent only to newswires are not covered.": "我们覆盖的公司在自己提交的 {n}-K 新闻稿里宣布参加的会议（近 {n} 天）：共 {n} 条记录、{n} 家公司，其中 {n} 条是学术会议；新闻稿里点名到的核心人物 {n} 人次。在学术会议上报告数据比投资者会议上的演讲更有信号意义；只发新闻通稿的公告不在其中。"
+  "Newswire (unverified)": "新闻通稿（未核实）",
+  "Medical and investor meetings of our companies in the last {n} days: {n} records from {n} companies, {n} at scientific meetings. From the companies' own SEC filings: {n}; from newswire headlines, not checked against a filing: {n}. Key people named in a filing: {n}. Data presented at a scientific meeting is a stronger signal than an investor talk.": "近 {n} 天我们覆盖的公司参加的学术和投资者会议：共 {n} 条记录、{n} 家公司，其中 {n} 条是学术会议。来自公司自己的 SEC 文件 {n} 条；来自新闻通稿标题、未经文件核实 {n} 条。SEC 文件里点名到的核心人物 {n} 人次。在学术会议上报告数据比投资者会议上的演讲更有信号意义。"
 }

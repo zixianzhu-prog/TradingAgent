@@ -9,6 +9,10 @@ search finds them without scraping conference sites. For each hit from a covered
 * each key person (state/key-people.json) whose first and last name appear in the release, with the sentence that names
   them: a person-level conference signal.
 
+Many companies send meeting announcements only to newswires. Those are added from Google News headlines that contain the
+full name of a covered company, marked "newswire, not SEC-verified", and skipped when an 8-K already records the same
+company and meeting.
+
 No model is used. A presentation is visibility, not evidence of value; data at a scientific meeting is the stronger signal.
 
     SEC_USER_AGENT="Name email" python3 scripts/conference_signals.py
@@ -46,6 +50,18 @@ CONFERENCES = {
     "Radiological Society of North America": ("RSNA Annual Meeting", "scientific"),
     "BIO International Convention": ("BIO International Convention", "investor"),
 }
+# Headlines use short names ("ASH", "SABCS 2026"); each meeting is recognised by its full name or its usual abbreviation.
+HEADLINE = {
+    "J.P. Morgan Healthcare Conference": re.compile(r"J\.?\s?P\.?\s?Morgan Healthcare|\bJPM\s?(?:20)?2\d\b", re.I),
+    "ASH Annual Meeting": re.compile(r"\bASH\b|American Society of Hematology"),
+    "ASCO Annual Meeting": re.compile(r"\bASCO\b|American Society of Clinical Oncology"),
+    "AACR Annual Meeting": re.compile(r"\bAACR\b"),
+    "ESMO Congress": re.compile(r"\bESMO\b"),
+    "San Antonio Breast Cancer Symposium": re.compile(r"\bSABCS\b|San Antonio Breast Cancer", re.I),
+    "RSNA Annual Meeting": re.compile(r"\bRSNA\b|Radiological Society of North America"),
+    "BIO International Convention": re.compile(r"BIO International Convention", re.I),
+}
+NEWS_QUERIES = [*CONFERENCES, "ASH 2026", "SABCS 2026", "RSNA 2026", "ESMO 2026", "JPM 2027"]
 PRESENT = re.compile(r"\b(?:present|presents|presented|presentation|poster|oral|abstract|fireside chat|keynote|participate)\b", re.I)
 
 
@@ -54,6 +70,77 @@ def load(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return default
+
+
+SUFFIX = re.compile(r",?\s+(?:Inc|Incorporated|Corp|Corporation|Co|Ltd|Limited|plc|N\.V|S\.A|SA|AG|Holdings?|Group)\.?$", re.I)
+
+
+def company_names() -> dict[str, str]:
+    """Ticker -> full company name without the legal suffix, for headline matching."""
+    names = {}
+    flt = load(FILTER, {}).get("companies", {})
+    for t, c in (flt.items() if isinstance(flt, dict) else []):
+        if c.get("company"):
+            names[t] = c["company"]
+    for t, c in load(KEY_PEOPLE, {}).get("companies", {}).items():
+        names.setdefault(t, c.get("company") or "")
+    for r in load(SMALL, {}).get("companies", []):
+        if r.get("ticker") and r.get("company"):
+            names.setdefault(r["ticker"], r["company"])
+    out = {}
+    for t, n in names.items():
+        short = n
+        for _ in range(2):
+            short = SUFFIX.sub("", short.strip()).strip()
+        if len(short) >= 6 and " " in short or len(short) >= 8:   # one short word ("Generate") matches too much
+            out[t] = short
+    return out
+
+
+def news_feed(phrase: str) -> list[dict]:
+    import sys
+    sys.path.insert(0, str(ROOT / "trend-agent/src"))
+    from trend_agent.feeds import fetch_feed  # noqa: E402
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+        {"q": f'"{phrase}" when:{LOOKBACK}d', "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    try:
+        return [a.as_dict() for a in fetch_feed(url, "Google News", 100)]
+    except Exception:   # one failed search must not stop the rest
+        return []
+
+
+def published_day(raw: str | None) -> str | None:
+    from email.utils import parsedate_to_datetime
+    try:
+        return parsedate_to_datetime(raw).date().isoformat()
+    except (TypeError, ValueError):
+        return (raw or "")[:10] if re.match(r"\d{4}-\d{2}-\d{2}", raw or "") else None
+
+
+def newswire_events(names: dict[str, str], have: set[tuple], feed=news_feed) -> list[dict]:
+    out, seen = [], set()
+    patterns = {t: re.compile(rf"\b{re.escape(n)}\b", re.I) for t, n in names.items()}
+    kinds = {name: kind for name, kind in CONFERENCES.values()}
+    articles = {}
+    for query in NEWS_QUERIES:
+        for a in feed(query):
+            articles.setdefault(a.get("url") or a.get("title"), a)
+    for a in articles.values():
+        title = a.get("title") or ""
+        head, _, outlet = title.rpartition(" - ")
+        head = head or title
+        for conference, kind in kinds.items():
+            if not HEADLINE[conference].search(head):
+                continue
+            for t, pat in patterns.items():
+                if (t, conference) in have or (t, conference) in seen or not pat.search(head):
+                    continue
+                seen.add((t, conference))
+                out.append({"ticker": t, "company": names[t], "conference": conference, "kind": kind,
+                            "filed": published_day(a.get("published_at")), "url": a.get("url"), "quote": head.strip(),
+                            "presentation": bool(PRESENT.search(head)), "people": [],
+                            "source": f"newswire ({outlet.strip() or 'Google News'}), not SEC-verified"})
+    return out
 
 
 def covered() -> dict[str, list[dict]]:
@@ -111,7 +198,7 @@ def match_people(text: str, people: list[dict]) -> list[dict]:
     return out
 
 
-def build(today: date, agent: str, fetch=mapper.http_json, text_of=lambda url: pcr.filing_text(url, True)) -> dict:
+def build(today: date, agent: str, fetch=mapper.http_json, text_of=lambda url: pcr.filing_text(url, True), feed=news_feed) -> dict:
     universe = covered()
     start = today - timedelta(days=LOOKBACK)
     events: dict[tuple, dict] = {}
@@ -133,27 +220,32 @@ def build(today: date, agent: str, fetch=mapper.http_json, text_of=lambda url: p
             if not quote:
                 continue
             events[key] = {"ticker": ticker, "company": who.get("name"), "conference": conference, "kind": kind,
-                           "filed": src.get("file_date"), "url": url, "quote": quote,
+                           "filed": src.get("file_date"), "url": url, "quote": quote, "source": "SEC 8-K",
                            "presentation": bool(PRESENT.search(quote)), "people": match_people(text, universe[ticker])}
-    rows = sorted(events.values(), key=lambda r: (r["filed"] or "", r["ticker"]), reverse=True)
+    sec_rows = list(events.values())
+    news_rows = newswire_events(company_names(), {(r["ticker"], r["conference"]) for r in sec_rows}, feed)
+    rows = sorted(sec_rows + news_rows, key=lambda r: (r["filed"] or "", r["ticker"]), reverse=True)
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "lookbackDays": LOOKBACK,
             "method": __doc__.split("\n\n")[1].strip(), "events": rows,
             "summary": {"events": len(rows), "companies": len({r["ticker"] for r in rows}),
                         "scientific": sum(r["kind"] == "scientific" for r in rows),
                         "investor": sum(r["kind"] == "investor" for r in rows),
-                        "peopleSignals": sum(len(r["people"]) for r in rows)}}
+                        "peopleSignals": sum(len(r["people"]) for r in rows),
+                        "fromSec": len(sec_rows), "fromNewswire": len(news_rows)}}
 
 
 def render(payload: dict) -> str:
     s = payload["summary"]
     lines = ["# 行业会议信号（公司 8-K 新闻稿）", "", f"生成：{payload['generatedAt']}；近 {payload['lookbackDays']} 天。", "",
              f"{s['companies']} 家公司、{s['events']} 条会议记录（学术会议 {s['scientific']}，投资者会议 {s['investor']}）；"
-             f"其中点名到核心人物 {s['peopleSignals']} 人次。会议露面只是曝光，学术会议上报告数据才是更强的信号。", "",
-             "| 日期 | 公司 | 会议 | 类型 | 核心人物 | 原文 |", "|---|---|---|---|---|---|"]
+             f"其中点名到核心人物 {s['peopleSignals']} 人次。来自 SEC 8-K {s.get('fromSec', 0)} 条，来自新闻通稿 {s.get('fromNewswire', 0)} 条（未经 SEC 文件核实）。"
+             "会议露面只是曝光，学术会议上报告数据才是更强的信号。", "",
+             "| 日期 | 公司 | 会议 | 类型 | 核心人物 | 来源 | 原文 |", "|---|---|---|---|---|---|---|"]
     for r in payload["events"]:
         who = "；".join(f"{p['name']}（{p.get('title') or ''}）" for p in r["people"]) or "—"
         kind = "学术" if r["kind"] == "scientific" else "投资者"
-        lines.append(f"| {r['filed']} | {r['ticker']} | {r['conference']} | {kind} | {who} | [{r['quote'][:120].replace('|', '/')}]({r['url']}) |")
+        src = "8-K" if r.get("source", "SEC 8-K") == "SEC 8-K" else "新闻通稿（未核实）"
+        lines.append(f"| {r['filed']} | {r['ticker']} | {r['conference']} | {kind} | {who} | {src} | [{r['quote'][:120].replace('|', '/')}]({r['url']}) |")
     return "\n".join(lines) + "\n"
 
 
