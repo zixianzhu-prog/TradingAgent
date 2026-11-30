@@ -94,7 +94,7 @@
 | SOPH | 直接精准医疗数据平台 | 75.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | $7.72 / 2026-11-13 | 7.0x / full-year guidance | 亏损，不适用 | 待核验/不适用 | 优先深挖 |
 | GH | scaled precision-oncology challenger | 74.0 | 38/100 | 64/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:unknown；纯业务暴露:partial；多节点控制:unknown；反方论点:partial；治理:partial | $150.01 / 2026-11-13 | 14.9x / full-year guidance | 亏损，不适用 | 待核验/不适用 | 观察 |
 | ABCL | secondary watchlist | 69.0 | 53/100 | 81/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；反方论点:partial | $11.23 / 2026-11-13 | 不适用 / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 观察 |
-| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 72/100 | 产业链:partial；客户依赖:stale；财报:stale；瓶颈:partial；纯业务暴露:unknown；多节点控制:partial；反方论点:stale；治理:stale | $160.20 / 2026-11-13 | 10.1x / latest quarter annualized (not TTM) | 待核验 | 2.5% | 事件重验证 |
+| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 80/100 | 产业链:partial；客户依赖:stale；财报:stale；瓶颈:unknown；多节点控制:partial；反方论点:stale；治理:stale | $160.20 / 2026-11-13 | 10.1x / latest quarter annualized (not TTM) | 待核验 | 2.5% | 事件重验证 |
 
 **当前没有任何公司达到正式‘推荐/投资通过’。** 这是因为至少一项硬门槛、证据质量、估值或事件重验证尚未完成。
 
@@ -258,7 +258,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 
 ### NVDA — NVIDIA
 
-- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 72/100，有据分 39/100。
+- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 80/100，有据分 45/100。
 - **长期逻辑：** NVIDIA supplies accelerated compute and software used in imaging and digital biology, but healthcare is not separately disclosed and cannot be valued as a pure AI-medicine business.
 - **为什么现在关注：** Q2 FY2027 revenue reached $96.2 billion and Data Center revenue $89.0 billion; the scale validates infrastructure demand but not healthcare-specific economics.
 - **Serenity作用：** An enabling platform rather than the narrow downstream medical chokepoint Serenity normally seeks. It is a benchmark and infrastructure exposure, not a like-for-like pure-play candidate.

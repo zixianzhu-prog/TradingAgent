@@ -1,8 +1,8 @@
 # 论文作者 → 专利发明人 → 公司（USPTO）
 
-生成：2026-11-24T18:33:40+00:00
+生成：2026-11-30T19:16:21+00:00
 
-检索 77 人；22 人是本公司专利的发明人；1 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
+检索 133 人；42 人是本公司专利的发明人；1 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
 
 > 只有申请人是公司本身或 10-K 披露的授权方时才算同一人；其他同名记录只计数，不作为证据。
 
@@ -25,6 +25,15 @@
 |---|---|---:|---:|---:|---|
 | Philippe Constantin Wiesel | scientist | 0 | 0 | 2 |  |
 
+## AKBA · Akebia Therapeutics, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Steven Keith Burke | paper author、scientist | 19 | 0 | 31 | 18991047 Akebia Therapeutics, Inc.：METHODS FOR TREATING VIRAL INFECTIONS, ORGAN INJUR；18279680 Akebia Therapeutics, Inc.：MODULATION OF DRUG-DRUG INTERACTIONS OF VADADUSTAT |
+| Wenli Luo | paper author | 0 | 0 | 1 |  |
+| Zhihui Yang | paper author | 0 | 0 | 50 |  |
+
 ## ALEC · Alector, Inc.
 
 
@@ -39,12 +48,42 @@
 |---|---|---:|---:|---:|---|
 | Birju Patel | paper author | 0 | 0 | 8 |  |
 
+## AVBP · ArriVent BioPharma, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Stuart Lutzker | scientist | 0 | 0 | 12 |  |
+
 ## AVXL · ANAVEX LIFE SCIENCES CORP.
 
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
 | Kun Lin Jin | paper author | 0 | 0 | 26 |  |
+
+## BDTX · Black Diamond Therapeutics, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Elizabeth Buck | scientist | 34 | 0 | 13 | 19744145 Black Diamond Therapeutics, Inc.：METHOD OF TREATING CANCERS WITH ALKYNE SUBSTITUTED；PCTUS2025047390 BLACK DIAMOND THERAPEUTICS, INC.：METHOD OF TREATING CANCERS WITH ALKYNE SUBSTITUTED |
+| Sergey Yurasov | scientist | 14 | 0 | 4 | 19510745 Black Diamond Therapeutics, Inc.：METHOD OF TREATING CANCERS WITH ALKYNE SUBSTITUTED；PCTUS2025047390 BLACK DIAMOND THERAPEUTICS, INC.：METHOD OF TREATING CANCERS WITH ALKYNE SUBSTITUTED |
+
+## BIOA · BioAge Labs, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Paul D Rubin | scientist | 1 | 0 | 21 | PCTUS2022023732 BIOAGE LABS, INC.：APELIN RECEPTOR MODULATORS FOR TREATING AGE-RELATE |
+
+## CBIO · CRESCENT BIOPHARMA, INC.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Ellie Eunkyung Im | scientist | 0 | 0 | 11 |  |
+| Jan Pinkas | scientist | 0 | 0 | 20 |  |
 
 ## CGEM · Cullinan Therapeutics, Inc.
 
@@ -54,6 +93,54 @@
 |---|---|---:|---:|---:|---|
 | Jennifer Michaelson | scientist | 13 | 0 | 29 | PCTUS2026022602 CULLINAN THERAPEUTICS, INC.：MICA/B TARGETED T-CELL ENGAGERS；19472320 CULLINAN THERAPEUTICS, INC.：METHODS OF USE OF MULTI-SPECIFIC BINDING PROTEINS |
 | Jeffrey Alan Jones | scientist | 0 | 0 | 50 |  |
+
+## CRBP · Corbus Pharmaceuticals Holdings, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Andrew F. Kolodziej | paper author | 9 | 0 | 41 | 19629313 Corbus Pharmaceuticals, Inc.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI；PCTUS2026020881 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI |
+| Yuval Cohen | paper author | 2 | 0 | 48 | 15924510 Teva Pharmaceuticals International GmbH：SALTS AND SOLID STATE FORMS OF VORTIOXETINE；PCTUS2015045070 TEVA PHARMACEUTICALS USA, INC.：SOLID STATE FORMS OF IBRUTINIB |
+| Barbara White | paper author | 1 | 0 | 25 | PCTUS2020043198 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR ATTENUATING SIDE EFFE |
+| Dominic Smethurst | scientist | 0 | 0 | 1 |  |
+
+## CYDY · CytoDyn Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Jacob Paul Lalezari | paper author | 4 | 0 | 0 | PCTUS2026019604 CYTODYN, INC.：COMPOSITIONS AND METHODS OF TREATING CCR5 POSITIVE；63886600 CytoDyn, Inc.：COMPOSITIONS AND METHODS OF TREATING CCR5 POSITIVE |
+
+## DCTH · DELCATH SYSTEMS, INC.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Vojo Vukovic | scientist | 0 | 0 | 46 |  |
+
+## DTIL · PRECISION BIOSCIENCES INC
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Cassandra Louise Gorsuch | scientist | 16 | 0 | 0 | 18987515 Precision BioSciences, Inc.：GENETICALLY-MODIFIED CELLS COMPRISING A MODIFIED T；18702749 Precision BioSciences, Inc.：GENE EDITING METHODS FOR TREATING ALPHA-1 ANTITRYP |
+| Alan Francis List | paper author | 0 | 0 | 48 |  |
+
+## ELOX · Eloxx Pharmaceuticals, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Ali Hariri | paper author | 1 | 0 | 10 | 17629166 Lexicon Pharmaceuticals, Inc.：USE OF SOTAGLIFLOZIN FOR THE TREATMENT OF PATIENTS |
+| Daniel K. Crawford | paper author | 0 | 0 | 47 |  |
+| Sumit Aggarwal | paper author | 0 | 0 | 4 |  |
+
+## EQ · Equillium, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Stephen Connelly | scientist | 9 | 0 | 4 | 18739089 Equillium, Inc.：COMPOSITIONS AND METHODS FOR TREATING SEVERE ASTHM；18265121 Equillium, Inc.：METHODS OF SELECTIVELY TARGETING CD6 HIGH CELLS AN |
 
 ## FATE · FATE THERAPEUTICS INC
 
@@ -89,6 +176,14 @@
 | Sharon Townson | scientist | 4 | 0 | 4 | 18709914 Monte Rosa Therapeutics AG：DEGRON AND NEOSUBSTRATE IDENTIFICATION；PCTUS2022050242 MONTE ROSA THERAPEUTICS, INC.：DEGRON AND NEOSUBSTRATE IDENTIFICATION |
 | Filip Janku | scientist | 1 | 0 | 12 | 19528073 Monte Rosa Therapeutics AG：GSPT1 MOLECULAR GLUE DEGRADER MRT-2359 FOR USE IN  |
 
+## HURA · TuHURA Biosciences, Inc./NV
+
+10-K 授权方：University of South Florida；West Virginia University Research Corporation
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Dennis Brown | paper author | 0 | 0 | 50 |  |
+
 ## HYPR · Hyperfine, Inc.
 
 
@@ -119,14 +214,50 @@
 |---|---|---:|---:|---:|---|
 | Myriam Curet | scientist | 2 | 0 | 1 | 14115092 Intuitive Surgical Operations, Inc.：METHOD AND SYSTEM FOR ANALYZING A TASK TRAJECTORY；PCTUS2012036822 INTUITIVE SURGICAL OPERATIONS, INC.：METHOD AND SYSTEM FOR ANALYZING A TASK TRAJECTORY |
 
+## JANX · Janux Therapeutics, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Thomas Diraimondo | scientist | 3 | 0 | 7 | 17263735 JANUX THERAPEUTICS, INC.：INHIBITORY T CELL RECEPTOR PEPTIDES AND DISCOVERY ；PCTUS2019044552 JANUX THERAPEUTICS, INC.：INHIBITORY T CELL RECEPTOR PEPTIDES AND DISCOVERY  |
+| William Go | scientist | 0 | 0 | 15 |  |
+| Zachariah Mciver | scientist | 0 | 0 | 1 |  |
+
+## KROS · Keros Therapeutics, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Jennifer L. Lachey | paper author | 50 | 0 | 0 | 19415215 Keros Therapeutics, Inc.：ACTIVIN RECEPTOR TYPE II CHIMERAS AND METHODS OF U；19390938 Keros Therapeutics, Inc.：METHODS OF USING ACTIVIN RECEPTOR TYPE II VARIANTS |
+| Lorena Raquel Lerner | scientist | 8 | 0 | 42 | 19704732 Mythic Therapeutics, Inc.：ANTI-DLL3 ANTIBODIES AND METHODS OF USE；PCTUS2026027264 KEROS THERAPEUTICS, INC.：METHODS OF USING ACTIVIN RECEPTOR TYPE II VARIANTS |
+| Christopher Rovaldi | paper author | 0 | 0 | 7 |  |
+
+## MGNX · MACROGENICS INC
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Ezio Bonvini | scientist | 48 | 0 | 2 | 19445391 MACROGENICS, INC.：PD-1-BINDING MOLECULES AND METHODS OF USE THEREOF；19320320 MACROGENICS, INC.：CD137 BINDING MOLECULES AND USES THEREOF |
+| Thomas Son | paper author | 7 | 0 | 0 | 18151146 MacroGenics, Inc.：B7-H3 DIRECTED ANTIBODY DRUG CONJUGATES；17124972 MacroGenics, Inc.：B7-H3 DIRECTED ANTIBODY DRUG CONJUGATES |
+| Juniper A. Scribner | paper author | 4 | 0 | 0 | PCTUS2017027317 MACROGENICS, INC.：NOVEL B7-H3 BINDING MOLECULES, ANTIBODY DRUG CONJU；62432314 MacroGenics, Inc.：Anti-B7-H3 Antibody Drug Conjugates, and Uses Ther |
+| Jennifer G. Brown | paper author | 0 | 0 | 15 |  |
+
 ## NTRA · Natera
 
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Matthew Rabinowitz | founder、founder (10-K) | 34 | 0 | 16 | 19708124 Natera, Inc.：METHODS FOR SIMULTANEOUS AMPLIFICATION OF TARGET L；PCTUS2026023669 NATERA, INC.：NEURAL NETWORK-BASED NEOANTIGEN SELECTION |
+| Matthew Rabinowitz | founder、founder (10-K) | 34 | 0 | 16 | 19708124 Natera, Inc.：METHODS FOR SIMULTANEOUS AMPLIFICATION OF TARGET L；19672344 Natera, Inc.：METHODS FOR ENRICHING AND SEQUENCING NUCLEIC ACIDS |
 | Shruti Sharma | paper author | 3 | 0 | 42 | 17725341 Natera, Inc.：METHODS FOR DETERMINING VELOCITY OF TUMOR GROWTH；PCTUS2022025356 NATERA, INC.：METHODS FOR DETERMINING VELOCITY OF TUMOR GROWTH |
 | Jonathan Sheena | founder、founder (10-K) | 0 | 0 | 11 |  |
+
+## OCGN · Ocugen, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Farokh Dotiwala | paper author | 0 | 0 | 2 |  |
+| Pushpendra Singh | paper author | 0 | 0 | 33 |  |
 
 ## ODTX · Odyssey Therapeutics, Inc.
 
@@ -189,6 +320,15 @@
 | Zhenyu Xu | scientist | 28 | 0 | 22 | 19629843 Sophia Genetics S.A.：METHODS FOR DETECTING AND CHARACTERIZING MICROSATE；19545068 SOPHIA GENETICS S.A.：APPARATUS, SYSTEMS, AND METHODS FOR DETECTING INTR |
 | Philippe Menu | scientist | 0 | 0 | 2 |  |
 
+## STRO · SUTRO BIOPHARMA, INC.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Miao Wen | paper author | 24 | 0 | 12 | PCTUS2026027033 SUTRO BIOPHARMA, INC.：ANTI-AVB6 ANTIBODY CONJUGATES, COMPOSITIONS COMPRI；PCTUS2026013131 SUTRO BIOPHARMA, INC.：ANTI-B7-H3 ANTIBODIES, COMPOSITIONS COMPRISING ANT |
+| Abigail Yu | paper author | 17 | 0 | 7 | 19005430 Sturo Biopharma, Inc.：ANTI-ROR1 ANTIBODY CONJUGATES, COMPOSITIONS COMPRI；18971438 Sutro Biopharma, Inc.：ANTI-ROR1 ANTIBODY CONJUGATES, COMPOSITIONS COMPRI |
+| Hans-Peter Gerber | scientist | 0 | 0 | 50 |  |
+
 ## TECX · Tectonic Therapeutic, Inc.
 
 10-K 授权方：President and Fellows of Harvard College
@@ -203,7 +343,7 @@
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Eric P Lefkofsky | founder、founder (10-K) | 30 | 0 | 5 | 19432050 TEMPUS AI, INC.：MOBILE SUPPLEMENTATION, EXTRACTION, AND ANALYSIS O；19362140 Tempus AI, Inc.：DATA BASED CANCER RESEARCH AND TREATMENT SYSTEMS A |
+| Eric P Lefkofsky | founder、founder (10-K) | 30 | 0 | 5 | 19432050 TEMPUS AI, INC.：MOBILE SUPPLEMENTATION, EXTRACTION, AND ANALYSIS O；19362133 Tempus AI, Inc.：DATA BASED CANCER RESEARCH AND TREATMENT SYSTEMS A |
 | Lijun Cheng | paper author | 0 | 0 | 3 |  |
 | Mary Flaherty | paper author | 0 | 0 | 7 |  |
 
@@ -215,4 +355,14 @@
 |---|---|---:|---:|---:|---|
 | Iain Stuart | scientist | 0 | 0 | 50 |  |
 | Steven Ryder | scientist | 0 | 0 | 5 |  |
+
+## ZNTL · Zentalis Pharmaceuticals, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Ingmar Bruns | scientist | 2 | 0 | 13 | 17755482 Pieris Pharmaceuticals GmbH：HER2/4-1BB BISPECIFIC FUSION PROTEINS FOR THE TREA；17271149 Pieris Pharmaceuticals GmbH：COMBINATION THERAPIES COMPRISING CD137/HER2 BISPEC |
+| Daehwan Kim | paper author | 0 | 0 | 50 |  |
+| Heekyung Chung | paper author | 0 | 0 | 12 |  |
+| Wen Liu | paper author | 0 | 0 | 50 |  |
 

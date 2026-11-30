@@ -1,6 +1,6 @@
 # 生物科技公开观点与专业资金对标
 
-> 生成：2026-11-29T21:44:18+00:00。公开观点 0 条；可计分观察 0 条；13D/13G 32 条；13F 季度持仓变化 40 条。
+> 生成：2026-11-30T20:04:09+00:00。公开观点 0 条；可计分观察 0 条；13D/13G 32 条；13F 季度持仓变化 53 条。
 
 > 观点只在系统首次发现后向前计分；旧文章不会从原发布日期回填收益。基金持仓是背景信息，不是买入建议，也不等于公司获得融资。
 
@@ -68,6 +68,7 @@
 
 | 季度末 | 基金 | 股票 | 变化 | 股数 | 上季股数 | 市值 | 来源 |
 |---|---|---|---|---:|---:|---:|---|
+| 2026-09-30 | RTW Investments | OCGN | 持有 | 6,666,666 | 6,666,666 | $6.9M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
 | 2026-09-30 | RTW Investments | NTRA | 减仓 | 600,000 | 1,000,000 | $248.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
 | 2026-09-30 | RTW Investments | IMTX | 持有 | 13,521,551 | 12,946,176 | $118.7M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
 | 2026-09-30 | RTW Investments | HTFL | 减仓 | 250,000 | 295,000 | $12.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
@@ -75,13 +76,22 @@
 | 2026-09-30 | RTW Investments | GH | 持有 | 1,481,033 | 1,481,033 | $264.2M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
 | 2026-09-30 | RTW Investments | FRNM | 新建仓 | 742,500 | 0 | $11.7M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
 | 2026-09-30 | RTW Investments | CGEM | 持有 | 2,364,347 | 2,364,347 | $36.3M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
+| 2026-09-30 | RTW Investments | CBIO | 持有 | 372,856 | 372,856 | $5.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1493215/000149321526000214/) |
+| 2026-09-30 | RA Capital | STRO | 新建仓 | 210,934 | 0 | $3.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | SGMT | 新建仓 | 1,800,000 | 0 | $17.8M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | PALI | 持有 | 7,124,116 | 7,124,116 | $9.6M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
+| 2026-09-30 | RA Capital | MGNX | 持有 | 1,864,176 | 1,864,176 | $7.2M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
+| 2026-09-30 | RA Capital | JANX | 持有 | 11,189,693 | 11,189,693 | $193.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | FRNM | 新建仓 | 15,367,270 | 0 | $242.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
+| 2026-09-30 | RA Capital | EQ | 减仓 | 2,317,741 | 3,096,336 | $3.8M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
+| 2026-09-30 | RA Capital | CRBP | 新建仓 | 1,914,788 | 0 | $13.1M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
+| 2026-09-30 | RA Capital | BIOA | 清仓 | 0 | 1,671,648 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | Perceptive Advisors | YARW | 新建仓 | 813,098 | 0 | $18.3M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
+| 2026-09-30 | Perceptive Advisors | STRO | 减仓 | 970,846 | 1,304,846 | $15.6M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | SGMT | 新建仓 | 67,674 | 0 | $0.7M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | PALI | 持有 | 8,425,065 | 8,425,065 | $11.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | OMDA | 清仓 | 0 | 786,330 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
+| 2026-09-30 | Perceptive Advisors | NVCT | 减仓 | 240,000 | 1,000,000 | $5.1M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | NTRA | 清仓 | 0 | 34,689 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | NAUT | 持有 | 11,564,744 | 11,634,211 | $16.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | ISRG | 清仓 | 0 | 51,884 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
@@ -92,6 +102,7 @@
 | 2026-09-30 | Perceptive Advisors | FRNM | 新建仓 | 12,606,053 | 0 | $198.5M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | CGEM | 清仓 | 0 | 426,478 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | CBLL | 新建仓 | 98,779 | 0 | $2.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
+| 2026-09-30 | Perceptive Advisors | CBIO | 加仓 | 706,942 | 206,942 | $10.3M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | BDSX | 清仓 | 0 | 108,694 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | AGMB | 持有 | 600,000 | 600,000 | $6.7M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | ADPT | 减仓 | 412,325 | 1,217,325 | $11.9M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
@@ -99,6 +110,8 @@
 | 2026-09-30 | Cormorant Asset Management | IRD | 新建仓 | 5,500,000 | 0 | $26.6M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
 | 2026-09-30 | Cormorant Asset Management | IBIO | 持有 | 3,570,000 | 3,570,000 | $4.2M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
 | 2026-09-30 | Cormorant Asset Management | FRNM | 新建仓 | 1,431,032 | 0 | $22.5M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
+| 2026-09-30 | Cormorant Asset Management | CRBP | 持有 | 2,344,971 | 2,344,971 | $16.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
+| 2026-09-30 | Cormorant Asset Management | BIOA | 持有 | 2,240,605 | 2,390,605 | $15.9M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
 | 2026-09-30 | Cormorant Asset Management | AGMB | 持有 | 2,465,348 | 2,465,348 | $27.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1583977/000158397726000011/) |
 | 2026-09-30 | Baker Brothers | TECX | 持有 | 607,788 | 607,788 | $14.2M | [SEC](https://www.sec.gov/Archives/edgar/data/1263508/000110465926128308/) |
 | 2026-09-30 | Baker Brothers | SGMT | 清仓 | 0 | 952,996 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1263508/000110465926128308/) |

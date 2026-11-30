@@ -22,7 +22,7 @@
 | GENB · Generate Biomedicines, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $17M a year; pharma deal or IND | 69 |
 | PRCT · PROCEPT BioRobotics Corp | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $308M a year | 5 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, PALI, TECX, SGMT, MDT, PHG, YARW, ALEC, RNA
+通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, AVXL, RNA
 
 ## 未通过
 
@@ -34,7 +34,6 @@
 | AGPU · Axe Compute Inc. | AI is core (other) |
 | AIAI · AIAI Holdings Corp | AI is core (other) |
 | ATRC · AtriCure, Inc. | AI is marketing (none) |
-| AVXL · ANAVEX LIFE SCIENCES CORP. | price $0.89, delisting risk |
 | BDSX · BIODESIX INC | AI is feature (clinical_workflow) |
 | CCLD · CareCloud, Inc. | AI is feature (clinical_workflow) |
 | CERT · Certara | AI is feature (research_development) |
@@ -45,7 +44,7 @@
 | HIMS · Hims & Hers Health, Inc. | AI is feature (clinical_workflow) |
 | HURA · TuHURA Biosciences, Inc./NV | cash for 1 months |
 | HYPR · Hyperfine, Inc. | price $0.57, delisting risk |
-| IBIO · iBio, Inc. | price $0.97, delisting risk |
+| IBIO · iBio, Inc. | price $0.88, delisting risk |
 | IMTX · Immatics N.V. | AI is feature (research_development) |
 | IQV · IQVIA HOLDINGS INC. | AI is feature (research_development) |
 | KALA · KALA BIO, Inc. | AI is core (other) |
@@ -54,6 +53,7 @@
 | NVDA · NVIDIA | AI is core (other) |
 | OM · Outset Medical, Inc. | AI is feature (research_development) |
 | OMDA · Omada Health, Inc. | AI is feature (clinical_workflow) |
+| PALI · PALISADE BIO, INC. | price $0.98, delisting risk |
 | PRME · Prime Medicine, Inc. | cash for 5 months |
 | RYTM · RYTM | AI is marketing (none) |
 | SDGR · Schrodinger, Inc. | AI is feature (research_development) |

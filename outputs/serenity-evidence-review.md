@@ -1,6 +1,6 @@
 # Serenity 自动证据审查
 
-审查方式：Codex subscription; refreshed evidence pending; no model API key; FinRobot disabled。每个门槛均关联支持材料、反证和缺口。引用匹配只是可追溯性检查，不保证推论正确。历史手工评分不作为已验证证据。
+审查方式：Claude review; no model API key; FinRobot disabled。每个门槛均关联支持材料、反证和缺口。引用匹配只是可追溯性检查，不保证推论正确。历史手工评分不作为已验证证据。
 
 ## ABCL · complete
 
@@ -4217,99 +4217,96 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-codex-708485bfe0ee2d0007ac.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-e61eb60a0e5d84134cd2.json`
 
 ### supply_chain_map: partial
 
-原始材料已把上游晶圆、封装与基板供应商，Vera Rubin 平台，以及下游云客户连成具体链条；但这证明的是总体 AI 基础设施链，不是医疗专属链。
+证据列出了部分下游客户（超大规模云商）和部分上游制造合作伙伴（Amkor、IBIDEN等），但缺乏从原材料→晶圆→封装→系统的完整链条描述，仅有产品与客户层面的关系，无基板、晶圆代工节点的具体份额或数量数据。
 
-- 支持 [ev_31f917bd900135e4](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout) (primary-feed): NVIDIA Vera Rubin NVL72 and Vera CPUs began volume shipments in the third quarter, leveraging TSMC’s 5nm, 3nm and CoWoS advanced packaging technologies.
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
-- 缺口：医疗与生命科学客户在该链条中的收入和工作负载占比
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：关键客户转向其他加速器且 NVIDIA 平台部署量持续下降
-- 证伪条件：先进封装或基板扩产未形成可交付产能
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
+- 缺口：晶圆代工节点（TSMC等）的具体依赖比例
+- 缺口：封装/基板供应商的集中度数据
+- 缺口：上游原材料（HBM、CoWoS等）的供应约束证据
+- 证伪条件：若出现具名供应商拒绝或无法供应的证据，则上游节点成瓶颈
+- 证伪条件：若有文件证明制造合作伙伴产能不足影响出货
 
-### chokepoint_evidence: partial
+### chokepoint_evidence: unknown
 
-CUDA 的开发者规模和全栈生态支持潜在切换成本，但材料主要来自公司自身，尚缺独立份额、迁移成本及可替代性能数据。
+CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗示性能护城河，但证据中无GPU市场份额数据，也无替代路径（AMD MI系列、自研XPU）的替代周期量化，仅凭AI相关性不足以判断卡脖子。
 
-- 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): Today, more than 11 million developers build on CUDA across the computing stack.
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA swept every MLPerf Training and Endpoints benchmark, and Vera Rubin NVL72 demonstrated leading inference performance
-- 缺口：独立验证的份额与客户迁移成本
-- 缺口：医疗工作负载的替代性证据
-- 证伪条件：客户可在成本和性能接近时快速迁移到替代平台
-- 证伪条件：CUDA 生产工作负载连续下降
-
-### customer_dependency: partial
-
-材料披露了云厂商在运行机架和 Meta 扩展部署计划，说明存在真实采用；但缺少收入集中度、续约、采购承诺及医疗客户依赖数据。
-
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Meta planning expanded deployment of Vera Rubin, Vera CPUs, NVIDIA Spectrum-X™ networking and NVIDIA BlueField ® -4
-- 缺口：客户收入集中度与续约数据
-- 缺口：医疗客户生产使用证据
-- 证伪条件：主要云客户削减采购并转向自研芯片
-- 证伪条件：已宣布部署未转化为持续使用或收入
-
-### pure_play: unknown
-
-披露收入主要来自通用数据中心与边缘计算，业务还覆盖游戏、汽车、机器人和电信；没有单独披露 AI 医疗收入，因此不是纯 AI 医疗标的。
-
-- 反证 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
-- 缺口：医疗与生命科学收入及利润贡献的分部披露
+- 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
+- 缺口：NVIDIA在AI训练/推理GPU市场的具体份额数字
+- 缺口：客户从NVIDIA迁移至替代芯片所需时间的量化数据
+- 缺口：CUDA替代方案（ROCm、OpenXLA等）采用率数据
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：公司未来正式披露医疗业务已成为独立且实质性的收入来源
+- 证伪条件：若有具名超大规模客户披露大量迁移至自研XPU并减少NVIDIA采购
+- 证伪条件：若AMD MI系列在MLPerf追平且有具名设计胜出
+
+### customer_dependency: unknown
+
+多家具名超大规模客户（Google Cloud、Microsoft Azure、Oracle、CoreWeave、Meta、OpenAI、Anthropic等）的披露使用已确认，不仅是合作公告，而是实际部署在运行中的产品。
+
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Meta planning expanded deployment of Vera Rubin, Vera CPUs, NVIDIA Spectrum-X™ networking and NVIDIA BlueField ® -4 to scale training, inference and agents
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若有具名客户正式公告削减NVIDIA订单并转向自研或竞品
+
+### pure_play: pass
+
+数据中心收入107.6B美元占季度总收入115.8B美元的约93%，AI加速计算是绝对主业，边缘/游戏/机器人等其他业务规模远小于数据中心，主题收入集中度极高。
+
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
+- 支持 [ev_0e4cebc94bc28d3a](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): omputing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago
+- 证伪条件：若非AI业务收入占比大幅上升并稀释数据中心主题敞口
 
 ### multi_node_control: partial
 
-NVIDIA 同时提供 GPU、CPU、网络、DPU、安全软件和参考架构，覆盖多个相连节点；但尚未证明各节点均由其控制或客户必须捆绑采用。
+证据显示NVIDIA拥有GPU（Blackwell/Vera Rubin）、CPU（Grace/Vera）、网络（Spectrum-X/InfiniBand/BlueField）、软件（CUDA）等多产品线，覆盖计算堆栈多个层级；但制造节点（封装、晶圆）均由外部合作伙伴承担，非自有控制，rubric要求的是连接供应链节点的控制权而非仅多个产品的设计权。
 
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField-4 DPUs
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): combining NVIDIA’s first fully custom data center CPU with the gold standard for HPC networking
-- 缺口：各节点市场份额与控制权
-- 缺口：客户跨节点捆绑采用和切换成本
-- 证伪条件：客户可拆分采购且不损失性能或成本优势
-- 证伪条件：关键节点被开放标准或竞争产品替代
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revealed that leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Introduced DSX POD , a reference design for complete Vera Rubin AI factories built by partners inside modular containers, integrated and validated before delivery to accelerate infrastructure deployment
+- 反证 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
+- 缺口：NVIDIA自有或长期锁定的制造/封装产能证据
+- 缺口：证明NVIDIA控制两个以上相连供应链节点（而非仅产品设计层）的文件
+- 证伪条件：若制造合作伙伴均为独立第三方且无排他协议，则上游节点控制不成立
 
-### earnings_validation: partial
+### earnings_validation: pass
 
-SEC XBRL 与季度结果均提供有日期的实际收入、净利润、研发和现金数据，验证总体业务增长与财务能力；不代表医疗主题贡献已验证。
+有具体日期的实际财务结果：Q3 FY27（截至2026年10月25日）收入115.8B美元同比增103%，净利润65.3B美元；Q2 FY27收入96.2B美元；九个月累计收入293.7B美元。均为已报告数字，非预期或指引。
 
-- 支持 [ev_cb065d593daad7ba](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json) (sec-companyfacts): us-gaap:Revenues: 96221.0 USD_m; period 2026-04-27 to 2026-07-26; filed 2026-08-26; form 10-Q;
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA (NASDAQ: NVDA) today reported revenue for the third quarter ended October 25, 2026, of $115.8 billion
-- 缺口：医疗业务收入、利润和增长贡献
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：SEC 文件重述关键财务数据
-- 证伪条件：收入增长与现金生成能力连续显著恶化
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
+- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811 Cost of revenue 29,168 15,157 73,705 45,441 Gross profit 86,676 41,849 219,976 102,370
+- 支持 [ev_cb065d593daad7ba](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json) (sec-companyfacts): us-gaap:Revenues: 96221.0 USD_m; period 2026-04-27 to 2026-07-26; filed 2026-08-26; form 10-Q
+- 证伪条件：若下季度出货延迟或毛利率大幅低于指引71-72%区间
 
 ### counter_thesis: partial
 
-证据暴露了出口管制、国家安全调查和中国数据中心收入缺失等反方因素，但尚未完成估值、客户自研芯片、需求周期和医疗收入重要性的量化压力测试。
+证据中明确揭示了两项反题路径：（1）中国市场地缘政治风险——Q4指引已排除中国数据中心收入；（2）国家安全/出口管制合规压力——独立调查、政府调查持续进行、合规程序全面扩张。但需求侧（大客户转向自研XPU）、替代路径（AMD/定制芯片）、估值压力等反题均未在证据中覆盖。
 
-- 支持 [ev_c0998c3cc38bb1c6](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee) (primary-document): a new standing committee responsible for board-level oversight of the company’s national security policies, export control compliance and global trade risk management.
-- 反证 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook.
-- 反证 [ev_d40b190fb83bacbb](https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors) (primary-document): The NVIDIA Board is initiating an independent investigation in light of recent reporting that founder and CEO Jensen Huang has been the target of a foreign intelligence effort.
-- 缺口：估值与需求下行情景
-- 缺口：云客户自研芯片替代速度
-- 缺口：医疗收入不具实质性的反方量化
-- 证伪条件：出口限制持续压低可服务市场
-- 证伪条件：客户自研芯片导致订单和毛利率连续下降
-- 证伪条件：调查发现重大治理或国家安全问题
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook
+- 支持 [ev_66804306494d1737](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs) (primary-feed): NVIDIA will require Fleet Intelligence, a secure tool that enables customers to verify the identity and location of their products for BIS audits, for non-US Neocloud providers
+- 反证 [ev_d40b190fb83bacbb](https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors) (primary-document): The NVIDIA Board is initiating an independent investigation in light of recent reporting that founder and CEO Jensen Huang has been the target of a foreign intelligence effort
+- 缺口：AMD MI系列或Google TPU等具名替代产品的市场份额或设计胜出数据
+- 缺口：估值倍数与历史或同业的比较分析
+- 缺口：主要客户自研XPU对NVIDIA订单的具体冲击证据
+- 缺口：台积电/HBM供应约束对产量的量化影响
+- 证伪条件：若具名超大规模客户正式削减NVIDIA采购并公布自研XPU量产计划
+- 证伪条件：若出口管制新规导致特定市场收入实质下滑并有财务数字支撑
 
-### management_governance: pending
+### management_governance: unknown
 
-Jensen Huang 已恢复 CEO 与董事职务，并新增独立董事组成的监督委员会；但独立调查仍继续，公司也在招聘首席合规官，因此治理门槛保持待定。
+继任危机已基本解除（Jensen于11月23日全票恢复职务），但由独立董事委员会主导的独立调查明确宣布将进行至结论，政府调查亦持续进行，合规官职位尚在招聘中。按rubric规则，存在未结调查必须维持partial而非pass。
 
-- 支持 [ev_7356f99a8d4bb2c4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-feed): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board.
-- 支持 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): formed a National Security and Export Control Committee comprised solely of independent directors
-- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): The Board reiterated that the committee’s investigation will proceed to conclusion.
-- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA is commencing a search to fill a new position, Chief Compliance Officer
-- 缺口：独立调查最终结论
-- 缺口：首席合规官任命及独立汇报机制
-- 缺口：董事会对根因和整改的完整披露
-- 证伪条件：调查确认重大合规或国家安全缺陷
-- 证伪条件：治理事件导致关键人才、客户或路线中断
+- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang
+- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
+- 缺口：独立调查的具体范围、时间表和预期结论
+- 缺口：政府调查（BIS等）的具体指控内容或调查结果
+- 缺口：首席合规官招聘完成的时间节点
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若独立调查或政府调查结论披露实质违规事项，则治理风险升级
+- 证伪条件：若Jensen再次被迫离职或关键高管大规模离职
 
 ## OABI · complete
 

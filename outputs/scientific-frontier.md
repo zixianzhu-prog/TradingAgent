@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-11-29。OpenAlex 论文 177 篇，PubMed 独立记录 41 条；目标研究机构相关 9 篇，直接公司提及 0 篇。
+> 截至 2026-11-30。OpenAlex 论文 185 篇，PubMed 独立记录 42 条；目标研究机构相关 10 篇，直接公司提及 0 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -18,6 +18,8 @@
 | 2026-11-23 | Protein and antibody design | [Next-generation multispecific antibodies for oncology: mechanisms and clinical translation](https://doi.org/10.1038/s41392-026-03076-7) | Central South University, Xiangya Hospital Central South University, Shandong University | — | 40 |
 | 2026-11-26 | Novel therapeutic platforms | [Medicinal plants as neuroprotective agents: multi-omics and epigenetic insights from ethnopharmacology](https://doi.org/10.3389/fphar.2026.1926196) | Czech Academy of Sciences, Czech Academy of Sciences, Institute of Experimental Botany, Liverpool John Moores University | — | 40 |
 | 2026-11-28 | Precision oncology and clinical genomics | [Patient-Derived Advanced Tumor Models for Functional Drug Screening: From Construction to Precision Oncology](https://doi.org/10.7150/ijbs.139213) | Zhejiang Provincial People's Hospital, Second Affiliated Hospital of Anhui Medical University, Hangzhou Medical College | — | 40 |
+| 2026-11-28 | AI drug discovery | [New drug delivery systems in periodontal regenerative medicine](https://doi.org/10.1111/prd.70114) | Harvard University, Wyss Institute for Biologically Inspired Engineering, McGill University | — | 40 |
+| 2026-11-28 | Precision oncology and clinical genomics | [Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology](https://doi.org/10.1002/adon.70012) | University of Electronic Science and Technology of China, Sichuan Cancer Hospital, National University of Singapore | — | 40 |
 | 2026-11-20 | Precision oncology and clinical genomics | [Editorial: Precision medicine and targeted therapies in gastrointestinal and genitourinary solid tumors](https://doi.org/10.3389/fimmu.2026.2048707) | The Ohio State University Comprehensive Cancer Center – Arthur G. James Cancer Hospital and Richard J. Solove Research Institute, Harvard University, Massachusetts General Hospital | GH (候选) | 39 |
 | 2026-11-27 | Novel therapeutic platforms | [Modulating Lipid Nanoparticles for Spleen Targeted RNA Delivery](https://doi.org/10.1021/acs.nanolett.6c04231) | Stanford Medicine, Stanford University, Institute for Stem Cell Biology and Regenerative Medicine | — | 39 |
 | 2026-11-23 | Protein and antibody design | [Application of omics in tree species](https://doi.org/10.3389/fpls.2026.1965896) | University of Lisbon, Dalhousie University, Iowa State University | — | 37 |
@@ -29,13 +31,11 @@
 | 2026-11-27 | Medical imaging and clinical decision AI | [Radiopharmaceuticals meet immunotherapy: mechanistic rationale and translational opportunities in gastrointestinal cancers](https://doi.org/10.3389/fimmu.2026.2006967) | Shandong University, Qilu Hospital of Shandong University, Shandong Tumor Hospital | — | 36 |
 | 2026-11-28 | AI drug discovery | [Regulated Cell Death and Cancer Drug Resistance: From Molecular Mechanisms to Clinical Translations](https://doi.org/10.7150/ijbs.130805) | Shiraz University of Medical Sciences, University of Michigan, Fudan University | — | 36 |
 | 2026-11-23 | Medical imaging and clinical decision AI | [Artificial intelligence model for pancreatic cancer risk prediction in patients with pancreatic cystic lesions](https://doi.org/10.1038/s41746-026-03441-4) | Brigham and Women's Hospital, Harvard University, Massachusetts General Hospital | — | 34 |
+| 2026-11-28 | Novel therapeutic platforms | [Single‐cell drug screening for new generation of clinical precision medicine](https://doi.org/10.1002/ctd2.70225) | Shantou University, Shantou University Medical College, Second Affiliated Hospital of Shantou University Medical College | — | 34 |
 | 2026-11-20 | Precision oncology and clinical genomics | [Remodelling the tumour microenvironment to potentiate immunotherapy in early-stage triple-negative breast cancer: mechanisms, rational combinations, and biomarker-driven stratification](https://doi.org/10.3389/fimmu.2026.2022156) | Qingdao University, Taian City Central Hospital, Central Hospital of Zibo | — | 33 |
 | 2026-11-24 | Novel therapeutic platforms | [Identification of a SASP-related gene signature associated with polyendocrine metabolic ovarian syndrome: an exploratory transcriptomic analysis](https://doi.org/10.3389/fendo.2026.1929626) | Shanghai University of Traditional Chinese Medicine, Seventh People's Hospital of Shanghai, Shuguang Hospital | — | 33 |
 | 2026-11-24 | Novel therapeutic platforms | [Advances in Chikungunya Fever Prevention and Control: Antiviral Therapeutics, Vaccine Development and Integrated Intervention Strategies](https://doi.org/10.1080/22221751.2026.2769731) | Zhujiang Hospital, Southern Medical University, National Academy of Sciences of Belarus | — | 33 |
 | 2026-11-26 | AI drug discovery | [SmartReact: an open-source Python package for scalable forward synthesis enumeration built on interpretable SMARTS templates](https://doi.org/10.1186/s13321-026-01319-x) | Helmholtz Munich, AstraZeneca (Sweden), Technical University of Munich | — | 33 |
-| 2026-11-27 | Novel therapeutic platforms | [Cellular Senescence as a Therapeutic Target in Osteoarthritis: Insights From Preclinical Gene Therapy Studies](https://doi.org/10.1111/acel.70871) | The Affiliated Yongchuan Hospital of Chongqing Medical University, Chongqing Medical University, Chongqing Municipal Health Commission | — | 33 |
-| 2026-11-20 | Precision oncology and clinical genomics | [Liquid biopsy and cancer therapy: current technology, diagnosis, prognosis, and cancer treatments](https://doi.org/10.1186/s43556-026-00670-7) | Affiliated Hospital of Jining Medical University, Jining Medical University | — | 31 |
-| 2026-11-25 | Novel therapeutic platforms | [Diabetic retinopathy: epidemiology, risk factors, mechanisms, clinical features, diagnosis and management](https://doi.org/10.1038/s41392-026-03087-4) | Shanghai Jiao Tong University, Shanghai Ninth People's Hospital | — | 31 |
 
 ## 下一验证步骤
 

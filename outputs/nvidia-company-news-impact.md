@@ -1,14 +1,14 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-11-29T21:42:42.805699+00:00
+生成时间：2026-11-30T19:06:46.958965+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$150.49；技术方向：hold；Kronos 五日预测：+7.16%
-- Serenity 事件重审任务：11 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation。
+- NVDA 最新本地市场快照：$150.82；技术方向：hold；Kronos 五日预测：+6.27%
+- Serenity 事件重审任务：12 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation。
 
 ## 已确认事实
 
@@ -43,15 +43,15 @@
 
 ## 自动发现的相关报道
 
-- [NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) — NVIDIA News · Mon, 23 Nov 2026 13:55:00 GMT
-- [NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director - NVIDIA Newsroom](https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaG9iTHJ2RUFZRnYtZHQyX01EU3pnY1BaT09BSkxPWUR4bDV4cFNhanZOSzFoMU9adTcwTEJMMkZqajRLZnZ5X1dEcXVaTXVrQnZfLXYxa05OQ1ZacjVoek4yRlo5M2RsSmhQdllVOVNGQTFHa3ZtRnFOWnBENXVZMU9LVF9hbGcwYmhBRmV6MEJxekUzbmZ1SXphUVNJb010QjAwRE13TmJOM2M?oc=5) — NVIDIA Newsroom · Mon, 23 Nov 2026 14:01:39 GMT
+- [NVIDIA Announces Expanded National Security and Export Controls Compliance Programs](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs) — NVIDIA News · Mon, 30 Nov 2026 14:00:00 GMT
+- [NVIDIA and Partners Power Israel’s AI Infrastructure Buildout](https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout) — NVIDIA News · Mon, 30 Nov 2026 17:00:00 GMT
 - [Stock Market Surges As Jensen Huang Returns As Nvidia CEO; Abercrombie Leads Retail Winners: Weekly Review - Investor's Business Daily](https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1paM09sdFN0alJpel9EbFF1RDBKY0VKRGJtWWlnMTNob3g4VjVYMHJLNHN3Z0J6QkVFWmdBaktfTnFEMFprZElJRHpTamtwbmUxYzIxTzNMNkh3c1pQQXBTbE9CT0otSldXNG9DMXhLX2tIUnJiY3JmV2JjRUZJTVlFNlJqaVgwc25BWEtLZ2hsUE9TMFBTc2t0bUxGSTBpT2loT0N1Z2l1MXhJb3FBVzg2YmV3NjBWLXlsN2taZUJralFRNEFnZUpxQ0JWMVB2cXc?oc=5) — Investor's Business Daily · Fri, 27 Nov 2026 15:27:00 GMT
 - [Jensen Huang confessed to more affairs before the board reinstated him as Nvidia CEO, report claims — 'contrite' chief disclosed at least two additional affairs beyond Megaspeed exec and Nvidia's VP of health care - Tom's Hardware](https://news.google.com/rss/articles/CBMi9gJBVV95cUxNUXZ2bG1ERXNPTlBTM0lEVDY3YVZDTkd5VGFBS3JvSEd0aFJnT05SVmVTb0ZfZFdnZG5GZWFERDU0bk9rNnhzcTFIN0U0Z0p2clpzZGlocE8zd2ZtQkxreC05Tm1DODNSSmdtUlI1SnJaVU5MVXc0ZXBmS2c2UTZsQ3hJUGJVMjJGQTZ2b3VZem1Neks4WG9zX0Q4TVRKMFgtM2NBalgzQTUwNnBVVXZ1Mk5PQWRBRmlBaFFZSGpxVFRwYXRPVVdOaEtuRUxlMVR3SlJacWZzcU1RclhuRWlJQ29JWGU2OTAyU1RGUE9ESGZuTTA1bTlUeHE5R2NyVmhSWlAyM0VLdnIzYzlQT2Y1bTNoMmZZa0swT09BQkVrRzNHREpPQnhYUkFaV01uR3IxZEtGUjhjNy1ZczZTTGg2aEl4LVpxLWRwbGdLdVVUd2t3dS1pOHFERzJwMkE5bFRFVERhOEdSTW5DWllKNnFMTDZfRFpDUQ?oc=5) — Tom's Hardware · Tue, 24 Nov 2026 14:24:38 GMT
+- [Nvidia CEO Huang to testify before Congress after being reinstated amid affair scandal - NBC 15 WPMI](https://news.google.com/rss/articles/CBMilAJBVV95cUxPSWlQTkVZWVB2UE5LSk1Nem1lbVdXVWg0d1R2S1dxSGlwTVQxWG5NNFpTSldITnBVNS03V3ludlJiNURYSGVaMTVwTkd4YlNES18ycEs5RVhPZjJqOTcxSUgwTE5rZ0hYU09PendPSVEtOUhBMFY2OTlvWThoYnFBT3R6aVhmSHJMZXcybEk0U2xEV3hlSG9KX3FONlZKX3M3VElGMzJCVm1RdVhVT0N6Y0hmRU9XOGxocy1aS2E2MTk5MmN6c0VuR1pFT1VWcS1GNktBTFhIal9wWGh5cVYtYnl3QmVWMmQzN1JKd1VaYlQ1ME8yWkNLdjZETGVSbUY4azJNTWY5V3JPQ0FHS083ZmhTQW4?oc=5) — NBC 15 WPMI · Mon, 30 Nov 2026 17:38:47 GMT
 - [How the Jensen Huang scandal unfolded, from an affair with an alleged spy to his return as Nvidia CEO - Business Insider](https://news.google.com/rss/articles/CBMirwFBVV95cUxPMFpiUVY0T0FrTlJfV25NekZUVEkwTmg2R1N0V3NrakdRVmlHZS1PSzhDeVdpTWtGbHkyS1BVdlYyVnN3cVloRWFXUW85a3dnM3ZRWTZsVWx3ZUlyekdpOXpsUVdiVnllQlBLbnZWMFZsNURpb2wyLVNYTXBaVS00YUFnRk9BT1lsbGdfMnZleVdQYnFwRXZjUThtU0RFeEVvVHFvM1dSYUxJTy1yeFRN?oc=5) — Business Insider · Mon, 23 Nov 2026 23:07:00 GMT
 - [Timeline of a scandal: How Jensen Huang's resignation and return at Nvidia unfolded - CBS News](https://news.google.com/rss/articles/CBMihAFBVV95cUxNWTN3bmdNV3NVS2liaHp3a1BkWlQweUhxc0ZQT0Z1RTItR3dLTzd0OXU4SktsZ1lpRmNWMmloVS1NeFZoTFA4Sm5qcUc3MnpZU3hGTjJsUEpDZUlIQlVxTEY3ajlJU2hyX19GU0JFLTdmLXNsRHl1UnFzUmZJSVNVcjJKdE0?oc=5) — CBS News · Mon, 23 Nov 2026 21:18:41 GMT
-- [Jensen Huang Returns: Timeline Of The Scandal That Led To Resignation And Comeback - Forbes](https://news.google.com/rss/articles/CBMixwFBVV95cUxPVWFXRkhZY2RzUE5maUxaOW11N3NYbXZabWhvZFFiMHdZLUE1aEdPd01uSjNaYjhRazAyVFNWbW0wd28zV2ZlcElaWTZnejJ3SEVNWHBsek9kTEppMjA2REU0ZlhiR1UxZ2NBTWVhZHl4WDFmM3l4MFZqbVZURXdSU2xuU3F5QnE0d3VlVVNqUnNwUEdMc1I4RS1HLXMwRzlwSWV2aTFWSlJlRDliUGsxYmc4UUpZdGlJczdEQjJqcXhSdHM4YnpJ?oc=5) — Forbes · Mon, 23 Nov 2026 16:24:00 GMT
-- [Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season](https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/) — NVIDIA News · Mon, 23 Nov 2026 17:00:08 GMT
 - [Chinese intel may have surveilled Alice Huang amid affair with Nvidia CEO, U.S. agencies tell Congress - CBS News](https://news.google.com/rss/articles/CBMioAFBVV95cUxPZHo3bTZyVUtiZEd3N3p6d1YzM1F4eXhPcWxhNHZRSjVtdlk4SWlIdS14S3czTU1LWEZQNEkyelNITmJRVGpSdDNvTjZfSUtVZElnOWdmZTFfeHNpVzNFbzRPZGtmYVg5VlpCTnZpd2FFNkVZZG9kQm9nR0ltc250NE91TXVjeXBLanh5OS13Rm82VVZYa0hpRElYbnpqQ0li?oc=5) — CBS News · Wed, 25 Nov 2026 21:17:00 GMT
 - [Nvidia CEO Jensen Huang reportedly had fourth affair, at minimum - Mashable](https://news.google.com/rss/articles/CBMiekFVX3lxTE5ER2NhemVFUW1NQktrU1hPNXY3VlBIUHhlNm1zYkV3WllWNWd3WUZWcG9LandyMTVzR2FoRGxMd3BzNlRDZjNRYjhibVl0dl96OTZzSV9FM0M5bmRpZE11eVBBNHphR013M1NjRVl3ZGVoOGY5WXBPRGZB?oc=5) — Mashable · Wed, 25 Nov 2026 08:30:32 GMT
+- [Officials Brief Congressional Staff on Intelligence Surrounding Nvidia Affair - The New York Times](https://news.google.com/rss/articles/CBMiowFBVV95cUxNaDI2MUVaY1NkUWpVOWRFMXJUQW9McW5HSDUtZlZtTlNjQVFoQzU3TE92WlB4c04wenRXZWpmamRibm0xc1pzM29WU0tHMGt2N05kQVV0b01QTTduTGxRX2EzWmZCNmRtV3F2SXp4aGZZZVJSbmNUd3F5SWhZdDhQLXBuUkZVdzZ6cnJuN1ROOWlQNmRnMGlrZHZ6bjVJUkF2WGZz?oc=5) — The New York Times · Wed, 25 Nov 2026 03:15:54 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261129-164240.json`
+市场快照文件：`outputs/nvidia-market/run-20261130-140644.json`

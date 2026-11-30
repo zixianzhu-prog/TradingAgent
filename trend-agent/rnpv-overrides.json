@@ -217,6 +217,292 @@
         "type": "self-commercialized",
         "checked": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm"
       }
+    },
+    "AKBA": {
+      "asset": "To Evaluate the Efficacy of Three Times Weekly (TIW) Vadadustat Compared to Standard of Care ESA in Patients With Anemia (NCT06901505)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 208800,
+        "derivation": "290,000 (US prevalence, all dialysis modalities) x covered share 72%",
+        "quotes": [
+          "Currently, approximately 290,000 patients on dialysis in the U.S."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1517022/000151702226000020/akba-20251231.htm",
+        "indication": "Anemia of CKD in dialysis-dependent (in-center hemodialysis) patients"
+      },
+      "netPricePerYearUsd": 9500,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.04,
+        "base": 0.11,
+        "bull": 0.2
+      },
+      "assumptions": "In-center HD is ~80% of US dialysis and virtually all have anemia, giving ~72% addressability; net price set near ESA parity (~$9,500/yr) reflecting ESRD bundled-payment pressure and oral convenience premium; penetration capped by formulary competition from established ESAs and daprodustat.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1517022/000151702226000020/akba-20251231.htm"
+      }
+    },
+    "AVXL": {
+      "asset": "ANAVEX2-73 Study in Pediatric Patients With Rett Syndrome (NCT04304482)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 6750,
+        "derivation": "15,000 (US prevalence, derived — no direct count stated; 170M US females ÷ midpoint 1:12,500 ≈ 13,600; rounded to 15,000 using the 1:10,000 end of the stated range) x covered share 45%",
+        "quotes": [
+          "Rett syndrome affects approximately 1 in every 10,000-15,000 females."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1314052/000173112225001596/e7052_10-k.htm",
+        "indication": "Rett Syndrome (pediatric)"
+      },
+      "netPricePerYearUsd": 200000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.1,
+        "base": 0.2,
+        "bull": 0.35
+      },
+      "assumptions": "Oral once-daily pill priced ~47% below Daybue's $375K launch price; pediatric label assumed to cover ~45% of US Rett patients (under-18 diagnosed cohort); penetration range reflects single-competitor rare-disease ramp with meaningful Daybue incumbency.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1314052/000173112225001596/e7052_10-k.htm"
+      }
+    },
+    "CRBP": {
+      "asset": "A Study to Evaluate CRB-701 Compared to Investigator's Choice Therapy in Previously Treated Oropharyngeal Squamous Cell  (NCT07768189)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 6000,
+        "derivation": "200,000 (US ODA rare-disease ceiling (not OPSCC-specific incidence)) x covered share 3%",
+        "quotes": [
+          "Under the Orphan Drug Act, the FDA may grant orphan drug designation to a drug intended to treat a rare disease or condition, which is generally a disease or condition that affects fewer than 200,000 individuals in the U.S."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1595097/000119312526098530/crbp-20251231.htm",
+        "indication": "Previously treated recurrent/metastatic oropharyngeal squamous cell carcinoma (OPSCC)"
+      },
+      "netPricePerYearUsd": 175000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.08,
+        "base": 0.18,
+        "bull": 0.32
+      },
+      "assumptions": "US annual OPSCC incidence is ~15–18k; previously-treated R/M cases are roughly 5–6k (~3% of the 200k ODA ceiling); priced in line with second-line ADCs in HNSCC (tisotumab vedotin/pembro combos) at ~$175k net; penetration capped by small eligible pool, narrow label, and existing pembrolizumab standard of care.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1595097/000119312526098530/crbp-20251231.htm"
+      }
+    },
+    "OCGN": {
+      "asset": "Phase 3 Study to Assess Efficacy, Safety & Tolerability of OCU410 For Geographic Atrophy Secondary to Dry AMD (NCT07770828)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 1064000,
+        "derivation": "266,000,000 (worldwide dry AMD (GA is the advanced subset; no GA-specific count in the filing)) x covered share 0%",
+        "quotes": [
+          "dAMD, which affects over 266 million individuals worldwide, involves the slow deterioration of the retina with submacular drusen (small white or yellow dots on the retina), atrophy, loss of macular function, and central vision impairment."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm",
+        "indication": "Geographic Atrophy (GA) secondary to dry AMD"
+      },
+      "netPricePerYearUsd": 1500000,
+      "oneTimeTherapy": true,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.05,
+        "bull": 0.12
+      },
+      "assumptions": "GA is ~1M US patients (≈0.4% of 266M worldwide dAMD); one-time subretinal gene therapy priced near Luxturna-to-Hemgenix range ($1.5M); penetration capped by surgical delivery burden and existing monthly-injection competition (Syfovre, Izervay), with upside if durability data differentiate clearly.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm"
+      }
+    },
+    "ZNTL": {
+      "asset": "A Study of Azenosertib (ZN-c3) Versus Investigator's Choice Chemotherapy in Subjects With Platinum-Resistant High-Grade  (NCT07546500)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 21500,
+        "derivation": "21,500 (US + EU4 + UK annual prevalence (Cyclin E1-positive PROC), 2024 estimates) x covered share 100%",
+        "quotes": [
+          "Based on our analysis utilizing our IHC cutoff, we estimate that approximately 50% of PROC patients overexpress Cyclin E1 protein, which accounts for approximately 21,500 patients on an annual basis in the United States, EU4 (France, Germany, Italy, Spain) and the United Kingdom, based on 2024 estimates."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000014/zntl-20251231.htm",
+        "indication": "Cyclin E1-positive platinum-resistant ovarian/peritoneal/fallopian tube cancer (PROC)"
+      },
+      "netPricePerYearUsd": 175000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.12,
+        "base": 0.25,
+        "bull": 0.4
+      },
+      "assumptions": "$175K net benchmarked to mirvetuximab soravtansine (ELAHERE) in biomarker-selected PROC (~$200K WAC with ~12% net discount); penetration capped by late-line use, competing ADCs/PARP combos, and companion-diagnostic uptake friction, with bull case reflecting first-in-class WEE1 label expansion to earlier lines.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000014/zntl-20251231.htm"
+      }
+    },
+    "BIOA": {
+      "asset": "A Randomized, Phase 2 Study of Oral BGE-102 in Participants With Center-Involved Diabetic Macular Edema (NCT07812090)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 1000000,
+        "derivation": "1,000,000 (US prevalence) x covered share 100%",
+        "quotes": [
+          "DME represents one of the leading causes of vision loss in the working-age population, affecting approximately 1 million patients in the United States."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm",
+        "indication": "Center-Involved Diabetic Macular Edema (DME)"
+      },
+      "netPricePerYearUsd": 25000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.05,
+        "bull": 0.1
+      },
+      "assumptions": "Oral convenience vs. intravitreal injections is a real differentiator, but Phase 2 efficacy vs. established anti-VEGF standard-of-care is unproven; net price set at ~$25k/yr (discount to ~$30-50k annual injection cost) assuming payers demand meaningful rebates for a non-inferior oral, with penetration capped at 10% bull given ophthalmology's slow oral-therapy adoption history.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm"
+      }
+    },
+    "BMEA": {
+      "asset": "Phase 2 Trial of Icovamenib in Participants With Type 2 Diabetes Mellitus Who Are Not Achieving Glycemic Targets While U (NCT07502508)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 3456000,
+        "derivation": "38,400,000 (US prevalence, all diabetes (all ages)) x covered share 9%",
+        "quotes": [
+          "More than 38.4 million people of all ages (about 11% of the U.S. population) have diabetes today, while an additional 97.6 million adults (more than one in three) have pre-diabetes, blood sugars that are higher than normal but not high enough to be classified as diabetes."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526121825/bmea-20251231.htm",
+        "indication": "Type 2 Diabetes Mellitus not achieving glycemic targets on GLP-1-based therapy (icovamenib Phase 2)"
+      },
+      "netPricePerYearUsd": 9000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.06,
+        "bull": 0.14
+      },
+      "assumptions": "Net price benchmarked to oral add-on T2D agents (SGLT2i/DPP-4 net ~$6–12 K); penetration reflects early-entrant risk in a crowded GLP-1 add-on space against incumbents; addressable share (~9 %) derived as T2D fraction × GLP-1 prescribing rate × off-target fraction.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526121825/bmea-20251231.htm"
+      }
+    },
+    "DTIL": {
+      "asset": "PBGENE-DMD Phase 1/2a Safety and Preliminary Efficacy Study in Duchenne Muscular Dystrophy (FUNCTION-DMD) (NCT07429240)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 9750,
+        "derivation": "15,000 (US prevalence) x covered share 65%",
+        "quotes": [
+          "DMD is a genetic disease caused by mutations in the dystrophin gene that prevent production of the dystrophin protein and affects approximately 15,000 patients in the United States alone."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1357874/000162828026017019/dtil-20251231.htm",
+        "indication": "Duchenne Muscular Dystrophy (DMD)"
+      },
+      "netPricePerYearUsd": 3000000,
+      "oneTimeTherapy": true,
+      "penetration": {
+        "bear": 0.08,
+        "base": 0.18,
+        "bull": 0.32
+      },
+      "assumptions": "One-time gene editing therapy priced near Elevidys (~$3.2M); 65% addressable share reflects mutation-type eligibility and clinical fitness filters; penetration is tempered by Phase 1/2a stage, durability uncertainty, and competition from exon-skipping SOC.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1357874/000162828026017019/dtil-20251231.htm"
+      }
+    },
+    "ELOX": {
+      "asset": "EXACT Study: A Blinded Study in Patients With Alport Syndrome to Evaluate Exaluren Efficacy and Safety (NCT07523581)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 5000,
+        "derivation": "5,000 (US prevalence) x covered share 100%",
+        "quotes": [
+          "We estimate that NMAS affects roughly 6% to 7% of AS patients or approximately 5,000 patients in the United States and approximately 14,000 patients in developed countries and China."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-20251231.htm",
+        "indication": "Nonsense Mutation Alport Syndrome (NMAS) — lead indication for the EXACT Study"
+      },
+      "netPricePerYearUsd": 250000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.1,
+        "base": 0.2,
+        "bull": 0.35
+      },
+      "assumptions": "The quote already specifies the NM-restricted subgroup (addressableShare=1); $250K/yr net reflects rare chronic kidney disease orphan pricing (ataluren/Translarna trades ~$300–400K gross in Europe; US net discounted ~20–30%); penetration capped at 35% bull given small pool, slow diagnosis rates, and competitive pressure from emerging gene therapies.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-20251231.htm"
+      }
+    },
+    "JANX": {
+      "asset": "Phase 1 Trial to Study JANX013 and JANX007 Combination in mCRPC (NCT07813637)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 350000,
+        "derivation": "3,500,000 (US prevalence, all prostate cancer stages) x covered share 10%",
+        "quotes": [
+          "Approximately 3.5 million men live with prostate cancer in the United States."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1817713/000119312526076918/janx-20251231.htm",
+        "indication": "metastatic castration-resistant prostate cancer (mCRPC)"
+      },
+      "netPricePerYearUsd": 160000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.05,
+        "base": 0.12,
+        "bull": 0.22
+      },
+      "assumptions": "mCRPC is ~10% of the 3.5M prevalence quote (~350K patients); $160K/yr reflects late-line IO/bispecific pricing (e.g., Talvey, Tecvayli comps); 5–22% peak penetration reflects a crowded mCRPC field (enzalutamide, cabazitaxel, lutetium-177) where a novel bispecific combo could carve a meaningful but not dominant niche.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1817713/000119312526076918/janx-20251231.htm"
+      }
+    },
+    "STRO": {
+      "asset": "Phase 1 Study of STRO-006 in Adults With Refractory Solid Tumors That Are Recurrent or Metastatic (NCT07807345)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 240000,
+        "derivation": "2,000,000 (US annual incidence, all cancers) x covered share 12%",
+        "quotes": [
+          "The American Cancer Society estimated that there would be greater than 2 million new cases of cancer diagnosed and approximately 626,000 people would die of cancer in the United States in 2026."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1382101/000119312526119873/stro-20251231.htm",
+        "indication": "Refractory solid tumors (recurrent or metastatic) — STRO-006 Phase 1"
+      },
+      "netPricePerYearUsd": 200000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.05,
+        "bull": 0.1
+      },
+      "assumptions": "Solid tumors are ~85% of new cases; refractory/metastatic fraction narrows addressable pool to ~12% of the 2M figure; $200K/yr reflects mid-range ADC/oncology biologic pricing; penetration is low given Phase 1 stage and crowded solid-tumor ADC landscape.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1382101/000119312526119873/stro-20251231.htm"
+      }
     }
   }
 }

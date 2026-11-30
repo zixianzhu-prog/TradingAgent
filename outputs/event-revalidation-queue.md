@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-11-29
+生成日期：2026-11-30
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -49,6 +49,15 @@
 - 日期校验：verified-ordering
 - 重新检查：counter_thesis, earnings_validation, management_governance, reputation_risk
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：leadership, governance；官方或监管来源
+
+### NVDA · 80/100
+- [NVIDIA Announces Expanded National Security and Export Controls Compliance Programs](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)（公司一手发布）
+- 同一事件的报道：1 篇
+- 事件类型：integration
+- 信息可用：2026-11-30T19:00:12.067580+00:00；最早进入研究：2026-12-01
+- 日期校验：verified-ordering
+- 重新检查：integration_execution, valuation
+- 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：integration；官方或监管来源
 
 ### NVDA · 75/100
 - [NVIDIA Announces Financial Results for Third Quarter Fiscal 2027](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)（公司一手发布）

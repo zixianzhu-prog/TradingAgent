@@ -1,6 +1,6 @@
 # 核心人物跟踪
 
-> 42 家公司、158 位核心人物（其中科研岗位 32 位，33 位近 3 年有以该公司署名的论文）；近期离职 1 起。
+> 62 家公司、224 位核心人物（其中科研岗位 52 位，48 位近 3 年有以该公司署名的论文）；近期离职 0 起。
 
 > 来源：SEC Form 3/4/5 申报人职务（近四个季度）+ 10-K 中的创始人；论文来自 PubMed（作者名与公司署名同时匹配）。LinkedIn 不允许自动抓取，下表每人附 LinkedIn 搜索链接，供人工关注。
 
@@ -31,6 +31,14 @@
 | Joshua Blacher | Co-Chief Financial Officer | 2026-05-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Joshua+Blacher+Axe+Compute) |
 | Jeremy Reese Yaukey-Witter | Co-Chief Financial Officer | 2026-04-21 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeremy+Reese+Yaukey-Witter+Axe+Compute) |
 
+## AKBA · Akebia Therapeutics, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| John P. Butler | CEO and President | 2026-08-10 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=John+P.+Butler+Akebia) |
+| Steven Keith Burke | SVP, Chief Medical Officer | 2026-02-04 | 10 | [Comparing Vadadustat and Darbepoetin in Maintenance Dialysis](https://pubmed.ncbi.nlm.nih.gov/41842948/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+Keith+Burke+Akebia) |
+| Erik Ostrowski | SVP, CFO, CBO & Treasurer | 2026-07-01 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Erik+Ostrowski+Akebia) |
+
 ## ALEC · Alector, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -53,6 +61,15 @@
 | Cameron C. Trenor | Chief Medical Officer | 2026-09-16 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Cameron+C.+Trenor+AN2+Therapeutics) |
 | Lucy Day | Chief Financial Officer | 2026-03-23 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Lucy+Day+AN2+Therapeutics) |
 
+## AVBP · ArriVent BioPharma, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Zhengbin Yao | President and CEO | 2026-02-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Zhengbin+Yao+ArriVent) |
+| Stuart Lutzker | President of R&D | 2026-02-04 | 1 | [Firmonertinib in advanced non-small cell lung cancer with ep](https://pubmed.ncbi.nlm.nih.gov/42887497/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Stuart+Lutzker+ArriVent) |
+| Robin Lachapelle | Chief Operating Officer | 2026-02-04 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robin+Lachapelle+ArriVent) |
+| Winston Kung | Chief Financial Officer | 2026-02-04 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Winston+Kung+ArriVent) |
+
 ## AVXL · ANAVEX LIFE SCIENCES CORP.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -67,6 +84,29 @@
 | Scott Hutton | President & CEO | 2026-02-23 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Scott+Hutton+BIODESIX) |
 | Robin Harper Cowie | CFO, Sec'y & Treasurer | 2026-02-23 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robin+Harper+Cowie+BIODESIX) |
 
+## BDTX · Black Diamond Therapeutics, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Mark A. Velleca | PRESIDENT & CEO | 2026-01-23 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Mark+A.+Velleca+Black) |
+| Elizabeth Buck | CHIEF SCIENTIFIC OFFICER | 2026-01-23 | 2 | [Selective targeting of oncogenic hotspot mutations of the HE](https://pubmed.ncbi.nlm.nih.gov/39438724/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Elizabeth+Buck+Black) |
+| Sergey Yurasov | CHIEF MEDICAL OFFICER | 2026-01-23 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sergey+Yurasov+Black) |
+
+## BIOA · BioAge Labs, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Kristen Fortney | Chief Executive Officer | 2026-02-19 | 12 | [Target identification and assessment in the era of AI.](https://pubmed.ncbi.nlm.nih.gov/42009769/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kristen+Fortney+BioAge) |
+| Paul D Rubin | Chief Medical Officer | 2026-04-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Paul+D+Rubin+BioAge) |
+| Dov A Goldstein | Chief Financial Officer | 2026-04-24 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Dov+A+Goldstein+BioAge) |
+| Eric Morgen | Chief Operating Officer | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Eric+Morgen+BioAge) |
+
+## BMEA · Biomea Fusion, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Michael J.M. Hitchcock | Interim CEO | 2026-04-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+J.M.+Hitchcock+Biomea) |
+
 ## CARL · CARLSMED, INC.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -75,6 +115,17 @@
 | Richard Heppenstall | CFO, Treasurer | 2026-09-30 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Richard+Heppenstall+CARLSMED) |
 | Jeffrey Bertolini | Chief Operating Officer | 2026-09-10 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+Bertolini+CARLSMED) |
 | Leonard M. Greenstein | CFO, Treasurer | 2026-01-30 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leonard+M.+Greenstein+CARLSMED) |
+
+## CBIO · CRESCENT BIOPHARMA, INC.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Joshua T Brumm | Chief Executive Officer | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Joshua+T+Brumm+CRESCENT) |
+| Jan Pinkas | Chief Scientific Officer | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jan+Pinkas+CRESCENT) |
+| Ellie Eunkyung Im | Chief Medical Officer | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ellie+Eunkyung+Im+CRESCENT) |
+| Jonathan Mcneill | President and COO | 2026-09-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jonathan+Mcneill+CRESCENT) |
+| Richard William Scalzo | Chief Financial Officer | 2026-09-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Richard+William+Scalzo+CRESCENT) |
+| Christopher Grant Doughty | Chief Business Officer | 2025-12-17 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Christopher+Grant+Doughty+CRESCENT) |
 
 ## CCLD · CareCloud, Inc.
 
@@ -107,12 +158,63 @@
 | Mary Kay Fenton | Chief Financial Officer | 2026-07-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Mary+Kay+Fenton+Cullinan) |
 | Corrine Savill | Chief Business Officer | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Corrine+Savill+Cullinan) |
 
+## CRBP · Corbus Pharmaceuticals Holdings, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Yuval Cohen | Chief Executive Officer | 2026-08-10 | 2 | [Seventeen years since rimonabant's downfall: reassessing its](https://pubmed.ncbi.nlm.nih.gov/38887179/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yuval+Cohen+Corbus) |
+| Leonardo Viana Nicacio | Chief Medical Officer | 2026-08-17 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leonardo+Viana+Nicacio+Corbus) |
+| Dominic Smethurst | Chief Medical Officer | 2026-03-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Dominic+Smethurst+Corbus) |
+| Nishant C Saxena | Chief Business Officer | 2026-08-12 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Nishant+C+Saxena+Corbus) |
+| Sean F. Moran | Chief Financial Officer | 2026-08-10 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sean+F.+Moran+Corbus) |
+| Ian Hodgson | Chief Operating Officer | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ian+Hodgson+Corbus) |
+
+## CYDY · CytoDyn Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Jacob P Lalezari | Chief Executive Officer | 2026-03-24 | 2 | [Leronlimab Treatment for Multidrug-Resistant HIV-1 (OPTIMIZE](https://pubmed.ncbi.nlm.nih.gov/39972543/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jacob+P+Lalezari+CytoDyn) |
+| Robert E. Hoffman | Chief Financial Officer | 2026-03-24 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robert+E.+Hoffman+CytoDyn) |
+
+## DCTH · DELCATH SYSTEMS, INC.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Gerard J Michel | CHIEF EXECUTIVE OFFICER | 2026-03-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Gerard+J+Michel+DELCATH) |
+| Vojo Vukovic | CHIEF MEDICAL OFFICER | 2026-02-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Vojo+Vukovic+DELCATH) |
+| Sandra Pennell | Chief Financial Officer | 2026-03-06 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sandra+Pennell+DELCATH) |
+| Martha S. Rook | CHIEF OPERATING OFFICER | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Martha+S.+Rook+DELCATH) |
+
+## DTIL · PRECISION BIOSCIENCES INC
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Michael Amoroso | President and CEO | 2026-06-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+Amoroso+PRECISION) |
+| Cassandra Louise Gorsuch | Chief Scientific Officer | 2026-08-03 | 1 | [Efficient elimination of MELAS-associated m.3243G mutant mit](https://pubmed.ncbi.nlm.nih.gov/38036771/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Cassandra+Louise+Gorsuch+PRECISION) |
+| Naresh Haresh Tanna | Chief Financial Officer | 2026-08-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Naresh+Haresh+Tanna+PRECISION) |
+| John Alexander Kelly | Chief Financial Officer | 2026-06-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=John+Alexander+Kelly+PRECISION) |
+
 ## ELDN · Eledon Pharmaceuticals, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
 | David-Alexandre C Gros | Chief Executive Officer | 2026-08-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=David-Alexandre+C+Gros+Eledon) |
 | Steven Perrin | President | 2026-08-04 | 6 | [Porcine kidney xenotransplantation as a bridge to allotransp](https://pubmed.ncbi.nlm.nih.gov/42692038/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+Perrin+Eledon) |
+
+## ELOX · Eloxx Pharmaceuticals, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Sumit Aggarwal | President and CEO | 2026-06-10 | 1 | [Phase 2a study of readthrough therapy in nonsense mutation A](https://pubmed.ncbi.nlm.nih.gov/43019013/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sumit+Aggarwal+Eloxx) |
+
+## EQ · Equillium, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Bruce D. Steel | Chief Executive Officer | 2026-01-09 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Bruce+D.+Steel+Equillium) |
+| Stephen Connelly | President and CSO | 2026-06-05 | 1 | [Soluble urine activated leukocyte cell adhesion molecule is ](https://pubmed.ncbi.nlm.nih.gov/39404817/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Stephen+Connelly+Equillium) |
+| Daniel Bradbury | CHAIRMAN | 2026-05-29 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Daniel+Bradbury+Equillium) |
+| Christine Zedelmayer | Sr. Vice President and COO | 2026-06-05 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Christine+Zedelmayer+Equillium) |
 
 ## FATE · FATE THERAPEUTICS INC
 
@@ -133,7 +235,6 @@
 | Taha Kass-Hout | Chief Technology Officer | 2026-09-04 | 3 | [Decipher-MR: a vision-language foundation model for 3D MRI r](https://pubmed.ncbi.nlm.nih.gov/41935229/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Taha+Kass-Hout+GE+HealthCare) |
 | William K Grogan | Chief Financial Officer | 2026-09-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=William+K+Grogan+GE+HealthCare) |
 | James Saccaro | Chief Financial Officer | 2026-05-01 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=James+Saccaro+GE+HealthCare) |
-| ⚠ 离职 | 2026-10-28 Key management departure: CEO, President | | | [On October 22, 2026, Jeannette Bankes notified GE HealthCare](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/gehc-20261022.htm) | |
 
 ## GH · Guardant Health
 
@@ -215,14 +316,40 @@
 | Myriam Curet | EVP & Chief Medical Officer | 2026-03-11 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Myriam+Curet+Intuitive) |
 | Jamie Samath | EVP & CFO & Enterprise Technol | 2026-03-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jamie+Samath+Intuitive) |
 
-## KALA · KALA BIO, Inc.
+## JANX · Janux Therapeutics, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Avraham Minkowitz | Chief Executive Officer | 2026-02-09 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Avraham+Minkowitz+KALA+BIO) |
-| David E. Lazar | Chief Executive Officer | 2025-12-22 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=David+E.+Lazar+KALA+BIO) |
-| Mary Reumuth | CHIEF FINANCIAL OFFICER | 2025-10-24 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Mary+Reumuth+KALA+BIO) |
-| Darius Kharabi | CHIEF BUSINESS OFFICER | 2025-10-24 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Darius+Kharabi+KALA+BIO) |
+| David Alan Campbell | President and CEO | 2026-07-31 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=David+Alan+Campbell+Janux) |
+| William Go | Chief Medical Officer | 2026-02-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=William+Go+Janux) |
+| Thomas Diraimondo | Chief Scientific Officer | 2026-01-02 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Thomas+Diraimondo+Janux) |
+| Zachariah Mciver | Chief Medical Officer | 2026-01-02 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Zachariah+Mciver+Janux) |
+| Maria Dobek | Vice President, Accounting | 2026-05-13 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Maria+Dobek+Janux) |
+| Andrew Hollman Meyer | Chief Business Officer | 2026-01-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Andrew+Hollman+Meyer+Janux) |
+
+## KROS · Keros Therapeutics, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Jasbir Seehra | CHIEF EXECUTIVE OFFICER | 2026-04-06 | 3 | [RKER-012, a modified ActRIIB-Fc ligand trap with BMP sparing](https://pubmed.ncbi.nlm.nih.gov/42422175/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jasbir+Seehra+Keros) |
+| Lorena Raquel Lerner | Chief Scientific Officer | 2026-08-20 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Lorena+Raquel+Lerner+Keros) |
+| Keith Regnante | CHIEF FINANCIAL OFFICER | 2026-02-26 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Keith+Regnante+Keros) |
+
+## MGNX · MACROGENICS INC
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Eric Blasius Risser | President  and CEO | 2026-02-17 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Eric+Blasius+Risser+MACROGENICS) |
+| Ezio Bonvini | Sr VP, Research & CSO | 2026-08-18 | 4 | [Preclinical Development of MGC028, an ADAM9-Targeted, Glycan](https://pubmed.ncbi.nlm.nih.gov/41166694/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ezio+Bonvini+MACROGENICS) |
+| James Karrels | SVP and CFO | 2026-02-17 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=James+Karrels+MACROGENICS) |
+
+## MGTX · MeiraGTx Holdings plc
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Alexandria Forbes | PRESIDENT & CEO | 2026-08-18 | 4 | [Gene therapy in children with AIPL1-associated severe retina](https://pubmed.ncbi.nlm.nih.gov/39986747/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Alexandria+Forbes+MeiraGTx) |
+| Robert K Zeldin | CHIEF MEDICAL OFFICER | 2026-06-29 | 1 | [Results of a Phase 1 Open-Label, Dose-Escalation Study of Ge](https://pubmed.ncbi.nlm.nih.gov/42216935/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robert+K+Zeldin+MeiraGTx) |
+| Richard Giroux | CFO & COO | 2026-07-21 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Richard+Giroux+MeiraGTx) |
 
 ## NAUT · Nautilus Biotechnology, Inc.
 
@@ -242,6 +369,13 @@
 | Jonathan Sheena | Founder (10-K) | — | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jonathan+Sheena+Natera) |
 | Michael Burkes Brophy | CHIEF FINANCIAL OFFICER | 2026-08-05 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+Burkes+Brophy+Natera) |
 
+## NVCT · Nuvectis Pharma, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Ron Bentsur | Chairman & CEO | 2026-07-01 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ron+Bentsur+Nuvectis) |
+| Michael J. Carson | Vice President, Finance | 2026-08-05 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+J.+Carson+Nuvectis) |
+
 ## OABI · OmniAb, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -249,6 +383,13 @@
 | Matthew W Foehr | President and CEO | 2026-04-07 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+W+Foehr+OmniAb) |
 | Amechi Ekeke Nwachuku | Chief Operating Officer | 2026-08-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Amechi+Ekeke+Nwachuku+OmniAb) |
 | Kurt A Gustafson | Executive VP, Finance and CFO | 2026-04-07 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kurt+A+Gustafson+OmniAb) |
+
+## OCGN · Ocugen, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Shankar Musunuri | Chief Executive Officer | 2026-09-11 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Shankar+Musunuri+Ocugen) |
+| Treerita Essalima Johnson-Greene | Chief Financial Officer | 2026-06-17 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Treerita+Essalima+Johnson-Greene+Ocugen) |
 
 ## ODTX · Odyssey Therapeutics, Inc.
 
@@ -343,6 +484,23 @@
 | Abhimanyu Verma | Chief Technology Officer | 2026-08-26 | 1 | [Antimicrobial Prophylaxis in Solid Organ and Hematopoietic S](https://pubmed.ncbi.nlm.nih.gov/42363442/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Abhimanyu+Verma+SOPHiA) |
 | George Cardoza | Chief Financial Officer | 2026-09-22 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=George+Cardoza+SOPHiA) |
 
+## SRZN · Surrozen, Inc./DE
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Craig C Parker | Chief Executive Officer | 2026-06-16 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Craig+C+Parker+Surrozen) |
+| Yang Li | Exec. Vice President, Research | 2026-06-16 | 9 | [A Targeted R-Spondin Mimetic Induces Hepatocyte-Specific Act](https://pubmed.ncbi.nlm.nih.gov/42662416/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yang+Li+Surrozen) |
+| Andrew Pedrum Maleki | Chief Financial Officer | 2026-06-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Andrew+Pedrum+Maleki+Surrozen) |
+| Charles O Williams | Chief Operating Officer | 2026-06-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Charles+O+Williams+Surrozen) |
+
+## STRO · SUTRO BIOPHARMA, INC.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Jane Chung | Chief Executive Officer | 2026-03-06 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jane+Chung+SUTRO) |
+| Hans-Peter Gerber | CHIEF SCIENTIFIC OFFICER | 2026-09-22 | 4 | [Multi-modal feature learning to prioritize ADCs with favorab](https://pubmed.ncbi.nlm.nih.gov/41996252/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Hans-Peter+Gerber+SUTRO) |
+| Gregory K. Chow | CFO | 2026-06-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Gregory+K.+Chow+SUTRO) |
+
 ## TECX · Tectonic Therapeutic, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -372,4 +530,11 @@
 | Iain Stuart | CHIEF SCIENTIFIC OFFICER | 2026-07-24 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Iain+Stuart+Yarrow) |
 | Tyler Zeronda | CHIEF FINANCIAL OFFICER | 2026-07-29 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Tyler+Zeronda+Yarrow) |
 | Rachael Alford | Chief Operating Officer | 2026-07-29 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Rachael+Alford+Yarrow) |
+
+## ZNTL · Zentalis Pharmaceuticals, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Julia Marie Eastland | CEO & President | 2026-02-10 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Julia+Marie+Eastland+Zentalis) |
+| Ingmar Bruns | Chief Medical Officer | 2026-02-10 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ingmar+Bruns+Zentalis) |
 
