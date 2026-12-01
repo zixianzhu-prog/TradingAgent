@@ -1749,6 +1749,99 @@ CEO Nadim Ahmed在8-K中发表声明显示在任。内部控制截至2025年12�
 - 证伪条件：内部控制重大缺陷披露
 - 证伪条件：监管调查或公司治理诉讼
 
+## DROR · complete
+
+审查记录：`state/serenity-reviews/DROR-claudecli-b102da33f7ae11a8c2da.json`
+
+### supply_chain_map: unknown
+
+证据仅描述了公司产品（AI正畸平台）及笼统提及供应商和合同制造商，但未披露具体的上游原材料投入、关键供应商名称或下游客户关系，供应链图谱不完整。
+
+- 支持 [ev_880602f9df53b06e](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our potential customers, suppliers, contract manufacturers, distributors, and other business partners
+- 缺口：具体上游原材料和部件清单
+- 缺口：合同制造商名称及地理分布
+- 缺口：下游客户（牙医/诊所）的具体关系披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：披露具体供应商名称及采购条款将支持此门
+- 证伪条件：披露已签约分销商或医疗机构合作关系将支持此门
+
+### chokepoint_evidence: unknown
+
+证据中未发现任何供应集中度数据、替代壁垒或市场份额信息。专利组合相关段落讨论的是IP保护策略，属于法律风险披露，不构成卡点证据。AI相关性本身不足以证明卡点。
+
+- 缺口：全球供应商数量及市占率数据
+- 缺口：替代产品的技术壁垒或认证周期证据
+- 缺口：公司在特定原材料或部件节点的控制证明
+- 证伪条件：若有多家供应商可提供同类AI正畸平台技术组件，则卡点不成立
+- 证伪条件：竞争对手已量产类似产品将否定卡点假设
+
+### customer_dependency: unknown
+
+公司处于开发阶段，无收入，证据中无任何客户名称、采购协议、设计赢单或合作公告披露，无法评估客户依赖度。
+
+- 反证 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company is in the development stage, is not generating revenues and has no operating history in the manufacturing and distribution of orthodontic medical devices or platforms for consumer use
+- 缺口：任何已签约或试用客户（牙医/诊所）的披露
+- 缺口：合作伙伴协议或分销协议
+- 缺口：任何形式的用户采用数据
+- 证伪条件：若披露具体医疗机构客户采购合同，则此门可晋升为partial或pass
+
+### pure_play: unknown
+
+证据确认公司仅有一个可报告部门（平台部门），专注于AI正畸平台研发，结构上属于纯标的。但公司目前无收入，无法通过实际收入比例来验证主题敞口，故评为partial。
+
+- 支持 [ev_ac2a5a72e5d00d73](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): the Company has determined that it operates in a single reportable segment
+- 缺口：实际主题收入数据（当前为零）
+- 缺口：产品上市后收入来源的分部披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若公司向非正畸业务转型并产生多元收入，则纯标的属性减弱
+
+### multi_node_control: unknown
+
+证据中无任何关于公司控制多个供应链节点的信息。公司仅开发单一平台产品，且尚未商业化，无垂直整合证据。
+
+- 缺口：公司在供应链中控制两个或以上相连节点的证明
+- 缺口：垂直整合（如原材料采购+制造+分销）的披露
+- 证伪条件：若公司仅为纯软件/平台层，不控制任何制造节点，则此门不适用
+
+### earnings_validation: unknown
+
+证据中最近的财务数据来自2021年第三季度（XBRL），显示现金余额229,022美元、季度收入913美元，距今已逾四年，无法验证当前论点。10-K（2026-02-27）的证据段落均为风险因素和内控披露，不含2025年度收入、现金或烧损数据。
+
+- 支持 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Revenue (Revenues): 913 for 2021-07-01 to 2021-09-30
+- 反证 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company is in the development stage, is not generating revenues and has no operating history in the manufacturing and distribution of orthodontic medical devices or platforms for consumer use
+- 缺口：2025财年收入、毛利率及运营现金流数据
+- 缺口：当前现金余额及烧损率
+- 缺口：里程碑资金充足性的量化披露
+- 证伪条件：若2025年10-K显示现金不足12个月烧损，则融资风险成立
+- 证伪条件：若平台获FDA清关并产生可验证收入，则论点得到正向验证
+
+### counter_thesis: partial
+
+证据中涉及竞争（大型成熟正畸公司）、地缘政治（以色列员工军事征召）及融资摊薄（1:550反向拆股）等风险角度，但缺乏对需求端、替代路径和估值的系统性压力测试，counter-thesis尚未被全面检验。需特别注意：S-1/A注册声明显示公司正在融资，存在严重摊薄风险。
+
+- 支持 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company will face competition from large internationally established aligner companies whose products have been widely accepted
+- 支持 [ev_880602f9df53b06e](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our employees in Israel could be obligated to perform annual reserve duty in the Israeli military and be called for additional active duty under emergency circumstances
+- 支持 [ev_fa5ddca60b028f38](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): 1-for-550 reverse stock split prior to or upon effectiveness of this registration statement
+- 缺口：对Invisalign/爱齐等具体竞争对手市场份额的量化分析
+- 缺口：替代技术路径（传统牙套、其他AI平台）的评估
+- 缺口：估值相对于同类公司的合理性分析
+- 缺口：FDA清关失败情景下的退出路径
+- 证伪条件：若爱齐或其他竞争对手已占据目标市场80%以上份额，则竞争壁垒不存在
+- 证伪条件：若S-1融资失败导致Nasdaq上市申请被拒，则公司资金链断裂
+- 证伪条件：若1:550反向拆股后股价仍不满足Nasdaq最低要求，则上市受阻
+
+### management_governance: partial
+
+10-K（截至2025年12月31日）明确披露内部控制重大缺陷（material weakness）及披露控制无效，根据公司规模和人力资源不足导致职责分离缺失。这是具体的未解决治理问题，故评为partial而非pass。无证据显示CEO/CFO继任风险或正在进行的调查。
+
+- 反证 [ev_b74e644d6aa91730](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our internal control over financial reporting was not effective as of December 31, 2025, due to the size of the Company and available resources, there are limited personnel to assist with the accounting and financial reporting function, which results in a lack of segregation of duties
+- 反证 [ev_e5de41be94a3e401](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our disclosure controls and procedures were not effective to ensure that information required to be disclosed by us in the reports that we file or submit under the Exchange Act
+- 缺口：管理层修复重大缺陷的具体计划和时间表
+- 缺口：独立审计委员会成员背景及独立性披露
+- 缺口：关键高管（CEO/CFO）任职稳定性信息
+- 证伪条件：若重大缺陷在下一份10-K中得到修复并出具无保留意见，则治理评分可晋升
+- 证伪条件：若存在SEC或审计师发起的正式调查，则应降为pending
+
 ## ELDN · complete
 
 审查记录：`state/serenity-reviews/ELDN-claudecli-36e88204e6db74ef6bad.json`
@@ -1969,108 +2062,107 @@ CEO Bob Valamehr在任并领导公司战略执行，新任商业负责人Jamie H
 
 ## FRNM · complete
 
-审查记录：`state/serenity-reviews/FRNM-claudecli-f9ce1d896302364d26e9.json`
+审查记录：`state/serenity-reviews/FRNM-claude-df2d29d5f505483924f5.json`
 
-### supply_chain_map: partial
+### supply_chain_map: pass
 
-可以识别公司产品（SimpleScreen CRC/Lung血液检测）和下游用户（Abbott独家商业化、Exact Sciences和Roche合作），但上游具体供应商（试剂、测序设备、实验室自动化组件）在证据中未披露，无法完整绘制供应链。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。段落描绘的供应链以 Freenome 的 AI 多组学平台为核心：上游可见资金方 Roche Holdings（$7500 万可转换票据）及协作方 Exact Sciences（开发成本报销），产品为 FDA 已批准的 SimpleScreen CRC 及 EarlyCDT Lung 系列，下游商业化方包括获得独家许可的 Exact Sciences、获得美国以外授权的 Roche Sequencing 以及版税收款方 Abbott。财务结果方面，2026 年第三季度许可及合作收入从零跃升至 1.825 亿美元（九个月合计 1.877 亿美元），由 SimpleScreen CRC 获批触发的里程碑付款驱动，与论点（AI 产品推广带动收入增长）一致；但该收入属一次性离散事件，EarlyCDT Lung 服务收入同期小幅下滑（季度 94.2 万对 103.5 万），且管理层明确指出未来收入仍取决于后续里程碑达成，确定性有限。
 
-- 支持 [ev_75233e5f38839fa9](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): Abbott will exclusively commercialize SimpleScreen CRC in the U.S. pursuant to the commercial agreement entered into between Freenome and Abbott in August 2025
-- 支持 [ev_09d9c3e7ae94f22f](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): We believe our partnerships with Exact Sciences and Roche will expand our dataset, expand our potential commercial reach, bolster our research and development efforts
-- 支持 [ev_aba1363092a65d6b](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): Our common platform is designed to evaluate and integrate multiple analytes (e.g., DNA, RNA and proteins) with differentiated wet lab automation capabilities
-- 缺口：上游试剂、测序平台和实验室设备的具体供应商名称
-- 缺口：关键原材料的供应集中度和替代性数据
-- 缺口：生产SimpleScreen检测所需的完整BOM
-- 证伪条件：如果上游检测试剂或测序平台完全依赖单一供应商（如Illumina），则存在未披露的供应链风险
+- 支持 [ev_df6b8edd8e871ec1](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): a promissory note agreement with Roche Holdings, Inc. (“Roche Holdings”) (the “Roche Promissory Note Agreement”) for a $ 75.0 million convertible promissory note (the “Roche Convertible Note”). The Company received total proceeds of $ 75.0 million under these agreements
+- 支持 [ev_8e2c645d70d61b3a](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): development cost reimbursements that are recognized over time
+- 支持 [ev_909e041ec903d202](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): The increase was primarily driven by $180.0 million of revenue recognized under our collaboration agreement with Exact following FDA approval of SimpleScreen CRC in July 2026.
+- 支持 [ev_8e71539af7611262](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): The Company derives revenue from diagnostic and research services performed under a research and services agreement with Roche, and from the sale and distribution of tests and services through its U.K.-based subsidiary, Freenome Ltd.
+- 支持 [ev_29501f9c085d4453](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): EarlyCDT Lung royalties 0.5 0.3 1.3 0.7 EarlyCDT Lung test kits 0.3 0.3 0.8 1.1 EarlyCDT Lung test plates 0.1 0.1 0.2 0.4
+- 支持 [ev_4a3fb6c3d434521a](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): an $8.0 million receivable for the SBX platform delivery milestone from Roche
+- 支持 [ev_dbf5fd59ce2a03cf](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): FDA approval of the Company’s initial version of a Collaboration Product made the exclusive commercialization license effective and transferred control of the license to Exact
+- 支持 [ev_c5b066e66159cd3f](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): grants Roche Sequencing two rights: (a) an exclusive option (the “Option”) to obtain an exclusive, royalty-bearing, sublicensable (subject to certain restrictions) license to certain of the Company’s intellectual property rights for the manufacture and sale of kitted assays for cancer screening, including for colorectal cancer and lung cancer (the “Licensed Products”), outside the U.S.
 
-### chokepoint_evidence: unknown
+### chokepoint_evidence: partial
 
-Freenome是一家液体活检诊断公司，不是半导体/光子供应链中的瓶颈节点。虽然其multiomics平台和$1B+投资构成壁垒，但证据中没有供应集中度或替代障碍的具体数据。竞争对手（Guardant Shield、Grail/Galleri）存在，不符合寡头垄断特征。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。原文中可识别的壁垒仅限于 144 件待审专利申请和专有软件，均属专利/商业秘密类，未见任何具体的供应集中度数字或替代障碍的量化描述，无法支持卡脖子门槛。供应链节点方面，原文仅隐含公司自行采集患者样本（数据节点）和运行机器学习模型（模型/软件节点），但两个节点之间的连接及公司对其的控制均未在原文中明确绑定到同一产品或工作流，无法支持多环节控制门槛。
 
-- 支持 [ev_09d9c3e7ae94f22f](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): The technology backbone of Freenome is underpinned by more than a decade of development and engineering, robust intellectual property, algorithms and more than $1 billion of invested capital
-- 缺口：Freenome在液体活检CRC筛查市场的市场份额数据
-- 缺口：与Guardant Shield、Grail等竞品的直接比较
-- 缺口：替代检测技术的转换成本或锁定效应证据
-- 证伪条件：如果多家竞争对手获得CRC血液筛查FDA批准，则Freenome不具备chokepoint地位
-- 证伪条件：如果大型诊断公司（Roche、Abbott）可自研类似技术，则平台替代性较高
+- 支持 [ev_d45b31aaf5166f46](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We have 144 pending patent applications in our portfolio consisting of 31 pending U.S. patent applications and 113 pending foreign patent applications
+- 支持 [ev_a6b12f731cce97b4](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): our proprietary software, which could substantially help our competitors develop products that are similar to or better than ours and harm our business
+- 反证 [ev_35ab9894e337ecaf](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): Many of these competitors possess greater technical, human and other resources or more local industry knowledge than we do
+- 反证 [ev_ab480fc839a3cc92](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Our competitors and other parties in both the U.S. and abroad, many of which have substantially greater resources and have made substantial investments in patent portfolios and competing technologies
+- 反证 [ev_e9d6d5d15fe5ab52](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): our competitors may market competing products and technology
+- 反证 [ev_d9294569fdd19d37](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also run machine learning models outside of the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property
+- 反证 [ev_bce170c863f4cef0](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): our financial resources will be relatively limited when contrasted with those of many of these competitors
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
-### customer_dependency: partial
+### customer_dependency: pass
 
-Abbott独家商业化SimpleScreen CRC已通过SEC披露确认；Exact Sciences有许可协议含预付款、里程碑付款和可转换票据；Roche有许可及期权协议并持有转换后股份。三大战略合作伙伴均有明确的合同关系和资金流。
+按 Serenity 规则：一手文件披露了客户采用或使用。FRNM 披露了两笔已实现的合同付款（Exact 在 FDA 批准后支付 1 亿美元里程碑款、Roche 在交付 SBX 平台后产生 800 万美元应收账款），构成有名称付款方的合同支出证据；与 Exact（Abbott）和 Roche 的商业化合作协议属于合作公告，原文未披露实际测试量、患者量或站点数；此外存在客户高度集中、里程碑款为一次性收入、关键合作方被 Abbott 收购及 Roche 关联方等风险。
 
-- 支持 [ev_75233e5f38839fa9](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): Abbott will exclusively commercialize SimpleScreen CRC in the U.S. pursuant to the commercial agreement entered into between Freenome and Abbott in August 2025
-- 支持 [ev_df75d64fdc37512a](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): ExactScienceLicenseAgreementUpfrontPaymentsMember frnm:LicenseAndCollaborationMember 2025-11-03
-- 支持 [ev_8354785f87378289](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): 6,460,616 shares of Common Stock issued to Roche (as defined below) pursuant to conversion of the Roche Convertible Note
-- 缺口：Abbott商业化后的实际检测量或销售额数据
-- 缺口：终端患者/医疗系统的实际采用率
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：如果Abbott商业化进展缓慢或终止协议，则收入预期将大幅下降
-- 证伪条件：如果Exact Sciences选择不行使后续里程碑条款
+- 支持 [ev_8c981907fa1c65cb](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): we received a $100.0 million regulatory milestone payment from Exact in September 2026 following FDA approval of SimpleScreen CRC
+- 支持 [ev_1825350114263c9d](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): the Company recorded an $8.0 million receivable from Roche Sequencing, due within 30 days
+- 支持 [ev_445e6b01e013211f](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): we currently have an agreement with Exact which was acquired by Abbott in March 2026, to commercialize SimpleScreen CRC in the U.S. and with Roche to commercialize “kitted” tests outside of the U.S.
 
-### pure_play: pass
+### pure_play: partial
 
-Freenome专注于基于血液的AI/ML早期癌症检测，所有收入来源（许可合作、诊断服务、EarlyCDT Lung试剂盒/板/版税）均围绕这一主题。没有非相关业务分散主题敞口。
+公司聚焦于癌症早期检测（SimpleScreen CRC和Lung）及多组学平台，具有主题一致性，但证据中无分部收入数据，无法量化主题收入敞口，且公司自披露尚未证明能产生实质性产品收入，说明主题收入规模尚小。
 
-- 支持 [ev_aba1363092a65d6b](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): We are an early cancer detection company developing blood-based tests leveraging AI/ML to transform multi-cancer and ultimately multi-disease detection
-- 支持 [ev_09d9c3e7ae94f22f](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): We are pursuing multi-product commercialization supported by a robust data moat that we believe supports rapid test development
-- 支持 [ev_eae38a593cffbee0](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): frnm:DiagnosticAndResearchServicesMember 2026-07-01 2026-09-30
-- 证伪条件：如果公司大规模进入非诊断领域（如治疗药物开发），则纯度降低
+- 支持 [ev_b15bc5b3c2b18f0b](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): multiomics technology platform, SimpleScreen™ CRC, SimpleScreen™ Lung, and our other product candidates
+- 反证 [ev_01ba4069663d33af](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We have not yet demonstrated an ability to generate material product revenue
+- 缺口：分部收入数据
+- 缺口：主题收入占总收入比例
+- 证伪条件：公司宣布进入与癌症筛查无关的重大新业务领域并产生实质性收入
 
 ### multi_node_control: partial
 
-Freenome拥有multiomics发现平台（上游研发节点）和多个检测产品（CRC、Lung），且有自有湿实验室自动化能力，但这更像是垂直整合的单一节点（检测开发+生产），而非控制两个相连的供应链节点。商业化节点已交给Abbott。
+按 Serenity 规则：自己控制的环节（data、model_software、service）不足两个或互不相连。原文中可识别的壁垒仅限于 144 件待审专利申请和专有软件，均属专利/商业秘密类，未见任何具体的供应集中度数字或替代障碍的量化描述，无法支持卡脖子门槛。供应链节点方面，原文仅隐含公司自行采集患者样本（数据节点）和运行机器学习模型（模型/软件节点），但两个节点之间的连接及公司对其的控制均未在原文中明确绑定到同一产品或工作流，无法支持多环节控制门槛。
 
-- 支持 [ev_aba1363092a65d6b](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): Our common platform is designed to evaluate and integrate multiple analytes (e.g., DNA, RNA and proteins) with differentiated wet lab automation capabilities
-- 支持 [ev_4ae39ebf012a2d90](https://www.sec.gov/Archives/edgar/data/2017526/000114036126040186/ef20084075_8k.htm) (primary-document): the Company announced the launch of SimpleScreen™ Lung and a first-of-its-kind offering that enables eligible patients to be screened for both lung and colorectal cancer
-- 反证 [ev_75233e5f38839fa9](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): Abbott will exclusively commercialize SimpleScreen CRC in the U.S. pursuant to the commercial agreement
-- 缺口：Freenome是否自有测序或样本处理能力的证据
-- 缺口：平台技术能否独立于外部测序供应商运行的信息
-- 证伪条件：如果关键实验室流程依赖第三方外包，则multi-node控制更弱
+- 支持 [ev_5594a631db52ae02](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): even if they collect patient samples from countries in which we do have patent protection
+- 支持 [ev_d9294569fdd19d37](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also run machine learning models outside of the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property
+- 支持 [ev_f884c3250ba66a03](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): cancer screening, detection and diagnostic inventions, or software- or machine learning-based inventions may be determined not to be patentable because they fail to meet patent eligibility requirements
+- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、service）不足两个或互不相连
 
-### earnings_validation: partial
+### earnings_validation: pass
 
-Q3 2026收入$183.5M、净利润$60.1M看似强劲，但同比从$1M暴增17628%，主要来自Exact Sciences许可协议确认收入（LicenseAndCollaboration），而非经常性商业检测收入。YTD经营现金流为-$58.7M，说明核心业务仍在烧钱。收入结构尚不能持续验证商业化论点。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。段落描绘的供应链以 Freenome 的 AI 多组学平台为核心：上游可见资金方 Roche Holdings（$7500 万可转换票据）及协作方 Exact Sciences（开发成本报销），产品为 FDA 已批准的 SimpleScreen CRC 及 EarlyCDT Lung 系列，下游商业化方包括获得独家许可的 Exact Sciences、获得美国以外授权的 Roche Sequencing 以及版税收款方 Abbott。财务结果方面，2026 年第三季度许可及合作收入从零跃升至 1.825 亿美元（九个月合计 1.877 亿美元），由 SimpleScreen CRC 获批触发的里程碑付款驱动，与论点（AI 产品推广带动收入增长）一致；但该收入属一次性离散事件，EarlyCDT Lung 服务收入同期小幅下滑（季度 94.2 万对 103.5 万），且管理层明确指出未来收入仍取决于后续里程碑达成，确定性有限。
 
-- 支持 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 183,489,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 60,110,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-12
-- 反证 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 1,035,000, a change of +17628.4%
-- 反证 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -58,696,000 for 2026-01-01 to 2026-09-30
-- 缺口：许可收入与经常性检测收入的具体拆分
-- 缺口：SimpleScreen CRC商业化后的实际检测量
-- 缺口：下一季度收入是否可持续在此水平的指引
-- 证伪条件：如果Q3收入主要为一次性许可确认（cumulative catch-up），Q4收入可能大幅回落
-- 证伪条件：经营现金流持续为负表明盈利能力尚未建立
+- 支持 [ev_440e217f4171fccf](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): License and collaboration revenue was $182.5 million for the three months ended September 30, 2026, compared with no revenue for the same period in 2025. The increase was primarily driven by $180.0 million of revenue recognized under our collaboration agreement with Exact following FDA approval of SimpleScreen CRC in July 2026.
+- 支持 [ev_1ff5c96b637c3fa7](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): License and collaboration revenue was $187.7 million for the nine months ended September 30, 2026, compared with no revenue for the same period in 2025. The increase was primarily driven by $180.0 million of revenue recognized under our collaboration agreement with Exact following FDA approval of SimpleScreen CRC in July 2026.
+- 反证 [ev_25cc41c015abf48b](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Service and other revenue decreased by $0.1 million to $0.9 million for the three months ended September 30, 2026, from $1.0 million for the same period in 2025. The decrease was primarily due to diagnostic and research services performed under a research and service agreement with Roche, which generated $0.3 million of revenue in the three months ended September 30, 2025 and none in 2026.
+- 反证 [ev_dba5ac8fac3e39c0](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Service and other revenue 942 1,035 (93) 2,283 2,530 (247)
 
 ### counter_thesis: partial
 
-反面论点已从多个角度审视：竞争替代（液体活检市场多家竞争者）、收入质量（许可确认vs经常性收入）、现金消耗（YTD -$58.7M运营现金流、$180M现金）、SPAC来源（稀释风险、Selling Securityholders S-1登记）、商业化依赖Abbott单一渠道、以及FDA后续监管风险。风险已识别但未消失。
+按 Serenity 规则：以下方面尚未检验：valuation。原文已覆盖四个维度的反面证据：供应链有具名单一供应商；需求端高度依赖付款方且政策可随时更改；替代路径包括竞品研发和专利规避；地缘政治段落均属 SPAC 模板性披露，Freenome 实际业务集中于美国国内，该维度暴露有限。
 
-- 支持 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 180,379,000 for as of 2026-09-30
-- 支持 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 68,417,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-12
-- 支持 [ev_8354785f87378289](https://www.sec.gov/Archives/edgar/data/2017526/000114036126033585/ny20080283x1_s1.htm) (primary-document): We will not receive any proceeds from the sale of shares of common stock by the Selling Securityholders pursuant to this prospectus
-- 反证 [ev_789e779171a56513](https://www.sec.gov/Archives/edgar/data/2017526/000114036126040186/ef20084075_8k.htm) (primary-document): ability to negotiate definitive contractual arrangements with potential customers; the impact of competitive products and tests; ability to obtain sufficient supply of materials
-- 反证 [ev_388b16a6075a68b3](https://data.sec.gov/api/xbrl/companyfacts/CIK0002017526.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -58,696,000 for 2026-01-01 to 2026-09-30
-- 缺口：Guardant Shield和Grail等竞品的CRC筛查性能直接对比
-- 缺口：保险报销覆盖率和定价压力的具体数据
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：如果竞争对手获得CRC血液筛查FDA批准且性能更优，SimpleScreen CRC市场份额将受到严重威胁
-- 证伪条件：S-1中Selling Securityholders大量抛售可能造成持续的股价压力
-- 证伪条件：如果Abbott商业化不力或终止协议，Freenome缺乏自有销售渠道
-- 证伪条件：R&D季度支出$68M但现金仅$180M，若无新融资或收入增长，现金跑道有限
+- 反证 [ev_7500894af5837440](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): New England Biolabs, Inc. is our sole supplier of reagents for DNA analysis
+- 反证 [ev_1c2d0e93faa83f35](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): certain of the laboratory equipment used in our research and development processes is customized or otherwise not readily replaceable with off-the-shelf alternatives
+- 反证 [ev_f7828df112c87388](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We believe that there are only a limited number of other manufacturers that are capable of supplying and servicing the equipment and materials necessary for our laboratory operations, including sequencers and various associated reagents, and potentially replacing our current suppliers
+- 反证 [ev_89f403c1757046b1](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Transitioning to a new supplier would be time-consuming and expensive, may result in interruptions in our laboratory operations, could affect the performance specifications of our laboratory operations or could require that we revalidate our tests
+- 反证 [ev_9fd21e1dae7ff72d](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We rely on commercial courier delivery services to transport samples to our laboratory facility in a timely and cost-efficient manner and if these delivery services are disrupted, our business will be harmed
+- 反证 [ev_aa2255748bfad331](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Our revenue and commercial success depend on achieving coverage and reimbursement for our tests from payers, including both commercial and government payers
+- 反证 [ev_f10964dd9e629420](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): payers may modify coverage policies, billing rules, documentation requirements, prior authorization processes, utilization controls, or claims-processing practices at any time, often without advance notice
+- 反证 [ev_2ac7f695e5234dee](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): reductions of up to 15% per year may resume beginning in 2027 and continue through 2029
+- 反证 [ev_4f905335578b343b](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Medicare’s NCD for Next Generation Sequencing, first established in 2018 and subsequently updated in 2020, similarly conditions national coverage on FDA authorization and defined patient criteria
+- 反证 [ev_ed94294ca4b4118e](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Payers may perform audits of historically paid claims and attempt to recoup funds years after the funds were initially distributed if the payers believe the funds were paid in error or determine that our tests were medically unnecessary
+- 反证 [ev_b589c740e8c0a94f](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We believe it may take several years to achieve broad coverage and adequate contracted reimbursement with a majority of payers for our tests
+- 反证 [ev_f577e0050faf6121](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): large and long-tenured healthcare, life sciences, or technology companies may initiate research and development of multi-cancer early detection
+- 反证 [ev_b085b2d907e4e995](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also set up laboratories outside the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property, even if they collect patient samples from countries in which we do have patent protection
+- 反证 [ev_d9294569fdd19d37](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also run machine learning models outside of the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property
+- 反证 [ev_424b8b3dc4f91491](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Payers may resist reimbursement for our tests in favor of less expensive tests
+- 反证 [ev_0ab47976148aeacd](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We may also be unable to compete effectively against our competitors because their products and services are superior or because they are more effective or can more quickly develop or commercialize competing products and services
+- 反证 [ev_d2328a3857ffe1d2](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): Our business of pursuing and consummating a Business Combination could be impacted by, among other things, downturns in the financial markets or in economic conditions, export controls, tariffs, trade wars, inflation, increases in interest rates, supply chain disruptions
+- 反证 [ev_7ff2360d71f93b0f](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): The invasion of Ukraine by Russia and the escalation of the Israel-Hamas conflict and the resulting measures that have been taken, and could be taken in the future, by NATO, the United States, the United Kingdom, the European Union, Israel and its neighboring states and other countries have created global security concerns
+- 反证 [ev_df684c484841b06e](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Blood samples need to be received within seven days for analysis at our facility
+- 缺口：按 Serenity 规则：以下方面尚未检验：valuation
+- 证伪条件：Illumina 或 New England Biolabs 停止向 Freenome 供货，且 Freenome 无法在不中断运营的情况下完成替代供应商的验证
+- 证伪条件：Medicare 或覆盖人口最大的商业付款方正式拒绝为 Freenome 核心结直肠癌或多癌检测提供国家/全国覆盖
+- 证伪条件：GRAIL、Exact Sciences 等竞争对手推出临床验证等效或更优的多癌早筛检测，并获得更高或更广泛的报销
+- 证伪条件：PAMA 2027 年削减重启后 Medicare 实际报销率下降超过 30%，导致单次检测现金利润转负
+- 证伪条件：FDA 拒绝或长期推迟批准 Freenome 旗舰检测的上市前审批（PMA 或 De Novo），触发 Medicare NCD 覆盖失效
 
-### management_governance: unknown
+### management_governance: pass
 
-CEO Aaron Elliott在多份SEC文件中签名确认（8-K、10-Q），公司通过SPAC合并于2026年7月20日上市，属于新兴成长型公司。但证据中缺乏董事会构成、独立董事比例、管理层任期和背景等详细治理信息。SPAC来源增加了治理审查的必要性。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Freenome, Inc.（FRNM）的10-Q（2026-11-12签署）显示Aaron Elliott担任CEO、Linh H. Le担任CFO，二人均在任并签署最新季报；通道文件（PCSC代理声明）未披露任何针对公司或管理层的开放性调查，也无继任空缺；但存在SPAC双层股权、创始股利益错位、CFIUS合并审查及发起人控制集中等其他治理风险。
 
-- 支持 [ev_789e779171a56513](https://www.sec.gov/Archives/edgar/data/2017526/000114036126040186/ef20084075_8k.htm) (primary-document): By: /s/ Aaron Elliott Name: Aaron Elliott Title: Chief Executive Officer Date: October 20, 2026
-- 缺口：董事会成员名单和独立董事比例
-- 缺口：CEO及高管团队的详细背景和任期
-- 缺口：SPAC合并后的治理结构变化细节
-- 缺口：是否存在未决诉讼或监管调查
-- 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：如果存在重大未披露的关联方交易或治理缺陷
-- 证伪条件：如果新兴成长型公司的减免报告要求掩盖了治理问题
+- 支持 [ev_1d39ca5300cc2c41](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): By: /s/ Aaron Elliott Aaron Elliott Chief Executive Officer ( Principal Executive Officer ) Date: November 12, 2026
+- 支持 [ev_a84b733e1c0467ae](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): By: /s/ Linh H. Le Linh H. Le Chief Financial Officer ( Principal Financial and Accounting Officer )
+- 支持 [ev_b3184541476daefc](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): FREENOME, INC. Date: November 12, 2026 By: /s/ Aaron Elliott Aaron Elliott Chief Executive Officer ( Principal Executive Officer )
 
 ## GEHC · complete
 
@@ -3265,6 +3357,104 @@ Hyperfine自身不控制任何供应链瓶颈节点。相反，公司依赖单�
 - 证伪条件：关键高管突然离职且无继任安排
 - 证伪条件：发现未披露的关联方交易或治理违规
 
+## IAM · complete
+
+审查记录：`state/serenity-reviews/IAM-claude-0caf0d0d55ca532c541b.json`
+
+### supply_chain_map: pass
+
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。本图谱显示：上游为匿名合同生产商（单一药物原料供应商，大量集中在中国）和 CROs；公司产品为分子超级智能平台（用于合作伙伴的药物发现）；下游为 AbbVie、Takeda、Lundbeck、RevMed、Jazz、Bayer、NVIDIA、Lambda 等，均已在展示索引协议中点名。就论点"平台采用带动收入/客户/合作增长"而言：Q3 2026 整体合作收入同比从 $4.7M 增至 $11.4M（Takeda 新合作驱动），且 Takeda 达成一项成功里程碑，与论点一致；但 Lundbeck 收入九个月同比下降（$6.6M → $5.3M），AbbVie 合作签订后 2026 年度内零收入确认，与论点不一致；AbbVie $47M 剩余交易价格延至 2028 年确认属指引，不构成实际结果。
+
+- 支持 [ev_1d75d304e116ab05](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): We also have partnerships with leading pharmaceutical and technology companies, NVIDIA Corporation (NVIDIA), Lambda, Inc. (Lambda)
+- 支持 [ev_1017dea3e7550f66](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): we will utilize our proprietary molecular superintelligence platform to identify, generate, and optimize small molecule drug candidates directed to three initial collaboration targets.
+- 支持 [ev_5a7543c2b4cb619d](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Our model takes a dual-track approach, tackling both the development of wholly owned internally developed therapeutic assets and partnerships with pharmaceutical and technology companies, including drug discovery and development for third-party pharmaceutical partners using our molecular superintelligence platform.
+- 支持 [ev_1e654059528d9c7f](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): cloud compute and storage spend increased by $0.4 million as we invested in our platform to support internal and partnership discovery efforts by training new versions of our AI models and further developing our agentic laboratory automation capabilities.
+- 支持 [ev_76349a235451aebd](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): AbbVie has an exclusive option, exercisable during a defined option period, to obtain an exclusive, worldwide, royalty-bearing, sublicensable license under certain of our patents and know-how to develop, manufacture, commercialize and otherwise exploit certain compounds and products directed to that collaboration target.
+- 支持 [ev_285f20d3e46cd918](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Research Collaboration and License Agreement by and between the Registrant and Takeda Pharmaceuticals, U.S.A., Inc., dated February 3, 2026.
+- 支持 [ev_c33271580aadf9d6](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): If Lundbeck exercises the option, Lundbeck is required to pay us an option exercise fee as well as success-based development and commercial milestone payments upon the achievement of specified events with respect to licensed products
+- 支持 [ev_faca32ecadaa76df](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): We have material partnership agreements with AbbVie Group Holdings Limited (AbbVie), Takeda Pharmaceuticals, U.S.A., Inc. (Takeda), and H. Lundbeck A/S (Lundbeck). We also have partnerships with leading pharmaceutical and technology companies, NVIDIA Corporation (NVIDIA), Lambda, Inc. (Lambda), Revolution Medicines, Inc. (RevMed), Jazz Pharmaceuticals Ireland Limited (Jazz Pharmaceuticals), and Bayer Healthcare LLC (Bayer).
+
+### chokepoint_evidence: partial
+
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。通道证据方面，IAM 对 IAM1363、IAM217、IAM-C1 三个候选药物均只有在申专利，截至 2026-11-19 对 IAM217 和 IAM-C1 尚无已授权专利，不构成已验证的替代壁垒；制造环节明确依赖第三方 CRO 和合同制造商（company_depends），未见市场份额或唯一供应商证据。多环节控制方面，公司自主运营"分子超级智能平台"（model_software）和药物候选设计（design），但制造节点外包给第三方，两个自营节点之间缺乏原文将其绑定为同一产品供应链相邻环节的证据。
+
+- 支持 [ev_1f57bd9c89d652d4](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): As of November 10, 2026, we do not own any issued patents with respect to drug candidates IAM217 or IAM-C1. These drug candidates are covered by pending U.S. patent applications and PCT patent applications.
+- 支持 [ev_cc15a701f021e931](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): This would allow our competitors to create similar solutions with less development effort and time
+- 反证 [ev_9cfcf1bb530bec0a](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): those of any of our CROs, manufacturers, other contractors, or consultants or potential future partners
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+
+### customer_dependency: pass
+
+按 Serenity 规则：一手文件披露了客户采用或使用。采用证据：截至2026年9月30日有四名客户的应收款（$50.9M+$4.9M），AbbVie已于2026年10月支付预付款，Enchant v3已部署于多个合作项目。合作公告：与AbbVie、Takeda、Lundbeck列为"重要合作"，另与NVIDIA、Lambda、RevMed、Jazz、Bayer有合作，但多数仅为协议宣布，未披露具体使用量或付款金额。其他风险：收入高度集中于少数合作伙伴，任何一家流失均可能实质影响营收。
+
+- 支持 [ev_7972897cace20272](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): the Company had $ 50.9 million in accounts receivable and $ 4.9 million in unbilled receivables with four customers
+- 支持 [ev_3aab1ca60d81c932](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): the Company had $ 0.3 million in accounts receivable and $ 1.0 million in unbilled receivables with two customers
+- 支持 [ev_ce997509223995df](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): we received upfront payments in October 2026 from AbbVie in consideration for the rights and licenses to be granted to AbbVie under the AbbVie Agreements
+- 支持 [ev_55d2153a51fc5a0a](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Enchant v3 is deployed across Iambic’s internal programs and partnerships, including the AbbVie Collaboration
+- 支持 [ev_012474fd82b0ea19](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): We have material partnership agreements with AbbVie Group Holdings Limited (AbbVie), Takeda Pharmaceuticals, U.S.A., Inc. (Takeda), and H. Lundbeck A/S (Lundbeck).
+- 支持 [ev_3ad6e06af2f94748](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): We also have partnerships with leading pharmaceutical and technology companies, NVIDIA Corporation (NVIDIA), Lambda, Inc. (Lambda), Revolution Medicines, Inc. (RevMed), Jazz Pharmaceuticals Ireland Limited (Jazz Pharmaceuticals), and Bayer Healthcare LLC (Bayer).
+- 支持 [ev_aa67a7117df289a1](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): we entered into a Collaboration and Option to License Agreement with AbbVie (AbbVie Collaboration Agreement), pursuant to which we apply our proprietary molecular superintelligence platform, together with our integrated high-throughput experimental capabilities
+
+### pure_play: partial
+
+公司描述为专注于AI药物发现平台，但没有分部收入明细，无法确认主题收入敞口比例；同时公司兼有自主研发管线和合作研究业务两块，业务并非单一。
+
+- 支持 [ev_17a8a4ae08652fb5](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): a technology and clinical-stage life sciences company developing novel medicines using its proprietary molecular superintelligence platform
+- 支持 [ev_a6c00e05d6b6573c](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): we will need to transition from a company primarily focused on research and development and the performance of drug discovery on behalf of ourselves and our partners to a company that is also capable of commercializing its own drug products
+- 缺口：分部收入拆分（合作研究 vs. 自主管线）
+- 缺口：AI平台收入占总收入的比例
+- 证伪条件：若未来收入主要来自非AI相关传统药物销售，则纯粹主题敞口减弱
+
+### multi_node_control: partial
+
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。通道证据方面，IAM 对 IAM1363、IAM217、IAM-C1 三个候选药物均只有在申专利，截至 2026-11-19 对 IAM217 和 IAM-C1 尚无已授权专利，不构成已验证的替代壁垒；制造环节明确依赖第三方 CRO 和合同制造商（company_depends），未见市场份额或唯一供应商证据。多环节控制方面，公司自主运营"分子超级智能平台"（model_software）和药物候选设计（design），但制造节点外包给第三方，两个自营节点之间缺乏原文将其绑定为同一产品供应链相邻环节的证据。
+
+- 支持 [ev_08d528aff395d74c](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): our molecular superintelligence platform has the potential to identify more promising molecules than traditional methods
+- 支持 [ev_27dff73c40aea233](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): our ability to develop, manufacture, market and sell IAM1363, IAM217, and IAM-C1, and any future drug candidates while avoiding infringement of third-party patents
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
+
+### earnings_validation: pass
+
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。本图谱显示：上游为匿名合同生产商（单一药物原料供应商，大量集中在中国）和 CROs；公司产品为分子超级智能平台（用于合作伙伴的药物发现）；下游为 AbbVie、Takeda、Lundbeck、RevMed、Jazz、Bayer、NVIDIA、Lambda 等，均已在展示索引协议中点名。就论点"平台采用带动收入/客户/合作增长"而言：Q3 2026 整体合作收入同比从 $4.7M 增至 $11.4M（Takeda 新合作驱动），且 Takeda 达成一项成功里程碑，与论点一致；但 Lundbeck 收入九个月同比下降（$6.6M → $5.3M），AbbVie 合作签订后 2026 年度内零收入确认，与论点不一致；AbbVie $47M 剩余交易价格延至 2028 年确认属指引，不构成实际结果。
+
+- 支持 [ev_0a256de808274314](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Collaboration revenue was $11.4 million for the three months ended September 30, 2026, compared to $4.7 million for the three months ended September 30, 2025. This $6.7 million increase in collaboration revenue was primarily due to the progress in research program activities with Takeda, which commenced in the first quarter of 2026.
+- 支持 [ev_cd6dd66ba3df7b4d](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): during the three months ended September 30, 2026, one success-based research milestone with Takeda was achieved.
+- 反证 [ev_2e680300977da686](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): For the nine months ended September 30, 2026 and 2025, we recognized $5.3 million and $6.6 million, respectively, in revenue related to the Lundbeck Agreement.
+- 反证 [ev_16ac4b9cef66eeca](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): For the three and nine months ended September 30, 2026, no revenue was recognized related to the AbbVie Agreements.
+
+### counter_thesis: pass
+
+按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。原文对反面案例的覆盖较为全面：供应链集中于中国、替代技术快速迭代、地缘政治（1260H 名单关联、百分之百药品关税）以及医保报销不确定性均有具体披露；四个维度均已受到压力测试。
+
+- 反证 [ev_cfe6d95773f90ff5](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): A significant portion of our third-party manufacturing is concentrated with contract manufacturers located in, or affiliated with entities based in, China.
+- 反证 [ev_3475f0e6fce644d9](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): If we were to need to find alternative manufacturing facilities it would significantly impact our ability to develop, obtain regulatory approval for or market our drug candidates, if approved.
+- 反证 [ev_007a76ba57f9ae7c](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Our ability to meet these service level and performance commitments depends on the continuous, effective, and reliable operation of our software, the underlying computational infrastructure, and third-party cloud and hardware providers on which that software depends
+- 反证 [ev_2007545d14cf1621](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): The success of our drug candidates, if approved, depends on the availability of coverage and adequate reimbursement from third-party payors.
+- 反证 [ev_d5869633e851c3f2](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): Coverage and reimbursement may be limited or unavailable in certain market segments for our drug candidates, if approved, which could make it difficult for us to sell any drug candidates profitably.
+- 反证 [ev_725c82cfb7db135f](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): our estimates regarding our expenses, future revenue, capital requirements, anticipated cash runway and financial performance, including our ability to achieve or maintain profitability, and our need for and ability to obtain additional financing
+- 反证 [ev_8bd6e2547e67382e](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): We also face competition from biotechnology companies based in the People’s Republic of China (China) that may develop, train, and deploy advanced computational models more rapidly or at lower cost given substantial government investment and access to large biological and clinical datasets.
+- 反证 [ev_e48615d15b68a1b6](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): competing models, including open source and commercially available alternatives, are rapidly advancing. Our current benchmark positioning may not hold, and our differentiation could erode if competitors achieve comparable or superior performanc
+- 反证 [ev_ff69a3ceaac6d92c](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): advances in general-purpose or “frontier” AI applied to drug discovery and development
+- 反证 [ev_a8d57b304401ac27](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): This would allow our competitors to create similar solutions with less development effort and time.
+- 反证 [ev_be45c8a70099f353](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): n the 1260H List. This association could affect the perception of our business among third parties, and could delay or impede clinical trials and commercialization of our candidates.
+- 反证 [ev_389f3024b637aa09](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): in July 2026, the U.S. government began imposing a tariff of up to 100% on the import of certain branded pharmaceutical drugs.
+- 反证 [ev_f255b1009a3e1fe7](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): legislative and regulatory proposals in the United States that would restrict or disincentivize biopharmaceutical companies from contracting with certain foreign, including China-based or China-affiliated, manufacturers and service providers.
+- 反证 [ev_7cb4aa38358b5f88](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): The rule further requires U.S. persons to obtain from certain foreign counterparties contractual commitments to refrain from engaging in subsequent transfers of sensitive personal data to entities located in China or with other specified links to China and other designated countries.
+- 反证 [ev_06bb06cf25352f1a](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): export and import controls and economic sanctions could also adversely affect our supply chain.
+- 证伪条件：Enchant 或 NeuralPLexer 在主流公开基准（如 CASP、PoseBusters）上被开源模型或中国竞争对手超越，且差距持续扩大
+- 证伪条件：中国合同制造商因 BIOSECURE 类立法或制裁被迫退出，导致临床供应中断或转移成本超出现有资金承受能力
+- 证伪条件：公司正式被列入 NDAA 1260H 名单，导致现有合作方终止协议
+- 证伪条件：美国医保（Medicare/Medicaid）或私人保险商拒绝为其首个获批候选药物提供报销覆盖
+- 证伪条件：公司在现有现金跑道耗尽前未能完成任何一条管线的 IND 申请或一期临床入组
+- 证伪条件：通用前沿大模型（如 GPT 系列）推出药物发现专用版本，使大型制药合作方选择自研而非外包给 IAM
+
+### management_governance: pass
+
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026-11-19 的 10-Q 签名页显示 Thomas Miller（CEO）和 Michael Secora（CFO）均亲笔签署，领导层在任，无调查或继任问题披露。
+
+- 支持 [ev_99daf44768110c6c](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): By: /s/ Thomas Miller, Ph.D. Thomas Miller, Ph.D. Chief Executive Officer (Principal Executive Officer) Date: November 19, 2026
+- 支持 [ev_f59bd55c83264cc1](https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/iam-20260930.htm) (primary-document): By: /s/ Michael Secora, Ph.D. Michael Secora, Ph.D. Chief Financial Officer (Principal Financial and Accounting Officer)
+
 ## IBIO · complete
 
 审查记录：`state/serenity-reviews/IBIO-claudecli-3aabfb68e13b5fb4a1f8.json`
@@ -3855,6 +4045,95 @@ XBRL标签表明公司为单一报告分部，暗示业务聚焦，但缺乏叙�
 - 证伪条件：关键高管近期离职
 - 证伪条件：SEC调查或审计意见保留
 - 证伪条件：内部控制重大缺陷
+
+## KARD · complete
+
+审查记录：`state/serenity-reviews/KARD-claudecli-a59786df8904e9540d38.json`
+
+### supply_chain_map: unknown
+
+招募说明书描述了公司作为心血管精准治疗药物开发商的角色，并提及使用第三方可穿戴传感器作为上游输入，三个在研药物作为产品，心血管病患者作为下游用户。但缺乏具体命名的原料药供应商、CDMO/CRO合作方，以及与医院或支付方的具体合同关系。
+
+- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Kardigan is a clinical-stage precision therapeutics company developing medicines that target the root cause of specific cardiovascular diseases where no approved treatments exist
+- 缺口：命名的原料药/活性药物成分上游供应商
+- 缺口：具体CDMO或CRO合作方名称及协议
+- 缺口：与医疗机构或支付方的具体下游商业关系
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若有证据显示关键供应商不可替代或已终止合作
+
+### chokepoint_evidence: partial
+
+证据显示公司专注于目前无获批治疗方案的适应症，这代表一定的治疗卡口地位，但这属于临床未满足需求，而非供应链集中度或实质性替代壁垒。没有证据显示公司控制关键物理/化学输入节点，或在供应端构成卡口。
+
+- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): advancing three late-stage cardiovascular therapies in indications for which no approved therapies currently exist
+- 缺口：具体供应集中度数据（如全球市场份额占比）
+- 缺口：关键输入节点的替代周期和壁垒
+- 缺口：竞争性在研药物数量及各自进展
+- 证伪条件：若有证据显示同适应症已有多家公司处于同等或更晚期研发阶段
+- 证伪条件：若有证据显示关键专利或平台技术存在替代路径
+
+### customer_dependency: unknown
+
+公司为临床阶段，尚无获批产品，证据中未披露任何商业客户、合作伙伴采购协议或医院/支付方采用记录。临床试验受试者不构成商业客户。
+
+- 缺口：任何已披露的商业客户或战略合作采购协议
+- 缺口：支付方覆盖意向或医院系统采用声明
+- 证伪条件：若有证据显示潜在采购方已明确拒绝或转向竞争产品
+
+### pure_play: unknown
+
+全部三条管线药物及Prolaio平台均聚焦于心血管疾病领域，业务完全集中于心血管精准医疗主题。但公司尚无商业收入，无法评估主题收入敞口，故仅能评为partial而非pass。
+
+- 缺口：分部收入数据以量化主题收入比例
+- 缺口：Prolaio平台是否向外部授权产生独立收入
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若有证据显示公司从事心血管以外的重大业务
+
+### multi_node_control: unknown
+
+公司同时拥有三条在研药物（治疗节点）和具有FDA Class I/II清关算法的Prolaio数据分析平台（数字健康节点），两者通过临床试验流程相连。但Prolaio目前仅用于支持内部临床试验，尚不构成独立商业化节点，因此供应链多节点控制证据不充分。
+
+- 缺口：Prolaio平台向第三方商业授权或独立销售的证据
+- 缺口：两个节点在供应链上形成协同控制的具体描述
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若有证据显示Prolaio平台仅为内部工具且无商业化计划
+
+### earnings_validation: partial
+
+公司为临床阶段，无获批产品，无商业收入，自成立以来持续亏损。IPO募得约3.72亿美元净收益，但证据中未披露具体现金余额、季度烧钱速率或跑道月数，无法核实是否足以支撑三条2b/3期管线的下一个里程碑节点。
+
+- 支持 [ev_4f4e5da0332f8e87](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Proceeds, before expenses, to Kardigan, Inc. $ 14.88 $ 372,000,000
+- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We have incurred significant financial losses since our inception and anticipate that we will continue to incur significant financial losses for the foreseeable future
+- 缺口：明确的现金余额和季度烧钱速率数字
+- 缺口：各管线试验预计完成时间及对应资本需求
+- 缺口：12个月以上跑道的具体财务测算
+- 证伪条件：若有证据显示IPO后现金低于一年烧钱量且无已披露的融资计划
+
+### counter_thesis: unknown
+
+招募说明书列出了多项风险因素，包括临床试验失败风险、监管审批不确定性、市场规模可能低于预期及额外融资需求。这些风险在文件中有所探讨，但均为通用风险因素语言，缺乏具体命名竞争对手、替代疗法或已失败试验等具体反面事实。IPO刚完成，后续融资摊薄是值得关注的现实路径。
+
+- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Even if this offering is successful, we will require additional funding in order to finance our operations. If we are unable to raise capital when needed, or on acceptable terms, we could be forced to delay, reduce or eliminate our product development programs
+- 缺口：具体命名的同适应症竞争药物及其临床进展
+- 缺口：地缘政治风险分析
+- 缺口：估值对比分析
+- 缺口：已有疗法替代风险的量化评估
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若有竞争对手在同一适应症取得更早期阳性数据
+- 证伪条件：若募资后现金跑道不足12个月则融资摊薄风险需明确纳入反面分析
+
+### management_governance: partial
+
+证据中明确披露了CEO和CMO的姓名、具体履历及在MyoKardia的成功先例（mavacamten获批），以及知名机构投资者背书，无未解决的监管调查或继任危机迹象，治理信息披露充分。
+
+- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Tassos Gianakakos, Co-Founder, President and Chief Executive Officer. Over 20 years of biopharma leadership, former CEO of MyoKardia, and co-founder of Prolaio, Inc.
+- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): supported by leading life sciences investors including ARCH Venture Partners, HRTG Partners, Perceptive Advisors, T. Rowe Price, and Fidelity Management & Research
+- 缺口：董事会独立性构成及关键委员会信息
+- 缺口：创始人持股比例及潜在控制权集中问题
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若有证据显示存在未披露的监管调查或关键管理层离职
 
 ## MDT · complete
 
@@ -4822,6 +5101,97 @@ CEO JD Finley和CMO Mitch Jones（M.D., Ph.D.）有明确披露。但存在严�
 - 证伪条件：SEC或Nasdaq对公司发起调查或处罚
 - 证伪条件：关键管理层（CEO或CMO）离职
 
+## PBLS · complete
+
+审查记录：`state/serenity-reviews/PBLS-claude-ecb596e17d9af73c4d8f.json`
+
+### supply_chain_map: pass
+
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱：上游为 WuXi AppTec、Bachem Americas（提供 API）和 Alcami Corporation（药品生产），均经协议点名；产品为 Helicon 平台驱动的候选药物管线；下游目前仅限合作伙伴 Regeneron 和 Altos（关联方），尚无产品销售收入。财务结果与论点的关系：公司 2026 年第三季度首次确认合作收入 210 万美元，前九个月合计 226 万美元（上年同期为零），来源正是两项新协议，与"AI 平台推动收入增长"论点一致；管理层前瞻性指引同向；但公司明确表示尚无产品销售收入，该项与论点无关。
+
+- 支持 [ev_7481cb635486984d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): we are party to agreements with WuXi AppTec Co. Ltd. (“WuXi”) and Bachem Americas, Inc. for our active pharmaceutical ingredient (“API”), and Alcami Corporation (“Alcami”) for our drug product manufacturing
+- 支持 [ev_7481cb635486984d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): we are party to agreements with WuXi AppTec Co. Ltd. (“WuXi”) and Bachem Americas, Inc. for our active pharmaceutical ingredient (“API”), and Alcami Corporation (“Alcami”) for our drug product manufacturing
+- 支持 [ev_7481cb635486984d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): we are party to agreements with WuXi AppTec Co. Ltd. (“WuXi”) and Bachem Americas, Inc. for our active pharmaceutical ingredient (“API”), and Alcami Corporation (“Alcami”) for our drug product manufacturing
+- 支持 [ev_bd13bc8f205dfb7a](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): We are substantially dependent on the successful application of our Helicon discovery platform to develop programs and product candidates that can be commercialized by us or our current or future collaboration partners.
+- 支持 [ev_520c7d8d117eda37](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Issues relating to our use of AI in the identification of our programs and the engineering and development of our product candidates could adversely affect our business and operating results.
+- 支持 [ev_abdb8c245aee1f36](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): $0.7 million of revenue generated under the Regeneron Agreement, which was entered into in May 2026
+- 支持 [ev_1ad6962212c33f1f](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): $1.4 million of revenue generated under a research collaboration and option agreement entered into with Altos, a related party, in August 2026
+
+### chokepoint_evidence: unknown
+
+按 Serenity 规则：未找到供应集中或替代壁垒的证据。文件只披露了专利和商业秘密的不确定性风险，未提供任何具体供应集中度或替代壁垒的证据，两条引文均以风险警示口吻呈现，无法支持卡脖子或多环节控制门槛。公司自建 Helicon 发现平台（模型/软件），制造依赖 CRO 和合同制造商（第三方），销售无自身经验，仅覆盖一个自建环节，不满足相邻两节均由公司控制的要求。
+
+- 缺口：按 Serenity 规则：未找到供应集中或替代壁垒的证据
+
+### customer_dependency: pass
+
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露 Regeneron 于 2026 年 6 月实际支付 5000 万美元预付款、并承诺追加 7500 万美元股权投资，为有名称的付费客户且有实际到账金额，属于已签约支出证据；剩余未履行履约义务 4080 万美元亦为合同承诺金额。ARTBIO 合作协议仅为合作公告，报告期内未发生任何费用，不构成采用证据。
+
+- 支持 [ev_7fbb5d56d3319b1d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Regeneron agreed to make a $50.0 million upfront payment, which we received in June 2026
+- 支持 [ev_778c34c6f9c77186](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): invest $75.0 million in our then next equity financing, subject to certain conditions
+- 支持 [ev_6f321727f381bee2](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): the aggregate amount of the transaction price allocated to unsatisfied or partially unsatisfied performance obligations was $ 40.8 million
+- 支持 [ev_9fb1c91fedf3528b](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): of the research collaboration agreement to ARTBIO . No eligible costs were incurred by us or ARTBIO during the nine months ended September 30, 2026
+- 支持 [ev_e8936b3ca2445147](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): In May 2026, we entered into the Regeneron Agreement with Regeneron to discover, develop, and commercialize Helicons
+
+### pure_play: unknown
+
+收入确认政策表明公司通过知识产权许可和研发服务获取收入，但无业务分部数据，无法评估主题收入占比或是否为纯正标的。
+
+- 支持 [ev_3ac6d94f5631b88f](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): The promised goods or services in our arrangements typically consist of license rights to our intellectual property and research and development services.
+- 缺口：业务分部收入拆分
+- 缺口：产品线或治疗领域描述
+- 缺口：非核心业务收入占比
+
+### multi_node_control: partial
+
+按 Serenity 规则：自己控制的环节（model_software）不足两个或互不相连。文件只披露了专利和商业秘密的不确定性风险，未提供任何具体供应集中度或替代壁垒的证据，两条引文均以风险警示口吻呈现，无法支持卡脖子或多环节控制门槛。公司自建 Helicon 发现平台（模型/软件），制造依赖 CRO 和合同制造商（第三方），销售无自身经验，仅覆盖一个自建环节，不满足相邻两节均由公司控制的要求。
+
+- 支持 [ev_ef4613ebc8dacbcf](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): related to our Helicon discovery platform, product candidates and other proprietary technologies that are important to our business
+- 缺口：按 Serenity 规则：自己控制的环节（model_software）不足两个或互不相连
+
+### earnings_validation: pass
+
+按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图谱：上游为 WuXi AppTec、Bachem Americas（提供 API）和 Alcami Corporation（药品生产），均经协议点名；产品为 Helicon 平台驱动的候选药物管线；下游目前仅限合作伙伴 Regeneron 和 Altos（关联方），尚无产品销售收入。财务结果与论点的关系：公司 2026 年第三季度首次确认合作收入 210 万美元，前九个月合计 226 万美元（上年同期为零），来源正是两项新协议，与"AI 平台推动收入增长"论点一致；管理层前瞻性指引同向；但公司明确表示尚无产品销售收入，该项与论点无关。
+
+- 支持 [ev_e0afe8d351d7cd1d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Collaboration revenue was $2.1 million for the three months ended September 30, 2026 and consisted of $0.7 million of revenue generated under the Regeneron Agreement, which was entered into in May 2026, and $1.4 million of revenue generated under a research collaboration and option agreement entered into with Altos
+- 支持 [ev_55649264ab9006d5](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Total revenue 2,262 — 2,262 *
+
+### counter_thesis: partial
+
+按 Serenity 规则：以下方面尚未检验：valuation。文件支持对供应链、需求端、替代竞争和地缘政治四个维度均做了审查，反面案例已存在且有原文支撑；公司处于临床阶段、尚无商业收入，每个维度的风险均属实质性，而非假设性。
+
+- 反证 [ev_d0ffea42996175af](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): we are party to an agreement with Alcami, which is currently our sole supplier for drug product. Any change in our relationships with such suppliers or changes to contractual terms of our agreements with them could adversely affect our business
+- 反证 [ev_e860bf0aa0dc3d77](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): We depend on sole source and limited source suppliers for certain raw materials, APIs, drug products, drug substances and other materials used in our product candidates
+- 反证 [ev_ae288e17888b05a3](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): current demand for certain types of GPUs, RAM and networking equipment far exceeds supply, impacting the price and availability of such hardware
+- 反证 [ev_180d4dc7b63f7aab](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): the cost of new equipment has been and may in the future be unpredictable, and may also be significantly higher than our historical costs
+- 反证 [ev_d604710bb1d12db7](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): commercial success of any approved products will also depend in large part on the availability of coverage and adequate reimbursement from third-party payors, including government payors such as the Medicare and Medicaid programs
+- 反证 [ev_ffbc307036c0d3c6](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Sales of our product candidates will depend substantially, both domestically and abroad, on the extent to which the costs of our product candidates will be paid by health maintenance, managed care, pharmacy benefit and similar healthcare management organizations
+- 反证 [ev_09d0f7e57c9299cf](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): the willingness of the target patient population to try new therapies and of physicians to prescribe these therapies
+- 反证 [ev_d4545efe93bea60f](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): In most cases, we do not currently plan to run head-to-head clinical trials evaluating our product candidates against the current standards of care, which may make it more challenging for our product candidates to compete against the current standards of care
+- 反证 [ev_1d470d8147cd99e8](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): our competitors may be more successful than us in obtaining patent protection, regulatory exclusivities or FDA approval and commercialize products or achieve widespread market acceptance more rapidly than we do
+- 反证 [ev_a453754ef611b7ad](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Our competitors may also succeed in developing, acquiring or licensing technologies and drug products that are more effective or less costly than our product candidates, which could render our product candidates obsolete and noncompetitive
+- 反证 [ev_6d62239a168dcaa5](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): new software or hardware enhancement or the integration of software or hardware from a third-party licensor may not be introduced in a timely or cost-effective manner; may interfere with our intellectual property; may not keep pace with technological developments
+- 反证 [ev_789b402631c81f8a](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Certain former employees have obtained employment with companies or academic institutions that could be considered competitive with us and are operating their business in areas that are similar to ours, including in their business model, product design efforts, product development or formulation technology
+- 反证 [ev_d748cf1f1592d62a](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): there is currently significant uncertainty about the future relationship between the United States and various other countries, including China, with respect to trade policies, treaties, government regulations and tariffs
+- 反证 [ev_8de82f9781be520d](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): It is possible further tariffs may be imposed that could affect imports of active pharmaceutical ingredients used in our product candidates, or our business may be adversely impacted by retaliatory trade measures taken by China or other countries
+- 反证 [ev_e83180c889f32bc8](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): new tariffs ranging from approximately 10%-12.5% on virtually all imports to the United States. The United States has also imposed significantly higher tariffs applicable to certain imports in select industries, including certain pharmaceuticals
+- 反证 [ev_cdaa7135de965d25](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): Current or future tariffs will result in increased research and development expenses, including with respect to increased costs associated with APIs, raw materials, laboratory equipment and research materials and components
+- 缺口：按 Serenity 规则：以下方面尚未检验：valuation
+- 证伪条件：唯一药品供应商 Alcami 终止合同、停止生产或被竞争对手收购
+- 证伪条件：BIOSECURE 法案 OMB 名单正式公布后，公司现有中国相关供应商被列入，导致 CDMO 链断裂
+- 证伪条件：CMS 或主要私人险企在首个产品获批后拒绝将其纳入报销目录
+- 证伪条件：竞争对手在相同适应症的产品先于 PBLS 获批且临床数据优于其产品
+- 证伪条件：GPU/RAM 价格持续上涨或配额限制导致 Helicon 平台研发进度延误超过 12 个月
+- 证伪条件：美国对制药进口加征额外关税，API 采购成本超过公司现有现金跑道所能承受的范围
+- 证伪条件：核心科学人员离职并加入竞争对手，导致重要技术秘密外泄且法律救济无效
+
+### management_governance: pass
+
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月12日的10-Q签字页显示，Mathai Mammen 以董事长兼首席执行官身份签署，Thomas Kotarakos 以首席财务官身份签署，两人均在任。通道内无调查或继任披露。
+
+- 支持 [ev_49f96ceb0f283b22](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): By: /s/ Mathai Mammen, M.D., Ph.D. Mathai Mammen, M.D., Ph.D. Chairman, Chief Executive Officer and President Date: November 12, 2026
+- 支持 [ev_9eddfb2b547ebeff](https://www.sec.gov/Archives/edgar/data/1657677/000119312526458388/ck0001657677-20260930.htm) (primary-document): By: /s/ Thomas Kotarakos Thomas Kotarakos Chief Financial Officer
+
 ## PHG · complete
 
 审查记录：`state/serenity-reviews/PHG-claudecli-3a0d5e6425f835bb5139.json`
@@ -5641,6 +6011,103 @@ SEC一手材料提供了带日期的实际公司级收入、利润、现金或�
 - 缺口：未决调查、诉讼和继任计划
 - 证伪条件：关键高管突然离任且无明确继任安排
 - 证伪条件：出现重大内控缺陷、监管调查或利益冲突
+
+## SCTX · complete
+
+审查记录：`state/serenity-reviews/SCTX-claudecli-67f5fa129b5f34a4f51c.json`
+
+### supply_chain_map: unknown
+
+证据部分描绘供应链：公司以自有CRISPR酶基础为上游技术，开发STX-1150等基因药物为产品，与Sanofi和Lilly建立合作为下游商业出口，目标患者为ASCVD患者群体。但缺乏具体上游原材料或制造合作伙伴，以及商业销售渠道的信息。
+
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We are a clinical-stage biotechnology company engineering purpose-built in vivo CRISPR technologies designed to extend healthy lifespan
+- 缺口：具体上游生物原材料和递送技术供应商
+- 缺口：制造合作伙伴（CDMO等）
+- 缺口：商业销售渠道或市场准入合作方
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：关键上游供应商中断或替代困难的披露
+- 证伪条件：制造合作协议终止的披露
+
+### chokepoint_evidence: partial
+
+公司声称拥有从独特CRISPR酶基础衍生出的两种不同、新颖技术（ELXR和XE），具有一定技术壁垒。但证据未提供市场份额数据或供应集中度数据以证明真正的瓶颈地位。LDL-C市场已存在小分子、抗体、siRNA等成熟疗法，代表实质性替代路径。
+
+- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): one of the only companies that has created two distinct, novel and therapeutically relevant CRISPR technologies derived from a unique CRISPR enzyme foundation
+- 反证 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): small-molecule, antibody, and siRNA therapies by eliminating the need for years to decades of chronic medication
+- 缺口：CRISPR技术市场份额数据
+- 缺口：与CRISPR Therapeutics、Intellia、Beam等竞争者的具体比较
+- 缺口：IP保护范围和专利壁垒详情
+- 证伪条件：其他公司宣布针对相同PCSK9靶点的CRISPR项目取得相似或更优数据
+- 证伪条件：关键专利被无效或绕过的披露
+
+### customer_dependency: partial
+
+Sanofi作为战略合作伙伴已明确披露（同步私募购买50万股并签署购股协议），Lilly合作亦有提及。但营收同比暴跌91.9%（从2013万美元降至163万美元）表明合作付款具有高度非经常性特征。公司无商业客户，依赖度论证不完整。
+
+- 支持 [ev_1a884faa56411474](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Aventis, Inc., a Sanofi company, together with Genzyme Corporation, Sanofi, has agreed to purchase 500,000 shares of our common stock in a concurrent private placement
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Since our founding in 2017, we have raised approximately $150.0 million in equity financing, with only one dilutive financing in the past four years
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
+- 缺口：各合作协议的未来里程碑付款时间表和金额
+- 缺口：新合作管线或潜在客户信息
+- 证伪条件：Sanofi或Lilly正式终止合作协议的披露
+
+### pure_play: unknown
+
+公司100%专注于CRISPR基因药物研发，自有管线聚焦心血管代谢疾病，整体属基因药物纯正标的。但合作收入跨越多个疾病领域（Sanofi罕见病、Lilly神经系统），主题纯度不完全；且整体营收极低，无法从收入结构角度充分验证主题暴露度。
+
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our focus is on cardiovascular and metabolic diseases with initial programs to address the key drivers of atherosclerotic cardiovascular disease
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our disciplined operating model, complemented by upfront and milestone payments from our strategic collaborations and grants, has allowed us to operate with a high degree of capital efficiency
+- 缺口：各合作项目和自有管线的收入明细分拆
+- 缺口：心血管业务收入占总收入的比例
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：非ASCVD合作收入占总收入主要部分的披露
+
+### multi_node_control: unknown
+
+证据提及两种技术平台（ELXR表观遗传沉默和XE基因编辑）及三条管线，但这些属技术产品多样性，非供应链节点控制的证据。无任何证据显示该公司控制了基因药物供应链中两个相连的独立节点（如原材料加递送系统）。
+
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We believe our CRISPR by Design approach enables us to advance target concepts to development candidates quickly
+- 缺口：控制递送技术（LNP等）供应链节点的证据
+- 缺口：控制关键生物制造原材料节点的证据
+- 缺口：垂直整合供应链多个环节的具体描述
+- 证伪条件：关键递送技术或原材料依赖单一外部供应商的披露
+
+### earnings_validation: partial
+
+临床阶段公司，亏损属预期。现金1.7205亿美元，年初至今运营现金流-2414万美元（9个月），年化约3219万美元，对应约5.4年资金储备，足以支撑2027年H1 STX-1150首个人体数据读出。但营收同比下降91.9%，合作付款波动极大，论点不完整。
+
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): CashAndCashEquivalentsAtCarryingValue): 172,050,000 for as of 2026-09-30; form 10-Q filed 2026-11-12
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -24,143,000 for 2026-01-01 to 2026-09-30
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
+- 缺口：Q3 2025高收入的具体来源（哪笔里程碑付款）
+- 缺口：未来预期里程碑付款时间表
+- 证伪条件：现金余额降至低于12个月燃烧率且无新融资披露的XBRL数据
+
+### counter_thesis: partial
+
+证据揭示部分反向风险：LDL-C市场存在成熟替代疗法（小分子、抗体、siRNA），合作营收大幅波动，STX-1150目前仅有NHP数据和澳大利亚I期试验（人体数据预计2027年H1读出）。PCSK9市场规模超50亿美元但竞争激烈。证据未涵盖地缘政治风险、估值压力测试或系统性竞争格局分析，反向论证不完整。
+
+- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): small-molecule, antibody, and siRNA therapies by eliminating the need for years to decades of chronic medication
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 1,636,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): the growing market for PCSK9-based LDL-C–lowering medicines, which currently exceeds $5 billion annually yet remains significantly underpenetrated
+- 缺口：竞争性CRISPR基因编辑PCSK9项目的具体对比
+- 缺口：临床失败概率和监管路径风险
+- 缺口：估值压力测试
+- 缺口：地缘政治或监管政策风险分析
+- 证伪条件：竞争对手CRISPR项目在PCSK9靶点取得更优安全性或有效性数据
+- 证伪条件：STX-1150一期试验出现安全信号导致试验暂停
+
+### management_governance: unknown
+
+证据仅提及联合创始人、诺贝尔奖得主Jennifer Doudna，无CEO姓名、董事会构成、高管薪酬结构、内部人持股比例或任何治理安排的具体信息。无法对管理连续性或治理质量进行有效评估。
+
+- 缺口：CEO及核心高管团队详情
+- 缺口：董事会独立性和构成
+- 缺口：内部人持股比例和锁定期安排
+- 缺口：薪酬结构和激励机制
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：关键管理人员离职或监管调查的披露
+- 证伪条件：创始人与管理团队之间治理纠纷的披露
 
 ## SDGR · complete
 

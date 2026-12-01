@@ -1,16 +1,16 @@
 # AI 医疗全市场筛选
 
-截至 2026-11-30，检索 2025-09-01 至 2026-11-30 的 SEC 年报、季报和招股书。
+截至 2026-12-01，检索 2025-09-02 至 2026-12-01 的 SEC 年报、季报和招股书。
 
 > 规则化筛选：提到 AI 医疗短语组合的公司 → 医疗行业的运营公司 → AI 证据充分（≥2 组短语或有 FDA AI 设备）→ AI 是公司自己的产品（文件中用“our machine learning”等第一人称描述，或有 FDA AI 设备）→ 可投资（市值 ≥3 亿美元、日均成交额 ≥200 万美元）→ 进入 Serenity 深审队列。在文件里提到 AI 不等于靠 AI 赚钱；这里决定研究谁，不决定潜力排名。
 
 | 阶段 | 公司数 |
 | --- | ---: |
 | SEC 文件中提到 AI 医疗短语组合 | 929 |
-| 医疗行业运营公司 | 691 |
-| AI 证据充分 | 484 |
-| AI 是公司自己的产品（第一人称描述或有 FDA AI 设备） | 77 |
-| 可投资 | 51 |
+| 医疗行业运营公司 | 704 |
+| AI 证据充分 | 499 |
+| AI 是公司自己的产品（第一人称描述或有 FDA AI 设备） | 94 |
+| 可投资 | 56 |
 | 进入深审队列 | 30（其中 19 家尚未做 Serenity 深审） |
 
 ## 深审队列
@@ -18,35 +18,35 @@
 | 股票 | 公司 | 主要细分 | 短语组合 | FDA AI 设备 | 市值 | Serenity 市值区间 | 类型提示 | 已深审 |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | HTFL | Heartflow, Inc. | Imaging & devices | 6 | 7 | $4.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
-| RXRX | RECURSION PHARMACEUTICALS, INC. | Drug discovery | 8 | 0 | $1.8B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
-| SOPH | SOPHiA GENETICS SA | Diagnostics | 11 | 0 | $564M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
+| RXRX | RECURSION PHARMACEUTICALS, INC. | Drug discovery | 8 | 0 | $2.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
+| SOPH | SOPHiA GENETICS SA | Diagnostics | 11 | 0 | $562M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
 | PHG | KONINKLIJKE PHILIPS NV | Imaging & devices | 4 | 49 | $28.9B | Large ($5B–$50B) | Durable compounder candidate | 否 |
 | CAI | Caris Life Sciences, Inc. | Diagnostics | 8 | 0 | $5.2B | Large ($5B–$50B) | Durable compounder candidate | 是 |
-| TLX | Telix Pharmaceuticals Ltd | Drug discovery | 6 | 0 | $3.0B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| ADPT | Adaptive Biotechnologies Corp | Drug discovery | 6 | 0 | $4.9B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| TLX | Telix Pharmaceuticals Ltd | Drug discovery | 6 | 0 | $3.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| ADPT | Adaptive Biotechnologies Corp | Drug discovery | 6 | 0 | $4.8B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
 | FRNM | Freenome, Inc. | Diagnostics | 6 | 0 | $1.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| GRAL | GRAIL, Inc. | Diagnostics | 6 | 0 | $4.9B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| GENB | Generate Biomedicines, Inc. | Drug discovery | 5 | 0 | $1.5B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| RMD | RESMED INC | Clinical data & software | 5 | 1 | $33.6B | Large ($5B–$50B) | Durable compounder candidate | 否 |
-| TEM | Tempus AI, Inc. | Diagnostics | 10 | 2 | $10.6B | Large ($5B–$50B) | Durable compounder candidate | 是 |
-| WGS | GeneDx Holdings Corp. | Drug discovery | 5 | 0 | $1.6B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| RDNT | RadNet, Inc. | Imaging & devices | 4 | 9 | $5.8B | Large ($5B–$50B) | Durable compounder candidate | 是 |
-| CBLL | Ceribell, Inc. | Imaging & devices | 4 | 2 | $1.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
-| GEHC | GE HealthCare Technologies Inc. | Imaging & devices | 3 | 105 | $37.8B | Large ($5B–$50B) | Durable compounder candidate | 是 |
-| GLUE | Monte Rosa Therapeutics, Inc. | Drug discovery | 3 | 0 | $769M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| GSK | GSK plc | Clinical data & software | 3 | 0 | $102.5B | Mega ($50B+) | Durable compounder candidate | 否 |
-| HNGE | Hinge Health, Inc. | Imaging & devices | 3 | 0 | $8.9B | Large ($5B–$50B) | Durable compounder candidate | 否 |
+| GRAL | GRAIL, Inc. | Diagnostics | 6 | 0 | $4.8B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| GENB | Generate Biomedicines, Inc. | Drug discovery | 5 | 0 | $1.6B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| RMD | RESMED INC | Clinical data & software | 5 | 1 | $33.1B | Large ($5B–$50B) | Durable compounder candidate | 否 |
+| TEM | Tempus AI, Inc. | Diagnostics | 10 | 2 | $11.3B | Large ($5B–$50B) | Durable compounder candidate | 是 |
+| WGS | GeneDx Holdings Corp. | Drug discovery | 5 | 0 | $1.7B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| RDNT | RadNet, Inc. | Imaging & devices | 4 | 9 | $5.3B | Large ($5B–$50B) | Durable compounder candidate | 是 |
+| CBLL | Ceribell, Inc. | Imaging & devices | 4 | 2 | $1.2B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
+| GEHC | GE HealthCare Technologies Inc. | Imaging & devices | 3 | 105 | $37.9B | Large ($5B–$50B) | Durable compounder candidate | 是 |
+| GLUE | Monte Rosa Therapeutics, Inc. | Drug discovery | 3 | 0 | $875M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| GSK | GSK plc | Clinical data & software | 3 | 0 | $99.9B | Mega ($50B+) | Durable compounder candidate | 否 |
+| HNGE | Hinge Health, Inc. | Imaging & devices | 3 | 0 | $8.8B | Large ($5B–$50B) | Durable compounder candidate | 否 |
 | IMTX | Immatics N.V. | Imaging & devices | 3 | 0 | $1.0B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| IQV | IQVIA HOLDINGS INC. | Clinical data & software | 3 | 0 | $42.0B | Large ($5B–$50B) | Durable compounder candidate | 是 |
-| MRNA | Moderna, Inc. | Drug discovery | 3 | 0 | $95.8B | Mega ($50B+) | Durable compounder candidate | 否 |
-| ODTX | Odyssey Therapeutics, Inc. | Drug discovery | 3 | 0 | $945M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| SDGR | Schrodinger, Inc. | Drug discovery | 3 | 0 | $1.9B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
-| ISRG | INTUITIVE SURGICAL INC | Imaging & devices | 4 | 2 | $148.5B | Mega ($50B+) | Durable compounder candidate | 是 |
-| PRCT | PROCEPT BioRobotics Corp | Imaging & devices | 4 | 2 | $1.5B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| IQV | IQVIA HOLDINGS INC. | Clinical data & software | 3 | 0 | $41.6B | Large ($5B–$50B) | Durable compounder candidate | 是 |
+| MRNA | Moderna, Inc. | Drug discovery | 3 | 0 | $96.5B | Mega ($50B+) | Durable compounder candidate | 否 |
+| ODTX | Odyssey Therapeutics, Inc. | Drug discovery | 3 | 0 | $996M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| SDGR | Schrodinger, Inc. | Drug discovery | 3 | 0 | $2.1B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 是 |
+| ISRG | INTUITIVE SURGICAL INC | Imaging & devices | 4 | 2 | $144.4B | Mega ($50B+) | Durable compounder candidate | 是 |
+| PRCT | PROCEPT BioRobotics Corp | Imaging & devices | 4 | 2 | $1.4B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
 | HIMS | Hims & Hers Health, Inc. | Imaging & devices | 3 | 0 | $3.6B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| MDT | Medtronic plc | Imaging & devices | 2 | 13 | $120.6B | Mega ($50B+) | — | 否 |
-| WRBY | Warby Parker Inc. | Imaging & devices | 3 | 0 | $2.9B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
-| CARL | CARLSMED, INC. | Imaging & devices | 4 | 1 | $540M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| MDT | Medtronic plc | Imaging & devices | 2 | 13 | $119.1B | Mega ($50B+) | — | 否 |
+| WRBY | Warby Parker Inc. | Imaging & devices | 3 | 0 | $3.0B | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
+| CARL | CARLSMED, INC. | Imaging & devices | 4 | 1 | $564M | Sweet spot ($400M–$5B) | Asymmetric upside candidate | 否 |
 
 现有深审公司中未被本筛选找到的：ABCL, CERT, GH, NTRA, NVDA（可能是文件用词不同、外国发行人或非医疗行业代码，需要检查）。
 
@@ -62,8 +62,8 @@
 | "machine learning" "diagnostic test" | 146 | ok |
 | "artificial intelligence" "pathology" | 586 | ok |
 | "machine learning" "sequencing data" | 18 | ok |
-| "artificial intelligence" "drug discovery" | 1093 | ok |
-| "machine learning" "drug discovery" | 564 | ok |
+| "artificial intelligence" "drug discovery" | 1094 | ok |
+| "machine learning" "drug discovery" | 565 | ok |
 | "artificial intelligence" "clinical decision support" | 117 | ok |
 | "artificial intelligence" "real-world data" | 211 | ok |
 | "artificial intelligence" "electronic health record" | 116 | ok |

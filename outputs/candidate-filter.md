@@ -1,6 +1,6 @@
 # 深审前硬过滤
 
-> 66 家有 Serenity 门槛审阅的公司中，33 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 27, hard_evidence 1, tradable 0, survivable 5, value_chain 0。
+> 71 家有 Serenity 门槛审阅的公司中，35 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 29, hard_evidence 1, tradable 1, survivable 5, value_chain 0。
 
 ## 深审队列（市值 ≤ $20B，按 Serenity 完整度取前 15）
 
@@ -14,15 +14,15 @@
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
 | CARL · CARLSMED, INC. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $86M a year | 87 |
+| IAM · Iambic Therapeutics, Inc. | ai | Drug developer | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
 | TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
+| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 77 |
 | GENB · Generate Biomedicines, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $17M a year; pharma deal or IND | 77 |
 | HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $940M a year | 77 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 74 |
-| ODTX · Odyssey Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | registered clinical trial | 69 |
-| PRCT · PROCEPT BioRobotics Corp | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $308M a year | 52 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, AVXL, RNA
+通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, ISRG, ODTX, PRCT, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, AVXL, RNA
 
 ## 未通过
 
@@ -37,7 +37,7 @@
 | BDSX · BIODESIX INC | AI is feature (clinical_workflow) |
 | CCLD · CareCloud, Inc. | AI is feature (clinical_workflow) |
 | CERT · Certara | AI is feature (research_development) |
-| FRNM · Freenome, Inc. | no FDA device, revenue, pharma deal, IND or trial |
+| DROR · Dror Ortho-Design, Inc. | no FDA device, revenue, pharma deal, IND or trial |
 | GH · Guardant Health | AI is feature (research_development) |
 | GSK · GSK plc | AI is feature (research_development) |
 | HCAT · Health Catalyst, Inc. | AI is feature (clinical_workflow) |
@@ -48,16 +48,19 @@
 | IMTX · Immatics N.V. | AI is feature (research_development) |
 | IQV · IQVIA HOLDINGS INC. | AI is feature (research_development) |
 | KALA · KALA BIO, Inc. | AI is core (other) |
+| KARD · Kardigan, Inc. | AI is feature (clinical_workflow) |
 | NAUT · Nautilus Biotechnology, Inc. | AI is feature (research_development) |
 | NTRA · Natera | AI is feature (medical_decision) |
 | NVDA · NVIDIA | AI is core (other) |
 | OM · Outset Medical, Inc. | AI is feature (research_development) |
 | OMDA · Omada Health, Inc. | AI is feature (clinical_workflow) |
 | PALI · PALISADE BIO, INC. | price $0.98, delisting risk |
+| PBLS · Parabilis Medicines, Inc. | market value $0M, $32.7M a day |
 | PRME · Prime Medicine, Inc. | cash for 5 months |
-| RYTM · RYTM | AI is marketing (none) |
+| RYTM · RHYTHM PHARMACEUTICALS, INC. | AI is marketing (none) |
+| SCTX · Scribe Therapeutics, Inc. | AI is feature (research_development) |
 | SDGR · Schrodinger, Inc. | AI is feature (research_development) |
 | TLX · Telix Pharmaceuticals Ltd | AI is feature (clinical_workflow) |
 | WGS · GeneDx Holdings Corp. | AI is feature (clinical_workflow) |
 | WRBY · Warby Parker Inc. | AI is feature (other) |
-| WVE · WVE | AI is feature (research_development) |
+| WVE · Wave Life Sciences, Inc. | AI is feature (research_development) |

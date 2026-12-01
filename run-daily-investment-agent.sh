@@ -415,6 +415,12 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/paper_portfolio.py || no
 if [ "$AGENT_MODE" = "deep" ]; then
   PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --model "${CLAUDE_EXTRACT_MODEL:-sonnet}" \
     || note_fail "Candidate filter failed; keeping the last result"
+  # A queued company needs a citation-checked memo before the rubric re-grades can read it; up to 3 new ones per run.
+  NEW_MEMOS=$(python3 -c "import json;c=json.load(open('state/serenity-claude-citations.json'))['companies'];q=json.load(open('state/candidate-filter.json')).get('deepReview',[]);print(' '.join([t for t in q if t not in c][:3]))" 2>/dev/null || true)
+  if [ -n "$NEW_MEMOS" ]; then
+    PYTHONPATH=scripts python3 scripts/claude_serenity_memo.py --tickers $NEW_MEMOS --model "${CLAUDE_REVIEW_MODEL:-sonnet}" \
+      || note_fail "Serenity memo for new queue names failed"
+  fi
 else
   PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --no-model || note_fail "Candidate filter failed; keeping the last result"
 fi
