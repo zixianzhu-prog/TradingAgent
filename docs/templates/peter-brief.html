@@ -1,0 +1,157 @@
+<title>Serenity 演示简报</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: a briefing Peter reads before the demo
+   IDEA a research desk's one-page brief: finding, evidence, what is still unproven, asks
+   PICTURE today's price against each company's order range, one row per company
+   COLOUR oxford blue band, white panels, magenta for "buy now"; night ground #070f26
+   TYPE Red Hat Display + Red Hat Text, Noto Sans SC for Chinese
+   LAYOUT laptop: title band, chart full width, then two columns of proof and asks; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e9eefb);--muted:light-dark(#4d5d82,#9fb0d6);--band:light-dark(#0b1f4b,#0d1a3d);--bandink:#ffffff;--line:light-dark(#dfe5f2,#1e2c55);--panel:light-dark(#f4f6fb,#0c1838);--buy:#e0115f;--starter:light-dark(#b8538a,#e58bb7);--wait:light-dark(#8a97b5,#5f6f96);--zone:light-dark(#e6ebf6,#16264f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+h1{font:700 clamp(32px,4.4vw,48px)/1.08 "Red Hat Display","Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lede{font-size:18px;max-width:62ch;margin:0;color:#dbe3f7}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:26px}
+.fig1{border-top:1px solid #3a4f86;padding-top:10px}
+.fig1 b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Red Hat Display",sans-serif;white-space:nowrap}
+.fig1 span{font-size:14px;color:#c6d1ee}
+h2{font:700 26px/1.2 "Red Hat Display","Noto Sans SC",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch}
+.chart{display:grid;gap:6px}
+.axis,.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9.5em;align-items:center;gap:12px}
+.axis{font-size:13px;color:var(--muted)}
+.scale{position:relative;height:18px}
+.scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tk{font:700 15px "Red Hat Display",sans-serif}
+.tk small{display:block;font:400 13px "Red Hat Text",sans-serif;color:var(--muted)}
+.track{position:relative;height:30px;border-bottom:1px solid var(--line)}
+.zone{position:absolute;top:8px;height:14px;background:var(--zone);border-radius:3px}
+.limit{position:absolute;top:2px;bottom:2px;width:2px;background:var(--ink);opacity:.55}
+.dot{position:absolute;top:7px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--bg)}
+.over{position:absolute;right:0;top:5px;font-size:13px;color:var(--muted)}
+.act{font-size:14px;line-height:1.35}
+.act b{display:block;font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:13px}
+td.n{white-space:nowrap}
+.yes{color:light-dark(#0d7a4f,#4fd39b);font-weight:700}
+.no{color:var(--buy);font-weight:700}
+.wip{color:light-dark(#9a6a00,#f0c35a);font-weight:700}
+ol{padding-left:1.2em;margin:0}
+ol li{margin-bottom:10px}
+.small{font-size:14px;color:var(--muted)}
+a{color:inherit}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.axis,.row{grid-template-columns:4.6em minmax(0,1fr)}.act{grid-column:1/-1;padding-left:calc(4.6em + 12px);margin-top:-4px}.axis>:last-child{display:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}}
+</style>
+
+<section class="band top">
+  <div class="inner">
+    <h1>AI 医疗研究代理：现在能看什么、还不能信什么</h1>
+    <p class="lede">系统每天读 SEC 原文，按 Serenity 八道门槛的规则文字判分，再用估值区间决定现在的动作。今天 {{RR}} 家公司达到 research-ready，其中 {{BUYS}} 家价格在区间内、给出模拟买入。预测能力还没有被证明：成熟样本满 30 个之前不下结论。</p>
+    <div class="figs">
+      <div class="fig1"><b>{{RR}}</b><span>research-ready 公司</span></div>
+      <div class="fig1"><b>{{BUYS}} + {{STARTERS}}</b><span>模拟买入 + 试探仓</span></div>
+      <div class="fig1"><b>{{WEIGHT}}</b><span>建议合计仓位，其余现金</span></div>
+      <div class="fig1"><b>{{MATURED}} / 30</b><span>已成熟的可打分样本</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner">
+    <h2>排名不等于买入顺序：看现价落在估值区间的哪里</h2>
+    <p class="sub">横轴是现价除以限价。浅色带是从安全底线到限价的区间，竖线是限价（1.0）；点落在带里就是可以买的价格。{{RANK_NOTE}}</p>
+    <div class="chart" id="chart"></div>
+    <div class="key"><span><i style="background:var(--buy)"></i>模拟买入</span><span><i style="background:var(--starter)"></i>模拟试探仓</span><span><i style="background:var(--wait)"></i>等待</span><span>价格：{{PRICE_DATE}} 收盘</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner cols">
+    <div>
+      <h2>哪些已经被证明，哪些还没有</h2>
+      <p class="sub">回测和回放都按当时能拿到的信息做，不好的结果照样列出。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>问题</th><th>结果</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>门槛判分是否可核对</td><td>每条引文都在 SEC 原文里逐字找到；模型只摘事实，代码按规则判分</td><td class="yes">已做到</td></tr>
+          <tr><td>FDA 拒批信能否区分严重程度</td><td>要求新试验的拒批，12 个月后中位数落后 XBI 19.8%；补材料类只落后 2.1%</td><td class="yes">有区分力</td></tr>
+          <tr><td>只靠下单区间能否选出赢家</td><td>2014–2026 年两组样本都不能，没有一组平均跑赢 XBI</td><td class="no">不能</td></tr>
+          <tr><td>内部人和基金建仓是否是信号</td><td>高管买入、专业基金首次过 5% 都没有超额</td><td class="no">不是</td></tr>
+          <tr><td>能否提前发现新主题</td><td>{{REPLAY_TEXT}}</td><td class="wip">{{REPLAY_SCORE}}</td></tr>
+          <tr><td>今天的评级能否跑赢</td><td>每日冻结，对比 XBI 和随机组合；已成熟 {{MATURED}} 个，满 30 个之前不下结论</td><td class="wip">等待样本</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>10 亿美元以下</h2>
+      <p class="sub">通过硬过滤的 AI 公司有 {{UNDER1B_COUNT}} 家，按证据完整度排序。</p>
+      <div class="panel">{{UNDER1B}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner cols">
+    <div>
+      <h2>需要 Peter 决定的五件事</h2>
+      <ol>
+        <li><b>MIT 论文是哪一篇。</b>现在用三层 MIT 证据栈代替（Sloan 产业报告、Cell 2020 抗生素发现、MLPDS 药企联盟）。</li>
+        <li><b>CAI 的下跌原因。</b>11 月中旬起和 TEM 同步跌了约 25%，同期诊断同行持平、XBI 上涨，期间没有公告。确认是 AI 概念回调后，可从试探仓升为正常仓位。</li>
+        <li><b>器械公司用哪组同行倍数。</b>改用器械同行会改变 CARL、CBLL、ISRG 的限价。</li>
+        <li><b>大 V 观点的人工核验。</b>Brad Loncar、Adam Feuerstein、Peter Kolchinsky 的观点需要有人按发布当天逐字核验，目前入账 0 条。</li>
+        <li><b>LinkedIn 每周复核。</b>系统只生成名单，现有 8 位深审公司的创始人和科学负责人需要人工查看。</li>
+      </ol>
+    </div>
+    <div>
+      <h2>怎么读完整页面</h2>
+      <p>首页先看“潜力、证据、价格，分开看”：同一家公司的长期排名、Serenity 证据和现在的动作放在同一行。所有买入都只是纸面模拟，每一张都需要人工批准，不连接券商。</p>
+      <p>每个门槛结论都能点开原文；表格下方写明数据来源和日期，目前没有任何数字经过人工核对。</p>
+      <p class="small">完整页面：<a href="https://claude.ai/artifact/8rUFfAn1Q8jhWVa6T6WnTe">英文</a> · <a href="https://claude.ai/artifact/RwkAGL1UdgPUk2orFFDHXG">中文</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band foot">
+  <div class="inner small">数据截至 {{PRICE_DATE}}。研究用途，不是投资建议；所有交易均为纸面模拟，需人工批准。</div>
+</section>
+
+<script>
+{
+  const rows = {{ROWS}};
+  const MIN = 0.4, MAX = 1.6;
+  const x = v => ((Math.min(Math.max(v, MIN), MAX) - MIN) / (MAX - MIN) * 100).toFixed(2);
+  const word = {buy:"模拟买入", starter:"模拟试探仓", wait:"等待"};
+  const colour = {buy:"var(--buy)", starter:"var(--starter)", wait:"var(--wait)"};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ticks = [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6];
+  const axis = `<div class="axis"><span></span><div class="scale">${ticks.map(v => `<span style="left:${x(v)}%">${v === 1 ? "限价 1.0" : v.toFixed(1)}</span>`).join("")}</div><span>动作</span></div>`;
+  const body = rows.map(r => {
+    const ratio = r.p / r.lim, lo = r.fl / r.lim;
+    const over = ratio > MAX ? `<span class="over">${ratio.toFixed(1)}× →</span>` : "";
+    const why = r.note ? esc(r.note) : (r.a === "wait" ? `高于限价 ${Math.round((ratio - 1) * 100)}%` : `$${r.p.toFixed(2)} / 限价 $${r.lim.toFixed(2)}`);
+    return `<div class="row"><div class="tk">${esc(r.t)}<small>${esc(r.n)}</small></div>
+      <div class="track"><div class="zone" style="left:${x(lo)}%;width:${(x(1) - x(lo)).toFixed(2)}%"></div>
+      <div class="limit" style="left:${x(1)}%"></div>
+      ${ratio <= MAX ? `<div class="dot" style="left:${x(ratio)}%;background:${colour[r.a]}"></div>` : ""}${over}</div>
+      <div class="act"><b style="color:${colour[r.a]}">${word[r.a]}${r.w ? " " + r.w : ""}</b>${why}</div></div>`;
+  }).join("");
+  document.getElementById("chart").innerHTML = axis + body;
+}
+</script>

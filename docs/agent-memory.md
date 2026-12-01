@@ -6,6 +6,7 @@
 ## 项目
 - AI 医疗投资研究代理，给 Peter 用。只做纸面交易：系统只生成下单建议，每一张都要人工批准，不连接券商。
 - 网页：英文 dashboard/dist/top5.html，中文 dashboard/dist/top5.zh.html（由 scripts/translate_page.py 生成）。
+- 给 Peter 的一页演示简报：dashboard/dist/brief.html，由 scripts/build_peter_brief.py 按当天数据填 docs/templates/peter-brief.html，每日脚本最后生成。
 - 用户希望用中文汇报。
 
 ## 硬规则
@@ -56,3 +57,4 @@
 - 2026-12-01 Claude：每次运行后都要核对 research-ready 名单的变化。模型每次摘录的原文不同，同一条规则下，门槛结果可能来回翻（11-30 CBLL 供应链掉回 partial、GRAL 升到 pass）。组合风险报告（Codex T6）已接入每日脚本和网页。
 - 2026-12-01 Claude：门槛证据沿用（prepare_claude_review.carry_forward）：上次核实过的原文，只要来源文件仍是当前最新文件、且原文还能逐字找到，就和本次摘录合并后再按规则判分，理由里注明沿用条数。已用于供应链（从下次重评起开始积累）和卡脖子、多环节控制。目的是让门槛只随文件更新或证据消失而变化，不随模型这次读了哪些段落而变化。
 - 2026-12-01 Claude：客户门槛也加上证据沿用（采用、合作分开存储）。治理门槛不沿用：它判断的是领导层现状，旧原文可能掩盖新变动。盲测补 120 日收益和最大回撤交给 Codex（T8）。
+- 2026-12-01 Claude：演示简报改为每天自动生成，数字全部取自当天数据，"排名第一为什么不是买入"那句也按当天动作自动写。
