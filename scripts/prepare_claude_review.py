@@ -73,6 +73,23 @@ def locate(text: str, quote: str) -> tuple[str, str] | None:
     return exact, text[max(0, index - WINDOW): index + len(normalised_quote) + WINDOW]
 
 
+def carry_forward(previous: list[dict], current: list[dict], current_urls: set[str], allow_fetch: bool = True) -> list[dict]:
+    """Earlier verified quotes that still stand: their filing is still among the company's latest filings and the quote
+    is still found in it word for word. A model reads only some passages each run, so a named supplier verified last
+    time must not vanish because this run did not happen to read that page. Returns the carried items, marked."""
+    have = {ser.clean(q.get("quote", "")) for q in current}
+    out = []
+    for q in previous or []:
+        quote = q.get("quote", "")
+        if q.get("url") not in current_urls or ser.clean(quote) in have:
+            continue
+        text = filing_text(q["url"], allow_fetch)
+        if text and len(ser.clean(quote)) >= ser.MIN_QUOTE and locate(text, quote):
+            out.append({**q, "carried": True})
+            have.add(ser.clean(quote))
+    return out
+
+
 def passage_for(by_id: dict, q: dict) -> dict | None:
     """The passage a quoted fact came from. The model sometimes renames passage ids (b1, b2, ...) while quoting them
     verbatim, so an unknown id falls back to the passage that contains the quote; the quote is still checked against the

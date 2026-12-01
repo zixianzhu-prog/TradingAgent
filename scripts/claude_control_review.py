@@ -219,12 +219,18 @@ def to_gates(answer: dict, passages: list[dict], allow_fetch: bool = True) -> tu
         return out
 
     barriers, competitors, nodes = verified(answer.get("barriers")), verified(answer.get("competitors")), verified(answer.get("nodes"))
+    choke, multi = assemble(barriers, competitors, nodes, answer.get("reason", ""))
+    return choke, multi, dropped
+
+
+def assemble(barriers: list[dict], competitors: list[dict], nodes: list[dict], reason: str, note: str = "") -> tuple[dict, dict]:
+    """Grade both gates from verified facts (fresh, or fresh plus carried forward)."""
     for barrier in barriers:
         barrier["role"] = barrier_role(barrier)
     cs, crule = chokepoint_status(barriers)
     ns, nrule = node_status(nodes)
-    strip = lambda qs: [{"id": q["id"], "url": q["url"], "quote": q["quote"]} for q in qs]
-    reason = answer.get("reason", "")
+    crule, nrule = crule + note, nrule + note
+    strip = lambda qs: [{"id": q.get("id"), "url": q["url"], "quote": q["quote"]} for q in qs]
     controlled = [b for b in barriers if b.get("role") == "company_controls"]
     dependencies = [b for b in barriers if b.get("role") == "company_depends"]
     choke = {"status": cs, "reason": f"{crule}。{reason}", "missing": [] if cs == "pass" else [crule], "falsifiers": [],
@@ -233,8 +239,20 @@ def to_gates(answer: dict, passages: list[dict], allow_fetch: bool = True) -> tu
              # Outsourced steps are kept, but they do not contradict this rubric (control of two connected nodes), so they are
              # not counter-evidence; the import step would otherwise cap every company that outsources anything at partial.
              "support": strip([n for n in nodes if n.get("inHouse")]), "counter": [], "outsourced": strip([n for n in nodes if not n.get("inHouse")]),
-             "nodes": nodes}
-    return choke, multi, dropped
+             "nodes": nodes, "competitors": competitors}
+    return choke, multi
+
+
+def carry_control(choke: dict, multi: dict, prev_choke: dict, prev_multi: dict, current_urls: set[str], allow_fetch: bool = True) -> tuple[dict, dict]:
+    """Merge still-valid verified barriers and chain steps from the previous review, then re-apply both rubrics."""
+    barriers, nodes, competitors = choke.get("barriers", []), multi.get("nodes", []), multi.get("competitors", [])
+    extra_b = pcr.carry_forward((prev_choke or {}).get("barriers", []), barriers, current_urls, allow_fetch)
+    extra_n = pcr.carry_forward((prev_multi or {}).get("nodes", []), nodes, current_urls, allow_fetch)
+    if not extra_b and not extra_n:
+        return choke, multi
+    reason = choke["reason"].split("。", 1)[1] if "。" in choke["reason"] else ""
+    note = f"（沿用上次核实、仍在当前文件中的 {len(extra_b) + len(extra_n)} 条原文）"
+    return assemble(barriers + extra_b, competitors, nodes + extra_n, reason, note)
 
 
 def main() -> None:
@@ -251,11 +269,14 @@ def main() -> None:
     def one(t):
         if t not in citations["companies"] or t not in ciks:
             return t, None, None, 0, "no memo or CIK"
-        passages = gate_passages(csm.latest_filings(ciks[t], agent))
+        filings = csm.latest_filings(ciks[t], agent)
+        passages = gate_passages(filings)
         answer = ask(t, passages, args.model)
         if not answer:
             return t, None, None, 0, "no answer"
         c, m, dropped = to_gates(answer, passages)
+        g = citations["companies"][t]["gates"]
+        c, m = carry_control(c, m, g.get("chokepoint_evidence"), g.get("multi_node_control"), {f[2] for f in filings})
         kept = len(c["support"]) + len(c["counter"]) + len(m["support"]) + len(m["counter"])
         if not kept and dropped:
             return t, None, None, dropped, f"none of {dropped} quotes matched the filings (a failed run, not evidence)"

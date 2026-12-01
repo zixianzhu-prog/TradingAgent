@@ -195,10 +195,29 @@ def to_gates(answer: dict, passages: list[dict], allow_fetch: bool = True) -> tu
     strip = lambda qs: [{"url": q["url"], "quote": q["quote"]} for q in qs]
     reason = answer.get("reason", "")
     supply = {"status": ms, "reason": f"{mrule}。{reason}", "missing": [] if ms == "pass" else [mrule], "falsifiers": [],
-              "support": strip(up + prod + down), "counter": [], "otherRisks": risks}
+              "support": strip(up + prod + down), "counter": [], "otherRisks": risks,
+              "map": {"upstream": up, "product": prod, "downstream": down}}
     earnings = {"status": es, "reason": f"{erule}。{reason}", "missing": [] if es == "pass" else [erule], "falsifiers": [],
                 "support": strip(cons), "counter": strip(inc), "results": results}
     return supply, earnings, dropped
+
+
+def carry_map(new: dict, previous: dict, current_urls: set[str], allow_fetch: bool = True) -> dict:
+    """Merge still-valid verified map evidence from the previous review, then re-apply the rubric."""
+    prev_map, new_map = (previous or {}).get("map") or {}, new.get("map") or {}
+    merged, carried = {}, 0
+    for side in ("upstream", "product", "downstream"):
+        extra = pcr.carry_forward(prev_map.get(side, []), new_map.get(side, []), current_urls, allow_fetch)
+        carried += len(extra)
+        merged[side] = new_map.get(side, []) + extra
+    if not carried:
+        return new
+    ms, mrule = map_status(len(merged["upstream"]), len(merged["product"]), len(merged["downstream"]))
+    tail = new["reason"].split("。", 1)[1] if "。" in new["reason"] else ""
+    strip = lambda qs: [{"url": q["url"], "quote": q["quote"]} for q in qs]
+    return {**new, "status": ms, "reason": f"{mrule}（沿用上次核实、仍在当前文件中的 {carried} 条原文）。{tail}",
+            "missing": [] if ms == "pass" else [mrule], "map": merged,
+            "support": strip(merged["upstream"] + merged["product"] + merged["downstream"])}
 
 
 def main() -> None:
@@ -215,11 +234,13 @@ def main() -> None:
     def one(t):
         if t not in citations["companies"] or t not in ciks:
             return t, None, None, 0, "no memo or CIK"
-        passages = gate_passages(csm.latest_filings(ciks[t], agent))
+        filings = csm.latest_filings(ciks[t], agent)
+        passages = gate_passages(filings)
         answer = ask(t, thesis_of(t), passages, args.model)
         if not answer:
             return t, None, None, 0, "no answer"
         s, e, dropped = to_gates(answer, passages)
+        s = carry_map(s, citations["companies"][t]["gates"].get("supply_chain_map"), {f[2] for f in filings})
         kept = len(s["support"]) + len(e["support"]) + len(e["counter"])
         if not kept and dropped:
             return t, None, None, dropped, f"none of {dropped} quotes matched the filings (a failed run, not evidence)"

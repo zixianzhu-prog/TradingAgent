@@ -92,3 +92,19 @@ def test_named_agreement_outranks_payer_mentions(monkeypatch):
     monkeypatch.setattr(ccr.pcr, "filing_text", lambda url, allow_fetch=True: text)
     out = ccr.gate_passages([("10-K", "2026-02-24", "u")], limit=2, results_per_filing=0, parties_per_filing=1)
     assert any("Shenzhen Everwin" in p["text"] for p in out)
+
+
+def test_verified_map_evidence_is_carried_while_the_filing_is_current(monkeypatch):
+    text = ("Corporate Supply Agreement by and between CeriBell, Inc. and Shenzhen Everwin Precision Technology Co., Ltd. "
+            "Our Ceribell System is sold to hospitals across the United States.")
+    monkeypatch.setattr(ccr.pcr, "filing_text", lambda url, allow_fetch=True: text if url == "10k" else "other text entirely")
+    prev = {"map": {"upstream": [{"url": "10k", "quote": "Corporate Supply Agreement by and between CeriBell, Inc. and Shenzhen Everwin", "party": "Shenzhen Everwin"}],
+                    "product": [], "downstream": []}}
+    new = {"status": "partial", "reason": "按 Serenity 规则：缺少上游的具体关系证据。x", "missing": ["m"], "support": [],
+           "map": {"upstream": [], "product": [{"url": "10k", "quote": "Our Ceribell System is sold to hospitals"}],
+                   "downstream": [{"url": "10k", "quote": "sold to hospitals across the United States", "party": "hospitals"}]}}
+    out = ccr.carry_map(new, prev, {"10k"})
+    assert out["status"] == "pass" and out["map"]["upstream"][0]["carried"] and "沿用" in out["reason"]
+    assert ccr.carry_map(new, prev, {"new-10k"})["status"] == "partial"          # filing replaced: not carried
+    gone = {"map": {"upstream": [{"url": "10k", "quote": "a quote that is no longer in the filing text", "party": "X"}]}}
+    assert ccr.carry_map(new, gone, {"10k"})["status"] == "partial"             # quote gone: not carried

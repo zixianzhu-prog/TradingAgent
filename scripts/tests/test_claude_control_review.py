@@ -176,3 +176,16 @@ def test_outsourced_steps_are_not_counter_evidence(monkeypatch):
         {"id": "cc_1", "quote": "We rely on contract manufacturers to produce our implants", "node": "manufacturing", "inHouse": False, "product": "aprevo"}]}
     _, m, _ = ccr.to_gates(ans, p)
     assert m["status"] == "pass" and m["counter"] == [] and len(m["outsourced"]) == 1
+
+
+def test_control_carry_forward_regrades_with_earlier_steps(monkeypatch):
+    text = "Our software plans each implant and we design each implant in-house for every patient."
+    monkeypatch.setattr(ccr.pcr, "filing_text", lambda url, allow_fetch=True: text)
+    prev_multi = {"nodes": [{"id": "cc_1", "url": "10k", "quote": "Our software plans each implant", "node": "model_software",
+                             "inHouse": True, "product": "aprevo", "pos": 0, "end": 31}]}
+    fresh_nodes = [{"id": "cc_1", "url": "10k", "quote": "we design each implant in-house", "node": "design", "inHouse": True,
+                    "product": "aprevo", "pos": 36, "end": 67}]
+    choke, multi = ccr.assemble([], [], fresh_nodes, "x")
+    assert multi["status"] == "partial"
+    choke2, multi2 = ccr.carry_control(choke, multi, {}, prev_multi, {"10k"})
+    assert multi2["status"] == "pass" and "沿用" in multi2["reason"]
