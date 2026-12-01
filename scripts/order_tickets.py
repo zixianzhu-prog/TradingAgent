@@ -127,6 +127,40 @@ def small_cap_rows(covered: set[str]) -> list[dict]:
     return rows
 
 
+def queue_rows(covered: set[str], financials: dict) -> list[dict]:
+    """Deep-review companies (AI, chosen by candidate_filter) outside the ranked list. Before this they never reached the
+    tickets even when research-ready with a valuation model, so a sub-$1B company could not be ordered. Same rules: the
+    range comes from the 5-year scenario model (else a usable rNPV range), and the Serenity verdict caps the action."""
+    from build_top5_brief import order_range
+    queue = read(ROOT / "state/candidate-filter.json", {}).get("deepReview", [])
+    companies = read(ROOT / "state/candidate-filter.json", {}).get("companies", {})
+    rnpv = {r["ticker"]: r for r in read(ROOT / "state/rnpv-valuations.json", {}).get("companies", [])}
+    status = read(ROOT / "state/serenity-review-status.json", {}).get("companies", {})
+    assess = {r["ticker"]: r for r in read(ROOT / "state/serenity-auto-assessments.json", {}).get("companies", [])}
+    gates = {r["ticker"]: r for r in read(ROOT / "state/serenity-gate-results.json", {}).get("companies", [])}
+    verdicts = {r["ticker"]: r for r in read(ROOT / "state/serenity-claude-verdicts.json", {}).get("companies", [])}
+    events: dict[str, list] = {}
+    for task in read(EVENTS, {}).get("revalidationTasks", []):
+        events.setdefault(task["ticker"], []).append({"title": task["title"]})
+    rows = []
+    for t in queue:
+        if t in covered:
+            continue
+        r = rnpv.get(t) or {}
+        o = order_range(financials[t]) if financials.get(t) else None
+        if not o and r.get("rangeUsable"):
+            o = dict(r["orderRange"])
+        reviewed = (status.get(t, {}).get("claudeMemo") == "citation-checked"
+                    and "-claude-" in str(assess.get(t, {}).get("review_path", "")))
+        g = gates.get(t, {})
+        rows.append({"ticker": t, "company": (companies.get(t) or {}).get("company", t), "rank": None, "serenityReviewed": reviewed,
+                     "gateDecision": g.get("decision", "unreviewed"), "evidence": g.get("substantiatedScore", 0),
+                     "openEvents": events.get(t, []), "lowEvidence": False, "orderRange": o,
+                     "rnpv": {"phase": r.get("phase"), "impliedPeakSalesM": r.get("impliedPeakSalesM"), "platform": bool(r.get("platform"))} if r else None,
+                     "serenityVerdict": verdicts.get(t), "falsifiers": [], "source": "deep-review queue"})
+    return rows
+
+
 def growth_trends(tickers: list[str]) -> dict:
     """Fiscal-year revenue growth trend from cached SEC companyfacts (scripts/backtest_order_rule.py)."""
     import backtest_order_rule as bt
@@ -380,7 +414,11 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
     if small_rows:
         ctx["risk"].update(price_fn([r["ticker"] for r in small_rows]))
         ctx["trends"].update(growth_trends([r["ticker"] for r in small_rows]))
-    tickets = [ticket(r, ctx, portfolio, today) for r in ranking + small_rows]
+    queue_extra = queue_rows({r["ticker"] for r in ranking} | {r["ticker"] for r in small_rows}, financials)
+    if queue_extra:
+        ctx["risk"].update(price_fn([r["ticker"] for r in queue_extra]))
+        ctx["trends"].update(growth_trends([r["ticker"] for r in queue_extra]))
+    tickets = [ticket(r, ctx, portfolio, today) for r in ranking + small_rows + queue_extra]
     order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
     tickets.sort(key=lambda x: (order[x["action"]], x.get("rank") or 99))
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "portfolioUsd": portfolio,

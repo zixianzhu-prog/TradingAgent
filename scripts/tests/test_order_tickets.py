@@ -143,3 +143,24 @@ def test_platform_note_states_what_price_implies():
     note = ot.platform_note(fin, 3.0)
     assert "$1,050M paid for the platform" in note and "14x annualized partner revenue" in note and "1.6 years" in note
     assert ot.platform_note({}, 3.0) is None
+
+
+def test_queue_rows_bring_deep_review_companies_into_the_tickets(monkeypatch, tmp_path):
+    import json
+    import order_tickets as ot
+    files = {
+        "state/candidate-filter.json": {"deepReview": ["CARL", "TEM"], "companies": {"CARL": {"company": "Carlsmed"}}},
+        "state/rnpv-valuations.json": {"companies": []},
+        "state/serenity-review-status.json": {"companies": {"CARL": {"claudeMemo": "citation-checked"}}},
+        "state/serenity-auto-assessments.json": {"companies": [{"ticker": "CARL", "review_path": "state/serenity-reviews/CARL-claude-x.json"}]},
+        "state/serenity-gate-results.json": {"companies": [{"ticker": "CARL", "decision": "watch", "substantiatedScore": 80}]},
+        "state/serenity-claude-verdicts.json": {"companies": []},
+    }
+    for rel, data in files.items():
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text(json.dumps(data))
+    monkeypatch.setattr(ot, "ROOT", tmp_path)
+    monkeypatch.setattr(ot, "EVENTS", tmp_path / "state/none.json")
+    rows = ot.queue_rows({"TEM"}, {})   # TEM is already ranked; CARL has no scenario model here
+    assert [r["ticker"] for r in rows] == ["CARL"]
+    assert rows[0]["gateDecision"] == "watch" and rows[0]["serenityReviewed"] and rows[0]["orderRange"] is None
