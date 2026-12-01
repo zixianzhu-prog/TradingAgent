@@ -117,8 +117,24 @@ def to_gate(answer: dict, passages: list[dict], allow_fetch: bool = True) -> tup
     status, rule = serenity_status(len(adoption), len(partnership))
     gate = {"status": status, "reason": f"{rule}。{answer.get('reason', '')}",
             "missing": [] if status == "pass" else ["一手文件中的客户采用或使用证据"], "falsifiers": [],
-            "support": adoption + partnership, "counter": [], "otherRisks": risks}
+            "support": adoption + partnership, "counter": [], "otherRisks": risks,
+            "adoption": adoption, "partnership": partnership}
     return gate, dropped
+
+
+def carry_customer(new: dict, previous: dict, current_urls: set[str], allow_fetch: bool = True) -> dict:
+    """Merge still-valid verified adoption and partnership quotes from the previous review, then re-apply the rubric."""
+    prev = previous or {}
+    extra_a = pcr.carry_forward(prev.get("adoption", []), new.get("adoption", []), current_urls, allow_fetch)
+    extra_p = pcr.carry_forward(prev.get("partnership", []), new.get("partnership", []), current_urls, allow_fetch)
+    if not extra_a and not extra_p:
+        return new
+    adoption, partnership = new.get("adoption", []) + extra_a, new.get("partnership", []) + extra_p
+    status, rule = serenity_status(len(adoption), len(partnership))
+    tail = new["reason"].split("。", 1)[1] if "。" in new["reason"] else ""
+    return {**new, "status": status, "reason": f"{rule}（沿用上次核实、仍在当前文件中的 {len(extra_a) + len(extra_p)} 条原文）。{tail}",
+            "missing": [] if status == "pass" else ["一手文件中的客户采用或使用证据"],
+            "support": adoption + partnership, "adoption": adoption, "partnership": partnership}
 
 
 def main() -> None:
@@ -135,11 +151,13 @@ def main() -> None:
     def one(t):
         if t not in citations["companies"] or t not in ciks:
             return t, None, 0, "no memo or CIK"
-        passages = gate_passages(csm.latest_filings(ciks[t], agent))
+        filings = csm.latest_filings(ciks[t], agent)
+        passages = gate_passages(filings)
         answer = ask(t, passages, args.model)
         if not answer:
             return t, None, 0, "no answer"
         gate, dropped = to_gate(answer, passages)
+        gate = carry_customer(gate, citations["companies"][t]["gates"].get(GATE), {f[2] for f in filings})
         if ser.failed_run(gate, dropped):
             return t, None, dropped, f"none of {dropped} quotes matched the filings (a failed run, not evidence)"
         return t, gate, dropped, ""

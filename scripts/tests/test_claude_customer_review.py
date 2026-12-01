@@ -30,3 +30,14 @@ def test_short_quotes_are_dropped_before_import(monkeypatch):
     gate, dropped = ccr.to_gate({"adoption": [{"id": "cu_1", "quote": "CEO and Chairman", "kind": "site_count"}],
                                  "partnership": [], "otherRisks": [], "reason": "r"}, passages)
     assert dropped == 1 and gate["support"] == []
+
+
+def test_customer_adoption_quote_is_carried_while_the_filing_is_current(monkeypatch):
+    import claude_customer_review as ccr2
+    text = "Our tests are ordered by more than 7,000 oncologists at over 2,000 hospitals in the United States."
+    monkeypatch.setattr(ccr2.pcr, "filing_text", lambda url, allow_fetch=True: text)
+    prev = {"adoption": [{"url": "10k", "quote": "Our tests are ordered by more than 7,000 oncologists"}], "partnership": []}
+    new = {"status": "unknown", "reason": "按 Serenity 规则：一手文件中未找到客户采用或使用的披露。x", "adoption": [], "partnership": [], "support": []}
+    out = ccr2.carry_customer(new, prev, {"10k"})
+    assert out["status"] == "pass" and "沿用" in out["reason"]
+    assert ccr2.carry_customer(new, prev, {"another-10k"})["status"] == "unknown"
