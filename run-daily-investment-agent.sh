@@ -427,6 +427,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_ledger.py || note
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/blind_test.py --score || note_fail "blind-test scoring skipped"
 write_status "finishing"  # the final page build shows any soft failures recorded so far
 # Is every source on schedule? A stale price, ticket, gate or news feed puts a red alert at the top of the page.
+# What changed since the last run: research-ready names, order actions, gate flips, limit moves (state/daily-changes.json).
+python3 scripts/daily_changes.py || note_fail "Daily change report failed"
 python3 scripts/data_freshness.py || note_fail "Freshness check failed"
 # Rebuild the page so it shows today's tickets (they are computed from the ranking the first build wrote).
 trend-agent/.venv/bin/python scripts/build_top5_brief.py

@@ -1389,6 +1389,33 @@ def portfolio_risk_block(root: Path) -> str:
             + 'Read-only report: it does not change any position.</p>')
 
 
+GATE_EN = {"supply_chain_map": "Supply-chain map", "chokepoint_evidence": "Chokepoint evidence", "customer_dependency": "Customer gate",
+           "pure_play": "AI purity", "multi_node_control": "Multi-node control", "earnings_validation": "Earnings gate",
+           "counter_thesis": "Counter-thesis", "management_governance": "Governance"}
+ACTION_EN = {"buy": "simulated buy", "starter": "simulated starter", "wait": "wait", "avoid": "avoid", None: "none"}
+
+
+def changes_block(root: Path) -> str:
+    """What changed since the last run (scripts/daily_changes.py): every flip in front of the reader."""
+    c = load(root / "state/daily-changes.json", {})
+    if not c.get("since"):
+        return ""
+    if c.get("quiet"):
+        return f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'
+    items = []
+    if c.get("enteredResearchReady") or c.get("leftResearchReady"):
+        items.append(f'<li><span>Research-ready, new:</span> <strong>{esc(", ".join(c.get("enteredResearchReady") or ["none"]))}</strong>'
+                     f'<span>; dropped:</span> <strong>{esc(", ".join(c.get("leftResearchReady") or ["none"]))}</strong></li>')
+    for a in c.get("ticketActions", []):
+        items.append(f'<li><strong>{esc(a["ticker"])}</strong> <span>order action:</span> <span>{esc(ACTION_EN.get(a["from"], a["from"]))}</span> → <span>{esc(ACTION_EN.get(a["to"], a["to"]))}</span></li>')
+    for m in c.get("limitMoves", []):
+        items.append(f'<li><strong>{esc(m["ticker"])}</strong> <span>limit price:</span> ${m["from"]:.2f} → ${m["to"]:.2f}</li>')
+    for g in c.get("gateFlips", []):
+        items.append(f'<li><strong>{esc(g["ticker"])}</strong> <span>{esc(GATE_EN.get(g["gate"], g["gate"]))}:</span> {esc(g["from"])} → {esc(g["to"])}</li>')
+    return (f'<div class="changes"><p class="answer-label">What changed since the run of {esc(c["since"])}</p>'
+            f'<ul class="plain-list">{"".join(items)}</ul></div>')
+
+
 def early_candidates(root: Path, limit: int = 5) -> str:
     """Peter's under-$1B list: companies worth less than $1B that pass every hard check of the candidate filter and are not
     rejected, ranked by how much of the Serenity evidence is in. A separate list from the 5-10 year ranking above."""
@@ -2306,6 +2333,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
     <p class="eyebrow">AI Medicine · 5–10 year view · Serenity research agent</p>
     <h1>Who leads AI medicine by 2035?</h1>
     {freshness_section(root)}
+    {changes_block(root)}
     {status_line}
     <p class="lede">Which AI-medicine companies have the highest potential over the next 5 to 10 years, and why? The answer below comes from one pipeline: frontier news finds the companies, Serenity reads their SEC filings and tests whether each controls something the industry cannot route around, market data checks whether that is already in the price, and every call is frozen so it can be scored later. The two groups follow the Serenity stock-selection skill: durable compounders and asymmetric upside.</p>
     <div class="answers">{answer}</div>

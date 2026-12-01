@@ -84,6 +84,24 @@ def under_1b(companies: dict, tickets: dict, cites: dict) -> tuple[int, str]:
     return len(rows), "\n        ".join(parts)
 
 
+def changes_line(c: dict) -> str:
+    """One sentence: what changed since the last run."""
+    if not c.get("since"):
+        return "这是第一份快照，还没有可对比的上一次运行。"
+    if c.get("quiet"):
+        return f"与 {c['since']} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。"
+    gate_zh = {"supply_chain_map": "供应链", "chokepoint_evidence": "卡脖子证据", "customer_dependency": "客户", "pure_play": "AI 纯度",
+               "multi_node_control": "多环节控制", "earnings_validation": "财报", "counter_thesis": "反方", "management_governance": "治理"}
+    parts = []
+    if c.get("enteredResearchReady"):
+        parts.append("research-ready 新进 " + "、".join(c["enteredResearchReady"]))
+    if c.get("leftResearchReady"):
+        parts.append("掉出 " + "、".join(c["leftResearchReady"]))
+    parts += [f"{a['ticker']} 下单动作 {ACTION_ZH.get(a['from'], a['from'] or '无')} → {ACTION_ZH.get(a['to'], a['to'] or '无')}" for a in c.get("ticketActions", [])]
+    parts += [f"{g['ticker']} {gate_zh.get(g['gate'], g['gate'])}门槛 {g['from']} → {g['to']}" for g in c.get("gateFlips", [])]
+    return f"与 {c['since']} 的运行相比：" + "；".join(parts) + "。"
+
+
 def build() -> str:
     tickets = {t["ticker"]: t for t in load("state/order-tickets.json", {}).get("tickets", [])}
     payload = load("state/order-tickets.json", {})
@@ -109,6 +127,7 @@ def build() -> str:
         "REPLAY_SCORE": f"{len(hits)} / {len(replay)}" if replay else "—",
         "UNDER1B_COUNT": count,
         "UNDER1B": under,
+        "CHANGES": changes_line(load("state/daily-changes.json", {})),
         "ROWS": json.dumps(chart_rows(tickets, companies), ensure_ascii=False).replace("</", "<\\/"),   # safe inside <script>
     }
     text = TEMPLATE.read_text(encoding="utf-8")
