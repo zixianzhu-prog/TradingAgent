@@ -39,6 +39,7 @@ import beneficiary_mapper as mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMS = "10-K,10-Q,20-F,S-1,424B4"
+LISTING_FORMS = "S-1,F-1,424B4,8-K"
 QUERIES = [
     # Phrases are chosen to be unambiguous: plain "De Novo" also matches "de novo design" in
     # drug filings, and "AI-enabled" + "FDA" matches any drug company, so both are qualified.
@@ -78,11 +79,12 @@ NAME_DROP = {"inc", "corp", "corporation", "co", "ltd", "llc", "plc", "sa", "ag"
              "group", "limited", "technologies", "technology", "medical", "systems", "health", "healthcare", "international", "usa"}
 
 
-def search_all(query: str, start: date, end: date, max_hits: int = 1500, fetch=mapper.http_json) -> list[dict]:
+def search_all(query: str, start: date, end: date, max_hits: int = 1500, fetch=mapper.http_json,
+               forms: str = FORMS) -> list[dict]:
     hits, offset = [], 0
     while offset < max_hits:
         params = urllib.parse.urlencode({"q": query, "dateRange": "custom", "startdt": start.isoformat(),
-                                         "enddt": end.isoformat(), "forms": FORMS, "from": offset})
+                                         "enddt": end.isoformat(), "forms": forms, "from": offset})
         payload = fetch(f"{mapper.EFTS}?{params}", mapper.DEFAULT_AGENT)
         page = payload.get("hits", {}).get("hits", [])
         hits.extend(page)
@@ -184,7 +186,8 @@ def bucket_hint(cap_m: float | None, segments: set[str]) -> str:
 
 
 def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_json, prices=market_data,
-           min_cap_m: float = 300, min_adv: float = 2_000_000, shortlist_size: int = 30) -> dict:
+           min_cap_m: float = 300, min_adv: float = 2_000_000, shortlist_size: int = 30,
+           source_candidates: list[dict] | None = None) -> dict:
     start = as_of - timedelta(days=455)
     companies: dict[str, dict] = {}
     query_status = []
@@ -221,8 +224,36 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
             continue
         if row["sicGroup"] != "Other sector" or (software(row) and len(row["queries"]) >= 2):
             health[row["ticker"]] = row
+    # Independent sources may introduce a company the periodic-filing phrase
+    # funnel never saw.  They add it to research discovery, but do not waive the
+    # market-data gate or the later candidate_filter proof that AI is the
+    # company's own core medical product.
+    source_candidates = source_candidates or []
+    source_by_ticker = {row["ticker"]: row for row in source_candidates}
+    for ticker, source in source_by_ticker.items():
+        if ticker in health:
+            continue
+        if not source.get("devices"):
+            import universe_sources
+            if not universe_sources.is_health_sic(source.get("sics") or []):
+                continue
+        health[ticker] = {
+            "name": source["company"], "ticker": ticker, "cik": source.get("cik"),
+            "sics": source.get("sics") or [], "sicGroup": "Medical devices & supplies" if source.get("devices") else mapper.sic_group(source.get("sics") or []),
+            "queries": set(source.get("queries") or []), "segments": {"Imaging & devices"} if source.get("devices") else {"Clinical data & software"},
+            "segmentHits": defaultdict(int, {"Imaging & devices" if source.get("devices") else "Clinical data & software": 1}),
+            "filings": {str(i): filing for i, filing in enumerate(source.get("filings") or [])},
+            "ownership": len(source.get("queries") or []),
+        }
     fda = fda_counts(devices, health)
-    evidence = {t: r for t, r in health.items() if len(r["queries"]) >= 2 or fda.get(t)}
+    for ticker, source in source_by_ticker.items():
+        if source.get("devices"):
+            fda[ticker] = source["devices"]
+    evidence = {
+        t: r for t, r in health.items()
+        if len(r["queries"]) >= 2 or fda.get(t)
+        or "recent-ai-health-listing" in source_by_ticker.get(t, {}).get("sources", [])
+    }
     own_product = {t: r for t, r in evidence.items() if r["ownership"] or fda.get(t)}
     market = prices(sorted(own_product))
     rows = []
@@ -246,6 +277,7 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
             "marketCapM": round(cap) if cap else None, "advUsdM": round(m.get("advUsd", 0) / 1e6, 1) if m else None,
             "investable": investable, "capBand": cap_band(cap), "bucketHint": bucket_hint(cap, row["segments"]),
             "deepReviewed": ticker in known, "filings": [{"form": f["form"], "filed": f["filed"], "url": f["url"]} for f in sample],
+            "discoverySources": source_by_ticker.get(ticker, {}).get("sources", ["sec-periodic-phrase-funnel"]),
         })
     rows.sort(key=lambda r: (-r["evidenceScore"], r["ticker"]))
     investable = [r for r in rows if r["investable"]]
@@ -253,7 +285,7 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
     for r in shortlist:
         r["shortlisted"] = True
     missing_known = sorted(known - {r["ticker"] for r in rows})
-    return {
+    payload = {
         "asOf": as_of.isoformat(), "window": {"start": start.isoformat(), "end": as_of.isoformat()},
         "queries": query_status,
         "funnel": {"filersFound": found, "healthOperating": len(health), "aiEvidence": len(evidence),
@@ -263,6 +295,10 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
         "companies": rows,
         "knownNotFound": missing_known,
     }
+    if source_candidates:
+        import universe_sources
+        payload["independentSources"] = universe_sources.source_funnel(source_candidates, rows)
+    return payload
 
 
 def write_markdown(payload: dict, path: Path) -> None:
@@ -305,7 +341,23 @@ def main() -> None:
     if Path(args.theses).exists():
         theses = json.loads(Path(args.theses).read_text(encoding="utf-8"))
         known = {r["ticker"] for r in theses.get("candidates", []) + theses.get("expanded_deep_dives", [])}
-    payload = screen(as_of, devices, known)
+    source_candidates = []
+    try:
+        import universe_sources
+        ticker_cache = ROOT / "state/sec-company-tickers.json"
+        listed = universe_sources.listed_rows(json.loads(ticker_cache.read_text(encoding="utf-8"))) if ticker_cache.exists() else []
+        from datetime import timedelta as _timedelta
+        listing_hits = []
+        for query in OWNERSHIP_QUERIES:
+            hits = search_all(query, as_of - _timedelta(days=730), as_of, forms=LISTING_FORMS)
+            listing_hits.append((query, hits))
+        source_candidates = universe_sources.merge_source_candidates(
+            universe_sources.fda_candidates(devices, listed, FDA_ALIASES),
+            universe_sources.recent_listing_candidates(listing_hits, mapper.aggregate),
+        )
+    except Exception as exc:
+        print(json.dumps({"independentSources": f"unavailable: {str(exc)[:120]}"}))
+    payload = screen(as_of, devices, known, source_candidates=source_candidates)
     payload["generatedAt"] = datetime.now(timezone.utc).isoformat()
     Path(args.json_output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json_output).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

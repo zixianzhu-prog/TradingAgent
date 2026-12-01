@@ -28,6 +28,42 @@ from emerging_signal_detector import confirm_topics  # noqa: F401  (re-exported 
 ROOT = Path(__file__).resolve().parents[1]
 HORIZONS = (30, 90, 180, 365)
 
+# Case definitions are hypotheses, not results.  A case is only scored after a
+# dated historical corpus has been collected and the detector has replayed it.
+CASE_SPECS = {
+    "mrna-vaccines-2020": {
+        "kind": "trend", "start": "2020-03-01", "end": "2020-12-31", "expect": "mRNA vaccine",
+        "benchmark": "XBI", "requiredSources": ["PubMed", "bioRxiv/medRxiv", "dated news or GDELT", "SEC filings"],
+    },
+    "glp1-obesity-2021-2023": {
+        "kind": "trend", "start": "2021-01-01", "end": "2023-12-31", "expect": "GLP-1 obesity",
+        "benchmark": "XBI", "requiredSources": ["PubMed", "ClinicalTrials.gov history", "dated news or GDELT", "SEC filings"],
+    },
+    "ai-drug-discovery-2018-2021": {
+        "kind": "trend", "start": "2018-01-01", "end": "2021-12-31", "expect": "AI drug discovery",
+        "benchmark": "XBI", "requiredSources": ["PubMed", "bioRxiv", "dated news or GDELT", "SEC filings"],
+    },
+    "covid-therapeutics-hype-2020": {
+        "kind": "false_alarm", "start": "2020-02-01", "end": "2020-12-31", "expect": "COVID therapeutic",
+        "benchmark": "XBI", "requiredSources": ["dated news or GDELT", "ClinicalTrials.gov history", "SEC filings"],
+    },
+    "telehealth-hype-2021": {
+        "kind": "false_alarm", "start": "2020-07-01", "end": "2021-12-31", "expect": "telehealth",
+        "benchmark": "XLV", "requiredSources": ["dated news or GDELT", "company filings", "historical prices"],
+    },
+}
+
+
+def planned_case_status(case: str, available_sources: list[str] | None = None) -> dict:
+    """Describe an unrun case without manufacturing a detection or a return."""
+    spec = CASE_SPECS[case]
+    available = set(available_sources or [])
+    missing = [source for source in spec["requiredSources"] if source not in available]
+    return {"case": case, **spec, "dataStatus": "ready" if not missing else "missing-historical-data",
+            "availableSources": sorted(available), "missingSources": missing,
+            "detection": None, "marketReactionDate": None, "basket": None,
+            "note": "No result is scored until the historical corpus is collected and replayed."}
+
 
 def daily_signals(databases: list[str], start: date, end: date, recent_days: int = 3, baseline_days: int = 21) -> list[dict]:
     rows = []

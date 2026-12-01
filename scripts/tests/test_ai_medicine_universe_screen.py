@@ -51,6 +51,32 @@ def test_funnel_filters_each_stage():
     assert result["knownNotFound"] == ["NTRA"]
 
 
+def test_independent_source_enters_screen_but_keeps_market_gate():
+    source = [{"ticker": "NEWAI", "company": "New AI Medical", "cik": "9", "sources": ["fda-ai-device-list"],
+               "devices": [{"device": "AI Scan", "manufacturer": "New AI Medical", "decisionDate": "2026-01-01", "url": "u"}],
+               "queries": [], "filings": [], "sics": []}]
+
+    def prices(tickers):
+        return {ticker: {"advUsd": 5e6, "marketCapM": 500} for ticker in tickers}
+
+    result = screen_mod.screen(date(2026, 11, 15), [], known=set(), fetch=lambda url, agent: {"hits": {"hits": [], "total": {"value": 0}}},
+                               prices=prices, source_candidates=source)
+    row = next(row for row in result["companies"] if row["ticker"] == "NEWAI")
+    assert row["investable"] is True
+    assert row["discoverySources"] == ["fda-ai-device-list"]
+    assert result["independentSources"]["fda-ai-device-list"]["investable"] == ["NEWAI"]
+
+
+def test_non_health_recent_listing_does_not_enter_medical_screen():
+    source = [{"ticker": "SHOP", "company": "AI Store", "cik": "10", "sources": ["recent-ai-health-listing"],
+               "devices": [], "queries": ['"our AI platform"'], "filings": [], "sics": ["5810"]}]
+    result = screen_mod.screen(date(2026, 11, 15), [], known=set(),
+                               fetch=lambda url, agent: {"hits": {"hits": [], "total": {"value": 0}}},
+                               prices=lambda tickers: {}, source_candidates=source)
+    assert "SHOP" not in {row["ticker"] for row in result["companies"]}
+    assert result["independentSources"]["recent-ai-health-listing"]["blocked"][0]["reason"] == "listing is outside healthcare SIC codes"
+
+
 def test_fda_aliases_map_subsidiaries():
     companies = {"GEHC": {"name": "GE HealthCare Technologies Inc."}, "IRTC": {"name": "iRhythm Holdings, Inc."}}
     devices = [{"manufacturer": "GE Medical Systems, LLC"}, {"manufacturer": "iRhythm Technologies, Inc."}, {"manufacturer": "Aidoc Medical, Ltd."}]
