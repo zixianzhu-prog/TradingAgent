@@ -572,6 +572,8 @@ a{color:var(--green)} a:focus-visible{outline:2px solid var(--green);outline-off
 .intro{display:grid;gap:18px}
 .lede{max-width:65ch;color:var(--muted);font-size:17px}
 .answers{display:grid;gap:14px}
+.paper{font-size:11px;color:var(--muted);font-style:italic}
+.why{font-size:12px;color:var(--muted);line-height:1.35}
 .answer-group{display:grid;gap:6px}
 .answer-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .answer{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -1052,7 +1054,8 @@ def tickets_section(root: Path) -> str:
             items.append("<li><strong>Flips if:</strong> " + esc("; ".join(x["flipPoints"])) + "</li>")
         if x.get("invalidation"):
             items.append("<li><strong>Wrong if:</strong> " + esc("; ".join(x["invalidation"][:4])) + "</li>")
-        details += f'<div class="ticket"><h3 class="bucket-h">{esc(x["ticker"])} · {ACTION_WORD[x["action"]]}</h3><ul>{"".join(items)}</ul></div>'
+        paper = f'<p class="paper">{PAPER}</p>' if x["action"] in ("buy", "starter") else ""
+        details += f'<div class="ticket"><h3 class="bucket-h">{esc(x["ticker"])} · {ACTION_WORD[x["action"]]}</h3>{paper}<ul>{"".join(items)}</ul></div>'
     t = data.get("totals", {})
     return f"""
   <section class="section" id="tickets" aria-labelledby="tickets-h">
@@ -1247,6 +1250,103 @@ def opinion_benchmark_section(root: Path) -> str:
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Fund</th><th>Ticker</th><th>Filing</th><th class="n">Stake</th><th>Type</th></tr></thead><tbody>{fund_rows or '<tr><td colspan="6">No matching filings.</td></tr>'}</tbody></table></div>
   <p class="note">Current sample: {len(calls)} frozen public calls and {len(funds)} matching fund filings. Performance appears only after 20/60/120/250 trading sessions; until then no source is described as more accurate.</p>
 </section>"""
+
+
+PAPER = "Paper-only simulated entry, subject to human approval."
+ACTION_SHORT = {"buy": "Simulated buy", "starter": "Simulated starter", "wait": "Wait", "avoid": "Avoid"}
+
+
+def decision_board(root: Path, payload: dict) -> str:
+    """One table that keeps three questions apart: how big a company could become (5-10 year potential), how much of that is
+    proven (Serenity evidence), and what to do at today's price (order ticket). Rank is not buy order."""
+    tickets = {t["ticker"]: t for t in load(root / "state/order-tickets.json", {}).get("tickets", [])}
+    flt = load(root / "state/candidate-filter.json", {})
+    companies = flt.get("companies", {}) if isinstance(flt.get("companies"), dict) else {}
+    ranking = {r["ticker"]: r for r in payload.get("ranking", [])}
+    tickers = list(dict.fromkeys([*ranking, *flt.get("deepReview", []), *tickets]))
+    order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
+    rows = []
+    for t in tickers:
+        tk, r, c = tickets.get(t) or {}, ranking.get(t), companies.get(t) or {}
+        if not tk and not r:
+            continue
+        rows.append((order.get(tk.get("action"), 4), r["rank"] if r else 99, t, tk, r, c))
+    rows.sort()
+    body = []
+    for _, _, t, tk, r, c in rows:
+        cap = c.get("marketCapM")
+        potential = (f'#{r["rank"]} of {len(ranking)} · potential {r["potential"]["total"]:.0f}' if r
+                     else "Not in the 5–10 year ranking (found by the AI screen)")
+        verdict = c.get("serenity") or (r or {}).get("gateDecision") or "unreviewed"
+        evidence = f'{verdict} · completeness {c["completeness"]}' if c.get("completeness") is not None else verdict
+        action = tk.get("action")
+        act = (f'<strong>{ACTION_SHORT.get(action, "—")}</strong>'
+               + (f' {tk["positionPct"]:.1%}' if action in ("buy", "starter") and tk.get("positionPct") else "")
+               + (f'<br><span class="paper">{PAPER}</span>' if action in ("buy", "starter") else "")
+               + (f'<br><span class="why">{esc("; ".join(tk.get("reasons", []))[:160])}</span>' if tk.get("reasons") else ""))
+        body.append(f'<tr><td><strong>{esc(t)}</strong><br><span class="why">{esc(c.get("company") or (r or {}).get("company") or "")}'
+                    f'{f" · ${cap:,.0f}M" if cap else ""}</span></td><td>{esc(potential)}</td><td>{esc(evidence)}</td><td>{act}</td></tr>')
+    return ('<section class="section" id="board" aria-labelledby="board-h"><h2 id="board-h">Potential, proof and price, side by side</h2>'
+            '<p>Three different questions. <strong>Potential</strong> is how big the company could become in 5–10 years. <strong>Proof</strong> is how much of '
+            'that the Serenity gates have confirmed in primary sources. <strong>Price action</strong> is what to do at today\'s price against the valuation '
+            'range. Rank is not buy order: CAI ranks first but trades below the bear-case floor, so it gets a starter until a person rules out a '
+            'fundamental problem; CBLL and HTFL rank high but trade above their limit price.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>Company</th><th>Long-term potential</th><th>Proof (Serenity)</th><th>Price action now</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div></section>')
+
+
+def under_1b_section(root: Path) -> str:
+    """Peter's focus: AI companies under $1B that pass the hard filter, with stage, milestones, money signals, runway,
+    next catalyst and the main way the thesis fails."""
+    flt = load(root / "state/candidate-filter.json", {})
+    companies = flt.get("companies", {}) if isinstance(flt.get("companies"), dict) else {}
+    rows = sorted((c for c in companies.values() if c.get("track") == "ai" and c.get("pass") and (c.get("marketCapM") or 9e9) <= 1000),
+                  key=lambda c: -(c.get("completeness") or 0))
+    if not rows:
+        return ""
+    small = {r["ticker"]: r for r in load(root / "state/small-cap-stage.json", {}).get("companies", [])}
+    fin = {r["ticker"]: r for r in load(root / "state/ai-medicine-financial-scenarios.json", {}).get("companies", [])}
+    rnpv = {r["ticker"]: r for r in load(root / "state/rnpv-valuations.json", {}).get("companies", [])}
+    tickets = {t["ticker"]: t for t in load(root / "state/order-tickets.json", {}).get("tickets", [])}
+    cites = load(root / "state/serenity-claude-citations.json", {}).get("companies", {})
+    deals = load(root / "state/pharma-deals-ind.json", {})
+    filings = [f for f in deals.get("filings", []) + deals.get("history", []) if not f.get("duplicateOf")]
+    opinion = load(root / "state/opinion-benchmark.json", {})
+    funds = opinion.get("fundSignals", []) + opinion.get("fund13FSignals", [])
+    flag = {"ind": "isIndClearance", "deal": "isNewDeal", "dosed": "isFirstPatientDosed"}
+    label = {"ind": "IND cleared", "deal": "Pharma deal", "dosed": "First patient dosed"}
+    body = []
+    for c in rows:
+        t = c["ticker"]
+        f, r = fin.get(t, {}), rnpv.get(t, {})
+        growth = f.get("revenue_growth_pct")
+        stage = (small.get(t) or {}).get("stage") or ("growth" if (growth or 0) >= 20 else "preparation" if not c.get("revenueM") else "revenue")
+        miles = sorted(((x.get("filed") or "", label[x["kind"]], ((x.get("facts") or {}).get("drug") or (x.get("facts") or {}).get("partner") or {}).get("value"))
+                        for x in filings if x.get("ticker") == t and x.get("kind") in flag and (x.get("facts") or {}).get(flag[x["kind"]]) is True), reverse=True)[:2]
+        mile_txt = "; ".join(f"{d} {k}" + (f" ({v})" if v else "") for d, k, v in miles) or "—"
+        fund_txt = "; ".join(sorted({x["fund"] for x in funds if x.get("ticker") == t}))[:80] or "—"
+        runway = f.get("runway_years_proxy")
+        if runway is None and r.get("burnPerYearM"):
+            runway = r["cashM"] / r["burnPerYearM"]
+        runway_txt = "cash generative" if runway is None and (f.get("quarterly_operating_cash_flow_m") or 0) > 0 else (f"{runway:.1f} years" if runway is not None else "—")
+        catalyst = f.get("next_validation_event") or "—"
+        counter = (cites.get(t) or {}).get("gates", {}).get("counter_thesis", {})
+        # Falsifiers point both ways ("a big licence deal" would also falsify a bear case); show a downside one.
+        negative = re.compile(r"失败|下滑|下降|下调|削减|竞争|延迟|推迟|稀释|拒|亏损|终止|不足|流失|召回|诉讼|failure|decline|delay|dilut|loss|reject|terminat|compet", re.I)
+        falsifiers = [str(x) for x in counter.get("falsifiers") or []]
+        risk = next((x for x in falsifiers if negative.search(x)), None) or (counter.get("counter") or [{}])[0].get("quote") or "—"
+        tk = tickets.get(t) or {}
+        act = ACTION_SHORT.get(tk.get("action"), "—") + (f'<br><span class="paper">{PAPER}</span>' if tk.get("action") in ("buy", "starter") else "")
+        body.append(f'<tr><td><strong>{esc(t)}</strong><br><span class="why">${c.get("marketCapM", 0):,.0f}M · {esc(c.get("serenity") or "")}</span></td>'
+                    f'<td>{esc(stage)}</td><td>{esc(mile_txt)}</td><td>{esc(fund_txt)}</td><td>{esc(runway_txt)}</td>'
+                    f'<td>{esc(catalyst[:90])}</td><td>{esc(str(risk)[:120])}</td><td>{act}</td></tr>')
+    return ('<section class="section" id="under1b" aria-labelledby="under1b-h"><h2 id="under1b-h">Under-$1B Early Opportunities</h2>'
+            '<p>AI-medicine companies under $1B that pass the hard filter (AI is their own core product, the stock is tradable, cash lasts), '
+            'by evidence completeness. Milestones and deals come from the companies\' own 8-Ks; fund names from 13D/13G and 13F filings; '
+            'runway from the latest quarter\'s cash and burn; the failure risk is the first falsifier of the Serenity counter-thesis gate.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>Company</th><th>Stage</th><th>Milestones</th><th>Specialist funds</th><th>Cash runway</th>'
+            '<th>Next catalyst</th><th>Main failure risk</th><th>Price action</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div></section>')
 
 
 def early_candidates(root: Path, limit: int = 5) -> str:
@@ -2169,6 +2269,8 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
     <div class="meta"><span>Prices as of {esc(payload['priceDate'] or generated)}</span>{f"<span>5-year scenarios set {esc(payload['scenarioDate'])}</span>" if payload.get('scenarioDate') else ''}<span>Financials: latest reported quarter</span><span>Updated daily by the research agent</span><span>Research only, not investment advice</span></div>
   </header>
 
+{decision_board(root, payload)}
+{under_1b_section(root)}
 {tailwind_section(root)}
 {pipeline_html}
   <section class="section" aria-labelledby="map-h">
@@ -2259,8 +2361,9 @@ def render_markdown(payload: dict) -> str:
     for r in payload["ranking"]:
         flag = "open event" if r["openEvents"] else ("evidence incomplete" if r["lowEvidence"] else "")
         lines.append(f"| {r['rank']} | {r['ticker']} | {r['company']} | {r['potential']['total']:.1f} | {r['evidence']} | {flag} |")
-    for r in payload["top"]:
-        lines += ["", f"## {r['rank']}. {r['ticker']} — {r['company']}", "", f"**Chokepoint:** {r['chokepoint']}", "",
+    bucket_name = {key: label for key, label, _ in BUCKETS}
+    for r in sorted(payload["top"], key=lambda r: r["rank"]):   # overall rank order; the bucket is named in the heading
+        lines += ["", f"## {r['rank']}. {r['ticker']} — {r['company']}（{bucket_name.get(r.get('bucket'), '')}）", "", f"**Chokepoint:** {r['chokepoint']}", "",
                   f"**Why it can win:** {r['thesis']}", "", f"**Why now:** {r['whyNow']}", "",
                   f"**Strongest case against:** {r['bearCase']}", "", "**We are wrong if:**"]
         lines += [f"- {item}" for item in r["falsifiers"]]

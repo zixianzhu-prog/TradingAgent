@@ -20,7 +20,7 @@
 | 14 | GH | Guardant Health | 61.3 | 48 | evidence incomplete |
 | 15 | ABCL | AbCellera Biologics | 58.0 | 64 |  |
 
-## 1. CAI — Caris Life Sciences
+## 1. CAI — Caris Life Sciences（Durable compounders）
 
 **Chokepoint:** A data network across testing, AI products and pharma services, similar to Tempus but with its own sequencing scale.
 
@@ -37,41 +37,7 @@
 
 Sources: https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm, https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm
 
-## 5. ISRG — Intuitive Surgical
-
-**Chokepoint:** Strong customer workflow dependence and multiple revenue nodes; the main issue is valuation and whether AI creates incremental economics beyond the existing platform moat.
-
-**Why it can win:** Intuitive's installed systems, surgeon workflow, recurring instruments and procedure data form a durable platform. AI can enhance planning and assistance, but the current investment case remains robotic surgery rather than pure AI medicine.
-
-**Why now:** Q3 2026 revenue grew 22%, procedure volume grew about 15%, da Vinci installed base reached 12,094 and instruments/accessories generated $1.80 billion.
-
-**Strongest case against:** Robotic surgery remains excellent but already priced for sustained dominance, while AI adds little incremental revenue and competition compresses returns.
-
-**We are wrong if:**
-- Procedure growth falls below installed-base growth
-- Recurring instrument growth weakens materially
-- Competing systems reduce placements or utilization
-
-Sources: https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6, https://isrg.intuitive.com/static-files/42b1fa2c-4c6e-4dd7-90b9-acceda8baded, https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices
-
-## 7. GEHC — GE HealthCare Technologies
-
-**Chokepoint:** A multi-node distribution and workflow platform, but not a pure AI play; the open question is whether AI raises replacement demand, attachment revenue or pricing power.
-
-**Why it can win:** GE HealthCare combines a large hospital installed base, imaging hardware, service relationships and an extensive FDA AI-device footprint. Its potential advantage is distribution and workflow integration, not a single algorithm.
-
-**Why now:** Q3 2026 revenue grew 7.2%, backlog was $23.7 billion and the FDA mapping identified 107 AI-enabled device records under GE manufacturer names.
-
-**Strongest case against:** AI becomes a standard imaging feature shared by all major OEMs, producing no durable pricing power while debt and capital intensity reduce equity upside.
-
-**We are wrong if:**
-- AI products do not improve orders, attachment or margins
-- Backlog weakens for two consecutive quarters
-- Competitors match key functionality without meaningful switching cost
-
-Sources: https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-third-quarter-2026-financial-results, https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices
-
-## 2. CBLL — Ceribell
+## 2. CBLL — Ceribell（Asymmetric upside）
 
 **Chokepoint:** A clinical-workflow chokepoint in the ICU and emergency room: rapid EEG where hospitals often have no neurologist on site.
 
@@ -88,7 +54,7 @@ Sources: https://investor.gehealthcare.com/news-releases/news-release-details/ge
 
 Sources: https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm, https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm
 
-## 3. HTFL — HeartFlow
+## 3. HTFL — HeartFlow（Asymmetric upside）
 
 **Chokepoint:** A payment chokepoint: the scarce asset is the billing code, coverage and clinical evidence, not the algorithm alone.
 
@@ -105,7 +71,7 @@ Sources: https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll
 
 Sources: https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm, https://www.sec.gov/Archives/edgar/data/0001464521/000146452126000171/htfl-20261112xex99_1.htm
 
-## 4. SDGR — Schrodinger
+## 4. SDGR — Schrodinger（Asymmetric upside）
 
 **Chokepoint:** A horizontal discovery layer used across multiple customers and drug programs; more diversified than betting on one molecule.
 
@@ -121,5 +87,39 @@ Sources: https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl
 - Major pharmaceutical collaborations contract without replacement
 
 Sources: https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Second-Quarter-2026-Financial-Results/, https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx, https://clinicaltrials.gov/study/NCT05544019, https://clinicaltrials.gov/study/NCT05961839
+
+## 5. ISRG — Intuitive Surgical（Durable compounders）
+
+**Chokepoint:** Strong customer workflow dependence and multiple revenue nodes; the main issue is valuation and whether AI creates incremental economics beyond the existing platform moat.
+
+**Why it can win:** Intuitive's installed systems, surgeon workflow, recurring instruments and procedure data form a durable platform. AI can enhance planning and assistance, but the current investment case remains robotic surgery rather than pure AI medicine.
+
+**Why now:** Q3 2026 revenue grew 22%, procedure volume grew about 15%, da Vinci installed base reached 12,094 and instruments/accessories generated $1.80 billion.
+
+**Strongest case against:** Robotic surgery remains excellent but already priced for sustained dominance, while AI adds little incremental revenue and competition compresses returns.
+
+**We are wrong if:**
+- Procedure growth falls below installed-base growth
+- Recurring instrument growth weakens materially
+- Competing systems reduce placements or utilization
+
+Sources: https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6, https://isrg.intuitive.com/static-files/42b1fa2c-4c6e-4dd7-90b9-acceda8baded, https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices
+
+## 7. GEHC — GE HealthCare Technologies（Durable compounders）
+
+**Chokepoint:** A multi-node distribution and workflow platform, but not a pure AI play; the open question is whether AI raises replacement demand, attachment revenue or pricing power.
+
+**Why it can win:** GE HealthCare combines a large hospital installed base, imaging hardware, service relationships and an extensive FDA AI-device footprint. Its potential advantage is distribution and workflow integration, not a single algorithm.
+
+**Why now:** Q3 2026 revenue grew 7.2%, backlog was $23.7 billion and the FDA mapping identified 107 AI-enabled device records under GE manufacturer names.
+
+**Strongest case against:** AI becomes a standard imaging feature shared by all major OEMs, producing no durable pricing power while debt and capital intensity reduce equity upside.
+
+**We are wrong if:**
+- AI products do not improve orders, attachment or margins
+- Backlog weakens for two consecutive quarters
+- Competitors match key functionality without meaningful switching cost
+
+Sources: https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-third-quarter-2026-financial-results, https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices
 
 Potential = Moat 35 + AI-medicine exposure 20 + Proven growth 30 + Financial durability 15. Evidence = Serenity gate completeness and evidence quality.
