@@ -1263,6 +1263,7 @@ def decision_board(root: Path, payload: dict) -> str:
     flt = load(root / "state/candidate-filter.json", {})
     companies = flt.get("companies", {}) if isinstance(flt.get("companies"), dict) else {}
     ranking = {r["ticker"]: r for r in payload.get("ranking", [])}
+    reviewed = {r["ticker"]: str(r.get("reviewed_at") or "")[:10] for r in load(root / "state/serenity-auto-assessments.json", {}).get("companies", [])}
     tickers = list(dict.fromkeys([*ranking, *flt.get("deepReview", []), *tickets]))
     order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
     rows = []
@@ -1279,20 +1280,25 @@ def decision_board(root: Path, payload: dict) -> str:
                      else "Not in the 5–10 year ranking (found by the AI screen)")
         verdict = c.get("serenity") or (r or {}).get("gateDecision") or "unreviewed"
         evidence = f'{verdict} · completeness {c["completeness"]}' if c.get("completeness") is not None else verdict
+        evidence_date = f'<br><span class="why">gates graded {esc(reviewed[t])}</span>' if reviewed.get(t) else ""
         action = tk.get("action")
         act = (f'<strong>{ACTION_SHORT.get(action, "—")}</strong>'
                + (f' {tk["positionPct"]:.1%}' if action in ("buy", "starter") and tk.get("positionPct") else "")
                + (f'<br><span class="paper">{PAPER}</span>' if action in ("buy", "starter") else "")
-               + (f'<br><span class="why">{esc("; ".join(tk.get("reasons", []))[:160])}</span>' if tk.get("reasons") else ""))
+               + (f'<br><span class="why">{esc("; ".join(tk.get("reasons", []))[:160])}</span>' if tk.get("reasons") else "")
+               + (f'<br><span class="why">price: close of {esc(tk["priceDate"])}</span>' if tk.get("priceDate") else ""))
         body.append(f'<tr><td><strong>{esc(t)}</strong><br><span class="why">{esc(c.get("company") or (r or {}).get("company") or "")}'
-                    f'{f" · ${cap:,.0f}M" if cap else ""}</span></td><td>{esc(potential)}</td><td>{esc(evidence)}</td><td>{act}</td></tr>')
+                    f'{f" · ${cap:,.0f}M" if cap else ""}</span></td><td>{esc(potential)}</td><td>{esc(evidence)}{evidence_date}</td><td>{act}</td></tr>')
     return ('<section class="section" id="board" aria-labelledby="board-h"><h2 id="board-h">Potential, proof and price, side by side</h2>'
             '<p>Three different questions. <strong>Potential</strong> is how big the company could become in 5–10 years. <strong>Proof</strong> is how much of '
             'that the Serenity gates have confirmed in primary sources. <strong>Price action</strong> is what to do at today\'s price against the valuation '
             'range. Rank is not buy order: CAI ranks first but trades below the bear-case floor, so it gets a starter until a person rules out a '
             'fundamental problem; CBLL and HTFL rank high but trade above their limit price.</p>'
             '<div class="table-wrap"><table><thead><tr><th>Company</th><th>Long-term potential</th><th>Proof (Serenity)</th><th>Price action now</th></tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div></section>')
+            f'<tbody>{"".join(body)}</tbody></table></div>'
+            '<p class="note">Sources: the potential score comes from the gate results and reported financials in the ranking below; proof is the '
+            'Serenity gate review, graded from quotes checked word for word against SEC filings; prices are the latest daily close. '
+            'Human verification: none of these figures has been checked by a person yet.</p></section>')
 
 
 def under_1b_section(root: Path) -> str:
@@ -1321,14 +1327,23 @@ def under_1b_section(root: Path) -> str:
         f, r = fin.get(t, {}), rnpv.get(t, {})
         growth = f.get("revenue_growth_pct")
         stage = (small.get(t) or {}).get("stage") or ("growth" if (growth or 0) >= 20 else "preparation" if not c.get("revenueM") else "revenue")
-        miles = sorted(((x.get("filed") or "", label[x["kind"]], ((x.get("facts") or {}).get("drug") or (x.get("facts") or {}).get("partner") or {}).get("value"))
+        miles = sorted(((x.get("filed") or "", label[x["kind"]], ((x.get("facts") or {}).get("drug") or (x.get("facts") or {}).get("partner") or {}).get("value"), x.get("url"))
                         for x in filings if x.get("ticker") == t and x.get("kind") in flag and (x.get("facts") or {}).get(flag[x["kind"]]) is True), reverse=True)[:2]
-        mile_txt = "; ".join(f"{d} {k}" + (f" ({v})" if v else "") for d, k, v in miles) or "—"
-        fund_txt = "; ".join(sorted({x["fund"] for x in funds if x.get("ticker") == t}))[:80] or "—"
+        mile_html = "; ".join(f'{esc(d)} <a href="{esc(u)}" rel="noopener" target="_blank">{esc(k)}</a>' + (f" ({esc(v)})" if v else "")
+                              for d, k, v, u in miles) or "—"
+        latest = {}
+        for x in funds:
+            if x.get("ticker") == t and (x.get("filed") or "") >= (latest.get(x["fund"], {}).get("filed") or ""):
+                latest[x["fund"]] = x
+        fund_html = "; ".join(f'<a href="{esc(x.get("url") or "")}" rel="noopener" target="_blank">{esc(name)}</a> {esc(x.get("filed") or "")}'
+                              for name, x in sorted(latest.items())[:3]) or "—"
         runway = f.get("runway_years_proxy")
         if runway is None and r.get("burnPerYearM"):
             runway = r["cashM"] / r["burnPerYearM"]
         runway_txt = "cash generative" if runway is None and (f.get("quarterly_operating_cash_flow_m") or 0) > 0 else (f"{runway:.1f} years" if runway is not None else "—")
+        src = (f.get("sources") or [None])[0]
+        runway_html = esc(runway_txt) + (f'<br><span class="why"><a href="{esc(src)}" rel="noopener" target="_blank">{esc(f.get("financial_period") or "filing")}</a></span>'
+                                         if src else (f'<br><span class="why">{esc(f.get("financial_period"))}</span>' if f.get("financial_period") else ""))
         catalyst = f.get("next_validation_event") or "—"
         counter = (cites.get(t) or {}).get("gates", {}).get("counter_thesis", {})
         # Falsifiers point both ways ("a big licence deal" would also falsify a bear case); show a downside one.
@@ -1338,7 +1353,7 @@ def under_1b_section(root: Path) -> str:
         tk = tickets.get(t) or {}
         act = ACTION_SHORT.get(tk.get("action"), "—") + (f'<br><span class="paper">{PAPER}</span>' if tk.get("action") in ("buy", "starter") else "")
         body.append(f'<tr><td><strong>{esc(t)}</strong><br><span class="why">${c.get("marketCapM", 0):,.0f}M · {esc(c.get("serenity") or "")}</span></td>'
-                    f'<td>{esc(stage)}</td><td>{esc(mile_txt)}</td><td>{esc(fund_txt)}</td><td>{esc(runway_txt)}</td>'
+                    f'<td>{esc(stage)}</td><td>{mile_html}</td><td>{fund_html}</td><td>{runway_html}</td>'
                     f'<td>{esc(catalyst[:90])}</td><td>{esc(str(risk)[:120])}</td><td>{act}</td></tr>')
     return ('<section class="section" id="under1b" aria-labelledby="under1b-h"><h2 id="under1b-h">Under-$1B Early Opportunities</h2>'
             '<p>AI-medicine companies under $1B that pass the hard filter (AI is their own core product, the stock is tradable, cash lasts), '
@@ -1346,7 +1361,10 @@ def under_1b_section(root: Path) -> str:
             'runway from the latest quarter\'s cash and burn; the failure risk is the first falsifier of the Serenity counter-thesis gate.</p>'
             '<div class="table-wrap"><table><thead><tr><th>Company</th><th>Stage</th><th>Milestones</th><th>Specialist funds</th><th>Cash runway</th>'
             '<th>Next catalyst</th><th>Main failure risk</th><th>Price action</th></tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div></section>')
+            f'<tbody>{"".join(body)}</tbody></table></div>'
+            '<p class="note">Each milestone and fund links to the filing, with its filing date; runway links to the quarterly report it comes from. '
+            'The next catalyst is set by the analyst; the failure risk is extracted by the model and graded by rule. '
+            'Human verification: none of these figures has been checked by a person yet.</p></section>')
 
 
 def early_candidates(root: Path, limit: int = 5) -> str:

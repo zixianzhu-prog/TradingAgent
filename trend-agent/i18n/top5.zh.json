@@ -465,7 +465,7 @@
   "▲ Product": "▲ 产品",
   "▲ Theme": "▲ 主题",
   "▼ Earnings": "▼ 财报",
-  "filing": "原文",
+  "filing": "文件",
   "own": "自有产品",
   "supplier": "供应商",
   "customer": "客户",
@@ -1014,5 +1014,9 @@
   "research-ready · completeness {n}": "research-ready · 完整度 {n}",
   "watch · completeness {n}": "watch · 完整度 {n}",
   "reject · completeness {n}": "reject · 完整度 {n}",
-  "completeness —": "完整度 —"
+  "completeness —": "完整度 —",
+  "gates graded {n}-{n}-{n}": "门槛审查于 {n}-{n}-{n}",
+  "price: close of {n}-{n}-{n}": "价格：{n}-{n}-{n} 收盘价",
+  "Sources: the potential score comes from the gate results and reported financials in the ranking below; proof is the Serenity gate review, graded from quotes checked word for word against SEC filings; prices are the latest daily close. Human verification: none of these figures has been checked by a person yet.": "来源：潜力分来自下方排名里的门槛结果和已公布的财务数据；证据来自 Serenity 门槛审查，依据是逐字核对过 SEC 文件的引文；价格为最新一个交易日的收盘价。人工核验：这些数字目前都还没有经过人工核对。",
+  "Each milestone and fund links to the filing, with its filing date; runway links to the quarterly report it comes from. The next catalyst is set by the analyst; the failure risk is extracted by the model and graded by rule. Human verification: none of these figures has been checked by a person yet.": "每个里程碑和基金都链接到原文件，并注明提交日期；现金跑道链接到它所依据的季度报告。下一个催化剂由分析师设定；失败风险由模型摘录、按规则判定。人工核验：这些数字目前都还没有经过人工核对。"
 }
