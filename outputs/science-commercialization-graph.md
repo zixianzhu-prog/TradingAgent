@@ -1,12 +1,12 @@
 # 科研到商业化证据链
 
-> 已连接 79 家公司；合作或公司收入信号 18 家；研究者/公司关系 33 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
+> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 53 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 55 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ODTX | 1 | 1 | 11 | 1 | 7 | 0 | 0 | 0 | science-linked |
@@ -20,6 +20,7 @@
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 9 | 0 | 4 | 0 | 0 | 0 | 0 | science-linked |
 | OCGN | 1 | 1 | 3 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -54,17 +55,17 @@
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
+| NVDA | 1 | 1 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AGMB | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
 | RDNT | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AKBA | 1 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | science-linked |
-| NVDA | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | NVCT | 0 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | BDTX | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 0 | evidence-fragment |
 | BMEA | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | evidence-fragment |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
+| DMAC | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | IQV | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ISRG | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
@@ -99,13 +100,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：391 papers since 2023-12-01 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
+- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06198-0) · researcher_company_affiliation：Javokhir Juraev is affiliated with Central Asian University on Biphasic synovial sarcoma of the hypopharynx in a six-year-old child diagnosed via SS18 immunohistochemistry without molecular confirmation in a resource-limited setting: a case report
+- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06198-0) · researcher_company_affiliation：Elizaveta Yagudaeva is affiliated with Central Asian University on Biphasic synovial sarcoma of the hypopharynx in a six-year-old child diagnosed via SS18 immunohistochemistry without molecular confirmation in a resource-limited setting: a case report
 - [OpenAlex author affiliation](https://doi.org/10.1002/adon.70012) · researcher_company_affiliation：Wei Zhang is affiliated with Central South University of Forestry and Technology on Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Second Xiangya Hospital of Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Xiangya Hospital Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Minqi Qiu is affiliated with Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Minqi Qiu is affiliated with Second Xiangya Hospital of Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Minqi Qiu is affiliated with Xiangya Hospital Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
 
 ## RXRX · Recursion Pharmaceuticals
 
@@ -355,25 +356,26 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
 
-## OCGN · Ocugen, Inc.
+## IONS · IONIS PHARMACEUTICALS INC
 
 目前只到科研/关系发现层，不能升级为商业化结论。
 
 **尚缺证据**
-- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
+- 缺公司专利、专利受让或大学技术许可的明确证据
+- 缺 13D/13G 重要股东证据；这与公司融资是两个不同信号
 - 缺大药厂付费、许可或具有经济条款的合作证据
 - 缺 IND 生效或已登记临床试验证据
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.3389/fopht.2023.1327883) · company_authored_research：19 papers since 2023-12-01 list Ocugen, Inc. (United States) as an author institution; most cited: Geographic atrophy: pathophysiology and current therapeutic strategies
-- [OpenAlex author affiliation](https://doi.org/10.3389/fopht.2023.1327883) · researcher_company_affiliation：Kalpana Rajanala, Farokh Dotiwala, Arun K. Upadhyay affiliated with Ocugen, Inc. (United States) on Geographic atrophy: pathophysiology and current therapeutic strategies
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：These licensing and development arrangements include the licensing agreement with The Schepens Eye Research Institute, Inc.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement (as amended, the "WU License Agreement") with Washington University in St. Louis ("Washington University") with respect to mucosal COVID-19 vaccines in the United States, Canada, Europe, Japan, South Korea, Australia, China, and Hong Kong (the "Mucosal Vaccine Territory")
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement with the University of Colorado ("CU") pursuant to which we acquired rights to the transferrin-tumstatin fusion protein technology used in our OCU200 product candidate.
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1372299/000162828026069835/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $38.6M (10-K); 2025-01-01 to 2025-12-31: $19.9M (10-K); 2026-01-01 to 2026-09-30: $23.4M (10-Q)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000127417326000196/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：JANUS HENDERSON GROUP Ltd. reported beneficial ownership of 3.0% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000009375126000513/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：STATE STREET CORPORATION reported beneficial ownership of 6.3% on SCHEDULE 13G.
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefaan S. P. Hessmann is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Khaled Kahouli is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefan Gugler is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Michael Plainer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Klaus Robert Müller is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Niklas W. A. Gebauer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1038/s42256-026-01329-2) · researcher_company_affiliation：Ravi Shah is affiliated with Institute for Foundations of Machine Learning on Generating proteins with computationally predicted functions and multiple states via multimodal diffusion
+- [OpenAlex author affiliation](https://doi.org/10.1038/s42256-026-01329-2) · researcher_company_affiliation：Adam R. Klivans is affiliated with Institute for Foundations of Machine Learning on Generating proteins with computationally predicted functions and multiple states via multimodal diffusion
 
 ## 如何补齐
 

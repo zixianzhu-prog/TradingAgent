@@ -81,3 +81,14 @@ def test_active_named_relationship_outranks_terminated_agreement(monkeypatch):
     monkeypatch.setattr(ccr.pcr, "filing_text", lambda url, allow_fetch=True: text)
     out = ccr.gate_passages([("10-K", "2026-02-24", "u")], limit=3, results_per_filing=0, parties_per_filing=1)
     assert any("Illumina" in p["text"] for p in out)
+
+
+def test_named_agreement_outranks_payer_mentions(monkeypatch):
+    payer = ("Medicare and Medicaid account for 40% of revenue; customers include hospitals; payors such as Medicare "
+             "accounted for 30% of revenue. ") * 12
+    exhibit = "10.26 Corporate Supply Agreement, dated January 10, 2022, by and between CeriBell, Inc. and Shenzhen Everwin. " + "x " * 900
+    filler = "zz " * 800
+    text = payer[:2200] * 3 + exhibit[:2200] + filler[:2200] * 2
+    monkeypatch.setattr(ccr.pcr, "filing_text", lambda url, allow_fetch=True: text)
+    out = ccr.gate_passages([("10-K", "2026-02-24", "u")], limit=2, results_per_filing=0, parties_per_filing=1)
+    assert any("Shenzhen Everwin" in p["text"] for p in out)

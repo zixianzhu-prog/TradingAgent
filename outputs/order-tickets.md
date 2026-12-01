@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-01T06:58；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-01T17:50；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -8,34 +8,34 @@
 
 | 动作 | 股票 | 价格 | 限价 | 安全底线 | 仓位（现在） | 理由 |
 |---|---|---:|---:|---:|---:|---|
-| **模拟买入** | SDGR | $25.75 | $27.93 | $23.59 | 1.0%（1.0%） | Price $25.75 is inside the order range (consider at or below $27.93) |
-| **模拟买入** | SOPH | $6.62 | $8.32 | $5.77 | 0.5%（0.5%） | Price $6.62 is inside the order range (consider at or below $8.32) |
-| **模拟买入** | TEM | $58.34 | $65.99 | $45.44 | 1.0%（1.0%） | Price $58.34 is inside the order range (consider at or below $65.99) |
-| **模拟试探仓** | CAI | $17.98 | $33.12 | $23.38 | 0.5%（0.5%） | Price $17.98 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | CERT | $11.22 | $13.79 | $13.06 | 1.0%（1.0%） | Price $11.22 is below the safety floor $13.06: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | HNGE | $108.54 | $149.39 | $88.21 | 1.0%（1.0%） | Price $108.54 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
-| **等待** | CBLL | $29.64 | $25.76 | $16.11 | — | Price $29.64 is 15% above $25.76; it implies 20% growth a year against 16% in the base case |
-| **等待** | HTFL | $46.97 | $33.91 | $20.90 | — | Price $46.97 is 38% above $33.91; it implies 27% growth a year against 19% in the base case |
-| **等待** | ISRG | $429.92 | $315.84 | $247.15 | — | Price $429.92 is 36% above $315.84; it implies 20% growth a year against 12% in the base case |
-| **等待** | GEHC | $83.48 | $50.51 | $50.51 | — | Price $83.48 is 65% above $50.51; it implies 15% growth a year against 5% in the base case |
+| **模拟买入** | SDGR | $27.40 | $27.93 | $23.59 | 1.0%（1.0%） | Price $27.4 is inside the order range (consider at or below $27.93) |
+| **模拟买入** | SOPH | $6.64 | $8.32 | $5.77 | 0.5%（0.5%） | Price $6.64 is inside the order range (consider at or below $8.32) |
+| **模拟买入** | TEM | $64.08 | $65.99 | $45.44 | 1.0%（1.0%） | Price $64.08 is inside the order range (consider at or below $65.99) |
+| **模拟试探仓** | CAI | $18.78 | $33.12 | $23.38 | 0.5%（0.5%） | Price $18.78 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
+| **模拟试探仓** | CERT | $11.06 | $13.79 | $13.06 | 1.0%（1.0%） | Price $11.06 is below the safety floor $13.06: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
+| **模拟试探仓** | HNGE | $109.17 | $149.39 | $88.21 | 1.0%（1.0%） | Price $109.17 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
+| **等待** | HTFL | $47.42 | $33.91 | $20.90 | — | Price $47.42 is 40% above $33.91; it implies 27% growth a year against 19% in the base case |
+| **等待** | CBLL | $29.93 | $25.76 | $16.11 | — | Price $29.93 is 16% above $25.76; it implies 20% growth a year against 16% in the base case |
+| **等待** | ISRG | $421.66 | $315.84 | $247.15 | — | Price $421.66 is 34% above $315.84; it implies 19% growth a year against 12% in the base case |
+| **等待** | GEHC | $84.35 | $50.51 | $50.51 | — | Price $84.35 is 67% above $50.51; it implies 15% growth a year against 5% in the base case |
 | **等待** | RXRX | $3.20 | $1.20 | — | — | Price $3.2 is 167% above net cash $1.2 a share: the market pays $1,249M for the pipeline and platform (2.6 years of burn) |
-| **等待** | NTRA | $318.46 | $212.17 | $131.59 | — | Price $318.46 is 50% above $212.17; it implies 28% growth a year against 18% in the base case |
-| **等待** | RDNT | $74.02 | $58.63 | $34.62 | — | Price $74.02 is 26% above $58.63; it implies 14% growth a year against 9% in the base case |
-| **等待** | GH | $163.07 | $92.78 | $55.00 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
+| **等待** | NTRA | $321.48 | $212.17 | $131.59 | — | Price $321.48 is 52% above $212.17; it implies 28% growth a year against 18% in the base case |
+| **等待** | RDNT | $70.52 | $58.63 | $34.62 | — | Price $70.52 is 20% above $58.63; it implies 13% growth a year against 9% in the base case |
+| **等待** | GH | $162.18 | $92.78 | $55.00 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
 | **等待** | ABCL | $11.23 | $2.44 | $1.43 | — | Price $11.23 is 360% above net cash $2.44 a share: the market pays $2,849M for the pipeline and platform (17.5 years of burn) |
-| **等待** | IRD | $4.45 | $2.42 | $0.68 | — | Price $4.45 is 84% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
-| **等待** | GLUE | $9.23 | $6.76 | $2.94 | — | Price $9.23 is 36% above net cash $6.76 a share: the market pays $211M for the pipeline and platform (1.3 years of burn) |
-| **等待** | ODTX | $19.67 | $6.78 | $0.29 | — | Price $19.67 is 190% above net cash $6.78 a share: the market pays $620M for the pipeline and platform (4.0 years of burn) |
-| **等待** | CARL | $19.61 | $30.34 | $17.91 | — | Price $19.61 is inside the order range (consider at or below $30.34)；Serenity verdict is watch (gates still open): starter only until the up |
-| **等待** | GRAL | $110.68 | $24.23 | $24.23 | — | Price $110.68 is 357% above $24.23; it implies 48% growth a year against 4% in the base case |
-| **等待** | OABI | $5.41 | $0.46 | $0.46 | — | Price $5.41 is 1076% above $0.46; it implies 29% growth a year against -29% in the base case |
-| **等待** | GENB | $12.34 | $3.13 | — | — | Price $12.34 is 294% above net cash $3.13 a share: the market pays $1,189M for the pipeline and platform (3.4 years of burn) |
-| **等待** | PRCT | $25.37 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
-| **回避** | IQV | $254.69 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
+| **等待** | IRD | $4.72 | $2.42 | $0.68 | — | Price $4.72 is 95% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
+| **等待** | GLUE | $9.54 | $6.76 | $2.94 | — | Price $9.54 is 41% above net cash $6.76 a share: the market pays $238M for the pipeline and platform (1.5 years of burn) |
+| **等待** | ODTX | $20.72 | $6.78 | $0.29 | — | Price $20.72 is 206% above net cash $6.78 a share: the market pays $671M for the pipeline and platform (4.3 years of burn) |
+| **等待** | GRAL | $112.08 | $24.23 | $24.23 | — | Price $112.08 is 363% above $24.23; it implies 48% growth a year against 4% in the base case |
+| **等待** | CARL | $20.58 | $30.34 | $17.91 | — | Price $20.58 is inside the order range (consider at or below $30.34)；Serenity verdict is watch (gates still open): starter only until the up |
+| **等待** | GENB | $12.60 | $3.13 | — | — | Price $12.6 is 303% above net cash $3.13 a share: the market pays $1,223M for the pipeline and platform (3.5 years of burn) |
+| **等待** | OABI | $5.40 | $0.46 | $0.46 | — | Price $5.4 is 1074% above $0.46; it implies 29% growth a year against -29% in the base case |
+| **等待** | PRCT | $25.22 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
+| **回避** | IQV | $256.95 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 
 ## SDGR · 模拟买入 1.0%（$1,000）
 
-- 理由：Price $25.75 is inside the order range (consider at or below $27.93)
+- 理由：Price $27.4 is inside the order range (consider at or below $27.93)
 - Serenity：research-ready，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $62.96, where even the bull case earns less than 12% a year
@@ -43,7 +43,7 @@
 
 ## SOPH · 模拟买入 0.5%（$500）
 
-- 理由：Price $6.62 is inside the order range (consider at or below $8.32)
+- 理由：Price $6.64 is inside the order range (consider at or below $8.32)
 - Serenity：research-ready，分档 starter
 - 仓位调整：market value $451M, under $1B: smaller cap
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
@@ -52,7 +52,7 @@
 
 ## TEM · 模拟买入 1.0%（$1,000）
 
-- 理由：Price $58.34 is inside the order range (consider at or below $65.99)
+- 理由：Price $64.08 is inside the order range (consider at or below $65.99)
 - Serenity：research-ready，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $156.28, where even the bull case earns less than 12% a year
@@ -60,7 +60,7 @@
 
 ## CAI · 模拟试探仓 0.5%（$500）
 
-- 理由：Price $17.98 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
+- 理由：Price $18.78 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
 - 仓位调整：worst day in 6 months -22%: halved for the drawdown budget
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
@@ -69,7 +69,7 @@
 
 ## CERT · 模拟试探仓 1.0%（$1,000）
 
-- 理由：Price $11.22 is below the safety floor $13.06: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
+- 理由：Price $11.06 is below the safety floor $13.06: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：watch，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $34.76, where even the bull case earns less than 12% a year
@@ -77,7 +77,7 @@
 
 ## HNGE · 模拟试探仓 1.0%（$1,000）
 
-- 理由：Price $108.54 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
+- 理由：Price $109.17 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
 - Serenity：watch，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $363.02, where even the bull case earns less than 12% a year

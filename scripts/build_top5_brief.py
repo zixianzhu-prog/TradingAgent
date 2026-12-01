@@ -1367,6 +1367,28 @@ def under_1b_section(root: Path) -> str:
             'Human verification: none of these figures has been checked by a person yet.</p></section>')
 
 
+def portfolio_risk_block(root: Path) -> str:
+    """Portfolio view of the paper tickets (scripts/portfolio_risk.py): read-only, it changes no position."""
+    d = load(root / "state/portfolio-risk.json", {})
+    pos = [p["ticker"] for p in d.get("positions", [])]
+    if not pos or d.get("dataStatus") == "empty":
+        return ""
+    m = (d.get("correlations") or {}).get("matrix", {})
+    pairs = sorted(((m.get(a, {}).get(b), a, b) for i, a in enumerate(pos) for b in pos[i + 1:] if m.get(a, {}).get(b) is not None), reverse=True)
+    top = pairs[0] if pairs else None
+    r1 = (d.get("risk") or {}).get("oneYear", {})
+    gaps = d.get("gaps") or {}
+    gap_txt = ", ".join(f"{t} {g.get('gap10PctCount', 0)} (worst {g.get('worstGap', 0):.0%})" for t, g in gaps.items())
+    shared = "; ".join(f"{k}: {', '.join(v)}" for k, v in ((d.get("eventExposure") or {}).get("sharedCatalysts") or {}).items() if len(v) > 1)
+    return ('<h3 class="bucket-h">Portfolio risk of the paper tickets</h3>'
+            f'<p class="bucket-blurb">Together the tickets add up to {d.get("totalProposedWeight", 0):.0%} of the paper portfolio; the rest is cash, so the portfolio '
+            f'numbers are small by construction. Over one year: maximum drawdown {r1.get("maxDrawdown", 0):.1%}, 95% one-day value at risk {r1.get("var95OneDay", 0):.2%}. '
+            + (f'Most correlated pair: {top[1]} and {top[2]} ({top[0]:.2f}). ' if top else "")
+            + f'Overnight gaps of 10% or more in the last year, per stock: {gap_txt}. '
+            + (f'Shared event exposure: {shared}. ' if shared else "")
+            + 'Read-only report: it does not change any position.</p>')
+
+
 def early_candidates(root: Path, limit: int = 5) -> str:
     """Peter's under-$1B list: companies worth less than $1B that pass every hard check of the candidate filter and are not
     rejected, ranked by how much of the Serenity evidence is in. A separate list from the 5-10 year ranking above."""
@@ -2065,6 +2087,12 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
                      + "".join(f'<li><span class="pnum">{n}</span><div><strong>{esc(t)}</strong><p>{esc(d)}</p></div></li>' for n, t, d in steps_pipe)
                      + '</ol><p class="note">News finds the candidates. Serenity tests long-term potential against the filings. Scores are derived consistently from evidence-gate results and reported financial data, rather than free-form ranking. Market data and Kronos give short-term context only.</p></section>')
     radar_html, radar_css = radar_section(root)
+    # Say how the replays went, not only that they ran (COVID-19 was caught; Ebola, Zika and mpox were missed).
+    replays = load(root / "state/replay-summary.json", {}).get("completedOrSilent", [])
+    hits = [c["case"] for c in replays if c.get("verdict") == "hit"]
+    misses = [c["case"] for c in replays if c.get("verdict") == "missed-detection"]
+    replay_line = (f"{len(hits)} caught early ({', '.join(hits)}), {len(misses)} missed ({', '.join(misses)})" if replays
+                   else "tested on COVID-19 and mpox")
     track_html = track_section(root)
     top = payload["top"]
     def answer_links(rows):
@@ -2282,7 +2310,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
     <p class="lede">Which AI-medicine companies have the highest potential over the next 5 to 10 years, and why? The answer below comes from one pipeline: frontier news finds the companies, Serenity reads their SEC filings and tests whether each controls something the industry cannot route around, market data checks whether that is already in the price, and every call is frozen so it can be scored later. The two groups follow the Serenity stock-selection skill: durable compounders and asymmetric upside.</p>
     <div class="answers">{answer}</div>
     {long_term_html}
-    {'<p class="meta"><a href="#radar">How the agent spots the next theme early, tested on COVID-19 and mpox →</a></p>' if radar_html else ''}
+    {f'<p class="meta"><a href="#radar">How the agent spots the next theme early: replayed on past outbreaks, {replay_line} →</a></p>' if radar_html else ''}
     {'<p class="meta"><a href="#track">Track record: frozen calls scored on real trading days →</a></p>' if track_html else ''}
     <div class="meta"><span>Prices as of {esc(payload['priceDate'] or generated)}</span>{f"<span>5-year scenarios set {esc(payload['scenarioDate'])}</span>" if payload.get('scenarioDate') else ''}<span>Financials: latest reported quarter</span><span>Updated daily by the research agent</span><span>Research only, not investment advice</span></div>
   </header>
@@ -2311,6 +2339,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
   </section>
 
 {tickets_section(root)}
+{('<section class="section" aria-label="Portfolio risk">' + portfolio_risk_block(root) + '</section>') if portfolio_risk_block(root) else ''}
 
   <section class="section" aria-labelledby="rank-h">
     <h2 id="rank-h">Full ranking</h2>

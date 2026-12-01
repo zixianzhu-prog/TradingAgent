@@ -412,6 +412,8 @@ trend-agent/.venv/bin/python scripts/build_top5_brief.py
 python3 scripts/translate_page.py  # Chinese copy: dashboard/dist/top5.zh.html
 # Order tickets (research suggestions, paper only): action, limit, size, scale plan, invalidation per company.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_tickets.py
+# Portfolio view of the paper tickets: correlations, drawdown, gaps, liquidity, shared events. Read-only.
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/portfolio_risk.py || note_fail "Portfolio risk report failed; keeping the last result"
 # Hard filter before deep review: AI as product, hard evidence, tradability, survival; deep-review queue of up to 15.
 # Sonnet reads new 10-Ks only in deep mode; otherwise cached AI judgments are reused.
 if [ "$AGENT_MODE" = "deep" ]; then

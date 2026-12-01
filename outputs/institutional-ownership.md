@@ -74,7 +74,6 @@
 | 2026-05-15 | AGMB | Cormorant Asset Management, LP | 5.01% | 首次 | SCHEDULE 13G | [SEC](https://www.sec.gov/Archives/edgar/data/2020932/000117266126002216/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | STRO | Samsara BioCapital, L.P. | 6.40% | 首次 | SCHEDULE 13G | [SEC](https://www.sec.gov/Archives/edgar/data/1382101/000169973726000010/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | RNA | RA Capital Management, L.P. | 5.60% | 首次 | SCHEDULE 13G | [SEC](https://www.sec.gov/Archives/edgar/data/2093101/000134682426000145/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-05-15 | IBIO | Logos Global Management LP | 0.00% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000093583626000283/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | ELDN | BIOTECHNOLOGY VALUE FUND L P | 9.99% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1404281/000092189526001390/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | BDSX | Perceptive Advisors LLC | 4.60% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1439725/000119312526226566/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | OM | Woodline Partners LP | 1.60% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1484612/000091957426003232/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -93,13 +92,14 @@
 | 2026-02-17 | BDTX | Vestal Point Capital, LP | 1.50% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1701541/000090266426001085/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-17 | ALEC | RTW Investments, LP | 0.00% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000149321526000024/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-17 | ELDN | RA Capital Management, L.P. | 0.00% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1404281/000134682426000041/xslSCHEDULE_13G_X01/primary_doc.xml) |
-| 2026-02-10 | CRBP | Octagon Capital Advisors LP | 5.40% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000121465926001397/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-01-02 | MGTX | Perceptive Advisors LLC | 12.90% | 修订 | SCHEDULE 13D/A | [SEC](https://www.sec.gov/Archives/edgar/data/1735438/000119312526000949/xslSCHEDULE_13D_X01/primary_doc.xml) |
 
 ## 全部申报
 
 | 日期 | 公司 | 文件 | 申报人 | 持股比例 | 类型 | 来源 |
 |---|---|---|---|---:|---|---|
+| 2026-12-01 | IBIO | SCHEDULE 13G/A | Coastlands Capital LP | 9.99% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000110465926133006/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-11-30 | CRBP | SCHEDULE 13G | TANG CAPITAL MANAGEMENT, LLC | 7.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000121465926014882/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-25 | YARW | SCHEDULE 13G/A | Logos Global Management LP | 9.50% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1566044/000093583626000662/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-24 | IBIO | SCHEDULE 13G/A | Coastlands Capital LP | 13.01% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000110465926131475/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-20 | SRZN | SCHEDULE 13G/A | AI Biotechnology LLC | 9.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1824893/000119312526470421/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -344,7 +344,6 @@
 | 2026-05-15 | RNA | SCHEDULE 13G | RA Capital Management, L.P. | 5.60% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/2093101/000134682426000145/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | EQ | SCHEDULE 13G/A | ADAR1 Capital Management, LLC | 9.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1746466/000110465926062882/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | EQ | SCHEDULE 13G/A | Decheng Capital Management IV (Cayman), LLC | 8.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1746466/000184338426000004/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-05-15 | IBIO | SCHEDULE 13G/A | Logos Global Management LP | 0.00% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000093583626000283/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | ELDN | SCHEDULE 13G/A | BIOTECHNOLOGY VALUE FUND L P | 9.99% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1404281/000092189526001390/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | MGNX | SCHEDULE 13G/A | Armistice Capital, LLC | 9.46% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1125345/000117266126002170/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | HCAT | SCHEDULE 13G/A | Stoney Lonesome HF LP | 8.60% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1636422/000092189526001411/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -456,7 +455,6 @@
 | 2026-02-10 | TEM | SCHEDULE 13G/A | Eric Paul Lefkofsky | 24.00% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000004/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-10 | OABI | SCHEDULE 13G/A | Ash X LP | 8.50% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1846253/000101143826000064/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-10 | DCTH | SCHEDULE 13D/A | Rosalind Advisors, Inc. | 9.90% | potential-control-or-active | [SEC](https://www.sec.gov/Archives/edgar/data/872912/000162262726000001/xslSCHEDULE_13D_X01/primary_doc.xml) |
-| 2026-02-10 | CRBP | SCHEDULE 13G/A | Octagon Capital Advisors LP | 5.40% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000121465926001397/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-09 | AKBA | SCHEDULE 13G | STATE STREET CORPORATION | 5.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1517022/000009375126000019/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-06 | ALEC | SCHEDULE 13G/A | Arnon Rosenthal | 7.40% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000119312526041267/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-02-06 | BMEA | SCHEDULE 13G/A | Rainer M. Erdtmann | 3.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1840439/000119312526041263/xslSCHEDULE_13G_X01/primary_doc.xml) |

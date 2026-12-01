@@ -1,12 +1,13 @@
 # 行业会议信号（公司 8-K 新闻稿）
 
-生成：2026-11-30T20:06:02+00:00；近 90 天。
+生成：2026-12-01T17:43:51+00:00；近 90 天。
 
-10 家公司、12 条会议记录（学术会议 11，投资者会议 1）；其中点名到核心人物 6 人次。来自 SEC 8-K 10 条，来自新闻通稿 2 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
+11 家公司、13 条会议记录（学术会议 12，投资者会议 1）；其中点名到核心人物 6 人次。来自 SEC 8-K 10 条，来自新闻通稿 3 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
 
 | 日期 | 公司 | 会议 | 类型 | 核心人物 | 来源 | 原文 |
 |---|---|---|---|---|---|---|
-| 2026-11-18 | ADPT | ASH Annual Meeting | 学术 | — | 新闻通稿（未核实） | [Adaptive Biotechnologies Highlights clonoSEQ’s Central Role in Advancing MRD-Guided Care Across Hematology at ASH 2026](https://news.google.com/rss/articles/CBMimwJBVV95cUxPOWo2ci0yaUdDSnhERk5weThfSjMxVnVLWlBYZDZ6aUxyQ1Y5WnNRakJVcF9CaFZhMGlMUGpHclhYbXpLZi1qOWlrZ0lkajk3LVVmTmZCc2JwQXRhVlZyZXBGc1lSdE53b2V1M2ExNDRBQ1kyOFE4ZmF3SDBiVjRNQ0NwbHV6bHF2MTZaZ0pWMjY1MTNORWYwaGZTazB1ZmFmcDdwdUhWWG9oSXpOMzllZXVLRU1LYlFlYTcyN3JWMjl1WVlSS2JObmJpSnhDcnZjcFdoVG9Lb0Z6dWpfTnNCSl9GQkpQMGpfN2gtVDBpUHIzWTIxTmRFSHJoWW1rc3JUOUVfZWRJeURHVlV4STBfZnk0djhuWFJrUHAw0gGgAkFVX3lxTE00MGE5ODR3ejZKXzYtNGRwb2t2eXRITHpOdUhsVmZDamFIYms4T1BRRnRzaFRrRmZ1V3NmcENKX0owLUFfTmtLVHFpY3htSGRNM1ZWVlRfcEFBdGRjVk1pdmlWY3gxLUNmbDdxWmp5Vk9rWGE0b25CM1NNYTNvMDFKaVk5ZFhJM3J4WS0tVGxGWXE4T29TY3BzYmlSTUI0RHRpUTNxcEI2UWpBb1JsMXlveVRsVC1CNlJGb1lqY3NaQVNaMEdfMU9IVko2ZHc0WEFkWms5aEh1VkVQU28wN04zdlYxVFY0b1lPV21LNGtjazR1RXNESzJPVVUtaG5vaHE0NUVYRExKc1RPOFluUGVGcnpXMGYzbG5CMzN0WFRlQQ?oc=5) |
+| 2026-11-24 | GEHC | RSNA Annual Meeting | 学术 | — | 新闻通稿（未核实） | [What Is GE HealthCare Technologies (GEHC) Signaling With Its RSNA 2026 AI Push?](https://news.google.com/rss/articles/CBMipAFBVV95cUxNV2pkdlhMaDMzN3otdWQzVjdYbnd2cW9qVjhDSFQtV0tVOXdHN3pacWtxa2ZiUWc5dTJIQlFhamJMQzdXb2VDWXpOdjUtRk5qQzRaMmExcWFla2dHZ2R0b0VndW1VX1U2ZHJKN2pic1ZFX3RVX0Q3T2ExNzhIdHZyRHJZSFFvQmJ4X05jdEZ0V3RxRHNHUS15QmVPdmpCYzNZc2V3cw?oc=5) |
+| 2026-11-19 | ADPT | ASH Annual Meeting | 学术 | — | 新闻通稿（未核实） | [Should ASH ClonoSEQ Data Require Action From Adaptive Biotechnologies (ADPT) Investors?](https://news.google.com/rss/articles/CBMimAFBVV95cUxOSmF1Rkp1YjQwdU9QWFV0N242YVZzV0VfenlOQ1hvXy0zWnBremw4dHVpSmJLTmQ5bWhwNVdTTXkyXy1MQmpFRVNXcjhhaC04YzVXbHBPbDBQYV82dzQ4LVlRVjdHWG94WlVfSEVFYTR2c1RZMXhQZEctN1RhN3lVNEUtNGJ2b3NfcDZwS21Va2pXVHdMUG1yUA?oc=5) |
 | 2026-11-16 | IAM | J.P. Morgan Healthcare Conference | 投资者 | — | 8-K | [• Conferences: Iambic plans to participate in the following upcoming investor conferences: ◦ Jefferies Global Healthcare](https://www.sec.gov/Archives/edgar/data/1997038/000119312526462184/iam-ex99_1.htm) |
 | 2026-11-13 | HURA | ASH Annual Meeting | 学术 | James A. Bianco（Chief Executive Officer） | 8-K | [Bianco continued, “We will have a strong presence again this year at the upcoming American Society of Hematology (ASH) A](https://www.sec.gov/Archives/edgar/data/1498382/000119312526459311/hura-ex99_1.htm) |
 | 2026-11-10 | CGEM | ASH Annual Meeting | 学术 | Nadim Ahmed（President and CEO） | 8-K | [red in December Velinotamig (BCMA TCE) data presented at ACR Convergence 2026; global Phase 1/2 study in autoimmune cyto](https://www.sec.gov/Archives/edgar/data/1789972/000119312526454408/cgem-ex99_1.htm) |

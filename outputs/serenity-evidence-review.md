@@ -1154,41 +1154,42 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CAI · complete
 
-审查记录：`state/serenity-reviews/CAI-claude-2a79193410fdda482616.json`
+审查记录：`state/serenity-reviews/CAI-claude-5cf562a85c0cf7343b3b.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图显示：上游为Illumina独家供应NGS仪器与试剂及多家独家耗材供应商；公司产品为MI Profile/Caris Assure精准肿瘤分子诊断、制药研发服务及分子数据授权；下游为医院、医生、患者、生物制药客户及数据合作伙伴。对照论文：临床病例量与分子诊断收入在FY2025及2026年各期均持续大幅增长，与"数据资产随每次检测增长"的核心主张一致；但passages完全未提及超百万累计病例、AI产品或FDA伴随诊断批准，且制药研发服务收入在FY2025和9M2026均下滑，与论文中"数据喂养制药服务"的部分主张相悖。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱：唯一上游为 Illumina（测序仪及试剂），公司产品为 MI Profile/MI Cancer Seek/Caris Assure 等精准肿瘤检测，下游付款方为 Medicare、三大商业保险及生物制药客户。结果与论点对照：分子图谱服务收入 2025 全年同比+119.6%、2026 年前九个月+49.8%，临床案例量持续增长，FDA 于 2024 年 11 月批准 MI Cancer Seek PMA，均与论点一致；但制药研发服务收入 2025 全年下滑 28.2%、2026 年前九个月下滑 14.7%，数据授权协作收入九个月亦从 690 万降至 410 万，与论点中"数据资产驱动制药服务增长"的表述相悖。
 
 - 支持 [ev_93d5ac7ac4059955](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We rely on Illumina, Inc. (“Illumina”) as the sole supplier of NGS instruments and the associated sequencing reagent kits for our solutions.
-- 支持 [ev_ef49c24d7d3a4660](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Illumina is also the sole provider of maintenance and repair services for these sequencing instruments.
 - 支持 [ev_63e9f5e0b64a48b9](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Molecular profiling services involving the provision of precision oncology solutions utilizing MI Profile and Caris Assure.
+- 支持 [ev_5961bf42a1489400](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We received a PMA approval for MI Cancer Seek from the FDA in November 2024 and commercially launched the solution in January 2025.
+- 支持 [ev_7e8fa0fa6b305836](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Our MI Tumor Seek Hybrid solution and Caris Assure solution for therapy selection are covered by Medicare under the MolDX Program.
 - 支持 [ev_9d69d537b86126bd](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Pharma research and development services involving delivery of laboratory, strategic data, and research services to biopharmaceutical customers.
-- 支持 [ev_6e241e8a7a2f1596](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): the Company out-licenses certain know-how and molecular data
-- 支持 [ev_a1ccdbd4838372cb](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): results of the profiling services are delivered to ordering physicians
-- 支持 [ev_9d69d537b86126bd](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Pharma research and development services involving delivery of laboratory, strategic data, and research services to biopharmaceutical customers.
-- 支持 [ev_51667054c0897646](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Company’s third-party partnerships to align oncology capabilities and create industry-leading molecular oncology research platforms
+- 支持 [ev_27a356abdf9ab946](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Medicare is the largest healthcare payer in the United States and a significant payer for cancer-related laboratory services.
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子方面，公司在数据层依赖第三方去识别化服务商、HIPAA认证专家及临床数据合作伙伴（ConcertAI、Flatiron、COTA），合作终止时难以替换，构成 company_depends 型依赖；自有专利覆盖分子图谱和AI/ML方法（company_controls），但无带份额语义的百分比或明确排名，支付方覆盖不确定亦构成营收依赖。公司自建逾120万例多模态基因组数据集（data，in-house）、自研 Caris Molecular Intelligence 和 Caris MI Clarity 模型（model_software，in-house）、自有实验室进行测序（manufacturing，in-house），并直接向制药公司提供服务（service，in-house）。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。原文仅提供了一个规模声明（逾120万案例的数据集）和专利组合作为公司控制方向的潜在壁垒，但未列举任何具名竞争对手或替代品；公司在多个关键环节（第三方标记化、临床数据合作伙伴、付款方覆盖）依赖外部方，属于反向依赖。公司自主控制的环节包括：从实验室检测中生成分子数据（data，inHouse），开发 AI/ML 平台与 Caris MI Clarity 算法（model_software，inHouse），运营实验室（manufacturing，inHouse），以及向合作伙伴交付分子数据（service，inHouse）；但数据集成依赖第三方标记化，销售端依赖第三方付款方。
 
-- 支持 [ev_004234fd13e4f31a](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): we owned 68 patents (including four allowances) and 77 pending applications, and had an exclusive license to one patent application, which collectively relate to our molecular profiling solutions, including claims directed to early detection of cancer, monitoring disease recurrence, identifying treatments of likely benefit or lack of benefit for cancer patients, and the use of AI and ML for prediction of response to various cancer therapies
-- 反证 [ev_3cb1ff27673a2b67](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We also depend on these third-party partners to provide access to data from their own data partners. We cannot guarantee that our third-party partners will enter into new data sharing arrangements with us, continue to provide their data, or that of their partners, to us, or include their data as part of combined data sets, and in the event that any of these arrangements terminate, we may not be able to find a replacement, or a replacement may not be available on reasonable terms or in a timely manner.
+- 支持 [ev_4eb0a838d2a17135](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): one of the largest and most comprehensive multi-modal clinico-genomic datasets in oncology based on tests we have run on over 1,200,000 cases as of September 30, 2026
+- 支持 [ev_1f3fdf8192470db7](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): we owned 68 patents (including four allowances) and 77 pending applications, and had an exclusive license to one patent application, which collectively relate to our molecular profiling solutions
+- 支持 [ev_897034fec2a8509b](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): we owned 121 patents (including one allowance), and 24 pending applications, and had exclusive licenses to 43 patents and applications, which collectively relate to aptamer library screening and uses thereof
 - 反证 [ev_8e21c76aecf47c5c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We utilize a third-party tokenization process to match deidentified data from various sources to create the multi-modal product.
-- 反证 [ev_ddc9bdcfacc10fba](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We then use a third-party expert to certify that the data is deidentified pursuant to 45 CFR §164.514(b)(1) under HIPAA.
-- 反证 [ev_5b19cd7b1daa7acc](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Our revenue and future revenue growth will depend on our success in achieving broad coverage and adequate reimbursement for our solutions from third-party payers.
+- 反证 [ev_e4094b33999a619b](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We also depend on these third-party partners to provide access to data from their own data partners.
+- 反证 [ev_411595995cab6f13](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): many of our data licensing agreements involve the use of third-party clinical data that is combined with our molecular data and then licensed to biopharma companies or other end users, and these third-party clinical data partners may not be willing to work with us in the future
+- 反证 [ev_8a68261a388cc354](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): if we are unable to obtain and/or maintain broad coverage and adequate reimbursement for our solutions from third-party payers, we may not be able to effectively increase our clinical case volume and our revenue would be impacted
+- 反证 [ev_ccdd068e777bd1d8](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): In some cases, we rely on our licensing partners to pay such fees and to take the necessary actions to comply with other requirements to maintain such in-licensed patents during their term.
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。通道中存在实质性采用证据：公司已确认来自协作安排的收入（2025年$11.4M、2024年$16.2M），并向医院、机构及生物制药客户提供分子分析服务并收取费用；但未披露具体案例量或客户数量。同时存在显著的客户集中风险，前三大商业付款方合计占收入约70%，且生物制药协议可随时终止。
+按 Serenity 规则：一手文件披露了客户采用或使用。CAI通过分子分析服务向医院、癌症中心及生物制药客户收费，2025年确认合作收入1140万美元，各产品线（MI Profile、Caris Assure等）均有实际使用记录，显示存在真实客户采用；但前三大付款方合计占收入约70%，且生物制药合作协议可随时终止，客户集中度高且合同稳定性存疑。
 
-- 支持 [ev_6b5902a128d379dd](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): For the years ended December 31, 2025, 2024, and 2023, the Company recognized collaboration revenue of $ 11.4 million, $ 16.2 million, and $ 5.8 million, respectively, which is included in revenue from pharma research and development services on the consolidated statements of operations
-- 支持 [ev_9ca1cb80960da805](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): For the three months ended September 30, 2026 and 2025 , the Company recognized collaboration revenue of $ 1.5 million and $ — million , respectively, and $ 4.1 million and $ 6.9 million for the nin
-- 支持 [ev_be8f3217456713c0](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): The Company derives revenue from two distinct channels: • Molecular profiling services involving the provision of precision oncology solutions utilizing MI Profile and Caris Assure. • Pharma research and development services involving delivery of laboratory, strategic data, and research services to biopharmaceutical customers.
-- 支持 [ev_6bddc139894087e7](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): The Company derives revenue from two distinct channels: • Molecular profiling services involving the provision of precision oncology solutions utilizing MI Profile, Caris Assure, Caris Detect, Caris MI Clarity and Caris ChromoSeq • Pharma research and development services involving delivery of laboratory, strategic data, and research services to biopharmaceutical customers
-- 支持 [ev_aefe7f0416e2701d](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): The Company is party to various collaboration and licensing agreements under which the Company out-licenses certain know-how and molecular data. The collaboration arrangements are intended to solidify the Company’s third-party partnerships to align oncology capabilities and create industry-leading molecular oncology research platforms to accelerate drug development and novel research.
+- 支持 [ev_054d111f31faf2bb](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): results of the profiling services are delivered to ordering physicians, including certain hospitals, cancer centers, and institutions
+- 支持 [ev_9326c11e5f0db475](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): the Company recognized collaboration revenue of $ 11.4 million, $ 16.2 million, and $ 5.8 million, respectively, which is included in revenue from pharma research and development services
+- 支持 [ev_2f0549271bc5b139](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): the Company recognized collaboration revenue of $ 1.5 million and $ — million , respectively, and $ 4.1 million and $ 6.9 million for the nin
+- 支持 [ev_45e093cb3fcafb10](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Molecular profiling services revenue is generated from the provision of precision oncology solutions to ordering physicians utilizing MI Profile, MI Cancer Seek (NGS component of MI Profile), Caris Assure, Caris Detect, Caris MI Clarity, and Caris ChromoSeq
+- 支持 [ev_bd622c6dbda89f2e](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): The collaboration arrangements are intended to solidify the Company’s third-party partnerships to align oncology capabilities and create industry-leading molecular oncology research platforms to accelerate drug development and novel research.
 - 支持 [ev_38e58c63ecdcd652](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We deploy our proprietary profiling and signature offerings to analyze tissue and blood samples provided by biopharma partners, identify potential drug targets and help biopharma partners develop drug therapeutics through our drug target and therapeutic discovery business, Caris Discovery.
 
 ### pure_play: pass
@@ -1200,28 +1201,28 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### multi_node_control: pass
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、manufacturing、sales、service）。卡脖子方面，公司在数据层依赖第三方去识别化服务商、HIPAA认证专家及临床数据合作伙伴（ConcertAI、Flatiron、COTA），合作终止时难以替换，构成 company_depends 型依赖；自有专利覆盖分子图谱和AI/ML方法（company_controls），但无带份额语义的百分比或明确排名，支付方覆盖不确定亦构成营收依赖。公司自建逾120万例多模态基因组数据集（data，in-house）、自研 Caris Molecular Intelligence 和 Caris MI Clarity 模型（model_software，in-house）、自有实验室进行测序（manufacturing，in-house），并直接向制药公司提供服务（service，in-house）。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing、service）。原文仅提供了一个规模声明（逾120万案例的数据集）和专利组合作为公司控制方向的潜在壁垒，但未列举任何具名竞争对手或替代品；公司在多个关键环节（第三方标记化、临床数据合作伙伴、付款方覆盖）依赖外部方，属于反向依赖。公司自主控制的环节包括：从实验室检测中生成分子数据（data，inHouse），开发 AI/ML 平台与 Caris MI Clarity 算法（model_software，inHouse），运营实验室（manufacturing，inHouse），以及向合作伙伴交付分子数据（service，inHouse）；但数据集成依赖第三方标记化，销售端依赖第三方付款方。
 
-- 支持 [ev_9567d3af4a73296c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): generating what we believe to be one of the largest and most comprehensive multi-modal clinico-genomic datasets in oncology based on tests we have run on over 1,200,000 cases as of September 30, 2026
+- 支持 [ev_4eb0a838d2a17135](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): one of the largest and most comprehensive multi-modal clinico-genomic datasets in oncology based on tests we have run on over 1,200,000 cases as of September 30, 2026
 - 支持 [ev_0ed6823273f824d0](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Our Caris Molecular Intelligence platform is purpose-built to leverage the convergence of next-generation sequencing (“NGS”), AI and ML technologies, and high-performance computing.
-- 支持 [ev_b020ebe9c48599ca](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Caris MI Clarity was developed using our proprietary multi-modal dataset, and we believe it demonstrates our ability to translate that dataset into new clinical solutions that extend beyond sequencing-based profiling.
-- 支持 [ev_4a72efef068f2b5c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): the costs of expanding, maintaining, and upgrading our laboratory infrastructure, including investments in sequencing capacity, equipment, and related technology
-- 支持 [ev_1ee72d262e90be13](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): The Company collaborates with biopharmaceutical companies to provide commercial services and prospective and retrospective testing, along with data and bioinformatics collaboration
-- 支持 [ev_f30d04383556d760](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): expansion of our commercial teams
+- 支持 [ev_f0936cb3b7bcde6c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): we launched Caris MI Clarity, our first commercially available digital, AI/ML-based prognostic solution, which applies computational pathology and machine learning to digitized hematoxylin and eosin whole-slide images together with clinical inputs
+- 支持 [ev_bfb9d2bd46066c45](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): expand laboratory capacity, and otherwise extend our op
+- 支持 [ev_6e0994b88a9cb21b](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): The Company recognizes revenue at the point in time that it delivers the molecular data to the third-party collaborative partner.
+- 支持 [ev_e7c0f1c4f22457ee](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Caris MI Clarity was developed using our proprietary multi-modal dataset, and we believe it demonstrates our ability to translate that dataset into new clinical solutions
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。供应链图显示：上游为Illumina独家供应NGS仪器与试剂及多家独家耗材供应商；公司产品为MI Profile/Caris Assure精准肿瘤分子诊断、制药研发服务及分子数据授权；下游为医院、医生、患者、生物制药客户及数据合作伙伴。对照论文：临床病例量与分子诊断收入在FY2025及2026年各期均持续大幅增长，与"数据资产随每次检测增长"的核心主张一致；但passages完全未提及超百万累计病例、AI产品或FDA伴随诊断批准，且制药研发服务收入在FY2025和9M2026均下滑，与论文中"数据喂养制药服务"的部分主张相悖。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 3 条反向结果，记为反证）。供应链图谱：唯一上游为 Illumina（测序仪及试剂），公司产品为 MI Profile/MI Cancer Seek/Caris Assure 等精准肿瘤检测，下游付款方为 Medicare、三大商业保险及生物制药客户。结果与论点对照：分子图谱服务收入 2025 全年同比+119.6%、2026 年前九个月+49.8%，临床案例量持续增长，FDA 于 2024 年 11 月批准 MI Cancer Seek PMA，均与论点一致；但制药研发服务收入 2025 全年下滑 28.2%、2026 年前九个月下滑 14.7%，数据授权协作收入九个月亦从 690 万降至 410 万，与论点中"数据资产驱动制药服务增长"的表述相悖。
 
-- 支持 [ev_dd575673d0545762](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Total revenue was $812.0 million for the year ended December 31, 2025, compared to $412.3 million for the year ended December 31, 2024, an increase of $399.8 million, or 97.0%.
-- 支持 [ev_f3d24da4b7463f7c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Molecular profiling services revenue increased to $766.7 million for the year ended December 31, 2025, from $349.1 million for the year ended December 31, 2024, an increase of $417.6 million, or 119.6%.
+- 支持 [ev_7aa8f42580a127e2](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Molecular profiling services $ 766,719 $ 349,115 $ 417,604 119.6 %
 - 支持 [ev_9a51fb12c01dc4f1](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): therapy selection clinical cases increased from 146,600 MI Profile cases and 16,250 Caris Assure cases for the year ended December 31, 2024, to 170,300 MI Profile cases and 29,000 Caris Assure cases for the year ended December 31, 2025.
-- 支持 [ev_f74cb724e3e55519](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Total revenue was $275.4 million for the three months ended September 30, 2026, compared to $216.8 million for the three months ended September 30, 2025, an increase of $58.5 million, or 27.0%.
-- 支持 [ev_ce382a38d655190c](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Clinical cases increased to approximately 61,500 for the three months ended September 30, 2026 from approximately 50,800 for the three months ended September 30, 2025.
-- 支持 [ev_99c52998ec67635b](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Molecular profiling services revenue increased to $725.8 million for the nine months ended September 30, 2026, from $484.6 million for the nine months ended September 30, 2025, an increase of $241.2 million, or 49.8%.
-- 支持 [ev_8f2c9f16bdf80512](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Clinical cases increased to approximately 173,500 for the nine months ended September 30, 2026 from approximately 146,700 for the nine months ended September 30, 2025.
-- 反证 [ev_961f4c2d8f134300](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Pharma research and development services revenue decreased to $45.3 million for the year ended December 31, 2025, from $63.1 million for the year ended December 31, 2024, a decrease of $17.8 million, or 28.2%.
-- 反证 [ev_d1a60031d3808c4e](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Pharma research and development services revenue decreased to $29.5 million for the nine months ended September 30, 2026, from $34.6 million for the nine months ended September 30, 2025, a decrease of $5.1 million, or 14.7%.
+- 支持 [ev_5961bf42a1489400](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): We received a PMA approval for MI Cancer Seek from the FDA in November 2024 and commercially launched the solution in January 2025.
+- 支持 [ev_96e73532f1da2da4](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): For the nine months ended September 30, 2026 and 2025, the number of clinical cases was 173,500 and 146,700, respectively.
+- 支持 [ev_2635a1aabb4c43cc](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Molecular profiling services $ 262,707 $ 207,587 $ 55,120 26.6 %
+- 支持 [ev_2f8938d75b6b7868](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Molecular profiling services $ 725,760 $ 484,593 $ 241,167 49.8 %
+- 反证 [ev_47978621750672e4](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) (primary-document): Pharma research and development services 45,314 63,145 (17,831) (28.2) %
+- 反证 [ev_e6b388043aa72a6b](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Pharma research and development services 29,483 34,554 (5,071) (14.7) %
+- 反证 [ev_2f0549271bc5b139](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): the Company recognized collaboration revenue of $ 1.5 million and $ — million , respectively, and $ 4.1 million and $ 6.9 million for the nin
 
 ### counter_thesis: pass
 
@@ -1248,46 +1249,44 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。10-Q签署页（2026-11-04）明确确认David Dean Halbert仍以CEO兼主席在任，Luke Power以CFO兼首席会计官在任；所有通道均未披露开放性调查，亦无职位空缺或继任未定情形；存在CEO兼任主席、家族关联及关联方交易等治理事项，已记录于otherRisks。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026-11-04签署的10-Q明确确认David Dean Halbert以CEO兼主席在任、Luke Power以CFO在任；通道内无任何开放性调查或职位空缺/继任未定的披露；存在CEO兼任董事长、家族成员任职及关联方交易等治理事项，已记录于otherRisks。
 
-- 支持 [ev_2dee1de182900397](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000032/cai-20260423.htm) (primary-document): David Dean Halbert serves as both our Chief Executive Officer and as Chairman of our Board of Directors.
 - 支持 [ev_3250e30b40b43824](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): By: /s/ David Dean Halbert David Dean Halbert Founder, Chairman, and Chief Executive Officer (Principal Executive Officer) Date: November 04, 2026 By: /s/ Luke Power Luke Power Senior Vice President, Chief Financial Officer, and Chief Accounting Officer (Principal Financial and Accounting Officer)
 
 ## CARL · complete
 
-审查记录：`state/serenity-reviews/CARL-claude-e1e2bf23ddb306eed7d9.json`
+审查记录：`state/serenity-reviews/CARL-claude-b694a1aea63836058894.json`
 
 ### supply_chain_map: partial
 
-按 Serenity 规则：缺少上游的具体关系证据。上游：依赖无名合约制造商（钛合金植入体加工）及患者标准诊断影像作为AI算法输入，均无具名协议；公司产品为aprevo个性化脊椎融合平台（AI手术规划软件+定制植入物）及corra颈椎钢板系统；下游直接客户为医院，使用方为外科医生及外科中心，最终付款方为Medicare/Medicaid及商业保险公司。所有收入实绩均呈高速增长（2025全年同比+85.9%至$50.5M，Q3 2026同比+65%，2026年前九月同比+60%至$56.6M），与"AI产品采用推动收入增长"的论点完全一致；毛利率、净亏损及利息支出与采用论点无直接关联，列为unrelated。
+按 Serenity 规则：缺少下游的具体关系证据。地图：上游为无名合约制造商（钛合金植入体）及 Customers Bank（贷款方），关键外部输入为医院提供的标准诊断影像；产品为搭载 AI 算法的 Carlsmed Technology Platform（aprevo 个性化植入体 + 手术规划软件）；下游付款方为医院（直接买家）及 Medicare/Medicaid、商业保险（间接付款方）。各期实际收入数据（Q4 2025 同比+61%、FY2025 收入 $50.5M 同比+86%、Q3 2026 同比+65%、9M 2026 同比+60%）均由植入体销量增加驱动，与"AI 产品采用推动收入增长"论点一致，无矛盾数据；利息支出与论点无关。
 
+- 支持 [ev_cab43b722f64a10b](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): we had issued warrants for the purchase of our convertible preferred stock in conjunction with the loan and security agreement with Customers Bank (the “Customers Loan Agreement”)
+- 支持 [ev_6ebf0ce1b5fa2b0b](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Our technology is powered by AI-enabled software solutions and outcome-based algorithms to create personalized surgical plans for spine fusion. The surgical kit delivered to customers includes aprevo interbody implants, and as applicable, fixation implants, for a custom vertebral fit and personalized alignment to address each patient’s unique needs, and single-use surgical instruments.
 - 支持 [ev_9bbfc99188624554](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): The aprevo Technology Platform is the first available solution in the United States to provide personalized digital surgical plans and the accompanying aprevo interbody implants that are tailored to each patient’s pathology and vertebral bone topography.
-- 支持 [ev_3d3c8cdf95fab2cc](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The surgical kit delivered to customers includes aprevo interbody implants, and as applicable, fixation implants, for a custom vertebral fit and personalized alignment to address each patient’s unique needs, and single-use surgical instruments.
-- 支持 [ev_0daf10aa916686bb](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): We sell our aprevo interbody implants, corra cervical plating systems and accompanying inserter instruments to customers under standard pricing schedules.
-- 支持 [ev_0c37ff8f3b862a3f](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): Hospitals are the primary purchasers of our aprevo interbody implants under the aprevo Technology Platform, which are primarily used in a hospital inpatient setting.
-- 支持 [ev_67ec0349ae3f6218](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): promoting our platform to surgeons, hospitals and ambulatory surgical centers and working with our customers to secure required approvals for our products
-- 支持 [ev_3c21640f4bec4f94](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): third-party payors, including private insurers, governmental payors, such as Medicare and Medicaid, managed care organizations, and administrative contractors to cover and pay for all or part of the cost of a spine surgery
-- 缺口：按 Serenity 规则：缺少上游的具体关系证据
+- 缺口：按 Serenity 规则：缺少下游的具体关系证据
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。壁垒方面：公司持有45项已授权专利（2037–2045年到期），aprevo 植入物已获 FDA 510(k) 许可，CMS 为其个性化装置设立了唯一 ICD-10-PCS 代码并附加最高 $21,125 的 NTAP 报销；产品软件依赖第三方开源许可（company_depends）。多节点方面：公司自主完成软件/AI平台开发、产品设计及部分制造，同时依赖合同制造商承担部分生产，并通过独立销售代理进行销售；文中未点名任何竞争对手。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司持有45项已授权专利及约120件待审专利申请，aprevo 系列植入物已获 FDA 510(k) 许可，CMS 为该类定制解剖设备创设了专属 ICD-10-PCS 代码；产品含第三方开源软件许可（公司依赖），制造依赖合同制造商（公司依赖）。自控环节方面：公司自主开发 AI 手术规划软件（model_software）并完成患者个性化植入物设计（design），制造外包给合同制造商（manufacturing 非自有），销售通过独立销售代理商执行（sales 非自有）。
 
-- 支持 [ev_2f3d2bd2f7bb2d10](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): We solely own all of the patents and patent applications in our portfolio. As of December 31, 2025, our patent portfolio contained 45 total issued patents and approximately 120 pending patent applications relating to the aprevo Technology Platform
-- 支持 [ev_a89812c005f50a34](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The U.S. Food and Drug Administration (“FDA”) cleared the aprevo lumbar interbody implants through its 510(k) regulatory pathway for the correction of adult lumbar spinal deformity in December 2020 and several degenerative conditions of the lumbar spine in August 2022.
-- 支持 [ev_24b9ad2702ffbc12](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): CMS created unique ICD-10-PCS codes to identify cervical fusion procedures using “custom made anatomically designed interbody fusion devices” such as our Carlsmed Technology Platform. Reimbursement claims submitted with these unique ICD-10-PCS procedure codes may qualify hospitals for up to an additional $21,125 in NTAP reimbursement for eligible inpatient procedures.
+- 支持 [ev_b145955f050aab51](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): our patent portfolio contained 45 total issued patents and approximately 120 pending patent applications relating to the aprevo Technology Platform
+- 支持 [ev_8a9acc31f613dbc6](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The U.S. Food and Drug Administration (“FDA”) cleared the aprevo lumbar interbody implants through its 510(k) regulatory pathway for the correction of adult lumbar spinal deformity in December 2020
+- 支持 [ev_2fc42697d45edf18](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): CMS created unique ICD-10-PCS codes to identify cervical fusion procedures using “custom made anatomically designed interbody fusion devices” such as our Carlsmed Technology Platform
+- 反证 [ev_9e524cf1828761c5](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): aprevo cervical currently has the same payor reimbursement methodology as stock interbody implants for hospital outpatient departments and ambulatory surgery centers
 - 反证 [ev_3dd6508eb101f499](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): Our products contain software tools licensed by third parties under open-source software licenses.
+- 反证 [ev_808f0b69913df2f2](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): contract manufacturing and other third-party services
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。文件显示有实质性产品使用证据：多项已发表临床研究记录了数十至数百名患者实际接受aprevo植入物手术，以及2026年前三季度收入5660万美元（同比增长60%），均为产品使用量的直接体现；未发现合作伙伴关系公告；主要其他客户风险包括支付方集中度（Medicare占比过半）及报销政策依赖。
+按 Serenity 规则：一手文件披露了客户采用或使用。文件中有明确的商业采用证据：截至2026年9月前三季度累计收入5660万美元（同比+60%），单季度收入2160万美元（同比+65%）；多项多中心临床研究记录了65至217例患者使用 aprevo 植入物的手术量。未发现合作伙伴公告。主要客户层面风险为付款方集中（53%收入来自 Medicare/Medicare Advantage）及对 CMS 报销政策的高度依赖。
 
 - 支持 [ev_d9e7c5ccf0756f5d](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): For the three months ended September 30, 2026 and 2025, we recognized revenue of $21.6 million and $13.1 million, respectively, representing period-over-period growth of 65%. For the nine months ended September 30, 2026 and 2025, we recognized revenue of $56.6 million and $35.3 million, respectively, representing period-over-period growth of 60%.
 - 支持 [ev_7e09aa6639bafd51](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): In a study of 217 patients with ASD or DDD treated with an aprevo interbody implant at one or more levels, 82% of lumbar levels treated (n = 365 implants) achieved IVL alignment within five degrees of target
-- 支持 [ev_93e46d69caf88188](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): A study of 72 DDD patients showed that 45% of patients with low DLL (33 of 72 patients) were restored to a normal DLL range after receiving an aprevo interbody implant.
 - 支持 [ev_4cb13a122172792a](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): In a multicenter study of 65 ASD patients receiving an aprevo interbody implant, 44.6% of patients achieved targeted PI-LL within five degrees
-- 支持 [ev_521501115b8d89ad](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): In another multicenter study of 135 DDD patients, among patients who were pre-operatively malaligned, alignment was restored (PI-LL restored to less than 10 degrees) in 44% of the patients (23 of 52 patients) when an aprevo interbody implant was used.
+- 支持 [ev_281232470ef979e8](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): In another multicenter study of 135 DDD patients, among patients who were pre-operatively malaligned, alignment was restored (PI-LL restored to less than 10 degrees) in 44% of the patients
+- 支持 [ev_a941b5a6b347cbfc](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Upon achievement of a certain revenue milestone in June 2026, the interest-only period and repayment terms of the Term Loan were extended through April 15, 2028
 
 ### pure_play: pass
 
@@ -1298,23 +1297,20 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### multi_node_control: pass
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design、manufacturing）。壁垒方面：公司持有45项已授权专利（2037–2045年到期），aprevo 植入物已获 FDA 510(k) 许可，CMS 为其个性化装置设立了唯一 ICD-10-PCS 代码并附加最高 $21,125 的 NTAP 报销；产品软件依赖第三方开源许可（company_depends）。多节点方面：公司自主完成软件/AI平台开发、产品设计及部分制造，同时依赖合同制造商承担部分生产，并通过独立销售代理进行销售；文中未点名任何竞争对手。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design）。障碍方面：公司持有45项已授权专利及约120件待审专利申请，aprevo 系列植入物已获 FDA 510(k) 许可，CMS 为该类定制解剖设备创设了专属 ICD-10-PCS 代码；产品含第三方开源软件许可（公司依赖），制造依赖合同制造商（公司依赖）。自控环节方面：公司自主开发 AI 手术规划软件（model_software）并完成患者个性化植入物设计（design），制造外包给合同制造商（manufacturing 非自有），销售通过独立销售代理商执行（sales 非自有）。
 
 - 支持 [ev_50abe2899d20c816](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): proprietary surgical planning software, using outcomes-based algorithms that are aided with artificial intelligence
-- 支持 [ev_7659c0d0e923bcae](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The Company designs, manufactures, and markets the Carlsmed Technology Platform for spine fusion surgery procedures that are performed at hospitals and ambulatory surgical centers.
-- 支持 [ev_7659c0d0e923bcae](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The Company designs, manufactures, and markets the Carlsmed Technology Platform for spine fusion surgery procedures that are performed at hospitals and ambulatory surgical centers.
+- 支持 [ev_7114a743129b0c08](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The Company designs, manufactures, and markets the Carlsmed Technology Platform for spine fusion surgery procedures
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。上游：依赖无名合约制造商（钛合金植入体加工）及患者标准诊断影像作为AI算法输入，均无具名协议；公司产品为aprevo个性化脊椎融合平台（AI手术规划软件+定制植入物）及corra颈椎钢板系统；下游直接客户为医院，使用方为外科医生及外科中心，最终付款方为Medicare/Medicaid及商业保险公司。所有收入实绩均呈高速增长（2025全年同比+85.9%至$50.5M，Q3 2026同比+65%，2026年前九月同比+60%至$56.6M），与"AI产品采用推动收入增长"的论点完全一致；毛利率、净亏损及利息支出与采用论点无直接关联，列为unrelated。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。地图：上游为无名合约制造商（钛合金植入体）及 Customers Bank（贷款方），关键外部输入为医院提供的标准诊断影像；产品为搭载 AI 算法的 Carlsmed Technology Platform（aprevo 个性化植入体 + 手术规划软件）；下游付款方为医院（直接买家）及 Medicare/Medicaid、商业保险（间接付款方）。各期实际收入数据（Q4 2025 同比+61%、FY2025 收入 $50.5M 同比+86%、Q3 2026 同比+65%、9M 2026 同比+60%）均由植入体销量增加驱动，与"AI 产品采用推动收入增长"论点一致，无矛盾数据；利息支出与论点无关。
 
-- 支持 [ev_cb4fca5206fcbec1](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): he three months ended December 31, 2025 and 2024, we recognized revenue of $15.2 million and $9.4 million, respectively, representing period-over-period growth of 61.2%.
+- 支持 [ev_b4c9799861831a9f](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): we recognized revenue of $15.2 million and $9.4 million, respectively, representing period-over-period growth of 61.2%
 - 支持 [ev_f7bc4837c0a47471](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): We recognized $50.5 million of revenue in 2025, based on the timing of the use of aprevo interbody implants in surgical procedures.
 - 支持 [ev_fb8b769060260113](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): The increase of $23.3 million, or 85.9%, was primarily driven by increased sales of aprevo interbody implants during the year ended December 31, 2025 as compared to the year ended December 31, 2024, with our average revenue per procedure substantially constant.
 - 支持 [ev_fa1c240a7e797a9a](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): For the three months ended September 30, 2026 and 2025, we recognized revenue of $21.6 million and $13.1 million, respectively, representing period-over-period growth of 65%.
 - 支持 [ev_ca165d317abd0886](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): For the nine months ended September 30, 2026 and 2025, we recognized revenue of $56.6 million and $35.3 million, respectively, representing period-over-period growth of 60%.
-- 支持 [ev_d558c72d12ae4e4a](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Revenue was $56.6 million and $35.3 million for the nine months ended September 30, 2026 and 2025, respectively. The increase of $21.3 million, or 60.2%, was primarily driven by increased volume of Carlsmed Technology Platform lumbar and cervical surgical procedures in the current nine-month period
-- 支持 [ev_eb8d3f2e5fc9928d](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Upon achievement of a certain revenue milestone in June 2026, the interest-only period and repayment terms of the Term Loan were extended
 
 ### counter_thesis: pass
 
@@ -1338,10 +1334,11 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月10日的10-Q签名页确认Michael Cordonnier仍任CEO，Richard Heppenstall现任CFO；代理声明（2026年4月）所列CFO Leo Greenstein已于Q3前离任，Heppenstall为具名继任者，继任已完成；未披露任何政府、监管或董事会调查。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月10日的10-Q签名页确认Michael Cordonnier仍任CEO兼总裁，Richard Heppenstall现任CFO；代理声明（2026年4月）所列CFO Leo Greenstein已于Q3前完成交接，Heppenstall为具名继任者，继任已完成，Q3财报中可见高管交接成本。两份文件均明确声明无针对董事或高管的未决诉讼或政府调查。
 
 - 支持 [ev_bed127b514510af6](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): By: /s/ Michael Cordonnier Michael Cordonnier Chief Executive Officer and President (Principal Executive Officer) Date: November 10, 2026 By: /s/ Richard Heppenstall Richard Heppenstall Chief Financial Officer (Principal Financial and Accounting Officer)
-- 支持 [ev_db71d997e59cac31](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): our Chief Executive Officer and Chief Financial Officer have concluded that these disclosures controls were effective at a reasonable assurance level as of December 31, 2025.
+- 支持 [ev_e427310dea58ddd2](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Date: November 10, 2026 By: /s/ Michael Cordonnier Michael Cordonnier Chief Executive Officer and President (Principal Executive Officer) Date: November 10, 2026 By: /s/ Richard Heppenstall Richard Heppenstall Chief Financial Officer (Principal Financial and Accounting Officer)
+- 支持 [ev_0dce970b9eeb993d](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000005/carl-20260420.htm) (primary-document): There is no pending litigation or proceeding naming any of our directors or officers for which indemnification is being sought, and we are not aware of any pending litigation that may result in claims for indemnification by any director or executive officer.
 - 支持 [ev_0dce970b9eeb993d](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000005/carl-20260420.htm) (primary-document): There is no pending litigation or proceeding naming any of our directors or officers for which indemnification is being sought, and we are not aware of any pending litigation that may result in claims for indemnification by any director or executive officer.
 - 支持 [ev_c83c3a69a08e7340](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000005/carl-20260420.htm) (primary-document): Leonard (Leo) Greenstein 50 Chief Financial Officer, Treasurer
 - 支持 [ev_8c295a3cb23f5ae3](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): By: /s/ Richard Heppenstall Richard Heppenstall Chief Financial Officer (Principal Financial and Accounting Officer)
@@ -1350,42 +1347,41 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-474faa0554c11381bd18.json`
+审查记录：`state/serenity-reviews/CBLL-claude-9fcb275961579644a5c5.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。地图：上游为斯坦福大学（独家IP许可）、深圳爱旺及越南爱旺（Wearable头带制造）、Ease Care/Luxen & Kersen（供应协议）及多家中越组件供应商，公司在加州桑尼维尔完成最终组装，向医院客户销售一次性Wearable头带与Clarity订阅，由Medicare/Medicaid及商业保险报销。结果：FY2025产品收入与订阅收入均两位数增长（订阅+41%，毛利润+38%），2026年Q3/9M产品收入继续同比增长31%、订阅增长28%-29%，所有营收与采用量数据均与"首创FDA许可AI脑监测平台+Medicare附加支付驱动扩张"的命题一致，无矛盾数据，税务/NOL条目与命题无关。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱：上游有斯坦福大学独家技术许可、深圳 Everwin（后扩至越南）和 Ease Care/Luxen & Kersen 两份具名供应协议提供可穿戴件及相关零部件，以及多个无名单一来源录波器零件供应商；公司自有产品为 Ceribell System（一次性 Wearable + Clarity 软件 + 录波器），下游直接用户为医院客户，付款方为 Medicare/Medicaid 及商业保险。财报验证：FY2025 总毛利同比增 38%（至 7827 万美元、毛利率 88%），订阅收入增 41%；2026 年前三季度产品收入同比增 31%、订阅收入增 28–29%、Q3 毛利率升至 90%，均为已披露实际结果，与论点所述平台持续扩大采用一致；但原文无数字直接证实"首创 FDA 认证"或"Medicare 附加付款"条款，这两项论点无法从现有财报数字中推断。
 
 - 支持 [ev_2b2c55f0a5b97961](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Exclusive (Equity) Agreement, dated June 15, 2015, by and between the Board of Trustees of the Leland Stanford Junior University and CeriBell, Inc.
 - 支持 [ev_448c4900ab15e497](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Corporate Supply Agreement, dated January 10, 2022, by and between CeriBell, Inc. and Shenzhen Everwin Precision Technology Co., Ltd.
 - 支持 [ev_62a21f147ef83b26](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Amendment No. 3 to the Corporate Supply Agreement, dated September 22, 2025, by and among CeriBell, Inc., Shenzhen Everwin Precision Technology Co., Ltd., and Everwin Precision (Viet Nam) Technology Co., Ltd.
 - 支持 [ev_02e32109d773ea87](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Corporate Supply Agreement, dated February 1, 2024, by and between CeriBell, Inc. and Ease Care under the management of Luxen and Kersen.
-- 支持 [ev_2e8347a67afb1ed7](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): improvements aimed at increasing the value provided by the Ceribell System for diagnosing and monitoring seizures and delirium in the acute care setting
-- 支持 [ev_b7fac257a254363e](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Product revenue is generated by the sale of our disposable Wearables that are intended for single patient use.
-- 支持 [ev_a6c1bb0b07a72072](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Subscription revenue is generated by monthly subscription fees charged to our hospital customers for use of Clarity, recorders, and our portal.
-- 支持 [ev_931164cfdcaf896b](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): monthly subscription fees charged to our hospital customers for use of Clarity, recorders, and our portal
+- 支持 [ev_f11dfe32206c9b58](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): the Ceribell System for diagnosing and monitoring seizures and delirium in the acute care setting
+- 支持 [ev_e91355fffca9b7dd](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Product revenue is generated by the sale of our disposable Wearables that are intended for single patient use. Subscription revenue is generated by monthly subscription fees charged to our hospital customers for use of Clarity, recorders, and our portal.
+- 支持 [ev_c9e08bbe8d84b5e7](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): monthly subscription fees charged to our hospital customers for use of Clarity, recorders, and our portal
 - 支持 [ev_f48d4394f43bd7d4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): governmental authorities, private health insurers and other third-party payers provide coverage for and establish adequate reimbursement levels for our products and related services
+- 支持 [ev_b27700869b5e7c71](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): third-party payers, including private and governmental payers, such as the Medicare and Medicaid programs, play an important role in determining the extent to which new devices will be covered
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。壁垒方面，公司持有58项专利及申请（涵盖Ceribell硬件设计与癫痫检测算法），但核心专利部分依赖斯坦福大学独家许可，同时受制于第三方开源软件许可及政府资助IP产生的Bayh-Dole制造限制，均属公司依赖外部方的反证。公司自主承担Ceribell System的硬件设计（design）和EEG算法研发（model_software），但产品同时嵌入第三方开源软件组件，制造环节亦受许可约束。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据方面，仅有专利组合（包含 Ceribell System 硬件、癫痫检测算法和 EEG 声化共 58 项专利/申请），以及对斯坦福的独家许可依赖，未见供应集中度或可替代性壁垒的具体量化证据。多环节控制方面，文件显示公司自主进行设计与算法研发，但制造以"由我方或代表我方开展"措辞表述，未明确为自营；销售与服务环节在所给段落中均未出现，无法从段落中确认两个相邻环节均由公司掌控。
 
-- 支持 [ev_60ea4babc1eb0a89](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): our patent portfolio contains 58 total issued utility patents and pending utility patent applications (excluding European validation states), and includes patents and patent applications that are solely owned by us, exclusively licensed from Stanford University, and co-owned with Stanford University
-- 支持 [ev_aef43a6c4242aaf4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): 16 patents and patent applications are directed to EEG algorithms for seizure detection that run on the Ceribell System (2 issued)
-- 反证 [ev_f1b39d78da7ea5fc](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): we filed patent infringement complaints against Natus Medical Incorporated and related subsidiaries (“Natus”) with the U.S. International Trade Commission (“USITC”) and the U.S. District Court for the District of Delaware (the “District Court”). These complaints allege that the Natus BrainWatch product infringes upon our proprietary headband and electrode designs
-- 反证 [ev_80a3983b7af19222](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): exclusively licensed from Stanford University
-- 反证 [ev_fd7a154fc6751181](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Our products contain software tools licensed by third parties under open source software licenses
-- 反证 [ev_a38513e5f3398a38](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): We are subject to certain manufacturing restrictions related to licensed intellectual property rights that were developed with the financial assistance of United States government grants
-- 反证 [ev_8ffe9644eb04d6d0](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Our use of the foregoing exclusively licensed patents and pending patent applications is subject to the terms and conditions of the Stanford Agreement
+- 支持 [ev_91ea0d50b1417a19](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): 23 patents and patent applications are directed to the Ceribell System (14 issued), 16 patents and patent applications are directed to EEG algorithms for seizure detection that run on the Ceribell System (2 issued), and 10 patents and patent applications are directed to EEG sonification (7 issued)
+- 反证 [ev_2a3e29bfcae27ac5](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): In July 2025, we filed patent infringement complaints against Natus Medical Incorporated and related subsidiaries (“Natus”) with the U.S. International Trade Commission (“USITC”) and the U.S. District Court for the District of Delaware (the “District Court”). These complaints allege that the Natus BrainWatch product infringes upon our proprietary headband and electrode designs.
+- 反证 [ev_165e8c38e215e795](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): includes patents and patent applications that are solely owned by us, exclusively licensed from Stanford University, and co-owned with Stanford University
+- 反证 [ev_1f13f76db495058a](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Our use of the foregoing exclusively licensed patents and pending patent applications is subject to the terms and conditions of the Stanford Agreement.
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。文件披露截至2025年12月31日已部署逾600家医院，截至2026年9月30日增至逾700家，2025年全年收入8906万美元，构成明确的产品采用证据。未发现任何合作伙伴关系公告。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露截至2025年12月31日已部署逾600家医院，截至2026年9月30日增至逾700家，2025年全年总收入8906万美元，2026年前三季度产品及订阅收入同比均增约28%–31%，均为实际使用数据，显示付费客户群持续扩大。未发现合作伙伴公告。主要风险为客户可提前30天无违约金解约，以及收入高度集中于美国医院客户群。
 
-- 支持 [ev_1e3bb72577f60435](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): As of December 31, 2025, we have successfully deployed the Ceribell System to more than 600 hospitals, ranging from top academic centers to small community hospitals.
-- 支持 [ev_b985533a9d0ef40c](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): As of September 30, 2026, the Ceribell System has been adopted by more than 700 hospitals, ranging from top academic centers to small community hospitals.
+- 支持 [ev_62f2e1c07d0e9f49](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): we have successfully deployed the Ceribell System to more than 600 hospitals, ranging from top academic centers to small community hospitals
+- 支持 [ev_1b7123f1a12651fb](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): the Ceribell System has been adopted by more than 700 hospitals, ranging from top academic centers to small community hospitals
 - 支持 [ev_b6f0f05022a6ffaa](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): EEG recorders and EEG headbands, point in time $ 67,335 $ 50,079 EEG portal and Clarity subscriptions, over time 21,728 15,365 Total Revenue $ 89,063 $ 65,444
+- 支持 [ev_df2646741c161e8b](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Product revenue for the three and nine months ended September 30, 2026, increased $5.2 million and $15.1 million, or 31% and 31%, respectively, compared to the same period of fiscal year 2025
+- 支持 [ev_cb52ec5cdc69b573](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Subscription revenue for the three and nine months ended September 30, 2026, increased $1.5 million and $4.5 million, respectively, or 28% and 29%, respectively, compared to the same period of fiscal year 2025
 
 ### pure_play: pass
 
@@ -1393,24 +1389,24 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 - 支持 [ev_0ee916a511fa4063](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By combining proprietary, highly portable and rapidly deployable hardware with sophisticated artificial intelligence
 
-### multi_node_control: pass
+### multi_node_control: partial
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design）。壁垒方面，公司持有58项专利及申请（涵盖Ceribell硬件设计与癫痫检测算法），但核心专利部分依赖斯坦福大学独家许可，同时受制于第三方开源软件许可及政府资助IP产生的Bayh-Dole制造限制，均属公司依赖外部方的反证。公司自主承担Ceribell System的硬件设计（design）和EEG算法研发（model_software），但产品同时嵌入第三方开源软件组件，制造环节亦受许可约束。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。卡脖子证据方面，仅有专利组合（包含 Ceribell System 硬件、癫痫检测算法和 EEG 声化共 58 项专利/申请），以及对斯坦福的独家许可依赖，未见供应集中度或可替代性壁垒的具体量化证据。多环节控制方面，文件显示公司自主进行设计与算法研发，但制造以"由我方或代表我方开展"措辞表述，未明确为自营；销售与服务环节在所给段落中均未出现，无法从段落中确认两个相邻环节均由公司掌控。
 
-- 支持 [ev_9820e2958cdcd134](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): 23 patents and patent applications are directed to the Ceribell System (14 issued)
-- 支持 [ev_aef43a6c4242aaf4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): 16 patents and patent applications are directed to EEG algorithms for seizure detection that run on the Ceribell System (2 issued)
+- 支持 [ev_937e8d5d36a65631](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): We have developed, and are continuing to develop, a comprehensive intellectual property portfolio related to EEG monitoring in the acute care setting, including the Ceribell System hardware and algorithms for seizure detection
+- 支持 [ev_4fed5fbd978d13b3](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): 16 patents and patent applications are directed to EEG algorithms for seizure detection that run on the Ceribell System (2 issued), and 10 patents and patent applications are directed to EEG sonification (7 issued)
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。地图：上游为斯坦福大学（独家IP许可）、深圳爱旺及越南爱旺（Wearable头带制造）、Ease Care/Luxen & Kersen（供应协议）及多家中越组件供应商，公司在加州桑尼维尔完成最终组装，向医院客户销售一次性Wearable头带与Clarity订阅，由Medicare/Medicaid及商业保险报销。结果：FY2025产品收入与订阅收入均两位数增长（订阅+41%，毛利润+38%），2026年Q3/9M产品收入继续同比增长31%、订阅增长28%-29%，所有营收与采用量数据均与"首创FDA许可AI脑监测平台+Medicare附加支付驱动扩张"的命题一致，无矛盾数据，税务/NOL条目与命题无关。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图谱：上游有斯坦福大学独家技术许可、深圳 Everwin（后扩至越南）和 Ease Care/Luxen & Kersen 两份具名供应协议提供可穿戴件及相关零部件，以及多个无名单一来源录波器零件供应商；公司自有产品为 Ceribell System（一次性 Wearable + Clarity 软件 + 录波器），下游直接用户为医院客户，付款方为 Medicare/Medicaid 及商业保险。财报验证：FY2025 总毛利同比增 38%（至 7827 万美元、毛利率 88%），订阅收入增 41%；2026 年前三季度产品收入同比增 31%、订阅收入增 28–29%、Q3 毛利率升至 90%，均为已披露实际结果，与论点所述平台持续扩大采用一致；但原文无数字直接证实"首创 FDA 认证"或"Medicare 附加付款"条款，这两项论点无法从现有财报数字中推断。
 
 - 支持 [ev_c8402ef62cad9dfd](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Product revenue growth was primarily driven by the addition of new customers and an increase in utilization of headbands and resulting headband sales, driven by continued customer education that resulted in increased awareness and adoption of our products.
-- 支持 [ev_3fae57a28c479854](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Subscription revenue for fiscal year 2025 increased $6.4 million, or 41%, compared to fiscal year 2024.
+- 支持 [ev_c293e2e126711fc7](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Subscription revenue for fiscal year 2025 increased $6.4 million, or 41%, compared to fiscal year 2024. Subscription revenue growth was primarily driven by an increase in new customer subscriptions.
 - 支持 [ev_dbb3c813f28b5d06](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) (primary-document): Gross profit $ 78,274 $ 56,750 $ 21,524 38 % Gross margin 88 % 87 % 1 % Product gross profit 57,207 41,870 15,337 37 % Product gross margin 85 % 84 % 1 % Subscription gross profit 21,067 14,880 6,187 42 % Subscription gross margin 97 % 97 % 0 %
-- 支持 [ev_f2f195297c426136](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Product revenue for the three and nine months ended September 30, 2026, increased $5.2 million and $15.1 million, or 31% and 31%, respectively, compared to the same period of fiscal year 2025.
-- 支持 [ev_244a07870e767923](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Subscription revenue for the three and nine months ended September 30, 2026, increased $1.5 million and $4.5 million, respectively, or 28% and 29%, respectively, compared to the same period of fiscal year 2025.
-- 支持 [ev_643c98208b3898a8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Gross profit $ 26,340 $ 19,942 $ 6,398 32 % Gross margin 90 % 88 % 2 %
-- 支持 [ev_11fdfb9249370b76](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Gross profit $ 75,400 $ 56,631 $ 18,769 33 % Gross margin 90 % 88 % 2 %
+- 支持 [ev_b16c56fc0ae5a3de](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Product revenue for the three and nine months ended September 30, 2026, increased $5.2 million and $15.1 million, or 31% and 31%, respectively, compared to the same period of fiscal year 2025. Product revenue growth was primarily driven by the addition of new customers and an increase in utilization of Wearables and resulting sales of Wearables, driven by continued customer education that resulted in increased awareness and adoption of our products.
+- 支持 [ev_5d55ef155dabd252](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Subscription revenue for the three and nine months ended September 30, 2026, increased $1.5 million and $4.5 million, respectively, or 28% and 29%, respectively, compared to the same period of fiscal year 2025. Subscription revenue growth was primarily driven by the addition of new customers.
+- 支持 [ev_00623484d16dd211](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Gross profit $ 26,340 $ 19,942 $ 6,398 32 % Gross margin 90 % 88 % 2 % Product gross profit 19,577 14,559 5,018 34 % Product gross margin 88 % 86 % 2 % Subscription gross profit 6,763 5,383 1,380 26 % Subscription gross margin 95 % 97 % -2 %
 
 ### counter_thesis: pass
 
@@ -1440,12 +1436,12 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月3日10-Q签署页直接证实Chao（CEO）和Blumberg（CFO）均在任；代理声明（2026年4月6日）及10-Q签署（2026年11月3日）构成连续在任证据链；所有段落未披露任何公开调查，亦无CEO/CFO/董事会主席职位空缺或继任悬空；Iancovici于2025年12月31日辞任为普通董事（非主席），Robertson仍任董事会主席。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月3日10-Q签署页直接证实Chao（CEO）与Blumberg（CFO）均在任；2026年4月6日代理声明列出同一两人，构成连续在任证据链。所有段落均未披露任何公开调查；Iancovici于2025年12月31日辞任为普通董事（非主席），Robertson仍任董事会主席，CEO/CFO/主席均无空缺或继任悬空。
 
 - 支持 [ev_7b3c6d20cfd02542](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By: /s/ Xingjuan (Jane) Chao, Ph.D. Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_5b0f3a8277a62085](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. 46 President, Chief Executive Officer, Co-Founder, and Director Scott Blumberg 44 Chief Financial Officer
-- 支持 [ev_1f6d56fa27258256](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board. In that role, Ms. Robertson presides over the executive sessions of the Board and serves as a liaison between management and the Board.
+- 支持 [ev_621b708adf65c779](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Name Age Position Xingjuan (Jane) Chao, Ph.D. 46 President, Chief Executive Officer, Co-Founder, and Director Scott Blumberg 44 Chief Financial Officer
 - 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
+- 支持 [ev_1f6d56fa27258256](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board. In that role, Ms. Robertson presides over the executive sessions of the Board and serves as a liaison between management and the Board.
 
 ## CCLD · complete
 
@@ -2152,22 +2148,20 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GENB · complete
 
-审查记录：`state/serenity-reviews/GENB-claude-c860d894714e428da040.json`
+审查记录：`state/serenity-reviews/GENB-claude-4fcae5ad934c89ddf661.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。本次映射：上游为Flagship IP授权、Lonza/WuXi/Roswell Park等CDMO提供药品原料与制造；公司产品为GB-0895（哮喘Phase 3、COPD Phase 1b）、GB-4362、GB-5267（CAR-T）等临床阶段候选药物；下游为Novartis和Amgen两家合作方。由于论题为空，所有财务数据（合作收入Q3 2026实际$4.2M、9M 2026实际$17.8M等）均无对应论题可比对，全部标记为unrelated；公司尚无产品上市，收入仅来自合作研发里程碑确认，且因履约义务接近完成而持续下降。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链方面，上游包括 Flagship Pioneering（基础 IP 独家许可）、Lonza（GB-0895 唯一药品 CDMO）、WuXi Biologics（GB-4362 唯一药品 CDMO）和 Roswell Park（GB-5267 CAR-T 制造商），下游命名合作方为 Novartis 和 Amgen，潜在付款方为医保及商保机构。针对 AI 平台带动收入增长的论点，2026 年 Q3 和前九个月协作收入均同比大幅下降（Q3 从 964 万降至 422 万，前九个月从 2858 万降至 1776 万），与论点不符；仅 Amgen Q3 收入小幅增长（从 30 万至 70 万），公司解释收入下降系 Novartis 和 Amgen 合同履约义务接近完成所致，且公司尚未商业化任何产品，预计数年内无产品销售收入。
 
 - 支持 [ev_e95d754258f2125e](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): obtained an exclusive, worldwide, royalty-bearing, sublicensable, transferable license from Flagship under such Foundational IP to develop, manufacture and commercialize any product or process or component thereof in the licensed field of human therapeutics and vaccines
-- 支持 [ev_5c46c80557771165](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we are party to agreements with Lonza AG (“Lonza”), which is currently our sole provider of drug product for GB-0895
+- 支持 [ev_2d06097d98c0948b](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we are party to agreements with Lonza AG (“Lonza”), which is currently our sole provider of drug product for GB-0895, and WuXi Biologics (Cayman) Inc. (“WuXi”), which is currently our sole provider of drug product for GB-4362
 - 支持 [ev_5049b0c07d790e5f](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): WuXi Biologics (Cayman) Inc. (“WuXi”), which is currently our sole provider of drug product for GB-4362
 - 支持 [ev_3cb43b6325676688](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): given the specialized expertise required to manufacture CAR-T therapies, we intend to rely upon Roswell Park to manufacture GB-5267
 - 支持 [ev_7b6e0acfa48e479b](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): commencement of our global Phase 3 clinical trial in severe asthma in the first quarter of 2026 and Chemistry, Manufacturing and Controls ("CMC") expenses
-- 支持 [ev_19b773101eb71981](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): expenses attributable to our Phase 1b clinical trial in COPD and expenses attributable to the commencement of our global Phase 3 clinical trial in severe asthma in the first quarter of the 2026 fiscal year
-- 支持 [ev_2d06097d98c0948b](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we are party to agreements with Lonza AG (“Lonza”), which is currently our sole provider of drug product for GB-0895, and WuXi Biologics (Cayman) Inc. (“WuXi”), which is currently our sole provider of drug product for GB-4362
-- 支持 [ev_3cb43b6325676688](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): given the specialized expertise required to manufacture CAR-T therapies, we intend to rely upon Roswell Park to manufacture GB-5267
-- 支持 [ev_64ff8e4ad6a67050](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): increase of companies developing monoclonal antibodies and other therapeutic proteins, there may be increased competition for the supply of the raw materials that are necessary to make our monoclonal antibodies and therapeutic proteins
-- 支持 [ev_728a5dca1b5bb8d3](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Collaboration revenue consisted entirely of revenue from the Collaboration and License Agreement with Novartis (the “Novartis Collaboration Agreement”) and the Collaboration and License Agreement, as amended by the First Amendment dated October 5, 2022 and the Second Amendment dated December 12, 2023, with Amgen
+- 支持 [ev_0243ddd89b0f38aa](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): expenses attributable to our Phase 1b clinical trial in COPD and expenses attributable to the commencement of our global Phase 3 clinical trial in severe asthma in the first quarter of the 2026 fiscal year, including related CMC costs
+- 支持 [ev_78c38d210dd7de3c](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): sole provider of drug product for GB-0895, and WuXi Biologics (Cayman) Inc. (“WuXi”), which is currently our sole provider of drug product for GB-4362. In addition, given the specialized expertise required to manufacture CAR-T therapies, we intend to rely upon Roswell Park to manufacture GB-5267
+- 支持 [ev_5e7f9107e1114b91](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Collaboration and License Agreement with Novartis (the “Novartis Collaboration Agreement”) and the Collaboration and License Agreement, as amended by the First Amendment dated October 5, 2022 and the Second Amendment dated December 12, 2023, with Amgen
 - 支持 [ev_4e62521ae8bb0f3d](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): pursuant to the Amgen Collaboration Agreement we recognized revenue of $0.7 million from Amgen during the three months ended September 30, 2026 compared to $0.3 million during the three months ended September 30, 2025
 
 ### chokepoint_evidence: partial
@@ -2185,10 +2179,9 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### customer_dependency: partial
 
-按 Serenity 规则：只有合作公告，最多 partial。通道内未发现任何披露的产品采用数据（客户数、使用量、付费客户名称或合同金额）；仅披露了与Amgen、Novartis、MD Anderson、Roswell Park、Zealand五家机构的合作安排，属合作公告性质，不构成采用证据。
+按 Serenity 规则：只有合作公告，最多 partial。原文未披露任何客户数量、使用量、付费客户或合同金额等采用指标；仅命名了 Amgen、Novartis、MD Anderson、Roswell Park、Zealand 五家合作方，均为研究协作安排，无付款或实际使用证据。此外，合作方拥有随时终止协议的权利，收入高度依赖合作方推进项目的意愿。
 
 - 支持 [ev_4f83be2e28b36a71](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we are party to collaboration arrangements with Amgen, Novartis, MD Anderson, Roswell Park, and Zealand, pursuant to which we agreed to collaborate to discover and develop protein therapeutics
-- 支持 [ev_67426a47bec99087](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): our relationships, and any associated exclusivity terms, with collaboration partners, including Amgen, Novartis and Zealand
 - 缺口：一手文件中的客户采用或使用证据
 
 ### pure_play: partial
@@ -2207,11 +2200,15 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 - 支持 [ev_07ae6b9f165485fd](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we use AI in certain aspects of The Generate Platform
 - 缺口：按 Serenity 规则：自己控制的环节（model_software）不足两个或互不相连
 
-### earnings_validation: partial
+### earnings_validation: pass
 
-按 Serenity 规则：只有业绩指引，不足以验证。本次映射：上游为Flagship IP授权、Lonza/WuXi/Roswell Park等CDMO提供药品原料与制造；公司产品为GB-0895（哮喘Phase 3、COPD Phase 1b）、GB-4362、GB-5267（CAR-T）等临床阶段候选药物；下游为Novartis和Amgen两家合作方。由于论题为空，所有财务数据（合作收入Q3 2026实际$4.2M、9M 2026实际$17.8M等）均无对应论题可比对，全部标记为unrelated；公司尚无产品上市，收入仅来自合作研发里程碑确认，且因履约义务接近完成而持续下降。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 4 条反向结果，记为反证）。供应链方面，上游包括 Flagship Pioneering（基础 IP 独家许可）、Lonza（GB-0895 唯一药品 CDMO）、WuXi Biologics（GB-4362 唯一药品 CDMO）和 Roswell Park（GB-5267 CAR-T 制造商），下游命名合作方为 Novartis 和 Amgen，潜在付款方为医保及商保机构。针对 AI 平台带动收入增长的论点，2026 年 Q3 和前九个月协作收入均同比大幅下降（Q3 从 964 万降至 422 万，前九个月从 2858 万降至 1776 万），与论点不符；仅 Amgen Q3 收入小幅增长（从 30 万至 70 万），公司解释收入下降系 Novartis 和 Amgen 合同履约义务接近完成所致，且公司尚未商业化任何产品，预计数年内无产品销售收入。
 
-- 缺口：按 Serenity 规则：只有业绩指引，不足以验证
+- 支持 [ev_4e62521ae8bb0f3d](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): pursuant to the Amgen Collaboration Agreement we recognized revenue of $0.7 million from Amgen during the three months ended September 30, 2026 compared to $0.3 million during the three months ended September 30, 2025
+- 反证 [ev_d9f63a3961848525](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Collaboration revenue decreased to $4.2 million for the three months ended September 30, 2026 compared to $9.6 million for the three months ended September 30, 2025.
+- 反证 [ev_047ceeb0e4449347](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Total revenue recognized pursuant to the Novartis Collaboration Agreement was $3.5 million during the three months ended September 30, 2026 compared to $9.3 million during the three months ended September 30, 2025.
+- 反证 [ev_01efa90484b888df](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Collaboration revenue decreased by $10.8 million to $17.8 million for the nine months ended September 30, 2026 from $28.6 million for the nine months ended September 30, 2025.
+- 反证 [ev_b1b0b78b82f8d649](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Revenue under the Novartis Collaboration Agreement was $15.6 million and $22.7 million for the nine months ended September 30, 2026 and 2025, respectively. Revenue under the Amgen Collaboration Agreement was $2.1 million and $5.9 million for the nine months ended September 30, 2026 and 2025, respectively.
 
 ### counter_thesis: pass
 
@@ -2241,10 +2238,10 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月12日签署的10-Q报告显示，Michael Nally以CEO身份、Jason Silvers以总裁兼CFO身份签署文件，两人均在任。段落中未披露任何调查事项、继任问题或其他治理风险。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月12日签署的10-Q显示，Michael Nally 以 CEO 兼董事身份、Jason Silvers 以总裁兼 CFO 身份签署季度报告，两人均在任。段落中未披露任何调查事项、继任问题或其他治理风险。
 
-- 支持 [ev_4927a312e530bfe3](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): By: /s/ Michael Nally Michael Nally, M.B.A. Chief Executive Officer and Director (Principal Executive Officer)
-- 支持 [ev_4fa31ef2795a0159](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): By: /s/ Jason Silvers Jason Silvers, M.D., J.D. President and Chief Financial Officer (Principal Financial and Accounting Officer)
+- 支持 [ev_79ca15dbb19da760](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Michael Nally, M.B.A. Chief Executive Officer and Director (Principal Executive Officer)
+- 支持 [ev_73d90b33980947d6](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Jason Silvers, M.D., J.D. President and Chief Financial Officer (Principal Financial and Accounting Officer)
 
 ## GH · complete
 
@@ -2344,41 +2341,41 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GLUE · complete
 
-审查记录：`state/serenity-reviews/GLUE-claude-1a803b2e62c552996780.json`
+审查记录：`state/serenity-reviews/GLUE-claude-d6a5db96c39504380288.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链地图：公司上游依赖少数（含单一）合同制造商提供药物原料与成品，另有乌克兰和中国供应商分别提供MGD库扩展所需服务与材料，同时持有Roche和Novartis授予的许可知识产权；自有产品为AI/ML驱动的QuEEN™发现引擎及MRT-2359、MRT-6160等MGD候选药物，下游客户为Roche和Novartis（通过合作与许可协议受让研发成果并负责后续开发与商业化）。结果对比论点：2025年9月Novartis支付的1.2亿美元预付款明确绑定QuEEN™ AI/ML引擎，2026年第三季度确认的5000万美元里程碑付款及随后触发的3750万美元里程碑均源自通过该AI平台发现的MGD项目，三项均与"AI产品采用驱动合作收入增长"的论点一致；年度净亏损3860万美元属于研发阶段运营亏损，与论点无关。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。映射：公司以QuEEN™ AI/ML引擎为核心产品，通过许可协议向下游Roche和Novartis提供降解剂（MGD）发现服务，上游依赖合同制造商（部分为独家来源）以及乌克兰、中国供应商提供药物原料和MGD文库扩展材料。结果与论题高度一致：Q3 2026合作收入同比增长4倍（$54.4M vs $12.8M），2025年Novartis新协议带来$120M首付，2026年Novartis相继触发$50M和$37.5M里程碑付款，均直接体现了QuEEN™驱动的合作增长；无反向结果出现。
 
 - 支持 [ev_04f9a2a2d4c9d414](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): We currently have a supplier based in Ukraine which supplies us with services and materials related to the ongoing expansion of our library of MGDs.
 - 支持 [ev_26946bbfd2df4653](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): We also have a supplier based in China which supplies us with services and materials to support the ongoing expansion of our library of MGDs and materials for use in the preclinical and clinical development of our product candidates, including for MRT-2359
+- 支持 [ev_906aa040e13a9179](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the Company will apply its proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs.
+- 支持 [ev_22cae72cbd8c50c1](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): continued development of the Company’s QuEEN TM discovery engine
+- 支持 [ev_4b8bc7b5f315535f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the Company granted to Novartis an exclusive, royalty-bearing, sublicensable and transferable license to degraders for one immunology and inflammation, or I&I program, or the First Licensed Program
+- 支持 [ev_c0b2de9bd1b740f2](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we will apply our proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs. The Licensed Programs will be further developed and commercialized by Novartis
 - 支持 [ev_11c62648925a36b6](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): The Collaboration and License Agreement with Roche and the License Agreements with Novartis under which we currently license intellectual property or technology are complex
-- 支持 [ev_25f3cbfb3bf04106](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the Company will apply its proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs
-- 支持 [ev_1fb65dd0a9cf73f1](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): the continuation of the MRT-2359 and MRT-8102 clinical studies, continued program activities for MRT-6160, the progression of our preclinical pipeline including research performed for our collaborations with Roche and Novartis, and the continued development of the Company’s QuEEN TM discovery engine
-- 支持 [ev_4d255e8aba3fa579](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the Company granted to Novartis an exclusive, royalty-bearing, sublicensable and transferable license to develop, manufacture, and commercialize VAV1 MGDs, including MRT-6160
-- 支持 [ev_2e5c90dba7be3955](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): The Licensed Programs will be further developed and commercialized by Novartis, unless otherwise agreed to by the parties in accordance with the 2025 Novartis Agreement.
-- 支持 [ev_b1ef874c02061bce](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): research performed for our collaborations with Roche and Novartis, and the continued development of the Company’s QuEEN TM discovery engine
+- 支持 [ev_72d2e4ba522c95d9](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): September 30, December 31, 2026 2025 Roche Agreement performance obligations Research and development of initial targets $ 6,248 $ 14,140
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。专利壁垒方面：公司持有覆盖 MGD 候选药物及 QuEEN™ 引擎的 53 个待审专利家族，并对罗氏、诺华分别授出独家许可，合作方须依赖本公司的专利与 know-how（company_controls）；制造及临床执行依赖外部供应商（company_depends）；通道文件未点名任何竞争对手或替代品。自营环节方面：公司自主运营 QuEEN™ AI/ML 发现引擎（model_software）并主导 GSPT1、NEK7、VAV1 等项目的发现与设计（design），制造依赖第三方供应商，VAV1 及罗氏合作项目的商业化均由合作方负责（sales 均为 inHouse false）。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。原文记录的壁垒均为专利性质：公司拥有覆盖 MGD 候选药物和 QuEEN™ 引擎的专利组合，并已向 Novartis（VAV1 程序及两项 I&I 期权）和 Roche（适用靶点）授出全球独家许可，说明大型药企依赖本公司 IP；但 VAV1 及 Roche 合作产品的后续开发与商业化均由合作方负责，本公司在销售环节依赖外部方。公司自主运营的环节为 QuEEN™ AI/ML 发现引擎（model_software）和 MGD 候选药物设计（design），制造依托外部供应商，销售/商业化则外包给 Novartis 和 Roche。
 
-- 支持 [ev_31bf710f9be98dd2](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): we solely owned a patent portfolio that included fifty-three (53) pending patent families, including pending patent applications filed under the PCT, national and regional phase patent applications, and multiple pending United States provisional patent applications. Our portfolio is built to cover our MGDs product candidates and various uses thereof, and our industry-leading QuEEN TM discovery engine
-- 支持 [ev_d459c9456e9c3882](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Roche will have a worldwide, exclusive license under patents and know-how controlled by us to develop and commercialize products directed to applicable targets. The license exclusivity is subject to our retained rights solely to fulfill our obligations under the arrangement.
-- 支持 [ev_07ccc423019d112e](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we granted to Novartis an exclusive, royalty-bearing, sublicensable and transferable license to develop, manufacture, and commercialize VAV1 MGDs, including MRT-6160.
-- 支持 [ev_adbac3059f82b26b](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we will apply our proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs.
-- 反证 [ev_98068075327de014](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Costs for certain research and development activities are recognized based on an evaluation of the progress to completion of specific tasks using information and data provided to us by our vendors and third-party service providers.
+- 支持 [ev_016525be0a72a17c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): Our portfolio is built to cover our MGDs product candidates and various uses thereof, and our industry-leading QuEEN TM discovery engine
+- 支持 [ev_5abab1b54c84c963](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): Our patent portfolio related to our VAV1 program has been exclusively licensed to Novartis.
+- 支持 [ev_526fce81ffa6a9ff](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Roche will have a worldwide, exclusive license under patents and know-how controlled by us to develop and commercialize products directed to applicable targets.
+- 支持 [ev_3d513e80d5fe6688](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we will apply our proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs
+- 反证 [ev_f5d82dfba6b721c3](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Novartis is responsible for all subsequent development and commercial activities starting at Phase 2
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。公司尚无商业化产品，客户采用证据来自与诺华和罗氏的合作协议：诺华2024年协议确认$1.5亿预付款，II期研究首例患者入组触发额外$5000万里程碑；2026年前三季度合作收入$6750万，均来自上述两方。诺华Phase 2研究首例患者入组可视为产品实际临床使用的具体体现，但公司不存在独立付费商业客户。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了 Novartis 2024 年协议总交易价格 1.5 亿美元（已全额确认）及 2026 年已实现的 5000 万美元里程碑付款（Novartis Phase 2 首例患者入组），另有 MRT-2359 临床试验 15 名可评估患者的入组量；Roche 合作协议和 Novartis 全球许可协议均为合作公告，尚无终端用户商业使用数据。
 
 - 支持 [ev_ef56fa4eb075f06c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the Company has earned $ 50 million in connection with achievement of a milestone associated with the first patient visit of a Novartis Phase 2 study evaluating MRT-6160 (DDY391) in participants with Sjögren’s disease
 - 支持 [ev_7c371c03c174064b](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): The Company has determined the total transaction price to be $ 150 million, which consists solely of the upfront payment.
-- 支持 [ev_381008eb3ff435a1](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Collaboration revenue of $67.5 million and $120.9 million for the nine months ended September 30, 2026 and 2025, respectively, represents revenue recorded under our collaboration and license agreements with Roche and Novartis.
-- 支持 [ev_2c2cfd9533b26329](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): We believe our global license agreement with Novartis will accelerate and broaden the scope of clinical development of MRT-6160 while retaining substantial value for us, including through milestone payments and our share of the US P&L for MRT-6160 provided under our Agreement
-- 支持 [ev_830498a26473b4d4](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): In October 2023, Monte Rosa AG entered into a collaboration and license agreement, or the Roche Agreement, with Roche Basel and Roche US, and together with Roche Basel, Roche. Pursuant to the Roche Agreement, the parties will 21 seek to identify MGDs against targets in cancer and neurological diseases selected by Roche
+- 支持 [ev_65f79a07f4c1023f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Collaboration revenue $ 67,544 $ 120,891 $ (53,347 )
+- 支持 [ev_08ef1151247b59e8](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): our study included 15 evaluable patients, including the 5 patients identified as having AR mutations
+- 支持 [ev_542f4bcd292e4f75](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): our global license agreement with Novartis will accelerate and broaden the scope of clinical development of MRT-6160 while retaining substantial value for us, including through milestone payments and our share of the US P&L for MRT-6160
 
 ### pure_play: pass
 
@@ -2390,20 +2387,22 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。专利壁垒方面：公司持有覆盖 MGD 候选药物及 QuEEN™ 引擎的 53 个待审专利家族，并对罗氏、诺华分别授出独家许可，合作方须依赖本公司的专利与 know-how（company_controls）；制造及临床执行依赖外部供应商（company_depends）；通道文件未点名任何竞争对手或替代品。自营环节方面：公司自主运营 QuEEN™ AI/ML 发现引擎（model_software）并主导 GSPT1、NEK7、VAV1 等项目的发现与设计（design），制造依赖第三方供应商，VAV1 及罗氏合作项目的商业化均由合作方负责（sales 均为 inHouse false）。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。原文记录的壁垒均为专利性质：公司拥有覆盖 MGD 候选药物和 QuEEN™ 引擎的专利组合，并已向 Novartis（VAV1 程序及两项 I&I 期权）和 Roche（适用靶点）授出全球独家许可，说明大型药企依赖本公司 IP；但 VAV1 及 Roche 合作产品的后续开发与商业化均由合作方负责，本公司在销售环节依赖外部方。公司自主运营的环节为 QuEEN™ AI/ML 发现引擎（model_software）和 MGD 候选药物设计（design），制造依托外部供应商，销售/商业化则外包给 Novartis 和 Roche。
 
-- 支持 [ev_adbac3059f82b26b](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we will apply our proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs.
-- 支持 [ev_3a20870d8b7a02d1](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Most of our research and development expenses have been related to the development of our QuEEN TM discovery engine and advancement of our GSPT1, NEK7, and VAV1 programs, and advancement of our disclosed and undisclosed programs including for CDK2 and CCNE1.
+- 支持 [ev_3d513e80d5fe6688](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): we will apply our proprietary AI/ML-enabled QuEEN™ engine for the discovery and development of degraders for the First Licensed Program and the Optioned I&I Programs
+- 支持 [ev_016525be0a72a17c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm) (primary-document): Our portfolio is built to cover our MGDs product candidates and various uses thereof, and our industry-leading QuEEN TM discovery engine
 - 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链地图：公司上游依赖少数（含单一）合同制造商提供药物原料与成品，另有乌克兰和中国供应商分别提供MGD库扩展所需服务与材料，同时持有Roche和Novartis授予的许可知识产权；自有产品为AI/ML驱动的QuEEN™发现引擎及MRT-2359、MRT-6160等MGD候选药物，下游客户为Roche和Novartis（通过合作与许可协议受让研发成果并负责后续开发与商业化）。结果对比论点：2025年9月Novartis支付的1.2亿美元预付款明确绑定QuEEN™ AI/ML引擎，2026年第三季度确认的5000万美元里程碑付款及随后触发的3750万美元里程碑均源自通过该AI平台发现的MGD项目，三项均与"AI产品采用驱动合作收入增长"的论点一致；年度净亏损3860万美元属于研发阶段运营亏损，与论点无关。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。映射：公司以QuEEN™ AI/ML引擎为核心产品，通过许可协议向下游Roche和Novartis提供降解剂（MGD）发现服务，上游依赖合同制造商（部分为独家来源）以及乌克兰、中国供应商提供药物原料和MGD文库扩展材料。结果与论题高度一致：Q3 2026合作收入同比增长4倍（$54.4M vs $12.8M），2025年Novartis新协议带来$120M首付，2026年Novartis相继触发$50M和$37.5M里程碑付款，均直接体现了QuEEN™驱动的合作增长；无反向结果出现。
 
-- 支持 [ev_32f4ef26a48c6d1c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): In September 2025, we received a $120.0 million non-refundable upfront payment from Novartis.
 - 支持 [ev_56ea4be59a1e516c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Collaboration revenue of $54.4 million and $12.8 million for the three months ended September 30, 2026 and 2025, respectively, represents revenue recorded under our collaboration and license agreements with Roche and Novartis.
-- 支持 [ev_d85b25a535e8f691](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): the $50 million to be received from Novartis was recognized as collaboration revenue in the three and nine months ended September 30, 2026
-- 支持 [ev_36ff14f9c8124d52](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): The first patient visit, which occurred subsequent to September 30, 2026, triggered a $37.5 million milestone payment to us.
+- 支持 [ev_40d4416ab6aa6fe1](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): In September 2025, the Company received a $ 120.0 million non-refundable upfront payment from Novartis.
+- 支持 [ev_f0e04d6c8e3133bf](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): $50 million to be received from Novartis was recognized as collaboration revenue in the three and nine months ended September 30, 2026 and was recorded in collaboration receivable as of September 30, 2026.
+- 支持 [ev_ffb8b23843618945](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): In October 2026, we announced achievement of an additional milestone associated with Novartis initiating a second Phase 2 study of MRT-6160 (DDY391) in participants with active moderate to severe psoriatic arthritis.
+- 支持 [ev_0a4efde48b7f2810](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): first patient visit, which occurred subsequent to September 30, 2026, triggered a $37.5 million milestone payment to us.
+- 支持 [ev_00945e1675d389fc](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): In September 2026, the Company announced that Novartis initiated a Phase 2 clinical study of MRT-6160 (DD
 
 ### counter_thesis: pass
 
@@ -2429,31 +2428,27 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至2026年11月5日，Markus Warmuth仍在任CEO并兼任首席财务官职能（Principal Financial Officer），无独立CFO；未披露任何开放性政府、监管或董事会调查；无CEO、CFO或董事会主席职位空缺或无继任人的变动公告；主要治理风险为CEO权力集中（兼任PFO）及关联方交易政策已披露。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至2026年11月5日（10-Q签署日），Markus Warmuth仍在任CEO并兼任首席财务官职能（PFO），无独立CFO；代理声明及最新10-Q均未披露任何开放性政府、监管或董事会调查；无领导层空缺或未定继任的变动公告。
 
 - 支持 [ev_c987b8d0390ff36c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Date: November 5, 2026 By: /s/ Markus Warmuth Markus Warmuth Chief Executive Officer (Principal Executive Officer and Principal Financial Officer)
-- 支持 [ev_38f2028c2653092b](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Monte Rosa Therapeutics, Inc. Date: November 5, 2026 By: /s/ Markus Warmuth Markus Warmuth Chief Executive Officer (Principal Executive Officer and Principal Financial Officer)
-- 支持 [ev_0df56cdcfa5da58f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): There are no material legal proceedings to which any of our directors is a party adverse to us or any of our subsidiaries or in which any such person has a material interest adverse to us or our subsidiary.
-- 支持 [ev_0df56cdcfa5da58f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): There are no material legal proceedings to which any of our directors is a party adverse to us or any of our subsidiaries or in which any such person has a material interest adverse to us or our subsidiary.
 - 支持 [ev_bc0506c06d060c69](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): Markus Warmuth, M.D., our President and Chief Executive Officer; (2) Filip Janku, M.D., Ph.D., our Chief Medical Officer; and (3) Philip Nickson, J.D., Ph.D., our Chief Business and Legal Officer
-- 支持 [ev_19c7d6768b692e5b](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): Our named executive officers for fiscal year 2025 are: (1) Markus Warmuth, M.D., our President and Chief Executive Officer; (2) Filip Janku, M.D., Ph.D., our Chief Medical Officer; and (3) Philip Nickson, J.D., Ph.D., our Chief Business and Legal Officer.
+- 支持 [ev_0df56cdcfa5da58f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): There are no material legal proceedings to which any of our directors is a party adverse to us or any of our subsidiaries or in which any such person has a material interest adverse to us or our subsidiary.
+- 支持 [ev_0df56cdcfa5da58f](https://www.sec.gov/Archives/edgar/data/1826457/000119312526191439/glue-20260429.htm) (primary-document): There are no material legal proceedings to which any of our directors is a party adverse to us or any of our subsidiaries or in which any such person has a material interest adverse to us or our subsidiary.
+- 支持 [ev_c987b8d0390ff36c](https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm) (primary-document): Date: November 5, 2026 By: /s/ Markus Warmuth Markus Warmuth Chief Executive Officer (Principal Executive Officer and Principal Financial Officer)
 
 ## GRAL · complete
 
-审查记录：`state/serenity-reviews/GRAL-claude-207edd2a65b40d19cb3c.json`
+审查记录：`state/serenity-reviews/GRAL-claude-7a731a9ded675da66556.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图显示GRAIL上游依赖三家单一来源供应商（Illumina提供测序仪/试剂、Madison提供采血管、Twist提供DNA探针），产品为Galleri多癌早筛检测及精准肿瘤学RUO服务，下游用户涵盖医疗机构、雇主、生物制药公司、数字健康平台、CMS及国际分销商。论文陈述为空字符串，无可比对命题，所有财务结果均标记为unrelated。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱显示，Galleri 癌症筛查测试依赖 Illumina（测序仪/试剂）、Madison/Streck（采血管）、Twist（DNA 探针）三家唯一供应商提供上游投入，下游客户涵盖医疗系统、自保险雇主、数字健康平台、生物制药公司及 CMS 等政府付款方，Samsung 通过股票购买协议成为新合作客户。财务结果与论点基本一致：FY2025 筛查收入增长 28%、Galleri 销量增长 36%，2026 年前九个月筛查收入继续增长 24%、销量增长 36%，数字健康平台及国际分销商合作持续扩展；但开发服务收入在 FY2025 下降 49%、2026 年 Q3 下降 92%，与采用增长论点不一致。
 
 - 支持 [ev_bd3eae8b8b234a5f](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Illumina, Inc. is our sole supplier of sequencers and certain laboratory reagents
 - 支持 [ev_8e40a27b8f1ce375](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Madison (who acquired our blood collection tube manufacturer Streck, Inc. in 2023) is our sole supplier of tubes used for sample collection
 - 支持 [ev_6e0d311fc66bedd2](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Twist is the sole supplier of our DNA probes
-- 支持 [ev_5f50f900077187b2](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Galleri tes t pricing is generally based on our list price, with discounts in certain channels
-- 支持 [ev_d4968a0019030f09](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): we have entered into a number of biopharmaceutical research partnerships for our research-use-only (“RUO”) offering under our precision oncology portfolio
-- 支持 [ev_6e2425eb5f3a8f9a](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Large customers, such as healthcare systems, employers, and biopharmaceutical partners, generally begin using our products by initiating pilots involving a limited number of tests.
-- 支持 [ev_f40c6d4e1151b8ae](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Accounts receivable primarily arise from testing services performed in the U.S. and are primarily with biopharmaceutical companies, healthcare organizations, employers, digital health platforms, concierge medicine practices, life insurance companies, Centers for Medicare & Medicaid Services, and individuals.
-- 支持 [ev_038e906cccd5524f](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Accounts receivable primarily arise from testing services performed in the U.S. and are primarily with biopharmaceutical companies, healthcare organizations, employers, digital health platforms, concierge medicine practices, life insurance companies, international distributors, Centers for Medicare & Medicaid Services, and individuals.
+- 支持 [ev_9f77c845a67e223c](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): the FDA Molecular and Clinical Genetics Panel of the Medical Devices Advisory Committee voted in favor of Galleri’s safety, effectiveness and overall benefit-risk profile for screening for the early detection of multiple types of cancer in adults aged 50 years and older
+- 支持 [ev_6f0d43e1aab3710a](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): deferred asset for upfront share-based consideration payable to a customer when such consideration is recognized as an asset based on the substance of the arrangement. The deferred asset recognized in connection with the Samsung Stock Purchase Agreement, dated as of October 16, 2025, by and among the Company, Samsung C&T Corporation
 
 ### chokepoint_evidence: partial
 
@@ -2468,15 +2463,15 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。文件披露了截至2026年9月30日逾20,000名处方医生网络（产品实际使用的量化采用证据），以及Samsung通过股权购买协议形成的递延资产（有承诺支出性质的命名客户）；同时披露了多项医疗系统、雇主、支付方及生物制药公司合作伙伴关系公告，但多数合作缺乏具体使用量或付款金额披露。
+按 Serenity 规则：一手文件披露了客户采用或使用。GRAL 有实质性采用证据：截至2026年9月在美已建立超过20,000名处方医生网络，并通过雇主、医疗系统、数字健康平台等多渠道实际销售Galleri并产生收入，2026年单一最大客户约占收入10%。同时存在多项合作公告（三星SPA、多家生物制药RUO合作、医疗系统商业合作），但合作本身未直接披露使用量或付费细节；另有AstraZeneca等合作方已终止临床试验的反向风险及历史客户集中风险。
 
-- 支持 [ev_a74303fcf154f2f4](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): as of September 30, 2026, have established a network of more than 20,000 prescribers across the United States in a pre-reimbursement setting
-- 支持 [ev_1b917cd0bbe4056d](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): The deferred asset recognized in connection with the Samsung Stock Purchase Agreement, dated as of October 16, 2025, by and among the Company, Samsung C&T Corporation (“Samsung C&T”), Samsung Electronics Singapore Pte. Ltd. (together with Samsung C&T, the “Samsung Investors”), and Samsung Electronics Co., Ltd. (“Samsung Electronics”) (the “Samsung SPA”), represents upfront share-ba
-- 支持 [ev_ceffa51e7a2273b0](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): We also derive revenue through our development services, which consist of research services we provide to biopharmaceutical and clinical customers including support of ongoing clinical studies, pilot testing, research, and therapy development.
+- 支持 [ev_b63e2611644f337c](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): have established a network of more than 20,000 prescribers across the United States in a pre-reimbursement setting
+- 支持 [ev_434226c8f7ba599e](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): For the three and nine months ended September 30, 2026, one customer accounted for approximately 10 % of the Company’s revenue.
+- 支持 [ev_bec95b8c43ff7202](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): We currently derive screening revenue through the sale of Galleri primarily within the United States and primarily through primary care physicians, health systems, employers, digital health platforms, payors, and life insurance providers.
 - 支持 [ev_51a7ae69615ee608](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): We have entered into various commercial partnerships, including with leading healthcare systems, digital health platforms, employers, payors, and life insurance providers
-- 支持 [ev_ab37967e782514df](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): our RUO offering has formed the basis of biopharmaceutical partnerships with several leading oncology companies. These partnerships leverage our RUO offering to test applications of biomarkers with the goal of optimizing the use of therapeutic interventions.
+- 支持 [ev_acf06442d3595cec](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): our RUO offering has formed the basis of biopharmaceutical partnerships with several leading oncology companies
+- 支持 [ev_50f2aef27e7610fe](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): the Samsung Stock Purchase Agreement, dated as of October 16, 2025, by and among the Company, Samsung C&T Corporation
 - 支持 [ev_17389bd5e47bdbe2](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): We additionally partner with health systems, typically as part of a comprehensive screening program with patient and physician support services.
-- 支持 [ev_6fe2e5ba9aa8bafb](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): These studies include: NHS-Galleri, PATHFINDER, PATHFINDER 2, CCGA, REACH/Galleri-Medicare, REFLECTION, STRIVE, SUMMIT, and SYMPLIFY.
 
 ### pure_play: pass
 
@@ -2496,11 +2491,21 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 - 支持 [ev_4a697319a8d1e581](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Our commercial strategy targets primary care physicians, health systems, employers, digital health platforms, payors, international distributors and life insurance providers
 - 缺口：按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales）不足两个或互不相连
 
-### earnings_validation: unknown
+### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果，但都与论点无直接关系，不能算支持。供应链图显示GRAIL上游依赖三家单一来源供应商（Illumina提供测序仪/试剂、Madison提供采血管、Twist提供DNA探针），产品为Galleri多癌早筛检测及精准肿瘤学RUO服务，下游用户涵盖医疗机构、雇主、生物制药公司、数字健康平台、CMS及国际分销商。论文陈述为空字符串，无可比对命题，所有财务结果均标记为unrelated。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 3 条反向结果，记为反证）。供应链图谱显示，Galleri 癌症筛查测试依赖 Illumina（测序仪/试剂）、Madison/Streck（采血管）、Twist（DNA 探针）三家唯一供应商提供上游投入，下游客户涵盖医疗系统、自保险雇主、数字健康平台、生物制药公司及 CMS 等政府付款方，Samsung 通过股票购买协议成为新合作客户。财务结果与论点基本一致：FY2025 筛查收入增长 28%、Galleri 销量增长 36%，2026 年前九个月筛查收入继续增长 24%、销量增长 36%，数字健康平台及国际分销商合作持续扩展；但开发服务收入在 FY2025 下降 49%、2026 年 Q3 下降 92%，与采用增长论点不一致。
 
-- 缺口：按 Serenity 规则：有标明日期的实际财务结果，但都与论点无直接关系，不能算支持
+- 支持 [ev_ab443847683a7178](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Screening revenue $ 138,601 $ 108,627 $ 29,974 28 %
+- 支持 [ev_aa01126d1b760f37](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): The increase in screening revenue of $30.0 million or 28% was primarily driven by a 36% increase in Galleri sales volume
+- 支持 [ev_541e381544f5f5f7](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): expansion of our partnerships with digital health platforms
+- 支持 [ev_f9d16160c3697e0d](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Screening revenue $ 37,269 $ 32,807 $ 4,462 14 %
+- 支持 [ev_647536f9379307fa](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): primarily driven by a 24% increase in Galleri sales volume, partially offset by a 9% decrease in ASP
+- 支持 [ev_2ec4f0a58f7a4b4d](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): partnerships with digital health platforms, employers, and international distributors, continued implementation of new pricing strategies, broader adoption of enhanced ordering pathways enabled by EHR integrations
+- 支持 [ev_9befea16c964f26c](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Screening revenue $ 119,743 $ 96,319 $ 23,424 24 %
+- 支持 [ev_6b089e8528c1d2d7](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): The increase in screening revenue of $23.4 million or 24% was primarily driven by a 36% increase in Galleri sales volume
+- 反证 [ev_f29790d09bd73e0f](https://www.sec.gov/Archives/edgar/data/1699031/000162828026017319/gral-20251231.htm) (primary-document): Development services revenue 8,571 16,968 (8,397) (49 %)
+- 反证 [ev_b29064b4d8ce6762](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Development services revenue 266 3,387 (3,121) (92 %)
+- 反证 [ev_21c21074993f8d83](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): Development services revenue 3,264 7,256 (3,992) (55 %)
 
 ### counter_thesis: pass
 
@@ -2523,11 +2528,12 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月5日季报由Joshua Ofman（CEO）和Aaron Freidin（CFO）签署，两人均在任。CEO接班已有序完成：Ragusa于2026年6月1日退休，Ofman（原总裁）接任，全程有指定继任人，无悬而未决的继任问题。各通道未披露任何政府、监管或董事会调查。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月5日季报由Joshua Ofman（CEO）和Aaron Freidin（CFO）双签，两人均在任；Ragusa已于2026年6月1日按既定计划退休，Ofman有序接任，继任已完成。各通道均无政府、监管或董事会调查披露。
 
 - 支持 [ev_3306d21d21bfb588](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): By: /s/ Joshua Ofman Joshua Ofman Chief Executive Officer (Principal Executive Officer) Date: November 5, 2026 By: /s/ Aaron Freidin Aaron Freidin Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_14952d1196524ce5](https://www.sec.gov/Archives/edgar/data/1699031/000162828026027946/gral-20260428.htm) (primary-document): As previously announced, on March 10, 2026, the Board appointed Dr. Ofman to serve as our Chief Executive Officer, effective June 1, 2026.
+- 支持 [ev_1f0e40c9b5fcad58](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): GRAIL, Inc. Date: November 5, 2026 By: /s/ Joshua Ofman Joshua Ofman Chief Executive Officer (Principal Executive Officer) Date: November 5, 2026 By: /s/ Aaron Freidin Aaron Freidin Chief Financial Officer (Principal Financial Officer)
 - 支持 [ev_4000c05f577c38b8](https://www.sec.gov/Archives/edgar/data/1699031/000162828026027946/gral-20260428.htm) (primary-document): Mr. Ragusa indicated that he will retire as Chief Executive Officer and as a member of our Board, effective June 1, 2026. Dr. Ofman has been appointed as a Class III director, and will succeed Mr. Ragusa as Chief Executive Officer.
+- 支持 [ev_b92a240c3a1302eb](https://www.sec.gov/Archives/edgar/data/1699031/000162828026027946/gral-20260428.htm) (primary-document): on March 10, 2026, the Board appointed Dr. Ofman to serve as our Chief Executive Officer, effective June 1, 2026.
 - 支持 [ev_3306d21d21bfb588](https://www.sec.gov/Archives/edgar/data/1699031/000162828026071041/gral-20260930.htm) (primary-document): By: /s/ Joshua Ofman Joshua Ofman Chief Executive Officer (Principal Executive Officer) Date: November 5, 2026
 
 ## GSK · complete
@@ -2849,45 +2855,42 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HNGE · complete
 
-审查记录：`state/serenity-reviews/HNGE-claude-d70f450867d17805e617.json`
+审查记录：`state/serenity-reviews/HNGE-claude-5f6b26ed17ae4b4c1798.json`
 
 ### supply_chain_map: partial
 
-按 Serenity 规则：缺少上游的具体关系证据。供应链地图：上游为少数无名第三方设备供应商（Enso 及外围硬件）和非独家 IP/软件授权方；公司产品为 AI 驱动的 MSK 订阅平台（含 Enso 电神经刺激可穿戴设备）；下游付款方为 HCSC、Elevance（Anthem）、Aetna 等大型健康险公司及其他合作伙伴，终端使用者为会员。财务结果均与论点一致：2025 全年营收同比增长 51% 至 5.879 亿美元，2026 年前三季度营收继续同比增长 51%，新增会员和保留会员双双增长，合作伙伴数量维持"逾 60 家"，均直接体现 AI MSK 平台被持续采纳所带来的收入与客户增长。
+按 Serenity 规则：缺少上游的具体关系证据。供应链图谱：公司上游依赖少数未点名的第三方制造商提供Enso设备及第三方IP许可方；自身产品为AI驱动的MSK订阅平台（含Enso/Perifit可穿戴设备）；下游通过约60家合作伙伴（健康险公司、PBM、TPA）触达雇主和会员，其中HCSC、Elevance、Aetna三家健康险公司各占收入逾10%。财务结果方面，2025全年及2026年前三季度收入均同比增长约51%，会员数量持续增加，与AI平台采用驱动营收增长的论点一致；合作伙伴数量从2024年底至2026年三季度末仅从"约60家"微升至"超过60家"，对"合作伙伴增长"这一子命题不构成支持，标记为不一致。
 
+- 支持 [ev_90849c79411551ff](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Hinge Health leverages software, including AI, to automate care for joint and muscle health, delivering an outstanding member experience, improved member outcomes, and cost reductions fo
+- 支持 [ev_ed3060abcd91be2b](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Enso and Perifit devices that we provide to certain members in connection with our platform and programs
 - 支持 [ev_d7adcbd0f1bb2751](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Revenue is the income generated from member subscription fees paid to access our technology platform to treat and prevent MSK pain.
-- 支持 [ev_09db64ce855df971](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): supply quality Enso devices and other peripheral products to our members
-- 支持 [ev_94b4150385d9080d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Health Care Service Corporation (“HCSC”) accounted for 17.5% and 17.1% of our revenue, respectively
-- 支持 [ev_2be78aab1bc65124](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Elevance Health, Inc., formerly known as Anthem, Inc. (“Elevance”), accounted for 13.7% and 14.0% of our revenue, respectively
-- 支持 [ev_1f5865b15c5ad224](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Aetna Life Insurance Company (“Aetna”) accounted for 10.5% and 11.6% of our revenue, respectively
-- 支持 [ev_b3ac66380b1f38fd](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Health Care Service Corporation (“HCSC”) accounted for 16% and 18% of our revenue, respectively
-- 支持 [ev_02cc25089a3ad90d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Elevance Health, Inc., formerly known as Anthem, Inc. (“Elevance”), accounted for 13% and 14% of our revenue, respectively
-- 支持 [ev_665f9258c2976b1b](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Aetna Life Insurance Company (“Aetna”) accounted for 10% and 10% of our revenue, respectively
+- 支持 [ev_c0e51a04c2f3ebfd](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): client contracts through (i) Health Care Service Corporation (“HCSC”) accounted for 17.5% and 17.1% of our revenue, respectively, (ii) Elevance Health, Inc., formerly known as Anthem, Inc. (“Elevance”), accounted for 13.7% and 14.0% of our revenue, respectively, and (iii) Aetna Life Insurance Company (“Aetna”) accounted for 10.5% and 11.6% of our revenue, respectively.
+- 支持 [ev_77e7c4fc7187275a](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): client contracts through (i) Health Care Service Corporation (“HCSC”) accounted for 16% and 18% of our revenue, respectively, (ii) Elevance Health, Inc., formerly known as Anthem, Inc. (“Elevance”), accounted for 13% and 14% of our revenue, respectively, and (iii) Aetna Life Insurance Company (“Aetna”) accounted for 10% and 10% of our revenue, respectively.
 - 缺口：按 Serenity 规则：缺少上游的具体关系证据
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。原文未提供任何具名竞争对手，也未披露任何市场份额或排名数据，专利（TrueMotion 40件、Enso 8件）是公司掌控的主要壁垒，但多处明确说明公司依赖第三方软件许可方、基础设施供应商及非独家技术授权人，属 company_depends 方向，无法支持卡脖子门槛。公司自建了 TrueMotion 模型/软件和程序设计环节，但服务节点和部分软件节点均外包给第三方，两个相邻且属于同一产品的自营环节未在原文中被绑定为同一段落的证据。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。文件中可见的卡脖子证据均为 company_depends 方向（公司依赖第三方软件许可方、开源授权方、互联网基础设施），以及公司自身专利组合（TrueMotion、Enso）构成的 patent 壁垒（company_controls），但无任何供应集中度或客户被迫依赖本公司的具体份额/排名证据，竞争段落也未点名任何具体竞争对手；公司自主掌控的环节为 TrueMotion 模型软件、Hinge Health 应用程序及 Enso 的设计，服务交付和软件底层均依赖第三方，两个相邻自控环节（model_software + design）虽均指向 Enso/TrueMotion，但文件仅呈现专利声索，未提供将两个环节绑定到同一产品工作流的具体上下游控制证据。
 
+- 支持 [ev_c53e8041dc8c4b5a](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we owned 21 issued patents and 45 pending patent applications in the U.S. as well as 20 pending PCT applications, 26 foreign issued patents and 54 pending foreign patent applications
+- 支持 [ev_173f9047f509271f](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Our issued patents and pending patent applications generally relate to our TrueMotion AI-powered motion tracking technology and Enso, a wearable device that utilizes our proprietary electrical nerve stimulation technology accessed through the Hinge Health app
 - 支持 [ev_afbf1771026e12f6](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we owned 40 issued patents and 88 pending patent applications for TrueMotion and 8 issued patents and 12 pending patent applications for Enso
-- 反证 [ev_bf7b0401a807394c](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): We rely heavily on trade secret laws and confidentiality agreements to protect our unpatented know-how, technology, and other proprietary information, including our platform and programs, and to maintain our competitive position.
-- 反证 [ev_52dc8bded2083351](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We rely on third-party and open-source software for our platform and programs. Our inability to obtain third-party licenses for such software, or obtain them on favorable terms, or any errors, bugs, defects, or failures caused by such software could adversely affect our business
-- 反证 [ev_b672bb97e117364d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We also depend on our licensors whose intellectual property we license to take the necessary action to comply with these requirements with respect to such in-licensed intellectual property.
+- 支持 [ev_35eb812cb8269867](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): we consider trade secrets and know-how to be one of our primary sources of intellectual property
+- 反证 [ev_5eb82ffda4866821](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We also depend on our licensors whose intellectual property we license to take the necessary action to comply with these requirements with respect to such in-licensed intellectual property
 - 反证 [ev_83b97f1e753a2ee7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): our rights to certain technologies are licensed to us on a non-exclusive basis. The owners of these non-exclusively licensed technologies are therefore free to license them to third parties, including our competitors, on terms that may be superior to those offered to us
+- 反证 [ev_52dc8bded2083351](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We rely on third-party and open-source software for our platform and programs. Our inability to obtain third-party licenses for such software, or obtain them on favorable terms, or any errors, bugs, defects, or failures caused by such software could adversely affect our business
 - 反证 [ev_0b458f05cacfcdd2](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): We rely on internet infrastructure, bandwidth providers, third-party computer hardware and software, and other third parties for providing services to our clients and members
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。通道中存在明确的客户采用证据：截至2026年9月30日客户数3,270家（同比增长28%），合同覆盖人数2500万，2025年确认收入2.16亿美元；同时披露合作伙伴超过60家，含多个具名大型健康计划。主要风险为前三大合作伙伴合计贡献约39%收入，且协议可被对方便利终止。
+按 Serenity 规则：一手文件披露了客户采用或使用。披露的采用证据较充分：截至2026年9月30日有3,270家企业客户（同比增加710家），合约覆盖人数2500万，2025年通过延递收入确认的订阅收入达2.16亿美元。合作伙伴方面有60余家具名渠道伙伴，但其本身不直接采购平台，属于渠道公告类证据；风险方面存在合作伙伴层面高度集中（前三大各贡献10%以上收入，合计约39%）及便利终止条款。
 
-- 支持 [ev_574aca0bc195e501](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): rown our client base, expanding to 3,270 clients as of September 30, 2026 compared to 2,560 clients as of September 30, 2025.
-- 支持 [ev_5c120d727f649431](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): This expansion has given us access to an increased number of contracted lives, which was 25 million as of December 31, 2025.
+- 支持 [ev_827ce6ad18ce11d6](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): expanding to 3,270 clients as of September 30, 2026 compared to 2,560 clients as of September 30, 2025
+- 支持 [ev_35c21449b3527a6d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): which was 25 million as of December 31, 2025
 - 支持 [ev_ca84be69f54bcaeb](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): The Company recognized revenue of $ 216.0 million and $ 138.5 million during the years ended December 31, 2025 and 2024, respectively, which was included in deferred revenue balances at the beginning of the respective periods.
 - 支持 [ev_e0b20747a51e75be](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): As of December 31, 2025, we had over 60 partners, consisting of health plans, PBMs, TPAs, and other ecosystem partners, including Accolade, Inc., Carrum Health, Inc., Castlight Health, Inc., Employer Direct Healthcare, LLC doing business as Lantern Specialty Care, Personify Health, Inc., Progny, Inc., Quantum Health, Inc., Teladoc Health, Inc., and Vera Whole Health, Inc.
 - 支持 [ev_27b605e3983b2156](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Our partners include the five largest national health plans based on self-insured lives and the top three PBMs by market share.
-- 支持 [ev_da69ac4a4070a4fe](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): From inception through December 31, 2025, we have retained 100% of our partners that we choose to work with, excluding partners who were acquired.
-- 支持 [ev_cb53089fc31a6978](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): As of September 30, 2026, we had over 60 partners.
 
 ### pure_play: partial
 
@@ -2900,24 +2903,24 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。原文未提供任何具名竞争对手，也未披露任何市场份额或排名数据，专利（TrueMotion 40件、Enso 8件）是公司掌控的主要壁垒，但多处明确说明公司依赖第三方软件许可方、基础设施供应商及非独家技术授权人，属 company_depends 方向，无法支持卡脖子门槛。公司自建了 TrueMotion 模型/软件和程序设计环节，但服务节点和部分软件节点均外包给第三方，两个相邻且属于同一产品的自营环节未在原文中被绑定为同一段落的证据。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。文件中可见的卡脖子证据均为 company_depends 方向（公司依赖第三方软件许可方、开源授权方、互联网基础设施），以及公司自身专利组合（TrueMotion、Enso）构成的 patent 壁垒（company_controls），但无任何供应集中度或客户被迫依赖本公司的具体份额/排名证据，竞争段落也未点名任何具体竞争对手；公司自主掌控的环节为 TrueMotion 模型软件、Hinge Health 应用程序及 Enso 的设计，服务交付和软件底层均依赖第三方，两个相邻自控环节（model_software + design）虽均指向 Enso/TrueMotion，但文件仅呈现专利声索，未提供将两个环节绑定到同一产品工作流的具体上下游控制证据。
 
-- 支持 [ev_22056422b456eac3](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): our TrueMotion AI-powered motion tracking technology and Enso, a wearable device that utilizes our proprietary electrical nerve stimulation technology accessed through the Hinge Health app
-- 支持 [ev_59f1f733b14440be](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): the research, design, and development of new programs or the expansion of our platform
+- 支持 [ev_3fcde03bc2d389b7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Our issued patents and pending patent applications generally relate to our TrueMotion AI-powered motion tracking technology
+- 支持 [ev_4d71b9118c4623e4](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we believe some of our currently marketed software, including our Hinge Health application, AI-powered motion tracking technology, and related algorithms are not currently regulated by the FDA as medical devices
+- 支持 [ev_513a21415733cca0](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): 8 issued patents and 12 pending patent applications for Enso
 - 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链地图：上游为少数无名第三方设备供应商（Enso 及外围硬件）和非独家 IP/软件授权方；公司产品为 AI 驱动的 MSK 订阅平台（含 Enso 电神经刺激可穿戴设备）；下游付款方为 HCSC、Elevance（Anthem）、Aetna 等大型健康险公司及其他合作伙伴，终端使用者为会员。财务结果均与论点一致：2025 全年营收同比增长 51% 至 5.879 亿美元，2026 年前三季度营收继续同比增长 51%，新增会员和保留会员双双增长，合作伙伴数量维持"逾 60 家"，均直接体现 AI MSK 平台被持续采纳所带来的收入与客户增长。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。供应链图谱：公司上游依赖少数未点名的第三方制造商提供Enso设备及第三方IP许可方；自身产品为AI驱动的MSK订阅平台（含Enso/Perifit可穿戴设备）；下游通过约60家合作伙伴（健康险公司、PBM、TPA）触达雇主和会员，其中HCSC、Elevance、Aetna三家健康险公司各占收入逾10%。财务结果方面，2025全年及2026年前三季度收入均同比增长约51%，会员数量持续增加，与AI平台采用驱动营收增长的论点一致；合作伙伴数量从2024年底至2026年三季度末仅从"约60家"微升至"超过60家"，对"合作伙伴增长"这一子命题不构成支持，标记为不一致。
 
-- 支持 [ev_3507972cf0a3c802](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Revenue $ 587,860 $ 390,404 $ 197,456 51 %
 - 支持 [ev_be702755ae8dbc0c](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Revenue for the year ended December 31, 2025 increased by $197.5 million, or 51%, compared to the year ended December 31, 2024. The increase was primarily due to revenue growth from existing clients.
-- 支持 [ev_0ba36380a4f12415](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Revenue $ 234,970 $ 154,211 $ 80,759 52 %
-- 支持 [ev_fc27f013b75bb90b](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Revenue $ 630,094 $ 417,134 $ 212,960 51 %
+- 支持 [ev_3507972cf0a3c802](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Revenue $ 587,860 $ 390,404 $ 197,456 51 %
+- 支持 [ev_6430c5aed03c364c](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Revenue for the three months ended September 30, 2026 increased by $80.8 million, or 52%, compared to the three months ended September 30, 2025.
+- 支持 [ev_daacf13db22eacb2](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Revenue for the nine months ended September 30, 2026 increased by $213.0 million, or 51%, compared to the nine months ended September 30, 2025.
 - 支持 [ev_9acf6a3257a0a97a](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): The increase within existing clients was the result of retaining members within, and adding more members to, our existing member base.
-- 支持 [ev_1d94da20edba2633](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Add: billings during the period 277,678 178,768 788,413 499,197
-- 支持 [ev_dffc05a8706dcaef](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): As of December 31, 2025 and 2024, we had approximately 60 partners.
-- 支持 [ev_cb53089fc31a6978](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): As of September 30, 2026, we had over 60 partners.
+- 反证 [ev_dffc05a8706dcaef](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): As of December 31, 2025 and 2024, we had approximately 60 partners.
+- 反证 [ev_cb53089fc31a6978](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): As of September 30, 2026, we had over 60 partners.
 
 ### counter_thesis: pass
 
@@ -2944,45 +2947,49 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至2026年11月9日（10-Q签署日），CEO Daniel Perez与CFO James Budge均在任并亲签文件，无继任空缺；通道内无任何政府、监管或董事会未决调查披露。其他治理事项包括双重股权结构赋予创始人重大影响力、SOX 404评估豁免、审计委员会独立性过渡安排，以及已全额偿清的高管关联贷款和CEO家属相关法律服务安排。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至 2026 年 11 月 9 日（10-Q 签署日），CEO Daniel Perez 与 CFO James Budge 均亲签季报，领导层连续在任；通道内无任何政府、监管或董事会未决调查披露，亦无继任空缺或未定接班人情形。其他治理事项包括：双重股权结构（创始人持 Class B）、执行董事长不具独立性、审计委员会独立性过渡安排（依赖 2026-05-21 截止的 12 个月豁免期）、已全额偿清的高管关联贷款，以及 CEO 兄弟与公司法律顾问之间的关联服务关系。
 
-- 支持 [ev_5902c71fe9df06d2](https://www.sec.gov/Archives/edgar/data/1673743/000162828026025602/hnge-20260416.htm) (primary-document): Daniel Perez 40 Chief Executive Officer, Co-Founder, and Director James Budge 59 Chief Financial Officer
 - 支持 [ev_d30094a0995d96e8](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Daniel Perez Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ James Budge James Budge Chief Financial Officer (Principal Financial and Accounting Officer)
+- 支持 [ev_bda769c93ce3d94c](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Date: November 9, 2026 By: /s/ Daniel Perez Daniel Perez Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ James Budge James Budge Chief Financial Officer (Principal Financial and Accounting Officer)
 - 支持 [ev_7cf0015414fbe860](https://www.sec.gov/Archives/edgar/data/1673743/000162828026025602/hnge-20260416.htm) (primary-document): Our Board of Directors continues to regularly evaluate its succession planning to ensure that we are well-positioned to continue to execute on our corporate strategy.
+- 支持 [ev_831914f2c4613d3d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026025602/hnge-20260416.htm) (primary-document): Our succession planning covers identification of internal and external candidates, and professional and leadership plans for internal candidates.
 
 ## HTFL · complete
 
-审查记录：`state/serenity-reviews/HTFL-claude-78f2d0ff0e59acdb0992.json`
+审查记录：`state/serenity-reviews/HTFL-claude-4c5d166d631d9c695a6e.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱：上游为AWS云基础设施（有明确协议约束）及匿名第三方技术授权持有方（收取特许权使用费）；公司产品为两款AI分析软件（FFR CT Analysis与Plaque Analysis）；下游使用付款方为医院、门诊、独立影像中心，以及Medicare与UnitedHealthcare、Aetna、Cigna、Anthem、各地蓝十字蓝盾等命名商业保险。各期财务结果均与论点一致：FY2025收入同比+40%、案例量+47%，Q3 2026收入+57%、案例量+89%，9M 2026收入+49%、案例量+78%，斑块分析CPT代码75577于2026年1月1日生效后明确驱动增量案例，整体采用加速趋势印证护城河主张；唯一不一致项为CMS拟议2026 OPPS规则提出削减Medicare APC报销最高15%，对论点中"有利报销"部分构成潜在矛盾，但该规则尚未最终确定。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链地图：上游为协议命名的 AWS（云基础设施）、匿名技术授权方（版权费）以及客户 CT 机送来的 CCTA 影像；产品为 FFR CT Analysis（CPT 75580，覆盖 99% 参保人口）和 Plaque Analysis（CPT 75577，覆盖 75%）；下游付款方包括医院/诊所账户，以及 Medicare MACs、UnitedHealthcare、Aetna、Cigna、Anthem 等商业险方。各期实际结果均与论点一致：FFR-CT 覆盖 99%、Plaque 覆盖 75% 的原文记载与论点中的覆盖率主张逐条吻合；FY2025→9M2026→Q3 2026 收入增幅分别为 40%/49%/57%，病例量增幅分别为 47%/78%/89%，累计超 80 万名患者，均支持"安装基础越大越难替换"的核心主张，无数据与论点相悖。
 
 - 支持 [ev_cdb0fdc63d692596](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Because our agreement with AWS limits AWS’ liability for damages, we may not be able to recover a material portion of our liabilities to our customers and third parties from AWS.
-- 支持 [ev_13200262bf804ca4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Our Heartflow FFR CT Analysis is indicated for patients with stenosis levels between 40% and 90%, and we believe approximately 33% of patients have this level of stenosis.
-- 支持 [ev_871f95f4407d12b4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Our Heartflow Plaque Analysis is indicated for patients with stenosis levels between 1% and 69%, and we believe approximately 60% of patients have this level of stenosis.
-- 支持 [ev_a3219d6661295ea0](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): UnitedHealthcare, Aetna, Cigna, Anthem, and regional Blue Cross Blue Shield plans
+- 支持 [ev_fb7853f32080fe81](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Our Heartflow FFR CT Analysis is reimbursed under a Category I CPT code, 75580, effective as of January 1, 2024, and third-party payors have established coverage policies for Heartflow FFR CT Analysis that apply to approximately 99% of covered lives in the United States.
+- 支持 [ev_c5e1a3a2271b4e39](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): A new Category I CPT code, 75577, was also recently established to describe our Heartflow Plaque Analysis, which took effect in January 2026.
+- 支持 [ev_e253abd9cf5d16a5](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): our Heartflow FFR CT Analysis and Heartflow Plaque Analysis technologies face reimbursement uncertainty from commercial payors, such as UnitedHealthcare, Aetna, Cigna, Anthem, and regional Blue Cross Blue Shield plans
+- 支持 [ev_7a64bf56f6e68e80](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Our Heartflow Plaque Analysis is covered by Medicare, with five of the seven MACs issuing final LCDs that determined this analysis is medically necessary
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据方面：公司持有约617项专利（company_controls），但同时依赖第三方独家许可的7项美国专利和8项外国专利（company_depends），并依赖开源软件模块及第三方支付方报销（均为company_depends）；医疗提供者改变诊疗习惯存在较高转换成本（company_controls）。多环节控制方面：公司自主开展AI模型开发（model_software）、平台研发设计（design）、自有生产团队服务交付（service）和销售（sales），但云托管依赖第三方，开源软件模块来自外部授权方。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。壁垒方面：公司持有约617件已授权专利并正在对Cleerly和Elucid提起诉讼，构成专利壁垒；但原文无市场份额或替代集中度的量化证据，且公司自身依赖第三方专利许可、开源软件模块和第三方付款方报销，属于上游依赖方向的风险。节点方面：公司自行开展AI算法与软件研发（model_software）、产品设计（design）、生产交付（service）和销售（sales）；数据托管依赖第三方云服务商，部分软件模块依赖开源许可方。
 
 - 支持 [ev_cb2706b4e8aaaf13](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): our owned and licensed patent portfolio includes approximately 617 issued patents and 93 pending patent applications globally
-- 支持 [ev_dd43a0c7b44c38cb](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): if healthcare providers are unwilling to change their standard practice regarding the evaluation of CAD, our business, financial condition, results of operations and prospects will be adversely affected
-- 反证 [ev_2ad64bf8761e11bb](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Heartflow asserts that Cleerly’s Ischemia, Plaque Analysis, and Compare products infringe six of Heartflow’s patents with priority dates from 2012 to 2018
-- 反证 [ev_9d434cea2d0c50ac](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Elucid’s Plaque-IQ and FFR-IQ products infringe four of its patents with priority dates from 2013 to 2016
-- 反证 [ev_63b46aa1678a12df](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): We own all of our issued patents except for 7 issued U.S. patents and 8 issued foreign patents, for which we have exclusive licenses.
+- 支持 [ev_6bbae37e673febc8](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): those relating to our Heartflow FFR CT Analysis, including claims directed to segmentation, determining blood flow characteristics using AI and/or fluid dynamics, and visualization generation
+- 支持 [ev_2ad64bf8761e11bb](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Heartflow asserts that Cleerly’s Ischemia, Plaque Analysis, and Compare products infringe six of Heartflow’s patents with priority dates from 2012 to 2018
+- 反证 [ev_08a36acd9e5e5fcc](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): we filed a patent infringement lawsuit against Cleerly, Inc. in the United States District Court for the Eastern District of Texas. The complaint seeks permanent injunctive relief and damages arising from Cleerly’s unauthorized and continued use of Heartflow’s patented technology.
+- 反证 [ev_26b231b650ceae7d](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): we filed a patent infringement lawsuit against Elucid Bioimaging Inc. in the United States District Court for the District of Massachusetts. The complaint seeks permanent injunctive relief and damages arising from Elucid’s unauthorized and continued use of Heartflow’s patented technology and for misappropriation of Heartflow’s trade secrets.
+- 反证 [ev_f898646a63b3c963](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): We license from third parties certain patent rights and proprietary know-how that we believe to be useful to our business.
 - 反证 [ev_8a63466d519ac85a](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): The Heartflow Platform also implements software modules licensed to us by third-party authors under “open source” licenses.
 - 反证 [ev_e02f058286a8150c](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): if third-party payors, including government payors, do not cover and provide adequate reimbursement for the Heartflow Platform, or if existing payment amounts are reduced or coding policies change, adoption of the Heartflow Platform by healthcare providers may be negatively impacted
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。通道中存在充分的采用证据：截至2025年底美国已部署超过1,465个账户，2025年全年美国患者量达19.5万，季度收入案例从Q1 2025的40,336增长至Q3 2026的98,155，9个月美国营收1.782亿美元。未发现合作伙伴公告。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露明确的采用数据：截至2025年底美国已部署超过1,465个账户，2025年美国平台处理患者195,000例，季度收入案例从2023年Q1的19,537例增长至2026年Q3的98,155例，2026年前三季度美国收入1.782亿美元。无合作伙伴公告。客户集中、合同可终止、均价下行及AWS终止条款构成其他客户相关风险。
 
-- 支持 [ev_11226d8377e4ea71](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): we have successfully deployed our Heartflow Platform in more than 1,465 accounts in the United States
+- 支持 [ev_1f51112d73dfab07](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): deployed our Heartflow Platform in more than 1,465 accounts in the United States
 - 支持 [ev_bf0dc09c23568b35](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): 195,000 patients on our Heartflow Platform in the U.S. in 2025 alone
-- 支持 [ev_81ef30cff1a59fc2](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): 40,336 48,423 51,805 57,776 67,443 84,491 98,155
+- 支持 [ev_51cd8a92c4198c78](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Revenue cases 19,537 21,769 23,195 24,897 28,803 33,039 34,970 37,805 40,336 48,423 51,805 57,776
+- 支持 [ev_e0733aef04b657c8](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): 57,776 67,443 84,491 98,155
 - 支持 [ev_fdc6cd55a93f87fc](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): United States $ 68,908 $ 42,946 $ 178,189 $ 117,230
 
 ### pure_play: pass
@@ -2993,26 +3000,28 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、design、sales）不足两个或互不相连。卡脖子证据方面：公司持有约617项专利（company_controls），但同时依赖第三方独家许可的7项美国专利和8项外国专利（company_depends），并依赖开源软件模块及第三方支付方报销（均为company_depends）；医疗提供者改变诊疗习惯存在较高转换成本（company_controls）。多环节控制方面：公司自主开展AI模型开发（model_software）、平台研发设计（design）、自有生产团队服务交付（service）和销售（sales），但云托管依赖第三方，开源软件模块来自外部授权方。
+按 Serenity 规则：自己控制的环节（model_software、service）不足两个或互不相连。壁垒方面：公司持有约617件已授权专利并正在对Cleerly和Elucid提起诉讼，构成专利壁垒；但原文无市场份额或替代集中度的量化证据，且公司自身依赖第三方专利许可、开源软件模块和第三方付款方报销，属于上游依赖方向的风险。节点方面：公司自行开展AI算法与软件研发（model_software）、产品设计（design）、生产交付（service）和销售（sales）；数据托管依赖第三方云服务商，部分软件模块依赖开源许可方。
 
-- 支持 [ev_0fee9b0437ca1db1](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): machine learning methods for generation of the 3D models used for our FFR CT Analysis and Plaque Analysis products
-- 支持 [ev_e4bbc48d76260d59](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Our research and development team is comprised of PhD research scientists with expertise in AI-based algorithms and medical imaging, alongside software engineers skilled in cloud architecture, AI algorithms, machine and deep learning and 3D visualization
-- 支持 [ev_85ddb7f48acd8c06](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Selling, general and administrative expenses increased $36.5 million, or 38%, to $132.7 million during the nine months ended September 30, 2026
-- 缺口：按 Serenity 规则：自己控制的环节（model_software、design、sales）不足两个或互不相连
+- 支持 [ev_dcc871491408366a](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Our research and development team is comprised of PhD research scientists with expertise in AI-based algorithms and medical imaging, alongside software engineers skilled in cloud architecture, AI algorithms, machine and deep learning and 3D visualization, as well as product managers and designers who ensure optimal customer experience and design.
+- 支持 [ev_e74ece4da2e2a3df](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): we expect modulations in our gross margin as we hire and train additional personnel in our production team to support our increasing patient case volume.
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、service）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图谱：上游为AWS云基础设施（有明确协议约束）及匿名第三方技术授权持有方（收取特许权使用费）；公司产品为两款AI分析软件（FFR CT Analysis与Plaque Analysis）；下游使用付款方为医院、门诊、独立影像中心，以及Medicare与UnitedHealthcare、Aetna、Cigna、Anthem、各地蓝十字蓝盾等命名商业保险。各期财务结果均与论点一致：FY2025收入同比+40%、案例量+47%，Q3 2026收入+57%、案例量+89%，9M 2026收入+49%、案例量+78%，斑块分析CPT代码75577于2026年1月1日生效后明确驱动增量案例，整体采用加速趋势印证护城河主张；唯一不一致项为CMS拟议2026 OPPS规则提出削减Medicare APC报销最高15%，对论点中"有利报销"部分构成潜在矛盾，但该规则尚未最终确定。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链地图：上游为协议命名的 AWS（云基础设施）、匿名技术授权方（版权费）以及客户 CT 机送来的 CCTA 影像；产品为 FFR CT Analysis（CPT 75580，覆盖 99% 参保人口）和 Plaque Analysis（CPT 75577，覆盖 75%）；下游付款方包括医院/诊所账户，以及 Medicare MACs、UnitedHealthcare、Aetna、Cigna、Anthem 等商业险方。各期实际结果均与论点一致：FFR-CT 覆盖 99%、Plaque 覆盖 75% 的原文记载与论点中的覆盖率主张逐条吻合；FY2025→9M2026→Q3 2026 收入增幅分别为 40%/49%/57%，病例量增幅分别为 47%/78%/89%，累计超 80 万名患者，均支持"安装基础越大越难替换"的核心主张，无数据与论点相悖。
 
+- 支持 [ev_63b91a2b5439b19c](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): third-party payors have established coverage policies for Heartflow FFR CT Analysis that apply to approximately 99% of covered lives in the United States.
+- 支持 [ev_4f2739fed1a4c118](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): As of January 2026, coverage for Heartflow Plaque Analysis represents approximately 75% of covered lives in the United States.
 - 支持 [ev_2b777a4ae1dd07fa](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Revenue increased $50.2 million, or 40%, to $176.0 million during the year ended December 31, 2025, compared to $125.8 million during the year ended December 31, 2024.
-- 支持 [ev_5d0f0f8c7d2c3edb](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): The increase in revenue was primarily attributable to a 47% increase in revenue case volume, partially offset by a reduction in average sales price due to a higher percentage of revenue cases generated from clinic and office-based accounts and an increase in utilization and volume rebates.
-- 支持 [ev_956e776683866565](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Gross margin for the year ended December 31, 2025 increased to 77% as compared to 75% for the year ended December 31, 2024.
-- 支持 [ev_fe87e650d222b610](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Revenue increased $26.6 million, or 57%, to $72.9 million during the three months ended September 30, 2026, compared to $46.3 million during the three months ended September 30, 2025.
-- 支持 [ev_f51bb96612354d9a](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): The increase in revenue was primarily attributable to a 89% increase in revenue case volume, partially offset by a reduction in average sales price due to a higher percentage of revenue cases generated from clinic and office-based accounts and an increase in volume rebates.
-- 支持 [ev_b70b1178e9c48fd0](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Revenue case volume for the three months ended September 30, 2026, benefited from the continued commercialization and account adoption of Heartflow Plaque Analysis. This growth was driven in part by expanded reimbursement coverage under CPT code 75577, which became effective on January 1, 2026 .
-- 支持 [ev_615eae36d88db6c1](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Gross margin for the three months ended September 30, 2026 increased to 84% as compared to 77% for the three months ended September 30, 2025.
+- 支持 [ev_b12b3a19d879274d](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): The increase in revenue was primarily attributable to a 47% increase in revenue case volume, partially offset by a reduction in average sales price
+- 支持 [ev_1609d9c806e70bd6](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): our Heartflow Platform has been used to assess CAD in more than 800,000 patients, including 219,000 in 2025 alone
 - 支持 [ev_2b6acbe25f6ed692](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Revenue increased $62.6 million, or 49%, to $189.5 million during the nine months ended September 30, 2026, compared to $126.9 million during the nine months ended September 30, 2025.
-- 支持 [ev_6a76adf8fae1ee81](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): The increase in revenue was primarily attributable to a 78% increase in revenue case volume, partially offset by a reduction in average sales price due to a higher percentage of revenue cases generated from clinic and office-based accounts and an increase in volume rebates.
+- 支持 [ev_e2db04a7715ecf41](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): The increase in revenue was primarily attributable to a 78% increase in revenue case volume
+- 支持 [ev_fe87e650d222b610](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Revenue increased $26.6 million, or 57%, to $72.9 million during the three months ended September 30, 2026, compared to $46.3 million during the three months ended September 30, 2025.
+- 支持 [ev_99939059bdda4d69](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): The increase in revenue was primarily attributable to a 89% increase in revenue case volume
+- 支持 [ev_24b96312e3e3da6c](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Revenue case volume for the three months ended September 30, 2026, benefited from the continued commercialization and account adoption of Heartflow Plaque Analysis. This growth was driven in part by expanded reimbursement coverage under CPT code 75577, which became effective on January 1, 2026
+- 支持 [ev_956e776683866565](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) (primary-document): Gross margin for the year ended December 31, 2025 increased to 77% as compared to 75% for the year ended December 31, 2024.
+- 支持 [ev_615eae36d88db6c1](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): Gross margin for the three months ended September 30, 2026 increased to 84% as compared to 77% for the three months ended September 30, 2025.
 
 ### counter_thesis: pass
 
@@ -3039,14 +3048,14 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。通道文件确认：Farquhar（CEO）与Verghese（CFO）于2026年11月仍以各自职务提交Form 4，代理声明确认Weldon任董事会主席（任期至2028年）；所有文件均未披露任何政府、监管机构或董事会层面的公开调查，亦无职位空缺或未命名继任者的高管变动；主要治理风险为薪酬委员会成员Lightcap与Tansey控制公司主要股东实体，且含CFO在内的多名董事/高管参与了IPO前关联方融资。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。通道文件（10-Q签名页，2026-11-12）及Form 4均确认Farquhar以CEO身份、Verghese以CFO身份在任；Weldon任董事会主席，任期至2028年；未发现任何公开调查或职位空缺/继任未定的披露。主要治理风险为薪酬委员会成员Lightcap与Tansey分别控制公司主要股东实体，且含CFO在内的多名高管/董事参与了IPO前关联方融资。
 
-- 支持 [ev_0f2a3aece7a9c478](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000168/xslF345X06/form4.xml) (primary-document): Relationship of Reporting Person(s) to Issuer (Check all applicable) X Director 10% Owner X Officer (give title below) Other (specify below) Chief Executive Officer
-- 支持 [ev_65ddc8fb3a55e593](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000166/xslF345X06/form4.xml) (primary-document): Relationship of Reporting Person(s) to Issuer (Check all applicable) Director 10% Owner X Officer (give title below) Other (specify below) Chief Financial Officer
-- 支持 [ev_87b994d2fe944e2c](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): John C.M. Farquhar 54 President, Chief Executive Officer & Director Vikram Verghese 42 Chief Financial Officer Campbell D.K. Rogers, M.D. 64 Chief Medical Officer
-- 支持 [ev_fe60fe626eea4aa4](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): The Board believes that the current Board leadership structure, with Mr. Weldon serving as our Chair and Mr. Farquhar serving as our Chief Executive Officer, provides effective independent oversight of management.
-- 支持 [ev_9e1fc550f01bcf15](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class III directors consist of William C. Weldon and Wayne J. Riley, M.D., whose terms expire at the 2028 annual meeting of stockholders.
-- 支持 [ev_1e8a37612e5a3b2a](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000168/xslF345X06/form4.xml) (primary-document): The option vests and becomes exercisable in monthly installments until July 1, 2027, subject to continued service through the applicable vesting date. /s/ Nga Van, by power of attorney 11/10/2026
+- 支持 [ev_8414a1aa13cf63aa](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): By: /s/ John C.M. Farquhar John C.M. Farquhar President and Chief Executive Officer (Principal Executive Officer) Date: November 12, 2026 By: /s/ Vikram Verghese Vikram Verghese Chief Financial Officer (Principal Financial Officer)
+- 支持 [ev_0f2a3aece7a9c478](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000168/xslF345X06/form4.xml) (primary-document): Officer (give title below) Other (specify below) Chief Executive Officer
+- 支持 [ev_65ddc8fb3a55e593](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000166/xslF345X06/form4.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
+- 支持 [ev_ad9ad13f15139569](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): with Mr. Weldon serving as our Chair and Mr. Farquhar serving as our Chief Executive Officer, provides effective independent oversight of management
+- 支持 [ev_86966a66402453f5](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class III directors consist of William C. Weldon and Wayne J. Riley, M.D., whose terms expire at the 2028 annual meeting of stockholders
+- 支持 [ev_97ed63f06188c9b7](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class I directors consist of John C.M. Farquhar and Julie A. Cullivan, whose terms expire at the Annual Meeting
 
 ## HURA · complete
 
@@ -4217,111 +4226,105 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-e61eb60a0e5d84134cd2.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-a863faa5865b6f1ccf53.json`
 
-### supply_chain_map: partial
+### supply_chain_map: unknown
 
-证据列出了部分下游客户（超大规模云商）和部分上游制造合作伙伴（Amkor、IBIDEN等），但缺乏从原材料→晶圆→封装→系统的完整链条描述，仅有产品与客户层面的关系，无基板、晶圆代工节点的具体份额或数量数据。
+上游供应商（TSMC、Amkor封装、Lumentum光学、Micron存储）到NVIDIA GPU/CPU/DPU平台，再到下游具名客户（Google Cloud、Microsoft Azure、Meta、CoreWeave）的完整链条均有原始新闻稿直接披露，节点关系清晰。
 
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
+- 支持 [ev_f068b79d8c0ba1b6](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers) (primary-feed): NVIDIA and supply chain partners including Amkor, Corning Incorporated, Lumentum, Micron, Texas Instruments, TSMC and Wistron are opening new factories
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
-- 缺口：晶圆代工节点（TSMC等）的具体依赖比例
-- 缺口：封装/基板供应商的集中度数据
-- 缺口：上游原材料（HBM、CoWoS等）的供应约束证据
-- 证伪条件：若出现具名供应商拒绝或无法供应的证据，则上游节点成瓶颈
-- 证伪条件：若有文件证明制造合作伙伴产能不足影响出货
+- 缺口：各上游节点的全球集中度/市场份额数据
+- 缺口：TSMC晶圆代工在NVIDIA总成本中的占比披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若出现NVIDIA因上游供应商产能不足而无法履行客户订单的具体披露，则链条完整性受损
 
 ### chokepoint_evidence: unknown
 
-CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗示性能护城河，但证据中无GPU市场份额数据，也无替代路径（AMD MI系列、自研XPU）的替代周期量化，仅凭AI相关性不足以判断卡脖子。
+CUDA平台拥有超过1100万开发者，构成实质性的软件生态替换壁垒，MLPerf全项第一也印证性能护城河。但这属于软件生态护城河而非Serenity框架所强调的物理供应集中度（稀缺材料或唯一西方上市供应商），证据不支持卡脖子节点的完整认定。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
-- 缺口：NVIDIA在AI训练/推理GPU市场的具体份额数字
-- 缺口：客户从NVIDIA迁移至替代芯片所需时间的量化数据
-- 缺口：CUDA替代方案（ROCm、OpenXLA等）采用率数据
+- 缺口：NVIDIA在GPU市场的全球份额量化数据
+- 缺口：AMD/Google TPU等替代路径的切换成本或时间线披露
+- 缺口：CUDA替代方案渗透率数据
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有具名超大规模客户披露大量迁移至自研XPU并减少NVIDIA采购
-- 证伪条件：若AMD MI系列在MLPerf追平且有具名设计胜出
+- 证伪条件：若超大规模云厂商披露自研芯片已替代NVIDIA GPU的具体份额数据，则chokepoint论点弱化
 
 ### customer_dependency: unknown
 
-多家具名超大规模客户（Google Cloud、Microsoft Azure、Oracle、CoreWeave、Meta、OpenAI、Anthropic等）的披露使用已确认，不仅是合作公告，而是实际部署在运行中的产品。
+多个具名超大规模云厂商（Google Cloud、Microsoft Azure、Oracle Cloud、Meta、CoreWeave、Anthropic）的部署或扩容均有原始新闻稿直接披露，网络安全与企业软件领域亦有具名客户群，客户依赖有充分一次性证据支持。
 
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Meta planning expanded deployment of Vera Rubin, Vera CPUs, NVIDIA Spectrum-X™ networking and NVIDIA BlueField ® -4 to scale training, inference and agents
+- 支持 [ev_d9457de5c0684cbc](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) (primary-feed): CrowdStrike, Databricks, EY, IBM, Nous Research, Palantir, Perplexity, Rockwell Automation, ServiceNow and Skild AI to advance agent safety across every domain
+- 缺口：单一客户营收集中度（前五大客户占比）的量化披露
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有具名客户正式公告削减NVIDIA订单并转向自研或竞品
+- 证伪条件：若某超大规模云厂商披露减少或取消NVIDIA订单的具体事实，则客户依赖转为风险
 
-### pure_play: pass
+### pure_play: unknown
 
-数据中心收入107.6B美元占季度总收入115.8B美元的约93%，AI加速计算是绝对主业，边缘/游戏/机器人等其他业务规模远小于数据中心，主题收入集中度极高。
+数据中心业务季度营收1076亿美元，占总营收1158亿美元约93%，AI加速计算主题收入集中度极高，分部数据来自经审计的原始财报。Edge Computing（82亿美元）为次要分部，不影响纯粹性判断。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
-- 支持 [ev_0e4cebc94bc28d3a](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): omputing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago
-- 证伪条件：若非AI业务收入占比大幅上升并稀释数据中心主题敞口
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若非AI分部营收大幅增长并超过总营收30%以上，则纯粹性下降
 
-### multi_node_control: partial
+### multi_node_control: unknown
 
-证据显示NVIDIA拥有GPU（Blackwell/Vera Rubin）、CPU（Grace/Vera）、网络（Spectrum-X/InfiniBand/BlueField）、软件（CUDA）等多产品线，覆盖计算堆栈多个层级；但制造节点（封装、晶圆）均由外部合作伙伴承担，非自有控制，rubric要求的是连接供应链节点的控制权而非仅多个产品的设计权。
+NVIDIA在同一AI基础设施供应链中同时控制GPU（Rubin）、CPU（Vera）、DPU（BlueField-4）、超级网卡（ConnectX-9）、以太网交换（Spectrum-X）、软件平台（CUDA/CUDA-X）六个相互连接的节点，单一系统内垂直整合多节点有原始证据支撑。
 
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revealed that leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Introduced DSX POD , a reference design for complete Vera Rubin AI factories built by partners inside modular containers, integrated and validated before delivery to accelerate infrastructure deployment
-- 反证 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
-- 缺口：NVIDIA自有或长期锁定的制造/封装产能证据
-- 缺口：证明NVIDIA控制两个以上相连供应链节点（而非仅产品设计层）的文件
-- 证伪条件：若制造合作伙伴均为独立第三方且无排他协议，则上游节点控制不成立
+- 支持 [ev_e02d05157976f006](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) (primary-feed): featuring NVIDIA Vera CPUs, NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs, NVIDIA ConnectX™-9 SuperNICs and NVIDIA BlueField ® -4 DPUs
+- 缺口：各节点内部市场份额数据以量化控制强度
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若某关键节点（如CPU或网络）被竞争对手显著替代并有具名份额数据，则多节点控制论点弱化
 
-### earnings_validation: pass
+### earnings_validation: unknown
 
-有具体日期的实际财务结果：Q3 FY27（截至2026年10月25日）收入115.8B美元同比增103%，净利润65.3B美元；Q2 FY27收入96.2B美元；九个月累计收入293.7B美元。均为已报告数字，非预期或指引。
+FY2027 Q3（截至2026年10月25日）经审计财报显示营收1158亿美元（同比+103%），净利润653亿美元，毛利率74.8%，数据中心营收1076亿美元（同比+110%），财务数据充分验证AI计算需求主题。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811 Cost of revenue 29,168 15,157 73,705 45,441 Gross profit 86,676 41,849 219,976 102,370
-- 支持 [ev_cb065d593daad7ba](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json) (sec-companyfacts): us-gaap:Revenues: 96221.0 USD_m; period 2026-04-27 to 2026-07-26; filed 2026-08-26; form 10-Q
-- 证伪条件：若下季度出货延迟或毛利率大幅低于指引71-72%区间
+- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Net income $ 65,287 $ 31,910 $ 183,297 $ 77,107
+- 缺口：自由现金流转换率的完整披露（资本支出细分）
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若下季度财报显示数据中心营收环比下滑且公司下调指引，则论点受损
 
-### counter_thesis: partial
+### counter_thesis: unknown
 
-证据中明确揭示了两项反题路径：（1）中国市场地缘政治风险——Q4指引已排除中国数据中心收入；（2）国家安全/出口管制合规压力——独立调查、政府调查持续进行、合规程序全面扩张。但需求侧（大客户转向自研XPU）、替代路径（AMD/定制芯片）、估值压力等反题均未在证据中覆盖。
+地缘政治风险（中国数据中心计算收入被完全排除出指引）和出口管制监管风险（新设国家安全与出口管制委员会）均有原始证据记录。但竞争替代路径（AMD GPU、Google TPU、AWS Trainium等自研芯片）以及估值压力在现有证据中均未涉及，压力测试不完整。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook
-- 支持 [ev_66804306494d1737](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs) (primary-feed): NVIDIA will require Fleet Intelligence, a secure tool that enables customers to verify the identity and location of their products for BIS audits, for non-US Neocloud providers
-- 反证 [ev_d40b190fb83bacbb](https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors) (primary-document): The NVIDIA Board is initiating an independent investigation in light of recent reporting that founder and CEO Jensen Huang has been the target of a foreign intelligence effort
-- 缺口：AMD MI系列或Google TPU等具名替代产品的市场份额或设计胜出数据
-- 缺口：估值倍数与历史或同业的比较分析
-- 缺口：主要客户自研XPU对NVIDIA订单的具体冲击证据
-- 缺口：台积电/HBM供应约束对产量的量化影响
-- 证伪条件：若具名超大规模客户正式削减NVIDIA采购并公布自研XPU量产计划
-- 证伪条件：若出口管制新规导致特定市场收入实质下滑并有财务数字支撑
+- 支持 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
+- 缺口：竞争对手（AMD、Google TPU、AWS Trainium）夺取份额的量化证据
+- 缺口：估值倍数与历史或同业的对比分析
+- 缺口：供应链（TSMC集中度）中断情景分析
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若超大规模云厂商披露将NVIDIA GPU订单转移至自研芯片的具体比例，则竞争替代风险成立
 
 ### management_governance: unknown
 
-继任危机已基本解除（Jensen于11月23日全票恢复职务），但由独立董事委员会主导的独立调查明确宣布将进行至结论，政府调查亦持续进行，合规官职位尚在招聘中。按rubric规则，存在未结调查必须维持partial而非pass。
+Jensen Huang已于11月23日恢复职务，继任危机解除。但董事会明确声明独立调查将进行至结论，且公司正配合政府持续调查，属于尚未结案的调查事项。依据评级规则，未决调查不得评为pass。
 
 - 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang
 - 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
-- 缺口：独立调查的具体范围、时间表和预期结论
-- 缺口：政府调查（BIS等）的具体指控内容或调查结果
-- 缺口：首席合规官招聘完成的时间节点
+- 缺口：独立调查的预计完成时间线
+- 缺口：Chief Compliance Officer（新设职位）的任命进展
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若独立调查或政府调查结论披露实质违规事项，则治理风险升级
-- 证伪条件：若Jensen再次被迫离职或关键高管大规模离职
+- 证伪条件：若独立调查结论披露Jensen Huang存在实质性合规违规，则治理评级降为fail
 
 ## OABI · complete
 
-审查记录：`state/serenity-reviews/OABI-claude-4abb52820aa5cc17dbf5.json`
+审查记录：`state/serenity-reviews/OABI-claude-0d07e7d23bcf32a2e8b9.json`
 
 ### supply_chain_map: partial
 
-按 Serenity 规则：缺少上游的具体关系证据。供应链地图：上游依赖无名合同制造商、CRO及第三方IP许可方提供xPloration仪器零件与研究服务，核心产品为OmniAb抗体发现平台（含xPloration仪器）及许可研究服务，具名下游方包括通过Icagen子公司历史许可的罗氏、资产收购方Angelini Pharma，以及2026年8月新增的匿名药企（$1250万合作协议）。财务结果方面，FY2025总收入同比下滑29%（$18,666K）与论点相悖；但2026年前九个月总收入同比大幅增长209%（$31,835K）、xPloration收入增165%、服务收入增48%，加之新增大额合作协议，均与AI平台采用带动收入及合作伙伴增长的论点一致。
+按 Serenity 规则：缺少下游的具体关系证据。供应链图：上游为合同制造商（xPloration 仪器及耗材）和未命名第三方 IP 授权方（历史上含 Roche/Icagen 协议），公司核心产品为 AI 驱动的 xPloration® 高通量单 B 细胞筛选平台，下游为制药/生物技术公司及学术机构合作伙伴，通过许可费、服务费、里程碑及产品净销售额特许权使用费付费。对照论点：2025 全年总收入同比下降 29%（$18.7M vs $26.4M），与论点矛盾；但 2026 年前九个月总收入同比大增 209%（$31.8M vs $10.3M），xPloration 收入增长 165%（Q3 单季 +850%），且 2026 年 8 月新签含 1250 万美元预付款的研究合作协议，均与"AI 平台推动收入与合作伙伴增长"的论点一致。
 
-- 支持 [ev_6621c18d6e7fb137](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): In May 2025, we launched the xPloration Partner Access Program, under which our partners can purchase xPloration instruments.
-- 支持 [ev_f7ffd979b4e55dff](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): The Company’s revenue is typically derived from license agreements with its partners and consists of: (i) upfront or annual payments for technology access (license revenue), (ii) payments for the performance of research services (service revenue), (iii) downstream payments in the form of preclinical, intellectual property, clinical, regulatory, and commercial milestones (milestone revenue) and (iv) royalties on net sales from partners’ product sales (royalty revenue).
-- 支持 [ev_098552fc86b78558](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Approved products represents an OmniAb-derived antibody for which our partner has received marketing approval.
 - 支持 [ev_e1adf8209f33f308](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): the license agreement, dated December 4, 2018, as amended on June 30, 2021, October 21, 2022, and December 22, 2023, by and between F. Hoffmann-La Roche Ltd (“Roche”) and the Company’s subsidiary Icagen
-- 支持 [ev_73a7959dda4e7002](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): the Company entered into an Asset Purchase and Assignment Agreement (the “Asset Purchase Agreement”) with Angelini Pharma S.p.A. (“Angelini”).
-- 缺口：按 Serenity 规则：缺少上游的具体关系证据
+- 支持 [ev_fb54a2f742b6997a](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): xPloration®, the Company's AI-powered, high-throughput single B-cell screening platform. At the heart of the OmniAb
+- 支持 [ev_099972a8f41f22dd](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): The Company’s technology platform creates and screens diverse antibody repertoires and is designed to quickly identify optimal antibodies and other target-binding proteins for its partners’ drug development efforts.
+- 缺口：按 Serenity 规则：缺少下游的具体关系证据
 
 ### chokepoint_evidence: partial
 
@@ -4337,10 +4340,11 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。通道文件显示有实质性客户采用证据：截至2026年9月30日有111个活跃合作伙伴、433个活跃项目、34个临床项目及3个已获批产品；2025年度有多家合作伙伴贡献10%以上营收；2026年8月新签一份含1250万美元预付款的研究合作协议。同时存在客户集中风险（三家合作伙伴占应收账款83%）及合同无惩罚终止条款风险。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了可量化的客户采用证据：截至2026年9月30日有111个活跃合作方、433个活跃项目、34个临床项目及3个获批产品；2025年收入前三大合作方（Partner A 15%、B 12%、C 10%）均有付费记录；2026年8月新签协议含1250万美元不可退还首付款。同时存在客户集中风险（前三方占应收款83%）及合同可无故终止条款。
 
-- 支持 [ev_9661aa7231877b07](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Active Partners Active Programs Active Clinical Programs and Approved Products Approved Products December 31, 2025 107 407 32 3 Additions 8 38 4 — Terminations (4) (12) (2) — September 30, 2026 111 433 34 3
-- 支持 [ev_3b86452341fe8eb4](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Revenue from significant partners, which is defined as 10% or more of total revenue, was as follows: Year Ended December 31, 2025 2024 Partner A 15 % 12 % Partner B 12 % (1) Partner C 10 % (1) Partner D (1) 19 % Partner E (1) 16 % Partner F (1) 13 %
+- 支持 [ev_88a084564826c163](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Active partners represents the number of partners that have rights to an active program or have executed a license agreement in advance of initiating an active program.
+- 支持 [ev_8aff728d6a937320](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): September 30, 2026 111 433 34 3
+- 支持 [ev_8f6b189ecffd56b7](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Year Ended December 31, 2025 2024 Partner A 15 % 12 % Partner B 12 % (1) Partner C 10 % (1) Partner D (1) 19 % Partner E (1) 16 % Partner F (1) 13 %
 - 支持 [ev_8499291548d00f8c](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): In August 2026, the Company entered into a research collaboration and license agreement with a pharmaceutical company that included a nonrefundable $ 12.5 million upfront payment.
 - 支持 [ev_92bd282b445097d1](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Our license agreements with pharmaceutical and biotechnology partners generally include: (i) upfront or, in some instances, annual payments for technology access; (ii) payments for performance of research services; (iii) downstream payments in the form of preclinical, intellectual property, clinical, regulatory, and commercial milestones; and (iv) royalties on net sales of our partners’ products, if any.
 
@@ -4366,16 +4370,18 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。供应链地图：上游依赖无名合同制造商、CRO及第三方IP许可方提供xPloration仪器零件与研究服务，核心产品为OmniAb抗体发现平台（含xPloration仪器）及许可研究服务，具名下游方包括通过Icagen子公司历史许可的罗氏、资产收购方Angelini Pharma，以及2026年8月新增的匿名药企（$1250万合作协议）。财务结果方面，FY2025总收入同比下滑29%（$18,666K）与论点相悖；但2026年前九个月总收入同比大幅增长209%（$31,835K）、xPloration收入增165%、服务收入增48%，加之新增大额合作协议，均与AI平台采用带动收入及合作伙伴增长的论点一致。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。供应链图：上游为合同制造商（xPloration 仪器及耗材）和未命名第三方 IP 授权方（历史上含 Roche/Icagen 协议），公司核心产品为 AI 驱动的 xPloration® 高通量单 B 细胞筛选平台，下游为制药/生物技术公司及学术机构合作伙伴，通过许可费、服务费、里程碑及产品净销售额特许权使用费付费。对照论点：2025 全年总收入同比下降 29%（$18.7M vs $26.4M），与论点矛盾；但 2026 年前九个月总收入同比大增 209%（$31.8M vs $10.3M），xPloration 收入增长 165%（Q3 单季 +850%），且 2026 年 8 月新签含 1250 万美元预付款的研究合作协议，均与"AI 平台推动收入与合作伙伴增长"的论点一致。
 
-- 支持 [ev_3fa5e8164b341f7a](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Total revenue $ 3,993 $ 2,239 $ 1,754 78 %
+- 支持 [ev_bc255892be42b354](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): xPloration revenue 754 — 754 100 %
+- 支持 [ev_6621c18d6e7fb137](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): In May 2025, we launched the xPloration Partner Access Program, under which our partners can purchase xPloration instruments.
+- 支持 [ev_19aa82b76dfc1fc1](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Total revenue 3,993 2,239 31,835 10,290
 - 支持 [ev_ad88e702ceba0550](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): xPloration revenue 703 74 629 850 %
 - 支持 [ev_08642c78d7c34348](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Total revenue $ 31,835 $ 10,290 $ 21,545 209 %
 - 支持 [ev_7d8f0dba30358de2](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): xPloration revenue 1,918 724 1,194 165 %
-- 支持 [ev_2497e77ad27e9369](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Service revenue 7,415 5,027 2,388 48 %
+- 支持 [ev_8afe089d4192a233](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): License and milestone revenue increased primarily due to an $18.3 million increase in milestone revenue, partially offset by a decrease in license revenue.
+- 支持 [ev_dc45b2d4d4940685](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Service revenue 2,835 1,188 1,647 139 %
 - 支持 [ev_8499291548d00f8c](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): In August 2026, the Company entered into a research collaboration and license agreement with a pharmaceutical company that included a nonrefundable $ 12.5 million upfront payment.
 - 反证 [ev_6ced1c97fb193f01](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Total revenue $ 18,666 $ 26,391 $ (7,725) (29) %
-- 反证 [ev_c191626266acb16a](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Service revenue 7,263 11,949 (4,686) (39) %
 
 ### counter_thesis: partial
 
@@ -4398,27 +4404,26 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。代理声明（截至2026年4月23日）及2026年10月30日10-Q签名页确认Matthew W. Foehr担任CEO、Kurt A. Gustafson担任CFO、John Higgins担任董事会主席，三人均在任；通道文件未披露任何未决政府/监管/董事会调查，亦无继任空缺或过渡安排。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。代理声明（截至2026年4月23日）及2026年10月30日10-Q签名页均确认 Matthew W. Foehr 任 CEO、Kurt A. Gustafson 任 CFO、John Higgins 任董事会主席，三人均在任；通道文件未披露任何未决政府/监管/董事会调查，亦无继任空缺或过渡安排。
 
-- 支持 [ev_28e92fe90dfb8ce9](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000027/oabi-20260429.htm) (primary-document): Matthew W. Foehr 53 President, Chief Executive Officer and Director Kurt A. Gustafson 58 Executive Vice President, Finance and Chief Financial Officer
+- 支持 [ev_33581f10b93e8f22](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000027/oabi-20260429.htm) (primary-document): Name Age Position Matthew W. Foehr 53 President, Chief Executive Officer and Director Kurt A. Gustafson 58 Executive Vice President, Finance and Chief Financial Officer
 - 支持 [ev_5242b3e3cd6b8f4d](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Kurt Gustafson Executive Vice President, Finance and Chief Financial Officer (Principal Financial and Accounting Officer)
 - 支持 [ev_67e7b79e94ec9401](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000027/oabi-20260429.htm) (primary-document): Our board of directors is currently led by its chair, Mr. Higgins.
 
 ## ODTX · complete
 
-审查记录：`state/serenity-reviews/ODTX-claude-a005bdad99a1b6cbbef6.json`
+审查记录：`state/serenity-reviews/ODTX-claude-0c044f8f0a3dc5e02252.json`
 
-### supply_chain_map: pass
+### supply_chain_map: partial
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图显示：上游依赖无名第三方CMO供应OD-001药物原料、CRO执行临床试验及实验室试剂供应商，以及通过Rahko收购获得AI技术；下游付费客户为Pfizer、J&J和Terray等大型制药公司。对照"AI平台推动收入/合作伙伴增长"的论点，2025年合作收入（Pfizer MTA $0.5M，J&J $2.5M）与论点一致，但2026年前三季及前九个月合作收入均降至零（两份协议均已履行完毕/到期），且公司明确表示不预期再从现有Pfizer或J&J协议中产生收入，全部收入数据与论点不一致，当前无新合作伙伴收入支持论点。
+按 Serenity 规则：缺少上游的具体关系证据。供应链图谱：ODTX上游依赖未具名的第三方CMO提供OD-001药物原料及制剂生产，依赖中国和乌克兰CRO承担临床前研究和临床试验；下游客户为Pfizer、Janssen（J&J）和Terray，均通过合作协议使用公司AI/ML平台衍生的研究服务和许可。财务结果与论点的对比：Pfizer MTA和J&J协议均已于2025年底履约或到期，2026年前三季度合作收入归零（三季度由0.1M降为0，前三季度由3.0M降为0），且公司明确表示不预期从现有协议中获得额外收入，所有当期收入与合作伙伴数据均与AI产品推动收入或伙伴关系增长的论点相悖；2025年前三季度的0.5M（Pfizer）和2.5M（J&J）合作收入为历史实际数据，与论点一致，但该收入来源现已终止。
 
-- 支持 [ev_fb887e54ed002a98](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): updates to the assumptions used in estimating the fair value of the Rahko contingent consideration, primarily due to an increase in the Company's market capitalization, following the completion of our IPO in May 2026.
 - 支持 [ev_8509ecf577401529](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): to jointly discover and optimize small-molecule medicines against select therapeutic targets using the Company’s artificial intelligence and machine learning capability
-- 支持 [ev_46e86cd48b324497](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): our planned OD-001 phase 2b 31 monotherapy and phase 2a combination trials, as well as increased toxicology studies, external chemistry and chemistry, manufacturing, and controls ac
+- 支持 [ev_65dfdca0bd17c259](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): an increase in CRO expenses associated with start-up activities for our planned OD-001 phase 2b
 - 支持 [ev_00c2506eed3768a0](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): In 2023, Pfizer paid the Company a nonrefundable upfront payment of $ 1.0 million in exchange for the nonexclusive license as well as R&D services performed by the Company over the initial period and the First Pfizer Option was exercised.
-- 支持 [ev_5d11e88ef999c0c1](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.0 million and $ 2.5 million of revenue associated with the J&J Agreement during the three and nine months ended September 30, 2025, respectively, which is recorded as collaboration revenue
+- 支持 [ev_290a5350ae8887cf](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): the Company entered into a strategic collaboration, option and license agreement (the “J&J Agreement”) with Janssen Pharmaceutica NV, a Johnson & Johnson company (“J&J”) to jointly discover and optimize small-molecule medicines against select therapeutic targets using the Company’s artificial intelligence and machine learning capability
 - 支持 [ev_92cc2b9da46ae273](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We have previously entered into collaborations with Pfizer Inc., or Pfizer, J&J and Terray to conduct various research and development activities.
-- 支持 [ev_7dccb1b6b5358aaa](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): the Centers for Medicare & Medicaid Services, or CMS, imposes rebates on many Medicare Part B and Medicare Part D products to penalize price increases that outpace inflation on an annual basis.
+- 缺口：按 Serenity 规则：缺少上游的具体关系证据
 
 ### chokepoint_evidence: partial
 
@@ -4433,7 +4438,7 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### customer_dependency: partial
 
-按 Serenity 规则：只有合作公告，最多 partial。文件中无任何已商业化产品、付费客户、使用量或合同金额披露；仅有与Pfizer、J&J、Terray的历史研发合作记录，其中Pfizer协议已到期且不预期再产生收入，不构成采用证据。
+按 Serenity 规则：只有合作公告，最多 partial。所有段落均为 10-Q 风险披露，公司尚未商业化，无任何产品销售、客户采用或付费使用记录。曾与 Pfizer、J&J、Terray 签订研发合作协议，但 Pfizer 协议已于 2025 年到期，公司明确表示不预期从 Pfizer 或 J&J 获得额外收入。
 
 - 支持 [ev_92cc2b9da46ae273](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We have previously entered into collaborations with Pfizer Inc., or Pfizer, J&J and Terray to conduct various research and development activities.
 - 缺口：一手文件中的客户采用或使用证据
@@ -4456,15 +4461,14 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 4 条反向结果，记为反证）。供应链图显示：上游依赖无名第三方CMO供应OD-001药物原料、CRO执行临床试验及实验室试剂供应商，以及通过Rahko收购获得AI技术；下游付费客户为Pfizer、J&J和Terray等大型制药公司。对照"AI平台推动收入/合作伙伴增长"的论点，2025年合作收入（Pfizer MTA $0.5M，J&J $2.5M）与论点一致，但2026年前三季及前九个月合作收入均降至零（两份协议均已履行完毕/到期），且公司明确表示不预期再从现有Pfizer或J&J协议中产生收入，全部收入数据与论点不一致，当前无新合作伙伴收入支持论点。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 4 条反向结果，记为反证）。供应链图谱：ODTX上游依赖未具名的第三方CMO提供OD-001药物原料及制剂生产，依赖中国和乌克兰CRO承担临床前研究和临床试验；下游客户为Pfizer、Janssen（J&J）和Terray，均通过合作协议使用公司AI/ML平台衍生的研究服务和许可。财务结果与论点的对比：Pfizer MTA和J&J协议均已于2025年底履约或到期，2026年前三季度合作收入归零（三季度由0.1M降为0，前三季度由3.0M降为0），且公司明确表示不预期从现有协议中获得额外收入，所有当期收入与合作伙伴数据均与AI产品推动收入或伙伴关系增长的论点相悖；2025年前三季度的0.5M（Pfizer）和2.5M（J&J）合作收入为历史实际数据，与论点一致，但该收入来源现已终止。
 
-- 支持 [ev_be96ed6fdb2e6bd5](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.5 million of revenue associated with the Pfizer MTA during the nine months ended September 30, 2025 , which is included in collaboration revenue on the condensed consolidated statements of operations and comprehensive loss.
-- 支持 [ev_af39c76e2cbf0b02](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.1 million of revenue associated with the Pfizer MTA during the three months ended September 30, 2025.
-- 支持 [ev_d326d1acc51a6745](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.0 million and $ 2.5 million of revenue associated with the J&J Agreement during the three and nine months ended September 30, 2025, respectively, which is recorded as collaboration revenue on the condensed consolidated statements of operations and comprehensive loss.
-- 反证 [ev_9e4129ac2a12983b](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): no revenue has been recorded during the three and nine months ended September 30, 2026.
-- 反证 [ev_9e4129ac2a12983b](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): no revenue has been recorded during the three and nine months ended September 30, 2026.
-- 反证 [ev_0d66b3bcc82855ba](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): Collaboration revenue decreased by $0.1 million, from $0.1 million for the three months ended September 30, 2025 compared to zero for the three months ended September 30, 2026. The decrease is related to the Company fulfilling all of its current obligations under the J&J Agreement and the expiration of the Pfizer MTA during the year ended December 31, 2025.
-- 反证 [ev_e6a3dbb99cab6c12](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): Collaboration revenue decreased by $3.0 million, from $3.0 million for the nine months ended September 30, 2025 compared to zero for the nine months ended September 30, 2026. The decrease is related to the Company
+- 支持 [ev_1a61122acd1136d2](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.5 million of revenue associated with the Pfizer MTA during the nine months ended September 30, 2025
+- 支持 [ev_5f0323c55372e77f](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): The Company recognized $ 0.0 million and $ 2.5 million of revenue associated with the J&J Agreement during the three and nine months ended September 30, 2025, respectively
+- 反证 [ev_403306efe8bc36d9](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): no revenue has been recorded during the three and nine months ended September 30, 2026
+- 反证 [ev_8afbd84a4aa2d775](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): Collaboration revenue decreased by $0.1 million, from $0.1 million for the three months ended September 30, 2025 compared to zero for the three months ended September 30, 2026.
+- 反证 [ev_f8c70281067d8d75](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): Collaboration revenue decreased by $3.0 million, from $3.0 million for the nine months ended September 30, 2025 compared to zero for the nine months ended September 30, 2026.
+- 反证 [ev_221d880ffc7e822b](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We did not have any revenue for the three and nine months ended September 30, 2026.
 
 ### counter_thesis: pass
 
@@ -4492,7 +4496,7 @@ CUDA生态的1100万开发者提示了软件锁定壁垒，MLPerf全面领先暗
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Gary D. Glick（总裁兼CEO）和Jason Haas（CFO）于2026年11月4日共同签署10-Q报告，证明两人均在任；通道内未披露任何调查、继任变动或其他治理风险。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Gary D. Glick（总裁兼CEO）和 Jason Haas（CFO）于2026年11月4日共同签署10-Q，证明两人均在任。通道内未披露任何调查、继任变动或其他治理风险。
 
 - 支持 [ev_32af3d86cd51550c](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): By: /s/ Gary D. Glick Gary D. Glick, Ph.D. President and Chief Executive Officer Date: November 4, 2026
 - 支持 [ev_02f8366b59cf1607](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): By: /s/ Jason Haas Jason Haas Chief Financial Officer
@@ -4911,22 +4915,19 @@ XBRL标签数据仅包含会计科目名称和日期标记，未包含可读的�
 
 ## PRCT · complete
 
-审查记录：`state/serenity-reviews/PRCT-claude-55c25a9c172d781f808a.json`
+审查记录：`state/serenity-reviews/PRCT-claude-59a4a06432d396d602bb.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-等待按 Serenity 原文重评（模型的初评是 partial，不作为结论）。上游：公司依赖众多全球单一来源供应商提供零部件与子组件；自身在加州圣何塞工厂制造AquaBeam/HYDROS机器人系统及一次性手柄；下游：通过第三方物流发货给全球医院客户，每台系统附带第三方超声系统。节点关系已基本勾勒，但上游供应商未具名，下游客户未披露具体医院名称，关系不完整。
+按 Serenity 规则：缺少上游的具体关系证据。供应链图：公司依赖几乎全部为单一来源的第三方供应商提供零部件及第三方超声系统，在加州圣何塞自制机器人系统和一次性手柄，经分销商/租赁公司或直销渠道销往医院和外科手术中心，Medicare、Medicaid及商业保险作为最终支付方，泌尿科医生为主要使用者。财务结果方面，2025年全年营收同比增长37%至3.081亿美元，2026年前九个月营收同比增长19%至2.759亿美元，截至2026年9月30日装机1,095台，三项均为有据可查的实际数据，与"AI产品推动营收及客户增长"的论点方向一致；前瞻性收入指引亦与论点方向一致，但属指引而非结果。
 
-- 支持 [ev_44211201980a25d3](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): We directly manufacture our robotic systems, the handpiece and other accessories at our facility in San Jose, California
-- 支持 [ev_be11ab86422ced41](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): We rely on third-party suppliers, almost all of whom are single source suppliers, to provide us with certain components, sub-assemblies and materials for our products
-- 支持 [ev_09524bb21281ed09](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): Each robotic system is shipped to our customers with a third-party manufactured ultrasound system and probe
-- 支持 [ev_8bc2d4b5f8a49c6a](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): We utilize a well-known third-party logistics provider located in the United States and the Netherlands to ship our products to our customers globally
-- 缺口：等待按 Serenity 原文重评
-- 缺口：上游关键单一来源供应商的具体名称及供应内容
-- 缺口：下游具体医院客户或战略合作医疗系统名称
-- 缺口：各节点之间的合同或协议细节
-- 证伪条件：披露某关键单一来源供应商中断供货导致生产停滞
-- 证伪条件：主要客户取消采购或退回系统的具体事件
+- 支持 [ev_c6a8a0b1bccacde3](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): We manufacture the robotic systems, the single-use disposable handpiece, integrated scope and other accessories at our facility in San Jose, California.
+- 支持 [ev_2e70ebc8e1084571](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): We also plan to leverage our treatment data and software development capabilities to integrate and further develop artificial intelligence and machine learning to enable computer-assisted anatomy recognition and improved treatment planning and personalization.
+- 支持 [ev_09ed4d50a3a09244](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): We derive our revenue from sales of our products to hospitals, ambulatory surgery centers and other healthcare facilities, which typically bill all or a portion of the costs and fees associated with using our products to various third-party payors, including Medicare, Medicaid, private commercial insurance companies, health maintenance organizations and other healthcare-related organizations.
+- 支持 [ev_fa7721256a90b68d](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): For systems sold to distributors or to leasing companies, revenue is recognized when we transfer control to our intermediary, in accordance with agreed upon shipping terms.
+- 支持 [ev_0f3e7d94584c3808](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): Medicare provides reimbursement to our hospital customers for procedures under the hospital outpatient prospective payment system, or HOPPS, and inpatient prospective payment system, or IPPS.
+- 支持 [ev_78bed87cac72bf88](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): we are initially focused on targeting urologists who perform resective procedures and converting their resective cases to Aquablation therapy
+- 缺口：按 Serenity 规则：缺少上游的具体关系证据
 
 ### chokepoint_evidence: unknown
 
@@ -4938,18 +4939,15 @@ XBRL标签数据仅包含会计科目名称和日期标记，未包含可读的�
 - 证伪条件：出现直接竞争产品获得FDA清关并被主要医院采购的具体事实
 - 证伪条件：PRCT所使用的核心技术被证明可以低成本替代
 
-### customer_dependency: unknown
+### customer_dependency: pass
 
-等待按 Serenity 原文重评（模型的初评是 partial，不作为结论）。证据显示装机量达1095台（美国858台），且收入客户分散（无单一客户超过10%营收），表明产品已实现商业化采用。但没有任何具体客户名称、医院系统名称或关键客户关系被披露，仅有总量数据，不满足已披露客户关系的完整标准。
+按 Serenity 规则：一手文件披露了客户采用或使用。PRCT 披露了明确的客户使用证据：2025 年全年收入 3.081 亿美元，截至 2026 年 9 月末全球装机 1,095 台（美国 858 台），均为实际付费采用；合作方面仅提及分销商网络和 GPO/IDN 战略账户团队，尚无具名付费客户或签约金额披露。
 
+- 支持 [ev_0164c2173b155b0d](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): We generated revenue of $308.1 million and $224.5 million for the years ended December 31, 2025 and 2024, respectively
 - 支持 [ev_c2aaf22068f587e6](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): we had an install base of 1,095 robotic systems globally, including 858 in the United States
-- 支持 [ev_b17a62c88300f468](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): No customers accounted for more than 10% of revenue during the year ended December 31, 2025, 2024 and 2023
-- 缺口：等待按 Serenity 原文重评
-- 缺口：具体医院或医疗系统客户名称
-- 缺口：重要客户的合同规模或长期采购协议
-- 缺口：装机医院的再购买率或耗材消耗量数据
-- 证伪条件：主要采购医疗系统公开取消订单或转向竞争产品
-- 证伪条件：美国泌尿外科协会指南将Aquablation降级或移除推荐
+- 支持 [ev_27e10e99e4246640](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): revenue of $231.7 million and a net loss of $65.7 million for the nine months ended September 30, 2025
+- 支持 [ev_835c38af55284e38](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): our direct sales organization and, in certain regions, our network of distribution partners
+- 支持 [ev_413ddd4eb5b8bf15](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): We have also established a strategic accounts team, to build relationships and sell to integrated delivery networks, or group purchasing organizations, among other strategic accounts
 
 ### pure_play: partial
 
@@ -4970,20 +4968,14 @@ XBRL标签数据仅包含会计科目名称和日期标记，未包含可读的�
 - 缺口：纵向整合多个价值链节点的具体披露
 - 证伪条件：证明PRCT仅为单一产品制造商不控制任何上游关键供应节点的具体披露
 
-### earnings_validation: unknown
+### earnings_validation: pass
 
-等待按 Serenity 原文重评（模型的初评是 partial，不作为结论）。PRCT是已商业化公司，前三季度营收2.759亿美元同比增长约19%，现金2.184亿美元。但9个月经营现金流出6630万美元年化约8800万，净亏损8500万美元且同比扩大（2025年同期6570万），亏损扩大速度快于收入增长。现金跑道约2.5年，短期无融资风险，但盈利路径尚未显现，对商业化增长论点的支撑不完整。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图：公司依赖几乎全部为单一来源的第三方供应商提供零部件及第三方超声系统，在加州圣何塞自制机器人系统和一次性手柄，经分销商/租赁公司或直销渠道销往医院和外科手术中心，Medicare、Medicaid及商业保险作为最终支付方，泌尿科医生为主要使用者。财务结果方面，2025年全年营收同比增长37%至3.081亿美元，2026年前九个月营收同比增长19%至2.759亿美元，截至2026年9月30日装机1,095台，三项均为有据可查的实际数据，与"AI产品推动营收及客户增长"的论点方向一致；前瞻性收入指引亦与论点方向一致，但属指引而非结果。
 
-- 支持 [ev_5ab6751384ec02fc](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): We generated revenue of $275.9 million and incurred a net loss of $85.0 million for the nine months ended September 30, 2026, compared to revenue of $231.7 million and a net loss of $65.7 million for the nine months ended September 30, 2025
-- 反证 [ev_ad483a8c7ea44464](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): Loss from operations ( 27,376 ) ( 23,192 ) ( 87,372 ) ( 72,818 )
-- 反证 [ev_4de00e0080a6841f](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): Net cash used in operating activities ( 66,363 ) ( 38,658 )
-- 缺口：等待按 Serenity 原文重评
-- 缺口：毛利率趋势数据以判断规模化盈利可行性
-- 缺口：管理层对盈亏平衡时间节点的具体指引
-- 缺口：耗材服务收入与系统销售收入的分拆数据
-- 缺口：未在原文中找到引用：Cash, cash equivalents and restricted cash $ 221,407 $ 297,3
-- 证伪条件：营收增速持续低于运营费用增速导致亏损无法收窄
-- 证伪条件：现金余额在无新融资的情况下降至不足12个月运营所需
+- 支持 [ev_233bfeeae14f5b58](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): Revenue increased $83.6 million, or 37%, to $308.1 million during the year ended December 31, 2025, compared to $224.5 million during the year ended December 31, 2024.
+- 支持 [ev_d36d72c02a07f025](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): The growth in revenue was primarily attributable to an increase 82 Table of Contents of $15.8 million and $60.0 million in revenues from higher sales volumes of both our robotic systems and our single-use disposable handpieces, respectively.
+- 支持 [ev_9d3aac79e0a112f6](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): Revenue increased $15.0 million, or 18%, to $98.3 million during the three months ended September 30, 2026, compared to $83.3 million during the three months ended September 30, 2025, and increased $44.3 million or 19% to $275.9 million during the nine months ended September 30, 2026, compared to $231.7 million during the nine months ended September 30, 2025.
+- 支持 [ev_8fd7ac5a8ff5f54b](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): we had an install base of 1,095 AquaBeam Robotic Systems and HYDROS Robotic Systems globally, including 858 in the United States
 
 ### counter_thesis: unknown
 
@@ -4998,17 +4990,14 @@ XBRL标签数据仅包含会计科目名称和日期标记，未包含可读的�
 - 证伪条件：具名竞争对手发布可比疗效数据并被主要医院采购
 - 证伪条件：美国CMS削减Aquablation治疗报销码或报销额度
 
-### management_governance: unknown
+### management_governance: pass
 
-等待按 Serenity 原文重评（模型的初评是 pass，不作为结论）。PricewaterhouseCoopers出具清洁审计意见，确认2025年12月31日内部控制有效；管理层CEO和CFO自评披露控制程序有效；无任何未决调查、重大缺陷或管理层继任危机的相关披露。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Larry Wood 自 2025 年 9 月 2 日起担任 CEO，Kevin Waters 自 2022 年起担任 CFO，二人均在 2026 年 11 月 4 日的 10-Q 上签署；前任 CEO Zadno 已于 2025 年 9 月 1 日离职，继任人选明确，无未决继任问题；通道中未发现任何政府、监管或董事会调查的披露。
 
-- 支持 [ev_e2f533e5769dd0cf](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): the Company maintained, in all material respects, effective internal control over financial reporting as of December 31, 2025
-- 支持 [ev_783e87aebccf4bf1](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000009/prct-20251231.htm) (primary-document): our Chief Executive Officer and our Chief Financial Officer have concluded that, as of December 31, 2025, our disclosure controls and procedures were effective at the reasonable assurance level
-- 缺口：等待按 Serenity 原文重评
-- 缺口：董事会成员背景及独立性的具体披露
-- 缺口：近期管理层变动或继任计划的信息
-- 证伪条件：SEC或DOJ对公司高管发起调查的具体披露
-- 证伪条件：审计师出具有保留意见或发现重大缺陷
+- 支持 [ev_973f77ac651fe020](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000017/prct-20260422.htm) (primary-document): Larry L. Wood 60 President, Chief Executive Officer & Director Kevin Waters 48 EVP, Chief Financial Officer
+- 支持 [ev_85096b3b00a3ab11](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000039/prct-20260930.htm) (primary-document): /s/ Larry Wood Larry Wood President and Chief Executive Officer (principal executive officer) /s/ Kevin Waters Kevin Waters EVP, Chief Financial Officer (principal financial and accounting officer)
+- 支持 [ev_601264ba8dcf895e](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000017/prct-20260422.htm) (primary-document): Mr. Wood was appointed as President and Chief Executive Officer effective September 2, 2025. (2) Dr. Zadno’s service with the Company as President and Chief Executive Officer ended on September 1, 2025.
+- 支持 [ev_44079ddaf8288898](https://www.sec.gov/Archives/edgar/data/1588978/000158897826000017/prct-20260422.htm) (primary-document): Mr. Wood has served as our President and Chief Executive Officer since September 2025 and a member of our Board of Directors since April 2024.
 
 ## PRME · complete
 
@@ -5121,46 +5110,50 @@ Prime Medicine拥有Prime Editing平台技术和LNP肝脏递送平台，但这�
 
 ## RDNT · complete
 
-审查记录：`state/serenity-reviews/RDNT-claude-523a9d670e928c6167d1.json`
+审查记录：`state/serenity-reviews/RDNT-claude-c6e2b718613bf992c387.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。地图：RadNet上游依赖iCAD、See-Mode、CIMAR、Gleamer等AI技术收购以及未具名同位素示踪剂供应商，核心产品为多模态成像中心服务与DeepHealth AI临床应用（含eRad调度/数据基础设施），下游为Medicare/Medicaid、商业保险公司、外部数字健康客户及患者。结果：数字健康营收2025年增长41.1%至9270万美元、客户数从486增至2075、程序量从1910万增至2410万、ARR从7500万增至2026年9月底的1.126亿美元，所有成像中心及Digital Health核心指标均持续增长，与"垂直整合形成学习与分发优势"的命题方向一致，但通道内无数据直接对比RadNet与独立AI算法厂商的防御性差异。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。地图：上游为收购整合的 AI 资产（iCAD、See-Mode、CIMAR、Gleamer）及内部调度平台（eRad），产品为多模态成像中心服务与 DeepHealth AI 临床应用，下游为商业险/Medicare/Medicaid 付款方及超 3000 家外部 Digital Health 客户，形成"成像中心→影像数据→AI 软件→外部客户"的垂直链条。所有已披露的收入、客户数、程序量与 ARR 结果均与论点一致：Digital Health 收入 2023—2025 年从 3806 万增至 9269 万美元（41%+），客户从 486 扩至 3070（2026Q3），ARR 从 6730 万升至 1.126 亿美元，支持"垂直闭环带来学习与分发规模优势"的命题；唯一的前瞻性指引（Digital Health 近期仍将亏损）与论点无直接关联。
 
+- 支持 [ev_9c4384711bbdaeb1](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation
 - 支持 [ev_b9a6458fea1962bc](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): iCAD, Inc., an AI-powered breast health solutions company
 - 支持 [ev_32e0b5773b01f448](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): See-Mode Technologies, which enhances ultrasound-based diagnostics through artificial intelligence
 - 支持 [ev_388c777ff110a56e](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): CIMAR (UK) Limited, which provides cloud-based medical image storage, PACS, and AI-enabled imaging workflow solutions
-- 支持 [ev_8fcd3fcf9d642993](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): primarily reflected organic growth and the additions of iCAD, See-Mode, Gleamer and CIMAR
+- 支持 [ev_0159c5aeda23c8e5](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): additions of iCAD, See-Mode, Gleamer and CIMAR
 - 支持 [ev_3f65071052826a9a](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): We maintain secured credit facilities with Barclays Bank PLC and Truist Bank
-- 支持 [ev_ac8a3a898acdf1c2](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our MRI, CT, nuclear medicine, ultrasound and mammography centers are currently accredited by the American College of Radiology
-- 支持 [ev_0da028eccbeaf667](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Our Digital Health segment develops and deploys clinical applications to enhance interpretation of medical images and improve patient outcomes with an emphasis on brain, breast, prostate, and pulmonary diagnostics. Included in the segment is our eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation
+- 支持 [ev_a4d89f3528fa80b7](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): The majority of our centers are multi-modality sites, offering various combinations of MRI, CT, PET, nuclear medicine
 - 支持 [ev_dec6ec275b530232](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Across our portfolio of AI solutions, we have 22 FDA clearances and 15 CE marks
-- 支持 [ev_861e5115e936e0e0](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): The majority of our centers are multi-modality sites, offering various combinations of MRI, CT, PET, nuclear medicine, ultra
-- 支持 [ev_69440a08a034aac7](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): RadNet recognized $ 315.9 million and $ 236.7 million of total billed net service fee revenue for the three months ended September 30, 2026 and 2025, respectively, for management services provided to the Consolidated Medical Group
-- 支持 [ev_0b89b6aeb6d6a209](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Our revenue is derived from a diverse mix of payors, including private payors and commercial insurance companies, managed care capitated payors, and government payors, such as Medicare and Medicaid
+- 支持 [ev_3f4bcfaeddda5218](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Non-Capitalized R&D - DeepHealth Cloud OS & Generative AI
+- 支持 [ev_ba47f18f86efc897](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our Digital Health segment develops and deploys clinical applications to enhance interpretation of medical images and improve patient outcomes with a current emphasis on breast, prostate, and lung cancer diagnostics
+- 支持 [ev_4979614e2281bd86](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): approximately 23.4% of our net service revenue generated at our diagnostic imaging centers was derived from federal government sponsored healthcare programs (Medicare) and 2.5% from state sponsored programs (Medicaid)
+- 支持 [ev_ba39932cb87e8650](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our revenue is derived from a diverse mix of payors, including private payors and commercial insurance companies, managed care capitated payors
+- 支持 [ev_2f40875c4fb4b404](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our Digital Health segment provides these solutions to RadNet and to over 2000 customers in the U.S. and outside of the U.S.
+- 支持 [ev_9c5fb3da57604e9a](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): staff who are actively involved with the referring physicians and payor management in both prospective and retrospective review programs
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据方面，RadNet 以门店规模和设备种类作为竞争优势（market_share, company_controls），但原文同时披露竞争者众多（独立运营商、私募链、医院等），且 PACS 硬件依赖第三方采购（sole_source, company_depends），缺乏明确的供应集中度或替代壁垒，AI 相关描述亦未构成独占性壁垒。多环节控制方面，RadNet 自主持有影像数据（data）、自研 DeepHealth Cloud OS 及 PACS 软件（model_software）、通过 eRad 子公司自主设计调度/存储系统（design）、自建销售团队（sales）、自营影像中心及管理服务（service），覆盖多个相邻环节；PACS 硬件制造依赖第三方（inHouse false）。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据：公司以规模和影像中心数量作为竞争优势（market_share/company_controls），并通过数据合作协议向 Imagen 提供影像数据用于 AI 开发（sole_source/company_controls）；但 PACS 硬件来自第三方（sole_source/company_depends），构成对外部供应商的依赖。多环节控制：公司在数字健康板块自主持有影像数据（data）、开发 DeepHealth 临床应用和 PACS 软件（model_software）、由 eRad 子公司设计调度与存储系统（design）、并通过自有销售团队销售 PACS（sales）；PACS 硬件制造环节依赖第三方，不在自主掌控范围内。
 
 - 支持 [ev_f87b31c96b4a34dd](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our scale in both the number of our locations and the number and types of imaging equipment we offer is one of our competitive advantages.
-- 支持 [ev_a587c867826a5fe6](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): our eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation
 - 支持 [ev_580f0b1e5ac664e0](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): a data partnership agreement granting Imagen access to certain imaging data for artificial intelligence development and commercialization
-- 反证 [ev_95629e64f70c38db](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our competitors include independent imaging operators, private equity-backed chains, and smaller regional operators, as well as hospitals, clinics and radiology groups that operate their own imaging equipment.
+- 反证 [ev_656a49cc21a23eac](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): independent imaging operators, private equity-backed chains, and smaller regional operators, as well as hospitals, clinics and radiology groups that operate their own imaging equipment
 - 反证 [ev_c90c3096c2e18d08](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Many companies currently manufacture diagnostic imaging equipment.
-- 反证 [ev_9a9735637fa2872e](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): advances in technology may enable physicians and others to perform diagnostic imaging procedures without us.
+- 反证 [ev_5ab1687d8028bb8a](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): advances in technology may enable physicians and others to perform diagnostic imaging procedures without us
 - 反证 [ev_7d4002e2284df34b](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Hardware, which is not unique or special purpose, is purchased from a third-party and resold to customers with a small mark-up.
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。RadNet的数字健康部门（DeepHealth）披露了3,070名付费客户及截至2026年9月30日ARR达1.126亿美元（同比增长67%）的具体采用数据，并描述了在英国肺癌筛查中的大规模站点部署；影像中心业务通过与医院合作运营161个联营中心，但转诊来源对无合同约束的非关联医生存在集中依赖，且客户合同多为一年期，存在不续约风险。
+按 Serenity 规则：一手文件披露了客户采用或使用。Digital Health 板块披露了 3,070 名外部客户、全球数千个筛查站点、ARR 1.126 亿美元（同比增长 67%），并有按季度披露的合资管理费收入；同时运营 439 个影像中心（其中 161 个为医院合资）。主要风险包括：大量转诊无合同约束、合资中心为关联方、ARR 合同可能不续签，以及对合同放射科机构的人员依赖。
 
 - 支持 [ev_e6d82f8c03bf20f6](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): The Digital Health segment provides these solutions to RadNet and to 3,070 customers in the United States and internationally.
 - 支持 [ev_8b383d81ce238de8](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Our technology is deployed worldwide, including at thousands of screening sites in the United States and Europe, and is the most widely used solution for lung cancer screening in the United Kingdom.
-- 支持 [ev_7ba1c2a5a55501ad](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): ARR was $112.6 million as of September 30, 2026, compared with $67.3 million as of September 30, 2025. The increase primarily reflected ARR added through the acquisitions of Gleamer, iCAD, and CIMAR, together with organic growth from new and existing customers.
-- 支持 [ev_02435ac6d7425ae8](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): 161 of our imaging centers were operating as joint ventures with hospital and health system partners. On behalf of the joint ventures, we manage the day-to-day operations and perform most management and support services in exchange for a management fee.
-- 支持 [ev_d13ea361ca29bbdc](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): we operated directly, or indirectly through joint ventures with hospitals and health system partners, 439 centers located in Arizona, California, Delaware, Florida, Idaho, Indiana, Maryland, New Jersey, New York, Texas, and Virginia.
+- 支持 [ev_764fe5285d93aa56](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): As of September 30, 2026, we operated directly, or indirectly through joint ventures with hospitals and health system partners, 439 centers located in Arizona, California, Delaware, Florida, Idaho, Indiana, Maryland, New Jersey, New York, Texas, and Virginia.
+- 支持 [ev_89bd65b322ada2ec](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): ARR was $112.6 million as of September 30, 2026, compared with $67.3 million as of September 30, 2025.
+- 支持 [ev_77f414d099b40bec](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): We charged management service fees from the centers underlying these joint ventures of approximately $7.5 million and $6.5 million for the three months ended September 30, 2026 and 2025, respectively, and $22.9 million and $19.1 million for the nine months ended September 30, 2026 and 2025, respectively.
+- 支持 [ev_11a0433777a2ee36](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): our subsidiary The HLH Imaging Group Limited (“HLH Imaging”), provides teleradiology services for remote interpretation of images on behalf of providers within the framework of the United Kingdom's National Health Service.
+- 支持 [ev_8252aeac885c3ca0](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): At September 30, 2026, 161 of our imaging centers were operating as joint ventures with hospital and health system partners.
 
 ### pure_play: partial
 
@@ -5170,30 +5163,31 @@ AI 业务约占收入 5%，主体是影像中心运营。
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连。瓶颈证据方面，RadNet 以门店规模和设备种类作为竞争优势（market_share, company_controls），但原文同时披露竞争者众多（独立运营商、私募链、医院等），且 PACS 硬件依赖第三方采购（sole_source, company_depends），缺乏明确的供应集中度或替代壁垒，AI 相关描述亦未构成独占性壁垒。多环节控制方面，RadNet 自主持有影像数据（data）、自研 DeepHealth Cloud OS 及 PACS 软件（model_software）、通过 eRad 子公司自主设计调度/存储系统（design）、自建销售团队（sales）、自营影像中心及管理服务（service），覆盖多个相邻环节；PACS 硬件制造依赖第三方（inHouse false）。
+按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连。瓶颈证据：公司以规模和影像中心数量作为竞争优势（market_share/company_controls），并通过数据合作协议向 Imagen 提供影像数据用于 AI 开发（sole_source/company_controls）；但 PACS 硬件来自第三方（sole_source/company_depends），构成对外部供应商的依赖。多环节控制：公司在数字健康板块自主持有影像数据（data）、开发 DeepHealth 临床应用和 PACS 软件（model_software）、由 eRad 子公司设计调度与存储系统（design）、并通过自有销售团队销售 PACS（sales）；PACS 硬件制造环节依赖第三方，不在自主掌控范围内。
 
 - 支持 [ev_580f0b1e5ac664e0](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): a data partnership agreement granting Imagen access to certain imaging data for artificial intelligence development and commercialization
-- 支持 [ev_3f4bcfaeddda5218](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Non-Capitalized R&D - DeepHealth Cloud OS & Generative AI
-- 支持 [ev_23acbc9e799d4300](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): We have developed and sell Picture Archiving Communications Systems (“PACS”) and related services.
-- 支持 [ev_a587c867826a5fe6](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): our eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation
-- 支持 [ev_782fc43ff3188e94](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): PACS sales are made primarily through our sales force and generally include hardware, software, installation, training and first-year warranty support.
-- 支持 [ev_ae84e06eb7ca2418](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): providing, among other things, day-to-day operational oversight, revenue cycle, human resources, finance, accounting and information systems to the imaging centers
+- 支持 [ev_01346c0152b84668](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Health segment develops and deploys clinical applications to enhance interpretation of medical images and improve patient outcomes with an emphasis on brain, breast, prostate, and pulmonary diagnostics.
+- 支持 [ev_2d58236388335f7e](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation.
+- 支持 [ev_ef25fb75b1f63e78](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): When we develop our own software and artificial intelligence solutions we capitalize and amortize those costs over their useful life of 1 to 12 years.
+- 支持 [ev_28a304604663ee98](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): The PACS sales are made primarily through our sales force and generally include hardware, software, installation, training and first-year warranty support.
+- 支持 [ev_456e4a3cb1c76e8f](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): RadNet provides non-medical, technical and administrative services to the Consolidated Medical Group for which it receives a management fee
 - 缺口：按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。地图：RadNet上游依赖iCAD、See-Mode、CIMAR、Gleamer等AI技术收购以及未具名同位素示踪剂供应商，核心产品为多模态成像中心服务与DeepHealth AI临床应用（含eRad调度/数据基础设施），下游为Medicare/Medicaid、商业保险公司、外部数字健康客户及患者。结果：数字健康营收2025年增长41.1%至9270万美元、客户数从486增至2075、程序量从1910万增至2410万、ARR从7500万增至2026年9月底的1.126亿美元，所有成像中心及Digital Health核心指标均持续增长，与"垂直整合形成学习与分发优势"的命题方向一致，但通道内无数据直接对比RadNet与独立AI算法厂商的防御性差异。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。地图：上游为收购整合的 AI 资产（iCAD、See-Mode、CIMAR、Gleamer）及内部调度平台（eRad），产品为多模态成像中心服务与 DeepHealth AI 临床应用，下游为商业险/Medicare/Medicaid 付款方及超 3000 家外部 Digital Health 客户，形成"成像中心→影像数据→AI 软件→外部客户"的垂直链条。所有已披露的收入、客户数、程序量与 ARR 结果均与论点一致：Digital Health 收入 2023—2025 年从 3806 万增至 9269 万美元（41%+），客户从 486 扩至 3070（2026Q3），ARR 从 6730 万升至 1.126 亿美元，支持"垂直闭环带来学习与分发规模优势"的命题；唯一的前瞻性指引（Digital Health 近期仍将亏损）与论点无直接关联。
 
 - 支持 [ev_f4cf047eff267927](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Centers in operation 418 398 366 Total consolidated revenue $ 2,040 $ 1,830 $ 1,617
-- 支持 [ev_c0ec2c920d89a808](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Total Revenue $1,988,193 $1,792,319 $195,874 10.9%
+- 支持 [ev_f4622c8050d94cc2](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our 10.9% increase in Imaging Center revenue compared to the same period last year was driven by higher fees per imaging procedure and increased procedure volumes
 - 支持 [ev_a85da922e7de6872](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Digital Health segment revenues increased $27.0 million or 41.1% , to $92.7 million , compared to $65.7 million for the year ended December 31, 2024
 - 支持 [ev_c416afce24c2bb97](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): the segment’s customer base expanded from 486 to 2,075, and procedure volumes increased from 19.1 million to 24.1 million
 - 支持 [ev_5f8e8aa6754efbbb](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Annual Recurring Revenue or ARR, at the end of 2025 was $75 million
 - 支持 [ev_b33a3fe390fc110f](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Digital Health segment revenues increased $29.7 million, or 45.8%, to $94.5 million, compared with $64.8 million for the nine months ended September 30, 2025
 - 支持 [ev_4c5a72f82a004663](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): the segment’s customer base had expanded to 3,070 customers, compared with 2,042 as of September 30, 2025
-- 支持 [ev_f543fa910f20fe8d](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Procedure volumes supported by Digital Health solutions increased from 6.6 million to 18.1 million for the three months ended September 30, 2026 and from 16.8 million to 45.8 million for the nine months ended September 30, 2026
+- 支持 [ev_c9869b0955896b99](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): from 16.8 million to 45.8 million for the nine months ended September 30, 2026
 - 支持 [ev_06195cee0e5ea08a](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): ARR was $112.6 million as of September 30, 2026, compared with $67.3 million as of September 30, 2025
 - 支持 [ev_1fea6522edb77d99](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Total service revenue $ 638,257 $ 522,869
+- 支持 [ev_bd7a28e48d38b8b7](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): primarily driven by a 64.9% increase in AI-related revenue and a 29.0% increase in Enterprise Imaging revenue
 
 ### counter_thesis: pass
 
@@ -5220,14 +5214,15 @@ AI 业务约占收入 5%，主体是影像中心运营。
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Proxy声明（DEF 14A）确认Berger担任CEO兼董事会主席、Stolper担任CFO均在任，无未结调查或法律程序披露，CEO/CFO/董事长职位均无空缺或未定继任；2026年1月1日生效的职位变更仅涉及下级高管（Forthuber、Hames、Patel），核心领导层未变动。主要持续性治理风险为CEO兼任主席的权力集中、CEO通过BRMG持有加州/亚利桑那几乎所有医疗服务的重大关联交易、关联方审批程序非正式，以及COO Patel 11月公开市场出售股份未使用10b5-1计划。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月9日的10-Q由Berger（CEO）和Stolper（CFO）亲签，确认两人均在任；代理声明无任何法律程序披露，无职位空缺或继任未定情形。1月1日生效的职称变更仅涉及下级高管（Forthuber、Hames、Patel），核心领导层不受影响。主要治理风险为CEO兼任董事会主席的权力集中、CEO经BRMG持股构成的重大关联交易、关联交易审批缺乏正式书面程序，以及COO Patel未依托10b5-1计划的公开市场出售。
 
+- 支持 [ev_e92df83ea24db47d](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): By: /s/ Howard G. Berger, M.D. Howard G. Berger, M.D., President and Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ Mark D. Stolper Mark D. Stolper, Chief Financial Officer (Principal Financial and Accounting Officer)
 - 支持 [ev_23f5d928746d2cca](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): Howard G. Berger, M.D. - President and Chief Executive Officer (our principal executive officer) · Mark D. Stolper - Executive Vice President and Chief Financial Officer (our principal financial officer)
-- 支持 [ev_9e84c4c26b3040d4](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): Our Chairman of the Board of Directors, Dr. Berger, also serves as our Chief Executive Officer.
 - 支持 [ev_ec71b4cc364be3cc](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): None of our current directors or executive officers have been, during the past 10 years, involved in any legal proceedings required to be disclosed pursuant to Item 401(t) of Regulation S-K.
 - 支持 [ev_341052c9f1f40de5](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): There have been no material proceedings to which any director, executive officer or affiliate of the Company, any owner of record or beneficially of more than five percent of any class of voting securities of the Company, or any associate of any such director, executive officer, affiliate of the Company, or security holder is a party adverse to the Company or any of its subsidiaries or has a material interest adverse to the Company or any of its subsidiaries.
 - 支持 [ev_3eca75137def773e](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): three of the above Named Executive Officers had their job titles changed effective as of January 1, 2026 as shown below. Name New Title Stephen Forthuber President and Chief Executive Officer – Eastern Operations Norman Hames President and Chief Executive Officer – Western Operations Mital Patel Executive Vice President and Chief Operating Officer
 - 支持 [ev_e7a8ac79c4fd2004](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): We maintain emergency succession plans for the CEO and other executive committee members.
+- 支持 [ev_b235d1c398356944](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): Howard G. Berger, M.D . has served as President and Chief Executive Officer of RadNet and its predecessor entities since 1987.
 
 ## RMD · complete
 
@@ -5448,46 +5443,45 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ## RXRX · complete
 
-审查记录：`state/serenity-reviews/RXRX-claude-48823c4ac2394f086ca6.json`
+审查记录：`state/serenity-reviews/RXRX-claude-836c72d6ba737adeed99.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。通道揭示了RXRX的上游输入（Tempus去识别化临床记录、Takeda授权化合物TAK-733、第三方CDMO药物制造、第三方平台试剂设备供应商）、公司产品（Phenomap生物图谱、TxFM AI模型及REC-4881/REC-1245临床资产）以及下游用户（Sanofi免疫学小分子合作、Roche神经科学Phenomap、Tempus肿瘤学TxFM许可）之间的具体关系。实际财务数据中，2025年全年总收入同比增长27%（7.47亿美元）、Roche 3000万美元Phenomap验收里程碑（2025年第四季度）、Sanofi 1000万美元免疫学候选药物里程碑（2026年第三季度）及TxFM 1200万美元许可费（2026年9月）均与论点"合作里程碑及临床资产提供多种获胜路径"一致，但2026年前九个月运营收入同比下降19%与论点相悖，持续扩大的净亏损（2025年6.45亿美元）与论点无直接关联。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱显示，上游依赖合同制造商（CDMOs）、第三方仪器/试剂供应商及Tempus病理数据记录，核心产品为ClinTech平台、Phenomap神经科学图谱及临床候选药物REC-4881/REC-1245，下游付款方为战略合作伙伴Sanofi、Roche及TxFM许可受让方Tempus。财报方面，FY2025年营收同比增长27%、Q3 2026单季度同比超100%增长及Sanofi/Roche两笔各3000万美元里程碑兑现均与"多路径获胜"论点一致，但2026年前九个月营收同比下降19%与论点相悖，整体呈部分支持、尚待验证的态势。
 
 - 支持 [ev_3c47e48a9db71793](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Tempus will also provide the Company with access to a certain number of de-identified pathology records with linked clinical data during the term of the TxFM License Agreement.
-- 支持 [ev_a29027d388134e7c](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): we obtained an exclusive (even as to Takeda and its affiliates), worldwide, sublicensable under certain conditions, transferable, royalty-bearing license to certain Takeda patents, know-how and materials related to develop, manufacture and commercialize Takeda’s clinical-stage compound known as TAK-733, a non-ATP-competitive allosteric inhibitor of MEK1 and MEK2
-- 支持 [ev_f2bd4d83f8603fea](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): Cost of revenue consists of the Company’s costs to provide services for drug discovery required under performance obligations with partnership customers.
-- 支持 [ev_5c9cc242598fca8e](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): the acceptance fee for the completion of a Phenomap for one of our neuroscience performance obligations
-- 支持 [ev_f9af4ab25e97f4ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology.
+- 支持 [ev_93b17ea209a2744d](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): our ability to shift our wet-lab from a source of data generation to a model for validating data from AI-generated results and the projected impact of our ClinTech platform on our business
+- 支持 [ev_35ab4a0afa205e3b](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We recognized revenue related to the acceptance fee for the completion of a Phenomap for one of our neuroscience performance obligations.
 - 支持 [ev_8b0af9c428298ce0](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Clinical FAP REC-4881 5,750 2,101 3,649 >100% 12,705 6,925 5,780 83 % RBM39 REC-1245 3,996 1,193 2,803 >100% 9,657 5,643 4,014 71 %
 - 支持 [ev_58fa039e1e225d58](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): the increase in revenue compared to the prior year was due to revenue recognized from our partnership with Sanofi.
-- 支持 [ev_2ac7a1a89452b02f](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the increase in revenue compared to the prior period was primarily due to our Sanofi partnership, for which the Company achieved a $10.0 million milestone for an immunology small molecule development candidate.
-- 支持 [ev_e82d4ded48c79845](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): the increase in revenue compared to the prior year was due to revenue recognized from our partnership with Roche. We recognized revenue related to the acceptance fee for the completion of a Phenomap for one of our neuroscience performance obligations.
-- 支持 [ev_9ff4fbd79fa4b366](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology. Permitted uses include diagnostic applications, clinical applications, and Tempus's internal research and development.
+- 支持 [ev_bd0e516a8696c783](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): the increase in revenue compared to the prior year was due to revenue recognized from our partnership with Roche.
+- 支持 [ev_7c81eda9c0a4bb14](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据以专利为主：公司自有REC-3964（2042年到期）、REC-1245（2043年）、REC-617（2041年）等多项组成物专利（company_controls），但REC-4881和REC-2282的组成物专利来自许可且预计在上市前到期（company_depends）；REC-4881和REC-1245均为潜在首创疗法并获FDA孤儿药/快速通道认定；数据和云基础设施依赖第三方（Tempus病理数据、第三方开源软件），均属company_depends，不支持瓶颈门槛。多环节控制方面，公司自主运行AI基础模型（model_software）和药物设计（design），并自制iPSC神经元细胞（manufacturing），但对外数据（data）依赖Tempus，商业化（sales）依赖Sanofi和Roche，链条末端不在公司手中。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。
 
 - 支持 [ev_c41aadd70ef42c2a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own a patent and patent applications related to the composition of matter and methods of inhibiting the toxin produced by Clostridioides difficile in the gastrointestinal tract using REC-3964. Currently, we expect our issued patent related to REC-3964 to expire no earlier than 2042
-- 支持 [ev_d2ee76ce7be4baa9](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617. Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2041
+- 支持 [ev_3c59663269bea3e6](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617.
 - 支持 [ev_e08079c2abd7b987](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to the composition of matter and methods of treating biomarker-enriched solid tumors and lymphoma using REC-1245. Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2043
-- 支持 [ev_351cb6092fee1e18](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): REC-4881, a potential first-in-class oral therapy granted FDA Orphan Drug and Fast Track designations, is designed to address both Wnt/β-catenin initiation and MAPK evolution pathways.
-- 支持 [ev_f6599a7bc79ed5e5](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): REC-1245 is a potential first-in-class oral molecular glue designed to exploit a synthetic-lethal vulnerability in cancers by degrading RBM39
+- 支持 [ev_f9af4ab25e97f4ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology.
 - 反证 [ev_315dc723771b15e3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): While we license composition of matter patents for REC-4881 and REC-2282, we expect these patents to expire prior to commercial launch.
 - 反证 [ev_3c47e48a9db71793](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Tempus will also provide the Company with access to a certain number of de-identified pathology records with linked clinical data during the term of the TxFM License Agreement.
+- 反证 [ev_532d10d6264f37b8](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): decrease the aggregate total of unique records of de-identified data the Company may access during the term.
 - 反证 [ev_ad1c869ea7a419b8](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): our ability to utilize third-party open source software and cloud-based infrastructure, on which we are dependent
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。RXRX的收入来自具名付费客户：Sanofi（1亿美元预付款+已赚取约4400万美元里程碑款项，交易价格1.66亿美元）和Roche/Genentech（1.5亿美元预付款+两笔各3000万美元里程碑款项，交易价格2.1亿美元），均有实际付款记录；Merck KGaA仅见于XBRL标签，无可读叙述性付款证据，列为合作公告。公司存在两大客户集中度风险，且所有协作协议均可由合作方单方面终止。
+按 Serenity 规则：一手文件披露了客户采用或使用。Recursion 已披露 Sanofi 实际到账款项（1 亿美元首付 + 截至 2026 年 9 月约 4400 万美元可变对价）及 Roche 实际到账款项（1.5 亿美元首付 + 两笔各 3000 万美元验收费），构成有名有据的客户支付证据；Merck KGaA 合作仅见于 XBRL 标签，无到账金额披露，仅作为合作公告登记；其他风险主要为两大客户收入集中度及合作协议可由合作方随时终止。
 
-- 支持 [ev_200a5c7a310d2688](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Company received a $ 100.0 million non-refundable upfront payment. In September 2026, the Company achieved a $ 10.0 million milestone for an immunology small molecule development candidate from the Company’s research collaboration. The Company has earned variable consideration related to this agreement totaling approximately $ 44.0 million.
-- 支持 [ev_0e350ff184d83539](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Company has determined the transaction price to be $ 166.0 million for the initial performance obligations, comprised of the upfront payment, milestones that have been achieved and estimated additional target exercises.
-- 支持 [ev_166ba7a94d314b95](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): In January 2022, Recursion received a $ 150.0 million non-refundable upfront payment from the Company’s collaboration with Roche. In September 2024, Recursion received a $ 30.0 million milestone payment (“acceptance fee 1”), which was an acceptance fee related to the first accepted neuroscience Phenomap. In October 2025, Recursion received another $ 30.0 million milestone payment (“acceptance fee 2”), which was an acceptance fee related to the second accepted neuroscience Phenomap.
-- 支持 [ev_11dfad3b1ebd400a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Company has determined the transaction price to be $ 210.0 million, comprised of the upfront payment and the acceptance fees.
+- 支持 [ev_b3c59a5480c45c52](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Company received a $ 100.0 million non-refundable upfront payment.
+- 支持 [ev_967b37d2ee11a0f0](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): In September 2026, the Company achieved a $ 10.0 million milestone for an immunology small molecule development candidate from the Company’s research collaboration.
+- 支持 [ev_8948d84b8fbf76e6](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Company has earned variable consideration related to this agreement totaling approximately $ 44.0 million.
+- 支持 [ev_bf5b23f10033d13c](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): In January 2022, Recursion received a $ 150.0 million non-refundable upfront payment from the Company’s collaboration with Roche.
+- 支持 [ev_e6b71e9783084408](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): In September 2024, Recursion received a $ 30.0 million milestone payment (“acceptance fee 1”), which was an acceptance fee related to the first accepted neuroscience Phenomap. In October 2025, Recursion received another $ 30.0 million milestone payment (“acceptance fee 2”), which was an acceptance fee related to the second accepted neuroscience Phenomap.
 - 支持 [ev_2e702bb4c2f6c42f](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): rxrx:MerckKGaAMerckMember us-gaap:CollaborativeArrangementMember 2023-09-30 0001601830 us-gaap:CollaborativeArrangementMember rxrx:DiscoveryDevelopmentAndSalesMilestonesMember rxrx:MerckKGaAMerckMember 2023-09-30
+- 支持 [ev_ff84bb527affa035](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): In December 2021, Recursion entered into a collaboration and license agreement with Roche and Genentech (collectively referred to as Roche). Recursion is constructing, using the Company’s imaging technology and proprietary machine-learning algorithms, unique maps of the inferred relationships amongst perturbation phenotypes in a given cellular context with the goal to discover and develop therapeutic small molecule programs in a gastrointestinal cancer indication and in key areas of neuroscience.
 
 ### pure_play: pass
 
@@ -5497,23 +5491,25 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ### multi_node_control: pass
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design、manufacturing）。瓶颈证据以专利为主：公司自有REC-3964（2042年到期）、REC-1245（2043年）、REC-617（2041年）等多项组成物专利（company_controls），但REC-4881和REC-2282的组成物专利来自许可且预计在上市前到期（company_depends）；REC-4881和REC-1245均为潜在首创疗法并获FDA孤儿药/快速通道认定；数据和云基础设施依赖第三方（Tempus病理数据、第三方开源软件），均属company_depends，不支持瓶颈门槛。多环节控制方面，公司自主运行AI基础模型（model_software）和药物设计（design），并自制iPSC神经元细胞（manufacturing），但对外数据（data）依赖Tempus，商业化（sales）依赖Sanofi和Roche，链条末端不在公司手中。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing）。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。
 
-- 支持 [ev_40d7568b9f91202c](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The opportunity was identified through unbiased phenotypic screening using Recursion’s proprietary AI foundation models, which revealed MEK1/2 inhibition as a potential way to reverse cellular phenotypes associated with APC loss
+- 支持 [ev_c009d324852ba479](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Powered by proprietary multimodal data, purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines that matter — faster, better, and at scale
+- 支持 [ev_55408d953cf6cce4](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines that matter — faster, better, and at scale
+- 支持 [ev_f9af4ab25e97f4ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology.
+- 支持 [ev_82a2ced2237b6d26](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Recursion is constructing, using the Company’s imaging technology and proprietary machine-learning algorithms, unique maps of the inferred relationships amongst perturbation phenotypes in a given cellular context
 - 支持 [ev_e29f1f133689f39a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Recursion platform contributed each of the three core elements of the program: the target, the molecule and the initial hypotheses on which patients are most likely to benefit.
 - 支持 [ev_3725dcd232bb6823](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): REC-1245 was identified within 18 months after screening only 204 compounds using Recursion’s design platform.
-- 支持 [ev_42f7a658eddfdb00](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): over 1 trillion internally manufactured iPSC-derived neuronal cells
 - 支持 [ev_b0b183d569830fec](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The candidate was delivered by the combination of Recursion’s integrated AI-enabled drug design platform and small-molecule chemistry capabilities with Sanofi’s deep expertise in drug discovery and immunology.
+- 支持 [ev_1681341b01afc6c4](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the first whole-genome CRISPR knockout map, which was built by Recursion in partnership with Roche and Genentech from a subset of over 1 trillion internally manufactured iPSC-derived neuronal cells
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。通道揭示了RXRX的上游输入（Tempus去识别化临床记录、Takeda授权化合物TAK-733、第三方CDMO药物制造、第三方平台试剂设备供应商）、公司产品（Phenomap生物图谱、TxFM AI模型及REC-4881/REC-1245临床资产）以及下游用户（Sanofi免疫学小分子合作、Roche神经科学Phenomap、Tempus肿瘤学TxFM许可）之间的具体关系。实际财务数据中，2025年全年总收入同比增长27%（7.47亿美元）、Roche 3000万美元Phenomap验收里程碑（2025年第四季度）、Sanofi 1000万美元免疫学候选药物里程碑（2026年第三季度）及TxFM 1200万美元许可费（2026年9月）均与论点"合作里程碑及临床资产提供多种获胜路径"一致，但2026年前九个月运营收入同比下降19%与论点相悖，持续扩大的净亏损（2025年6.45亿美元）与论点无直接关联。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。供应链图谱显示，上游依赖合同制造商（CDMOs）、第三方仪器/试剂供应商及Tempus病理数据记录，核心产品为ClinTech平台、Phenomap神经科学图谱及临床候选药物REC-4881/REC-1245，下游付款方为战略合作伙伴Sanofi、Roche及TxFM许可受让方Tempus。财报方面，FY2025年营收同比增长27%、Q3 2026单季度同比超100%增长及Sanofi/Roche两笔各3000万美元里程碑兑现均与"多路径获胜"论点一致，但2026年前九个月营收同比下降19%与论点相悖，整体呈部分支持、尚待验证的态势。
 
-- 支持 [ev_07abf13fef349093](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): Total revenue 74,681 58,839 44,575 15,842 26.9 % 14,264 32.0 %
-- 支持 [ev_e9b6a309b8dd60ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the $ 30.0 million variable consideration for the second acceptance fee until the map was accepted, which was during the fourth quarter of 2025.
-- 支持 [ev_539b9e08d4320f14](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Total revenue 18,552 5,175 32,694 39,143
+- 支持 [ev_241b47224233c1a7](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): Operating revenue $ 74,256 $ 58,488 $ 43,876 $ 15,768 27.0 % $ 14,612 33.3 %
 - 支持 [ev_2ac7a1a89452b02f](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the increase in revenue compared to the prior period was primarily due to our Sanofi partnership, for which the Company achieved a $10.0 million milestone for an immunology small molecule development candidate.
-- 支持 [ev_063432cb068a83ff](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Tempus will pay the Company a non-refundable license fee of $ 12.0 million in two installments of
+- 支持 [ev_d293f8b085906af3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): The consideration did not include the $30 million milestone until the map was accepted, which was during the third quarter of 2024.
+- 支持 [ev_38b1cac49c5ab5d3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The consideration did not include the $ 30.0 million variable consideration for the second acceptance fee until the map was accepted, which was during the fourth quarter of 2025.
 - 反证 [ev_f911148ff5db62c1](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Operating revenue $ 18,055 $ 4,983 $ 13,072 >100% $ 31,659 $ 38,905 $ (7,246) (19) %
 
 ### counter_thesis: pass
@@ -5544,7 +5540,7 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ### management_governance: partial
 
-按 Serenity 规则：继任未定，不能评为通过。CEO（Najat Khan）与CFO（Ben Taylor）经2026年11月2日10-Q签署及2026年4月21日代理委托书确认在任；无开放性调查披露；但董事会主席Gibson不寻求连任且无具名继任人，接任人选待董事会另行任命，构成未决继任问题。
+按 Serenity 规则：继任未定，不能评为通过。CEO（Najat Khan）与CFO（Ben Taylor）经2026年11月2日10-Q签署及2026年4月21日代理委托书确认在任；无开放性调查披露；但董事会主席Gibson不寻常连任且无具名继任人，接任人选待董事会另行任命，构成未决继任问题。
 
 - 支持 [ev_758aec7c922db4ec](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): By: /s/ Najat Khan Najat Khan Chief Executive Officer (Principal Executive Officer) By: /s/ Ben Taylor Ben Taylor Chief Financial Officer (Principal Financial and Accounting Officer)
 - 支持 [ev_c9fb81d03523d858](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): Name Age Position Najat Khan 42 Chief Executive Officer and President Ben Taylor 48 Chief Financial Officer and President of Recursion UK
@@ -5861,36 +5857,40 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ## SOPH · complete
 
-审查记录：`state/serenity-reviews/SOPH-claude-74fc1b06c30f70f60b7e.json`
+审查记录：`state/serenity-reviews/SOPH-claude-df0dd34496666e2db8c5.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。图谱：上游依赖微软Azure等云服务商及IDT/Qiagen/NEB等消耗品供应商，以及第三方制造商和七家整合访问实验室；产品为SOPHiA DDM云原生多模态AI分析平台及生物制药应用套件；下游覆盖医院、参考实验室和制药/生物技术/CRO客户。结果方面，2025财年平台收入7490万美元（同比+18%）、分析量增长11%、NDR升至115%均与论点一致；但2025年生物制药收入同比小幅下降70万美元，与论点中"支持生物制药项目"的增长含义不符。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱显示，SOPHiA 以微软 Azure 为核心云基础设施，依赖 IDT、Qiagen、NEB 等提供测序消耗品，并通过七个国家的七家合作实验室执行整合接入测序；下游客户涵盖医院、参考实验室、生物制药公司及分销商，支付方包括 CMS/Medicare/Medicaid 和私人保险。财务结果方面，2025 年总收入增长 19%（至 7730 万美元）、平台分析量增长 11%、核心客户数增至 528、NDR 升至 115%，均与论点中"分布式医疗网络云平台规模扩张"高度一致；但生物制药收入同比小幅下降 70 万美元且全年仅服务四家生物制药客户，与论点中"支持生物制药项目"这一维度部分不一致。
 
-- 支持 [ev_4f864bd7c5cada91](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our platform production environment currently runs on Microsoft Azure. As our platform architecture is vendor-agnostic, we could readily deploy our solutions onto any cloud infrastructure, as well as on-premise if necessary. We have ongoing research and development projects on all major cloud solution providers, including Microsoft Azure, Amazon Web Services and Google Cloud Platform.
-- 支持 [ev_0cc27983787ca261](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we work with Integrated DNA Technologies (“IDT”), Qiagen, New England Biolabs (“NEB”), Watchmaker Genomics, Inc. and others for consumables and hardware equipment.
-- 支持 [ev_9f26d4c4b0a5c369](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our platform is a cloud-native software platform. To deploy our platform, we rely on cloud-based service providers.
+- 支持 [ev_cdcf1166dfa7bf7e](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our platform production environment currently runs on Microsoft Azure.
+- 支持 [ev_b0abe248d8c47005](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we work with Integrated DNA Technologies (“IDT”), Qiagen, New England Biolabs (“NEB”), Watchmaker Genomics, Inc. and others for consumables and hardware equipment
+- 支持 [ev_4831004313925b5f](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we collaborated with seven laboratories across seven countries to provide this service
 - 支持 [ev_9b07d891647fd746](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): These radiomics features can then be aggregated with genomics, clinical and biological data from the same patient.
-- 支持 [ev_cb4cb6716d214edc](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Leveraging both our SOPHiA DDM Platform genomic applications and our customers’ own proprietary data through our AI/ML-powered multimodal analytics capabilities, we help customers solve development complexities and bottlenecks across the biopharma value chain.
-- 支持 [ev_a5db6e7859130fde](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we offer four branded applications: SOPHiA Insights, SOPHiA Trial Match, SOPHiA Awareness and SOPHiA CDx, to address the needs of our biopharmaceutical and biotechnology customers, including diagnostic assay development, clinical trial matching and application, drug and therapeutic design optimization, and diagnostic assay deployment.
+- 支持 [ev_e7fba87d1cd8d1c7](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): SOPHiA Insights, SOPHiA Trial Match, SOPHiA Awareness and SOPHiA CDx, to address the needs of our biopharmaceutical and biotechnology customers
 - 支持 [ev_d8405732c2b84740](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): We also derive revenue from the sale of licenses for our Alamut suite of genomics mutations interpretation software.
 - 支持 [ev_aec9b0b791c82e93](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our clinical customers include academic and non-academic hospitals (including comprehensive cancer centers and children’s hospitals), and reference and specialty laboratories.
-- 支持 [ev_d4ffde5af156767d](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): In the biopharma market, we currently serve three types of customers: pharmaceutical companies, biotechnology companies, and CROs.
+- 支持 [ev_d36325da938ae770](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we currently serve three types of customers: pharmaceutical companies, biotechnology companies, and CROs.
+- 支持 [ev_24c3ebb2684af98c](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we generated $8.7 million and $8.2 million, respectively, of revenue from one of our largest distributors
+- 支持 [ev_f57b2d4dcafd6ba6](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): health maintenance organizations, managed care organizations, pharmacy benefit managers, federal and state government health administration authorities, private health coverage insurers and other third-party payors provide coverage for and establish adequate reimbursement levels
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据：公司拥有若干已授权专利和商业秘密保护其 SOPHiA DDM 平台核心算法（company_controls），但同时依赖授权方维护被许可专利，并依赖第三方仪器和耗材完成端到端工作流（company_depends）；原文未点名具体竞争对手，亦无市场份额或唯一供应地位的证据，不足以支撑卡脖子门槛。多环节控制：公司自建数据处理（data）和平台软件（model_software）两个环节均绑定 SOPHiA DDM Platform，但测序服务和仪器制造均外包给第三方合作方，链条中两个连续环节均由公司独立掌控的证据不充分。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。护城河来自 SOPHiA DDM 平台的专利组合（10 项美国已授权专利、67 项境外专利）及未专利化的分析算法商业秘密，但公司同时依赖外部许可方维持所授权专利的有效性，构成上游依赖风险；文中未点名任何竞争对手或替代品。公司自主构建并运营云原生 DDM 软件/AI 层，以及从客户数据中生成 Insights，而数据生成所需的 NGS 仪器、耗材及部分测序服务均依赖第三方厂商和合作实验室。
 
 - 支持 [ev_73e004f02558481e](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we solely owned 10 issued U.S. patents, 21 pending U.S. patent applications, 67 issued patents in foreign jurisdictions and approximately 42 pending patent applications in foreign jurisdictions
-- 支持 [ev_1b0dc03320164e5f](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): our analysis techniques and analysis generated using our proprietary algorithms in the context of our SOPHiA DDM Platform, are better kept as trade secrets in order to protect and maintain our competitive position
-- 反证 [ev_f0087a0537cedf51](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we bundle third-party instruments and consumable products with our analytics solution to provide customers the ability to perform end-to-end workflows
+- 支持 [ev_aa658bca92634abc](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): one issued patent in Israel, one issued patent in Australia, one issued patent in Brazil, one issued patent in Europe, one issued patent in India, three pending U.S. patent applications and two pending foreign patent applications in Canada and China relating to our algorithm for next generation sequencing data which is used in our SOPHiA DDM Platform
+- 支持 [ev_93e5a9a9b1979dfd](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): We also rely on trade secrets, including know-how, unpatented technology and other proprietary information, to strengthen our competitive position.
+- 支持 [ev_f2a4b5da081fe3f2](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): certain technologies that are not amenable to, or that we do not presently consider appropriate for, patent protection, such as our analysis techniques and analysis generated using our proprietary algorithms in the context of our SOPHiA DDM Platform, are better kept as trade secrets in order to protect and maintain our competitive position and aspects of our business and prevent competitors from reverse-engineering or copying our technologies.
+- 反证 [ev_3be96c5a5cff2472](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our licensors may not successfully prosecute the patent applications licensed to us, by failing to draft or prosecute the patents and patent applications licensed to us in compliance with applicable laws and regulations, which may affect the validity and enforceability of such patents or any patents that may issue from such applications.
+- 反证 [ev_3592e4fd94e20f54](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): If our licensors fail to obtain and maintain a patent or other protection for the proprietary intellectual property we license from such licensor, we could lose our rights to such intellectual property or the exclusivity of such rights, and our competitors could market competing technology using such intellectual property. In that event, we may be required to expend significant time and resources to develop or license replacement technology.
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。披露的采用证据包括：截至2025年12月31日核心基因组客户528家（2024年472家）、平台分析量391,698次、生物制药客户4家；无合作伙伴公告披露。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了可量化的采用证据：临床端核心基因组客户528家（2025年末）、年度分析量391,698次（同比增11%）、净收入留存率115%；生物制药端全年仅服务4家客户，业务仍处于早期阶段。原文未出现具体的合作伙伴关系公告（无具名协议或合作方）。
 
-- 支持 [ev_e083a50e5bd11226](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Core Genomics Customers 528 472
+- 支持 [ev_72397ab165ff5986](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Core Genomics Customers 528 472 We track the number of our Core Genomics Customers, defined as the number of customers who performed revenue generating analyses on our SOPHiA DDM Platform during the specified time period
 - 支持 [ev_cafc9fa8448e00a7](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Analysis volume increased to 391,698 in the year ended December 31, 2025 from 352,628 in the year ended December 31, 2024.
 - 支持 [ev_201c89314bb9114b](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): We served four biopharma customers accross multiple programs during the fiscal year ended December 31, 2025.
 - 支持 [ev_749f3cf370d6d90a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Net dollar retention increased to 115% as of December 31, 2025 from 104% as of December 31, 2024.
@@ -5903,22 +5903,25 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（data、model_software）不足两个或互不相连。卡脖子证据：公司拥有若干已授权专利和商业秘密保护其 SOPHiA DDM 平台核心算法（company_controls），但同时依赖授权方维护被许可专利，并依赖第三方仪器和耗材完成端到端工作流（company_depends）；原文未点名具体竞争对手，亦无市场份额或唯一供应地位的证据，不足以支撑卡脖子门槛。多环节控制：公司自建数据处理（data）和平台软件（model_software）两个环节均绑定 SOPHiA DDM Platform，但测序服务和仪器制造均外包给第三方合作方，链条中两个连续环节均由公司独立掌控的证据不充分。
+按 Serenity 规则：自己控制的环节（data、model_software）不足两个或互不相连。护城河来自 SOPHiA DDM 平台的专利组合（10 项美国已授权专利、67 项境外专利）及未专利化的分析算法商业秘密，但公司同时依赖外部许可方维持所授权专利的有效性，构成上游依赖风险；文中未点名任何竞争对手或替代品。公司自主构建并运营云原生 DDM 软件/AI 层，以及从客户数据中生成 Insights，而数据生成所需的 NGS 仪器、耗材及部分测序服务均依赖第三方厂商和合作实验室。
 
-- 支持 [ev_028dfa1fc24a3828](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our SOPHiA DDM Platform is a global, cloud-native software platform that we began building in 2011. It is powered by our SOPHiA AI that standardizes, computes and analyzes digital health data
-- 支持 [ev_cf20adb87c88797e](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): we process thousands of genetic profiles for our customers around the world
+- 支持 [ev_583ab736cb415c05](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): We are a cloud-native software technology company in the healthcare space dedicated to establishing the practice of data-driven medicine as the standard of care and for life sciences research. We purposefully built a cloud-native software platform capable of analyzing data and generating insights from complex multimodal data sets and different diagnostic modalities.
+- 支持 [ev_c4cd64e0dd6e7737](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Our SOPHiA DDM Platform is a global, cloud-native software platform that we began building in 2011. It is powered by our SOPHiA AI that standardizes, computes and analyzes digital health data, generating insights from complex multimodal data sets
+- 支持 [ev_18a57d63c4ce6ec2](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Insights are generated using our proprietary algorithms in the context of our SOPHiA DDM Platform and constitute our know-how and trade secrets.
 - 缺口：按 Serenity 规则：自己控制的环节（data、model_software）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。图谱：上游依赖微软Azure等云服务商及IDT/Qiagen/NEB等消耗品供应商，以及第三方制造商和七家整合访问实验室；产品为SOPHiA DDM云原生多模态AI分析平台及生物制药应用套件；下游覆盖医院、参考实验室和制药/生物技术/CRO客户。结果方面，2025财年平台收入7490万美元（同比+18%）、分析量增长11%、NDR升至115%均与论点一致；但2025年生物制药收入同比小幅下降70万美元，与论点中"支持生物制药项目"的增长含义不符。
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。供应链图谱显示，SOPHiA 以微软 Azure 为核心云基础设施，依赖 IDT、Qiagen、NEB 等提供测序消耗品，并通过七个国家的七家合作实验室执行整合接入测序；下游客户涵盖医院、参考实验室、生物制药公司及分销商，支付方包括 CMS/Medicare/Medicaid 和私人保险。财务结果方面，2025 年总收入增长 19%（至 7730 万美元）、平台分析量增长 11%、核心客户数增至 528、NDR 升至 115%，均与论点中"分布式医疗网络云平台规模扩张"高度一致；但生物制药收入同比小幅下降 70 万美元且全年仅服务四家生物制药客户，与论点中"支持生物制药项目"这一维度部分不一致。
 
 - 支持 [ev_a206f4802b12b922](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Revenue was $77.3 million for the year ended December 31, 2025, compared to $65.2 million for the year ended December 31, 2024.
 - 支持 [ev_f52d1b7aa075b602](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): SOPHiA DDM Platform revenue was $74.9 million for the year ended December 31, 2025 compared to $63.5 million for the year ended December 31, 2024.
-- 支持 [ev_025dfbeb93997cac](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Analysis volume increased to 391,698 in the year ended December 31, 2025 from 352,628 in the year ended December 31, 2024. We observed an increase in chargeable analysis volume of 11% for the year ended December 31, 2025, as compared to the year ended December 31, 2024.
+- 支持 [ev_6391d3cb0136fc34](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Analysis volume increased to 391,698 in the year ended December 31, 2025 from 352,628 in the year ended December 31, 2024. We observed an increase in chargeable analysis volume of 11% for the year ended December 31, 2025
 - 支持 [ev_6f02b44432974081](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Core Genomics Customers increased to 528 as of December 31, 2025 from 472 as of December 31, 2024.
 - 支持 [ev_749f3cf370d6d90a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Net dollar retention increased to 115% as of December 31, 2025 from 104% as of December 31, 2024.
-- 反证 [ev_45e25191b318e5bc](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): partially offset by a slight decrease in biopharma revenue of $0.7 million.
+- 支持 [ev_c8d68e0a0d841b29](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Total revenue $ 77,271 $ 65,173 $ 62,371
+- 反证 [ev_ffa453e11a4b7078](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): partially offset by a slight decrease in biopharma revenue of $0.7 million
+- 反证 [ev_201c89314bb9114b](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): We served four biopharma customers accross multiple programs during the fiscal year ended December 31, 2025.
 
 ### counter_thesis: pass
 
@@ -5951,15 +5954,15 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Ross Muken 已由 2026 年 11 月 Q3 6-K 明确确认在任——原总裁，经 2026 年 1 月宣布、7 月生效的具名计划晋升，前任 CEO Jurgi Camblong 交接已完成，无悬空缺位；CFO George Cardoza 见于 2026-03-03 年报花名册（截至 2026 年 2 月 15 日），作为外国私人发行人，年报花名册在无离职或变更记录的情况下视为现行有效。通道内无任何调查披露。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Ross Muken 已由多份 Q2/Q3 6-K 确认在任（2026年1月宣布、7月生效的具名晋升，原 CEO Camblong 交接已完成，无悬空缺位）；CFO George Cardoza 见于2026-03-03年报花名册（以2026年2月15日为准），通道内无任何离职或变更记录，作为外国私人发行人以年报为准；无任何调查披露。
 
 - 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
-- 支持 [ev_c20ab345508aca56](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
+- 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
 - 支持 [ev_37e44de940fc1a2a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): George Cardoza Chief Financial Officer 64
 - 支持 [ev_a9bc5210ea5a74e1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Ages are as of February 15, 2026.
-- 支持 [ev_958f6b320d7dc73c](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Jurgi Camblong Chief Executive Officer and Director 47 Ross Muken President 46 George Cardoza Chief Financial Officer 64
-- 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
 - 支持 [ev_1497bbfc4d375925](https://www.sec.gov/Archives/edgar/data/1840706/000162828026052125/sophiageneticssaex993q22026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
+- 支持 [ev_c20ab345508aca56](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
+- 支持 [ev_958f6b320d7dc73c](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Jurgi Camblong Chief Executive Officer and Director 47 Ross Muken President 46 George Cardoza Chief Financial Officer 64
 
 ## TECX · complete
 
@@ -6065,48 +6068,49 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TEM · complete
 
-审查记录：`state/serenity-reviews/TEM-claude-7f02b5a4364e2e5d1b85.json`
+审查记录：`state/serenity-reviews/TEM-claude-4a6b0495b1e9afdbe7f7.json`
 
 ### supply_chain_map: pass
 
-按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图显示TEM以肿瘤/遗传诊断测试（辅以Personalis参考实验室服务、Pathos基础模型协议及第三方云基础设施）为上游数据来源，以去标识化多模态临床/分子/影像数据集及AI配对服务为产品，以制药生物技术公司（覆盖最大前20家中的19家）、肿瘤科医生、遗传咨询师及临床试验赞助商为下游。各期实际数据均与论题一致：Insights收入从2023年1.176亿美元连续增至2025年2.579亿美元、2026年前三季度再达2.379亿美元，诊断测试量2025年全年约80.1万次同比增196%，2026年Q3肿瘤测试量同比再增32%，印证了每增加一次测试和患者记录即强化数据网络与模型价值的核心逻辑；唯一标注为无关的r12系SB Tempus初始数据许可协议于2026年3月到期后自然归零，非产品需求衰退。
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链地图显示，TEM 以 Personalis 实验室协议和第三方云基础设施为上游投入，整合出诊断检测与去标识化多模态数据两条产品线，销售给制药/生技公司、Medicare/商业支付方及肿瘤科医生等下游用户。全部主要收入与检测量指标（总收入2025年同比+83%、Insights收入2023—Q3 2026连续增长、肿瘤检测量Q3 2026同比+32%）均与论点"追加检测和健康系统整合能持续提升数据网络价值"高度一致；净亏损与论点无关，已单独标注。
 
-- 支持 [ev_2e56c80651ca2d42](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): the Company entered into a Commercialization and Reference Laboratory Agreement with Personalis, which was subsequently amended in August 2024 and July 2025.
-- 支持 [ev_d1072fb3cbdb6ad5](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): a $25.0 million increase in related party asset, due to future services to be provided by Pathos under the Pathos Master Agreement
-- 支持 [ev_64563bd18b85cb4c](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Oncology testing includes revenue from diagnostics, PCR profiling, and other anatomic and molecular pathology testing
-- 支持 [ev_e156885bc76ecad5](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Hereditary testing includes revenue from inherited cancer risk, whole exome and genome profiling for rare conditions, and all other inherited screening testing primarily to genetic counselors.
+- 支持 [ev_a590bbcf6e41c76f](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): In November 2023, the Company entered into a Commercialization and Reference Laboratory Agreement with Personalis, which was subsequently amended in August 2024 and July 2025. The Company agreed to pay up to $ 12.0 million to Personalis over three years as certain milestones are met
+- 支持 [ev_3c502556803bff2a](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Oncology testing includes revenue from diagnostics, PCR profiling, and other anatomic and molecular pathology testing to oncologists, pharmaceutical companies, biotechnology companies, researchers, and other third parties. Hereditary testing includes revenue from inherited cancer risk, whole exome and genome profiling for rare conditions, and all other inherited screening testing primarily to genetic counselors.
 - 支持 [ev_913d32f1cd7a2d79](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we license libraries of linked, de-identified clinical, molecular, and imaging data, and provide a suite of analytic and cloud-and-compute tools for discovery, research, development, and other commercial purposes.
-- 支持 [ev_8d32f4f4fe8a2e1d](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company’s Trials product includes TIME clinical trial matching services and other clinical trial services.
-- 支持 [ev_d717fd9603cebb50](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Customer licenses access to the Company’s enhanced Lens application under a software-as-a-service model.
-- 支持 [ev_fd5146f3e601f7e1](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): the Company granted SB Tempus a limited, non-exclusive, transferable license with a limited right to sublicense certain de-identified data for certain specified uses solely in Japan.
+- 支持 [ev_aa45c8dff9114b74](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Customer licenses access to the Company’s enhanced Lens application under a software-as-a-service model. Customers do not have the right to take possession of the Lens platform application, and the online software product is fully functional once a customer has access.
+- 支持 [ev_11a6fe269baae362](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company’s Trials product includes TIME clinical trial matching services and other clinical trial services. TIME consists primarily of matching patients to clinical trial sponsors of a potential match.
+- 支持 [ev_fe461d8f2eef77f1](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We currently work with 19 of the 20 largest public pharmaceutical companies based on 2024 revenue.
+- 支持 [ev_4ef9569ff9744547](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company receives payments from Medicare, Medicaid, and commercial insurance for clinical orders and directly from research institutions, pharmaceutical companies or other third parties for direct bill orders.
+- 支持 [ev_fd55cfce5100ba51](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Oncology testing includes revenue from diagnostics, PCR profiling, and other anatomic and molecular pathology testing to oncologists, pharmaceutical companies, biotechnology companies, researchers, and other third parties.
+- 支持 [ev_691589af0a1e2337](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): the Company granted SB Tempus a limited, non-exclusive, transferable license with a limited right to sublicense certain de-identified data for certain specified uses solely in Japan
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据方面，Tempus 以"美国最大癌症基因测序商之一"的市场地位、230项已授权美国专利与商业秘密、对 BMS 等大型药企设置的重大终止费构成公司控制型壁垒，同时公司依赖第三方不可撤销数据许可与云计算服务，以及 Pathos 基础模型授权，构成依赖型风险；文件未点名任何竞争对手。多环节控制方面，Tempus 自主完成数据采集结构化（Tempus Platform）、AI 软件与算法工具开发（Tempus Platform）、五个高通量 NGS 实验室制造（Diagnostics）、数据许可销售及分析服务交付（Data and applications），同时依赖第三方 EHR/数据提供商、云计算服务及 Pathos 基础模型补充相应环节。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。
 
 - 支持 [ev_50a9281d245aadaf](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): one of the largest sequencers of cancer patients, and patients with other diseases, in the United States
-- 支持 [ev_3a15a577d02bf5b4](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our patent portfolio and patent applications included 230 issued U.S. patents and allowed applications, 210 pending U.S. non-provisional patent applications
-- 支持 [ev_3327ef37160cbcd0](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We also rely on trade secrets, including know-how, unpatented technology and other proprietary information, to strengthen our competitive position.
+- 支持 [ev_52d6872fde66fa95](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We generally retain the rights we acquire in de-identified data even if our contractual obligations expire or are terminated.
+- 支持 [ev_cefe2f83ecc617cb](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We cover these costs to help facilitate providers’ contribution of data and their corresponding use of our products, which then makes our tests more intelligent
 - 支持 [ev_ed44871db5d8ab62](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we believe our relationships with healthcare institutions provide us with proprietary data to deliver on the promise of AI in healthcare
-- 支持 [ev_3ee4d2f0fbb27078](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): BMS may terminate the Onco SOW upon 12 month s’ prior written notice and payment of a substantial termination fee.
-- 反证 [ev_9e98a1265799b47d](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company has entered into non-cancelable arrangements with third parties, primarily related to data licenses and cloud computing services.
-- 反证 [ev_175e99a0743d5fb1](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): we will receive a license to use the Foundation Model upon its completion
+- 支持 [ev_3a15a577d02bf5b4](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our patent portfolio and patent applications included 230 issued U.S. patents and allowed applications, 210 pending U.S. non-provisional patent applications
+- 反证 [ev_4194ee8aa3d5a8d7](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): non-cancelable arrangements with third parties, primarily related to data licenses and cloud computing services
+- 反证 [ev_c5e74b028b24d71f](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): we will receive a license to use the Foundation Model upon its completion (with certain field restrictions and the right of sublicense to AstraZeneca)
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
 ### customer_dependency: pass
 
-按 Serenity 规则：一手文件披露了客户采用或使用。通道中存在大量已披露的产品实际使用证据：截至2026年9月，逾9,000名医生及250家以上生物科技/制药公司已付费使用，多条产品线收入持续增长，非可撤销多年合同余额达5.14亿美元；同时披露了AstraZeneca主服务协议及Personalis商业化合作协议作为合作公告。
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了超过9,000名医生和19家全球最大药企在使用Tempus平台，Insights/Trials/Next各产品线均有多年实际收入记录（2025年Insights收入2.577亿美元），以及截至2026年9月30日5.14亿美元的未履行多年合同义务，显示出实质性付费客户采用。AstraZeneca为唯一点名付费客户。主要风险包括Data & applications合同含年度退出条款，以及AstraZeneca相关认股权证已于2024年底终止。
 
-- 支持 [ev_a52cc11f1b7c6953](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Since our inception, our offerings have been used by more than 9,000 physicians and we have worked with over 250 biotech companies, as well as 19 of the 20 largest public pharmaceutical companies based on 2025 revenue
+- 支持 [ev_7a39f095a6e5eace](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): our offerings have been used by more than 9,000 physicians and we have worked with over 250 biotech companies, as well as 19 of the 20 largest public pharmaceutical companies based on 2025 revenue
 - 支持 [ev_d2e5642b282e0dfe](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company recognized revenue from Insights products of $ 257.7 million, $ 186.8 million and $ 117.6 million for the years ended December 31, 2025, 2024 and 2023, respectively.
 - 支持 [ev_274c898ea064faaf](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company recognized revenue from Trials products of $ 38.5 million, $ 42.4 million and $ 45.6 million for the years ended December 31, 2025, 2024 and 2023, respectively.
 - 支持 [ev_3588bef4a6d1339a](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company recognized revenue from Next of $ 20.1 million, $ 12.3 million and $ 5.1 million for the years ended December 31, 2025, 2024 and 2023, respectively.
-- 支持 [ev_b9447509c5380c65](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company’s remaining performance obligations related to multi-year contracts was $ 348.1 million as of December 31, 2025
+- 支持 [ev_2a7512f78bc1a53d](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company’s remaining performance obligations related to multi-year contracts was $ 348.1 million as of December 31, 2025, of which the Company expects to recognize approximately 52 % as revenue over the next year
 - 支持 [ev_ae30055a56ae2fb2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized revenue from Insights products of $ 88.9 million and $ 69.0 million for the three months ended September 30, 2026 and 2025, respectively and $ 237.9 million and $ 175.7 million for the nine months ended September 30, 2026 and 2025, respectively.
 - 支持 [ev_195ab74679ce578c](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized revenue from Next of $ 9.6 million and $ 3.2 million for the three months ended September 30, 2026 and 2025, respectively and $ 21.6 million and $ 11.6 million for the nine months ended September 30, 2026 and 2025, respectively.
 - 支持 [ev_37b6b91572196634](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized Diagnostics revenue for direct bill orders of $ 31.0 million and $ 17.5 million for the three months ended September 30, 2026 and 2025, respectively. The Company recognized Diagnostics revenue for direct bill orders of $ 77.7 million and $ 49.9 million for the nine months ended September 30, 2026 and 2025, respectively.
 - 支持 [ev_b9b1108cc7b76675](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): in conjunction with the signing of a November 2021 Master Services Agreement (“the MSA”) with customer AstraZeneca AB (“AstraZeneca”)
-- 支持 [ev_ee9200ac7c7bedc8](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): In November 2023, the Company entered into a Commercialization and Reference Laboratory Agreement with Personalis, which was subsequently amended in August 2024 and July 2025. The Company agreed to pay up to $ 12.0 million to Personalis over three years as certain milestones are met, all of which has been paid as of July 2025.
+- 支持 [ev_24ddaabc374a1b7f](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): In November 2023, the Company entered into a Commercialization and Reference Laboratory Agreement with Personalis, which was subsequently amended in August 2024 and July 2025.
 
 ### pure_play: partial
 
@@ -6116,30 +6120,32 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连。瓶颈证据方面，Tempus 以"美国最大癌症基因测序商之一"的市场地位、230项已授权美国专利与商业秘密、对 BMS 等大型药企设置的重大终止费构成公司控制型壁垒，同时公司依赖第三方不可撤销数据许可与云计算服务，以及 Pathos 基础模型授权，构成依赖型风险；文件未点名任何竞争对手。多环节控制方面，Tempus 自主完成数据采集结构化（Tempus Platform）、AI 软件与算法工具开发（Tempus Platform）、五个高通量 NGS 实验室制造（Diagnostics）、数据许可销售及分析服务交付（Data and applications），同时依赖第三方 EHR/数据提供商、云计算服务及 Pathos 基础模型补充相应环节。
+按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。
 
-- 支持 [ev_1a75a443f0a2a77f](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we began by rebuilding the foundation of how data flows in and out of healthcare institutions, which we refer to as the Tempus Platform
-- 支持 [ev_0bb6e534fa98080a](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We have developed various software tools, including algorithmic agents that leverage large language models, to organize millions of records into a common format that spans a variety of data types.
-- 支持 [ev_a147acd856be9efa](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our five high-throughput diagnostic testing labs in Chicago, Atlanta, Raleigh, Aliso Viejo and Minneapolis. Our labs offer a range of anatomical and molecular NGS tests
-- 支持 [ev_118f9bf4ad2f76af](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): we agreed, on a non-exclusive basis, to provide AstraZeneca with certain of our products and services, including licensed data, sequencing, clinical trial matching
-- 支持 [ev_c17b5cea129c5914](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): provide certain other data analysis and research-related services
+- 支持 [ev_efc3c37c6fcb8733](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We have established data pipes, going to and from providers, which allow for the free exchange of data between physicians, who interpret data, and diagnostic and therapeutic companies, who provide data.
+- 支持 [ev_82b7967d08028043](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We ingest and structure data using optical character recognition, or OCR, natural language processing, or NLP, and proprietary workflow tools along with manual data curation.
+- 支持 [ev_bf09486f753df2f2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): applications and patents related to our Algos business, including claims directed to machine learning diagnostics and predictions in cancer and cardiology
+- 支持 [ev_d9eb282b9dbf3447](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we generate data for our Platform from our five high-throughput diagnostic testing labs in Chicago, Atlanta, Raleigh, Aliso Viejo and Minneapolis
+- 支持 [ev_cfd724d169a633a2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): hese transactions consist of data licensing agreements, AI-enabled clinical trial matching, and analytical services.
+- 支持 [ev_924d66bc68f0e54c](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Services typically involve data analysis and research performed on behalf of the customer by the Company.
 - 缺口：按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连
 
 ### earnings_validation: pass
 
-按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图显示TEM以肿瘤/遗传诊断测试（辅以Personalis参考实验室服务、Pathos基础模型协议及第三方云基础设施）为上游数据来源，以去标识化多模态临床/分子/影像数据集及AI配对服务为产品，以制药生物技术公司（覆盖最大前20家中的19家）、肿瘤科医生、遗传咨询师及临床试验赞助商为下游。各期实际数据均与论题一致：Insights收入从2023年1.176亿美元连续增至2025年2.579亿美元、2026年前三季度再达2.379亿美元，诊断测试量2025年全年约80.1万次同比增196%，2026年Q3肿瘤测试量同比再增32%，印证了每增加一次测试和患者记录即强化数据网络与模型价值的核心逻辑；唯一标注为无关的r12系SB Tempus初始数据许可协议于2026年3月到期后自然归零，非产品需求衰退。
+按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链地图显示，TEM 以 Personalis 实验室协议和第三方云基础设施为上游投入，整合出诊断检测与去标识化多模态数据两条产品线，销售给制药/生技公司、Medicare/商业支付方及肿瘤科医生等下游用户。全部主要收入与检测量指标（总收入2025年同比+83%、Insights收入2023—Q3 2026连续增长、肿瘤检测量Q3 2026同比+32%）均与论点"追加检测和健康系统整合能持续提升数据网络价值"高度一致；净亏损与论点无关，已单独标注。
 
-- 支持 [ev_94f983d916b4c581](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Total net revenue $ 1,271,789 $ 693,398
 - 支持 [ev_e168611c475b1bed](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Diagnostics $ 955,381 $ 451,749 $ 503,632 111 %
 - 支持 [ev_88c04fc919bf208b](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Data and applications 316,408 241,649 74,759 31 %
 - 支持 [ev_6b1ddc73f4738e43](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Volume of tests increased from approximately 270,800 tests for the year ended December 31, 2024 to approximately 801,000 tests for the year ended December 31, 2025
 - 支持 [ev_421a28b00d619471](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Oncology tests increased from approximately 270,800 tests for the year ended December 31, 2024 to approximately 340,500 tests for the year ended December 31, 2025.
-- 支持 [ev_9eecace68c266bb9](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): increased from approximately $1,510 for the year ended December 31, 2024 to approximately $1,600 for the year ended December 31, 2025. The increase in average revenue per Oncology test was driven primarily by increased Medicare reimbursement rates.
 - 支持 [ev_d2e5642b282e0dfe](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): The Company recognized revenue from Insights products of $ 257.7 million, $ 186.8 million and $ 117.6 million for the years ended December 31, 2025, 2024 and 2023, respectively.
-- 支持 [ev_fe461d8f2eef77f1](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We currently work with 19 of the 20 largest public pharmaceutical companies based on 2024 revenue.
+- 支持 [ev_4bd85fbef88d8e6d](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): increase in revenue in the year ended December 31, 2025 is primarily attributable to continued growth from within our existing customer base, as well as adoption of our services by new customers that did not purchase services in the year ended December 31, 2024.
+- 支持 [ev_7d66a821e962cc94](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized revenue for clinical orders of $ 272.5 million and $ 235.4 million for the three months ended September 30, 2026 and 2025, respectively.
+- 支持 [ev_2aac1b6f6ae048f3](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized revenue for clinical orders of $ 776.2 million and $ 638.6 million for the nine months ended September 30, 2026 and 2025, respectively.
 - 支持 [ev_ae30055a56ae2fb2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company recognized revenue from Insights products of $ 88.9 million and $ 69.0 million for the three months ended September 30, 2026 and 2025, respectively and $ 237.9 million and $ 175.7 million for the nine months ended September 30, 2026 and 2025, respectively.
 - 支持 [ev_7b5159b7995011fb](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Volume of tests increased from approximately 217,000 tests for the three months ended September 30, 2025 to approximately 244,500 tests for the three months ended September 30, 2026.
 - 支持 [ev_fdc85ac5cd221687](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Oncology tests increased from approximately 77,000 tests for the three months ended September 30, 2025 to approximately 101,500 tests for the three months ended September 30, 2026.
+- 支持 [ev_dee6e078250bfc57](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): increase in revenue in the nine months ended September 30, 2026 is primarily attributable to continued growth from within our existing customer base, specifically the Pathos Foundation Model agreement, as well as adoption of our services by new customers
 
 ### counter_thesis: pass
 
@@ -6167,12 +6173,12 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky 在 2026 年 11 月的多份 Form 4 中以"CEO and Chairman"身份申报，DEF 14A 确认 James Rogers 担任 CFO；通道内无开放调查或未定继任披露。结构性治理风险包括：Lefkofsky 集 CEO、董事长、10% 以上股东三职于一身，并控制多个关联实体（346 Long LLC 等）。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky在2026年11月多份Form 4中以"CEO and Chairman"身份申报，并于2026年11月2日签署10-Q；James Rogers同日以"Chief Financial Officer"签署同一份10-Q，DEF 14A亦确认其自2021年4月起任职。通道内无开放调查或未定继任披露；结构性治理风险包括CEO/董事长合并、Lefkofsky集三职于一身并控制多个关联实体及一笔关联方飞机租用交易。
 
-- 支持 [ev_a61c31f55632e4a9](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): Eric Lefkofsky 56 Chief Executive Officer, Founder and Director
+- 支持 [ev_430fce4670be8dee](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Eric Lefkofsky Chief Executive Officer, Founder and Chairman (Principal Executive Officer)
+- 支持 [ev_ea6e05efc2b4810e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): James Rogers Chief Financial Officer (Principal Financial Officer)
 - 支持 [ev_7378b22ab04e98a3](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers 40 Chief Financial Officer
 - 支持 [ev_bd6ff1cb922d867e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers has served as our Chief Financial Officer since April 2021.
-- 支持 [ev_bc36a257f372ab47](https://www.sec.gov/Archives/edgar/data/1717115/000202463026000029/xslF345X06/form4-11192026_061107.xml) (primary-document): Chief Financial Officer
 
 ## TLX · complete
 

@@ -101,6 +101,23 @@ def mentions(text: str, term: str) -> bool:
     return re.search(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", text, flags) is not None
 
 
+NEAR = 300   # characters on each side of a company mention
+
+
+def near_mentions(text: str, terms: list[str], window: int = NEAR) -> str:
+    """The text around each mention of the company. In a third-party article the event words must be about the company:
+    an NVIDIA hardware launch listing "Schrödinger FEP+" among supported tools is not a partnership event for SDGR just
+    because "partnership" appears in a paragraph about someone else."""
+    spans = []
+    for term in terms:
+        if not term:
+            continue
+        flags = 0 if len(term) <= 4 else re.IGNORECASE
+        for m in re.finditer(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", text, flags):
+            spans.append(text[max(0, m.start() - window): m.end() + window])
+    return " ... ".join(spans)
+
+
 def classify(text: str, keyword_map: dict[str, list[str]]) -> list[str]:
     lowered = text.lower()
     return [kind for kind, words in keyword_map.items() if any(word.lower() in lowered for word in words)]
@@ -294,7 +311,10 @@ def build(config: dict, articles: list[dict], today: date, crl: dict | None = No
             source_company_match = article.get("source", "").lower().startswith(f"sec {company['ticker'].lower()} ")
             if not source_company_match and not any(mentions(text, alias) for alias in company["aliases"]):
                 continue
-            kinds = classify(text, config["event_keywords"])
+            # The company's own release or filing is about the company throughout; anyone else's article only near the name.
+            own = source_company_match or is_primary(article, company["aliases"])
+            scope = text if own else near_mentions(text, [*company["aliases"], company["ticker"]])
+            kinds = classify(scope, config["event_keywords"])
             if not kinds:
                 continue
             timing_validation = validate_article_timing(article, today)

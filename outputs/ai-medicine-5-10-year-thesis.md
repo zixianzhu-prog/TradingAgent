@@ -65,36 +65,31 @@
 
 ## FDA AI 医疗设备官方验证
 
-当前 FDA 官方清单包含 1614 项设备记录。授权记录只证明具体产品完成相应监管路径，不证明收入、客户依赖、竞争壁垒或股票回报。
+当前 FDA 官方清单包含 0 项设备记录。授权记录只证明具体产品完成相应监管路径，不证明收入、客户依赖、竞争壁垒或股票回报。
 
 | 股票 | FDA 申报方匹配 | 在本系统中的角色 |
 |---|---:|---|
-| GEHC | 107 | direct-or-subsidiary-device-sponsor-evidence |
-| RDNT | 9 | direct-or-subsidiary-device-sponsor-evidence |
-| ISRG | 2 | direct-or-subsidiary-device-sponsor-evidence |
-| IQV | 0 | no-direct-device-sponsor-match; retain as adjacent workflow/infrastructure exposure |
-| NVDA | 0 | no-direct-device-sponsor-match; retain as adjacent workflow/infrastructure exposure |
 
 ## 全覆盖研究分级（13 家）
 
 | 股票 | AI医疗暴露类型 | 研究优先分 | 完整度 | 证据质量 | 具体未完成门槛 | 价格/日期 | P/S及口径 | EV/EBITDA | OCF收益率 | 行动层级 |
 |---|---|---:|---:|---:|---|---|---|---:|---:|---|
-| TEM | 直接精准医疗数据平台 | 93.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | $69.58 / 2026-11-13 | 7.9x / full-year guidance | 待核验 | 待核验/不适用 | 优先深挖 |
-| GEHC | 大型影像设备平台，AI为产品功能层 | 88.0 | 69/100 | 61/100 | 产业链:partial；瓶颈:partial；纯业务暴露:partial；反方论点:partial；治理:partial | $82.77 / 2026-11-13 | 1.7x / latest quarter annualized (not TTM) | 12.2x | 9.7% | 优先深挖 |
-| SDGR | infrastructure research candidate | 86.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | $29.21 / 2026-11-13 | 8.5x / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| CERT | validated workflow infrastructure challenger | 86.0 | 80/100 | 63/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | $11.93 / 2026-11-13 | 4.8x / latest quarter annualized (not TTM) | 待核验 | 6.8% | 优先深挖 |
-| ISRG | 高质量手术机器人平台，AI为次要增量 | 86.0 | 69/100 | 76/100 | 产业链:partial；客户依赖:partial；瓶颈:partial；纯业务暴露:partial；治理:partial | $445.49 / 2026-11-13 | 12.8x / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| RDNT | 影像中心运营商 + AI期权（非纯AI） | 84.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | $76.00 / 2026-11-13 | 2.4x / latest quarter annualized (not TTM) | 16.0x | 待核验/不适用 | 优先深挖 |
-| IQV | 临床数据/CRO平台，AI为效率层 | 82.0 | 56/100 | 79/100 | 产业链:partial；客户依赖:partial；瓶颈:fail；多节点控制:partial；反方论点:partial；治理:partial | $264.86 / 2026-11-13 | 2.5x / full-year guidance | 14.1x | 7.5% | 优先深挖 |
-| HTFL | news-triggered, Serenity-reviewed | 82.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | $48.46 / 2026-11-13 | 14.6x / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| NTRA | scaled diagnostic-data compounder | 81.0 | 72/100 | 71/100 | 客户依赖:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | $314.72 / 2026-11-13 | 15.1x / full-year guidance | 待核验 | 待核验/不适用 | 优先深挖 |
-| CAI | news-triggered, Serenity-reviewed | 80.0 | 95/100 | 66/100 | 瓶颈:partial | $23.04 / 2026-11-13 | 6.0x / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| RXRX | high-upside watchlist | 79.0 | 90/100 | 67/100 | 瓶颈:partial；治理:partial | $3.20 / 2026-11-13 | 不适用 / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| CBLL | news-triggered, Serenity-reviewed | 78.0 | 95/100 | 63/100 | 瓶颈:partial | $26.14 / 2026-11-13 | 8.7x / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 优先深挖 |
-| SOPH | 直接精准医疗数据平台 | 75.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | $7.72 / 2026-11-13 | 7.0x / full-year guidance | 亏损，不适用 | 待核验/不适用 | 优先深挖 |
-| GH | scaled precision-oncology challenger | 74.0 | 38/100 | 64/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:unknown；纯业务暴露:partial；多节点控制:unknown；反方论点:partial；治理:partial | $150.01 / 2026-11-13 | 14.9x / full-year guidance | 亏损，不适用 | 待核验/不适用 | 观察 |
-| ABCL | secondary watchlist | 69.0 | 53/100 | 81/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；反方论点:partial | $11.23 / 2026-11-13 | 不适用 / latest quarter annualized (not TTM) | 待核验 | 待核验/不适用 | 观察 |
-| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 80/100 | 产业链:partial；客户依赖:stale；财报:stale；瓶颈:unknown；多节点控制:partial；反方论点:stale；治理:stale | $160.20 / 2026-11-13 | 10.1x / latest quarter annualized (not TTM) | 待核验 | 2.5% | 事件重验证 |
+| TEM | 直接精准医疗数据平台 | 93.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| GEHC | 大型影像设备平台，AI为产品功能层 | 88.0 | 69/100 | 61/100 | 产业链:partial；瓶颈:partial；纯业务暴露:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| SDGR | infrastructure research candidate | 86.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| CERT | validated workflow infrastructure challenger | 86.0 | 80/100 | 63/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| ISRG | 高质量手术机器人平台，AI为次要增量 | 86.0 | 69/100 | 76/100 | 产业链:partial；客户依赖:partial；瓶颈:partial；纯业务暴露:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| RDNT | 影像中心运营商 + AI期权（非纯AI） | 84.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| IQV | 临床数据/CRO平台，AI为效率层 | 82.0 | 56/100 | 79/100 | 产业链:partial；客户依赖:partial；瓶颈:fail；多节点控制:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| HTFL | news-triggered, Serenity-reviewed | 82.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| NTRA | scaled diagnostic-data compounder | 81.0 | 72/100 | 71/100 | 客户依赖:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| CAI | news-triggered, Serenity-reviewed | 80.0 | 95/100 | 66/100 | 瓶颈:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| RXRX | high-upside watchlist | 79.0 | 90/100 | 67/100 | 瓶颈:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| CBLL | news-triggered, Serenity-reviewed | 78.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| SOPH | 直接精准医疗数据平台 | 75.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| GH | scaled precision-oncology challenger | 74.0 | 38/100 | 64/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:unknown；纯业务暴露:partial；多节点控制:unknown；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 观察 |
+| ABCL | secondary watchlist | 69.0 | 53/100 | 81/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；反方论点:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 观察 |
+| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 72/100 | 产业链:unknown；客户依赖:stale；财报:stale；瓶颈:unknown；纯业务暴露:unknown；多节点控制:unknown；反方论点:stale；治理:stale | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 事件重验证 |
 
 **当前没有任何公司达到正式‘推荐/投资通过’。** 这是因为至少一项硬门槛、证据质量、估值或事件重验证尚未完成。
 
@@ -102,89 +97,10 @@
 
 > 这些是手设权重、增长率、稀释率和终值倍数的排除性敏感度测试，不是模型预测、目标价或证据输出。默认采用标准期望财富口径：先对各情景的稀释后终值财富取期望，再年化；直接平均年化率只作分布辅助。TEM/SOPH使用EV/Sales终值；RDNT使用EV/EBITDA终值，三者不能仅凭回报数字横向比较。
 
-### RDNT
-
-| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 每股年化回报敏感度 |
-|---|---:|---:|---:|---:|---:|---:|
-| bear | 25% | 4.0% | 2.0% | 12.0% | 10.0x | -14.5% |
-| base | 55% | 9.0% | 1.0% | 17.0% | 14.0x | 6.5% |
-| bull | 20% | 14.0% | 0.5% | 22.0% | 18.0x | 24.9% |
-
-**默认期望财富年化回报：8.1%。** 它先对稀释后终值财富取期望，再年化。直接加权三个年化率为 4.9%，仅作分布辅助。
-
-安全边际仅作排除性检验：基准≥12%、悲观≥-10%且输入已核验。当前：**未通过**；输入核验：否。基准达到门槛所需价格 $58.96（相对当前 -22.4%）；悲观达到门槛所需价格 $58.63（相对当前 -22.9%）。
-
-权重依据：Analyst-set priors for a mature imaging operator with a smaller AI option; not empirical probabilities. 净负债假设 $700.0M。Approximation from the company-reported 1.66x net-debt/adjusted-EBITDA ratio and annualized Q3 adjusted EBITDA; replace with audited balance-sheet debt before an investment conclusion.
-
-### SOPH
-
-| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 每股年化回报敏感度 |
-|---|---:|---:|---:|---:|---:|---:|
-| bear | 40% | 7.2% | 8.0% | n/a | 4.7x | -5.6% |
-| base | 45% | 13.1% | 5.0% | n/a | 8.6x | 13.7% |
-| bull | 15% | 19.3% | 3.0% | n/a | 14.8x | 35.4% |
-
-**默认期望财富年化回报：13.0%。** 它先对稀释后终值财富取期望，再年化。直接加权三个年化率为 9.2%，仅作分布辅助。
-
-安全边际仅作排除性检验：基准≥12%、悲观≥-10%且输入已核验。当前：**未通过**；输入核验：否。基准达到门槛所需价格 $8.32（相对当前 7.8%）；悲观达到门槛所需价格 $9.77（相对当前 26.7%）。
-
-权重依据：Analyst-set downside-skewed priors reflecting negative EBITDA and financing risk; not empirical probabilities. 净负债假设 $-93.7M。Uses reported cash and securities as net cash because debt was not separately verified; replace with audited net debt before an investment conclusion.
-
-### TEM
-
-| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 每股年化回报敏感度 |
-|---|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 7.0% | 5.0% | n/a | 4.7x | -8.2% |
-| base | 45% | 12.3% | 3.0% | n/a | 8.6x | 10.8% |
-| bull | 20% | 18.5% | 2.0% | n/a | 14.8x | 31.7% |
-
-**默认期望财富年化回报：12.1%。** 它先对稀释后终值财富取期望，再年化。直接加权三个年化率为 8.3%，仅作分布辅助。
-
-安全边际仅作排除性检验：基准≥12%、悲观≥-10%且输入已核验。当前：**未通过**；输入核验：否。基准达到门槛所需价格 $65.99（相对当前 -5.2%）；悲观达到门槛所需价格 $76.95（相对当前 10.6%）。
-
-权重依据：Analyst-set conservative priors reflecting premium valuation and unresolved debt/dilution evidence; not empirical probabilities. 净负债假设 $0.0M。Debt was not verified in the current snapshot; zero is a simplifying assumption and must be replaced before an investment conclusion.
-
 ## 第三方/客户交叉验证与公平覆盖
 
 > 公司披露、客户/临床研究、独立行业分析和反方材料分开标注。研究发表不等于商业成功；存在公司关联作者时也不标为完全独立。为了避免“先选中者继续积累证据”的自我强化，交叉验证按预设轮次覆盖，不按当前分数挑选；全部13家完成相同证据类别前，比较排名保持 provisional。新增登记不会自动加分，只有下一次逐条引文匹配和反证审查完成后才允许改变门槛。
 
-- **覆盖轮次 1（cross-checked）：** RDNT, SOPH, TEM, CERT, NTRA, GH
-- **覆盖轮次 2（queued）：** SDGR, RXRX, ABCL
-- **覆盖轮次 3（queued）：** GEHC, ISRG, IQV, NVDA
-
-### RDNT — imaging-center operator with an AI/software option
-
-- **AI收入占比：** Q3 2026 Digital Health $32.9M / 总收入 $638.3M = **5.2%**；外部 Digital Health 估算 $20.7M，占总收入 **3.2%**。Digital Health was about 5.2% of consolidated quarterly revenue; applying the disclosed 63% external-customer mix implies about $20.7M, or 3.2% of total revenue, from external Digital Health customers. This is an estimate, not a reported segment line. RDNT is not a pure AI Medicine company.
-- **official_external_customer_disclosure：** [External non-RadNet customers represented about 63% of Digital Health revenue; most new business was with hospitals and health systems.](https://www.sec.gov/Archives/edgar/data/790526/000168316826006125/radnet_ex9901.htm) 独立性：company disclosure filed with SEC。限制：Supports external adoption, but customer names, renewal economics and independently verified ROI remain incomplete.
-- **independent_industry_case：** [BCG used RadNet as an example of redesigning imaging workflows around AI and a unified data platform.](https://www.bcg.com/assets/2026/executive-perspectives-ai-first-companies-health-care-providers.pdf) 独立性：third-party industry analysis。限制：Operational case evidence, not an investment valuation or audited measure of AI revenue.
-- **peer_reviewed_clinical_study：** [A large mammography study reported improved cancer detection using the DeepHealth workflow.](https://pubmed.ncbi.nlm.nih.gov/40374196/) 独立性：peer reviewed with disclosed company ties。限制：Company employee/option conflicts mean this is clinical validation, not fully independent commercial proof.
-- **adversarial_third_party：** [A critical industry analysis argues that customer conflicts and unclear contract economics may weaken the external DeepHealth thesis.](https://newsletter.hntrbrk.com/p/radnet-the-ai-story-that-doesnt-add) 独立性：third-party short-thesis style analysis。限制：Use as a counter-thesis requiring primary-source verification, not as established fact.
-
-### SOPH — direct precision-medicine data and analytics platform
-
-- **customer_lab_validation：** [A multi-laboratory study of 145 ovarian-cancer samples found strong analytical agreement between SOPHiA DDM HRD and an approved comparator, with a stated borderline-result limitation.](https://pubmed.ncbi.nlm.nih.gov/41453730/) 独立性：customer/laboratory authored peer-reviewed study。限制：Clinical comparability does not establish pricing power, retention or company-level profitability.
-- **real_world_clinical_validation：** [A 4,777-case real-world cohort reported the decentralized SOPHiA DDM HRD workflow as reliable for therapeutic guidance.](https://pubmed.ncbi.nlm.nih.gov/41945131/) 独立性：peer-reviewed clinical cohort。限制：Product performance evidence is not evidence of durable customer economics or sufficient cash runway.
-- **official_customer_and_partner_disclosure：** [The company disclosed work with Synnovis and Memorial Sloan Kettering-related products and named additional clinical customers in Q3 2026.](https://www.sec.gov/Archives/edgar/data/1840706/000162828026052125/sophiageneticssaex992q22026.htm) 独立性：company disclosure filed with SEC。限制：Named adoption is useful, but contract size, retention and customer-side ROI are not fully disclosed.
-
-### TEM — direct precision-oncology data and diagnostics platform
-
-- **peer_reviewed_assay_validation：** [The Tempus xT oncology assay was analytically validated across multiple variant classes and clinical specimens.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6481324/) 独立性：peer reviewed with company-affiliated authors。限制：Validates assay performance, not data exclusivity, customer retention, pricing power or investment returns.
-- **multicenter_clinical_use：** [An MD Anderson precision-oncology study used Tempus tumor profiling in a defined patient cohort.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12929784/) 独立性：academic clinical study using the product。限制：Product use does not establish contract economics or a durable information chokepoint.
-
-### CERT — drug-development modeling and regulatory workflow platform
-
-- **regulatory_application：** [FDA workshop material describes PBPK models being used in regulatory decisions and study waivers, supporting the workflow category in which Simcyp operates.](https://www.fda.gov/media/187978/download) 独立性：regulator-authored category evidence。限制：Supports model-informed development, but does not identify Certara revenue, market share or customer dependency.
-- **publication_inventory：** [Certara lists hundreds of peer-reviewed and independent applications of Simcyp.](https://www.certara.com/simcyp-publications-and-independent-applications/) 独立性：company-curated bibliography。限制：The inventory must be sampled and independently verified before it can prove a chokepoint or switching costs.
-
-### NTRA — scaled molecular-diagnostics and longitudinal-data platform
-
-- **peer_reviewed_clinical_validation：** [A long-term breast-cancer cohort reported Signatera detection before clinical or radiologic relapse in 30 of 34 relapsing patients.](https://pubmed.ncbi.nlm.nih.gov/38691816/) 独立性：peer-reviewed clinical study。限制：Disease-specific prognostic performance does not establish reimbursement durability or company valuation.
-- **adversarial_clinical_comparison：** [A colorectal-cancer surveillance study found no advantage over standard imaging plus CEA under the studied protocol.](https://pubmed.ncbi.nlm.nih.gov/35258578/) 独立性：peer-reviewed counter-evidence。限制：Single-center retrospective evidence should challenge, not automatically invalidate, the broader thesis.
-
-### GH — precision-oncology testing and cancer-screening platform
-
-- **regulatory_clinical_validation：** [FDA review reported Shield sensitivity of 83.1% for colorectal cancer and noted limited detection of advanced adenomas and the need for post-approval study.](https://www.accessdata.fda.gov/cdrh_docs/pdf23/P230009B.pdf) 独立性：regulator-reviewed evidence。限制：Regulatory performance evidence does not establish adoption, reimbursement economics or cash generation.
-- **independent_clinical_guidance：** [Clinical guidance reviews blood-based screening as an additional option while preserving limitations relative to established screening methods.](https://www.cghjournal.org/article/S1542-3565%2825%2900320-9/pdf) 独立性：peer-reviewed clinical guidance。限制：Category guidance is not a company-level market-share or valuation endorsement.
 
 ## NVDA 事件重验证说明
 
@@ -199,13 +115,13 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 revenue grew 7.2%, backlog was $23.7 billion and the FDA mapping identified 107 AI-enabled device records under GE manufacturer names.
 - **Serenity作用：** A multi-node distribution and workflow platform, but not a pure AI play; the open question is whether AI raises replacement demand, attachment revenue or pricing power.
 - **竞争对手：** Siemens Healthineers, Philips, Canon Medical, United Imaging
-- **估值快照：** 价格 $82.77（2026-11-13）；估算市值 $37.49B；近似 P/S 1.7x。
-- **乐观情景：** The installed imaging base, 107 mapped FDA AI-device records and workflow software allow AI features to lift replacement demand, service attachment and margins across hospitals.
-- **基准情景：** Core imaging grows mid-single digits and AI improves product competitiveness, but diversified segments make AI-specific revenue difficult to isolate.
-- **悲观情景：** Hospital capital budgets slow, competitors match AI features, debt and acquisition spending constrain flexibility, and AI remains a feature rather than a pricing-power moat.
-- **下一催化剂/验证：** Q4/FY 2026 imaging order growth, AI product adoption and SOFIE acquisition update
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** AI becomes a standard imaging feature shared by all major OEMs, producing no durable pricing power while debt and capital intensity reduce equity upside.
+- **下一催化剂/验证：** Require product-level adoption, AI-linked revenue or order evidence, recurring service attachment, customer retention and margin contribution.
 - **关键风险：** Diversified exposure, hospital capital cycles, $10 billion of debt, acquisition execution and strong imaging competition.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-third-quarter-2026-financial-results) · [来源 2](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
 
 ### RDNT — RadNet / DeepHealth
@@ -215,13 +131,13 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 total revenue grew 22.1%; Digital Health revenue grew 32.6% to $32.9 million, while the FDA mapping identified nine DeepHealth/Aidence records.
 - **Serenity作用：** Controls multiple connected nodes—care delivery, workflow, data and AI software—but Digital Health is still a small share of total revenue and must prove independent economics.
 - **竞争对手：** GE HealthCare, Siemens Healthineers, Aidoc, Lunit, Hologic
-- **估值快照：** 价格 $76.00（2026-11-13）；估算市值 $6.02B；近似 P/S 2.4x。
-- **乐观情景：** RadNet combines imaging delivery, proprietary workflow data and DeepHealth software; Digital Health growth and deployment inside its own centers create a vertically integrated feedback loop.
-- **基准情景：** Imaging-center growth funds continued AI development, while Digital Health becomes a useful but still modest contributor to group revenue and EBITDA.
-- **悲观情景：** Digital Health remains under 10% of revenue, R&D and acquisitions absorb cash, integration risk rises, and independent AI vendors or equipment OEMs erode differentiation.
-- **下一催化剂/验证：** Q4/FY 2026 Digital Health revenue, DeepHealth R&D spending, ONRAD integration and segment cash flow
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** The imaging-center business drives most value while DeepHealth remains a costly feature set with weak external pricing power.
+- **下一催化剂/验证：** Track Digital Health revenue share, segment EBITDA after AI R&D, external customer growth, center deployment, free cash flow and leverage.
 - **关键风险：** Acquisition integration, capital intensity, R&D spending, limited Digital Health profit, reimbursement and competition from OEMs and independent AI vendors.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://www.radnet.com/newsroom/press-releases/q3-2026-results) · [来源 2](https://www.radnet.com/about/history) · [来源 3](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
 
 ### ISRG — Intuitive Surgical
@@ -231,13 +147,13 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 revenue grew 22%, procedure volume grew about 15%, da Vinci installed base reached 12,094 and instruments/accessories generated $1.80 billion.
 - **Serenity作用：** Strong customer workflow dependence and multiple revenue nodes; the main issue is valuation and whether AI creates incremental economics beyond the existing platform moat.
 - **竞争对手：** Medtronic, Johnson & Johnson, Stryker, CMR Surgical
-- **估值快照：** 价格 $445.49（2026-11-13）；估算市值 $156.63B；近似 P/S 12.8x。
-- **乐观情景：** A growing installed base, recurring instruments and services, procedure data and surgeon workflow lock-in support durable compounding as AI improves planning and assistance.
-- **基准情景：** Procedure and installed-base growth remain strong, but most value continues to come from robotic surgery economics rather than separately monetized AI.
-- **悲观情景：** Premium valuation compresses, competing robotic systems improve, hospitals resist capital spending, or litigation and regulation weaken platform economics.
-- **下一催化剂/验证：** Q4/FY 2026 procedure growth, da Vinci 5 placements, recurring instrument revenue and litigation update
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** Robotic surgery remains excellent but already priced for sustained dominance, while AI adds little incremental revenue and competition compresses returns.
+- **下一催化剂/验证：** Track procedure growth, utilization per system, recurring revenue, new platform placements, gross margin and competitive win/loss evidence.
 - **关键风险：** Premium valuation, emerging robotic competitors, hospital budgets, regulation, litigation and procedure-mix sensitivity.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6) · [来源 2](https://isrg.intuitive.com/static-files/42b1fa2c-4c6e-4dd7-90b9-acceda8baded)
 
 ### IQV — IQVIA
@@ -247,29 +163,29 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 revenue grew 8%, clinical bookings reached $3.2 billion and management reported more than 400 AI agents deployed.
 - **Serenity作用：** A workflow and data chokepoint candidate with $34.2 billion of remaining performance obligations, offset by high leverage and diversified service exposure.
 - **竞争对手：** ICON, Thermo Fisher PPD, Fortrea, Syneos Health, Veeva, Flatiron Health
-- **估值快照：** 价格 $264.86（2026-11-13）；估算市值 $44.23B；近似 P/S 2.5x。
-- **乐观情景：** Proprietary healthcare data, trial operations and more than 400 deployed AI agents deepen customer workflow dependency and improve trial speed and margins.
-- **基准情景：** Clinical and commercial services compound at high single digits, with AI improving execution but not creating a separately measurable hypergrowth business.
-- **悲观情景：** High net leverage, CRO competition, pharma budget cycles and internally built customer tools limit AI monetization and multiple expansion.
-- **下一催化剂/验证：** December 2026 Investor Day and Q4/FY 2026 AI-agent adoption, bookings, backlog and leverage update
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** AI primarily improves internal productivity without increasing customer pricing or growth, while leverage limits flexibility during a clinical-spending slowdown.
+- **下一催化剂/验证：** Track AI-agent customer adoption, R&D Solutions bookings, backlog conversion, organic growth, margin expansion, retention and net leverage.
 - **关键风险：** Net debt of $13.8 billion, pharma budget cycles, execution complexity, CRO competition and limited disclosure of AI-specific revenue.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://ir.iqvia.com/press-releases/press-release-details/2026/IQVIA-Reports-Third-Quarter-2026-Results/default.aspx) · [来源 2](https://www.sec.gov/Archives/edgar/data/1478242/000162828026067646/iqv-20260930.htm)
 
 ### NVDA — NVIDIA
 
-- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 80/100，有据分 45/100。
+- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 72/100，有据分 29/100。
 - **长期逻辑：** NVIDIA supplies accelerated compute and software used in imaging and digital biology, but healthcare is not separately disclosed and cannot be valued as a pure AI-medicine business.
 - **为什么现在关注：** Q2 FY2027 revenue reached $96.2 billion and Data Center revenue $89.0 billion; the scale validates infrastructure demand but not healthcare-specific economics.
 - **Serenity作用：** An enabling platform rather than the narrow downstream medical chokepoint Serenity normally seeks. It is a benchmark and infrastructure exposure, not a like-for-like pure-play candidate.
 - **竞争对手：** AMD, Google TPU, AWS Trainium, custom ASICs, cloud-managed AI platforms
-- **估值快照：** 价格 $160.20（2026-11-13）；估算市值 $3890.46B；近似 P/S 10.1x。
-- **乐观情景：** CUDA, accelerated computing and domain libraries become the default infrastructure for imaging, digital biology and drug discovery, allowing healthcare demand to compound inside a much larger platform.
-- **基准情景：** Healthcare remains a strategically important use case but financially immaterial relative to data-center demand, so the stock thesis is driven by broader AI infrastructure.
-- **悲观情景：** Healthcare customers adopt alternative accelerators or cloud abstractions, healthcare contribution remains undisclosed, and broader AI-capex or export risks dominate returns.
-- **下一催化剂/验证：** Q3 FY2027 earnings and any disclosed healthcare-specific adoption or revenue attribution
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** Healthcare use cases grow but remain immaterial to NVIDIA's valuation, while broader data-center cycles and regulation dominate stock returns.
+- **下一催化剂/验证：** Require disclosed healthcare adoption, durable software dependency, customer economics and evidence that healthcare demand is material rather than promotional.
 - **关键风险：** Valuation, customer concentration, custom accelerators, export controls, supply-chain concentration and lack of healthcare revenue attribution.
-- **财务数据期：** Q2 FY2027（截至 2026-07-26）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx)
 
 ### HTFL — HeartFlow
@@ -279,29 +195,29 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 revenue grew 57% with an 83.6% gross margin, and more than 1,800 institutions have adopted it.
 - **Serenity作用：** A payment chokepoint: the scarce asset is the billing code, coverage and clinical evidence, not the algorithm alone.
 - **竞争对手：** 
-- **估值快照：** 价格 $48.46（2026-11-13）；估算市值 $4.26B；近似 P/S 14.6x。
-- **乐观情景：** Coverage and guideline adoption keep growth above 30% and the plaque-analysis products widen the moat.
-- **基准情景：** Growth slows toward the 20s as adoption matures; valuation compresses while revenue compounds.
-- **悲观情景：** Scanner makers or cheaper AI rivals substitute the analysis, and the premium multiple de-rates sharply.
-- **下一催化剂/验证：** Q4/FY 2026 results: growth, gross margin and new CPT/coverage developments
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** At roughly fifteen times sales the price already assumes years of dominance; scanner makers or cheaper AI rivals could substitute the analysis.
+- **下一催化剂/验证：** Track revenue growth, gross margin, CPT 75580 payment rate, coverage policies and guideline status.
 - **关键风险：** Valuation (~15x sales), substitution by scanner makers or cheaper AI rivals, CPT payment changes.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/0001464521/000146452126000171/htfl-20261112xex99_1.htm)
 
 ### CBLL — Ceribell
 
-- **当前行动层级：** 优先深挖；研究优先分 78.0，完整度 95/100，证据质量 63/100，有据分 82/100。
+- **当前行动层级：** 优先深挖；研究优先分 78.0，完整度 90/100，证据质量 62/100，有据分 79/100。
 - **长期逻辑：** A pure-play AI brain-monitoring platform with first-in-class FDA clearances: the first device cleared to help diagnose status epilepticus and the only cleared delirium monitor, backed by a Medicare add-on payment. It controls hardware, algorithm, manufacturing and distribution.
 - **为什么现在关注：** Q3 2026 revenue grew 30% with gross margin near 90%.
 - **Serenity作用：** A clinical-workflow chokepoint in the ICU and emergency room: rapid EEG where hospitals often have no neurologist on site.
 - **竞争对手：** 
-- **估值快照：** 价格 $26.14（2026-11-13）；估算市值 $1.02B；近似 P/S 8.7x。
-- **乐观情景：** Hospitals standardise on rapid EEG and the delirium indication opens a second market, with NTAP supporting pricing.
-- **基准情景：** Growth stays in the 20s while losses narrow slowly; one more equity raise is likely.
-- **悲观情景：** Losses force repeated dilution, and alternative EEG technologies erode the first-mover position.
-- **下一催化剂/验证：** Q4/FY 2026 results: account growth, delirium launch and cash runway
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** Losses are widening and headbands are assembled by contract manufacturers in China and Vietnam; more dilution is likely.
+- **下一催化剂/验证：** Track loss trend, account growth, delirium adoption, NTAP status and competing cleared EEG functions.
 - **关键风险：** Widening losses and dilution, overseas contract manufacturing, competing EEG technologies, NTAP renewal.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm)
 
 ### CAI — Caris Life Sciences
@@ -311,13 +227,13 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **为什么现在关注：** Q3 2026 revenue grew 27% to $275M and the quarter was profitable.
 - **Serenity作用：** A data network across testing, AI products and pharma services, similar to Tempus but with its own sequencing scale.
 - **竞争对手：** 
-- **估值快照：** 价格 $23.04（2026-11-13）；估算市值 $6.61B；近似 P/S 6.0x。
-- **乐观情景：** The clinico-genomic dataset compounds into AI products and pharma services with growing margins.
-- **基准情景：** Testing grows near 20% and profitability holds; the material weakness is remediated.
-- **悲观情景：** Reimbursement pressure and competition in precision oncology cap growth, and control issues persist.
-- **下一催化剂/验证：** Q4/FY 2026 results and remediation of the disclosed material weakness
+- **估值快照：** 价格 $0.00（待核验）；估算市值 $0.00B；近似 P/S n/a。
+- **乐观情景：** 待补充
+- **基准情景：** 待补充
+- **悲观情景：** A disclosed material weakness in internal control, a $393M term loan and dependence on a few sequencer suppliers.
+- **下一催化剂/验证：** Track remediation of the material weakness, testing growth, pharma services revenue and margins.
 - **关键风险：** Material weakness in internal control, term-loan debt, reimbursement pressure and precision-oncology competition.
-- **财务数据期：** Q3 2026（截至 2026-09-30）。
+- **财务数据期：** 待核验（截至 待核验）。
 - **原始来源：** [来源 1](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000016/cai-20251231.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm)
 
 
@@ -330,7 +246,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **Serenity 作用：** An information chokepoint: the scarce asset is not a single model, but permissioned longitudinal clinical and molecular data connected to real diagnostic workflows.
 - **关键风险：** Valuation, healthcare privacy and regulation, integration execution, reimbursement, dilution and competition from large diagnostics/platform companies.
 - **未来验证：** Track diagnostic volume, data-and-services revenue, health-system integrations, gross margin, cash flow and renewal/expansion evidence.
-- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图显示TEM以肿瘤/遗传诊断测试（辅以Personalis参考实验室服务、Pathos基础模型协议及第三方云基础设施）为上游数据来源，以去标识化多模态临床/分子/影像数据集及AI配对服务为产品，以制药生物技术公司（覆盖最大前20家中的19家）、肿瘤科医生、遗传咨询师及临床试验赞助商为下游。各期实际数据均与论题一致：Insights收入从2023年1.176亿美元连续增至2025年2.579亿美元、2026年前三季度再达2.379亿美元，诊断测试量2025年全年约80.1万次同比增196%，2026年Q3肿瘤测试量同比再增32%，印证了每增加一次测试和患者记录即强化数据网络与模型价值的核心逻辑；唯一标注为无关的r12系SB Tempus初始数据许可协议于2026年3月到期后自然归零，非产品需求衰退。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据方面，Tempus 以"美国最大癌症基因测序商之一"的市场地位、230项已授权美国专利与商业秘密、对 BMS 等大型药企设置的重大终止费构成公司控制型壁垒，同时公司依赖第三方不可撤销数据许可与云计算服务，以及 Pathos 基础模型授权，构成依赖型风险；文件未点名任何竞争对手。多环节控制方面，Tempus 自主完成数据采集结构化（Tempus Platform）、AI 软件与算法工具开发（Tempus Platform）、五个高通量 NGS 实验室制造（Diagnostics）、数据许可销售及分析服务交付（Data and applications），同时依赖第三方 EHR/数据提供商、云计算服务及 Pathos 基础模型补充相应环节。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。通道中存在大量已披露的产品实际使用证据：截至2026年9月，逾9,000名医生及250家以上生物科技/制药公司已付费使用，多条产品线收入持续增长，非可撤销多年合同余额达5.14亿美元；同时披露了AstraZeneca主服务协议及Personalis商业化合作协议作为合作公告。；pure_play: 约四分之三收入来自诊断检测，AI 是赋能层而非全部业务。；multi_node_control: 按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连。瓶颈证据方面，Tempus 以"美国最大癌症基因测序商之一"的市场地位、230项已授权美国专利与商业秘密、对 BMS 等大型药企设置的重大终止费构成公司控制型壁垒，同时公司依赖第三方不可撤销数据许可与云计算服务，以及 Pathos 基础模型授权，构成依赖型风险；文件未点名任何竞争对手。多环节控制方面，Tempus 自主完成数据采集结构化（Tempus Platform）、AI 软件与算法工具开发（Tempus Platform）、五个高通量 NGS 实验室制造（Diagnostics）、数据许可销售及分析服务交付（Data and applications），同时依赖第三方 EHR/数据提供商、云计算服务及 Pathos 基础模型补充相应环节。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链图显示TEM以肿瘤/遗传诊断测试（辅以Personalis参考实验室服务、Pathos基础模型协议及第三方云基础设施）为上游数据来源，以去标识化多模态临床/分子/影像数据集及AI配对服务为产品，以制药生物技术公司（覆盖最大前20家中的19家）、肿瘤科医生、遗传咨询师及临床试验赞助商为下游。各期实际数据均与论题一致：Insights收入从2023年1.176亿美元连续增至2025年2.579亿美元、2026年前三季度再达2.379亿美元，诊断测试量2025年全年约80.1万次同比增196%，2026年Q3肿瘤测试量同比再增32%，印证了每增加一次测试和患者记录即强化数据网络与模型价值的核心逻辑；唯一标注为无关的r12系SB Tempus初始数据许可协议于2026年3月到期后自然归零，非产品需求衰退。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。文件中可提取的反论证据集中于三点：Illumina单一供应商集中度极高（供给侧脆弱性）、付款率不足六成且政府正主动压价（需求侧不确定）、多家资金充裕的竞争者已存在（替代威胁）；地缘政治风险目前主要体现在美国国内政策层面，国际收入占比尚可忽略。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky 在 2026 年 11 月的多份 Form 4 中以"CEO and Chairman"身份申报，DEF 14A 确认 James Rogers 担任 CFO；通道内无开放调查或未定继任披露。结构性治理风险包括：Lefkofsky 集 CEO、董事长、10% 以上股东三职于一身，并控制多个关联实体（346 Long LLC 等）。
+- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链地图显示，TEM 以 Personalis 实验室协议和第三方云基础设施为上游投入，整合出诊断检测与去标识化多模态数据两条产品线，销售给制药/生技公司、Medicare/商业支付方及肿瘤科医生等下游用户。全部主要收入与检测量指标（总收入2025年同比+83%、Insights收入2023—Q3 2026连续增长、肿瘤检测量Q3 2026同比+32%）均与论点"追加检测和健康系统整合能持续提升数据网络价值"高度一致；净亏损与论点无关，已单独标注。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了超过9,000名医生和19家全球最大药企在使用Tempus平台，Insights/Trials/Next各产品线均有多年实际收入记录（2025年Insights收入2.577亿美元），以及截至2026年9月30日5.14亿美元的未履行多年合同义务，显示出实质性付费客户采用。AstraZeneca为唯一点名付费客户。主要风险包括Data & applications合同含年度退出条款，以及AstraZeneca相关认股权证已于2024年底终止。；pure_play: 约四分之三收入来自诊断检测，AI 是赋能层而非全部业务。；multi_node_control: 按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点。供应链地图显示，TEM 以 Personalis 实验室协议和第三方云基础设施为上游投入，整合出诊断检测与去标识化多模态数据两条产品线，销售给制药/生技公司、Medicare/商业支付方及肿瘤科医生等下游用户。全部主要收入与检测量指标（总收入2025年同比+83%、Insights收入2023—Q3 2026连续增长、肿瘤检测量Q3 2026同比+32%）均与论点"追加检测和健康系统整合能持续提升数据网络价值"高度一致；净亏损与论点无关，已单独标注。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。文件中可提取的反论证据集中于三点：Illumina单一供应商集中度极高（供给侧脆弱性）、付款率不足六成且政府正主动压价（需求侧不确定）、多家资金充裕的竞争者已存在（替代威胁）；地缘政治风险目前主要体现在美国国内政策层面，国际收入占比尚可忽略。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky在2026年11月多份Form 4中以"CEO and Chairman"身份申报，并于2026年11月2日签署10-Q；James Rogers同日以"Chief Financial Officer"签署同一份10-Q，DEF 14A亦确认其自2021年4月起任职。通道内无开放调查或未定继任披露；结构性治理风险包括CEO/董事长合并、Lefkofsky集三职于一身并控制多个关联实体及一笔关联方飞机租用交易。
 - **证据完整度：** 85/100；当前门槛为 research-ready。
 - **官方来源：** [来源 1](https://investors.tempus.com/news/news-details/2026/Tempus-Reports-Second-Quarter-2026-Results-07-30-2026/default.aspx) · [来源 2](https://investors.tempus.com/files/doc_financials/2026/q3/TEM-Q3-26-Financial-Results_11-1.pdf)
 
@@ -374,7 +290,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **Serenity 作用：** Controls several discovery nodes—data generation, automated experiments, biological maps and model development—but has not yet proved durable downstream economics.
 - **关键风险：** Clinical failure, cash burn, dilution, partner dependence, long timelines and the possibility that platform productivity does not translate into approved drugs.
 - **未来验证：** Track clinical readouts, partner option exercises, milestones, platform-to-clinic cycle time, cash runway and share dilution.
-- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。通道揭示了RXRX的上游输入（Tempus去识别化临床记录、Takeda授权化合物TAK-733、第三方CDMO药物制造、第三方平台试剂设备供应商）、公司产品（Phenomap生物图谱、TxFM AI模型及REC-4881/REC-1245临床资产）以及下游用户（Sanofi免疫学小分子合作、Roche神经科学Phenomap、Tempus肿瘤学TxFM许可）之间的具体关系。实际财务数据中，2025年全年总收入同比增长27%（7.47亿美元）、Roche 3000万美元Phenomap验收里程碑（2025年第四季度）、Sanofi 1000万美元免疫学候选药物里程碑（2026年第三季度）及TxFM 1200万美元许可费（2026年9月）均与论点"合作里程碑及临床资产提供多种获胜路径"一致，但2026年前九个月运营收入同比下降19%与论点相悖，持续扩大的净亏损（2025年6.45亿美元）与论点无直接关联。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据以专利为主：公司自有REC-3964（2042年到期）、REC-1245（2043年）、REC-617（2041年）等多项组成物专利（company_controls），但REC-4881和REC-2282的组成物专利来自许可且预计在上市前到期（company_depends）；REC-4881和REC-1245均为潜在首创疗法并获FDA孤儿药/快速通道认定；数据和云基础设施依赖第三方（Tempus病理数据、第三方开源软件），均属company_depends，不支持瓶颈门槛。多环节控制方面，公司自主运行AI基础模型（model_software）和药物设计（design），并自制iPSC神经元细胞（manufacturing），但对外数据（data）依赖Tempus，商业化（sales）依赖Sanofi和Roche，链条末端不在公司手中。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。RXRX的收入来自具名付费客户：Sanofi（1亿美元预付款+已赚取约4400万美元里程碑款项，交易价格1.66亿美元）和Roche/Genentech（1.5亿美元预付款+两笔各3000万美元里程碑款项，交易价格2.1亿美元），均有实际付款记录；Merck KGaA仅见于XBRL标签，无可读叙述性付款证据，列为合作公告。公司存在两大客户集中度风险，且所有协作协议均可由合作方单方面终止。；pure_play: 全部业务是 AI 与自动化驱动的药物发现。；multi_node_control: 按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design、manufacturing）。瓶颈证据以专利为主：公司自有REC-3964（2042年到期）、REC-1245（2043年）、REC-617（2041年）等多项组成物专利（company_controls），但REC-4881和REC-2282的组成物专利来自许可且预计在上市前到期（company_depends）；REC-4881和REC-1245均为潜在首创疗法并获FDA孤儿药/快速通道认定；数据和云基础设施依赖第三方（Tempus病理数据、第三方开源软件），均属company_depends，不支持瓶颈门槛。多环节控制方面，公司自主运行AI基础模型（model_software）和药物设计（design），并自制iPSC神经元细胞（manufacturing），但对外数据（data）依赖Tempus，商业化（sales）依赖Sanofi和Roche，链条末端不在公司手中。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。通道揭示了RXRX的上游输入（Tempus去识别化临床记录、Takeda授权化合物TAK-733、第三方CDMO药物制造、第三方平台试剂设备供应商）、公司产品（Phenomap生物图谱、TxFM AI模型及REC-4881/REC-1245临床资产）以及下游用户（Sanofi免疫学小分子合作、Roche神经科学Phenomap、Tempus肿瘤学TxFM许可）之间的具体关系。实际财务数据中，2025年全年总收入同比增长27%（7.47亿美元）、Roche 3000万美元Phenomap验收里程碑（2025年第四季度）、Sanofi 1000万美元免疫学候选药物里程碑（2026年第三季度）及TxFM 1200万美元许可费（2026年9月）均与论点"合作里程碑及临床资产提供多种获胜路径"一致，但2026年前九个月运营收入同比下降19%与论点相悖，持续扩大的净亏损（2025年6.45亿美元）与论点无直接关联。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。通道文件（10-K及10-Q）在供应链、支付覆盖、技术替代和地缘政治四个维度均已披露实质性反论证据；反论立场已被完整审查，但各项风险是否已得到缓解，文件中未提供充分反驳依据。；management_governance: 按 Serenity 规则：继任未定，不能评为通过。CEO（Najat Khan）与CFO（Ben Taylor）经2026年11月2日10-Q签署及2026年4月21日代理委托书确认在任；无开放性调查披露；但董事会主席Gibson不寻求连任且无具名继任人，接任人选待董事会另行任命，构成未决继任问题。
+- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱显示，上游依赖合同制造商（CDMOs）、第三方仪器/试剂供应商及Tempus病理数据记录，核心产品为ClinTech平台、Phenomap神经科学图谱及临床候选药物REC-4881/REC-1245，下游付款方为战略合作伙伴Sanofi、Roche及TxFM许可受让方Tempus。财报方面，FY2025年营收同比增长27%、Q3 2026单季度同比超100%增长及Sanofi/Roche两笔各3000万美元里程碑兑现均与"多路径获胜"论点一致，但2026年前九个月营收同比下降19%与论点相悖，整体呈部分支持、尚待验证的态势。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。Recursion 已披露 Sanofi 实际到账款项（1 亿美元首付 + 截至 2026 年 9 月约 4400 万美元可变对价）及 Roche 实际到账款项（1.5 亿美元首付 + 两笔各 3000 万美元验收费），构成有名有据的客户支付证据；Merck KGaA 合作仅见于 XBRL 标签，无到账金额披露，仅作为合作公告登记；其他风险主要为两大客户收入集中度及合作协议可由合作方随时终止。；pure_play: 全部业务是 AI 与自动化驱动的药物发现。；multi_node_control: 按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing）。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。供应链图谱显示，上游依赖合同制造商（CDMOs）、第三方仪器/试剂供应商及Tempus病理数据记录，核心产品为ClinTech平台、Phenomap神经科学图谱及临床候选药物REC-4881/REC-1245，下游付款方为战略合作伙伴Sanofi、Roche及TxFM许可受让方Tempus。财报方面，FY2025年营收同比增长27%、Q3 2026单季度同比超100%增长及Sanofi/Roche两笔各3000万美元里程碑兑现均与"多路径获胜"论点一致，但2026年前九个月营收同比下降19%与论点相悖，整体呈部分支持、尚待验证的态势。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。通道文件（10-K及10-Q）在供应链、支付覆盖、技术替代和地缘政治四个维度均已披露实质性反论证据；反论立场已被完整审查，但各项风险是否已得到缓解，文件中未提供充分反驳依据。；management_governance: 按 Serenity 规则：继任未定，不能评为通过。CEO（Najat Khan）与CFO（Ben Taylor）经2026年11月2日10-Q签署及2026年4月21日代理委托书确认在任；无开放性调查披露；但董事会主席Gibson不寻常连任且无具名继任人，接任人选待董事会另行任命，构成未决继任问题。
 - **证据完整度：** 90/100；当前门槛为 watch。
 - **官方来源：** [来源 1](https://ir.recursion.com/news-releases/news-release-details/recursion-reports-third-quarter-2026-financial-results-and) · [来源 2](https://ir.recursion.com/node/13196/xbrl-viewer) · [来源 3](https://clinicaltrials.gov/study/NCT05552755) · [来源 4](https://clinicaltrials.gov/study/NCT06005974) · [来源 5](https://clinicaltrials.gov/study/NCT06678659)
 
@@ -385,7 +301,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **Serenity 作用：** A decentralized clinical-data network can become an information chokepoint if more institutions and analyses improve utility, retention and partner value faster than competitors can replicate it.
 - **关键风险：** Small scale, continued losses, limited cash cushion, foreign-exchange exposure, competition from larger diagnostics/data platforms and uncertain conversion of network scale into pricing power.
 - **未来验证：** Track platform analysis volume, institution retention, biopharma revenue, gross margin, adjusted EBITDA trajectory, cash runway and evidence of pricing power.
-- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。图谱：上游依赖微软Azure等云服务商及IDT/Qiagen/NEB等消耗品供应商，以及第三方制造商和七家整合访问实验室；产品为SOPHiA DDM云原生多模态AI分析平台及生物制药应用套件；下游覆盖医院、参考实验室和制药/生物技术/CRO客户。结果方面，2025财年平台收入7490万美元（同比+18%）、分析量增长11%、NDR升至115%均与论点一致；但2025年生物制药收入同比小幅下降70万美元，与论点中"支持生物制药项目"的增长含义不符。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据：公司拥有若干已授权专利和商业秘密保护其 SOPHiA DDM 平台核心算法（company_controls），但同时依赖授权方维护被许可专利，并依赖第三方仪器和耗材完成端到端工作流（company_depends）；原文未点名具体竞争对手，亦无市场份额或唯一供应地位的证据，不足以支撑卡脖子门槛。多环节控制：公司自建数据处理（data）和平台软件（model_software）两个环节均绑定 SOPHiA DDM Platform，但测序服务和仪器制造均外包给第三方合作方，链条中两个连续环节均由公司独立掌控的证据不充分。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。披露的采用证据包括：截至2025年12月31日核心基因组客户528家（2024年472家）、平台分析量391,698次、生物制药客户4家；无合作伙伴公告披露。；pure_play: 全部业务为临床基因组数据分析平台。；multi_node_control: 按 Serenity 规则：自己控制的环节（data、model_software）不足两个或互不相连。卡脖子证据：公司拥有若干已授权专利和商业秘密保护其 SOPHiA DDM 平台核心算法（company_controls），但同时依赖授权方维护被许可专利，并依赖第三方仪器和耗材完成端到端工作流（company_depends）；原文未点名具体竞争对手，亦无市场份额或唯一供应地位的证据，不足以支撑卡脖子门槛。多环节控制：公司自建数据处理（data）和平台软件（model_software）两个环节均绑定 SOPHiA DDM Platform，但测序服务和仪器制造均外包给第三方合作方，链条中两个连续环节均由公司独立掌控的证据不充分。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。图谱：上游依赖微软Azure等云服务商及IDT/Qiagen/NEB等消耗品供应商，以及第三方制造商和七家整合访问实验室；产品为SOPHiA DDM云原生多模态AI分析平台及生物制药应用套件；下游覆盖医院、参考实验室和制药/生物技术/CRO客户。结果方面，2025财年平台收入7490万美元（同比+18%）、分析量增长11%、NDR升至115%均与论点一致；但2025年生物制药收入同比小幅下降70万美元，与论点中"支持生物制药项目"的增长含义不符。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。文件证据表明SOPH的反论已被逐维检验：供应端对Azure存在实质依赖且切换成本高，需求端短期合同结构与报销不确定性削弱营收能见度，替代威胁来自资源雄厚的大型企业，地缘政治层面瑞士→美国关税峰值曾达39%并直接冲击毛利率；上述风险已被识别但尚未消除。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Ross Muken 已由 2026 年 11 月 Q3 6-K 明确确认在任——原总裁，经 2026 年 1 月宣布、7 月生效的具名计划晋升，前任 CEO Jurgi Camblong 交接已完成，无悬空缺位；CFO George Cardoza 见于 2026-03-03 年报花名册（截至 2026 年 2 月 15 日），作为外国私人发行人，年报花名册在无离职或变更记录的情况下视为现行有效。通道内无任何调查披露。
+- **Serenity 结论：** supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。供应链图谱显示，SOPHiA 以微软 Azure 为核心云基础设施，依赖 IDT、Qiagen、NEB 等提供测序消耗品，并通过七个国家的七家合作实验室执行整合接入测序；下游客户涵盖医院、参考实验室、生物制药公司及分销商，支付方包括 CMS/Medicare/Medicaid 和私人保险。财务结果方面，2025 年总收入增长 19%（至 7730 万美元）、平台分析量增长 11%、核心客户数增至 528、NDR 升至 115%，均与论点中"分布式医疗网络云平台规模扩张"高度一致；但生物制药收入同比小幅下降 70 万美元且全年仅服务四家生物制药客户，与论点中"支持生物制药项目"这一维度部分不一致。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。护城河来自 SOPHiA DDM 平台的专利组合（10 项美国已授权专利、67 项境外专利）及未专利化的分析算法商业秘密，但公司同时依赖外部许可方维持所授权专利的有效性，构成上游依赖风险；文中未点名任何竞争对手或替代品。公司自主构建并运营云原生 DDM 软件/AI 层，以及从客户数据中生成 Insights，而数据生成所需的 NGS 仪器、耗材及部分测序服务均依赖第三方厂商和合作实验室。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了可量化的采用证据：临床端核心基因组客户528家（2025年末）、年度分析量391,698次（同比增11%）、净收入留存率115%；生物制药端全年仅服务4家客户，业务仍处于早期阶段。原文未出现具体的合作伙伴关系公告（无具名协议或合作方）。；pure_play: 全部业务为临床基因组数据分析平台。；multi_node_control: 按 Serenity 规则：自己控制的环节（data、model_software）不足两个或互不相连。护城河来自 SOPHiA DDM 平台的专利组合（10 项美国已授权专利、67 项境外专利）及未专利化的分析算法商业秘密，但公司同时依赖外部许可方维持所授权专利的有效性，构成上游依赖风险；文中未点名任何竞争对手或替代品。公司自主构建并运营云原生 DDM 软件/AI 层，以及从客户数据中生成 Insights，而数据生成所需的 NGS 仪器、耗材及部分测序服务均依赖第三方厂商和合作实验室。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。供应链图谱显示，SOPHiA 以微软 Azure 为核心云基础设施，依赖 IDT、Qiagen、NEB 等提供测序消耗品，并通过七个国家的七家合作实验室执行整合接入测序；下游客户涵盖医院、参考实验室、生物制药公司及分销商，支付方包括 CMS/Medicare/Medicaid 和私人保险。财务结果方面，2025 年总收入增长 19%（至 7730 万美元）、平台分析量增长 11%、核心客户数增至 528、NDR 升至 115%，均与论点中"分布式医疗网络云平台规模扩张"高度一致；但生物制药收入同比小幅下降 70 万美元且全年仅服务四家生物制药客户，与论点中"支持生物制药项目"这一维度部分不一致。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。文件证据表明SOPH的反论已被逐维检验：供应端对Azure存在实质依赖且切换成本高，需求端短期合同结构与报销不确定性削弱营收能见度，替代威胁来自资源雄厚的大型企业，地缘政治层面瑞士→美国关税峰值曾达39%并直接冲击毛利率；上述风险已被识别但尚未消除。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Ross Muken 已由多份 Q2/Q3 6-K 确认在任（2026年1月宣布、7月生效的具名晋升，原 CEO Camblong 交接已完成，无悬空缺位）；CFO George Cardoza 见于2026-03-03年报花名册（以2026年2月15日为准），通道内无任何离职或变更记录，作为外国私人发行人以年报为准；无任何调查披露。
 - **证据完整度：** 90/100；当前门槛为 research-ready。
 - **官方来源：** [来源 1](https://ir.sophiagenetics.com/) · [来源 2](https://ir.sophiagenetics.com/2026-11-03-SOPHiA-GENETICS-Reports-Third-Quarter-2026-Results) · [来源 3](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex992q32026.htm)
 

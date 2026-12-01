@@ -42,6 +42,8 @@ TERMS = re.compile(r"supplier|suppl(?:y|ies)|vendor|cloud|manufactur|sequenc|lic
                    r"biopharma|revenue|total revenue|net loss|gross margin|increased|decreased|three months ended|year ended", re.I)
 RESULTS = re.compile(r"three months ended|nine months ended|six months ended|year ended|total revenues?|net loss|net income|"
                      r"\$\s?[\d.,]+\s?(?:million|billion)|compared to|increase of|decrease of", re.I)
+AGREEMENT = re.compile(r"(?:Supply|Manufactur\w*|Purchase|Sourcing|Hosting|License|Collaboration|Services|Distribution)[\w ,]{0,40}"
+                       r"Agreement[^.]{0,120}by and (?:between|among)", re.I)
 PARTIES = re.compile(r"(?:Supply|Manufactur\w*|Purchase|Sourcing|Hosting|License|Collaboration|Services|Distribution)[\w ,]{0,40}"
                      r"Agreement[^.]{0,120}by and (?:between|among)|customers? (?:include|such as)|payors? (?:include|such as)|"
                      r"\bMedicare\b|\bMedicaid\b|accounted for (?:approximately )?\d+%|\d+% of (?:our )?(?:total )?(?:net )?revenue|"
@@ -107,7 +109,9 @@ def gate_passages(filings: list[tuple[str, str, str]], limit: int = 18, results_
         # Y") and passages naming customers or payers. Without them the map can miss the one named supplier or customer.
         # Keep terminated agreements as counter-evidence, but rank current relationships first so an obsolete exhibit does not
         # consume the only named-party slot.  Earlier passages win otherwise-identical ties for deterministic output.
-        by_parties = sorted(((not bool(INACTIVE_PARTY.search(c)), len(PARTIES.findall(c)), -i, i)
+        # A named agreement ("Supply Agreement ... by and between A and B") is the strongest upstream evidence and the
+        # rarest, so it weighs three times a payer or customer mention; otherwise Medicare-heavy chunks crowd it out.
+        by_parties = sorted(((not bool(INACTIVE_PARTY.search(c)), 3 * len(AGREEMENT.findall(c)) + len(PARTIES.findall(c)), -i, i)
                              for i, c in enumerate(chunks) if i not in picked), reverse=True)
         picked |= {i for _active, n, _order, i in by_parties[:parties_per_filing] if n >= 1}
         for i in sorted(picked):

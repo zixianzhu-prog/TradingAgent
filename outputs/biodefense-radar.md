@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-11-30。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-01。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 26 笔（≥500 万美元），合计 $891M，其中 8 家上市公司；近 60 天 WHO 疫情通报 12 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 25 笔（≥500 万美元），合计 $870M，其中 8 家上市公司；近 60 天 WHO 疫情通报 12 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -17,7 +17,6 @@
 | 2026-09-29 | SEQIRUS INC | CSL (ASX: CSL) | $42.8M | — | [FORMULATION AND FILLING OF MF59-ADJUVANTED CELL-BASED A/HENAN/4-10CNIC](https://www.usaspending.gov/award/CONT_AWD_75A50126F61015_7505_75A50122D00004_7505) |
 | 2026-09-30 | FRESENIUS KABI, LLC | Fresenius SE (XETRA: FRE) | $24.4M | — | [PROCUREMENT OF PHARMACEUTICALS - DOXYCYCLINE, SODIUM CHLORIDE, AND MET](https://www.usaspending.gov/award/CONT_AWD_75A50326C00007_7505_-NONE-_-NONE-) |
 | 2026-09-29 | CHARTWELL RX LLC | 非上市/未匹配 | $21.9M | — | [BULK PHARMACEUTICAL BUY FOR SNS WAREHOUSES (CHARTWELL RX, LLC)](https://www.usaspending.gov/award/CONT_AWD_75A50326C00010_7505_-NONE-_-NONE-) |
-| 2026-09-01 | START2 GROUP, INC. | 非上市/未匹配 | $21.3M | — | [OTHER TRANSACTION: START2 GROUP, INC. (75A50124C00012)](https://www.usaspending.gov/award/CONT_AWD_75A50124C00012_7505_-NONE-_-NONE-) |
 | 2026-09-30 | D'S VENTURES, LLC | 非上市/未匹配 | $18.6M | — | [BULK PHARMACEUTICAL REPLENISHMENT](https://www.usaspending.gov/award/CONT_AWD_75A50326C00008_7505_-NONE-_-NONE-) |
 | 2026-09-25 | SCYNEXIS INC | SCYX | $18.5M | antifungal, fungal | [ADVANCE THE DEVELOPMENT OF SCY-247, A NOVEL ANTIFUNGAL CURRENTLY IN PH](https://www.usaspending.gov/award/CONT_AWD_75A50126C00007_7505_-NONE-_-NONE-) |
 | 2026-09-25 | GLAXOSMITHKLINE, LLC | GSK | $18.2M | — | [EXERCISE OPTION FOR RELENZA (ZANAMIVIR) ROTADISK, 5MG](https://www.usaspending.gov/award/CONT_AWD_75A50325C00019_7505_-NONE-_-NONE-) |

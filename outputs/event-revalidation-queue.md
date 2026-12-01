@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-11-30
+生成日期：2026-12-01
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -12,7 +12,7 @@
 | NVDA | Independent board investigation | 2026-11-10 | evidence-received | management_governance, reputation_risk, counter_thesis |
 | NVDA | CEO transition and permanent successor search | 2026-11-12 | evidence-received | management_governance, counter_thesis, earnings_validation |
 | NVDA | Q3 FY2027 earnings and management outlook | 2026-11-17 | evidence-received | earnings_validation, valuation, customer_dependency, cash_generation |
-| TEM | Personalis shareholder vote | 2026-11-30 | due-soon | integration_execution, data_chokepoint, valuation |
+| TEM | Personalis shareholder vote | 2026-11-30 | overdue-awaiting-evidence | integration_execution, data_chokepoint, valuation |
 | TEM | Q4/FY 2026 earnings | 待公布 | unscheduled | earnings_validation, valuation, cash_generation |
 | SDGR | Q4/FY 2026 earnings | 待公布 | unscheduled | earnings_validation, hosted_margin, cash_runway |
 | RXRX | REC-4881 FDA path | 待公布 | unscheduled | clinical_validation, regulatory_path, valuation |
@@ -69,6 +69,15 @@
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：earnings, clinical, partnership, financing, integration, leadership
 
 ### NVDA · 70/100
+- [Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)（公司一手发布）
+- 同一事件的报道：2 篇；[Barchart.com](https://news.google.com/rss/articles/CBMiigJBVV95cUxPVjhFV25qTkx1YnVKRXoxY0lKZkNWZWhtd3JUZ3VnRUlsZkNiNkpIOThmVFVqbnBjczgxVnY3TnQ2Z0FRcWMtRUQ2LTE2X0hnaXZVcHBVMm9mU0lyZEhMMV9KaDRCNnhYSEtVWkxQQ21vaGVtYVVHbFAyQTB5YklzbnA0eTJ4eWotSUJnaFZYTnVDN1lQUDVleWVSRjFnMjRfbnZjVHFmckZ5LUpIU25LUmFPQUhxOF9SbFN3cVdRMnAwbTNWUUI1RFlpZjVCQkFwWXRlTlZWUW1GS04wMGJNR2h4MVBuTWg0NzFKYkRCcXN3UTZMYmRWUUpFYmpWRDdLVlFIazQyaVdjUQ?oc=5)
+- 事件类型：partnership, financing
+- 信息可用：2026-12-01T17:35:57.289758+00:00；最早进入研究：2026-12-02
+- 日期校验：verified-ordering
+- 重新检查：cash_runway, customer_dependency, dilution, partner_economics, valuation
+- 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：partnership, financing
+
+### NVDA · 70/100
 - [Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)（媒体报道，无对应公司发布）
 - 同一事件的报道：1 篇
 - 事件类型：reputational
@@ -105,13 +114,13 @@
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：earnings, leadership
 
 ### NVDA · 65/100
-- [Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock. - Barchart.com](https://news.google.com/rss/articles/CBMiigJBVV95cUxPVjhFV25qTkx1YnVKRXoxY0lKZkNWZWhtd3JUZ3VnRUlsZkNiNkpIOThmVFVqbnBjczgxVnY3TnQ2Z0FRcWMtRUQ2LTE2X0hnaXZVcHBVMm9mU0lyZEhMMV9KaDRCNnhYSEtVWkxQQ21vaGVtYVVHbFAyQTB5YklzbnA0eTJ4eWotSUJnaFZYTnVDN1lQUDVleWVSRjFnMjRfbnZjVHFmckZ5LUpIU25LUmFPQUhxOF9SbFN3cVdRMnAwbTNWUUI1RFlpZjVCQkFwWXRlTlZWUW1GS04wMGJNR2h4MVBuTWg0NzFKYkRCcXN3UTZMYmRWUUpFYmpWRDdLVlFIazQyaVdjUQ?oc=5)（媒体报道，无对应公司发布）
+- [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)（公司一手发布）
 - 同一事件的报道：1 篇
-- 事件类型：financing
-- 信息可用：2026-11-29T21:39:51.027236+00:00；最早进入研究：2026-11-30
+- 事件类型：partnership, integration, governance
+- 信息可用：2026-12-01T17:35:57.291536+00:00；最早进入研究：2026-12-02
 - 日期校验：verified-ordering
-- 重新检查：cash_runway, dilution, valuation
-- 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：financing
+- 重新检查：counter_thesis, customer_dependency, integration_execution, management_governance, partner_economics, reputation_risk, valuation
+- 触发原因：公司名称直接匹配；重大事件关键词：partnership, integration, governance
 
 ### NVDA · 65/100
 - [NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)（公司一手发布）
@@ -130,6 +139,33 @@
 - 日期校验：verified-ordering
 - 重新检查：integration_execution, valuation
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：integration
+
+### NVDA · 60/100
+- [NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)（公司一手发布）
+- 同一事件的报道：1 篇
+- 事件类型：earnings, integration
+- 信息可用：2026-12-01T17:35:57.291103+00:00；最早进入研究：2026-12-02
+- 日期校验：verified-ordering
+- 重新检查：cash_generation, cash_runway, customer_dependency, earnings_validation, integration_execution, valuation
+- 触发原因：公司名称直接匹配；重大事件关键词：earnings, integration
+
+### NVDA · 60/100
+- [NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)（公司一手发布）
+- 同一事件的报道：1 篇
+- 事件类型：partnership, integration
+- 信息可用：2026-12-01T17:35:57.290793+00:00；最早进入研究：2026-12-02
+- 日期校验：verified-ordering
+- 重新检查：customer_dependency, integration_execution, partner_economics, valuation
+- 触发原因：公司名称直接匹配；重大事件关键词：partnership, integration
+
+### NVDA · 60/100
+- [NVIDIA Open Models Advance Frontier for Enterprises and Industries](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)（公司一手发布）
+- 同一事件的报道：1 篇
+- 事件类型：earnings, partnership
+- 信息可用：2026-12-01T17:35:57.290633+00:00；最早进入研究：2026-12-02
+- 日期校验：verified-ordering
+- 重新检查：cash_generation, cash_runway, customer_dependency, earnings_validation, partner_economics, valuation
+- 触发原因：公司名称直接匹配；重大事件关键词：earnings, partnership
 
 ### NVDA · 60/100
 - [NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)（公司一手发布）

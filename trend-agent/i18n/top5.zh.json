@@ -1018,5 +1018,7 @@
   "gates graded {n}-{n}-{n}": "门槛审查于 {n}-{n}-{n}",
   "price: close of {n}-{n}-{n}": "价格：{n}-{n}-{n} 收盘价",
   "Sources: the potential score comes from the gate results and reported financials in the ranking below; proof is the Serenity gate review, graded from quotes checked word for word against SEC filings; prices are the latest daily close. Human verification: none of these figures has been checked by a person yet.": "来源：潜力分来自下方排名里的门槛结果和已公布的财务数据；证据来自 Serenity 门槛审查，依据是逐字核对过 SEC 文件的引文；价格为最新一个交易日的收盘价。人工核验：这些数字目前都还没有经过人工核对。",
-  "Each milestone and fund links to the filing, with its filing date; runway links to the quarterly report it comes from. The next catalyst is set by the analyst; the failure risk is extracted by the model and graded by rule. Human verification: none of these figures has been checked by a person yet.": "每个里程碑和基金都链接到原文件，并注明提交日期；现金跑道链接到它所依据的季度报告。下一个催化剂由分析师设定；失败风险由模型摘录、按规则判定。人工核验：这些数字目前都还没有经过人工核对。"
+  "Each milestone and fund links to the filing, with its filing date; runway links to the quarterly report it comes from. The next catalyst is set by the analyst; the failure risk is extracted by the model and graded by rule. Human verification: none of these figures has been checked by a person yet.": "每个里程碑和基金都链接到原文件，并注明提交日期；现金跑道链接到它所依据的季度报告。下一个催化剂由分析师设定；失败风险由模型摘录、按规则判定。人工核验：这些数字目前都还没有经过人工核对。",
+  "How the agent spots the next theme early: replayed on past outbreaks, {n} caught early (covid-{n}), {n} missed (ebola-{n}, mpox-{n}, zika-{n}) →": "代理如何提前发现新主题：在过去的疫情上回放，{n} 次提前检出（COVID-{n}），{n} 次漏检（埃博拉-{n}、猴痘-{n}、寨卡-{n}）→",
+  "Portfolio risk of the paper tickets": "纸面下单建议的组合风险"
 }
