@@ -69,6 +69,20 @@ def test_waiting_and_sample_threshold_are_explicit():
     assert payload["horizons"]["20"]["minimumRequired"] == 30
 
 
+def test_120_day_outcome_records_drawdown_and_factual_candidates_for_a_miss():
+    opinion = {"fund13FSignals": [{"fund": "RA", "ticker": "AAA", "filed": "2026-01-02",
+                                    "period": "2025-12-31", "change": "new", "shares": 10}], "fundSignals": []}
+    assessments = {"companies": []}
+    prices = {"AAA": series(100, -0.001, sessions=130), "XBI": series(100, 0, sessions=130)}
+    events = {"AAA": [{"date": "2026-02-01", "title": "Filed event", "url": "https://example.test/e", "source": "SEC"}]}
+    payload = fvs.build(opinion, assessments, prices, datetime(2026, 8, 1, tzinfo=timezone.utc), events)
+    result = payload["observations"][0]["horizons"]["120"]["fund"]
+    assert result["directionHit"] is False
+    assert result["maxDrawdown"] < 0 and result["xbiMaxDrawdown"] == 0
+    assert result["possibleReasons"][0]["title"] == "Filed event"
+    assert payload["horizons"]["120"]["verdict"] == "样本不足"
+
+
 def test_frozen_daily_ratings_are_read_from_the_ledger(tmp_path):
     import sqlite3
     import fund_vs_serenity as fvs

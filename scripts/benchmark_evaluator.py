@@ -10,7 +10,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean, stdev
 
-HORIZONS = (1, 5, 20, 60)
+ROOT = Path(__file__).resolve().parents[1]
+HORIZONS = (1, 5, 20, 60, 120)
 DECISION_TIERS = ("research-ready", "watch", "revalidate", "reject", "unreviewed")
 # Signals checked for cross-sectional rank IC. ``past_momentum`` is the
 # no-skill baseline: the combined score must beat it to claim added value.
@@ -48,6 +49,9 @@ def create_table(connection: sqlite3.Connection) -> None:
           momentum_ticker TEXT,
           momentum_return REAL,
           past_momentum REAL,
+          max_drawdown REAL,
+          xbi_max_drawdown REAL,
+          possible_reasons TEXT,
           evaluated_at TEXT NOT NULL,
           PRIMARY KEY (ticker, prediction_as_of, horizon)
         )
@@ -60,6 +64,12 @@ def create_table(connection: sqlite3.Connection) -> None:
         connection.execute("ALTER TABLE benchmark_outcomes ADD COLUMN excess_xbi REAL")
     if "past_momentum" not in columns:
         connection.execute("ALTER TABLE benchmark_outcomes ADD COLUMN past_momentum REAL")
+    if "max_drawdown" not in columns:
+        connection.execute("ALTER TABLE benchmark_outcomes ADD COLUMN max_drawdown REAL")
+    if "xbi_max_drawdown" not in columns:
+        connection.execute("ALTER TABLE benchmark_outcomes ADD COLUMN xbi_max_drawdown REAL")
+    if "possible_reasons" not in columns:
+        connection.execute("ALTER TABLE benchmark_outcomes ADD COLUMN possible_reasons TEXT")
     connection.commit()
 
 
@@ -79,6 +89,71 @@ def future_return(series: dict[str, float], as_of: str, horizon: int, base_price
     return target_date, target, target / base - 1.0
 
 
+def holding_max_drawdown(series: dict[str, float], as_of: str, horizon: int,
+                         base_price: float | None = None) -> float | None:
+    """Lowest holding-period price relative to the frozen entry price.
+
+    This is deliberately not peak-to-trough drawdown: T8 defines the measure as
+    the lowest close between freeze and target relative to the entry price.
+    """
+    dates = sorted(day for day in series if day <= as_of)
+    if not dates:
+        return None
+    base_date = dates[-1]
+    all_dates = sorted(series)
+    base_index = all_dates.index(base_date)
+    target_index = base_index + horizon
+    if target_index >= len(all_dates):
+        return None
+    base = float(base_price if base_price is not None else series[base_date])
+    # Never above zero: if the price never fell below the entry, the drawdown is 0, not a small gain.
+    return min(0.0, min(float(series[day]) / base - 1.0 for day in all_dates[base_index:target_index + 1]))
+
+
+def load_reason_events(root: Path = ROOT) -> dict[str, list[dict]]:
+    """Normalize factual, linked company events used only to annotate misses."""
+    specs = (
+        (root / "state/event-revalidation.json", ("scheduledEvents", "revalidationTasks"), "event-revalidation"),
+        (root / "state/pharma-deals-ind.json", ("filings",), "SEC 8-K / IND"),
+        (root / "state/conference-signals.json", ("events",), "conference-signal"),
+    )
+    by_ticker: dict[str, list[dict]] = {}
+    seen: set[tuple[str, str, str, str]] = set()
+    for path, keys, default_source in specs:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for key in keys:
+            for row in payload.get(key, []):
+                ticker = str(row.get("ticker") or "").upper().strip()
+                event_date = str(row.get("publishedAt") or row.get("filed") or row.get("date") or "")[:10]
+                title = str(row.get("title") or row.get("label") or row.get("quote") or row.get("company") or "").strip()
+                url = row.get("url") or row.get("evidence_url")
+                if not ticker or len(event_date) != 10 or not title:
+                    continue
+                identity = (ticker, event_date, title, str(url or ""))
+                if identity in seen:
+                    continue
+                seen.add(identity)
+                by_ticker.setdefault(ticker, []).append({
+                    "date": event_date,
+                    "type": row.get("type") or row.get("kind") or default_source,
+                    "title": title,
+                    "source": row.get("source") or default_source,
+                    "url": url,
+                })
+    for rows in by_ticker.values():
+        rows.sort(key=lambda row: (row["date"], row["title"]))
+    return by_ticker
+
+
+def possible_reason_events(events: dict[str, list[dict]], ticker: str,
+                           start: str, end: str) -> list[dict]:
+    """Return contemporaneous facts, without asserting that they caused a miss."""
+    return [row for row in events.get(ticker.upper(), []) if start <= row["date"] <= end]
+
+
 def past_momentum(series: dict[str, float], as_of: str, sessions: int = 20) -> float | None:
     dates = sorted(day for day in series if day <= as_of)
     if len(dates) <= sessions:
@@ -93,7 +168,8 @@ def deterministic_choice(options: list[str], key: str) -> str | None:
     return sorted(options)[index]
 
 
-def evaluate_prediction(prediction: sqlite3.Row | dict, prices: dict[str, dict[str, float]], universe: list[str], horizon: int) -> dict | None:
+def evaluate_prediction(prediction: sqlite3.Row | dict, prices: dict[str, dict[str, float]], universe: list[str], horizon: int,
+                        reason_events: dict[str, list[dict]] | None = None) -> dict | None:
     ticker = prediction["ticker"]
     as_of = prediction["as_of"]
     stock = future_return(prices.get(ticker, {}), as_of, horizon, float(prediction["price"]))
@@ -111,6 +187,7 @@ def evaluate_prediction(prediction: sqlite3.Row | dict, prices: dict[str, dict[s
     momentum_result = future_return(prices[momentum_ticker], as_of, horizon) if momentum_ticker else None
     realized = stock[2]
     forecast = float(prediction["forecast_return"])
+    direction_correct = int((forecast >= 0 and realized >= 0) or (forecast < 0 and realized < 0))
     return {
         "ticker": ticker,
         "prediction_as_of": as_of,
@@ -124,7 +201,10 @@ def evaluate_prediction(prediction: sqlite3.Row | dict, prices: dict[str, dict[s
         "excess_spy": realized - spy[2],
         "excess_xlv": realized - xlv[2],
         "excess_xbi": realized - xbi[2],
-        "direction_correct": int((forecast >= 0 and realized >= 0) or (forecast < 0 and realized < 0)),
+        "direction_correct": direction_correct,
+        "max_drawdown": holding_max_drawdown(prices.get(ticker, {}), as_of, horizon, float(prediction["price"])),
+        "xbi_max_drawdown": holding_max_drawdown(prices.get("XBI", {}), as_of, horizon),
+        "possible_reasons": possible_reason_events(reason_events or {}, ticker, as_of, stock[0]) if not direction_correct else [],
         "random_ticker": random_ticker,
         "random_return": random_result[2] if random_result else None,
         "momentum_ticker": momentum_ticker,
@@ -156,28 +236,47 @@ def backfill(connection: sqlite3.Connection, prices: dict[str, dict[str, float]]
     universe = sorted({row["ticker"] for row in predictions})
     evaluated_at = datetime.now(timezone.utc).isoformat()
     inserted = 0
+    reason_events = load_reason_events()
     for prediction in predictions:
         for horizon in HORIZONS:
-            result = evaluate_prediction(prediction, prices, universe, horizon)
+            result = evaluate_prediction(prediction, prices, universe, horizon, reason_events)
             if not result:
                 continue
             before = connection.total_changes
             connection.execute(
-                """INSERT OR REPLACE INTO benchmark_outcomes
+                """INSERT OR IGNORE INTO benchmark_outcomes
                 (ticker, prediction_as_of, horizon, target_as_of, target_price,
                  realized_return, spy_return, xlv_return, xbi_return,
                  excess_spy, excess_xlv, excess_xbi, direction_correct,
-                 random_ticker, random_return, momentum_ticker, momentum_return, past_momentum, evaluated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                 random_ticker, random_return, momentum_ticker, momentum_return, past_momentum,
+                 max_drawdown, xbi_max_drawdown, possible_reasons, evaluated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     result["ticker"], result["prediction_as_of"], result["horizon"], result["target_as_of"],
                     result["target_price"], result["realized_return"], result["spy_return"], result["xlv_return"],
                     result["xbi_return"], result["excess_spy"], result["excess_xlv"], result["excess_xbi"],
                     result["direction_correct"], result["random_ticker"], result["random_return"],
-                    result["momentum_ticker"], result["momentum_return"], result["past_momentum"], evaluated_at,
+                    result["momentum_ticker"], result["momentum_return"], result["past_momentum"],
+                    result["max_drawdown"], result["xbi_max_drawdown"],
+                    json.dumps(result["possible_reasons"], ensure_ascii=False), evaluated_at,
                 ),
             )
-            inserted += int(connection.total_changes > before)
+            was_inserted = connection.total_changes > before
+            inserted += int(was_inserted)
+            if not was_inserted:
+                # Preserve every frozen historical field. Only populate newly
+                # introduced audit columns when an old row has no value yet.
+                connection.execute(
+                    """UPDATE benchmark_outcomes
+                       SET max_drawdown=COALESCE(max_drawdown, ?),
+                           xbi_max_drawdown=COALESCE(xbi_max_drawdown, ?),
+                           possible_reasons=CASE WHEN possible_reasons IS NULL OR possible_reasons=''
+                                                 THEN ? ELSE possible_reasons END
+                       WHERE ticker=? AND prediction_as_of=? AND horizon=?""",
+                    (result["max_drawdown"], result["xbi_max_drawdown"],
+                     json.dumps(result["possible_reasons"], ensure_ascii=False),
+                     result["ticker"], result["prediction_as_of"], result["horizon"]),
+                )
     connection.commit()
     return inserted
 
@@ -342,6 +441,8 @@ def metrics(connection: sqlite3.Connection, horizon: int, cohort: str | None = N
         "randomReturn": avg("random_return"),
         "momentumReturn": avg("momentum_return"),
         "hitRate": avg("direction_correct"),
+        "maxDrawdown": avg("max_drawdown"),
+        "xbiMaxDrawdown": avg("xbi_max_drawdown"),
         "highScoreReturn": avg("realized_return", lambda row: row["combined_score"] >= 70),
         "serenityReturn": avg("realized_return", lambda row: row["serenity_decision"] == "research-ready"),
     }
@@ -357,13 +458,14 @@ def build_report(connection: sqlite3.Connection, output: str, cohort: str | None
         "",
         "> 使用真实交易日日线回填。SPY、XLV、XBI、固定种子的随机股票和20日动量作为独立基准；样本不足时不宣称有效。",
         "",
-        "| 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | SPY | XLV | XBI | 超额SPY | 超额XBI | 随机基线 | 动量基线 | 方向命中 |",
-        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     fmt = lambda value: f"{value:+.2%}" if value is not None else "等待数据"
     for horizon in HORIZONS:
         row = result[str(horizon)]
-        lines.append(f"| {horizon} | {row['samples']} | {row['distinctDates']} | {fmt(row['agentReturn'])} | {fmt(row['spyReturn'])} | {fmt(row['xlvReturn'])} | {fmt(row['xbiReturn'])} | {fmt(row['excessSpy'])} | {fmt(row['excessXbi'])} | {fmt(row['randomReturn'])} | {fmt(row['momentumReturn'])} | {fmt(row['hitRate'])} |")
+        status = "样本不足" if row["samples"] < 30 or row["distinctDates"] < 10 else "可进行描述性评估"
+        lines.append(f"| {horizon} | {row['samples']} | {row['distinctDates']} | {fmt(row['agentReturn'])} | {fmt(row['xbiReturn'])} | {fmt(row['excessXbi'])} | {fmt(row['maxDrawdown'])} | {fmt(row['xbiMaxDrawdown'])} | {fmt(row['hitRate'])} | {status} |")
     num = lambda value, spec="+.3f": format(value, spec) if value is not None else "—"
     pct = lambda value: f"{value:.0%}" if value is not None else "—"
     lines += [
@@ -425,6 +527,22 @@ def build_report(connection: sqlite3.Connection, output: str, cohort: str | None
         "- 综合分要宣称“有增量价值”，必须在同一周期上 IC t 值>2、高于20日动量基线 IC，且 research-ready 组超额 XBI 的90%区间下限>0。",
         "",
     ]
+    missed = connection.execute(
+        """SELECT ticker, prediction_as_of, horizon, target_as_of, possible_reasons
+           FROM benchmark_outcomes
+           WHERE direction_correct=0 AND possible_reasons IS NOT NULL AND possible_reasons NOT IN ('', '[]')
+           ORDER BY prediction_as_of, ticker, horizon"""
+    ).fetchall()
+    lines += ["## 未命中样本的同期事件事实", "",
+              "> 仅列冻结日至目标日内已记录的事实与链接，作为待调查候选；不表示事件导致预测失败。", ""]
+    if not missed:
+        lines.append("暂无可列事件。")
+    for row in missed:
+        lines.append(f"### {row['ticker']} · {row['prediction_as_of']} · {row['horizon']}日")
+        for event in json.loads(row["possible_reasons"]):
+            link = f"[来源]({event['url']})" if event.get("url") else "无链接"
+            lines.append(f"- {event['date']} · {event['title']}（{event['source']}，{link}）")
+        lines.append("")
     Path(output).write_text("\n".join(lines), encoding="utf-8")
     return {"metrics": result, "diagnostics": diagnostic}
 

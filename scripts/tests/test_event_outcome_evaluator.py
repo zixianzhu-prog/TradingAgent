@@ -53,3 +53,24 @@ def test_eligibility_uses_first_day_confidence_only():
         ("AAA", "2026-11-02", "event_impact", "positive", 0.3, 40.0),
         ("AAA", "2026-11-03", "event_impact", "positive", 0.4, 70.0)])
     assert eoe.evaluate(con)["summary"]["eligibleEpisodes"] == 0
+
+
+def test_all_horizons_include_drawdown_and_miss_facts():
+    c = sqlite3.connect(":memory:")
+    c.executescript("""
+      CREATE TABLE prediction_tasks (ticker, as_of, task_type, claim, numeric_value, confidence_score);
+      CREATE TABLE benchmark_outcomes (
+        ticker, prediction_as_of, horizon, target_as_of, realized_return, excess_xbi,
+        max_drawdown, xbi_max_drawdown, possible_reasons
+      );
+    """)
+    c.execute("INSERT INTO prediction_tasks VALUES ('AAA','2026-01-01','event_impact','positive',0.5,80)")
+    for horizon in (20, 60, 120):
+        c.execute("INSERT INTO benchmark_outcomes VALUES (?,?,?,?,?,?,?,?,?)",
+                  ("AAA", "2026-01-01", horizon, "2026-07-01", -0.1, -0.2, -0.3, -0.1, None))
+    events = {"AAA": [{"date": "2026-03-01", "title": "Clinical update", "url": "https://example.test/c", "source": "filing"}]}
+    payload = evaluate(c, events)
+    assert {row["horizon"] for row in payload["scored"]} == {20, 60, 120}
+    assert payload["summary"]["byHorizon"]["120"]["maturedEpisodes"] == 1
+    assert all(row["max_drawdown"] == -0.3 for row in payload["scored"])
+    assert all(row["possible_reasons"][0]["title"] == "Clinical update" for row in payload["scored"])

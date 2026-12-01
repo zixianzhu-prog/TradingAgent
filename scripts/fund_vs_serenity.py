@@ -2,7 +2,7 @@
 
 Fund signals become visible on the SEC filing date, never the 13F period end.
 Serenity uses only a review whose reviewed_at date is on or before that filing
-date.  Returns are measured 20/60 trading sessions later versus XBI.  This is
+date.  Returns are measured 20/60/120 trading sessions later versus XBI.  This is
 an evaluation report, not a trading rule.
 """
 from __future__ import annotations
@@ -14,14 +14,20 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean
 
-from benchmark_evaluator import download_prices, future_return
+from benchmark_evaluator import (
+    download_prices,
+    future_return,
+    holding_max_drawdown,
+    load_reason_events,
+    possible_reason_events,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OPINIONS = ROOT / "state/opinion-benchmark.json"
 ASSESSMENTS = ROOT / "state/serenity-auto-assessments.json"
 STATE = ROOT / "state/fund-vs-serenity.json"
 REPORT = ROOT / "outputs/fund-vs-serenity.md"
-HORIZONS = (20, 60)
+HORIZONS = (20, 60, 120)
 RANDOM_SEED = 1729
 MIN_MATURE = 30
 POSITIVE = "bullish"
@@ -102,16 +108,21 @@ def assessment_at(assessments: dict, ticker: str, visible: str) -> dict | None:
 
 
 def price_outcome(ticker: str, visible: str, direction: str, horizon: int,
-                  prices: dict[str, dict[str, float]]) -> dict | None:
+                  prices: dict[str, dict[str, float]],
+                  reason_events: dict[str, list[dict]] | None = None) -> dict | None:
     stock = future_return(prices.get(ticker, {}), visible, horizon)
     xbi = future_return(prices.get("XBI", {}), visible, horizon)
     if not stock or not xbi:
         return None
     excess = stock[2] - xbi[2]
     signed = excess if direction == POSITIVE else -excess
+    hit = signed > 0
     return {"ticker": ticker, "horizon": horizon, "startDate": visible, "targetDate": stock[0],
             "stockReturn": stock[2], "xbiReturn": xbi[2], "excessXbi": excess,
-            "signedExcessXbi": signed, "directionHit": signed > 0}
+            "signedExcessXbi": signed, "directionHit": hit,
+            "maxDrawdown": holding_max_drawdown(prices.get(ticker, {}), visible, horizon),
+            "xbiMaxDrawdown": holding_max_drawdown(prices.get("XBI", {}), visible, horizon),
+            "possibleReasons": possible_reason_events(reason_events or {}, ticker, visible, stock[0]) if not hit else []}
 
 
 def random_ticker(universe: list[str], excluded: str, key: str) -> str | None:
@@ -126,10 +137,13 @@ def group_metrics(rows: list[dict]) -> dict:
     return {"samples": len(rows),
             "hitRate": mean(row["directionHit"] for row in rows) if rows else None,
             "meanExcessXbi": mean(row["excessXbi"] for row in rows) if rows else None,
-            "meanSignedExcessXbi": mean(row["signedExcessXbi"] for row in rows) if rows else None}
+            "meanSignedExcessXbi": mean(row["signedExcessXbi"] for row in rows) if rows else None,
+            "meanMaxDrawdown": mean(row["maxDrawdown"] for row in rows if row["maxDrawdown"] is not None) if rows else None,
+            "meanXbiMaxDrawdown": mean(row["xbiMaxDrawdown"] for row in rows if row["xbiMaxDrawdown"] is not None) if rows else None}
 
 
-def build(opinion: dict, assessments: dict, prices: dict[str, dict[str, float]], generated_at: datetime) -> dict:
+def build(opinion: dict, assessments: dict, prices: dict[str, dict[str, float]], generated_at: datetime,
+          reason_events: dict[str, list[dict]] | None = None) -> dict:
     signals = normalize_signals(opinion)
     universe = sorted({row["ticker"] for row in signals})
     observations = []
@@ -140,12 +154,12 @@ def build(opinion: dict, assessments: dict, prices: dict[str, dict[str, float]],
         base = {**signal, "serenityReviewedAt": reviewed_day(assessment) if assessment else None,
                 "serenityDecision": s_decision, "serenityDirection": s_direction, "horizons": {}}
         for horizon in HORIZONS:
-            fund = price_outcome(signal["ticker"], signal["visibleDate"], signal["direction"], horizon, prices) \
+            fund = price_outcome(signal["ticker"], signal["visibleDate"], signal["direction"], horizon, prices, reason_events) \
                 if signal["direction"] != NEUTRAL else None
-            serenity = price_outcome(signal["ticker"], signal["visibleDate"], s_direction, horizon, prices) \
+            serenity = price_outcome(signal["ticker"], signal["visibleDate"], s_direction, horizon, prices, reason_events) \
                 if s_direction != NEUTRAL else None
             choice = random_ticker(universe, signal["ticker"], f"{signal['signalId']}|{horizon}")
-            random_result = price_outcome(choice, signal["visibleDate"], signal["direction"], horizon, prices) \
+            random_result = price_outcome(choice, signal["visibleDate"], signal["direction"], horizon, prices, reason_events) \
                 if choice and signal["direction"] != NEUTRAL else None
             base["horizons"][str(horizon)] = {"status": "mature" if fund or serenity else "waiting",
                                                "fund": fund, "serenity": serenity,
@@ -175,7 +189,7 @@ def build(opinion: dict, assessments: dict, prices: dict[str, dict[str, float]],
         by_horizon[str(horizon)] = {"groups": groups, "verdict": "样本不足" if mature < MIN_MATURE else "可进行描述性比较",
                                     "minimumRequired": MIN_MATURE}
     return {"schemaVersion": 1, "generatedAt": generated_at.isoformat(timespec="seconds"),
-            "method": "SEC filed-date freeze; contemporaneous Serenity only; 20/60 trading sessions; XBI excess; fixed-seed random baseline",
+            "method": "SEC filed-date freeze; contemporaneous Serenity only; 20/60/120 trading sessions; XBI excess and holding-period drawdown; fixed-seed random baseline",
             "limits": ["13F uses filed date, not quarter-end period", "13D/13G amendments are neutral because direction is not inferable",
                        "saved Serenity history may be incomplete; later reviews are never backfilled", "fewer than 30 mature paired observations means no conclusion"],
             "summary": {"signals": len(signals), "directionalFundSignals": sum(r["direction"] != NEUTRAL for r in signals),
@@ -196,14 +210,31 @@ def render(payload: dict) -> str:
     for horizon in HORIZONS:
         block = payload["horizons"][str(horizon)]
         lines += [f"## {horizon} 个交易日", "", f"> 结论：**{block['verdict']}**（成熟配对样本至少需要 {block['minimumRequired']}）。", "",
-                  "| 分组 | 成熟样本 | 方向命中率 | 平均超额 XBI | 方向调整后平均超额 |", "|---|---:|---:|---:|---:|"]
+                  "| 分组 | 成熟样本 | 方向命中率 | 平均超额 XBI | 方向调整后平均超额 | 最大回撤 | XBI最大回撤 |", "|---|---:|---:|---:|---:|---:|---:|"]
         for key in ("fund", "serenity", "random", "bothBullish", "directionConflict"):
             row = block["groups"][key]
-            lines.append(f"| {names[key]} | {row['samples']} | {hit(row['hitRate'])} | {fmt(row['meanExcessXbi'])} | {fmt(row['meanSignedExcessXbi'])} |")
+            lines.append(f"| {names[key]} | {row['samples']} | {hit(row['hitRate'])} | {fmt(row['meanExcessXbi'])} | {fmt(row['meanSignedExcessXbi'])} | {fmt(row['meanMaxDrawdown'])} | {fmt(row['meanXbiMaxDrawdown'])} |")
         lines.append("")
     lines += ["## 等待成熟与审计边界", "", "- 没有足够未来交易日价格的信号保留为 `waiting`。",
               "- Serenity 评级若晚于基金申报日，不会倒填到过去。", "- watch 与 13D/13G 修订均为中性，不计入方向命中率。",
               "- 基金披露和 Serenity 都不是自动买卖信号；样本不足时不比较谁更准。"]
+    misses = []
+    for observation in payload["observations"]:
+        for horizon, block in observation["horizons"].items():
+            for label in ("fund", "serenity"):
+                outcome = block.get(label)
+                if outcome and outcome.get("possibleReasons"):
+                    misses.append((observation["ticker"], observation["visibleDate"], horizon, label, outcome["possibleReasons"]))
+    lines += ["", "## 未命中样本的同期事件事实", "",
+              "> 只列持有期内已经记录的事实和链接，作为可能原因候选，不作因果判断。", ""]
+    if not misses:
+        lines.append("暂无可列事件。")
+    for ticker, visible, horizon, label, events in misses:
+        lines.append(f"### {ticker} · {visible} · {horizon}日 · {names[label]}")
+        for event in events:
+            source = f"[来源]({event['url']})" if event.get("url") else "无链接"
+            lines.append(f"- {event['date']} · {event['title']}（{source}）")
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 
@@ -238,7 +269,7 @@ def main() -> None:
         start = (date.fromisoformat(min(row["visibleDate"] for row in signals)) - timedelta(days=7)).isoformat()
         tickers = sorted({row["ticker"] for row in signals} | {"XBI"})
         prices = download_prices(tickers, start, (date.today() + timedelta(days=2)).isoformat())
-    payload = build(opinion, assessments, prices, datetime.now(timezone.utc))
+    payload = build(opinion, assessments, prices, datetime.now(timezone.utc), load_reason_events())
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps(payload["summary"], ensure_ascii=False))

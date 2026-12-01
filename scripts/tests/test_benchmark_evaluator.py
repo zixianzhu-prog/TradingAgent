@@ -1,6 +1,8 @@
 import sqlite3
 
 from benchmark_evaluator import (
+    HORIZONS,
+    backfill,
     build_report,
     cluster_bootstrap_ci,
     create_table,
@@ -8,6 +10,7 @@ from benchmark_evaluator import (
     deterministic_choice,
     evaluate_prediction,
     future_return,
+    holding_max_drawdown,
     information_coefficient,
     spearman,
     top_bottom_spread,
@@ -23,6 +26,13 @@ def test_future_return_counts_trading_observations_not_agent_runs():
     target = future_return(series, "2026-11-02", 1)
     assert target[0] == "2026-11-03"
     assert round(target[2], 4) == 0.01
+
+
+def test_120_day_horizon_and_entry_relative_drawdown_are_supported():
+    values = {f"d{index:03d}": 100.0 for index in range(121)}
+    values["d040"] = 72.0
+    assert 120 in HORIZONS
+    assert holding_max_drawdown(values, "d000", 120) == -0.28
 
 
 def test_evaluation_uses_same_horizon_for_agent_and_benchmarks():
@@ -66,7 +76,28 @@ def test_existing_benchmark_table_is_migrated_for_xbi():
     )
     create_table(connection)
     columns = {row[1] for row in connection.execute("PRAGMA table_info(benchmark_outcomes)")}
-    assert {"xbi_return", "excess_xbi"} <= columns
+    assert {"xbi_return", "excess_xbi", "max_drawdown", "xbi_max_drawdown", "possible_reasons"} <= columns
+
+
+def test_backfill_never_overwrites_frozen_outcome_fields():
+    connection = sqlite3.connect(":memory:")
+    connection.row_factory = sqlite3.Row
+    connection.execute("""CREATE TABLE predictions (ticker TEXT, as_of TEXT, price REAL, forecast_return REAL,
+        news_score INTEGER, technical_score INTEGER, kronos_score INTEGER, combined_score INTEGER,
+        serenity_decision TEXT)""")
+    connection.execute("INSERT INTO predictions VALUES ('AAA', 'd000', 100, 0.1, 1, 1, 1, 1, 'watch')")
+    create_table(connection)
+    connection.execute("""INSERT INTO benchmark_outcomes
+        (ticker,prediction_as_of,horizon,target_as_of,target_price,realized_return,spy_return,xlv_return,
+         xbi_return,excess_spy,excess_xlv,excess_xbi,direction_correct,evaluated_at)
+        VALUES ('AAA','d000',1,'frozen-date',999,9,0,0,0,9,9,9,1,'frozen')""")
+    base = {f"d{index:03d}": 100.0 + index for index in range(121)}
+    prices = {ticker: dict(base) for ticker in ("AAA", "SPY", "XLV", "XBI")}
+    backfill(connection, prices)
+    row = connection.execute("SELECT * FROM benchmark_outcomes WHERE ticker='AAA' AND horizon=1").fetchone()
+    assert row["target_as_of"] == "frozen-date" and row["target_price"] == 999 and row["evaluated_at"] == "frozen"
+    assert row["max_drawdown"] == 0.0
+    assert connection.execute("SELECT COUNT(*) FROM benchmark_outcomes WHERE horizon=120").fetchone()[0] == 1
 
 
 def _row(day, ticker, score, realized, decision="watch", momentum=0.0):
