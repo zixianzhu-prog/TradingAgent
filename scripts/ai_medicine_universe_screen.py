@@ -353,7 +353,7 @@ def main() -> None:
             listing_hits.append((query, hits))
         source_candidates = universe_sources.merge_source_candidates(
             universe_sources.fda_candidates(devices, listed, FDA_ALIASES),
-            universe_sources.recent_listing_candidates(listing_hits, mapper.aggregate),
+            universe_sources.recent_listing_candidates(listing_hits, mapper.aggregate, listed),
         )
     except Exception as exc:
         print(json.dumps({"independentSources": f"unavailable: {str(exc)[:120]}"}))

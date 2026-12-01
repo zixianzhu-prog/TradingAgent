@@ -87,7 +87,7 @@ def fda_candidates(devices: list[dict], listed: list[dict], aliases: dict[str, l
     return sorted(grouped.values(), key=lambda row: (-len(row["devices"]), row["ticker"]))
 
 
-def recent_listing_candidates(query_hits: list[tuple[str, list[dict]]], aggregate) -> list[dict]:
+def recent_listing_candidates(query_hits: list[tuple[str, list[dict]]], aggregate, listed: list[dict] | None = None) -> list[dict]:
     """Aggregate AI ownership phrases found specifically in recent listing documents.
 
     ``query_hits`` contains (query, raw SEC EFTS hits).  The caller controls the
@@ -107,8 +107,11 @@ def recent_listing_candidates(query_hits: list[tuple[str, list[dict]]], aggregat
             # de-SPAC path requested by the research design.
             if form != "8-K" or items & {"2.01", "5.06"}:
                 listing_hits.append(hit)
+        # A registration statement carries no ticker; a company that has since listed is found by its CIK
+        # (Carlsmed's S-1 has none, it trades as CARL). Without this every IPO dropped out here.
+        by_cik = {r["cik"]: r["ticker"] for r in listed or []}
         for _, company in aggregate(listing_hits).items():
-            ticker = company.get("ticker")
+            ticker = company.get("ticker") or by_cik.get(str(company.get("cik") or "").lstrip("0"))
             if not ticker:
                 continue
             row = grouped.setdefault(ticker, {

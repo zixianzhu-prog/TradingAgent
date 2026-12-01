@@ -32,3 +32,12 @@ def test_generic_8k_is_not_treated_as_recent_listing_but_despac_is():
     aggregate = lambda hits: {"7": company} if hits else {}
     assert sources.recent_listing_candidates([("q", [generic])], aggregate) == []
     assert sources.recent_listing_candidates([("q", [despac])], aggregate)[0]["ticker"] == "NEW"
+
+
+def test_listing_without_ticker_is_resolved_by_cik():
+    import universe_sources as us
+    hits = [{"_source": {"form": "S-1", "items": []}}]
+    aggregate = lambda h: {"0001794546": {"cik": "0001794546", "name": "CARLSMED, INC.", "ticker": None, "sics": ["3841"], "filings": {}}}
+    rows = us.recent_listing_candidates([('"our AI-enabled"', hits)], aggregate, [{"cik": "1794546", "ticker": "CARL"}])
+    assert [r["ticker"] for r in rows] == ["CARL"]
+    assert us.recent_listing_candidates([('"our AI-enabled"', hits)], aggregate) == []   # no map: still dropped, as before

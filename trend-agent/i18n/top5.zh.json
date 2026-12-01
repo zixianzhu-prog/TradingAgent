@@ -871,7 +871,7 @@
   "Original": "原始来源",
   "No ticker-specific view has been frozen yet. The test starts now and does not backfill old calls.": "尚未冻结任何针对具体股票的观点。测试从现在开始，不回填过去的观点。",
   "Selected specialist-fund ownership (Schedule {n}D/{n}G)": "精选专业基金持仓（Schedule {n}D/{n}G）",
-  "Filing": "申报类型",
+  "Filing": "文件",
   "Initial": "首次申报",
   "Amendment": "修订申报",
   "Current sample: {n} frozen public calls and {n} matching fund filings. Performance appears only after {n}/{n}/{n}/{n} trading sessions; until then no source is described as more accurate.": "当前样本：{n} 条已冻结公开观点和 {n} 条匹配的基金申报。只有经过 {n}/{n}/{n}/{n} 个交易日后才显示表现；在此之前不会宣称任何来源更准确。",
@@ -1038,5 +1038,12 @@
   "Earnings gate:": "财报门槛：",
   "Counter-thesis:": "反方门槛：",
   "Governance:": "治理门槛：",
-  "Since the run of {n}-{n}-{n}: no change in research-ready names, order actions, gate verdicts or limit prices.": "与 {n}-{n}-{n} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。"
+  "Since the run of {n}-{n}-{n}: no change in research-ready names, order actions, gate verdicts or limit prices.": "与 {n}-{n}-{n} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。",
+  "New AI-medicine listings and IPO filings": "新上市和招股中的 AI 医疗公司",
+  "Health-care companies that describe their own AI in a registration statement (S-{n}, F-{n}, {n}B{n}) or a de-SPAC {n}-K in the last {n} days: {n} companies, {n} not yet trading. The quote is the company's own sentence from the filing. A watch list, not a recommendation: listed names go through the same hard filter and Serenity review as everyone else.": "在注册文件（S-{n}、F-{n}、{n}B{n}）或 SPAC 合并 {n}-K 中描述自家 AI 的医疗公司（近 {n} 天）：共 {n} 家，其中 {n} 家尚未上市。原文是公司在文件里自己的说法。这是观察名单，不是推荐：已上市的公司和其他公司一样，要经过硬过滤和 Serenity 审查。",
+  "The company on its own AI": "公司自述的 AI",
+  "Pre-IPO": "尚未上市",
+  "Listed": "已上市",
+  "Now trading": "刚开始交易",
+  "· new": "· 新"
 }

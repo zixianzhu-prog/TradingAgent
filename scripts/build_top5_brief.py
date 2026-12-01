@@ -1416,6 +1416,27 @@ def changes_block(root: Path) -> str:
             f'<ul class="plain-list">{"".join(items)}</ul></div>')
 
 
+def ipo_watch_section(root: Path) -> str:
+    """AI-medicine IPO filings and new listings (scripts/ipo_watch.py): found before any screen that needs a ticker."""
+    d = load(root / "state/ipo-watch.json", {})
+    rows = d.get("companies") or []
+    if not rows:
+        return ""
+    status = {"pre-IPO": "Pre-IPO", "listed": "Listed", "now trading": "Now trading"}
+    body = "".join(
+        f'<tr><td>{esc(status.get(r["status"], r["status"]))}{" · new" if r.get("new") else ""}</td><td><strong>{esc(r.get("ticker") or "—")}</strong>'
+        f'<br><span class="why">{esc(r.get("company") or "")}</span></td>'
+        f'<td><a href="{esc(r["url"])}" rel="noopener" target="_blank">{esc("/".join(r.get("forms", [])))}</a><br><span class="why">{esc(r.get("latestFiled") or "")}</span></td>'
+        f'<td class="why">{esc((r.get("aiQuote") or "")[:220])}</td></tr>' for r in rows[:12])
+    s = d.get("summary", {})
+    return ('<section class="section" id="ipo" aria-labelledby="ipo-h"><h2 id="ipo-h">New AI-medicine listings and IPO filings</h2>'
+            f'<p>Health-care companies that describe their own AI in a registration statement (S-1, F-1, 424B4) or a de-SPAC 8-K in the last {d.get("windowDays", 180)} days: '
+            f'{s.get("companies", 0)} companies, {s.get("preIpo", 0)} not yet trading. The quote is the company\'s own sentence from the filing. '
+            'A watch list, not a recommendation: listed names go through the same hard filter and Serenity review as everyone else.</p>'
+            '<div class="table-wrap"><table><thead><tr><th>Status</th><th>Company</th><th>Filing</th><th>The company on its own AI</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div></section>')
+
+
 def early_candidates(root: Path, limit: int = 5) -> str:
     """Peter's under-$1B list: companies worth less than $1B that pass every hard check of the candidate filter and are not
     rejected, ranked by how much of the Serenity evidence is in. A separate list from the 5-10 year ranking above."""
@@ -2345,6 +2366,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
 
 {decision_board(root, payload)}
 {under_1b_section(root)}
+{ipo_watch_section(root)}
 {tailwind_section(root)}
 {pipeline_html}
   <section class="section" aria-labelledby="map-h">
