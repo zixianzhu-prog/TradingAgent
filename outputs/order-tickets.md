@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-01T06:52；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-01T06:58；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -18,18 +18,18 @@
 | **等待** | HTFL | $46.97 | $33.91 | $20.90 | — | Price $46.97 is 38% above $33.91; it implies 27% growth a year against 19% in the base case |
 | **等待** | ISRG | $429.92 | $315.84 | $247.15 | — | Price $429.92 is 36% above $315.84; it implies 20% growth a year against 12% in the base case |
 | **等待** | GEHC | $83.48 | $50.51 | $50.51 | — | Price $83.48 is 65% above $50.51; it implies 15% growth a year against 5% in the base case |
-| **等待** | RXRX | $3.04 | — | — | — | No valuation range: discovery platform; a sales multiple or one-asset rNPV would mislead. Today's price: market value $1,895M less cash $749 |
+| **等待** | RXRX | $3.20 | $1.20 | — | — | Price $3.2 is 167% above net cash $1.2 a share: the market pays $1,249M for the pipeline and platform (2.6 years of burn) |
 | **等待** | NTRA | $318.46 | $212.17 | $131.59 | — | Price $318.46 is 50% above $212.17; it implies 28% growth a year against 18% in the base case |
 | **等待** | RDNT | $74.02 | $58.63 | $34.62 | — | Price $74.02 is 26% above $58.63; it implies 14% growth a year against 9% in the base case |
 | **等待** | GH | $163.07 | $92.78 | $55.00 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
-| **等待** | ABCL | $11.22 | — | — | — | No valuation range: discovery platform; a sales multiple or one-asset rNPV would mislead. Today's price: market value $3,636M less cash $790 |
-| **等待** | IRD | $4.39 | $2.42 | $0.68 | — | Price $4.39 is 81% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
-| **等待** | GLUE | $9.23 | — | — | — | No valuation range: discovery platform, a one-asset rNPV understates it; today's price implies $5,830M peak sales for the lead asset |
+| **等待** | ABCL | $11.23 | $2.44 | $1.43 | — | Price $11.23 is 360% above net cash $2.44 a share: the market pays $2,849M for the pipeline and platform (17.5 years of burn) |
+| **等待** | IRD | $4.45 | $2.42 | $0.68 | — | Price $4.45 is 84% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
+| **等待** | GLUE | $9.23 | $6.76 | $2.94 | — | Price $9.23 is 36% above net cash $6.76 a share: the market pays $211M for the pipeline and platform (1.3 years of burn) |
+| **等待** | ODTX | $19.67 | $6.78 | $0.29 | — | Price $19.67 is 190% above net cash $6.78 a share: the market pays $620M for the pipeline and platform (4.0 years of burn) |
 | **等待** | CARL | $19.61 | $30.34 | $17.91 | — | Price $19.61 is inside the order range (consider at or below $30.34)；Serenity verdict is watch (gates still open): starter only until the up |
-| **等待** | ODTX | $19.67 | — | — | — | No valuation range: discovery platform, a one-asset rNPV understates it; today's price implies $9,953M peak sales for the lead asset |
 | **等待** | GRAL | $110.68 | $24.23 | $24.23 | — | Price $110.68 is 357% above $24.23; it implies 48% growth a year against 4% in the base case |
 | **等待** | OABI | $5.41 | $0.46 | $0.46 | — | Price $5.41 is 1076% above $0.46; it implies 29% growth a year against -29% in the base case |
-| **等待** | GENB | $12.34 | — | — | — | No valuation range: discovery platform, a one-asset rNPV understates it; today's price implies $3,505M peak sales for the lead asset |
+| **等待** | GENB | $12.34 | $3.13 | — | — | Price $12.34 is 294% above net cash $3.13 a share: the market pays $1,189M for the pipeline and platform (3.4 years of burn) |
 | **等待** | PRCT | $25.37 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **回避** | IQV | $254.69 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 

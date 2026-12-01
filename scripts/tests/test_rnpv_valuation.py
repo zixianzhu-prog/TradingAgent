@@ -17,13 +17,16 @@ def test_value_is_linear_in_peak_sales_and_implied_peak_round_trips():
     assert out["valuePerShare"]["bear"] < out["valuePerShare"]["base"] < out["valuePerShare"]["bull"]
 
 
-def test_platforms_and_companies_without_trials_get_no_usable_range():
+def test_platforms_use_net_cash_and_companies_without_trials_are_skipped():
     base = {"price": 5.0, "marketCapM": 500, "sharesM": 100, "cashM": 200, "burnPerYearM": 40}
     payload = rv.build([{"ticker": "P", "company": "P", "phase": 2, "platform": True, **base},
                         {"ticker": "D", "company": "D", "phase": 2, **base},
                         {"ticker": "N", "company": "N", "phase": None, **base}], {})
     rows = {r["ticker"]: r for r in payload["companies"]}
-    assert rows["P"]["rangeUsable"] is False and rows["D"]["rangeUsable"] is True
+    # platform: the order range is net cash (pipeline and platform at zero); the one-asset rNPV is kept for reference
+    assert rows["P"]["rangeUsable"] is True and rows["P"]["orderRange"]["method"] == "net cash"
+    assert rows["P"]["orderRange"]["upper"] == 2.0 and rows["P"]["rnpvOrderRange"]["method"] == "rNPV"
+    assert rows["D"]["rangeUsable"] is True and rows["D"]["orderRange"]["method"] == "rNPV"
     assert payload["skipped"][0]["ticker"] == "N"
     assert rows["D"]["inputsVerified"] is False
 
@@ -69,3 +72,12 @@ def test_royalty_economics_cut_value_versus_selling_it_yourself():
     assert royalty < own * 0.4
     assert rv.economics_of({"economics": {"type": "royalty", "rate": 0.15}}, 3) == (0.15, rv.LIFE)
     assert rv.economics_of({}, 3) == (rv.MARGIN, rv.LIFE)
+
+
+def test_platform_is_priced_on_net_cash():
+    import rnpv_valuation as rv
+    c = {"cashM": 577.7, "sharesM": 85.5, "price": 9.0, "burnPerYearM": 163.3, "marketCapM": 769}
+    o = rv.net_cash_range(c)
+    assert o["method"] == "net cash" and o["upper"] == 6.76 and o["floor"] == round((577.7 - 2 * 163.3) / 85.5, 2)
+    assert o["status"] == "above" and o["pipelineValueM"] == 191 and o["pipelineBurnYears"] == 1.2
+    assert rv.net_cash_range({**c, "price": 5.0})["status"] == "in-range"

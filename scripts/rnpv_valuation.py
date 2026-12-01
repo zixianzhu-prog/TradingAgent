@@ -126,6 +126,23 @@ def implied_share_text(row: dict) -> str | None:
     return f"today's price implies {share:.1%} of {patients_text(patients)} patients at ${price:,.0f} {unit}"
 
 
+def net_cash_range(company: dict, burn_years: float = 2.0) -> dict:
+    """Order range for a discovery platform: the pipeline and the platform counted at zero. upper = net cash per share
+    (buying there pays nothing for them); floor = cash left after burn_years of today's burn. Every input is from the
+    filings; nothing about peak sales or milestones is assumed. Debt is not deducted (cashM is cash and securities)."""
+    cash, shares, price = company["cashM"], company["sharesM"], company["price"]
+    burn = company.get("burnPerYearM") or 0.0
+    upper = round(cash / shares, 2)
+    floor = round(max(0.0, cash - burn_years * burn) / shares, 2)
+    status = ("below-floor" if price <= floor else "in-range" if price <= upper
+              else "at-top" if upper and price / upper - 1 < 0.01 else "above")
+    ev = company["marketCapM"] - cash
+    return {"price": round(price, 2), "upper": upper, "floor": floor, "status": status, "method": "net cash",
+            "gapToUpper": round(price / upper - 1, 3) if upper else None,
+            "pipelineValueM": round(ev, 0), "pipelineBurnYears": round(ev / burn, 1) if burn else None,
+            "sharesM": shares, "burnPerYearM": burn}
+
+
 def value(company: dict, peaks: dict[str, float], economics: tuple[float, int] = (MARGIN, LIFE)) -> dict:
     phase = int(company["phase"])
     k = value_per_peak_dollar(phase, margin=economics[0], years=economics[1])
@@ -240,12 +257,18 @@ def build(companies: list[dict], overrides: dict) -> dict:
                    "penetration": o.get("penetration"), "assumptions": o.get("assumptions"),
                    "oneTimeTherapy": bool(o.get("oneTimeTherapy"))}}
         notes = []
-        # A discovery platform runs many programs (often partnered); valuing only its lead asset understates it,
-        # so its range is shown for reference but never used for an order.
+        # A discovery platform runs many programs (often partnered) and the whole company's burn would be charged to the
+        # lead asset, so the one-asset rNPV is shown for reference only. Its order range is net cash instead: the
+        # pipeline and the platform at zero, the one price that needs no assumption about drugs or milestones.
         row["platform"] = bool(c.get("platform"))
-        row["rangeUsable"] = not row["platform"]
+        row["rangeUsable"] = True
         if row["platform"]:
-            notes.append("discovery platform: one-asset rNPV understates it, range not used for orders")
+            row["rnpvOrderRange"] = row["orderRange"]
+            row["orderRange"] = net_cash_range(c)
+            o_nc = row["orderRange"]
+            notes.append(f"discovery platform: one-asset rNPV understates it, so the order range is net cash ${o_nc['upper']:.2f} a share; "
+                         f"today the market pays ${o_nc['pipelineValueM']:,.0f}M for the pipeline and platform"
+                         + (f" ({o_nc['pipelineBurnYears']} years of burn)" if o_nc.get("pipelineBurnYears") is not None else ""))
         if (c.get("revenueM") or 0) > 0.25 * c["marketCapM"]:
             notes.append(f"existing revenue ${c['revenueM']:.0f}M a year is not in the model")
         lead = c.get("lead") or {}
@@ -286,7 +309,7 @@ def report(payload: dict) -> str:
         o = r["orderRange"]
         lines.append(f"| {r['ticker']} | {r['phase']} | {r['approvalOdds']:.0%} | {r['yearsToLaunch']} | ${o['price']:.2f} | "
                      f"${o['upper']:.2f} | ${o['floor']:.2f} | {o['status']} | ${r['impliedPeakSalesM']:,.0f}M | {'；'.join(r['notes'])} |")
-    lines += ["", "只有单一管线的药物开发公司（rangeUsable）用这个区间下单；平台型公司只看“现价隐含峰值销售”。"]
+    lines += ["", "单一管线的药物开发公司用 rNPV 区间下单；平台型公司用净现金区间（管线和平台按零计算：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金），rNPV 只作参考。"]
     if payload["skipped"]:
         lines += ["", "未估值：" + "；".join(f"{s['ticker']}（{s['reason']}）" for s in payload["skipped"])]
     return "\n".join(lines) + "\n"

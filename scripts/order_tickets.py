@@ -217,7 +217,13 @@ def refresh_range(o: dict, risk: dict, range_date: str | None) -> dict:
     upper, floor = o["upper"], o.get("floor") or 0
     status = ("below-floor" if price <= floor else "in-range" if price <= upper
               else "at-top" if price / upper - 1 < 0.01 else "above")
-    return {**o, "price": round(price, 2), "status": status, "gapToUpper": round(price / upper - 1, 3), "priceDate": day}
+    out = {**o, "price": round(price, 2), "status": status, "gapToUpper": round(price / upper - 1, 3), "priceDate": day}
+    if o.get("method") == "net cash" and o.get("sharesM"):
+        # What the market pays for the pipeline and platform moves with the price.
+        ev = (price - upper) * o["sharesM"]
+        out["pipelineValueM"] = round(ev, 0)
+        out["pipelineBurnYears"] = round(ev / o["burnPerYearM"], 1) if o.get("burnPerYearM") else None
+    return out
 
 
 # Drug-discovery platforms: revenue is partner payments and the value sits in many early assets, so neither a sales multiple
@@ -288,7 +294,11 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
         reasons.append(f"Price ${o['price']} is below the safety floor ${o['floor']}: cheaper than the bear case, so a starter only until a fundamental problem is ruled out")
     else:
         action = "wait"
-        if o.get("method") == "rNPV":
+        if o.get("method") == "net cash":
+            reasons.append(f"Price ${o['price']} is {o['gapToUpper']:.0%} above net cash ${o['upper']} a share: the market pays "
+                           f"${o.get('pipelineValueM', 0):,.0f}M for the pipeline and platform"
+                           + (f" ({o['pipelineBurnYears']} years of burn)" if o.get("pipelineBurnYears") is not None else ""))
+        elif o.get("method") == "rNPV":
             implied = (row.get("rnpv") or {}).get("impliedPeakSalesM")
             reasons.append(f"Price ${o['price']} is {o['gapToUpper']:.0%} above the rNPV base value ${o['upper']}"
                            + (f"; it implies ${implied:,.0f}M peak sales for the lead asset" if implied else ""))

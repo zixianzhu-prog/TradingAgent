@@ -49,3 +49,4 @@
 - 2026-11-29 Claude：接入行业会议信号（scripts/conference_signals.py）：从公司自己的 8-K 新闻稿里找 JPM、ASH、ASCO、AACR、ESMO、SABCS、RSNA、BIO 等会议，按全名匹配核心人物，不用模型。fund_vs_serenity.py 改用预测记录库里逐日冻结的 Serenity 评级来配对。
 - 2026-11-29 Claude：会议信号补充新闻通稿来源，按公司全称（单个常见词不算）和会议缩写（ASH、SABCS、RSNA 等）匹配标题，标为"未经 SEC 文件核实"；同一公司、同一会议已有 8-K 记录时不重复收。
 - 2026-12-01 Claude：深审队列里不在排名名单的公司也生成下单建议（order_tickets.queue_rows），区间来自情景模型或可用 rNPV，规则不变。10 亿以下的 AI 公司现在只有 SOPH 可下单；候选池扩大交给 Codex（T5）。
+- 2026-12-01 Claude：平台型药企（rNPV 标为 platform）改用净现金法定价：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金，单资产 rNPV 只作参考。CARL 的深度折价查下来不是坏消息，而是模型给器械公司套用了 AI 同行 8.6 倍市销率；待改为器械同行倍数。

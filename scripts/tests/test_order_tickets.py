@@ -164,3 +164,11 @@ def test_queue_rows_bring_deep_review_companies_into_the_tickets(monkeypatch, tm
     rows = ot.queue_rows({"TEM"}, {})   # TEM is already ranked; CARL has no scenario model here
     assert [r["ticker"] for r in rows] == ["CARL"]
     assert rows[0]["gateDecision"] == "watch" and rows[0]["serenityReviewed"] and rows[0]["orderRange"] is None
+
+
+def test_net_cash_pipeline_value_follows_the_new_price():
+    import order_tickets as ot
+    o = {"price": 9.0, "upper": 6.76, "floor": 2.94, "status": "above", "method": "net cash", "gapToUpper": 0.331,
+         "pipelineValueM": 191, "pipelineBurnYears": 1.2, "sharesM": 85.5, "burnPerYearM": 163.3}
+    out = ot.refresh_range(o, {"price": 10.0, "priceDate": "2026-12-01"}, "2026-11-28")
+    assert out["price"] == 10.0 and out["pipelineValueM"] == round((10.0 - 6.76) * 85.5)
