@@ -51,3 +51,26 @@ def test_queue_is_ai_only():
     passed = [{"ticker": "IRD", "track": "drug", "marketCapM": 400}, {"ticker": "CARL", "track": "ai", "marketCapM": 500},
               {"ticker": "ISRG", "track": "ai", "marketCapM": 150000}]
     assert cf.deep_review_queue(passed) == ["CARL"]
+
+
+def test_registered_studies_count_any_phase(monkeypatch, tmp_path):
+    import json
+    import candidate_filter as cf
+    import small_cap_stage as scs
+    monkeypatch.setattr(scs, "TRIALS_CACHE", tmp_path)
+    monkeypatch.setattr(scs, "clinical_stage", lambda name, fetch: {"trials": 0})
+    study = lambda sponsor, start, status="RECRUITING", phases=None: {"protocolSection": {
+        "sponsorCollaboratorsModule": {"leadSponsor": {"name": sponsor}}, "statusModule": {"overallStatus": status, "startDateStruct": {"date": start}},
+        "designModule": {"phases": phases or []}}}
+    (tmp_path / "freenome.json").write_text(json.dumps([study("Freenome Holdings Inc.", "2023-11-28"), study("Freenome Holdings Inc.", "2022-02-15", "COMPLETED"),
+                                                        study("Freenome Holdings Inc.", "2024-01-01", "WITHDRAWN"), study("Other Lab", "2024-01-01")]))
+    assert cf.own_registered_studies("Freenome, Inc.") == 2      # no drug phase, still registered clinical evidence
+
+
+def test_queue_keeps_slots_for_names_never_regraded():
+    import candidate_filter as cf
+    passed = [{"ticker": f"T{i}", "track": "ai", "marketCapM": 500} for i in range(17)] + [{"ticker": "NEW", "track": "ai", "marketCapM": 900}]
+    regraded = {f"T{i}" for i in range(17)}
+    q = cf.deep_review_queue(passed, regraded)
+    assert q[:15] == [f"T{i}" for i in range(15)] and q[15:] == ["NEW"]
+    assert cf.deep_review_queue(passed) == [f"T{i}" for i in range(15)]   # old behaviour without the re-grade set

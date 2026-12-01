@@ -312,12 +312,6 @@ if [ ! -f "$SCREEN_STATE" ] || [ -n "$(find "$SCREEN_STATE" -mtime +6 2>/dev/nul
   # Upstream bottleneck map and Serenity evidence packets for newly shortlisted names.
   PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/ai_medicine_chokepoints.py
   PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/prepare_serenity_queue.py
-  # Optional: review newly queued small caps with Claude Code (your Claude subscription) when the
-  # ChatGPT/Codex allowance is used up. Off by default; set RUN_CLAUDE_SERENITY_REVIEW=1 to enable.
-  if [ "$AGENT_MODE" = "deep" ] && [ "${RUN_CLAUDE_SERENITY_REVIEW:-0}" = "1" ]; then
-    PYTHONPATH=scripts python3 scripts/claude_serenity_review.py --source small-cap --model "${CLAUDE_REVIEW_MODEL:-sonnet}" \
-      && ./scripts/finalize_codex_serenity.sh state/serenity-claude-queue-response.json
-  fi
   # Which companies' filings describe each AI-medicine topic (frontier news -> company mapping).
   PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/topic_exposure.py
   # Check the mapping against FDA's AI-device makers (recall) and the filing text (precision).
@@ -414,6 +408,8 @@ python3 scripts/translate_page.py  # Chinese copy: dashboard/dist/top5.zh.html
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_tickets.py
 # Portfolio view of the paper tickets: correlations, drawdown, gaps, liquidity, shared events. Read-only.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/portfolio_risk.py || note_fail "Portfolio risk report failed; keeping the last result"
+# The tickets replayed as one paper portfolio since the ledger began: daily value against XBI and a random basket.
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/paper_portfolio.py || note_fail "Paper portfolio failed; keeping the last result"
 # Hard filter before deep review: AI as product, hard evidence, tradability, survival; deep-review queue of up to 15.
 # Sonnet reads new 10-Ks only in deep mode; otherwise cached AI judgments are reused.
 if [ "$AGENT_MODE" = "deep" ]; then
@@ -427,6 +423,14 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_ledger.py || note
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/blind_test.py --score || note_fail "blind-test scoring skipped"
 write_status "finishing"  # the final page build shows any soft failures recorded so far
 # Is every source on schedule? A stale price, ticket, gate or news feed puts a red alert at the top of the page.
+# New names reach the hard filter only after a Serenity review. Each deep run reviews up to SERENITY_NEW_MAX (default 3)
+# queued companies that have none yet (screen shortlist, small caps, new listings). Set RUN_CLAUDE_SERENITY_REVIEW=0 to skip.
+if [ "$AGENT_MODE" = "deep" ] && [ "${RUN_CLAUDE_SERENITY_REVIEW:-1}" = "1" ]; then
+  if PYTHONPATH=scripts python3 scripts/claude_serenity_review.py --source all --new-only --max "${SERENITY_NEW_MAX:-3}" \
+       --model "${CLAUDE_REVIEW_MODEL:-sonnet}"; then
+    ./scripts/finalize_codex_serenity.sh state/serenity-claude-queue-response.json || note_fail "Import of new Serenity reviews failed"
+  fi
+fi
 # AI-medicine IPO filings and new listings, before any ticker-based screen sees them (state/ipo-watch.json).
 PYTHONPATH=scripts python3 scripts/ipo_watch.py || note_fail "IPO watch failed; keeping the last list"
 # What changed since the last run: research-ready names, order actions, gate flips, limit moves (state/daily-changes.json).

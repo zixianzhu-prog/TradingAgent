@@ -215,12 +215,21 @@ SMALL_CAP_CONTEXT = ("stage", "stageDetail", "marketCapM", "revenueRunRateM", "q
 
 
 def prepare(screen: dict, devices: list[dict], skills: list[dict], fetch_primary: bool, limit: int, fetch=mapper.http_json,
-            small_caps: dict | None = None, only: set[str] | None = None, annual: bool = False) -> dict:
+            small_caps: dict | None = None, only: set[str] | None = None, annual: bool = False, ipo_watch: dict | None = None) -> dict:
     queue = [r for r in screen.get("companies", []) if r.get("shortlisted") and not r.get("deepReviewed")][:limit]
     small = {r["ticker"]: r for r in (small_caps or {}).get("companies", []) if not r.get("deepReviewed")}
     by_ticker = {r["ticker"]: r for r in screen.get("companies", [])}
     # Small caps found through the IND/deal tracker are not in the AI screen; their small-cap row has the same shape.
     queue += [by_ticker.get(t, small[t]) for t in small if by_ticker.get(t) not in queue]
+    # Listed companies from the IPO watch (scripts/ipo_watch.py) go first: the newest discoveries, and the screen's
+    # first-person phrases miss "our proprietary machine learning models". Their registration statement is an official source.
+    queued = {r["ticker"] for r in queue}
+    ipo = [{"ticker": r["ticker"], "company": r["company"], "cik": r.get("cik"), "segment": None,
+            "filings": [{"form": "/".join(r.get("forms", [])), "filed": r.get("latestFiled"), "url": r["url"]}]}
+           for r in (ipo_watch or {}).get("companies", [])
+           if r.get("ticker") and r.get("status") in ("listed", "now trading") and r["ticker"] not in queued
+           and not by_ticker.get(r["ticker"], {}).get("deepReviewed")]
+    queue = ipo + queue
     if only:
         queue = [r for r in queue if r["ticker"] in only]
     inbox = ROOT / "state/serenity-codex-inbox"
@@ -276,7 +285,8 @@ def prepare(screen: dict, devices: list[dict], skills: list[dict], fetch_primary
                                "missing": [], "falsifiers": []} for g in ser.GATES}},
         }
         packet_path.write_text(json.dumps(packet, ensure_ascii=False, indent=2), encoding="utf-8")
-        manifest["companies"].append({"ticker": ticker, "inputHash": identity, "source": "small-cap" if ticker in small else "shortlist", "packetPath": str(packet_path.relative_to(ROOT)),
+        manifest["companies"].append({"ticker": ticker, "inputHash": identity,
+                                      "source": "small-cap" if ticker in small else "ipo-watch" if any(r["ticker"] == ticker for r in ipo) else "shortlist", "packetPath": str(packet_path.relative_to(ROOT)),
                                       "status": "pending", "evidencePassages": len(passages),
                                       "primaryPassages": sum(1 for p in passages if p.get("primary")), "sourceErrors": len(errors + collect_errors)})
         print(f"[Serenity queue] {ticker}: {len(passages)} passages ({manifest['companies'][-1]['primaryPassages']} primary)", flush=True)
@@ -296,8 +306,10 @@ def main() -> None:
     small_caps = json.loads(Path(args.small_caps).read_text(encoding="utf-8")) if Path(args.small_caps).exists() else None
     screen = json.loads(Path(args.screen).read_text(encoding="utf-8"))
     devices = json.loads(Path(args.fda).read_text(encoding="utf-8")).get("devices", []) if Path(args.fda).exists() else []
+    ipo_path = ROOT / "state/ipo-watch.json"
+    ipo_watch = json.loads(ipo_path.read_text(encoding="utf-8")) if ipo_path.exists() else None
     manifest = prepare(screen, devices, ser.methodology(), args.fetch_primary, args.limit, small_caps=small_caps,
-                       only=set(args.tickers) if args.tickers else None, annual=args.annual_report)
+                       only=set(args.tickers) if args.tickers else None, annual=args.annual_report, ipo_watch=ipo_watch)
     out = ROOT / "state/serenity-codex-queue.json"
     if args.tickers and out.exists():         # merge: replace only the rebuilt entries
         rebuilt = {c["ticker"]: c for c in manifest["companies"]}

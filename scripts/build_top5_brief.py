@@ -1367,6 +1367,18 @@ def under_1b_section(root: Path) -> str:
             'Human verification: none of these figures has been checked by a person yet.</p></section>')
 
 
+def paper_nav_line(root: Path) -> str:
+    """The tickets replayed as one paper portfolio since the ledger began (scripts/paper_portfolio.py)."""
+    d = load(root / "state/paper-portfolio.json", {})
+    a, x = d.get("agent") or {}, d.get("xbi") or {}
+    if not a.get("sessions"):
+        return ""
+    note = "Fewer than 60 trading days: for observation only." if a["sessions"] < d.get("minimumSessions", 60) else ""
+    return (f'<p class="bucket-blurb">Paper portfolio replayed from the daily tickets: {a["sessions"]} trading days, return '
+            f'{a.get("cumulativeReturn", 0):+.2%} against {x.get("cumulativeReturn", 0):+.2%} for XBI at the same weight '
+            f'(excess {d.get("excessXbi", 0):+.2%}). {note}</p>')
+
+
 def portfolio_risk_block(root: Path) -> str:
     """Portfolio view of the paper tickets (scripts/portfolio_risk.py): read-only, it changes no position."""
     d = load(root / "state/portfolio-risk.json", {})
@@ -1386,7 +1398,7 @@ def portfolio_risk_block(root: Path) -> str:
             + (f'Most correlated pair: {top[1]} and {top[2]} ({top[0]:.2f}). ' if top else "")
             + f'Overnight gaps of 10% or more in the last year, per stock: {gap_txt}. '
             + (f'Shared event exposure: {shared}. ' if shared else "")
-            + 'Read-only report: it does not change any position.</p>')
+            + 'Read-only report: it does not change any position.</p>' + paper_nav_line(root))
 
 
 GATE_EN = {"supply_chain_map": "Supply-chain map", "chokepoint_evidence": "Chokepoint evidence", "customer_dependency": "Customer gate",

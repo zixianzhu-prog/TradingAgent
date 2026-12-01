@@ -27,7 +27,7 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 import claude_cli
 
@@ -151,6 +151,7 @@ def assemble() -> dict[str, dict]:
     gates = load(ROOT / "state/serenity-gate-results.json", {}).get("companies", [])
     small = {r["ticker"]: r for r in load(ROOT / "state/small-cap-stage.json", {}).get("companies", [])}
     screen = {r["ticker"]: r for r in load(ROOT / "state/ai-medicine-universe-screen.json", {}).get("companies", [])}
+    ipo_listed = {r["ticker"] for r in load(ROOT / "state/ipo-watch.json", {}).get("companies", []) if r.get("ticker")}
     theme = {r["ticker"]: r for r in load(ROOT / "trend-agent/theme-company-map.json", {}).get("themes", {}).get("ai_medicine", [])}
     tickets = {t["ticker"]: t for t in load(ROOT / "state/order-tickets.json", {}).get("tickets", [])}
     raises = load(ROOT / "state/equity-raises.json", {}).get("companies", {})
@@ -175,7 +176,8 @@ def assemble() -> dict[str, dict]:
         revenue = (sm.get("revenueRunRateM") if sm.get("revenueTagged") else None) or fr.get("annualized_revenue_basis_m") \
             or (q["official"] * 4 if q else None) or xbrl_annual_revenue(t)
         out[t] = {"ticker": t, "company": sm.get("company") or sc.get("company") or th.get("company") or t,
-                  "track": "drug" if sm.get("source") == "deal-ind" else "ai",
+                  # Found through an IND or pharma deal, but the AI screen or the IPO watch shows AI as its own product: AI track.
+                  "track": "drug" if sm.get("source") == "deal-ind" and t not in screen and t not in ipo_listed else "ai",
                   "segment": sm.get("segment") or sc.get("segment") or th.get("exposure") or None,
                   "marketCapM": sm.get("marketCapM") or sc.get("marketCapM") or fr.get("market_cap_m"), "advUsdM": sm.get("advUsdM") or sc.get("advUsdM")
                   or ((tk.get("risk") or {}).get("advUsd") or 0) / 1e6 or None,
@@ -188,12 +190,57 @@ def assemble() -> dict[str, dict]:
     for t, m in market_fill(gaps).items():
         for k, v in m.items():
             out[t][k] = out[t].get(k) or v
+    # Companies that never went through the small-cap pipeline (new listings, screen names) have no trial count, so a
+    # clinical-stage company read as "no trial". Look up its own sponsored trials on ClinicalTrials.gov (cached a week).
+    # A new listing has no company name here, only its ticker; take the name from the SEC ticker list so look-ups by
+    # name (trials) do not search for "PBLS".
+    sec_names = {str(v.get("ticker")).upper(): v.get("title") for v in load(ROOT / "state/sec-company-tickers.json", {}).values()}
+    for t, c in out.items():
+        if c["company"] == t and sec_names.get(t):
+            c["company"] = sec_names[t]
+    no_evidence = [t for t, c in out.items() if not (c["fdaAiDevices"] or c["revenueM"] or c["dealOrInd"] or c["trials"])]
+    if no_evidence:
+        try:
+            for t in no_evidence:
+                out[t]["trials"] = own_registered_studies(out[t]["company"])
+        except Exception:
+            pass   # offline: the check stays as it was
     return out
 
 
-def deep_review_queue(passed: list[dict]) -> list[str]:
-    """AI companies only: drug developers found through an IND or a pharma deal stay on the signal pages, not in the queue."""
-    return [c["ticker"] for c in passed if c.get("track") == "ai" and (c.get("marketCapM") or 0) <= QUEUE_MAX_CAP_M][:QUEUE_SIZE]
+def own_registered_studies(name: str) -> int:
+    """The company's own sponsored studies on ClinicalTrials.gov started in the last six years, any phase: a diagnostics
+    company's validation studies carry no drug phase but are registered clinical evidence all the same."""
+    import small_cap_stage as scs
+    scs.clinical_stage(name, fetch=True)          # fills the week-long cache
+    query = scs.sponsor_query(name)
+    path = scs.TRIALS_CACHE / (re.sub(r"[^A-Za-z0-9]+", "-", query).strip("-").lower() + ".json")
+    if not path.exists() or not query:
+        return 0
+    key = query.lower().split()[0]
+    since = str(date.today().year - 6)
+    count = 0
+    for st in json.loads(path.read_text(encoding="utf-8")):
+        p = st.get("protocolSection", {})
+        sponsor = p.get("sponsorCollaboratorsModule", {}).get("leadSponsor", {}).get("name", "").lower()
+        status = p.get("statusModule", {}).get("overallStatus", "")
+        start = (p.get("statusModule", {}).get("startDateStruct") or {}).get("date", "")
+        count += key in sponsor and status != "WITHDRAWN" and start[:4] >= since
+    return count
+
+
+NEWCOMER_SLOTS = 3
+
+
+def deep_review_queue(passed: list[dict], regraded: set[str] | None = None) -> list[str]:
+    """AI companies only: drug developers found through an IND or a pharma deal stay on the signal pages, not in the queue.
+    The top QUEUE_SIZE by completeness, plus up to NEWCOMER_SLOTS that passed but were never re-graded by rule: their
+    completeness comes only from a first memo, so ranked alone they would never enter the queue that re-grades them."""
+    eligible = [c for c in passed if c.get("track") == "ai" and (c.get("marketCapM") or 0) <= QUEUE_MAX_CAP_M]
+    queue = [c["ticker"] for c in eligible][:QUEUE_SIZE]
+    if regraded is not None:
+        queue += [c["ticker"] for c in eligible if c["ticker"] not in queue and c["ticker"] not in regraded][:NEWCOMER_SLOTS]
+    return queue
 
 
 def main() -> None:
@@ -255,11 +302,16 @@ def main() -> None:
                     cache[t] = row
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    use_segment = {"research_development": "Drug discovery", "medical_decision": "Clinical data & software",
+                   "clinical_workflow": "Clinical data & software"}
     for c in companies.values():
         c["aiProduct"] = cache.get(c["ticker"])
+        if not c.get("segment") and (c["aiProduct"] or {}).get("use") in use_segment:
+            c["segment"] = use_segment[c["aiProduct"]["use"]]   # a new listing has no screen segment; its AI use says where it sits
         c.update(check(c))
     passed = sorted((c for c in companies.values() if c["pass"]), key=lambda c: -(c.get("completeness") or 0))
-    queue = deep_review_queue(passed)
+    regraded = {t for t, r in load(ROOT / "state/serenity-claude-citations.json", {}).get("companies", {}).items() if r.get("customerReviewAt")}
+    queue = deep_review_queue(passed, regraded)
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "summary": {"companies": len(companies), "passed": len(passed),
                            "failedBy": {n: sum(1 for c in companies.values() if c["checks"][i]["pass"] is False and

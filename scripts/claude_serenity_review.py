@@ -123,6 +123,9 @@ def review_one(item: dict, skills: list[dict], model: str | None, timeout: int) 
     return result
 
 
+CITATIONS_PATH = Path(__file__).resolve().parents[1] / "state/serenity-claude-citations.json"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--source", choices=["small-cap", "shortlist", "all", "pending"], default="small-cap",
@@ -132,6 +135,8 @@ def main() -> None:
     parser.add_argument("--model", help="Claude Code model alias, e.g. opus or sonnet (default: your CLI default)")
     parser.add_argument("--parallel", type=int, default=3)
     parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--new-only", action="store_true", help="skip companies that already have a Serenity review")
+    parser.add_argument("--max", type=int, help="review at most this many companies (queue order)")
     args = parser.parse_args()
     if args.source == "pending":
         pending = {r["ticker"]: r.get("pending_input_hash") for r in json.loads(ASSESSMENTS.read_text(encoding="utf-8"))["companies"]
@@ -141,6 +146,11 @@ def main() -> None:
     else:
         queue = json.loads(QUEUE.read_text(encoding="utf-8"))["companies"]
         chosen = [c for c in queue if (c["ticker"] in args.tickers if args.tickers else args.source == "all" or c.get("source") == args.source)]
+    if args.new_only:
+        reviewed = set(json.loads(CITATIONS_PATH.read_text(encoding="utf-8")).get("companies", {})) if CITATIONS_PATH.exists() else set()
+        chosen = [c for c in chosen if c["ticker"] not in reviewed]
+    if args.max is not None:
+        chosen = chosen[:args.max]   # a cap per run keeps the Claude allowance predictable
     if not chosen:
         print(json.dumps({"reviewed": 0, "note": "nothing queued for that selection"}))
         sys.exit(3)

@@ -1045,5 +1045,21 @@
   "Pre-IPO": "尚未上市",
   "Listed": "已上市",
   "Now trading": "刚开始交易",
-  "· new": "· 新"
+  "· new": "· 新",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against +{n}% for XBI at the same weight (excess -{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 +{n}%（超额 -{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against +{n}% for XBI at the same weight (excess +{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 +{n}%（超额 +{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against +{n}% for XBI at the same weight (excess +{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 +{n}%（超额 +{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against +{n}% for XBI at the same weight (excess -{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 +{n}%（超额 -{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against -{n}% for XBI at the same weight (excess +{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 -{n}%（超额 +{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against -{n}% for XBI at the same weight (excess +{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 -{n}%（超额 +{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against -{n}% for XBI at the same weight (excess -{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 -{n}%（超额 -{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return +{n}% against -{n}% for XBI at the same weight (excess -{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 +{n}%，同仓位 XBI 为 -{n}%（超额 -{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against +{n}% for XBI at the same weight (excess +{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 +{n}%（超额 +{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against +{n}% for XBI at the same weight (excess +{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 +{n}%（超额 +{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against +{n}% for XBI at the same weight (excess -{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 +{n}%（超额 -{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against +{n}% for XBI at the same weight (excess -{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 +{n}%（超额 -{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against -{n}% for XBI at the same weight (excess +{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 -{n}%（超额 +{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against -{n}% for XBI at the same weight (excess +{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 -{n}%（超额 +{n}%）。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against -{n}% for XBI at the same weight (excess -{n}%). Fewer than {n} trading days: for observation only.": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 -{n}%（超额 -{n}%）。不足 {n} 个交易日，仅供观察。",
+  "Paper portfolio replayed from the daily tickets: {n} trading days, return -{n}% against -{n}% for XBI at the same weight (excess -{n}%).": "用每天的下单建议重放的纸面组合：{n} 个交易日，收益 -{n}%，同仓位 XBI 为 -{n}%（超额 -{n}%）。"
 }
