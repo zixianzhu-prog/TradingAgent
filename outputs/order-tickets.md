@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-02T16:04；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-02T19:22；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -13,7 +13,7 @@
 | **模拟买入** | TEM | $62.49 | $65.99 | $45.44 | 1.0%（1.0%） | Price $62.49 is inside the order range (consider at or below $65.99) |
 | **模拟试探仓** | CAI | $18.20 | $33.12 | $23.38 | 0.5%（0.5%） | Price $18.2 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | CERT | $11.61 | $13.79 | $13.06 | 1.0%（1.0%） | Price $11.61 is below the safety floor $13.06: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | HNGE | $114.54 | $149.39 | $88.21 | 1.0%（1.0%） | Price $114.54 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
+| **模拟试探仓** | HNGE | $116.88 | $149.39 | $88.21 | 1.0%（1.0%） | Price $116.88 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
 | **等待** | HTFL | $45.11 | $33.91 | $20.90 | — | Price $45.11 is 33% above $33.91; it implies 26% growth a year against 19% in the base case |
 | **等待** | CBLL | $29.58 | $25.76 | $16.11 | — | Price $29.58 is 15% above $25.76; it implies 20% growth a year against 16% in the base case |
 | **等待** | ISRG | $416.32 | $315.84 | $247.15 | — | Price $416.32 is 32% above $315.84; it implies 19% growth a year against 12% in the base case |
@@ -23,15 +23,15 @@
 | **等待** | RDNT | $67.20 | $58.63 | $34.62 | — | Price $67.2 is 15% above $58.63; it implies 12% growth a year against 9% in the base case |
 | **等待** | GH | $165.63 | $92.78 | $55.00 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
 | **等待** | ABCL | $11.23 | $2.44 | $1.43 | — | Price $11.23 is 360% above net cash $2.44 a share: the market pays $2,849M for the pipeline and platform (17.5 years of burn) |
-| **等待** | IRD | $4.45 | $2.42 | $0.68 | — | Price $4.45 is 84% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
-| **等待** | GLUE | $10.42 | $6.76 | $2.94 | — | Price $10.42 is 54% above net cash $6.76 a share: the market pays $313M for the pipeline and platform (1.9 years of burn) |
-| **等待** | IAM | $18.39 | $3.33 | $2.62 | — | Price $18.39 is 452% above the rNPV base value $3.33; it implies $7,277M peak sales for the lead asset |
-| **等待** | ODTX | $21.04 | $6.78 | $0.29 | — | Price $21.04 is 210% above net cash $6.78 a share: the market pays $686M for the pipeline and platform (4.4 years of burn) |
-| **等待** | CARL | $21.69 | $30.34 | $17.91 | — | Price $21.69 is inside the order range (consider at or below $30.34)；Deep discount: the price implies 8% growth against 29% in the base case |
-| **等待** | GRAL | $109.11 | $24.23 | $24.23 | — | Price $109.11 is 350% above $24.23; it implies 48% growth a year against 4% in the base case |
-| **等待** | OABI | $5.11 | $0.46 | $0.46 | — | Price $5.11 is 1011% above $0.46; it implies 29% growth a year against -29% in the base case |
-| **等待** | FRNM | $9.89 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
-| **回避** | IQV | $264.93 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
+| **等待** | IRD | $4.69 | $2.42 | $0.68 | — | Price $4.69 is 94% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
+| **等待** | GLUE | $10.55 | $6.76 | $2.94 | — | Price $10.55 is 56% above net cash $6.76 a share: the market pays $324M for the pipeline and platform (2.0 years of burn) |
+| **等待** | IAM | $19.04 | $3.33 | $2.62 | — | Price $19.04 is 472% above the rNPV base value $3.33; it implies $7,277M peak sales for the lead asset |
+| **等待** | ODTX | $20.66 | $6.78 | $0.29 | — | Price $20.66 is 205% above net cash $6.78 a share: the market pays $668M for the pipeline and platform (4.3 years of burn) |
+| **等待** | CARL | $22.24 | $16.38 | $13.06 | — | Price $22.24 is 36% above $16.38; it implies 32% growth a year against 29% in the base case |
+| **等待** | GRAL | $108.71 | $24.23 | $24.23 | — | Price $108.71 is 349% above $24.23; it implies 48% growth a year against 4% in the base case |
+| **等待** | OABI | $5.10 | $0.46 | $0.46 | — | Price $5.1 is 1009% above $0.46; it implies 29% growth a year against -29% in the base case |
+| **等待** | FRNM | $9.96 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
+| **回避** | IQV | $263.49 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 
 ## SDGR · 模拟买入 1.0%（$1,000）
 
@@ -77,7 +77,7 @@
 
 ## HNGE · 模拟试探仓 1.0%（$1,000）
 
-- 理由：Price $114.54 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
+- 理由：Price $116.88 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
 - Serenity：watch，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $363.02, where even the bull case earns less than 12% a year

@@ -214,6 +214,8 @@ trend-agent/.venv/bin/python scripts/ai_medicine_peer_screen.py \
   --json-output state/ai-medicine-peer-screen.json \
   --markdown-output outputs/ai-medicine-peer-screen.md
 # Exit multiples with a source: Damodaran industry P/S (bear), AI-medicine peer median (base), peer top quartile (bull).
+# Company-specific comparables (CARL: spine and orthopedic implant makers) for device names near the order range.
+ai-fund-lab/.venv/bin/python scripts/peer_multiples.py || note_fail "Own-peer multiples failed; keeping the stored snapshot"
 PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/calibrate_multiples.py
 # Growth with a source: the company's own reported growth fading to Damodaran industry rates (SEC XBRL needs SEC_USER_AGENT).
 PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/calibrate_growth.py

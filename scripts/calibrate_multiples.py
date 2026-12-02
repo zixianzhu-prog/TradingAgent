@@ -32,6 +32,7 @@ DAMODARAN_URL = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ps
 SNAPSHOT = ROOT / "trend-agent/damodaran-industry-multiples.json"
 FINANCIALS = ROOT / "trend-agent/ai-medicine-financials.json"
 OUTPUT = ROOT / "state/multiple-calibration.json"
+OWN_PEERS = ROOT / "trend-agent/own-peer-multiples.json"   # company-specific comparable groups (peer_multiples.py)
 
 # Which Damodaran industry each pick would trade like if its AI premium disappeared.
 INDUSTRY = {
@@ -104,7 +105,7 @@ def price_to_sales(row: dict) -> float | None:
     return round(row["price"] * row["shares"] / 1e6 / revenue, 1)
 
 
-def calibrate(companies: list[dict], snapshot: dict) -> dict:
+def calibrate(companies: list[dict], snapshot: dict, own_peers: dict | None = None) -> dict:
     # Pre-revenue platforms (RXRX, ABCL) are excluded upstream: their sales multiple is not decision-useful.
     peers = {r["ticker"]: ps for r in companies if r["ticker"] not in PEER_EXCLUDE
              if (ps := price_to_sales(r)) and ps < 50}
@@ -130,6 +131,22 @@ def calibrate(companies: list[dict], snapshot: dict) -> dict:
                     "bull": f"at most the lowest of the industry ({sector:g}x), the AI-medicine peer median ({median:g}x) and 1.5x today's",
                 },
                 "sector_industry": industry, "mature": True,
+            }
+            continue
+        group = ((own_peers or {}).get("groups") or {}).get(ticker) or {}
+        own_ps = [r["ps"] for r in (group.get("peers") or {}).values() if r.get("ps")]
+        if len(own_ps) >= 3:
+            # Its own comparables replace the AI-medicine peers; the rule is the same (median base, top quartile bull).
+            g1, gmed, g3 = quartiles(own_ps)
+            names = ", ".join(f"{t} {r['ps']:.1f}x" for t, r in group["peers"].items())
+            out[ticker] = {
+                "metric": "sales", "bear": min(sector, gmed), "base": gmed, "bull": max(g3, gmed),
+                "basis": {
+                    "bear": f"lower of {industry} price/sales {sector:g}x (Damodaran {snapshot['data_date']}) and the comparable median",
+                    "base": f"median price/sales of its own comparables, {group.get('why')} ({names}; {own_peers.get('asOf')}): {gmed:g}x",
+                    "bull": f"top quartile of the same comparables ({g3:g}x)",
+                },
+                "sector_industry": industry, "ownPeers": True,
             }
             continue
         out[ticker] = {
@@ -159,7 +176,8 @@ def main() -> None:
     if snapshot is None:
         snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     companies = json.loads(FINANCIALS.read_text(encoding="utf-8"))["companies"]
-    result = calibrate(companies, snapshot)
+    own_peers = json.loads(OWN_PEERS.read_text(encoding="utf-8")) if OWN_PEERS.exists() else None
+    result = calibrate(companies, snapshot, own_peers)
     OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     q = result["peerQuartiles"]
     print(f"peers {len(result['peers'])}: q1 {q['q1']}x median {q['median']}x q3 {q['q3']}x; Damodaran {snapshot['data_date']}")

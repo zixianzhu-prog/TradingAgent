@@ -66,3 +66,4 @@
 - 2026-12-01 用户：打开新公司的 Serenity 审查，每次 deep 运行最多 3 家（SERENITY_NEW_MAX）；上市观察里已上市的公司排在审查队列最前面。候选过滤器：新上市公司从 SEC 代码表取全名；诊断研究没有药物阶段也算注册临床研究；没有细分领域时按 AI 用途补；出现在 AI 筛选或上市观察里的公司按 AI 公司处理；深审队列在前 15 家之外，给还没按规则重评过的新公司留 3 个位置。
 - 2026-12-01 Claude：深审队列里还没写过 Serenity 备忘录的新公司，每日脚本先补备忘录（每次最多 3 家），再做按规则的门槛重评。IAM、FRNM、PBLS 已重评，IAM 和 GRAL 进入 research-ready；IAM 现价远高于限价，动作是等待。
 - 2026-12-02 Claude：卡脖子证据的"唯一供应"不认所有权措辞（sole and exclusive property、sole discretion 等）；SOPH 因"Insights 是我们唯一且独有的财产"被误判 pass，已按存量证据改回 partial。
+- 2026-12-02 Claude（按 12-01 用户决定）：CARL 进入买入区间后改用自己的可比公司（scripts/peer_multiples.py，GMED/SIBN/SYK/ZBH/ATEC，市值÷过去 12 个月收入，每日刷新）：基准=可比中位数、乐观=上四分位、悲观=Damodaran 行业与可比中位数取低。至少 3 家可比才生效，否则退回 AI 同行。CARL 限价 $30.34 → $16.38，等待。

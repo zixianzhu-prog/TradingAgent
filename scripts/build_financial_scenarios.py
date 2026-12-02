@@ -13,6 +13,9 @@ def apply_calibrated_multiples(scenario_inputs: dict, calibration: dict | None) 
     for name, case in scenario_inputs["cases"].items():
         case["terminal_multiple"] = float(calibration[name])
         case["terminal_multiple_basis"] = calibration["basis"][name]
+    if calibration.get("ownPeers"):
+        return {"method": f"bear = {calibration['basis']['bear']}; base = {calibration['basis']['base']}; bull = {calibration['basis']['bull']}",
+                "industry": calibration["sector_industry"]}
     return {"method": "bear = Damodaran industry P/S; base = median of AI-medicine peers; bull = top quartile of peers",
             "industry": calibration["sector_industry"]}
 
