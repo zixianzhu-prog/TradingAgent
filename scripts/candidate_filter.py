@@ -134,6 +134,8 @@ def market_fill(tickers: list[str]) -> dict[str, dict]:
     try:
         import yfinance as yf
     except ImportError:
+        if tickers:  # run it with ai-fund-lab/.venv/bin/python; otherwise new listings fail "tradable" with $0M
+            print(f"WARNING: yfinance not installed; no market data for {', '.join(tickers)}", file=sys.stderr)
         return {}
     out = {}
     for t in tickers:

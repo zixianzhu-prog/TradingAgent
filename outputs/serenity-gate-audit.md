@@ -24,7 +24,7 @@
 | DROR | watch | 12/100 | 53/100 | 28/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | ELDN | watch | 29/100 | 70/100 | 45/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | FATE | watch | 26/100 | 77/100 | 46/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| FRNM | watch | 77/100 | 66/100 | 73/100 | 无 | 无 | 是 |
+| FRNM | research-ready | 85/100 | 68/100 | 78/100 | 无 | 无 | 是 |
 | GEHC | watch | 69/100 | 61/100 | 66/100 | supply_chain_map | 无 | 是 |
 | GENB | watch | 69/100 | 54/100 | 63/100 | customer_dependency, earnings_validation | 无 | 是 |
 | GH | watch | 38/100 | 64/100 | 48/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

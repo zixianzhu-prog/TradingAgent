@@ -235,6 +235,49 @@ def covered_inputs(tickers: dict[str, str], fetch: bool = True) -> list[dict]:
     return out
 
 
+def sec_inputs(tickers: dict[str, str], fetch: bool = True, price_fn=None, ciks: dict[str, str] | None = None) -> list[dict]:
+    """Queue companies that are in neither the small-cap screen nor the covered financials (new IPO names such as
+    PBLS): shares, cash and burn from SEC XBRL company facts, price from market data, lead asset from ClinicalTrials.gov."""
+    import small_cap_stage as scs
+    if not tickers:
+        return []
+    if ciks is None:
+        rows = json.loads((ROOT / "state/sec-company-tickers.json").read_text(encoding="utf-8"))
+        ciks = {str(r["ticker"]).upper(): str(r["cik_str"]) for r in (rows.values() if isinstance(rows, dict) else rows)}
+    market = (price_fn or scs.prices)(sorted(tickers))
+    out = []
+    for t, name in tickers.items():
+        facts = scs.companyfacts(t, ciks[t], fetch) if t in ciks else None
+        shares, _ = scs.shares_outstanding(facts) if facts else (None, None)
+        m = market.get(t)
+        if not facts or not shares or not m:
+            continue
+        cash, rev = scs.runway(facts), scs.revenue_profile(facts)
+        lead = lead_trial(name) or {}
+        out.append({"ticker": t, "company": name, "price": m["price"], "marketCapM": round(shares * m["price"] / 1e6),
+                    "sharesM": shares / 1e6, "cashM": cash.get("cashM"), "burnPerYearM": (cash.get("burnPerMonthM") or 0) * 12,
+                    "revenueM": max(rev.get("fiscalYearM") or 0, (rev.get("quarterM") or 0) * 4), "phase": lead.get("phase"),
+                    "lead": lead, "platform": True, "inputsFrom": "SEC XBRL company facts"})
+    return out
+
+
+def net_cash_rows(companies: list[dict]) -> list[dict]:
+    """Queue companies outside drug development with no sales model to use (FRNM: its revenue is a one-time $180M
+    milestone, service revenue about $4M a year). The order range is net cash, the business counted at zero: the
+    same filing-only rule as discovery platforms, with no assumption about milestones or royalties."""
+    rows = []
+    for c in companies:
+        if any(not c.get(k) for k in ("price", "sharesM", "cashM", "marketCapM")):
+            continue
+        o = net_cash_range(c)
+        rows.append({**{k: c.get(k) for k in ("ticker", "company", "price", "marketCapM", "sharesM", "cashM", "burnPerYearM")},
+                     "phase": None, "leadTrial": {}, "platform": True, "rangeUsable": True, "orderRange": o,
+                     "inputsVerified": False, "peakSource": "none: net cash only", "netCashOnly": True,
+                     "notes": [f"no recurring sales to model; the order range is net cash ${o['upper']:.2f} a share and the business "
+                               f"counts at zero; today the market pays ${o['pipelineValueM']:,.0f}M for it; milestones and royalties are not valued"]})
+    return rows
+
+
 def build(companies: list[dict], overrides: dict) -> dict:
     rows, skipped = [], []
     for c in companies:
@@ -330,7 +373,14 @@ def main() -> None:
         c = (flt.get("companies") or {}).get(t) or {}
         if t not in modeled and t not in small_tickers and c.get("segment") in DRUG_SEGMENTS:
             need.setdefault(t, c.get("company") or t)
-    payload = build(inputs() + covered_inputs(need), overrides)
+    fin = json.loads(FINANCIALS.read_text(encoding="utf-8"))["companies"]
+    covered = {r["ticker"] for r in (fin if isinstance(fin, list) else fin.values())}
+    payload = build(inputs() + covered_inputs(need) + sec_inputs({t: n for t, n in need.items() if t not in covered}), overrides)
+    # Queue companies outside drug development without a usable 5-year scenario model: net cash only.
+    other = {t: (flt.get("companies") or {}).get(t, {}).get("company") or t for t in flt.get("deepReview", [])
+             if t not in modeled and t not in covered and t not in small_tickers
+             and ((flt.get("companies") or {}).get(t) or {}).get("segment") not in DRUG_SEGMENTS}
+    payload["companies"] += net_cash_rows(sec_inputs(other))
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(report(payload), encoding="utf-8")
     print(json.dumps({"valued": len(payload["companies"]), "skipped": len(payload["skipped"])}))

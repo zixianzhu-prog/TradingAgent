@@ -2052,7 +2052,7 @@ CEO Bob Valamehr在任并领导公司战略执行，新任商业负责人Jamie H
 
 ## FRNM · complete
 
-审查记录：`state/serenity-reviews/FRNM-claude-df2d29d5f505483924f5.json`
+审查记录：`state/serenity-reviews/FRNM-claude-e4470110b7ed63d0c18d.json`
 
 ### supply_chain_map: pass
 
@@ -2116,35 +2116,34 @@ CEO Bob Valamehr在任并领导公司战略执行，新任商业负责人Jamie H
 - 反证 [ev_25cc41c015abf48b](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Service and other revenue decreased by $0.1 million to $0.9 million for the three months ended September 30, 2026, from $1.0 million for the same period in 2025. The decrease was primarily due to diagnostic and research services performed under a research and service agreement with Roche, which generated $0.3 million of revenue in the three months ended September 30, 2025 and none in 2026.
 - 反证 [ev_dba5ac8fac3e39c0](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Service and other revenue 942 1,035 (93) 2,283 2,530 (247)
 
-### counter_thesis: partial
+### counter_thesis: pass
 
-按 Serenity 规则：以下方面尚未检验：valuation。原文已覆盖四个维度的反面证据：供应链有具名单一供应商；需求端高度依赖付款方且政策可随时更改；替代路径包括竞品研发和专利规避；地缘政治段落均属 SPAC 模板性披露，Freenome 实际业务集中于美国国内，该维度暴露有限。
+按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。FRNM（Freenome）是一家多癌早检公司，刚完成 SPAC 合并，尚无收入；其核心风险集中于单一试剂供应商、付款方报销的不确定性以及大型竞争对手的替代威胁，地缘政治风险主要来自合并前 SPAC 的样板披露，对已落地的国内诊断业务直接影响有限。
 
 - 反证 [ev_7500894af5837440](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): New England Biolabs, Inc. is our sole supplier of reagents for DNA analysis
 - 反证 [ev_1c2d0e93faa83f35](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): certain of the laboratory equipment used in our research and development processes is customized or otherwise not readily replaceable with off-the-shelf alternatives
-- 反证 [ev_f7828df112c87388](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We believe that there are only a limited number of other manufacturers that are capable of supplying and servicing the equipment and materials necessary for our laboratory operations, including sequencers and various associated reagents, and potentially replacing our current suppliers
 - 反证 [ev_89f403c1757046b1](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Transitioning to a new supplier would be time-consuming and expensive, may result in interruptions in our laboratory operations, could affect the performance specifications of our laboratory operations or could require that we revalidate our tests
 - 反证 [ev_9fd21e1dae7ff72d](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We rely on commercial courier delivery services to transport samples to our laboratory facility in a timely and cost-efficient manner and if these delivery services are disrupted, our business will be harmed
 - 反证 [ev_aa2255748bfad331](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Our revenue and commercial success depend on achieving coverage and reimbursement for our tests from payers, including both commercial and government payers
-- 反证 [ev_f10964dd9e629420](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): payers may modify coverage policies, billing rules, documentation requirements, prior authorization processes, utilization controls, or claims-processing practices at any time, often without advance notice
-- 反证 [ev_2ac7f695e5234dee](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): reductions of up to 15% per year may resume beginning in 2027 and continue through 2029
-- 反证 [ev_4f905335578b343b](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Medicare’s NCD for Next Generation Sequencing, first established in 2018 and subsequently updated in 2020, similarly conditions national coverage on FDA authorization and defined patient criteria
-- 反证 [ev_ed94294ca4b4118e](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Payers may perform audits of historically paid claims and attempt to recoup funds years after the funds were initially distributed if the payers believe the funds were paid in error or determine that our tests were medically unnecessary
 - 反证 [ev_b589c740e8c0a94f](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We believe it may take several years to achieve broad coverage and adequate contracted reimbursement with a majority of payers for our tests
+- 反证 [ev_2ac7f695e5234dee](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): reductions of up to 15% per year may resume beginning in 2027 and continue through 2029
+- 反证 [ev_1e2d401a30a4a5cb](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Coverage determinations by a payer may depend on a number of factors, including but not limited to a payer’s determination that a test is appropriate, medically necessary or cost-effective
+- 反证 [ev_f10964dd9e629420](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): payers may modify coverage policies, billing rules, documentation requirements, prior authorization processes, utilization controls, or claims-processing practices at any time, often without advance notice
 - 反证 [ev_f577e0050faf6121](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): large and long-tenured healthcare, life sciences, or technology companies may initiate research and development of multi-cancer early detection
+- 反证 [ev_e803f7b10e5c52dd](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Some of our current and potential competitors may have significant competitive advantages over us, which may make them more attractive to hospitals, clinics, group purchasing organizations, and physicians
 - 反证 [ev_b085b2d907e4e995](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also set up laboratories outside the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property, even if they collect patient samples from countries in which we do have patent protection
 - 反证 [ev_d9294569fdd19d37](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Competitors could also run machine learning models outside of the countries in which we have filed patent applications in order to compete without infringing upon our intellectual property
-- 反证 [ev_424b8b3dc4f91491](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Payers may resist reimbursement for our tests in favor of less expensive tests
-- 反证 [ev_0ab47976148aeacd](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): We may also be unable to compete effectively against our competitors because their products and services are superior or because they are more effective or can more quickly develop or commercialize competing products and services
-- 反证 [ev_d2328a3857ffe1d2](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): Our business of pursuing and consummating a Business Combination could be impacted by, among other things, downturns in the financial markets or in economic conditions, export controls, tariffs, trade wars, inflation, increases in interest rates, supply chain disruptions
-- 反证 [ev_7ff2360d71f93b0f](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): The invasion of Ukraine by Russia and the escalation of the Israel-Hamas conflict and the resulting measures that have been taken, and could be taken in the future, by NATO, the United States, the United Kingdom, the European Union, Israel and its neighboring states and other countries have created global security concerns
+- 反证 [ev_01052a589bfa99a7](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Our competitors or other third parties may be able to circumvent our future patents by developing similar or alternative technologies or tests in a non-infringing manner
+- 反证 [ev_1eb105ffc35cbc6c](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): downturns in the financial markets or in economic conditions, export controls, tariffs, trade wars, inflation, increases in interest rates, supply chain disruptions, declines in consumer confidence and spending, the ongoing effects of geopolitical conflicts, tensions and instability
+- 反证 [ev_e8f58ac77c18cfe9](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): Exchange rate fluctuations and currency policies may cause a target business’ ability to succeed in the international markets to be diminished. In the event we acquire a non-U.S. target, all revenues and income would likely be received in a foreign currency
+- 反证 [ev_93b02eadc519d774](https://www.sec.gov/Archives/edgar/data/2017526/000114036126009262/ef20060645_10k.htm) (primary-document): There is currently significant uncertainty about the future relationship between the United States and other countries with respect to trade policies, taxes, government regulations and tariffs, and the Company cannot predict whether, and to what extent, current tariffs will continue or trade policies will change in the future
 - 反证 [ev_df684c484841b06e](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/frnm-20260930.htm) (primary-document): Blood samples need to be received within seven days for analysis at our facility
-- 缺口：按 Serenity 规则：以下方面尚未检验：valuation
-- 证伪条件：Illumina 或 New England Biolabs 停止向 Freenome 供货，且 Freenome 无法在不中断运营的情况下完成替代供应商的验证
-- 证伪条件：Medicare 或覆盖人口最大的商业付款方正式拒绝为 Freenome 核心结直肠癌或多癌检测提供国家/全国覆盖
-- 证伪条件：GRAIL、Exact Sciences 等竞争对手推出临床验证等效或更优的多癌早筛检测，并获得更高或更广泛的报销
-- 证伪条件：PAMA 2027 年削减重启后 Medicare 实际报销率下降超过 30%，导致单次检测现金利润转负
-- 证伪条件：FDA 拒绝或长期推迟批准 Freenome 旗舰检测的上市前审批（PMA 或 De Novo），触发 Medicare NCD 覆盖失效
+- 证伪条件：CMS 或主要商业付款方为多癌早检（MCED）测试发布涵盖 Freenome 产品的全国覆盖决定（NCD），且报销费率充足——将证明需求端的核心障碍已消除。
+- 证伪条件：New England Biolabs 中断供应、大幅涨价，或拒绝续签试剂供应协议——将证明单一来源供应链风险已实质化。
+- 证伪条件：Exact Sciences、Grail 或大型医疗科技公司推出已获 FDA 授权、并取得广泛付款方覆盖的竞争性 MCED 测试——将证明替代竞争已落地。
+- 证伪条件：PAMA 实施后 Medicare 对液体活检相关编码的报销费率自 2027 年起每年下调 15%，连续多年执行——将证明需求端价格压力已成现实。
+- 证伪条件：公司无法在合并完成后 18 个月内获得足够的 CPT/Z-Code 编码，导致主要付款方拒绝理赔——将证明商业化路径受阻。
+- 证伪条件：竞争对手在无专利保护的司法管辖区建立实验室并以更低价格向美国患者提供服务——将证明知识产权壁垒被有效绕开。
 
 ### management_governance: pass
 

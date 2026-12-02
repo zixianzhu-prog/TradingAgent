@@ -245,7 +245,9 @@ def prices(tickers: list[str]) -> dict[str, dict]:
     frame = yf.download(tickers, period="4mo", auto_adjust=False, progress=False, group_by="ticker", threads=True)
     for t in tickers:
         try:
-            sub = (frame[t] if len(tickers) > 1 else frame).dropna(subset=["Close"]).tail(60)
+            # yfinance keeps the ticker level in the columns even for one ticker when group_by="ticker"
+            multi = getattr(frame.columns, "nlevels", 1) > 1
+            sub = (frame[t] if multi else frame).dropna(subset=["Close"]).tail(60)
             if not sub.empty:
                 out[t] = {"price": round(float(sub["Close"].iloc[-1]), 2), "priceDate": str(sub.index[-1].date()),
                           "advUsd": float((sub["Close"] * sub["Volume"]).mean())}

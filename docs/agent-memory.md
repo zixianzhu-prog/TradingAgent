@@ -67,3 +67,4 @@
 - 2026-12-01 Claude：深审队列里还没写过 Serenity 备忘录的新公司，每日脚本先补备忘录（每次最多 3 家），再做按规则的门槛重评。IAM、FRNM、PBLS 已重评，IAM 和 GRAL 进入 research-ready；IAM 现价远高于限价，动作是等待。
 - 2026-12-02 Claude：卡脖子证据的"唯一供应"不认所有权措辞（sole and exclusive property、sole discretion 等）；SOPH 因"Insights 是我们唯一且独有的财产"被误判 pass，已按存量证据改回 partial。
 - 2026-12-02 Claude（按 12-01 用户决定）：CARL 进入买入区间后改用自己的可比公司（scripts/peer_multiples.py，GMED/SIBN/SYK/ZBH/ATEC，市值÷过去 12 个月收入，每日刷新）：基准=可比中位数、乐观=上四分位、悲观=Damodaran 行业与可比中位数取低。至少 3 家可比才生效，否则退回 AI 同行。CARL 限价 $30.34 → $16.38，等待。
+- 2026-12-02 Claude：深审队列里没有 5 年情景模型的非药物公司（如 FRNM：收入是一次性 1.8 亿美元里程碑，服务收入每年约 400 万）用净现金法定价（rnpv_valuation.net_cash_rows），里程碑和分成不计价；新上市、不在财务表里的公司从 SEC XBRL 取股数和现金（sec_inputs）。修正 small_cap_stage.prices 单个代码取不到价格；candidate_filter 缺 yfinance 时报警（手动重建要用 ai-fund-lab/.venv/bin/python）。

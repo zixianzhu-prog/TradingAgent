@@ -1,6 +1,6 @@
 # 深审前硬过滤
 
-> 71 家有 Serenity 门槛审阅的公司中，35 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 29, hard_evidence 1, tradable 1, survivable 5, value_chain 0。
+> 71 家有 Serenity 门槛审阅的公司中，36 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 29, hard_evidence 1, tradable 0, survivable 5, value_chain 0。
 
 ## 深审队列（市值 ≤ $20B，按 Serenity 完整度取前 15）
 
@@ -14,15 +14,15 @@
 | HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $292M a year | 90 |
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
+| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug developer | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
 | TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 82 |
-| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 77 |
 | HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $940M a year | 77 |
 | ODTX · Odyssey Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | registered clinical trial | 77 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, GENB, ISRG, PRCT, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, AVXL, RNA
+通过但不在队列（大公司作对标，或完整度排在后面）：GEHC, GENB, ISRG, PBLS, PRCT, IRD, RMD, ANIK, ELDN, FATE, MRNA, ANTX, CGEM, TECX, SGMT, MDT, PHG, YARW, ALEC, AVXL, RNA
 
 ## 未通过
 
@@ -55,7 +55,6 @@
 | OM · Outset Medical, Inc. | AI is feature (research_development) |
 | OMDA · Omada Health, Inc. | AI is feature (clinical_workflow) |
 | PALI · PALISADE BIO, INC. | price $0.98, delisting risk |
-| PBLS · Parabilis Medicines, Inc. | market value $0M, $0.0M a day |
 | PRME · Prime Medicine, Inc. | cash for 5 months |
 | RYTM · RHYTHM PHARMACEUTICALS, INC. | AI is marketing (none) |
 | SCTX · Scribe Therapeutics, Inc. | AI is feature (research_development) |

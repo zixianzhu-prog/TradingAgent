@@ -81,3 +81,23 @@ def test_platform_is_priced_on_net_cash():
     assert o["method"] == "net cash" and o["upper"] == 6.76 and o["floor"] == round((577.7 - 2 * 163.3) / 85.5, 2)
     assert o["status"] == "above" and o["pipelineValueM"] == 191 and o["pipelineBurnYears"] == 1.2
     assert rv.net_cash_range({**c, "price": 5.0})["status"] == "in-range"
+
+
+def test_net_cash_rows_for_non_drug_queue_names():
+    rows = rv.net_cash_rows([{"ticker": "FRNM", "company": "Freenome", "price": 10.0, "marketCapM": 1000, "sharesM": 100.0,
+                                "cashM": 180.0, "burnPerYearM": 78.0}, {"ticker": "X", "price": None}])
+    assert [r["ticker"] for r in rows] == ["FRNM"]
+    o = rows[0]["orderRange"]
+    assert o["method"] == "net cash" and o["upper"] == 1.8 and o["status"] == "above" and rows[0]["rangeUsable"]
+
+
+def test_sec_inputs_skips_missing_price(monkeypatch):
+    import small_cap_stage as scs
+    monkeypatch.setattr(scs, "companyfacts", lambda t, c, f: {"facts": {}})
+    monkeypatch.setattr(scs, "shares_outstanding", lambda f: (1e8, "2026-11-09"))
+    monkeypatch.setattr(scs, "runway", lambda f: {"cashM": 180.0, "burnPerMonthM": 6.5})
+    monkeypatch.setattr(scs, "revenue_profile", lambda f: {"fiscalYearM": None, "quarterM": 1.0})
+    monkeypatch.setattr(rv, "lead_trial", lambda name: None)
+    out = rv.sec_inputs({"FRNM": "Freenome", "NOPX": "No price"}, fetch=False,
+                          price_fn=lambda ts: {"FRNM": {"price": 10.0}}, ciks={"FRNM": "1", "NOPX": "2"})
+    assert [r["ticker"] for r in out] == ["FRNM"] and out[0]["marketCapM"] == 1000 and out[0]["burnPerYearM"] == 78.0

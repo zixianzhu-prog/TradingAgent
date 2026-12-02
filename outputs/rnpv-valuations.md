@@ -1,6 +1,6 @@
 # rNPV 下单区间（无收入的药物开发公司）
 
-生成时间：2026-12-02T15:57:43+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
+生成时间：2026-12-02T19:28:30+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
 峰值销售是未核实的分析师先验（熊 150 / 基准 500 / 牛 1500 百万美元），除非标注了来源；“现价隐含峰值销售”是反推结果，用来判断市场假设是否合理。
 
 | 代码 | 阶段 | 获批概率 | 距上市(年) | 现价 | 下单上限 | 安全底线 | 状态 | 现价隐含峰值销售 | 备注 |
@@ -10,7 +10,6 @@
 | AVXL | 3 | 52% | 3.0 | $1.05 | $2.14 | $1.40 | below-floor | $71M | lead trial NCT04304482 is completed: check its result before using the range；today's price implies 5.3% of 6,750 patients at $200,000 a year |
 | CRBP | 3 | 52% | 3.0 | $2.91 | $0.00 | $0.00 | above | $308M | today's price implies 29.3% of 6,000 patients at $175,000 a year |
 | ELDN | 3 | 52% | 3.0 | $2.00 | $0.03 | $0.00 | above | $545M | cash lasts about 10 months: a share sale is near, expect dilution；today's price implies 37.4% of 32,400 patients at $45,000 a year |
-| GENB | 3 | 52% | 3.0 | $11.31 | $3.13 | $0.00 | above | $3,505M | discovery platform: one-asset rNPV understates it, so the order range is net cash $3.13 a share; today the market pays $1,056M for the pipeline and platform (3.0 years of burn) |
 | HURA | 3 | 52% | 3.0 | $1.20 | $0.00 | $0.00 | above | $250M | cash lasts about 1 months: a share sale is near, expect dilution；range not used for orders until the company has raised money；today's price implies 53.1% of 2,547 patients at $185,000 a year |
 | IRD | 3 | 52% | 3.0 | $4.39 | $2.42 | $0.68 | above | $2,377M | lead asset is partnered: 15% royalty until 2040; the company's own other programs are not valued；today's price implies 15.8% of 8.4M patients at $1,800 a year |
 | MGTX | 3 | 52% | 3.0 | $8.80 | $3.21 | $1.39 | above | $1,572M |  |
