@@ -144,6 +144,13 @@ def barrier_role(barrier: dict) -> str:
     than being upgraded by code.
     """
     quote = barrier.get("quote", "")
+    # The company's own patents, trade secrets, copyrights or know-how: "we rely on unpatented trade secrets", "we owned
+    # approximately 40 patents". This is its own protection (a patent-kind barrier, at most partial), not a dependency.
+    own_ip = (r"\bwe\s+(?:rely|depend)\s+(?:up)?on\s+(?:a\s+combination\s+of\s+)?(?:our\s+)?(?:unpatented\s+)?"
+              r"(?:patents?|trade\s+secrets?|copyrights?|know-how|intellectual\s+property|confidentiality)|"
+              r"\bwe\s+(?:own|owned|hold|held|have\s+been\s+issued)\b[^.]{0,60}\bpatents?\b")
+    if barrier.get("kind") == "patent" and re.search(own_ip, quote, re.I) and not re.search(r"\blicen[cs]e[sd]?\s+(?:to\s+us|from)\b", quote, re.I):
+        return "company_controls"
     dependency = (r"\bwe\s+(?:rely|depend)\b|\bour\s+(?:only|sole|single[- ]source|exclusive)\s+supplier\b|"
                   r"\b(?:only|sole|single[- ]source|exclusive)\s+supplier\s+(?:to|for)\s+us\b|"
                   r"\bwe\s+(?:purchase|obtain|source|buy)\b[^.]{0,80}\bfrom\b|"

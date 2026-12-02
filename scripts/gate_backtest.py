@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
@@ -11,6 +12,11 @@ import beneficiary_mapper as mapper
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'state' / 'gate-backtest'
 DATES = ('2021-06-30', '2022-06-30', '2023-06-30')
+
+
+def agent():
+    # SEC's submissions API needs a contact; it comes only from the command line (never stored in a file).
+    return os.getenv('SEC_USER_AGENT') or mapper.DEFAULT_AGENT
 
 
 def snapshot_path(as_of):
@@ -34,13 +40,13 @@ def save_gates(as_of, ticker, gates):
 
 
 def historical_filings(cik, as_of, fetch=mapper.http_json):
-    subs = fetch(f'https://data.sec.gov/submissions/CIK{int(cik):010d}.json', mapper.DEFAULT_AGENT)
+    subs = fetch(f'https://data.sec.gov/submissions/CIK{int(cik):010d}.json', agent())
     filings = subs.get('filings', {})
     blocks = [filings.get('recent', {})]
     for item in filings.get('files', []):
         # Older archive blocks may contain the latest filing before the cutoff.
         if item.get('filingFrom', '0000') <= as_of:
-            blocks.append(fetch('https://data.sec.gov/submissions/' + item['name'], mapper.DEFAULT_AGENT))
+            blocks.append(fetch('https://data.sec.gov/submissions/' + item['name'], agent()))
     rows = []
     for block in blocks:
         for form, accession, doc, filed in zip(block.get('form', []), block.get('accessionNumber', []), block.get('primaryDocument', []), block.get('filingDate', [])):
@@ -52,20 +58,23 @@ def historical_filings(cik, as_of, fetch=mapper.http_json):
 def build_snapshot(as_of, fetch=mapper.http_json):
     end = date.fromisoformat(as_of)
     start = end - timedelta(days=455)
-    medical, owned = {}, set()
+    medical, owned, hits = {}, set(), {}
     for query, _ in screen.QUERIES:
         for key, row in mapper.aggregate(screen.search_all(query, start, end, forms='10-K,10-Q', fetch=fetch)).items():
             medical.setdefault(key, row)
+            hits[key] = hits.get(key, 0) + 1
     for query in screen.OWNERSHIP_QUERIES:
         owned.update(mapper.aggregate(screen.search_all(query, start, end, forms='10-K,10-Q', fetch=fetch)))
-    candidates = [r for k, r in medical.items() if k in owned and r.get('cik') and r.get('ticker')]
-    candidates.sort(key=lambda r: (r['ticker'], r['cik']))
+    candidates = [dict(r, phraseHits=hits[k]) for k, r in medical.items() if k in owned and r.get('cik') and r.get('ticker')]
+    # Most AI-medicine phrase pairs first (as written then, so no look-ahead), not alphabetical: a ticker cap by letter
+    # would fill the sample with A-names.
+    candidates.sort(key=lambda r: (-r['phraseHits'], r['ticker'], r['cik']))
     companies = []
     for row in candidates[:40]:
         companies.append({'ticker': row['ticker'], 'cik': row['cik'], 'company': row['name'],
-                          'filings': historical_filings(row['cik'], as_of, fetch), 'gates': {},
+                          'filings': historical_filings(row['cik'], as_of, fetch), 'phraseHits': row['phraseHits'], 'gates': {},
                           'later_delisted': None})
-    return {'as_of': as_of, 'selection': 'SEC historical medical and ownership phrase intersection; alphabetical ticker cap',
+    return {'as_of': as_of, 'selection': 'SEC historical medical and ownership phrase intersection; top 40 by medical phrase pairs',
             'candidates_before_cap': len(candidates), 'delisting_status': 'unknown: requires historical listing verification', 'companies': companies}
 
 

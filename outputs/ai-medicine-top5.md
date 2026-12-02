@@ -7,7 +7,7 @@
 | 1 | CAI | Caris Life Sciences | 86.3 | 83 |  |
 | 2 | HTFL | HeartFlow | 84.7 | 79 |  |
 | 3 | CBLL | Ceribell | 81.7 | 79 |  |
-| 4 | SDGR | Schrodinger | 80.7 | 80 |  |
+| 4 | SDGR | Schrodinger | 80.7 | 78 |  |
 | 5 | ISRG | Intuitive Surgical | 79.7 | 72 |  |
 | 6 | SOPH | SOPHiA GENETICS | 78.7 | 80 |  |
 | 7 | GEHC | GE HealthCare Technologies | 76.3 | 66 |  |

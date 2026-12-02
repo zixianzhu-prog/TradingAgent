@@ -1232,7 +1232,7 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CARL · complete
 
-审查记录：`state/serenity-reviews/CARL-claude-290d9890332e68ae7e5f.json`
+审查记录：`state/serenity-reviews/CARL-claude-d55a63ee87a402cfa3cd.json`
 
 ### supply_chain_map: pass
 
@@ -1247,15 +1247,19 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司持有45项已授权专利及约120件待审专利申请，aprevo 系列植入物已获 FDA 510(k) 许可，CMS 为该类定制解剖设备创设了专属 ICD-10-PCS 代码；产品含第三方开源软件许可（公司依赖），制造依赖合同制造商（公司依赖）。自控环节方面：公司自主开发 AI 手术规划软件（model_software）并完成患者个性化植入物设计（design），制造外包给合同制造商（manufacturing 非自有），销售通过独立销售代理商执行（sales 非自有）。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 7 条原文）。卡脖子证据方面，CARL 持有 45 项已授权专利（公司控制），CMS 专为其"定制解剖设计椎间融合装置"设立了专属 ICD-10-PCS 代码并附带最高 21,125 美元 NTAP 补偿（公司控制），但制造部分依赖合同第三方（公司依赖），产品内嵌开源软件亦受许可方约束（公司依赖）；多环节控制方面，公司自主完成专有 AI 手术规划软件（模型/软件）、患者特异性植入物设计（设计）、患者术前数字手术方案生成（服务）和销售，均绑定 Carlsmed Technology Platform 这一产品，制造环节则外包给合同商。
 
+- 支持 [ev_2f3d2bd2f7bb2d10](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): We solely own all of the patents and patent applications in our portfolio. As of December 31, 2025, our patent portfolio contained 45 total issued patents and approximately 120 pending patent applications relating to the aprevo Technology Platform
+- 支持 [ev_2fc42697d45edf18](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): CMS created unique ICD-10-PCS codes to identify cervical fusion procedures using “custom made anatomically designed interbody fusion devices” such as our Carlsmed Technology Platform
+- 支持 [ev_b1e09f4f45a85b86](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Reimbursement claims submitted with these unique ICD-10-PCS procedure codes may qualify hospitals for up to an additional $21,125 in NTAP reimbursement for eligible inpatient procedures
 - 支持 [ev_b145955f050aab51](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): our patent portfolio contained 45 total issued patents and approximately 120 pending patent applications relating to the aprevo Technology Platform
 - 支持 [ev_8a9acc31f613dbc6](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The U.S. Food and Drug Administration (“FDA”) cleared the aprevo lumbar interbody implants through its 510(k) regulatory pathway for the correction of adult lumbar spinal deformity in December 2020
-- 支持 [ev_2fc42697d45edf18](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): CMS created unique ICD-10-PCS codes to identify cervical fusion procedures using “custom made anatomically designed interbody fusion devices” such as our Carlsmed Technology Platform
 - 反证 [ev_9e524cf1828761c5](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): aprevo cervical currently has the same payor reimbursement methodology as stock interbody implants for hospital outpatient departments and ambulatory surgery centers
+- 反证 [ev_d71b1706c84c4d28](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): contract manufacturing and other third-party services, packaging, shipping, provision for excess and obsolete inventory, and overhead cost allocations
+- 反证 [ev_ae3b27adf51d525b](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): Our products contain software tools licensed by third parties under open-source software licenses. Use and distribution of open-source software may entail greater risks than use of third-party commercial software
 - 反证 [ev_3dd6508eb101f499](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/carl-20251231.htm) (primary-document): Our products contain software tools licensed by third parties under open-source software licenses.
 - 反证 [ev_808f0b69913df2f2](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): contract manufacturing and other third-party services
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 7 条原文）
 
 ### customer_dependency: pass
 
@@ -1276,10 +1280,13 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### multi_node_control: pass
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design）。障碍方面：公司持有45项已授权专利及约120件待审专利申请，aprevo 系列植入物已获 FDA 510(k) 许可，CMS 为该类定制解剖设备创设了专属 ICD-10-PCS 代码；产品含第三方开源软件许可（公司依赖），制造依赖合同制造商（公司依赖）。自控环节方面：公司自主开发 AI 手术规划软件（model_software）并完成患者个性化植入物设计（design），制造外包给合同制造商（manufacturing 非自有），销售通过独立销售代理商执行（sales 非自有）。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design、sales、service）（沿用上次核实、仍在当前文件中的 7 条原文）。卡脖子证据方面，CARL 持有 45 项已授权专利（公司控制），CMS 专为其"定制解剖设计椎间融合装置"设立了专属 ICD-10-PCS 代码并附带最高 21,125 美元 NTAP 补偿（公司控制），但制造部分依赖合同第三方（公司依赖），产品内嵌开源软件亦受许可方约束（公司依赖）；多环节控制方面，公司自主完成专有 AI 手术规划软件（模型/软件）、患者特异性植入物设计（设计）、患者术前数字手术方案生成（服务）和销售，均绑定 Carlsmed Technology Platform 这一产品，制造环节则外包给合同商。
 
-- 支持 [ev_50abe2899d20c816](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): proprietary surgical planning software, using outcomes-based algorithms that are aided with artificial intelligence
+- 支持 [ev_5d75c661c96484e8](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): proprietary surgical planning software, using outcomes-based algorithms that are aided with artificial intelligence, and resulting patient-specific implants for spine surgery
 - 支持 [ev_7114a743129b0c08](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The Company designs, manufactures, and markets the Carlsmed Technology Platform for spine fusion surgery procedures
+- 支持 [ev_7114a743129b0c08](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): The Company designs, manufactures, and markets the Carlsmed Technology Platform for spine fusion surgery procedures
+- 支持 [ev_dc32c7df111c35f9](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): costs of creating patient-specific digital surgical plans and the manufacturing costs of our aprevo interbody implants and corra cervical plating systems
+- 支持 [ev_50abe2899d20c816](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): proprietary surgical planning software, using outcomes-based algorithms that are aided with artificial intelligence
 
 ### earnings_validation: pass
 
@@ -2229,7 +2236,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GENB · complete
 
-审查记录：`state/serenity-reviews/GENB-claude-fa44c5e709c2c8ca0be4.json`
+审查记录：`state/serenity-reviews/GENB-claude-545c49e5b0b65c8f8110.json`
 
 ### supply_chain_map: pass
 
@@ -2247,16 +2254,21 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据方面，公司持有 GB-4362 快速通道资格和生物仿制药 12 年上市独占期，并依赖专利与商业秘密作为替代壁垒，但竞争对手专利可能反制公司（company_depends），且原文无市场份额数据或供应集中度证据，不满足"具体供应集中或替代壁垒"要求。多环节控制方面，原文仅披露公司自建 AI 平台（The Generate Platform）用于研发，以及明确依赖外部第三方进行销售，两节点未被原文绑定到同一具体产品，也不相邻，不满足"至少两个相连供应链节点均受控"的要求。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 2 条原文）。原文中可识别的壁垒仅有 GB-4362 的快速通道资格、生物类似药上市前 12 年的监管排他期，以及公司对专利组合和商业秘密的依赖；部分专利权来自许可方，属于公司依赖上游方的情形，构成反向依赖。公司自行运营 The Generate Platform 的 AI 模型软件和产品候选物的设计研发环节，但明确表示尚无销售、分销或营销职能，该节点依赖第三方。
 
 - 支持 [ev_db9072b96a1399fb](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we have received Fast Track Designation for GB-4362
 - 支持 [ev_29b53ce287ca10c1](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): The FDA cannot make approval of a biosimilar effective until 12 years after the reference product’s first licensure
+- 支持 [ev_a9800e27dae635df](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we also rely on proprietary source code, trade secrets and know-how
+- 支持 [ev_dca1a850c5fdf943](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): patents that may be issued may not include claims that cover a broad enough scope to prevent alternative solutions by competitors, including fast-follower products
 - 支持 [ev_e7b1b1936cb8b618](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): In addition to patents, we also rely on proprietary source code, trade secrets and know-how.
-- 反证 [ev_dca1a850c5fdf943](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): patents that may be issued may not include claims that cover a broad enough scope to prevent alternative solutions by competitors, including fast-follower products
-- 反证 [ev_8fa7685c2ff8967b](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): competition from biosimilars or other biologics could occur earlier than anticipated
+- 反证 [ev_faff5f2d5edea66f](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): our competitors, many of which have substantially greater resources than we or our partners do, and many of which have made significant investments in competing technologies
+- 反证 [ev_fa70aae79c017b47](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): fast-follower products
+- 反证 [ev_b035ea193e7c6dc0](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): competitors may nonetheless pursue full BLAs
+- 反证 [ev_a9fe4b459e242c4e](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): Competitors may use our technologies and innovations in jurisdictions where we have not obtained patent protection to develop their own products
 - 反证 [ev_407912586117a006](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): foreign competitors the ability to exploit these laws to create, develop, and market competing products using our technologies and patents
+- 反证 [ev_cd21b47d518786db](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we, or current or future licensors or collaborators, might not have been the first to make the inventions covered by the issued patent or pending patent application that we license or own now or in the future
 - 反证 [ev_da339d5e29c2d008](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): our competitors, many of which have substantially greater resources than we or our partners do, and many of which have made significant investments in competing technologies, may seek, or may already have sought or obtained, patents that will limit, interfere with or eliminate our ability to make, use and sell our product candidates
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 2 条原文）
 
 ### customer_dependency: partial
 
@@ -2276,10 +2288,11 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software）不足两个或互不相连。卡脖子证据方面，公司持有 GB-4362 快速通道资格和生物仿制药 12 年上市独占期，并依赖专利与商业秘密作为替代壁垒，但竞争对手专利可能反制公司（company_depends），且原文无市场份额数据或供应集中度证据，不满足"具体供应集中或替代壁垒"要求。多环节控制方面，原文仅披露公司自建 AI 平台（The Generate Platform）用于研发，以及明确依赖外部第三方进行销售，两节点未被原文绑定到同一具体产品，也不相邻，不满足"至少两个相连供应链节点均受控"的要求。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 2 条原文）。原文中可识别的壁垒仅有 GB-4362 的快速通道资格、生物类似药上市前 12 年的监管排他期，以及公司对专利组合和商业秘密的依赖；部分专利权来自许可方，属于公司依赖上游方的情形，构成反向依赖。公司自行运营 The Generate Platform 的 AI 模型软件和产品候选物的设计研发环节，但明确表示尚无销售、分销或营销职能，该节点依赖第三方。
 
 - 支持 [ev_07ae6b9f165485fd](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): we use AI in certain aspects of The Generate Platform
-- 缺口：按 Serenity 规则：自己控制的环节（model_software）不足两个或互不相连
+- 支持 [ev_adf1ee7d5e862d21](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/ck0002100782-20260930.htm) (primary-document): engineering, development, manufacture and commercialization of other potential product candidates including, but not limited to, compositions and methods of use
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 2 条原文）
 
 ### earnings_validation: partial
 
@@ -2955,7 +2968,7 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HNGE · complete
 
-审查记录：`state/serenity-reviews/HNGE-claude-e62831f14152b98faa07.json`
+审查记录：`state/serenity-reviews/HNGE-claude-842c763c7727ed24a062.json`
 
 ### supply_chain_map: partial
 
@@ -2969,17 +2982,20 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。文件中可见的卡脖子证据均为 company_depends 方向（公司依赖第三方软件许可方、开源授权方、互联网基础设施），以及公司自身专利组合（TrueMotion、Enso）构成的 patent 壁垒（company_controls），但无任何供应集中度或客户被迫依赖本公司的具体份额/排名证据，竞争段落也未点名任何具体竞争对手；公司自主掌控的环节为 TrueMotion 模型软件、Hinge Health 应用程序及 Enso 的设计，服务交付和软件底层均依赖第三方，两个相邻自控环节（model_software + design）虽均指向 Enso/TrueMotion，但文件仅呈现专利声索，未提供将两个环节绑定到同一产品工作流的具体上下游控制证据。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 9 条原文）。原文未提供任何市场份额数据或集中度数据，专利组合（TrueMotion 和 Enso）及商业秘密是公司控制方向的主要壁垒，而第三方软件、非独占许可和基础设施均为公司依赖上游方的反向壁垒；公司自研的节点为软件模型（TrueMotion、Hinge Health 应用）和数字应用设计，制造（Enso 可穿戴设备）和底层基础设施依赖第三方，原文未点名任何具体竞争对手。
 
+- 支持 [ev_09abbcb7aa25f69b](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we owned 21 issued patents and 45 pending patent applications in the U.S. as well as 20 pending PCT applications, 26 foreign issued patents and 54 pending foreign patent applications. Our patents issued in the U.S. begin expiring in July 2033, excluding any patent term adjustment. Our issued patents and pending patent applications generally relate to our TrueMotion AI-powered motion tracking technology and Enso
+- 支持 [ev_6ab66ae04bf2268e](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): we owned 35 issued patents and 90 pending patent applications in the United States as well as 9 pending PCT applications, over 50 foreign issued patents and over 60 pending foreign patent applications
+- 支持 [ev_35eb812cb8269867](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): we consider trade secrets and know-how to be one of our primary sources of intellectual property
 - 支持 [ev_c53e8041dc8c4b5a](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we owned 21 issued patents and 45 pending patent applications in the U.S. as well as 20 pending PCT applications, 26 foreign issued patents and 54 pending foreign patent applications
 - 支持 [ev_173f9047f509271f](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Our issued patents and pending patent applications generally relate to our TrueMotion AI-powered motion tracking technology and Enso, a wearable device that utilizes our proprietary electrical nerve stimulation technology accessed through the Hinge Health app
 - 支持 [ev_afbf1771026e12f6](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we owned 40 issued patents and 88 pending patent applications for TrueMotion and 8 issued patents and 12 pending patent applications for Enso
-- 支持 [ev_35eb812cb8269867](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): we consider trade secrets and know-how to be one of our primary sources of intellectual property
-- 反证 [ev_5eb82ffda4866821](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We also depend on our licensors whose intellectual property we license to take the necessary action to comply with these requirements with respect to such in-licensed intellectual property
-- 反证 [ev_83b97f1e753a2ee7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): our rights to certain technologies are licensed to us on a non-exclusive basis. The owners of these non-exclusively licensed technologies are therefore free to license them to third parties, including our competitors, on terms that may be superior to those offered to us
 - 反证 [ev_52dc8bded2083351](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We rely on third-party and open-source software for our platform and programs. Our inability to obtain third-party licenses for such software, or obtain them on favorable terms, or any errors, bugs, defects, or failures caused by such software could adversely affect our business
+- 反证 [ev_83b97f1e753a2ee7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): our rights to certain technologies are licensed to us on a non-exclusive basis. The owners of these non-exclusively licensed technologies are therefore free to license them to third parties, including our competitors, on terms that may be superior to those offered to us
+- 反证 [ev_b672bb97e117364d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We also depend on our licensors whose intellectual property we license to take the necessary action to comply with these requirements with respect to such in-licensed intellectual property.
 - 反证 [ev_0b458f05cacfcdd2](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): We rely on internet infrastructure, bandwidth providers, third-party computer hardware and software, and other third parties for providing services to our clients and members
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 反证 [ev_5eb82ffda4866821](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We also depend on our licensors whose intellectual property we license to take the necessary action to comply with these requirements with respect to such in-licensed intellectual property
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 9 条原文）
 
 ### customer_dependency: pass
 
@@ -3002,12 +3018,15 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。文件中可见的卡脖子证据均为 company_depends 方向（公司依赖第三方软件许可方、开源授权方、互联网基础设施），以及公司自身专利组合（TrueMotion、Enso）构成的 patent 壁垒（company_controls），但无任何供应集中度或客户被迫依赖本公司的具体份额/排名证据，竞争段落也未点名任何具体竞争对手；公司自主掌控的环节为 TrueMotion 模型软件、Hinge Health 应用程序及 Enso 的设计，服务交付和软件底层均依赖第三方，两个相邻自控环节（model_software + design）虽均指向 Enso/TrueMotion，但文件仅呈现专利声索，未提供将两个环节绑定到同一产品工作流的具体上下游控制证据。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 9 条原文）。原文未提供任何市场份额数据或集中度数据，专利组合（TrueMotion 和 Enso）及商业秘密是公司控制方向的主要壁垒，而第三方软件、非独占许可和基础设施均为公司依赖上游方的反向壁垒；公司自研的节点为软件模型（TrueMotion、Hinge Health 应用）和数字应用设计，制造（Enso 可穿戴设备）和底层基础设施依赖第三方，原文未点名任何具体竞争对手。
 
+- 支持 [ev_22056422b456eac3](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): our TrueMotion AI-powered motion tracking technology and Enso, a wearable device that utilizes our proprietary electrical nerve stimulation technology accessed through the Hinge Health app
+- 支持 [ev_9bde7cdc790d8a4b](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): our Hinge Health application, AI-powered motion tracking technology, and related algorithms are not currently regulated by the FDA as medical devices
+- 支持 [ev_9c14ca8fd4ba5fe7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): We develop and offer certain digital applications to our members.
 - 支持 [ev_3fcde03bc2d389b7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): Our issued patents and pending patent applications generally relate to our TrueMotion AI-powered motion tracking technology
 - 支持 [ev_4d71b9118c4623e4](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): we believe some of our currently marketed software, including our Hinge Health application, AI-powered motion tracking technology, and related algorithms are not currently regulated by the FDA as medical devices
 - 支持 [ev_513a21415733cca0](https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm) (primary-document): 8 issued patents and 12 pending patent applications for Enso
-- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 9 条原文）
 
 ### earnings_validation: pass
 
@@ -4608,7 +4627,7 @@ Jensen Huang已于2026年11月23日恢复CEO职务，但独立调查委员会明
 
 ## OABI · complete
 
-审查记录：`state/serenity-reviews/OABI-claude-67ee467625b7fcbef8cb.json`
+审查记录：`state/serenity-reviews/OABI-claude-eec636639bd20043ab35.json`
 
 ### supply_chain_map: pass
 
@@ -4621,15 +4640,20 @@ Jensen Huang已于2026年11月23日恢复CEO职务，但独立调查委员会明
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司持有覆盖 OmniAb 转基因动物和 xPloration 筛查技术的大量自有专利（company_controls），同时依赖斯坦福大学、斯克里普斯研究所和应用生物医学科学研究所的独家许可获得关键上游技术（company_depends），未见原文点名竞争对手。自有环节方面：公司自主承担 NGS 数据挖掘（data）、计算抗原设计（design）、转基因动物制造（manufacturing）、xPloration AI 算法与软件（model_software）、B 细胞筛查服务（service）以及技术许可销售（sales）等全链条步骤，均在原文中有明确记述。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 9 条原文）。壁垒方面，公司持有 OmniAb 转基因动物平台和 xPloration B 细胞筛选平台的大量自有专利（company_controls），同时依赖斯克里普斯研究所对 ultralong CDRH3、ABSI 对 Picobody 技术和斯坦福对微毛细管方法的独家/非独家许可（company_depends）；文中未点名任何竞争对手。自营节点覆盖 NGS 数据挖掘、AI/ML 软件工具、抗原设计、转基因动物与耗材生产、技术许可销售及研究服务，形成从数据到服务的全链条自主经营。
 
+- 支持 [ev_a062e8227d7231a1](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Our transgenic animal therapeutic antibody platforms, including OmniRat, OmniMouse and OmniChicken, produce naturally optimized antibodies with human sequences in animals. Our OmniAb antibody platform patent portfolio includes patents and applications obtained upon the acquisition of OMT in January 2016 and Crystal Bioscience in October 2017.
+- 支持 [ev_e6bb9b454e84d790](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): The patent portfolio includes seven issued patents in the U.S., three granted European patents, one issued patent in China, and seven issued patents in Japan, as well as five pending U.S. patent applications, three pending European patent applications, three pending Chinese patent applications, and counterpart patent applications issued and pending in other countries.
+- 支持 [ev_d2e22d2cbef3682f](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): We believe the OmniAb animals comprise the most diverse host systems available in the industry.
 - 支持 [ev_07e9bf58bb89fb43](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China
 - 支持 [ev_742b3c9e4d1483eb](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): The patent portfolio includes seven issued patents in the U.S., three granted European patents, one issued patent in China, and seven issued patents in Japan
-- 支持 [ev_d2e22d2cbef3682f](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): We believe the OmniAb animals comprise the most diverse host systems available in the industry.
+- 反证 [ev_c846bd62d5ee1b96](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): We also have an exclusive license from The Scripps Research Institute to technology related to ultralong CDRH3s.
+- 反证 [ev_bf65e378f8934d6f](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): OmniAb has an exclusive license from the Applied Biomedical Science Institute to a family of patent applications relating to the Picobody® technology.
+- 反证 [ev_c85976bba11843e0](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): We also have a non-exclusive license from Stanford University to two patent families relating to methods for extracting samples from microcapillary arrays
 - 反证 [ev_c3e7ca841ecde5d0](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): we obtained an exclusive license from Stanford University directed to screening methods using transmembrane and cell-surface proteins and related compositions and kits
 - 反证 [ev_a97b70342ab7de06](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): We also have an exclusive license from The Scripps Research Institute to technology related to ultralong CDRH3s
 - 反证 [ev_56e6002e09ec30fb](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): OmniAb has an exclusive license from the Applied Biomedical Science Institute to a family of patent applications relating to the Picobody® technology
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 9 条原文）
 
 ### customer_dependency: pass
 
@@ -4649,17 +4673,22 @@ Jensen Huang已于2026年11月23日恢复CEO职务，但独立调查委员会明
 - 支持 [ev_61be3199281d8367](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): The Company’s revenue is typically derived from license agreements with its partners and consists of: (i) upfront or annual payments for technology access (license revenue), (ii) payments for the performance of research services (service revenue), (iii) downstream payments in the form of preclinical, intellectual property, clinical, regulatory, and commercial milestones (milestone revenue) and (iv) royalties
 - 证伪条件：若公司进入与抗体发现无关的新业务板块，则纯粹度降低
 
-### multi_node_control: partial
+### multi_node_control: pass
 
-按 Serenity 规则：自己控制的环节（data、model_software、design、manufacturing、sales、service）不足两个或互不相连。障碍方面：公司持有覆盖 OmniAb 转基因动物和 xPloration 筛查技术的大量自有专利（company_controls），同时依赖斯坦福大学、斯克里普斯研究所和应用生物医学科学研究所的独家许可获得关键上游技术（company_depends），未见原文点名竞争对手。自有环节方面：公司自主承担 NGS 数据挖掘（data）、计算抗原设计（design）、转基因动物制造（manufacturing）、xPloration AI 算法与软件（model_software）、B 细胞筛查服务（service）以及技术许可销售（sales）等全链条步骤，均在原文中有明确记述。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing、sales、service）（沿用上次核实、仍在当前文件中的 9 条原文）。壁垒方面，公司持有 OmniAb 转基因动物平台和 xPloration B 细胞筛选平台的大量自有专利（company_controls），同时依赖斯克里普斯研究所对 ultralong CDRH3、ABSI 对 Picobody 技术和斯坦福对微毛细管方法的独家/非独家许可（company_depends）；文中未点名任何竞争对手。自营节点覆盖 NGS 数据挖掘、AI/ML 软件工具、抗原设计、转基因动物与耗材生产、技术许可销售及研究服务，形成从数据到服务的全链条自主经营。
 
+- 支持 [ev_fefa17dc1dd53ebf](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): mining of next-generation sequencing datasets with custom algorithms, are used to identify fully human antibodies, as well as peptides, with exceptional performance and developability characteristics.
+- 支持 [ev_84439eaa9066d629](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): xPloration, our AI-powered, high-throughput single B-cell screening platform. The xPloration platform includes an instrument, proprietary single-use consumables, software and related services.
+- 支持 [ev_4cb2b43014fdbdf5](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Our proprietary technologies are joined with and leverage a suite of in silico, artificial intelligence and machine learning tools for therapeutic discovery and optimization that are woven throughout our various technologies and capabilities.
+- 支持 [ev_96cfd33521cbab9c](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): antigen design and immunization methods, paired with high-throughput single B cell phenotypic screening and mining of next-generation sequencing datasets with custom algorithms
+- 支持 [ev_ac30c82235b86bde](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Our transgenic animal therapeutic antibody platforms, including OmniRat, OmniMouse and OmniChicken, produce naturally optimized antibodies with human sequences in animals.
+- 支持 [ev_e7683ae5bbf71df2](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): The xPloration platform includes an instrument, proprietary single-use consumables, software and related services.
+- 支持 [ev_92bd282b445097d1](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): Our license agreements with pharmaceutical and biotechnology partners generally include: (i) upfront or, in some instances, annual payments for technology access; (ii) payments for performance of research services; (iii) downstream payments in the form of preclinical, intellectual property, clinical, regulatory, and commercial milestones; and (iv) royalties on net sales of our partners’ products, if any.
+- 支持 [ev_ce088725476a613b](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): payments for performance of research services
 - 支持 [ev_06b2ec8b1add8e5a](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): mining of next-generation sequencing datasets with custom algorithms, are used to identify fully human antibodies
 - 支持 [ev_09b4b67dcc936d7d](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): computational antigen design and immunization methods, paired with high-throughput single B cell phenotypic screening
-- 支持 [ev_ac30c82235b86bde](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) (primary-document): Our transgenic animal therapeutic antibody platforms, including OmniRat, OmniMouse and OmniChicken, produce naturally optimized antibodies with human sequences in animals.
 - 支持 [ev_ffc3b82ea78726cb](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): xPloration, our AI-powered, high-throughput single B-cell screening platform
-- 支持 [ev_e7683ae5bbf71df2](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): The xPloration platform includes an instrument, proprietary single-use consumables, software and related services.
 - 支持 [ev_f4cd8b403e8ea142](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000051/oabi-20260930.htm) (primary-document): OmniAb licenses cutting-edge discovery research technology to pharmaceutical and biotech companies and academic institutions
-- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、design、manufacturing、sales、service）不足两个或互不相连
 
 ### earnings_validation: pass
 
@@ -4721,14 +4750,14 @@ Jensen Huang已于2026年11月23日恢复CEO职务，但独立调查委员会明
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据方面：公司依赖第三方数据库和第三方托管基础设施运行AI/ML平台（company_depends），另需向外部授权方取得必要知识产权（company_depends）；仅OD-001成分物质专利属于company_controls，市场对本公司尚无依赖证据，整体不足以支持瓶颈门槛。多环节控制方面：公司自主运营AI/ML平台软件（model_software，inHouse=true）及OD-001药物设计（design，inHouse=true），但数据来自第三方、基础设施外包、制造依赖CMO、销售依赖外部合作方，核心两个自有环节（model_software与design）可视为相邻，然而数据节点已外包，链条整体控制力有限。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 3 条原文）。瓶颈证据方面，公司依赖第三方数据库和云基础设施（company_depends），OD-001 持有组合物专利（company_controls），但原文未披露任何市场份额、排名或客户/市场对本公司的依赖，无法支持"卡脖子"门槛；多环节控制方面，公司自建 AI/ML 平台（model_software，inHouse），但数据（第三方数据库）、基础设施（外包云服务）、制造（CRO/CMO）和销售（合作方）均依赖外部，原文未将任何两个相邻节点绑定到同一产品并由公司同时掌控。
 
 - 支持 [ev_773335756e86bd42](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We own an issued patent in the United States that claims the composition of matter of OD-001.
 - 支持 [ev_c09a4dd61a62c09a](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We also rely upon a combination of trade secrets, know-how and confidentiality agreements to protect the intellectual property related to our product candidates and technologies
 - 反证 [ev_56845cb5f0455a87](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): Our AI/ML platform accesses third-party databases. If access to this data is lost or limited, or if this data becomes outdated, it may delay or otherwise adversely affect our ability to develop our product candidates.
 - 反证 [ev_8b568a006507bd43](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We outsource all of the core network infrastructure relating to our AI/ML platform to third-party hosting services. We have limited control, if any, over any of these third parties
 - 反证 [ev_72bc11003179f09d](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): the growth of our business may depend in part on our ability to acquire, in-license or use these proprietary rights
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 3 条原文）
 
 ### customer_dependency: partial
 
@@ -4747,11 +4776,11 @@ Jensen Huang已于2026年11月23日恢复CEO职务，但独立调查委员会明
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连。瓶颈证据方面：公司依赖第三方数据库和第三方托管基础设施运行AI/ML平台（company_depends），另需向外部授权方取得必要知识产权（company_depends）；仅OD-001成分物质专利属于company_controls，市场对本公司尚无依赖证据，整体不足以支持瓶颈门槛。多环节控制方面：公司自主运营AI/ML平台软件（model_software，inHouse=true）及OD-001药物设计（design，inHouse=true），但数据来自第三方、基础设施外包、制造依赖CMO、销售依赖外部合作方，核心两个自有环节（model_software与design）可视为相邻，然而数据节点已外包，链条整体控制力有限。
+按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 3 条原文）。瓶颈证据方面，公司依赖第三方数据库和云基础设施（company_depends），OD-001 持有组合物专利（company_controls），但原文未披露任何市场份额、排名或客户/市场对本公司的依赖，无法支持"卡脖子"门槛；多环节控制方面，公司自建 AI/ML 平台（model_software，inHouse），但数据（第三方数据库）、基础设施（外包云服务）、制造（CRO/CMO）和销售（合作方）均依赖外部，原文未将任何两个相邻节点绑定到同一产品并由公司同时掌控。
 
 - 支持 [ev_08b178cb3bda4876](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We use our AI/ML platform to improve our target discovery programs by improving the hit finding and lead optimization process for our small-molecule product candidates.
 - 支持 [ev_773335756e86bd42](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): We own an issued patent in the United States that claims the composition of matter of OD-001.
-- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 3 条原文）
 
 ### earnings_validation: pass
 
@@ -5497,7 +5526,7 @@ Prime Medicine拥有Prime Editing平台技术和LNP肝脏递送平台，但这�
 
 ## RDNT · complete
 
-审查记录：`state/serenity-reviews/RDNT-claude-82e37acff0193a96c700.json`
+审查记录：`state/serenity-reviews/RDNT-claude-6eb9803fb16d49591836.json`
 
 ### supply_chain_map: pass
 
@@ -5514,15 +5543,17 @@ Prime Medicine拥有Prime Editing平台技术和LNP肝脏递送平台，但这�
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。瓶颈证据：公司以规模和影像中心数量作为竞争优势（market_share/company_controls），并通过数据合作协议向 Imagen 提供影像数据用于 AI 开发（sole_source/company_controls）；但 PACS 硬件来自第三方（sole_source/company_depends），构成对外部供应商的依赖。多环节控制：公司在数字健康板块自主持有影像数据（data）、开发 DeepHealth 临床应用和 PACS 软件（model_software）、由 eRad 子公司设计调度与存储系统（design）、并通过自有销售团队销售 PACS（sales）；PACS 硬件制造环节依赖第三方，不在自主掌控范围内。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 3 条原文）。原文中可识别的集中度证据仅有规模和地点数量的竞争优势表述（B1），以及通过管理协议对附属医疗集团拥有所有非医疗决策的专属控制权（B2）；PACS 的硬件来自第三方、公司依赖设备制造商（B3/B4）均构成"公司依赖他人"的反向证据。公司自营的供应链步骤包括：影像数据采集（DeepHealth 数据合作）、eRad 子公司自主设计调度与数据存储系统、DeepHealth 临床 AI 应用的开发与部署、PACS 软件自主开发及通过自有销售团队销售；硬件制造环节则外包给第三方。
 
 - 支持 [ev_f87b31c96b4a34dd](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our scale in both the number of our locations and the number and types of imaging equipment we offer is one of our competitive advantages.
+- 支持 [ev_37fecd2789e1cc40](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Through the management agreements we have exclusive authority over all non-medical decision making related to the ongoing business operations and we determine the annual budget.
 - 支持 [ev_580f0b1e5ac664e0](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): a data partnership agreement granting Imagen access to certain imaging data for artificial intelligence development and commercialization
-- 反证 [ev_656a49cc21a23eac](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): independent imaging operators, private equity-backed chains, and smaller regional operators, as well as hospitals, clinics and radiology groups that operate their own imaging equipment
-- 反证 [ev_c90c3096c2e18d08](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Many companies currently manufacture diagnostic imaging equipment.
-- 反证 [ev_5ab1687d8028bb8a](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): advances in technology may enable physicians and others to perform diagnostic imaging procedures without us
+- 反证 [ev_95629e64f70c38db](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Our competitors include independent imaging operators, private equity-backed chains, and smaller regional operators, as well as hospitals, clinics and radiology groups that operate their own imaging equipment.
+- 反证 [ev_412cbc12939f696b](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Many companies currently manufacture diagnostic imaging equipment. Competition among manufacturers for a greater share of the diagnostic imaging equipment market may result in technological advances in the speed and imaging capacity of new equipment.
+- 反证 [ev_9a9735637fa2872e](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): advances in technology may enable physicians and others to perform diagnostic imaging procedures without us.
 - 反证 [ev_7d4002e2284df34b](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Hardware, which is not unique or special purpose, is purchased from a third-party and resold to customers with a small mark-up.
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 反证 [ev_94861778c0a34c24](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): Some of our competitors may have, now or in the future, access to greater financial resources than we do and may have access to newer, more advanced equipment.
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 3 条原文）
 
 ### customer_dependency: pass
 
@@ -5544,15 +5575,18 @@ AI 业务约占收入 5%，主体是影像中心运营。
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连。瓶颈证据：公司以规模和影像中心数量作为竞争优势（market_share/company_controls），并通过数据合作协议向 Imagen 提供影像数据用于 AI 开发（sole_source/company_controls）；但 PACS 硬件来自第三方（sole_source/company_depends），构成对外部供应商的依赖。多环节控制：公司在数字健康板块自主持有影像数据（data）、开发 DeepHealth 临床应用和 PACS 软件（model_software）、由 eRad 子公司设计调度与存储系统（design）、并通过自有销售团队销售 PACS（sales）；PACS 硬件制造环节依赖第三方，不在自主掌控范围内。
+按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 3 条原文）。原文中可识别的集中度证据仅有规模和地点数量的竞争优势表述（B1），以及通过管理协议对附属医疗集团拥有所有非医疗决策的专属控制权（B2）；PACS 的硬件来自第三方、公司依赖设备制造商（B3/B4）均构成"公司依赖他人"的反向证据。公司自营的供应链步骤包括：影像数据采集（DeepHealth 数据合作）、eRad 子公司自主设计调度与数据存储系统、DeepHealth 临床 AI 应用的开发与部署、PACS 软件自主开发及通过自有销售团队销售；硬件制造环节则外包给第三方。
 
 - 支持 [ev_580f0b1e5ac664e0](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): a data partnership agreement granting Imagen access to certain imaging data for artificial intelligence development and commercialization
+- 支持 [ev_a587c867826a5fe6](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): our eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation
 - 支持 [ev_01346c0152b84668](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): Health segment develops and deploys clinical applications to enhance interpretation of medical images and improve patient outcomes with an emphasis on brain, breast, prostate, and pulmonary diagnostics.
+- 支持 [ev_23acbc9e799d4300](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): We have developed and sell Picture Archiving Communications Systems (“PACS”) and related services.
+- 支持 [ev_28a304604663ee98](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): The PACS sales are made primarily through our sales force and generally include hardware, software, installation, training and first-year warranty support.
+- 支持 [ev_ae84e06eb7ca2418](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): providing, among other things, day-to-day operational oversight, revenue cycle, human resources, finance, accounting and information systems to the imaging centers
 - 支持 [ev_2d58236388335f7e](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): eRad subsidiary, which designs the underlying critical scheduling, data storage and retrieval systems necessary for imaging center operation.
 - 支持 [ev_ef25fb75b1f63e78](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): When we develop our own software and artificial intelligence solutions we capitalize and amortize those costs over their useful life of 1 to 12 years.
-- 支持 [ev_28a304604663ee98](https://www.sec.gov/Archives/edgar/data/790526/000162828026013337/rdnt-20251231.htm) (primary-document): The PACS sales are made primarily through our sales force and generally include hardware, software, installation, training and first-year warranty support.
 - 支持 [ev_456e4a3cb1c76e8f](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): RadNet provides non-medical, technical and administrative services to the Consolidated Medical Group for which it receives a management fee
-- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连
+- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、design、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 3 条原文）
 
 ### earnings_validation: pass
 
@@ -5823,7 +5857,7 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ## RXRX · complete
 
-审查记录：`state/serenity-reviews/RXRX-claude-1aa4b72a5ece55322e4f.json`
+审查记录：`state/serenity-reviews/RXRX-claude-80e64339cfeee740e252.json`
 
 ### supply_chain_map: pass
 
@@ -5843,17 +5877,20 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 13 条原文）。公司对旗下多个候选药物（REC-3964、REC-617、REC-1245、REC-3565）拥有成分专利，但 REC-4881/REC-2282 的专利为授权引入且预计在商业化前到期，同时依赖 Tempus 提供去识别化数据及第三方云基础设施，属于上游依赖方；未在原文中点名任何竞争者。公司自主运营多模态数据积累、Recursion OS 模型软件、候选药物设计和 iPSC 神经元细胞制造，但商业化环节（Sanofi 合作项目）和部分数据来源依赖第三方。
 
 - 支持 [ev_c41aadd70ef42c2a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own a patent and patent applications related to the composition of matter and methods of inhibiting the toxin produced by Clostridioides difficile in the gastrointestinal tract using REC-3964. Currently, we expect our issued patent related to REC-3964 to expire no earlier than 2042
-- 支持 [ev_3c59663269bea3e6](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617.
+- 支持 [ev_d2ee76ce7be4baa9](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617. Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2041
 - 支持 [ev_e08079c2abd7b987](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to the composition of matter and methods of treating biomarker-enriched solid tumors and lymphoma using REC-1245. Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2043
+- 支持 [ev_7c81eda9c0a4bb14](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology
+- 支持 [ev_3c59663269bea3e6](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617.
 - 支持 [ev_f9af4ab25e97f4ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology.
 - 反证 [ev_315dc723771b15e3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) (primary-document): While we license composition of matter patents for REC-4881 and REC-2282, we expect these patents to expire prior to commercial launch.
+- 反证 [ev_ad1c869ea7a419b8](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): our ability to utilize third-party open source software and cloud-based infrastructure, on which we are dependent
+- 反证 [ev_cc34e7efd028ca6c](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): decrease the aggregate total of unique records of de-identified data the Company may access during the term
 - 反证 [ev_3c47e48a9db71793](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Tempus will also provide the Company with access to a certain number of de-identified pathology records with linked clinical data during the term of the TxFM License Agreement.
 - 反证 [ev_532d10d6264f37b8](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): decrease the aggregate total of unique records of de-identified data the Company may access during the term.
-- 反证 [ev_ad1c869ea7a419b8](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): our ability to utilize third-party open source software and cloud-based infrastructure, on which we are dependent
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 13 条原文）
 
 ### customer_dependency: pass
 
@@ -5875,10 +5912,13 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ### multi_node_control: pass
 
-按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing）。障碍方面：公司对REC-3964（2042年到期）、REC-1245（2043年到期）、REC-617等多个候选药物持有自有组成物专利（company_controls）；REC-4881若获批可享7年孤儿药独占权，但其组成物专利系他方授权且预计商业上市前到期（company_depends）；公司还依赖Tempus合同供应去标识病理数据，并依赖第三方云基础设施，两者均属company_depends；文件未点名任何竞争对手。自主环节方面：公司在Recursion OS框架下自主生成专有多模态数据、开发AI模型（含TxFM模型）并执行药物设计（REC-1245靶点和分子均由平台发现），内部还制造了超过1万亿个iPSC神经元细胞；外部数据（Tempus病理记录）和云基础设施则由第三方提供。
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing）（沿用上次核实、仍在当前文件中的 13 条原文）。公司对旗下多个候选药物（REC-3964、REC-617、REC-1245、REC-3565）拥有成分专利，但 REC-4881/REC-2282 的专利为授权引入且预计在商业化前到期，同时依赖 Tempus 提供去识别化数据及第三方云基础设施，属于上游依赖方；未在原文中点名任何竞争者。公司自主运营多模态数据积累、Recursion OS 模型软件、候选药物设计和 iPSC 神经元细胞制造，但商业化环节（Sanofi 合作项目）和部分数据来源依赖第三方。
 
-- 支持 [ev_c009d324852ba479](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Powered by proprietary multimodal data, purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines that matter — faster, better, and at scale
+- 支持 [ev_841518003804831e](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Powered by proprietary multimodal data, purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines
 - 支持 [ev_55408d953cf6cce4](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines that matter — faster, better, and at scale
+- 支持 [ev_0c3330c8d55c33af](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): REC-1245 was identified within 18 months after screening only 204 compounds using Recursion’s design platform. The same platform-derived biology pointed to tumors intrinsically primed by replication stress
+- 支持 [ev_d9d3ea8817b6de34](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): over 1 trillion internally manufactured iPSC-derived neuronal cells, were rigorously jointly validated with Genentech
+- 支持 [ev_c009d324852ba479](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Powered by proprietary multimodal data, purpose-built AI models, and bilingual teams fluent in both science and AI, the Recursion OS is designed to translate complex science into medicines that matter — faster, better, and at scale
 - 支持 [ev_f9af4ab25e97f4ed](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): the Company granted Tempus a non-exclusive, non-sublicensable, non-transferable, worldwide license to the Company's TxFM Model solely for use within the field of oncology.
 - 支持 [ev_82a2ced2237b6d26](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): Recursion is constructing, using the Company’s imaging technology and proprietary machine-learning algorithms, unique maps of the inferred relationships amongst perturbation phenotypes in a given cellular context
 - 支持 [ev_e29f1f133689f39a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): The Recursion platform contributed each of the three core elements of the program: the target, the molecule and the initial hypotheses on which patients are most likely to benefit.
@@ -6126,7 +6166,7 @@ Sanofi作为战略合作伙伴已明确披露（同步私募购买50万股并签
 
 ## SDGR · complete
 
-审查记录：`state/serenity-reviews/SDGR-claude-137322f584778835db82.json`
+审查记录：`state/serenity-reviews/SDGR-claude-256425906a4de4eece29.json`
 
 ### supply_chain_map: pass
 
@@ -6143,12 +6183,14 @@ Sanofi作为战略合作伙伴已明确披露（同步私募购买50万股并签
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子证据：SDGR 通过约 40 项专利和 68 项版权注册控制其计算平台，对市场形成一定壁垒（company_controls）；但同时依赖哥伦比亚大学独家许可获得 Water Site Software 核心技术，且将托管软件的全部基础设施外包给第三方云服务商（均为 company_depends），方向相反，不支持卡脖子门槛。多环节控制证据：公司自主开发模型软件并负责销售与线下支持（三个节点均属"physics-based computational platform"），但托管服务节点依赖外部云供应商，同一产品线下未能形成两个连续且均由自身控制的供应链环节。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（自有专利、版权和商业秘密算公司自己的保护）。原文揭示的壁垒均为双向依赖：SDGR 对哥伦比亚大学持有的 Water Site 软件及专利存在授权依赖，云基础设施全部外包给第三方，并无原文证据表明客户或市场对 SDGR 存在单一依赖；公司自建的节点为自有算法平台（model_software）、市场销售（sales）及软件支持（service），云托管节点（service）依赖外部供应商，原文未涉及 data、design、manufacturing 节点，亦未点名任何竞争对手。
 
-- 支持 [ev_4e0efa619ca76cdd](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): we owned or held exclusive license rights to approximately 40 patents and patent applications, including approximately 14 issued or allowed U.S. patents
+- 反证 [ev_8d9c36d97dd3ae16](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): The 2008 Columbia Agreement grants us a worldwide license, exclusive in the field of computational chemistry software and related services, to (a) certain software that implements the water site analysis method, or the Water Site Software; (b) all patent rights covering the Water Site Software, or the Water Site Patents
+- 反证 [ev_92b7ab81f1a9dbaa](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): We are restricted from distributing the Water Site Software source code without the prior written consent of Columbia University.
+- 反证 [ev_457f4c97ec9619de](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): we had approximately 68 copyright registrations covering our proprietary software code, and we rely upon unpatented trade secrets and confidential know-how and continuing technological innovation to develop and maintain our competitive position.
+- 反证 [ev_39ae24bbdef0dc4b](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): We outsource substantially all of the infrastructure relating to our hosted software solutions to third-party hosting services.
 - 反证 [ev_637dbb0caca6361d](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): The 2008 Columbia Agreement grants us a worldwide license, exclusive in the field of computational chemistry software and related services, to (a) certain software that implements the water site analysis method, or the Water Site Software; (b) all patent rights covering the Water Site Software
 - 反证 [ev_78614b4c2bbf16ce](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): we had approximately 68 copyright registrations covering our proprietary software code, and we rely upon unpatented trade secrets and confidential know-how and continuing technological innovation to develop and maintain our competitive position
-- 反证 [ev_39ae24bbdef0dc4b](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): We outsource substantially all of the infrastructure relating to our hosted software solutions to third-party hosting services.
 - 反证 [ev_c41816045e1aeef0](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000076/sdgr-20260930.htm) (primary-document): By the terms of certain open-source licenses, we could be required to release the source code of our proprietary software, and to make our proprietary software available under open-source licenses, if we combine our proprietary software with open-source software in a certain manner.
 - 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
 
@@ -6170,12 +6212,12 @@ Sanofi作为战略合作伙伴已明确披露（同步私募购买50万股并签
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（model_software、sales、service）不足两个或互不相连。卡脖子证据：SDGR 通过约 40 项专利和 68 项版权注册控制其计算平台，对市场形成一定壁垒（company_controls）；但同时依赖哥伦比亚大学独家许可获得 Water Site Software 核心技术，且将托管软件的全部基础设施外包给第三方云服务商（均为 company_depends），方向相反，不支持卡脖子门槛。多环节控制证据：公司自主开发模型软件并负责销售与线下支持（三个节点均属"physics-based computational platform"），但托管服务节点依赖外部云供应商，同一产品线下未能形成两个连续且均由自身控制的供应链环节。
+按 Serenity 规则：自己控制的环节（model_software、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 4 条原文）。原文揭示的壁垒均为双向依赖：SDGR 对哥伦比亚大学持有的 Water Site 软件及专利存在授权依赖，云基础设施全部外包给第三方，并无原文证据表明客户或市场对 SDGR 存在单一依赖；公司自建的节点为自有算法平台（model_software）、市场销售（sales）及软件支持（service），云托管节点（service）依赖外部供应商，原文未涉及 data、design、manufacturing 节点，亦未点名任何竞争对手。
 
 - 支持 [ev_916531527f2992ec](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): Our Water Site Products include our WaterMap Core program, which we market and distribute as part of our physics-based computational platform.
 - 支持 [ev_916531527f2992ec](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): Our Water Site Products include our WaterMap Core program, which we market and distribute as part of our physics-based computational platform.
 - 支持 [ev_5cfca8057e52e57d](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) (primary-document): we will have the perpetual right to continue to provide support to any such third parties in connection with their use of such software.
-- 缺口：按 Serenity 规则：自己控制的环节（model_software、sales、service）不足两个或互不相连
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 4 条原文）
 
 ### earnings_validation: pass
 
@@ -6551,7 +6593,7 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TEM · complete
 
-审查记录：`state/serenity-reviews/TEM-claude-2b43accfef1fec040155.json`
+审查记录：`state/serenity-reviews/TEM-claude-8c77ce5167a889c20f7e.json`
 
 ### supply_chain_map: pass
 
@@ -6576,16 +6618,20 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### chokepoint_evidence: partial
 
-按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 12 条原文）。壁垒方面：公司声称是美国最大癌症基因测序方之一，拥有 230 项已授权美国专利及专有多模态数据库，并以覆盖技术集成费用的方式将数据管道嵌入提供商 EHR 系统形成切换壁垒（company_controls）；但公司同时签有不可撤销的第三方数据许可和云计算合约，且须从 Pathos 取得基础模型授权，构成上游依赖的反向证据（company_depends）。自控环节方面：公司自建五家高通量诊断实验室负责数据采集与样本检测（data、manufacturing），自研 Tempus Platform 软件工具和算法代理（model_software），并直接与药企签订数据许可及分析服务合同（sales、service），数据采集、平台开发和商业交付均在内部完成。
 
 - 支持 [ev_50a9281d245aadaf](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): one of the largest sequencers of cancer patients, and patients with other diseases, in the United States
+- 支持 [ev_3a15a577d02bf5b4](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our patent portfolio and patent applications included 230 issued U.S. patents and allowed applications, 210 pending U.S. non-provisional patent applications
+- 支持 [ev_2426b20eed75c07e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our relationships with healthcare institutions provide us with proprietary data to deliver on the promise of AI in healthcare
+- 支持 [ev_599e980c3add6b12](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we cover the actual direct costs associated with the technical integrations needed to create a data connection
 - 支持 [ev_52d6872fde66fa95](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We generally retain the rights we acquire in de-identified data even if our contractual obligations expire or are terminated.
 - 支持 [ev_cefe2f83ecc617cb](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We cover these costs to help facilitate providers’ contribution of data and their corresponding use of our products, which then makes our tests more intelligent
 - 支持 [ev_ed44871db5d8ab62](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we believe our relationships with healthcare institutions provide us with proprietary data to deliver on the promise of AI in healthcare
-- 支持 [ev_3a15a577d02bf5b4](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): our patent portfolio and patent applications included 230 issued U.S. patents and allowed applications, 210 pending U.S. non-provisional patent applications
+- 反证 [ev_64131b026eeeda15](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): The Company has entered into non-cancelable arrangements with third parties, primarily related to data licenses and cloud computing services
+- 反证 [ev_175e99a0743d5fb1](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): we will receive a license to use the Foundation Model upon its completion
 - 反证 [ev_4194ee8aa3d5a8d7](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): non-cancelable arrangements with third parties, primarily related to data licenses and cloud computing services
 - 反证 [ev_c5e74b028b24d71f](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): we will receive a license to use the Foundation Model upon its completion (with certain field restrictions and the right of sublicense to AstraZeneca)
-- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 12 条原文）
 
 ### customer_dependency: pass
 
@@ -6610,15 +6656,19 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### multi_node_control: partial
 
-按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连。屏障方面：公司声称是美国最大的癌症测序商之一，拥有230项已授权美国专利，通过保留去标识数据权利及代付整合费用对提供商形成锁定（company_controls）；同时依赖第三方不可取消的数据许可与云计算合同，并依赖Pathos提供基础模型许可（company_depends，属于反证）。自建环节：公司自建Tempus Platform数据管道和OCR/NLP结构化工具、自有五个高通量实验室（Diagnostics制造端）、自研Algos机器学习模型，并亲自开展数据许可销售与分析服务（Data and applications销售及服务端）。
+按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 12 条原文）。壁垒方面：公司声称是美国最大癌症基因测序方之一，拥有 230 项已授权美国专利及专有多模态数据库，并以覆盖技术集成费用的方式将数据管道嵌入提供商 EHR 系统形成切换壁垒（company_controls）；但公司同时签有不可撤销的第三方数据许可和云计算合约，且须从 Pathos 取得基础模型授权，构成上游依赖的反向证据（company_depends）。自控环节方面：公司自建五家高通量诊断实验室负责数据采集与样本检测（data、manufacturing），自研 Tempus Platform 软件工具和算法代理（model_software），并直接与药企签订数据许可及分析服务合同（sales、service），数据采集、平台开发和商业交付均在内部完成。
 
+- 支持 [ev_d9eb282b9dbf3447](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we generate data for our Platform from our five high-throughput diagnostic testing labs in Chicago, Atlanta, Raleigh, Aliso Viejo and Minneapolis
+- 支持 [ev_c32eb1bfff7c8331](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We have developed various software tools, including algorithmic agents that leverage large language models, to organize millions of records into a common format that spans a variety of data types
+- 支持 [ev_d236baf0dee76dfa](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): Our labs offer a range of anatomical and molecular NGS tests, including a broad portfolio of solid tumor, liquid biopsy, and hereditary cancer tests
+- 支持 [ev_87dfe52046d2cab7](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): data licensing agreements, AI-enabled clinical trial matching, and analytical services
+- 支持 [ev_6e90c496c28c0ce0](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): sequencing, clinical trial matching, organoid modeling services, algorithm development, and others
 - 支持 [ev_efc3c37c6fcb8733](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We have established data pipes, going to and from providers, which allow for the free exchange of data between physicians, who interpret data, and diagnostic and therapeutic companies, who provide data.
 - 支持 [ev_82b7967d08028043](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): We ingest and structure data using optical character recognition, or OCR, natural language processing, or NLP, and proprietary workflow tools along with manual data curation.
 - 支持 [ev_bf09486f753df2f2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): applications and patents related to our Algos business, including claims directed to machine learning diagnostics and predictions in cancer and cardiology
-- 支持 [ev_d9eb282b9dbf3447](https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm) (primary-document): we generate data for our Platform from our five high-throughput diagnostic testing labs in Chicago, Atlanta, Raleigh, Aliso Viejo and Minneapolis
 - 支持 [ev_cfd724d169a633a2](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): hese transactions consist of data licensing agreements, AI-enabled clinical trial matching, and analytical services.
 - 支持 [ev_924d66bc68f0e54c](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Services typically involve data analysis and research performed on behalf of the customer by the Company.
-- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连
+- 缺口：按 Serenity 规则：自己控制的环节（data、model_software、manufacturing、sales、service）不足两个或互不相连（沿用上次核实、仍在当前文件中的 12 条原文）
 
 ### earnings_validation: pass
 

@@ -69,3 +69,4 @@
 - 2026-12-02 Claude（按 12-01 用户决定）：CARL 进入买入区间后改用自己的可比公司（scripts/peer_multiples.py，GMED/SIBN/SYK/ZBH/ATEC，市值÷过去 12 个月收入，每日刷新）：基准=可比中位数、乐观=上四分位、悲观=Damodaran 行业与可比中位数取低。至少 3 家可比才生效，否则退回 AI 同行。CARL 限价 $30.34 → $16.38，等待。
 - 2026-12-02 Claude：深审队列里没有 5 年情景模型的非药物公司（如 FRNM：收入是一次性 1.8 亿美元里程碑，服务收入每年约 400 万）用净现金法定价（rnpv_valuation.net_cash_rows），里程碑和分成不计价；新上市、不在财务表里的公司从 SEC XBRL 取股数和现金（sec_inputs）。修正 small_cap_stage.prices 单个代码取不到价格；candidate_filter 缺 yfinance 时报警（手动重建要用 ai-fund-lab/.venv/bin/python）。
 - 2026-12-02 Claude：每日变化报告、网页和简报新增"接近买入区间"：等待中、现价高出限价不到 20% 的公司，附上次的差距。它是状态提示，不算变化，不影响"无变化"的判断。
+- 2026-12-02 Claude：卡脖子证据里，公司自己的专利、版权、商业秘密（"we rely on unpatented trade secrets"、"we owned 40 patents"）算公司自己的保护（最多 partial），不再被"we rely"规则误判为依赖别人；授权进来的仍算依赖。SDGR 因此从 unknown 回到 partial。T10 历史回测名单已生成（15/33/29 家，含后来退市公司）。

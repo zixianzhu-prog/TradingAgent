@@ -196,3 +196,13 @@ def test_sole_property_is_not_a_sole_source():
     assert not ccr.barrier_is_specific({"kind": "sole_source", "quote": q})
     assert not ccr.barrier_is_specific({"kind": "sole_source", "quote": "at our sole discretion we may terminate the agreement"})
     assert ccr.barrier_is_specific({"kind": "sole_source", "quote": "we are the sole supplier of the reagent to all US labs"})
+
+
+def test_own_ip_is_control_not_dependency():
+    q = "we had approximately 68 copyright registrations covering our proprietary software code, and we rely upon unpatented trade secrets and confidential know-how"
+    assert ccr.barrier_role({"kind": "patent", "quote": q, "role": "company_depends"}) == "company_controls"
+    assert ccr.barrier_role({"kind": "patent", "quote": "we owned or held exclusive license rights to approximately 40 patents and patent applications", "role": "unclear"}) == "company_controls"
+    # licensed-in IP stays a dependency; own IP alone is only partial
+    assert ccr.barrier_role({"kind": "patent", "quote": "we rely on patents licensed from Columbia University", "role": "company_depends"}) == "company_depends"
+    assert ccr.chokepoint_status([{"kind": "patent", "quote": q, "role": "company_depends"}])[0] == "partial"
+    assert ccr.barrier_role({"kind": "sole_source", "quote": "We rely on Illumina as our sole supplier", "role": "company_controls"}) == "company_depends"
