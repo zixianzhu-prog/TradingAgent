@@ -23,6 +23,24 @@ GATE_ZH = {"supply_chain_map": "供应链", "chokepoint_evidence": "卡脖子证
            "multi_node_control": "多环节控制", "earnings_validation": "财报", "counter_thesis": "反方", "management_governance": "治理"}
 ACTION_ZH = {"buy": "模拟买入", "starter": "模拟试探仓", "wait": "等待", "avoid": "回避", None: "无"}
 LIMIT_MOVE = 0.05
+NEAR = 0.20   # a "wait" ticket whose price is at most 20% above its limit: close to the order range
+
+
+def near_limit(old: dict, new: dict) -> list[dict]:
+    """Waiting names close to their limit, nearest first, with the gap at the previous run. Not a change in itself:
+    shown every day so a person sees a buy coming before the action flips."""
+    rr = set(new.get("researchReady", []))
+    out = []
+    for t, b in new.get("tickets", {}).items():
+        if b.get("action") != "wait" or not b.get("limit") or not b.get("price"):
+            continue
+        gap = b["price"] / b["limit"] - 1
+        if 0 < gap <= NEAR:
+            a = old.get("tickets", {}).get(t) or {}
+            before = a["price"] / a["limit"] - 1 if a.get("limit") and a.get("price") else None
+            out.append({"ticker": t, "price": b["price"], "limit": b["limit"], "gap": round(gap, 3),
+                        "gapBefore": round(before, 3) if before is not None else None, "researchReady": t in rr})
+    return sorted(out, key=lambda r: r["gap"])
 
 
 def load(path: Path, default):
@@ -64,7 +82,7 @@ def compare(old: dict, new: dict) -> dict:
                 gates.append({"ticker": t, "gate": g, "from": before, "to": v.get("status"), "reason": v.get("reason")})
     return {"since": old.get("date"), "today": new.get("date"),
             "enteredResearchReady": sorted(rr_new - rr_old), "leftResearchReady": sorted(rr_old - rr_new),
-            "ticketActions": actions, "limitMoves": limits, "gateFlips": gates,
+            "ticketActions": actions, "limitMoves": limits, "gateFlips": gates, "nearLimit": near_limit(old, new),
             "quiet": not (rr_new ^ rr_old or actions or limits or gates)}
 
 
@@ -73,12 +91,22 @@ def previous(day: str) -> dict | None:
     return load(files[-1], None) if files else None
 
 
+def near_text(rows: list[dict]) -> str:
+    def one(r):
+        was = f"，上次 +{r['gapBefore']:.0%}" if r.get("gapBefore") is not None else ""
+        return f"{r['ticker']}{'（research-ready）' if r['researchReady'] else ''} 高出限价 {r['gap']:.0%}（${r['price']:.2f} / ${r['limit']:.2f}{was}）"
+    return "接近买入区间（等待中，现价高出限价不到 20%）：" + "；".join(one(r) for r in rows) if rows else ""
+
+
 def render(c: dict) -> str:
     if not c.get("since"):
         return "# 每日变化\n\n第一份快照，没有可对比的上一次运行。\n"
     lines = ["# 每日变化", "", f"{c['today']} 对比 {c['since']}。", ""]
+    near = near_text(c.get("nearLimit") or [])
     if c["quiet"]:
-        return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""])
+        return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""] + ([f"- {near}", ""] if near else []))
+    if near:
+        lines.append(f"- {near}")
     if c["enteredResearchReady"] or c["leftResearchReady"]:
         lines.append(f"- research-ready 新进：{'、'.join(c['enteredResearchReady']) or '无'}；掉出：{'、'.join(c['leftResearchReady']) or '无'}")
     for a in c["ticketActions"]:

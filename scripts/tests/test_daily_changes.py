@@ -20,3 +20,16 @@ def test_identical_snapshots_are_quiet():
     s = {"date": "d", "researchReady": ["A"], "tickets": {"A": {"action": "buy", "limit": 10}}, "gates": {}}
     c = dc.compare(s, {**s, "date": "e"})
     assert c["quiet"] and "没有变化" in dc.render(c)
+
+
+def test_near_limit_lists_waiting_names_within_twenty_percent():
+    old = {"tickets": {"CBLL": {"action": "wait", "limit": 25.0, "price": 30.0}}}
+    new = {"researchReady": ["CBLL"], "tickets": {
+        "CBLL": {"action": "wait", "limit": 25.0, "price": 28.75},
+        "RDNT": {"action": "wait", "limit": 50.0, "price": 57.0},
+        "HTFL": {"action": "wait", "limit": 30.0, "price": 40.0},
+        "SOPH": {"action": "buy", "limit": 8.0, "price": 8.5}}}
+    rows = dc.near_limit(old, new)
+    assert [r["ticker"] for r in rows] == ["RDNT", "CBLL"]
+    assert rows[1]["gap"] == 0.15 and rows[1]["gapBefore"] == 0.2 and rows[1]["researchReady"]
+    assert "CBLL（research-ready） 高出限价 15%" in dc.near_text(rows)

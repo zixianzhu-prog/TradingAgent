@@ -269,7 +269,7 @@ def net_cash_rows(companies: list[dict]) -> list[dict]:
     for c in companies:
         if any(not c.get(k) for k in ("price", "sharesM", "cashM", "marketCapM")):
             continue
-        o = net_cash_range(c)
+        o = {**net_cash_range(c), "subject": "the business"}
         rows.append({**{k: c.get(k) for k in ("ticker", "company", "price", "marketCapM", "sharesM", "cashM", "burnPerYearM")},
                      "phase": None, "leadTrial": {}, "platform": True, "rangeUsable": True, "orderRange": o,
                      "inputsVerified": False, "peakSource": "none: net cash only", "netCashOnly": True,
@@ -350,6 +350,10 @@ def report(payload: dict) -> str:
              "|---|---:|---:|---:|---:|---:|---:|---|---:|---|"]
     for r in payload["companies"]:
         o = r["orderRange"]
+        if r.get("netCashOnly"):   # no clinical asset and no sales model: net cash only
+            lines.append(f"| {r['ticker']} | — | — | — | ${o['price']:.2f} | ${o['upper']:.2f} | ${o['floor']:.2f} | {o['status']} | — | "
+                         f"净现金法：没有可建模的经常性收入，业务按零计算；里程碑和分成不计价 |")
+            continue
         lines.append(f"| {r['ticker']} | {r['phase']} | {r['approvalOdds']:.0%} | {r['yearsToLaunch']} | ${o['price']:.2f} | "
                      f"${o['upper']:.2f} | ${o['floor']:.2f} | {o['status']} | ${r['impliedPeakSalesM']:,.0f}M | {'；'.join(r['notes'])} |")
     lines += ["", "单一管线的药物开发公司用 rNPV 区间下单；平台型公司用净现金区间（管线和平台按零计算：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金），rNPV 只作参考。"]

@@ -1104,5 +1104,13 @@
   "{n} · three months ended September {n}, {n} versus September {n}, {n}": "{n} · 截至 9 月 {n} 日的三个月，{n}，对比 9 月 {n} 日，{n}",
   "{n} · year ended December {n}, {n}": "{n} · 截至 12 月 {n} 日的年度，{n}",
   "{n}% · three months ended September {n}, {n}": "{n}% · 截至 9 月 {n} 日的三个月，{n}",
-  "{n}% · year ended December {n}, {n}": "{n}% · 截至 12 月 {n} 日的年度，{n}"
+  "{n}% · year ended December {n}, {n}": "{n}% · 截至 12 月 {n} 日的年度，{n}",
+  "Close to the order range (waiting, price under {n}% above the limit):": "接近买入区间（等待中，现价高出限价不到 {n}%）：",
+  "+{n}% (${n} vs ${n}, was +{n}%) research-ready": "高出 {n}%（现价 ${n}，限价 ${n}，上次高出 {n}%）research-ready",
+  "+{n}% (${n} vs ${n}, was +{n}%) research-ready;": "高出 {n}%（现价 ${n}，限价 ${n}，上次高出 {n}%）research-ready；",
+  "+{n}% (${n} vs ${n}, was +{n}%)": "高出 {n}%（现价 ${n}，限价 ${n}，上次高出 {n}%）",
+  "+{n}% (${n} vs ${n}, was +{n}%);": "高出 {n}%（现价 ${n}，限价 ${n}，上次高出 {n}%）；",
+  "+{n}% (${n} vs ${n}) research-ready": "高出 {n}%（现价 ${n}，限价 ${n}）research-ready",
+  "+{n}% (${n} vs ${n})": "高出 {n}%（现价 ${n}，限价 ${n}）",
+  "Price ${n} is {n}% above net cash ${n} a share: the market pays ${n}M for the business ({n} years of burn)": "现价 ${n} 比每股净现金高 {n}%（每股净现金 ${n}）：市场为业务付了 ${n}M（相当于 {n} 年的现金消耗）"
 }

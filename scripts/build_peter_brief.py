@@ -88,8 +88,10 @@ def changes_line(c: dict) -> str:
     """One sentence: what changed since the last run."""
     if not c.get("since"):
         return "这是第一份快照，还没有可对比的上一次运行。"
+    near = c.get("nearLimit") or []
+    near_txt = ("接近买入区间：" + "、".join(f"{r['ticker']} 高出限价 {r['gap']:.0%}" for r in near) + "。") if near else ""
     if c.get("quiet"):
-        return f"与 {c['since']} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。"
+        return f"与 {c['since']} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。" + near_txt
     gate_zh = {"supply_chain_map": "供应链", "chokepoint_evidence": "卡脖子证据", "customer_dependency": "客户", "pure_play": "AI 纯度",
                "multi_node_control": "多环节控制", "earnings_validation": "财报", "counter_thesis": "反方", "management_governance": "治理"}
     parts = []
@@ -99,7 +101,7 @@ def changes_line(c: dict) -> str:
         parts.append("掉出 " + "、".join(c["leftResearchReady"]))
     parts += [f"{a['ticker']} 下单动作 {ACTION_ZH.get(a['from'], a['from'] or '无')} → {ACTION_ZH.get(a['to'], a['to'] or '无')}" for a in c.get("ticketActions", [])]
     parts += [f"{g['ticker']} {gate_zh.get(g['gate'], g['gate'])}门槛 {g['from']} → {g['to']}" for g in c.get("gateFlips", [])]
-    return f"与 {c['since']} 的运行相比：" + "；".join(parts) + "。"
+    return f"与 {c['since']} 的运行相比：" + "；".join(parts) + "。" + near_txt
 
 
 def build() -> str:

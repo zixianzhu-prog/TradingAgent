@@ -101,3 +101,9 @@ def test_sec_inputs_skips_missing_price(monkeypatch):
     out = rv.sec_inputs({"FRNM": "Freenome", "NOPX": "No price"}, fetch=False,
                           price_fn=lambda ts: {"FRNM": {"price": 10.0}}, ciks={"FRNM": "1", "NOPX": "2"})
     assert [r["ticker"] for r in out] == ["FRNM"] and out[0]["marketCapM"] == 1000 and out[0]["burnPerYearM"] == 78.0
+
+
+def test_report_handles_net_cash_rows():
+    rows = rv.net_cash_rows([{"ticker": "FRNM", "company": "F", "price": 10.0, "marketCapM": 1000, "sharesM": 100.0, "cashM": 180.0, "burnPerYearM": 78.0}])
+    text = rv.report({"generatedAt": "t", "source": "s", "companies": rows, "skipped": []})
+    assert "| FRNM | — |" in text

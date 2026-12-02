@@ -1412,9 +1412,15 @@ def changes_block(root: Path) -> str:
     c = load(root / "state/daily-changes.json", {})
     if not c.get("since"):
         return ""
+    near = c.get("nearLimit") or []
+    near_li = (f'<li><span>Close to the order range (waiting, price under 20% above the limit):</span> ' + "; ".join(
+        f'<strong>{esc(r["ticker"])}</strong> +{r["gap"]:.0%} (${r["price"]:.2f} vs ${r["limit"]:.2f}'
+        + (f', was +{r["gapBefore"]:.0%}' if r.get("gapBefore") is not None else "") + ")"
+        + (" research-ready" if r.get("researchReady") else "") for r in near) + "</li>") if near else ""
     if c.get("quiet"):
-        return f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'
-    items = []
+        quiet = f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'
+        return quiet + (f'<ul class="plain-list">{near_li}</ul>' if near_li else "")
+    items = [near_li] if near_li else []
     if c.get("enteredResearchReady") or c.get("leftResearchReady"):
         items.append(f'<li><span>Research-ready, new:</span> <strong>{esc(", ".join(c.get("enteredResearchReady") or ["none"]))}</strong>'
                      f'<span>; dropped:</span> <strong>{esc(", ".join(c.get("leftResearchReady") or ["none"]))}</strong></li>')

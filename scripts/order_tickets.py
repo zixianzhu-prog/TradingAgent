@@ -296,7 +296,7 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
         action = "wait"
         if o.get("method") == "net cash":
             reasons.append(f"Price ${o['price']} is {o['gapToUpper']:.0%} above net cash ${o['upper']} a share: the market pays "
-                           f"${o.get('pipelineValueM', 0):,.0f}M for the pipeline and platform"
+                           f"${o.get('pipelineValueM', 0):,.0f}M for {o.get('subject') or 'the pipeline and platform'}"
                            + (f" ({o['pipelineBurnYears']} years of burn)" if o.get("pipelineBurnYears") is not None else ""))
         elif o.get("method") == "rNPV":
             implied = (row.get("rnpv") or {}).get("impliedPeakSalesM")
