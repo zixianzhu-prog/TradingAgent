@@ -76,6 +76,7 @@
 | IAM | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | PCSA | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
 | SOPH | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | evidence-fragment |
+| XBIO | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | evidence-fragment |
 | BHVN | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | HALO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | IMNM | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -85,7 +86,6 @@
 | MGX | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | SPRO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | VIR | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
-| XBIO | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | evidence-fragment |
 
 ## NTRA · Natera
 

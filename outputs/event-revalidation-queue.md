@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-12-01
+生成日期：2026-12-02
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -117,7 +117,7 @@
 - [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)（公司一手发布）
 - 同一事件的报道：1 篇
 - 事件类型：partnership, integration, governance
-- 信息可用：2026-12-01T17:35:57.291536+00:00；最早进入研究：2026-12-02
+- 信息可用：2026-12-02T15:49:09.807677+00:00；最早进入研究：2026-12-03
 - 日期校验：verified-ordering
 - 重新检查：counter_thesis, customer_dependency, integration_execution, management_governance, partner_economics, reputation_risk, valuation
 - 触发原因：公司名称直接匹配；重大事件关键词：partnership, integration, governance
@@ -139,6 +139,15 @@
 - 日期校验：verified-ordering
 - 重新检查：integration_execution, valuation
 - 触发原因：公司名称直接匹配；股票代码直接匹配；重大事件关键词：integration
+
+### NVDA · 60/100
+- [The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)（媒体报道，无对应公司发布）
+- 同一事件的报道：1 篇
+- 事件类型：leadership, reputational
+- 信息可用：2026-12-02T15:49:09.405468+00:00；最早进入研究：2026-12-03
+- 日期校验：verified-ordering
+- 重新检查：counter_thesis, earnings_validation, management_governance, reputation_risk
+- 触发原因：公司名称直接匹配；重大事件关键词：leadership, reputational
 
 ### NVDA · 60/100
 - [NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)（公司一手发布）

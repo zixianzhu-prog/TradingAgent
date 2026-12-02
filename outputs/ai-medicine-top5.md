@@ -1,6 +1,6 @@
 # AI Medicine: 5–10 Year Leaders
 
-> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-01.
+> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-02.
 
 | # | Ticker | Company | Potential | Evidence | Flag |
 | ---: | --- | --- | ---: | ---: | --- |

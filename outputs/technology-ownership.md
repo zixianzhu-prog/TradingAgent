@@ -1,6 +1,6 @@
 # 研究者、创始人与技术归属证据
 
-> 读取 573 家公司的最新证据包；创始人/公司关系 3 条；公司披露的专利或许可 34 条。
+> 读取 621 家公司的最新证据包；创始人/公司关系 3 条；公司披露的专利或许可 34 条。
 
 > 只有明确的 SEC 原句才会进入本表。公司披露的专利/许可仍需 USPTO 专利受让记录或大学技术转移材料做独立复核。
 
@@ -29,8 +29,8 @@
 | OABI | patent_portfolio | company-disclosed | [We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents granted in other countries.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | OABI | patent_portfolio | company-disclosed | [Through this acquisition, we own issued patents and pending patent applications relating to screening methods and antibody engineering.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | OABI | patent_portfolio | company-disclosed | [Our patent portfolio includes five issued U.S. patents and one pending U.S. application, one granted European patent, three granted patents in Japan, one granted patent and one pending patent application in China, and other foreign counterparts.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
-| OABI | patent_portfolio | company-disclosed | [We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents gr](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | OABI | patent_portfolio | company-disclosed | [Our patent portfolio includes five issued U.S. patents and one pending U.S. application, one granted European patent, three granted patents in Japan, one granted patent and one pending patent application i](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
+| OABI | patent_portfolio | company-disclosed | [We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents gr](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | ODTX | patent_portfolio | company-disclosed | [We own an issued patent in the United States that claims the composition of matter of OD-001.](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) |
 | PRME | patent_portfolio | company-disclosed | [The patent applications that we own or in-license may fail to result in issued patents with claims that cover our product candidates or uses thereof in the United States or in other foreign countries.](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) |
 | RXRX | founder_company | company-disclosed | [COMMITTEE MEMBERSHIP Research and Development Technology Corporate Social Responsibility DIRECTOR SINCE 2013 AGE 43 Christopher Gibson, Ph.D. , is our co-founder and Chair of the Board, as of January 1, 2026.](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) |

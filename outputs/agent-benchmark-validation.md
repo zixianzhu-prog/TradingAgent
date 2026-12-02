@@ -4,12 +4,13 @@
 
 > 使用真实交易日日线回填。SPY、XLV、XBI、固定种子的随机股票和20日动量作为独立基准；样本不足时不宣称有效。
 
-| 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | SPY | XLV | XBI | 超额SPY | 超额XBI | 随机基线 | 动量基线 | 方向命中 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 187 | 15 | -0.18% | -0.17% | -0.20% | +0.35% | -0.01% | -0.53% | -0.01% | -1.73% | +52.41% |
-| 5 | 123 | 11 | -2.71% | -1.02% | -0.22% | +4.24% | -1.69% | -6.95% | -2.23% | -5.04% | +53.66% |
-| 20 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 |
-| 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 |
+| 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 203 | 16 | -0.23% | +0.44% | -0.66% | -2.09% | -0.83% | +52.22% | 可进行描述性评估 |
+| 5 | 139 | 12 | -1.85% | +4.19% | -6.04% | -7.47% | -3.15% | +53.96% | 可进行描述性评估 |
+| 20 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
+| 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
+| 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 
 ## 评分有效性：横截面 Rank IC
 
@@ -17,18 +18,19 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 12 | -0.136 | 0.375 | -1.26 | 33% |
-| 1 | 新闻分 | 11 | -0.071 | 0.349 | -0.68 | 36% |
-| 1 | 技术分 | 12 | -0.129 | 0.496 | -0.90 | 42% |
-| 1 | Kronos分 | 12 | +0.124 | 0.274 | +1.57 | 67% |
-| 1 | 20日动量基线 | 12 | -0.098 | 0.424 | -0.80 | 50% |
-| 5 | 综合分 | 8 | +0.037 | 0.318 | —（<10日） | 50% |
-| 5 | 新闻分 | 7 | -0.111 | 0.338 | —（<10日） | 29% |
-| 5 | 技术分 | 8 | -0.025 | 0.371 | —（<10日） | 50% |
-| 5 | Kronos分 | 8 | +0.168 | 0.202 | —（<10日） | 88% |
-| 5 | 20日动量基线 | 8 | -0.131 | 0.184 | —（<10日） | 12% |
+| 1 | 综合分 | 13 | -0.134 | 0.359 | -1.34 | 31% |
+| 1 | 新闻分 | 12 | -0.096 | 0.344 | -0.97 | 33% |
+| 1 | 技术分 | 13 | -0.111 | 0.479 | -0.83 | 46% |
+| 1 | Kronos分 | 13 | +0.106 | 0.270 | +1.42 | 62% |
+| 1 | 20日动量基线 | 13 | -0.057 | 0.432 | -0.48 | 54% |
+| 5 | 综合分 | 9 | -0.025 | 0.351 | —（<10日） | 44% |
+| 5 | 新闻分 | 8 | -0.121 | 0.314 | —（<10日） | 25% |
+| 5 | 技术分 | 9 | -0.065 | 0.366 | —（<10日） | 44% |
+| 5 | Kronos分 | 9 | +0.163 | 0.189 | —（<10日） | 89% |
+| 5 | 20日动量基线 | 9 | -0.149 | 0.180 | —（<10日） | 11% |
 | 20 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
+| 120 | 全部信号 | 0 | 等待数据 | — | — | — |
 
 > 有效预测日少于 10 个时不显示 t 值。后续交易日大于 1 时观察窗口互相重叠，t 值会被高估，只能作方向参考。
 
@@ -36,10 +38,11 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 12 | -0.86% | 33% |
-| 5 | 8 | +0.25% | 62% |
+| 1 | 13 | -0.82% | 31% |
+| 5 | 9 | -0.99% | 56% |
 | 20 | 0 | 等待数据 | — |
 | 60 | 0 | 等待数据 | — |
+| 120 | 0 | 等待数据 | — |
 
 ## Serenity 决策分层（相对 XBI 超额收益）
 
@@ -47,14 +50,15 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 38 | 9 | +0.73% | [-0.29%, +1.73%] |
-| 1 | watch | 144 | 15 | -0.81% | [-2.15%, +0.43%] |
-| 1 | reject | 5 | 5 | -1.79% | [-3.90%, -0.12%] |
-| 5 | research-ready | 18 | 5 | -5.65% | [-9.81%, -0.24%] |
-| 5 | watch | 104 | 11 | -7.16% | [-8.57%, -5.92%] |
-| 5 | reject | 1 | 1 | -7.94% | 预测日不足 |
+| 1 | research-ready | 45 | 10 | +0.08% | [-1.11%, +1.34%] |
+| 1 | watch | 152 | 16 | -0.85% | [-2.20%, +0.43%] |
+| 1 | reject | 6 | 6 | -1.32% | [-3.44%, +0.26%] |
+| 5 | research-ready | 22 | 6 | -5.81% | [-9.08%, -1.47%] |
+| 5 | watch | 115 | 12 | -6.11% | [-8.05%, -3.64%] |
+| 5 | reject | 2 | 2 | -4.41% | [-7.94%, -0.87%] |
 | 20 | 等待数据 | 0 | 0 | 等待数据 | — |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
+| 120 | 等待数据 | 0 | 0 | 等待数据 | — |
 
 ## 判定规则
 
@@ -63,3 +67,166 @@
 - 至少100个观察、30个预测日并覆盖上涨、下跌和震荡阶段：才允许讨论稳定预测能力。
 - 所有基准按同一预测日与交易日周期计算，禁止事后挑选起点。
 - 综合分要宣称“有增量价值”，必须在同一周期上 IC t 值>2、高于20日动量基线 IC，且 research-ready 组超额 XBI 的90%区间下限>0。
+
+## 未命中样本的同期事件事实
+
+> 仅列冻结日至目标日内已记录的事实与链接，作为待调查候选；不表示事件导致预测失败。
+
+### NVDA · 2026-11-02 · 5日
+- 2026-11-03 · Nvidia-Favored Marvell and Lumentum Announce Merger: What Does This Mean for NVDA? - TradingKey（TradingKey，[来源](https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbFpyOHl5Wjh4NXVBZzF6WkpLS3VxNjBhcGw5NGFCM05RRDZXa1p6ZTE1WlNCSlZiMWZzTzJtaWk4X1pLRmtxSk4zWHZJRzNUbnEyajlhUVl3VXZhTTJaX0R3QUYxMWtGVVplQ0dJTHFXUUFVMVFMd2psSklhZjhjR0ZXZ0JYcmd2MG9uNVJSdHM0a2M2TGppMVJqd0dIRU02SHRxTlNhTEFKSkEzMW8xRFJkeHhsdUZDbHJTcG14aHY3bENNXzM1Nm1zTTVtWFhvOHU1NVZVb2tNYU0?oc=5)）
+- 2026-11-09 · Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times（Los Angeles Times，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaGctWjNodnZlbGFEYmQzZGEtN3hCeFhOeG4weUtJTGVsVGI2YUFVeVRfME9OZ3FtUmgtU0RUWGRrOFVBb2dMckhOVjRLY0NDQ09ST0lnZXBzSHdvdTYyeFVCYlltXzA0UWliMmVoelFIejJTZXk0Y1BWYXpLbjNDSXd1XzZOM0k4cjVjVGFSdXFvVDFvVkRRcFR0LWlpV2ZJOTVzcmdFZUxOVDI1cTFfazZEeEdEd0FCVmhLYzJidkRvU2NJd1VmdHNzeVU3Y2NCM0kyb0cyN29NLUVjbWpHMWV3ejlIZW8?oc=5)）
+
+### NVDA · 2026-11-02 · 20日
+- 2026-11-03 · Nvidia-Favored Marvell and Lumentum Announce Merger: What Does This Mean for NVDA? - TradingKey（TradingKey，[来源](https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbFpyOHl5Wjh4NXVBZzF6WkpLS3VxNjBhcGw5NGFCM05RRDZXa1p6ZTE1WlNCSlZiMWZzTzJtaWk4X1pLRmtxSk4zWHZJRzNUbnEyajlhUVl3VXZhTTJaX0R3QUYxMWtGVVplQ0dJTHFXUUFVMVFMd2psSklhZjhjR0ZXZ0JYcmd2MG9uNVJSdHM0a2M2TGppMVJqd0dIRU02SHRxTlNhTEFKSkEzMW8xRFJkeHhsdUZDbHJTcG14aHY3bENNXzM1Nm1zTTVtWFhvOHU1NVZVb2tNYU0?oc=5)）
+- 2026-11-09 · Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times（Los Angeles Times，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaGctWjNodnZlbGFEYmQzZGEtN3hCeFhOeG4weUtJTGVsVGI2YUFVeVRfME9OZ3FtUmgtU0RUWGRrOFVBb2dMckhOVjRLY0NDQ09ST0lnZXBzSHdvdTYyeFVCYlltXzA0UWliMmVoelFIejJTZXk0Y1BWYXpLbjNDSXd1XzZOM0k4cjVjVGFSdXFvVDFvVkRRcFR0LWlpV2ZJOTVzcmdFZUxOVDI1cTFfazZEeEdEd0FCVmhLYzJidkRvU2NJd1VmdHNzeVU3Y2NCM0kyb0cyN29NLUVjbWpHMWV3ejlIZW8?oc=5)）
+- 2026-11-10 · Independent board investigation（event-revalidation，无链接）
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### ABCL · 2026-11-04 · 5日
+- 2026-11-09 · Q3 2026 earnings（event-revalidation，[来源](https://investors.abcellera.com/news/news-releases/2026/AbCellera-Reports-Q3-2026-Business-Results/default.aspx)）
+
+### NVDA · 2026-11-04 · 5日
+- 2026-11-09 · Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times（Los Angeles Times，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaGctWjNodnZlbGFEYmQzZGEtN3hCeFhOeG4weUtJTGVsVGI2YUFVeVRfME9OZ3FtUmgtU0RUWGRrOFVBb2dMckhOVjRLY0NDQ09ST0lnZXBzSHdvdTYyeFVCYlltXzA0UWliMmVoelFIejJTZXk0Y1BWYXpLbjNDSXd1XzZOM0k4cjVjVGFSdXFvVDFvVkRRcFR0LWlpV2ZJOTVzcmdFZUxOVDI1cTFfazZEeEdEd0FCVmhLYzJidkRvU2NJd1VmdHNzeVU3Y2NCM0kyb0cyN29NLUVjbWpHMWV3ejlIZW8?oc=5)）
+- 2026-11-10 · Independent board investigation（event-revalidation，无链接）
+
+### ABCL · 2026-11-09 · 5日
+- 2026-11-09 · Q3 2026 earnings（event-revalidation，[来源](https://investors.abcellera.com/news/news-releases/2026/AbCellera-Reports-Q3-2026-Business-Results/default.aspx)）
+
+### NVDA · 2026-11-09 · 1日
+- 2026-11-09 · Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times（Los Angeles Times，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaGctWjNodnZlbGFEYmQzZGEtN3hCeFhOeG4weUtJTGVsVGI2YUFVeVRfME9OZ3FtUmgtU0RUWGRrOFVBb2dMckhOVjRLY0NDQ09ST0lnZXBzSHdvdTYyeFVCYlltXzA0UWliMmVoelFIejJTZXk0Y1BWYXpLbjNDSXd1XzZOM0k4cjVjVGFSdXFvVDFvVkRRcFR0LWlpV2ZJOTVzcmdFZUxOVDI1cTFfazZEeEdEd0FCVmhLYzJidkRvU2NJd1VmdHNzeVU3Y2NCM0kyb0cyN29NLUVjbWpHMWV3ejlIZW8?oc=5)）
+- 2026-11-10 · Independent board investigation（event-revalidation，无链接）
+
+### NVDA · 2026-11-09 · 5日
+- 2026-11-09 · Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times（Los Angeles Times，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaGctWjNodnZlbGFEYmQzZGEtN3hCeFhOeG4weUtJTGVsVGI2YUFVeVRfME9OZ3FtUmgtU0RUWGRrOFVBb2dMckhOVjRLY0NDQ09ST0lnZXBzSHdvdTYyeFVCYlltXzA0UWliMmVoelFIejJTZXk0Y1BWYXpLbjNDSXd1XzZOM0k4cjVjVGFSdXFvVDFvVkRRcFR0LWlpV2ZJOTVzcmdFZUxOVDI1cTFfazZEeEdEd0FCVmhLYzJidkRvU2NJd1VmdHNzeVU3Y2NCM0kyb0cyN29NLUVjbWpHMWV3ejlIZW8?oc=5)）
+- 2026-11-10 · Independent board investigation（event-revalidation，无链接）
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+
+### NVDA · 2026-11-10 · 5日
+- 2026-11-10 · Independent board investigation（event-revalidation，无链接）
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+
+### NVDA · 2026-11-11 · 1日
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+
+### NVDA · 2026-11-11 · 5日
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+
+### NVDA · 2026-11-12 · 1日
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+
+### NVDA · 2026-11-12 · 5日
+- 2026-11-12 · CEO transition and permanent successor search（event-revalidation，无链接）
+- 2026-11-12 · NVIDIA Announces CEO Transition（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition)）
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+
+### NVDA · 2026-11-13 · 1日
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+
+### NVDA · 2026-11-13 · 5日
+- 2026-11-16 · Jensen Huang’s Net Worth Is Now Down 16% Since Start Of Last Week’s Affairs Scandal - Forbes（Forbes，[来源](https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWEdFUWJ0eWdGV2Y4VFZrVEt1dE4zejdOQ3BkVVRDLTBwNFkteExzb2M0YzRQbEZXcVFRUzlDQnVWR2JteUdYbmFDaEk1ZmNzeFFLa0RVZC1nbFhhckl4ZlFXRVphdWFFbVU3NWdGZzBxZHFPNkdEUFVHZ0ZzS3NlcWYtaVUxQmY1amNaS01WSTFYUFpGanNxQ0hsTWNmc01yRFNIZ2I2c3B5aUZ3aGVhcUVmZFRWckZVTVlMenRNdmppUXhhNUo2YklXYU5JbFgtYXJQSmdOb1dDclNxUVF6U3ktbldVVW9ZWmhZ?oc=5)）
+- 2026-11-16 · NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing)）
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+
+### NVDA · 2026-11-17 · 1日
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+
+### NVDA · 2026-11-17 · 5日
+- 2026-11-17 · NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027)）
+- 2026-11-17 · NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee)）
+- 2026-11-17 · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)）
+- 2026-11-17 · Q3 FY2027 earnings and management outlook（event-revalidation，无链接）
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+
+### NVDA · 2026-11-18 · 5日
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+
+### NVDA · 2026-11-23 · 1日
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+
+### NVDA · 2026-11-23 · 5日
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### GEHC · 2026-11-24 · 1日
+- 2026-11-24 · What Is GE HealthCare Technologies (GEHC) Signaling With Its RSNA 2026 AI Push?（newswire (Yahoo Finance), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMipAFBVV95cUxNV2pkdlhMaDMzN3otdWQzVjdYbnd2cW9qVjhDSFQtV0tVOXdHN3pacWtxa2ZiUWc5dTJIQlFhamJMQzdXb2VDWXpOdjUtRk5qQzRaMmExcWFla2dHZ2R0b0VndW1VX1U2ZHJKN2pic1ZFX3RVX0Q3T2ExNzhIdHZyRHJZSFFvQmJ4X05jdEZ0V3RxRHNHUS15QmVPdmpCYzNZc2V3cw?oc=5)）
+
+### GEHC · 2026-11-24 · 5日
+- 2026-11-24 · What Is GE HealthCare Technologies (GEHC) Signaling With Its RSNA 2026 AI Push?（newswire (Yahoo Finance), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMipAFBVV95cUxNV2pkdlhMaDMzN3otdWQzVjdYbnd2cW9qVjhDSFQtV0tVOXdHN3pacWtxa2ZiUWc5dTJIQlFhamJMQzdXb2VDWXpOdjUtRk5qQzRaMmExcWFla2dHZ2R0b0VndW1VX1U2ZHJKN2pic1ZFX3RVX0Q3T2ExNzhIdHZyRHJZSFFvQmJ4X05jdEZ0V3RxRHNHUS15QmVPdmpCYzNZc2V3cw?oc=5)）
+
+### NVDA · 2026-11-24 · 1日
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+
+### NVDA · 2026-11-24 · 5日
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### NVDA · 2026-12-01 · 1日
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）

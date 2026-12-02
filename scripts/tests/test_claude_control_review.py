@@ -189,3 +189,10 @@ def test_control_carry_forward_regrades_with_earlier_steps(monkeypatch):
     assert multi["status"] == "partial"
     choke2, multi2 = ccr.carry_control(choke, multi, {}, prev_multi, {"10k"})
     assert multi2["status"] == "pass" and "沿用" in multi2["reason"]
+
+
+def test_sole_property_is_not_a_sole_source():
+    q = 'we may produce aggregate anonymized statistical data ("Insights"), which are our sole and exclusive property'
+    assert not ccr.barrier_is_specific({"kind": "sole_source", "quote": q})
+    assert not ccr.barrier_is_specific({"kind": "sole_source", "quote": "at our sole discretion we may terminate the agreement"})
+    assert ccr.barrier_is_specific({"kind": "sole_source", "quote": "we are the sole supplier of the reagent to all US labs"})

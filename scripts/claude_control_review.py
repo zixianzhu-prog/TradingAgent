@@ -122,7 +122,10 @@ def barrier_is_specific(barrier: dict) -> bool:
         return bool(re.search(r"(?<![-\w])(?<!not )(?<!non-)\b(?:only|sole|exclusive|single[- ]source)\b", quote, re.I)
                     and not re.search(r"\bnon-exclusive\b|\bnot (?:the )?(?:only|sole|exclusive)\b", quote, re.I)
                     # an exclusive license is a deal term (the licensor cannot license others), not control of a scarce input
-                    and not re.search(r"\bexclusive\b[^.]{0,40}\blicen[cs]e|\blicen[cs]e[^.]{0,40}\bexclusive\b", quote, re.I))
+                    and not re.search(r"\bexclusive\b[^.]{0,40}\blicen[cs]e|\blicen[cs]e[^.]{0,40}\bexclusive\b", quote, re.I)
+                    # "our sole and exclusive property" is ownership of an asset, not being the only supplier others need
+                    and not re.search(r"\b(?:sole|exclusive)\b(?:\s+and\s+exclusive)?\s+(?:property|owner(?:ship)?|discretion|"
+                                      r"responsibility|right|title|benefit|remedy|cost|expense|risk)\b", quote, re.I))
     if kind == "only_cleared":
         return bool(re.search(r"\b(?:only|sole|first and only)\b", quote, re.I) and
                     re.search(r"\b(?:FDA|cleared|approved|authorized)\b", quote, re.I))
