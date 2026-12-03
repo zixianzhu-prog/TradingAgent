@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-12-03T19:59:21.050896+00:00",
+  "mode": "dry-run",
+  "data_provider": "openbb",
+  "results": [
+    {
+      "signal": {
+        "ticker": "TEM",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 63.72999954223633,
+        "stop_price": 52.72871289934431,
+        "reasons": [
+          "close=63.73",
+          "MA20=65.75",
+          "MA50=70.39",
+          "ATR14=5.50",
+          "Kronos5D=+3.29%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "SDGR",
+        "score": 0.6115955053778468,
+        "direction": "hold",
+        "price": 25.770000457763672,
+        "stop_price": 21.168714795793804,
+        "reasons": [
+          "close=25.77",
+          "MA20=27.60",
+          "MA50=27.35",
+          "ATR14=2.30",
+          "Kronos5D=+2.35%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "RXRX",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 3.494999885559082,
+        "stop_price": 2.898571389062064,
+        "reasons": [
+          "close=3.49",
+          "MA20=3.10",
+          "MA50=3.62",
+          "ATR14=0.30",
+          "Kronos5D=-6.52%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "CERT",
+        "score": 1.0,
+        "direction": "buy",
+        "price": 11.364999771118164,
+        "stop_price": 10.324571337018694,
+        "reasons": [
+          "close=11.36",
+          "MA20=11.36",
+          "MA50=10.45",
+          "ATR14=0.52",
+          "Kronos5D=+1.54%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": {
+        "ticker": "CERT",
+        "side": "buy",
+        "quantity": 961,
+        "reference_price": 11.364999771118164,
+        "stop_price": 10.324571337018694,
+        "take_profit_price": 13.445856639317103,
+        "signal_score": 1.0,
+        "reasons": [
+          "close=11.36",
+          "MA20=11.36",
+          "MA50=10.45",
+          "ATR14=0.52",
+          "Kronos5D=+1.54%"
+        ]
+      },
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "NTRA",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 312.760009765625,
+        "stop_price": 278.6245814732143,
+        "reasons": [
+          "close=312.76",
+          "MA20=308.56",
+          "MA50=366.48",
+          "ATR14=17.07",
+          "Kronos5D=-2.53%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "SOPH",
+        "score": 0.04608226686301076,
+        "direction": "hold",
+        "price": 7.039999961853027,
+        "stop_price": 5.999128546033587,
+        "reasons": [
+          "close=7.04",
+          "MA20=7.05",
+          "MA50=7.33",
+          "ATR14=0.52",
+          "Kronos5D=-0.68%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "GH",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 167.63999938964844,
+        "stop_price": 150.64927891322546,
+        "reasons": [
+          "close=167.64",
+          "MA20=154.42",
+          "MA50=164.62",
+          "ATR14=8.50",
+          "Kronos5D=+0.38%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "ABCL",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 12.100000381469727,
+        "stop_price": 10.662857464381627,
+        "reasons": [
+          "close=12.10",
+          "MA20=11.32",
+          "MA50=12.16",
+          "ATR14=0.72",
+          "Kronos5D=-1.61%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "GEHC",
+        "score": 1.0,
+        "direction": "hold",
+        "price": 82.19499969482422,
+        "stop_price": 78.41471208844867,
+        "reasons": [
+          "close=82.19",
+          "MA20=82.83",
+          "MA50=75.13",
+          "ATR14=1.89",
+          "Kronos5D=-0.65%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "RDNT",
+        "score": 0.7587936117961622,
+        "direction": "hold",
+        "price": 69.41000366210938,
+        "stop_price": 63.20714351109096,
+        "reasons": [
+          "close=69.41",
+          "MA20=73.58",
+          "MA50=72.03",
+          "ATR14=3.10",
+          "Kronos5D=-1.72%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "ISRG",
+        "score": 0.5998812349925231,
+        "direction": "hold",
+        "price": 417.2099914550781,
+        "stop_price": 389.3757019042969,
+        "reasons": [
+          "close=417.21",
+          "MA20=432.58",
+          "MA50=429.01",
+          "ATR14=13.92",
+          "Kronos5D=-0.58%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "IQV",
+        "score": 0.31690706316960116,
+        "direction": "hold",
+        "price": 260.3299865722656,
+        "stop_price": 241.5785631452288,
+        "reasons": [
+          "close=260.33",
+          "MA20=260.55",
+          "MA50=264.59",
+          "ATR14=9.38",
+          "Kronos5D=+0.09%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "NVDA",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 148.63999938964844,
+        "stop_price": 122.94285801478794,
+        "reasons": [
+          "close=148.64",
+          "MA20=159.12",
+          "MA50=196.39",
+          "ATR14=12.85",
+          "Kronos5D=+1.67%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "HTFL",
+        "score": 0.06618761984986132,
+        "direction": "hold",
+        "price": 46.0099983215332,
+        "stop_price": 39.27256829398019,
+        "reasons": [
+          "close=46.01",
+          "MA20=49.51",
+          "MA50=51.37",
+          "ATR14=3.37",
+          "Kronos5D=-2.45%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "CBLL",
+        "score": 1.0,
+        "direction": "hold",
+        "price": 29.420000076293945,
+        "stop_price": 27.167428970336914,
+        "reasons": [
+          "close=29.42",
+          "MA20=27.82",
+          "MA50=26.58",
+          "ATR14=1.13",
+          "Kronos5D=-1.86%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    },
+    {
+      "signal": {
+        "ticker": "CAI",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 18.21500015258789,
+        "stop_price": 15.194999967302595,
+        "reasons": [
+          "close=18.22",
+          "MA20=20.77",
+          "MA50=27.04",
+          "ATR14=1.51",
+          "Kronos5D=-0.50%"
+        ],
+        "as_of": "2026-12-03"
+      },
+      "order": null,
+      "fill": null
+    }
+  ],
+  "kronos": {
+    "TEM": {
+      "last_close": 63.72999954223633,
+      "predicted_close": 65.8255844116211,
+      "forecast_return": 0.032882235751405364
+    },
+    "SDGR": {
+      "last_close": 25.770000457763672,
+      "predicted_close": 26.374744415283203,
+      "forecast_return": 0.023466975039860394
+    },
+    "RXRX": {
+      "last_close": 3.494999885559082,
+      "predicted_close": 3.267056465148926,
+      "forecast_return": -0.06521986491387055
+    },
+    "CERT": {
+      "last_close": 11.364999771118164,
+      "predicted_close": 11.539693832397461,
+      "forecast_return": 0.015371233154200858
+    },
+    "NTRA": {
+      "last_close": 312.760009765625,
+      "predicted_close": 304.8511657714844,
+      "forecast_return": -0.025287260989879545
+    },
+    "SOPH": {
+      "last_close": 7.039999961853027,
+      "predicted_close": 6.991841793060303,
+      "forecast_return": -0.006840649013306055
+    },
+    "GH": {
+      "last_close": 167.63999938964844,
+      "predicted_close": 168.2761993408203,
+      "forecast_return": 0.003795036706562671
+    },
+    "ABCL": {
+      "last_close": 12.100000381469727,
+      "predicted_close": 11.905284881591797,
+      "forecast_return": -0.016092189565226955
+    },
+    "GEHC": {
+      "last_close": 82.19499969482422,
+      "predicted_close": 81.66327667236328,
+      "forecast_return": -0.006469043426426624
+    },
+    "RDNT": {
+      "last_close": 69.41000366210938,
+      "predicted_close": 68.21485137939453,
+      "forecast_return": -0.017218732454372
+    },
+    "ISRG": {
+      "last_close": 417.2099914550781,
+      "predicted_close": 414.7912292480469,
+      "forecast_return": -0.005797469515520182
+    },
+    "IQV": {
+      "last_close": 260.3299865722656,
+      "predicted_close": 260.557861328125,
+      "forecast_return": 0.0008753304175972421
+    },
+    "NVDA": {
+      "last_close": 148.63999938964844,
+      "predicted_close": 151.11587524414062,
+      "forecast_return": 0.016656861306907578
+    },
+    "HTFL": {
+      "last_close": 46.0099983215332,
+      "predicted_close": 44.882198333740234,
+      "forecast_return": -0.024512063223987246
+    },
+    "CBLL": {
+      "last_close": 29.420000076293945,
+      "predicted_close": 28.872180938720703,
+      "forecast_return": -0.01862063685087012
+    },
+    "CAI": {
+      "last_close": 18.21500015258789,
+      "predicted_close": 18.123703002929688,
+      "forecast_return": -0.005012195931562102
+    }
+  },
+  "portfolio": {
+    "cash": 100000.0,
+    "positions": {}
+  }
+}

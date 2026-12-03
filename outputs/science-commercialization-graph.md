@@ -1,16 +1,16 @@
 # 科研到商业化证据链
 
-> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
+> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 9 家；13D/13G 重要股东 62 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 55 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 65 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ODTX | 1 | 1 | 11 | 1 | 7 | 0 | 0 | 0 | science-linked |
-| ALEC | 1 | 1 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
+| ALEC | 1 | 5 | 3 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | OABI | 0 | 0 | 15 | 1 | 2 | 0 | 0 | 0 | science-linked |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
@@ -100,13 +100,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：391 papers since 2023-12-01 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06198-0) · researcher_company_affiliation：Javokhir Juraev is affiliated with Central Asian University on Biphasic synovial sarcoma of the hypopharynx in a six-year-old child diagnosed via SS18 immunohistochemistry without molecular confirmation in a resource-limited setting: a case report
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06198-0) · researcher_company_affiliation：Elizaveta Yagudaeva is affiliated with Central Asian University on Biphasic synovial sarcoma of the hypopharynx in a six-year-old child diagnosed via SS18 immunohistochemistry without molecular confirmation in a resource-limited setting: a case report
-- [OpenAlex author affiliation](https://doi.org/10.1002/adon.70012) · researcher_company_affiliation：Wei Zhang is affiliated with Central South University of Forestry and Technology on Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Second Xiangya Hospital of Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Ziyi Wang is affiliated with Xiangya Hospital Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2001315) · researcher_company_affiliation：Minqi Qiu is affiliated with Central South University on Case Report: Pulmonary mucoepidermoid carcinoma harboring EML4::ALK fusion and ALK-immunopositive lung carcinomas with mucoepidermoid carcinoma-like differentiation
+- [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Aryan Rana is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
+- [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Pankaj Kumar is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Yang Wang is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Chengjie Guo is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Wen Chen is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Hongxia Wu is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Linlin Cao is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
 
 ## RXRX · Recursion Pharmaceuticals
 
@@ -169,18 +169,19 @@
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
 
 **尚缺证据**
+- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
 - 缺 IND 生效或已登记临床试验证据
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-12-01 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Antonella Bacchiocchi is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Ruth Halaban is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Marcus Bosenberg is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Mario Sznol is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
 - [OpenAlex author affiliation](https://doi.org/10.1186/s13195-024-01599-1) · researcher_company_affiliation：Hua Long, Adam Simmons, Arthur J. Mayorga, Brady Burgess affiliated with Alector (United States) on Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：Tau siRNA Program We own one patent family directed to our ABC-enabled tau siRNA program.
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：GCase Program We own two patent families directed to our glucocerebrosidase (GCase) program covering engineered GCase compositions including our ABC platform technology and use of those compositions.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：A-beta Program We own one patent family directed to our ABC-enabled anti-amyloid beta program.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74695/213) · uspto_assignment：USPTO recorded assignment 074695/0213 from BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSENTHAL, ARNON; SOKOLOVSKY, MAYA; TANG, MARGARET L.; TONG, RAYMOND KA-HANG; GONG, BELVIN; YEE, ANGIE GRACE; HADDAD, DOMINIK; LONG, HUA; SUN, JIAHONG; SHAN, LU to ALECTOR LLC on 2026-05-19
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) · uspto_assignment：USPTO recorded assignment 073782/0694 from BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSENTHAL, ARNON; SOKOLOVSKY, MAYA; TANG, MARGARET L.; TONG, RAYMOND KA-HANG; GONG, BELVIN; YEE, ANGIE GRACE; HADDAD, DOMINIK; LONG, HUA; SUN, JIAHONG; SHAN, LU to ALECTOR LLC on 2026-02-13
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $71.1M (10-K); 2025-01-01 to 2025-12-31: $20.0M (10-K)
 
 ## IRD · Opus Genetics, Inc.
 

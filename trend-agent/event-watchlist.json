@@ -45,7 +45,7 @@
     },
     {
       "ticker": "CERT",
-      "aliases": ["Certara", "biosimulation", "model-informed drug development"],
+      "aliases": ["Certara", "Simcyp"],
       "events": [
         {"type": "earnings", "date": null, "label": "Q4/FY 2026 earnings", "gates": ["earnings_validation", "software_growth", "customer_dependency", "valuation"]}
       ]

@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-02。OpenAlex 论文 219 篇，PubMed 独立记录 41 条；目标研究机构相关 10 篇，直接公司提及 1 篇。
+> 截至 2026-12-03。OpenAlex 论文 256 篇，PubMed 独立记录 41 条；目标研究机构相关 15 篇，直接公司提及 1 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -9,9 +9,11 @@
 | 2026-11-27 | AI drug discovery | [Generating proteins with computationally predicted functions and multiple states via multimodal diffusion](https://doi.org/10.1038/s42256-026-01329-2) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology, Harvard University | — | 71 |
 | 2026-11-27 | AI drug discovery | [Expanding antimicrobial chemical space by engineering drug safety](https://doi.org/10.1038/s41467-026-78959-y) | Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology, Vidyasirimedhi Institute of Science and Technology | — | 60 |
 | 2026-11-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 54 |
+| 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
 | 2026-11-26 | Protein and antibody design | [Modeling Protein Evolution with Generative Models: From Extant Sequence Data to Evolutionary Dynamics](https://doi.org/10.1007/s00239-026-10369-6) | University of British Columbia, Michael Smith Laboratories, Centre National de la Recherche Scientifique | — | 48 |
 | 2026-11-27 | AI drug discovery | [End-to-end deep learning versus machine learning for biomarker discovery in cancer genomes](https://doi.org/10.1186/s13073-026-01829-1) | Else Kröner Fresenius Center for Digital Health, Technische Universität Dresden, Helmholtz-Zentrum Dresden-Rossendorf | — | 46 |
 | 2026-11-30 | AI drug discovery | [Generative pseudo-force fields for molecular generation](https://doi.org/10.1088/2632-2153/aec2a2) | Berlin Institute for the Foundations of Learning and Data, Technische Universität Berlin, Freie Universität Berlin | — | 45 |
+| 2026-12-02 | Protein and antibody design | [uSort-M: Scalable Isolation of User-Defined Sequences from Diverse Pooled Libraries](https://doi.org/10.1021/acssynbio.6c00404) | Stanford University, Chan Zuckerberg Initiative (United States) | — | 45 |
 | 2026-11-24 | AI drug discovery | [Optimized conformal selection: powerful selective inference after data-dependent score construction](https://doi.org/10.1093/jrsssb/qkag139) | Stanford University, University of Pennsylvania | — | 43 |
 | 2026-11-27 | AI drug discovery | [Composable physicochemical intelligence guides catalyst discovery for chemical synthesis](https://doi.org/10.21203/rs.3.rs-11778774/v1) | Tsinghua University, National University of Singapore, Wanhua Chemical (China) | — | 43 |
 | 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
@@ -22,6 +24,7 @@
 | 2026-11-28 | Precision oncology and clinical genomics | [Patient-Derived Advanced Tumor Models for Functional Drug Screening: From Construction to Precision Oncology](https://doi.org/10.7150/ijbs.139213) | Zhejiang Provincial People's Hospital, Second Affiliated Hospital of Anhui Medical University, Hangzhou Medical College | — | 40 |
 | 2026-11-28 | AI drug discovery | [New drug delivery systems in periodontal regenerative medicine](https://doi.org/10.1111/prd.70114) | Harvard University, Wyss Institute for Biologically Inspired Engineering, McGill University | — | 40 |
 | 2026-11-28 | Precision oncology and clinical genomics | [Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology](https://doi.org/10.1002/adon.70012) | University of Electronic Science and Technology of China, Sichuan Cancer Hospital, National University of Singapore | — | 40 |
+| 2026-12-01 | Protein and antibody design | [Tissue reconstruction with generative AI](https://doi.org/10.1038/s41592-026-03332-2) | École Polytechnique Fédérale de Lausanne, SIB Swiss Institute of Bioinformatics | — | 40 |
 | 2026-11-20 | Precision oncology and clinical genomics | [Editorial: Precision medicine and targeted therapies in gastrointestinal and genitourinary solid tumors](https://doi.org/10.3389/fimmu.2026.2048707) | The Ohio State University Comprehensive Cancer Center – Arthur G. James Cancer Hospital and Richard J. Solove Research Institute, Harvard University, Massachusetts General Hospital | GH (候选) | 39 |
 | 2026-11-27 | Novel therapeutic platforms | [Modulating Lipid Nanoparticles for Spleen Targeted RNA Delivery](https://doi.org/10.1021/acs.nanolett.6c04231) | Stanford Medicine, Stanford University, Institute for Stem Cell Biology and Regenerative Medicine | — | 39 |
 | 2026-11-23 | Protein and antibody design | [Application of omics in tree species](https://doi.org/10.3389/fpls.2026.1965896) | University of Lisbon, Dalhousie University, Iowa State University | — | 37 |
@@ -33,9 +36,6 @@
 | 2026-11-13 | Precision oncology and clinical genomics | [Multimodal Liquid Biopsy Improves Longitudinal Circulating Tumor DNA Detection in Children with Central Nervous System Tumors](https://doi.org/10.64898/2026.11.11.766035) | Translational Genomics Research Institute, Medical College of Wisconsin, Phoenix Children's Hospital | — | 36 |
 | 2026-11-27 | Medical imaging and clinical decision AI | [Radiopharmaceuticals meet immunotherapy: mechanistic rationale and translational opportunities in gastrointestinal cancers](https://doi.org/10.3389/fimmu.2026.2006967) | Shandong University, Qilu Hospital of Shandong University, Shandong Tumor Hospital | — | 36 |
 | 2026-11-28 | AI drug discovery | [Regulated Cell Death and Cancer Drug Resistance: From Molecular Mechanisms to Clinical Translations](https://doi.org/10.7150/ijbs.130805) | Shiraz University of Medical Sciences, University of Michigan, Fudan University | — | 36 |
-| 2026-11-30 | Precision oncology and clinical genomics | [CSF liquid biopsy as a low-risk alternative to tissue biopsy for therapy guidance in unresectable gliomas](https://doi.org/10.1093/neuonc/noag297) | German Cancer Research Center, Heidelberg University, National Center for Tumor Diseases | NTRA (候选) | 35 |
-| 2026-11-23 | Medical imaging and clinical decision AI | [Artificial intelligence model for pancreatic cancer risk prediction in patients with pancreatic cystic lesions](https://doi.org/10.1038/s41746-026-03441-4) | Brigham and Women's Hospital, Harvard University, Massachusetts General Hospital | — | 34 |
-| 2026-11-28 | Novel therapeutic platforms | [Single‐cell drug screening for new generation of clinical precision medicine](https://doi.org/10.1002/ctd2.70225) | Shantou University, Shantou University Medical College, Second Affiliated Hospital of Shantou University Medical College | — | 34 |
 
 ## 下一验证步骤
 

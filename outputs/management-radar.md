@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-02；覆盖 16 家公司、39 名已读取申报人、37 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-03；覆盖 16 家公司、39 名已读取申报人、37 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -73,14 +73,14 @@
 
 ## CBLL · 监控
 
-- 2026-11-30 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484028/xslF345X06/ownership.xml)
-  - 100 shares; value $3,000; code S
+- 2026-12-01 · **Parvizi Josef open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526485131/xslF345X06/ownership.xml)
+  - 3,849 shares; value $114,084; code S
+- 2026-11-30 · **Parvizi Josef open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526485131/xslF345X06/ownership.xml)
+  - 21,151 shares; value $622,897; code S
 - 2026-11-27 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484033/xslF345X06/ownership.xml)
   - 3,827 shares; value $114,810; code S
 - 2026-11-27 · **Blumberg Scott open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484031/xslF345X06/ownership.xml)
   - 1,235 shares; value $37,050; code S
-- 2026-11-27 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484028/xslF345X06/ownership.xml)
-  - 3,235 shares; value $97,050; code S
 
 ## TEM · 监控
 
@@ -104,10 +104,10 @@
 
 ## GH · 监控
 
+- 2026-12-01 · **Eltoukhy Helmy open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml)
+  - 21,358 shares; value $3,450,746; code S
 - 2026-11-19 · **POTTER MYRTLE S open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000121413026000006/xslF345X06/wk-form4_1795474050.xml)
   - 9,400 shares; value $1,364,316; code S
-- 2026-11-18 · **Monroe Terilyn J. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000165295626000022/xslF345X06/wk-form4_1795128262.xml)
-  - 500 shares; value $70,320; code S
 
 ## RDNT · 监控
 
@@ -118,10 +118,10 @@
 
 ## SDGR · 监控
 
+- 2026-12-01 · **Lorton Kenneth Patrick open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml)
+  - 9,000 shares; value $240,003; code S
 - 2026-11-11 · **Abel Robert Lorne open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179817926000007/xslF345X06/wk-form4_1794520216.xml)
   - 21,927 shares; value $745,518; code S
-- 2026-11-09 · **Tran Yvonne open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179777726000007/xslF345X06/wk-form4_1794345358.xml)
-  - 400 shares; value $11,989; code S
 
 ## ABCL · 监控
 

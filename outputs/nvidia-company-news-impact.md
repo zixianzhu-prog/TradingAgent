@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-02T15:55:29.291025+00:00
+生成时间：2026-12-03T20:00:22.036795+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$151.01；技术方向：hold；Kronos 五日预测：+1.09%
+- NVDA 最新本地市场快照：$148.59；技术方向：hold；Kronos 五日预测：+1.65%
 - Serenity 事件重审任务：17 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation。
 
 ## 已确认事实
@@ -48,10 +48,10 @@
 - [NVIDIA and Partners Power Israel’s AI Infrastructure Buildout](https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout) — NVIDIA News · Mon, 30 Nov 2026 17:00:00 GMT
 - [NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 - [NVIDIA Open Models Advance Frontier for Enterprises and Industries](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
+- [Jensen Huang Joins Agent Safety Panel at GTC Washington, DC](https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/) — NVIDIA News · Wed, 02 Dec 2026 19:50:00 GMT
 - [NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/) — NVIDIA News · Tue, 01 Dec 2026 18:00:22 GMT
 - [NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit](https://blogs.nvidia.com/blog/geonemo-open-toolkit/) — NVIDIA News · Tue, 01 Dec 2026 10:00:47 GMT
 - [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 - [NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research](https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
-- [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261202-105526.json`
+市场快照文件：`outputs/nvidia-market/run-20261203-150019.json`
