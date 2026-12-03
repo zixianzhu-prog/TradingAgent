@@ -1,0 +1,23 @@
+import gate_backtest_report as r
+
+XBI = {"2021-06-30": 100.0, "2022-06-30": 80.0, "2023-06-30": 90.0}
+
+
+def test_excess_kinds():
+    s = {"2021-06-30": 10.0, "2022-06-30": 12.0}
+    assert r.excess(s, XBI, "2021-06-30", 1, "2026-12-02") == ("ok", 1.2 - 0.8)
+    kind, x = r.excess({"2021-06-30": 10.0, "2022-01-03": 2.0}, XBI, "2021-06-30", 1, "2026-12-02")
+    assert kind == "ended" and abs(x - (0.2 - 0.8)) < 1e-9
+    assert r.excess({}, XBI, "2021-06-30", 1, "2026-12-02")[0] == "no-price"
+    assert r.excess(s, XBI, "2025-06-30", 3, "2026-12-02")[0] == "not-yet"
+
+
+def test_evaluate_counts_missing_prices_per_group():
+    snap = {"as_of": "2021-06-30", "companies": [
+        {"ticker": "A", "gates": {"decision": "research-ready"}}, {"ticker": "B", "gates": {"decision": "research-ready"}},
+        {"ticker": "C", "gates": {"decision": "not-ai-medicine"}}, {"ticker": "D", "gates": {}}]}
+    prices = {"XBI": XBI, "A": {"2021-06-30": 10.0, "2022-06-30": 12.0}, "C": {"2021-06-30": 5.0, "2022-06-30": 4.0}}
+    out = r.evaluate([snap], prices, "2026-12-02")["1"]
+    assert out["research-ready"]["n"] == 1 and out["research-ready"]["noPrice"] == ["B@2021"]
+    assert out["not-ai-medicine"]["n"] == 1 and out["research-ready"]["status"] == "样本不足"
+    assert "| 1 年 | research-ready | 1 |" in r.render({"generatedAt": "t", "dates": ["2021-06-30"], "method": "m", "horizons": {"1": out}})
