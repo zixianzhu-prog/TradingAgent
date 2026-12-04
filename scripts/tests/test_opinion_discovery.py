@@ -48,3 +48,24 @@ def test_unmapped_industry_commentary_is_not_queued_as_a_stock_call():
     assert payload["summary"]["articlesScanned"] == 1
     assert payload["summary"]["unmappedArticles"] == 1
     assert payload["unmappedExamples"][0]["headline"].startswith("A. Critic discusses")
+
+
+def test_cash_tags_sec_names_and_product_corroboration():
+    companies = {"GH": {"company": "Guardant Health, Inc."}, "XYZ": {"company": "Example Holdings Inc."}}
+    sec = {"0": {"ticker": "XYZ", "title": "Xylogenomics Corporation"}}
+    watch = {"companies": [{"ticker": "GH", "products": ["Shield"]}]}
+    universe = {"GH", "XYZ"}
+    assert od.map_tickers("$GH reports results", companies, universe, sec, watch) == ["GH"]
+    assert od.map_tickers("Xylogenomics reports results", companies, universe, sec, watch) == ["XYZ"]
+    assert od.map_tickers("Shield study", companies, universe, sec, watch) == []
+    assert od.map_tickers("Guardant Health presents Shield", companies, universe, sec, watch) == ["GH"]
+    assert od.map_tickers("GH presents Shield", companies, universe, sec, watch) == ["GH"]
+    assert od.map_tickers("a health example of a shield", companies, universe, sec, watch) == []
+
+
+def test_unmapped_cash_tag_does_not_create_direction():
+    payload = od.build(CONFIG, FILTER, {}, datetime(2026, 11, 28, tzinfo=timezone.utc),
+                       lambda query: [article("$OTHER rises on positive news")])
+    assert not payload["candidates"]
+    assert payload["summary"]["unmappedArticles"] == 1
+    assert "stance" not in payload["unmappedExamples"][0]

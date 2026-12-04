@@ -122,3 +122,31 @@ def test_preprints_mentioning_a_company_are_not_company_events():
              "content": "approval", "url": "https://arxiv.org/x", "published_at": "2026-11-12T00:00:00+00:00",
              "discovered_at": "2026-11-12T01:00:00+00:00"}
     assert build(config, [paper], date(2026, 11, 13))["revalidationTasks"] == []
+
+
+def test_watchlist_aliases_exclude_generic_industry_terms():
+    import json
+    from pathlib import Path
+
+    config = json.loads((Path(__file__).resolve().parents[2] / 'trend-agent/event-watchlist.json').read_text())
+    forbidden = {'biosimulation', 'liquid biopsy', 'digital pathology', 'model-informed drug development'}
+    for company in config['companies']:
+        assert not forbidden.intersection(a.strip().casefold() for a in company['aliases'] + company['names'] + company['products'])
+        assert set(company['aliases']) == set(company['names'] + company['products'])
+
+
+def test_products_require_company_context_and_cert_midd_is_unrelated():
+    import json
+    from pathlib import Path
+
+    config = json.loads((Path(__file__).resolve().parents[2] / 'trend-agent/event-watchlist.json').read_text())
+    def article(title, content=''):
+        return {'source': 'FDA', 'title': title, 'content': content, 'url': 'https://example.org/news',
+                'published_at': '2026-11-02T12:00:00Z', 'discovered_at': '2026-11-02T13:00:00Z'}
+    today = date(2026, 11, 3)
+    assert not any(t['ticker'] == 'GH' for t in build(config, [article('FDA approval for Shield')], today)['revalidationTasks'])
+    tasks = build(config, [article('Guardant announces FDA approval for Shield')], today)['revalidationTasks']
+    gh = next(t for t in tasks if t['ticker'] == 'GH')
+    assert '产品名 + 公司名匹配' in gh['reasons']
+    assert not any(t['ticker'] == 'CERT' for t in build(config, [article('FDA guidance on model-informed drug development', 'biosimulation')], today)['revalidationTasks'])
+    assert any(t['ticker'] == 'GH' for t in build(config, [article('GH reports FDA approval for Shield')], today)['revalidationTasks'])

@@ -1,0 +1,154 @@
+{
+  "companies": [
+    {
+      "ticker": "CAI",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.carislifesciences.com/about/leadership/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "CARL",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://carlsmed.com/company/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "CBLL",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://ceribell.com/about-us/leadership-team/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "GLUE",
+      "pages": [
+        {
+          "type": "pipeline",
+          "url": "https://www.monterosatx.com/pipeline/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "GRAL",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://grail.com/leadership-team/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "HTFL",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.heartflow.com/about/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "RXRX",
+      "pages": [
+        {
+          "type": "pipeline",
+          "url": "https://www.recursion.com/pipeline"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "SOPH",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.sophiagenetics.com/leadership-team/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "OABI",
+      "pages": [
+        {
+          "type": "pipeline",
+          "url": "https://www.omniab.com/partnerships/partnership-pipeline/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "FRNM",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.freenome.com/our-company/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "IAM",
+      "pages": [
+        {
+          "type": "pipeline",
+          "url": "https://www.iambic.ai/pipeline"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "RDNT",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.radnet.com/about/leadership"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "TEM",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://www.tempus.com/about-us/our-team/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "HNGE",
+      "pages": [
+        {
+          "type": "leadership",
+          "url": "https://ir.hingehealth.com/governance/executive-management/default.aspx"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "ticker": "ODTX",
+      "pages": [
+        {
+          "type": "pipeline",
+          "url": "https://odysseytx.com/pipeline/"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

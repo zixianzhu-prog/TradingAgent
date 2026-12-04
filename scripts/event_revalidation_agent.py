@@ -123,16 +123,37 @@ def classify(text: str, keyword_map: dict[str, list[str]]) -> list[str]:
     return [kind for kind, words in keyword_map.items() if any(word.lower() in lowered for word in words)]
 
 
+def company_names(company: dict) -> list[str]:
+    # Older configurations have only aliases; retain their original behavior.
+    return company.get("names", company.get("aliases", []))
+
+
+def match_company(text: str, company: dict) -> tuple[bool, bool, bool]:
+    products = company.get("products", [])
+    product = any(mentions(text, term) for term in products)
+    # A company name embedded in a product name is not independent corroboration.
+    context = text
+    for term in sorted(products, key=len, reverse=True):
+        flags = 0 if len(term) <= 4 else re.IGNORECASE
+        context = re.sub(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])",
+                         lambda m: " " * len(m.group()), context, flags=flags)
+    name = any(mentions(context, term) for term in company_names(company))
+    ticker = mentions(context, company["ticker"])
+    return name, ticker, product and (name or ticker)
+
+
 def materiality(article: dict, company: dict, kinds: list[str], today: date) -> tuple[int, list[str]]:
     text = f"{article['title']} {article.get('content', '')}"
-    direct_ticker = mentions(text, company["ticker"])
-    alias_match = any(mentions(text, alias) for alias in company["aliases"])
+    alias_match, direct_ticker, product_match = match_company(text, company)
     source_company_match = article.get("source", "").lower().startswith(f"sec {company['ticker'].lower()} ")
     reasons = []
     score = 0
     if alias_match or source_company_match:
         score += 35
-        reasons.append("公司名称直接匹配" if alias_match else "SEC 公司专属披露源匹配")
+        reasons.append("产品名 + 公司名匹配" if product_match else ("公司名称直接匹配" if alias_match else "SEC 公司专属披露源匹配"))
+    elif product_match:
+        score += 35
+        reasons.append("产品名 + 公司名匹配")
     if direct_ticker:
         score += 10
         reasons.append("股票代码直接匹配")
@@ -202,7 +223,10 @@ def crl_tasks(config: dict, crl: dict, today: date) -> list[dict]:
         text = " ".join(filter(None, [letter.get("company"), letter.get("drug")]))
         for company in config["companies"]:
             direct = listed == company["ticker"]
-            alias = next((a for a in company["aliases"] + company.get("partners", []) if mentions(text, a)), None)
+            name, ticker, product = match_company(text, company)
+            alias = next((a for a in company_names(company) + company.get("partners", []) if mentions(text, a)), None)
+            if product and not alias:
+                alias = "产品名 + 公司名匹配"
             if not direct and not alias:
                 continue
             severity = letter.get("severity") or "unknown"
@@ -309,11 +333,12 @@ def build(config: dict, articles: list[dict], today: date, crl: dict | None = No
                 continue
             text = f"{article['title']} {article.get('content', '')}"
             source_company_match = article.get("source", "").lower().startswith(f"sec {company['ticker'].lower()} ")
-            if not source_company_match and not any(mentions(text, alias) for alias in company["aliases"]):
+            name_match, ticker_match, product_match = match_company(text, company)
+            if not source_company_match and not (name_match or ticker_match):
                 continue
             # The company's own release or filing is about the company throughout; anyone else's article only near the name.
-            own = source_company_match or is_primary(article, company["aliases"])
-            scope = text if own else near_mentions(text, [*company["aliases"], company["ticker"]])
+            own = source_company_match or is_primary(article, company_names(company))
+            scope = text if own else near_mentions(text, [*company_names(company), company["ticker"]])
             kinds = classify(scope, config["event_keywords"])
             if not kinds:
                 continue
@@ -364,7 +389,7 @@ def build(config: dict, articles: list[dict], today: date, crl: dict | None = No
         ):
             event["status"] = "evidence-received"
     articles = len(tasks)
-    tasks = cluster_tasks(tasks, {c["ticker"]: c.get("aliases", []) for c in config["companies"]})
+    tasks = cluster_tasks(tasks, {c["ticker"]: company_names(c) for c in config["companies"]})
     tasks.sort(key=lambda row: (row["materialityScore"], row["publishedAt"]), reverse=True)
     scheduled.sort(key=lambda row: (row["daysUntil"] is None, row["daysUntil"] if row["daysUntil"] is not None else 9999))
     return {

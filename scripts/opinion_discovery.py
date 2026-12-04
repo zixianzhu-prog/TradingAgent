@@ -55,26 +55,52 @@ def published_day(article: dict) -> str | None:
         return raw[:10] or None
 
 
+# Ordinary words are unsafe as standalone company names, even when a legal
+# suffix in the SEC record makes the full name look distinctive.
+COMMON_WORDS = {"guardant", "shield", "ion", "panorama", "prospera", "recursion",
+                "tempus", "summit", "tango", "revolution", "vertex", "beam",
+                "adaptive", "exact", "precision", "foundation", "personal",
+                "guard", "spring", "relay", "legend", "bridge", "compass",
+                "standard", "modern", "clarity", "insight", "intuitive", "example"}
+
+
 def company_aliases(ticker: str, company: str) -> list[str]:
     clean = re.sub(
-        r",?\s+(?:Inc(?:orporated)?|Corp(?:oration)?|Ltd|plc|N\.V\.|S\.A\.|SA|Holdings?|Therapeutics?)\.?$",
-        "", company, flags=re.I,
-    ).strip()
-    aliases = [company, clean, f"${ticker}"]
-    words = clean.split()
-    if len(words) >= 2:
-        aliases.append(" ".join(words[:2]))
-    elif words and len(words[0]) >= 6:
-        aliases.append(words[0])
-    return sorted({alias for alias in aliases if len(alias) >= 4}, key=len, reverse=True)
+        r"(?:[,\s]+(?:Inc(?:orporated)?|Corp(?:oration)?|Ltd|Limited|plc|N\.?V\.?|S\.?A\.?|Holdings?|Company|Co))\.?$",
+        "", company.strip(), flags=re.I,
+    ).strip(" ,.")
+    aliases = {company.strip(), clean}
+    # A distinctive first word is a useful abbreviation for multiword names.
+    words = re.findall(r"[A-Za-z0-9]+", clean)
+    if len(words) > 1:
+        aliases.add(words[0])
+    return sorted({a for a in aliases if a and (len(a.split()) > 1 or
+                  (len(a) >= 4 and a.casefold() not in COMMON_WORDS))}, key=len, reverse=True)
 
 
-def map_tickers(text: str, companies: dict, universe: set[str]) -> list[str]:
+def map_tickers(text: str, companies: dict, universe: set[str], sec_companies=None, watchlist=None) -> list[str]:
+    sec_names = {}
+    for row in (sec_companies or {}).values():
+        if isinstance(row, dict) and row.get("ticker"):
+            sec_names.setdefault(row["ticker"].upper(), []).append(str(row.get("title") or ""))
+    watch = {row.get("ticker"): row for row in (watchlist or {}).get("companies", [])}
     matched = []
     for ticker in sorted(universe):
-        company = str((companies.get(ticker) or {}).get("company") or "")
-        aliases = company_aliases(ticker, company)
-        if any(re.search(r"(?<![\w])" + re.escape(alias) + r"(?![\w])", text, re.I) for alias in aliases):
+        names = [str((companies.get(ticker) or {}).get("company") or ""), *sec_names.get(ticker, [])]
+        # Explicit names are safe to consider; legacy untyped aliases may be
+        # products or people's names and therefore cannot independently match.
+        names.extend(watch.get(ticker, {}).get("names", []))
+        aliases = {alias for name in names for alias in company_aliases(ticker, name)}
+        cash_tag = r"(?<![\w$])\$" + re.escape(ticker) + r"(?![\w])"
+        entry = watch.get(ticker, {})
+        products = entry.get("products", entry.get("aliases", []))
+        product_with_ticker = (re.search(r"(?<![\w$])" + re.escape(ticker) + r"(?![\w])", text)
+                               and any(re.search(r"(?<![\w])" + re.escape(product) + r"(?![\w])", text, re.I)
+                                       for product in products if product and product.upper() != ticker))
+        if product_with_ticker or re.search(cash_tag, text, re.I) or any(
+            re.search(r"(?<![\w])" + re.escape(alias) + r"(?![\w])", text, re.I)
+            for alias in aliases
+        ):
             matched.append(ticker)
     return matched
 
@@ -84,7 +110,8 @@ def candidate_id(leader_id: str, article: dict) -> str:
     return hashlib.sha256(stable.encode()).hexdigest()[:20]
 
 
-def build(config: dict, candidate_filter: dict, previous: dict, now: datetime, fetch=feed) -> dict:
+def build(config: dict, candidate_filter: dict, previous: dict, now: datetime, fetch=feed,
+          sec_companies=None, watchlist=None) -> dict:
     companies = candidate_filter.get("companies", {})
     universe = set(candidate_filter.get("deepReview", []))
     old = {row["candidateId"]: row for row in previous.get("candidates", []) if row.get("candidateId")}
@@ -96,7 +123,7 @@ def build(config: dict, candidate_filter: dict, previous: dict, now: datetime, f
         for article in articles:
             title = str(article.get("title") or "").rpartition(" - ")[0] or str(article.get("title") or "")
             text = " ".join((title, str(article.get("content") or "")))
-            tickers = map_tickers(text, companies, universe)
+            tickers = map_tickers(text, companies, universe, sec_companies, watchlist)
             if not tickers:
                 unmapped.append({"leaderId": leader["id"], "leader": leader["name"],
                                  "publishedAt": published_day(article), "headline": title.strip(),
@@ -173,7 +200,9 @@ def main() -> None:
     parser.add_argument("--today", help="ISO date/time for reproducible runs")
     args = parser.parse_args()
     now = datetime.fromisoformat(args.today).replace(tzinfo=timezone.utc) if args.today else datetime.now(timezone.utc)
-    payload = build(load(CONFIG, {}), load(FILTER, {}), load(STATE, {}), now)
+    payload = build(load(CONFIG, {}), load(FILTER, {}), load(STATE, {}), now,
+                    sec_companies=load(ROOT / "state/sec-company-tickers.json", {}),
+                    watchlist=load(ROOT / "trend-agent/event-watchlist.json", {}))
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps(payload["summary"], ensure_ascii=False))
