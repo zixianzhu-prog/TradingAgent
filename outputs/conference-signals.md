@@ -1,11 +1,13 @@
 # 行业会议信号（公司 8-K 新闻稿）
 
-生成：2026-12-03T20:02:51+00:00；近 90 天。
+生成：2026-12-04T16:54:10+00:00；近 90 天。
 
-11 家公司、13 条会议记录（学术会议 12，投资者会议 1）；其中点名到核心人物 6 人次。来自 SEC 8-K 11 条，来自新闻通稿 2 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
+13 家公司、15 条会议记录（学术会议 14，投资者会议 1）；其中点名到核心人物 6 人次。来自 SEC 8-K 11 条，来自新闻通稿 4 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
 
 | 日期 | 公司 | 会议 | 类型 | 核心人物 | 来源 | 原文 |
 |---|---|---|---|---|---|---|
+| 2026-12-04 | CAI | San Antonio Breast Cancer Symposium | 学术 | — | 新闻通稿（未核实） | [Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5) |
+| 2026-12-03 | BDSX | RSNA Annual Meeting | 学术 | — | 新闻通稿（未核实） | [Biodesix Reports Initial Digital Diagnostics Platform Data at RSNA 2026, Advances Radiomic Lung Cancer Risk Classifier](https://news.google.com/rss/articles/CBMi6AFBVV95cUxQLU5TU29SOTQyNXlJaDZDWmlocVNTSXc4THc2czlnYUYza0dwTkNJaFBET1JQblJWUmpEYUs1Z0o4c2JQN21qRlpfY3dZcEtROUVHZGd4Y3R3c2lvaFlyeV9kejNWWU5zUmNoQzNVNmtEdndHT1hxaU1qbkhDZVVNcTgyMFBPZFd5SzhTZ1haRGZhU0xyQVd1X3hTSjgxZ2ZDQzRlcDkzbXBpZlp2cjZ6andkcG0tVFBVWDhuQXJFNlh2RWczTkVBbEVXdVNmRUhibzR1eVl2OHVGdDg5dTlyS1hZNHNkY0lV?oc=5) |
 | 2026-12-02 | TEM | San Antonio Breast Cancer Symposium | 学术 | — | 新闻通稿（未核实） | [Jacob Mercer: Tempus AI Studies Selected for SABCS 2026 Poster Spotlight Presentations](https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQV9zbjFTdUtfY0VqWF9TZ3lUU0tGOTdGUHVKSUhrNEtDTGNDRjJCUUMwSW1FZEVtWHp0WDE4eVFKcHZxT05XbWlyNjJlQzhybDVLTnpXTVU5Yk5zcGIxbWg5djhRdHAwaGNN?oc=5) |
 | 2026-11-18 | ADPT | ASH Annual Meeting | 学术 | — | 新闻通稿（未核实） | [Adaptive Biotechnologies Highlights clonoSEQ’s Central Role in Advancing MRD-Guided Care Across Hematology at ASH 2026](https://news.google.com/rss/articles/CBMiswFBVV95cUxPbGUtSTF4TzcteGxMX0VMNGdzM3dya0dfeEhDc2I3MVlHWVNHWWtTZjdZOVBEVnZoZnZuU1EtdktHd2lueThqTzhOclVXZlJJd0pzdVd6ckJiMU1USjQ3ZkdnQlphQmpmamVzZHp0ek9VRmkwUVJmaDNyX3BPOVRVWk9JckhqODZBWnJtcWpTQW1tYWF3RnVWWXAzUFhWckxXTkptZEZ6STUtWXVmMVdfbnVEQQ?oc=5) |
 | 2026-11-16 | IAM | J.P. Morgan Healthcare Conference | 投资者 | — | 8-K | [• Conferences: Iambic plans to participate in the following upcoming investor conferences: ◦ Jefferies Global Healthcare](https://www.sec.gov/Archives/edgar/data/1997038/000119312526462184/iam-ex99_1.htm) |

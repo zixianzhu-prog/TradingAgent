@@ -1,6 +1,6 @@
 # 科研到商业化证据链
 
-> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 9 家；13D/13G 重要股东 62 家；完整链路 0 家。
+> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
@@ -8,16 +8,16 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | NTRA | 1 | 65 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
+| ALEC | 1 | 5 | 6 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ODTX | 1 | 1 | 11 | 1 | 7 | 0 | 0 | 0 | science-linked |
-| ALEC | 1 | 5 | 3 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | OABI | 0 | 0 | 15 | 1 | 2 | 0 | 0 | 0 | science-linked |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
-| PRME | 0 | 0 | 12 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | BDSX | 0 | 0 | 6 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | IONS | 0 | 9 | 0 | 4 | 0 | 0 | 0 | 0 | science-linked |
@@ -44,6 +44,7 @@
 | SGMT | 1 | 1 | 0 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | YARW | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | ANIK | 1 | 1 | 0 | 0 | 6 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| CERT | 1 | 1 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ELDN | 0 | 0 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | EQ | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | GLUE | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
@@ -51,7 +52,6 @@
 | OM | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | OMDA | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | RNA | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
-| CERT | 1 | 1 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
@@ -126,6 +126,24 @@
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) · patent_portfolio：Currently, we expect our issued patent related to REC-3964 to expire no earlier than 2042, excluding any patent term adjustment or patent term extension, or other mechanisms for effecting patent term, and assuming payment of all appropriate maintenance, renewal, annuity or other governmental fee. ◦ REC-617: We own patent applications related to REC-617; these patent applications relate to composition of matter and methods of treatment of multiple advanced solid tumor indications for REC-617.
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) · patent_portfolio：Upon issuance, we expect our patents resulting from these patent applications will expire no earlier than 2041, excluding any patent term extension, or other mechanisms for effecting patent term, and assuming payment of all appropriate maintenance, renewal, annuity or other governmental fee. ◦ REC-1245: We own patent applications related to the composition of matter and methods of treating biomarker-enriched solid tumors and lymphoma using REC-1245.
 
+## ALEC · Alector, Inc.
+
+已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
+
+**尚缺证据**
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-12-01 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Antonella Bacchiocchi is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Ruth Halaban is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Marcus Bosenberg is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Mario Sznol is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
+- [OpenAlex author affiliation](https://doi.org/10.1186/s13195-024-01599-1) · researcher_company_affiliation：Hua Long, Adam Simmons, Arthur J. Mayorga, Brady Burgess affiliated with Alector (United States) on Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：Tau siRNA Program We own one patent family directed to our ABC-enabled tau siRNA program.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：GCase Program We own two patent families directed to our glucocerebrosidase (GCase) program covering engineered GCase compositions including our ABC platform technology and use of those compositions.
+
 ## TECX · Tectonic Therapeutic, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -163,25 +181,6 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/904) · uspto_assignment：USPTO recorded assignment 073311/0904 from HUBER, FERDINAND; PREISS, LAURA; KÖNIG, PAUL-ALBERT to ODYSSEY THERAPEUTICS GMBH on 2025-12-24
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/961) · uspto_assignment：USPTO recorded assignment 073311/0961 from ODYSSEY THERAPEUTICS GMBH to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73889/1) · uspto_assignment：USPTO recorded assignment 073889/0001 from STUWE, TOBIAS; HUBER, FERDINAND; SWEE, LEE KIM; PREISS, LAURA to ODYSSEY THERAPEUTICS GMBH on 2026-02-25
-
-## ALEC · Alector, Inc.
-
-已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
-
-**尚缺证据**
-- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-12-01 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
-- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Antonella Bacchiocchi is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
-- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Ruth Halaban is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
-- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Marcus Bosenberg is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
-- [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Mario Sznol is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
-- [OpenAlex author affiliation](https://doi.org/10.1186/s13195-024-01599-1) · researcher_company_affiliation：Hua Long, Adam Simmons, Arthur J. Mayorga, Brady Burgess affiliated with Alector (United States) on Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：Tau siRNA Program We own one patent family directed to our ABC-enabled tau siRNA program.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm) · patent_portfolio：GCase Program We own two patent families directed to our glucocerebrosidase (GCase) program covering engineered GCase compositions including our ABC platform technology and use of those compositions.
 
 ## IRD · Opus Genetics, Inc.
 
@@ -241,26 +240,6 @@
 - [OpenAlex author affiliation](https://doi.org/10.1080/19420862.2024.2394229) · researcher_company_affiliation：Alaa Amash, Gesa Volkers, Patrick J. Farber, Daniel Griffin affiliated with AbCellera (Canada) on Developability considerations for bispecific and multispecific antibodies
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · license：Patent Portfolio We have developed an expansive patent portfolio with claims related to multiple aspects of our discovery and development capabilities, beginning with our first patent applications exclusively licensed from UBC in 2013.
 
-## PRME · Prime Medicine, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺论文作者/创始人与公司的原始关系证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：In September 2019, we entered into a license agreement with Broad Institute, or the Broad License Agreement, and in May 2020, February 2021, December 2022, September 2024, and September 2025 we entered into amendments to that Broad License Agreement.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · patent_portfolio：The patent applications that we own or in-license may fail to result in issued patents with claims that cover our product candidates or uses thereof in the United States or in other foreign countries.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
-
 ## BDSX · BIODESIX INC
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -317,6 +296,26 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74363/866) · uspto_assignment：USPTO recorded assignment 074363/0866 from BASTAWROUS, MARINA VICTOR ABDELMASEEH; LAWMAN, MICHAEL J. P.; LAWMAN, PATRICIA D.; SHAMBLOTT, MICHAEL J. to MORPHOGENESIS, INC. on 2026-04-14
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75390/614) · uspto_assignment：USPTO recorded assignment 075390/0614 from MORPHOGENESIS, INC. to TUHURA BIOSCIENCES, INC. on 2026-04-14
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75967/735) · uspto_assignment：USPTO recorded assignment 075967/0735 from LAWMAN, MICHAEL J. P.; LAWMAN, PATRICIA D.; ELIZABETH, MEGHAN to TUHURA BIOSCIENCES, INC. on 2026-09-10
+
+## PRME · Prime Medicine, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：In September 2019, we entered into a license agreement with Broad Institute, or the Broad License Agreement, and in May 2020, February 2021, December 2022, September 2024, and September 2025 we entered into amendments to that Broad License Agreement.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：Certain of the licensed patent rights are co-owned by Broad Institute with the Massachusetts Institute of Technology, or MIT, and Harvard University, or Harvard, and certain are co-owned by Broad Institute with Harvard.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · license：The licensed patent rights are co-owned by Broad Institute with Harvard, The Trustees of Princeton University, or Princeton, and The Regents of the University of California, or University of California.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1894562/000162828026013569/prme-20251231.htm) · patent_portfolio：The patent applications that we own or in-license may fail to result in issued patents with claims that cover our product candidates or uses thereof in the United States or in other foreign countries.
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
 ## SDGR · Schrodinger
 

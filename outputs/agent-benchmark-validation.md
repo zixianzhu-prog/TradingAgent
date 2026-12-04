@@ -6,8 +6,8 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 218 | 17 | -0.18% | +0.41% | -0.59% | -2.02% | -0.78% | +53.67% | 可进行描述性评估 |
-| 5 | 155 | 13 | -0.87% | +4.26% | -5.13% | -6.77% | -2.83% | +56.13% | 可进行描述性评估 |
+| 1 | 234 | 18 | -0.22% | +0.43% | -0.65% | -2.02% | -0.72% | +52.14% | 可进行描述性评估 |
+| 5 | 171 | 14 | -0.47% | +4.30% | -4.76% | -6.31% | -2.56% | +57.31% | 可进行描述性评估 |
 | 20 | 4 | 1 | -7.82% | +3.26% | -11.08% | -25.47% | -11.89% | +25.00% | 样本不足 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
@@ -18,16 +18,16 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 14 | -0.154 | 0.354 | -1.63 | 29% |
-| 1 | 新闻分 | 13 | -0.090 | 0.330 | -0.99 | 31% |
-| 1 | 技术分 | 14 | -0.129 | 0.466 | -1.04 | 43% |
-| 1 | Kronos分 | 14 | +0.122 | 0.266 | +1.71 | 64% |
-| 1 | 20日动量基线 | 14 | -0.074 | 0.420 | -0.66 | 50% |
-| 5 | 综合分 | 10 | -0.090 | 0.391 | -0.73 | 40% |
-| 5 | 新闻分 | 9 | -0.123 | 0.294 | —（<10日） | 22% |
-| 5 | 技术分 | 10 | -0.121 | 0.388 | -0.98 | 40% |
-| 5 | Kronos分 | 10 | +0.202 | 0.218 | +2.94 | 90% |
-| 5 | 20日动量基线 | 10 | -0.195 | 0.223 | -2.76 | 10% |
+| 1 | 综合分 | 15 | -0.125 | 0.359 | -1.35 | 33% |
+| 1 | 新闻分 | 14 | -0.114 | 0.329 | -1.29 | 29% |
+| 1 | 技术分 | 15 | -0.081 | 0.486 | -0.65 | 47% |
+| 1 | Kronos分 | 15 | +0.104 | 0.265 | +1.52 | 60% |
+| 1 | 20日动量基线 | 15 | -0.048 | 0.417 | -0.45 | 53% |
+| 5 | 综合分 | 11 | -0.113 | 0.378 | -0.99 | 36% |
+| 5 | 新闻分 | 10 | -0.123 | 0.277 | -1.40 | 20% |
+| 5 | 技术分 | 11 | -0.130 | 0.369 | -1.17 | 36% |
+| 5 | Kronos分 | 11 | +0.191 | 0.209 | +3.03 | 91% |
+| 5 | 20日动量基线 | 11 | -0.176 | 0.221 | -2.65 | 18% |
 | 20 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
@@ -38,8 +38,8 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 14 | -0.93% | 29% |
-| 5 | 10 | -1.90% | 50% |
+| 1 | 15 | -0.71% | 33% |
+| 5 | 11 | -2.49% | 45% |
 | 20 | 0 | 等待数据 | — |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
@@ -50,12 +50,12 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 52 | 11 | +0.18% | [-0.97%, +1.27%] |
-| 1 | watch | 160 | 17 | -0.81% | [-2.10%, +0.39%] |
-| 1 | reject | 6 | 6 | -1.32% | [-3.44%, +0.26%] |
-| 5 | research-ready | 27 | 7 | -4.83% | [-7.97%, -1.33%] |
-| 5 | watch | 125 | 13 | -5.24% | [-7.47%, -2.53%] |
-| 5 | reject | 3 | 3 | -3.19% | [-5.59%, -0.80%] |
+| 1 | research-ready | 59 | 12 | +0.01% | [-1.00%, +1.03%] |
+| 1 | watch | 168 | 18 | -0.87% | [-2.12%, +0.24%] |
+| 1 | reject | 7 | 7 | -1.01% | [-2.82%, +0.42%] |
+| 5 | research-ready | 31 | 8 | -4.52% | [-7.23%, -1.38%] |
+| 5 | watch | 136 | 14 | -4.90% | [-7.02%, -2.45%] |
+| 5 | reject | 4 | 4 | -2.04% | [-5.61%, +0.30%] |
 | 20 | research-ready | 2 | 1 | -13.73% | 预测日不足 |
 | 20 | watch | 2 | 1 | -8.44% | 预测日不足 |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
@@ -244,6 +244,15 @@
 
 ### NVDA · 2026-11-24 · 5日
 - 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### NVDA · 2026-11-27 · 5日
 - 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
 - 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
 - 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）

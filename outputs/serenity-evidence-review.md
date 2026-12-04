@@ -1119,7 +1119,7 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CAI · complete
 
-审查记录：`state/serenity-reviews/CAI-claude-9cfa8b5d98b5c1a62114.json`
+审查记录：`state/serenity-reviews/CAI-claude-471c8007164b4a8e0fc1.json`
 
 ### supply_chain_map: pass
 
@@ -1226,9 +1226,10 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026-11-04签署的10-Q明确确认David Dean Halbert以CEO兼主席在任、Luke Power以CFO在任；通道内无任何开放性调查或职位空缺/继任未定的披露；存在CEO兼任董事长、家族成员任职及关联方交易等治理事项，已记录于otherRisks。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026-11-04签署的10-Q明确确认David Dean Halbert以CEO兼董事长在任、Luke Power以CFO在任；三份Form 4均为正常内部人交易记录，无任何离职、职位空缺、继任未定或开放性调查的披露。治理风险主要为CEO兼任董事长、副董事长Brille身兼多职及通过家族信托持股，以及总法律顾问Denton代多位高管签署Form 4。
 
-- 支持 [ev_3250e30b40b43824](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): By: /s/ David Dean Halbert David Dean Halbert Founder, Chairman, and Chief Executive Officer (Principal Executive Officer) Date: November 04, 2026 By: /s/ Luke Power Luke Power Senior Vice President, Chief Financial Officer, and Chief Accounting Officer (Principal Financial and Accounting Officer)
+- 支持 [ev_39f5893e3c1fdd6a](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): David Dean Halbert Founder, Chairman, and Chief Executive Officer (Principal Executive Officer) Date: November 04, 2026
+- 支持 [ev_d9aaf00d4fcaee4d](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000069/cai-20260930.htm) (primary-document): Luke Power Senior Vice President, Chief Financial Officer, and Chief Accounting Officer (Principal Financial and Accounting Officer)
 
 ## CARL · complete
 
@@ -1336,7 +1337,7 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-35b4c7c805f353799f03.json`
+审查记录：`state/serenity-reviews/CBLL-claude-2ac664f0f3f9dc107ad4.json`
 
 ### supply_chain_map: pass
 
@@ -1432,13 +1433,13 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月3日10-Q签署页及11月27日Form 4均证实Chao（President &amp; CEO）和Blumberg（CFO）仍在任；Robertson仍任董事会主席；Iancovici于2025年12月31日辞任为普通董事（非主席职位），继任已有安排，不构成未定继任；段落中无任何公开调查披露。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Chao（President &amp; CEO）和 CFO Blumberg 均在 2026 年 11 月 3 日 10-Q 认证页及 12 月 Form 4 中以现任头衔出现，Robertson 仍任董事会主席；Iancovici 于 2025 年 12 月 31 日辞任的是普通董事席位，不涉及主席或高管职位，无未定继任；段落中未披露任何公开调查。
 
 - 支持 [ev_7b3c6d20cfd02542](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By: /s/ Xingjuan (Jane) Chao, Ph.D. Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_59298d534776a7f3](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484031/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
-- 支持 [ev_fa1074b0ab022fbc](https://www.sec.gov/Archives/edgar/data/1861107/000119312526484028/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) President and CEO
-- 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
+- 支持 [ev_0168fae02b0f4ac7](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) President and CEO
+- 支持 [ev_b425e38e53f786fd](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
 - 支持 [ev_1f6d56fa27258256](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board. In that role, Ms. Robertson presides over the executive sessions of the Board and serves as a liaison between management and the Board.
+- 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
 
 ## CCLD · complete
 
@@ -2427,12 +2428,14 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。通道材料确认 Helmy Eltoukhy 以联合CEO身份在职（2026-12-01 Form 4），章程条款亦载明联合CEO架构；但另一位联合CEO及CFO均无任何通道材料点名确认其在职，CFO在任情况无法从现有材料得出结论，故领导层连续性仅部分成立。无调查披露，无继任空缺迹象。
+按 Serenity 规则：一手材料尚未证明领导层连续。通道材料仅确认 Helmy Eltoukhy 以联合CEO身份在职（2026-12-01 Form 4 及章程条款），第二位联合CEO和CFO在现有通道材料中均无点名，领导层连续性无法完整成立。无调查披露，无继任空缺迹象；CFO 缺失为证据空白，不等于职位空缺。
 
 - 支持 [ev_420e013ac83bb4cb](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) (primary-document): Co-Chief Executive Officer
+- 支持 [ev_420e013ac83bb4cb](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) (primary-document): Co-Chief Executive Officer
 - 支持 [ev_7e80a3f28aa94c27](https://www.sec.gov/Archives/edgar/data/1576280/000157628026000013/gh-20251231.htm) (primary-document): a special meeting of stockholders may be called only by our board of directors, its chairman, or our co-chief executive officers
-- 缺口：CFO姓名及在职状态在通道材料中未出现
-- 缺口：另一位联合CEO身份及在职状态未得到确认
+- 缺口：第二位联合CEO的姓名及在职证据
+- 缺口：CFO（或同等职务）的姓名及在职证据
+- 缺口：董事会主席身份及在职证据
 
 ## GLUE · complete
 
@@ -4537,89 +4540,95 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-b71090674bea55ae76e0.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-1e2f30456db7af6e4b5f.json`
 
 ### supply_chain_map: unknown
 
-证据中明确列出上游封装/基板供应商（Amkor、IBIDEN、Samsung Electro-Mechanics、Unimicron等），产品层（Vera Rubin NVL72 GPU、Vera CPU、Spectrum-X网络、CUDA-X软件），以及下游具名客户（Google Cloud、Microsoft Azure、CoreWeave、Meta、OpenAI等），供应链各节点及关系均有具体披露。
+证据明确列出上游封装/基板供应商（Amkor、IBIDEN、Samsung Electro-Mechanics等），产品为AI加速计算平台（Vera Rubin NVL72、Grace Blackwell），下游客户包括CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud、Meta、OpenAI等超大规模云厂商，供应链各节点均有具体命名关系。
 
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
-- 缺口：原材料供应商层级未在证据中披露
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revealed that leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
+- 缺口：上游晶圆代工厂（台积电）采购集中度的披露
+- 缺口：关键原材料投入（如HBM）的供应商明细
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若上游关键封装或基板供应商大幅减产或终止合作且证据可核实，则需重新评级
+- 证伪条件：任何超大规模云厂商宣布大规模切换至竞争对手GPU平台的具体公告
 
-### chokepoint_evidence: partial
+### chokepoint_evidence: unknown
 
-CUDA平台经过20年积累、拥有逾1100万开发者，构成实质性的替代转换壁垒；但证据中未提供NVIDIA在AI加速计算市场的具体份额集中度数据，也未量化竞争对手替代所需时间，无法满足特定供应集中的完整标准。
+CUDA生态系统的开发者规模和MLPerf全面领先提供了替代壁垒的间接证据，但证据中无NVIDIA在AI芯片市场份额的量化数据，亦无竞争对手替代周期的具体描述。AI相关性本身不足以支撑卡喉节点评级，须有供应集中或替代壁垒的直接证据。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
-- 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): NVIDIA announced CUDA in November 2006 and brought it to the scientific community at SC06, giving scientists and developers a familiar, high-level programming model
-- 缺口：NVIDIA GPU在AI训练/推理市场的具体份额数据
-- 缺口：AMD ROCm或自研芯片替代所需时间的量化估计
-- 证伪条件：若证据披露AMD或超大规模厂商自研芯片在AI工作负载市场份额显著提升并蚕食NVDA收入，则降为fail
+- 缺口：AI加速器市场集中度/份额数据
+- 缺口：客户重新认证替代方案所需时间的披露
+- 缺口：竞争对手（AMD MI系列、Intel Gaudi）市占率变化数据
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：超大规模云厂商披露大规模部署非NVIDIA AI加速器并缩减NVIDIA采购份额
 
 ### customer_dependency: unknown
 
-证据中有多家超大规模云服务商和AI原生企业披露已部署Vera Rubin NVL72系统，包括Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、CoreWeave、Meta、OpenAI等，属于已确认的客户采用，非仅合作声明。
-
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Expanded collaboration with Meta on AI agent Muse and its family of models, with Meta planning expanded deployment of Vera Rubin
-- 缺口：单一客户收入集中度未在证据中披露
-- 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若某主要超大规模客户公开终止或大幅削减NVDA采购订单，则降为partial
-
-### pure_play: pass
-
-数据中心收入1076亿美元占当季总收入1158亿美元约93%，AI计算主题收入敞口极高；边缘计算82亿美元为次要分部，整体业务高度集中于AI加速计算主题。
+证据显示Vera Rubin NVL72机架已在CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud等命名客户处实际运行，并非仅为合作公告；Data Center营收$1076亿印证了真实采购规模。
 
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
+- 缺口：单一客户收入集中度（前五大客户占比）的具体披露
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：任何主要超大规模云厂商宣布削减对NVIDIA的资本支出承诺
+
+### pure_play: partial
+
+Data Center营收$1076亿占总营收$1158亿的约93%，AI计算主题收入敞口高度集中；边缘计算$82亿为次要分部。证据支持NVIDIA为AI加速计算的高纯度标的。
+
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_0e4cebc94bc28d3a](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): omputing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago
-- 证伪条件：若数据中心分部占比降至70%以下且其他分部显著扩大，则需重新评估纯粹性
+- 缺口：游戏/消费端GPU收入的单独分部拆分
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：Data Center收入占比大幅下滑至低于50%
 
 ### multi_node_control: unknown
 
-证据显示NVIDIA同时控制GPU（Vera Rubin/Blackwell）、CPU（Vera CPU）、网络（Spectrum-X、BlueField DPU、ConnectX SuperNIC）及软件平台（CUDA-X库），这些均为AI基础设施供应链中相互依存的节点，体现多节点垂直整合控制。
+证据显示NVIDIA在同一数据中心AI供应链中同时控制计算（GPU Vera Rubin、CPU Vera）、网络（Spectrum-X交换机、BlueField-4 DPU、NIC）和系统集成（NVL72机架）等多个相连节点，符合至少两个相连节点的要求。
 
-- 支持 [ev_e02d05157976f006](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) (primary-feed): Vera CPUs deliver the per-core performance, memory bandwidth and low latency needed for agentic application execution, orchestration and data movement, while RTX PRO Blackwell GPUs accelerate graphics and compute-intensive operations
-- 缺口：各节点收入或利润贡献未在证据中分部披露
+- 缺口：NVIDIA自有制造能力（目前为Fabless模式）的说明，以确认节点控制深度
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若某节点（如网络或CPU）被外部竞争者大规模取代且有收入数据支撑，则降为partial
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：NVIDIA剥离网络/DPU业务，退出非GPU节点
 
 ### earnings_validation: pass
 
-Q3 FY2027（截至2026年10月25日）实际财务结果已披露：总收入1158亿美元（同比+103%），净利润653亿美元，数据中心收入1076亿美元（同比+110%），数据有具体日期且来自正式财报，完全支持AI计算增长论点。
+2026年10月25日结束的Q3 FY2027财季提供了完整的经审计财务报表：营收$1158亿（同比+103%）、净利润$653亿、毛利率74.8%，均为有日期的实际财务结果，充分验证AI计算需求主题。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
-- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811
+- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811 Cost of revenue 29,168 15,157 73,705 45,441 Gross profit 86,676 41,849 219,976 102,370
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Net income $ 65,287 $ 31,910 $ 183,297 $ 77,107
-- 证伪条件：若下季度收入大幅低于指引1300亿美元加减3%，则需重新评估增长可持续性
+- 证伪条件：下一季度出现收入或毛利率实质性同比下滑
 
 ### counter_thesis: unknown
 
-证据涵盖地缘政治风险（中国数据中心收入已被排除在展望之外）和出口管制风险（已设立专项委员会）；但竞争替代、AI CapEx周期见顶、估值风险等关键反论未在证据中得到检验，反论压力测试不完整。
+证据涉及中国出口管制（中国收入已从展望中排除）、国家安全调查风险及CEO领导层动荡三项反论，但缺乏竞争替代（AMD/Intel抢占份额）、需求放缓及估值风险的具体证据，反论压力测试不完整。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook
-- 缺口：AMD MI系列或超大规模自研芯片替代路径分析
-- 缺口：AI资本开支周期回落的需求侧风险
-- 缺口：估值倍数与历史或同业对比
+- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): recent reporting that Mr. Huang has been the target of a foreign intelligence effort
+- 缺口：AMD MI系列或Intel Gaudi抢占超大规模云份额的具体数据
+- 缺口：需求饱和或资本支出削减的前瞻证据
+- 缺口：估值相对历史或行业的分析
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若主要客户转向自研芯片并削减NVDA采购有数据支撑，或出口管制进一步扩大至非中国市场
+- 证伪条件：超大规模云厂商宣布大规模减少NVIDIA采购转向内部ASIC或竞争对手方案
+- 证伪条件：美国政府对NVIDIA实施更广泛出口管制导致主要市场营收损失
 
 ### management_governance: unknown
 
-Jensen Huang已于2026年11月23日重新获委任为CEO，董事会一致支持；但董事会明确声明针对外国情报活动的独立调查将继续进行至结案，依规则未结调查必须保持pending/partial，不得评为pass。
+Jensen Huang已于2026年11月23日恢复职务，接班问题已解决；但董事会调查明确表示将继续进行至结论，属于未结案调查，依据规则必须保持partial而非pass。国家安全与出口管制监督委员会已新设，合规体系正在重建中。
 
-- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang
-- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
-- 缺口：独立调查的预期完成时间
-- 缺口：首席合规官新职位的招募进展
+- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang
+- 支持 [ev_c0998c3cc38bb1c6](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee) (primary-document): the Board of Directors has established the National Security and Export Control Oversight Committee, a new standing committee responsible for board-level oversight
+- 反证 [ev_05d4ecc300e80577](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) (primary-document): Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately
+- 缺口：独立调查的具体结论或时间表
+- 缺口：新设首席合规官职位的候选人进展
 - 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若独立调查结论对Jensen Huang不利或政府调查升级，则降为fail
+- 证伪条件：调查发现国家安全违规或NVIDIA机密被泄露的具体事实
+- 证伪条件：Jensen Huang再次被迫离任或监管机构采取正式执法行动
 
 ## OABI · complete
 
@@ -6588,7 +6597,7 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TEM · complete
 
-审查记录：`state/serenity-reviews/TEM-claude-8c77ce5167a889c20f7e.json`
+审查记录：`state/serenity-reviews/TEM-claude-d03ee5c07a365b0f5984.json`
 
 ### supply_chain_map: pass
 
@@ -6709,11 +6718,10 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Lefkofsky在2026年11月多份Form 4中以"CEO and Chairman"身份申报，并于2026年11月2日签署10-Q；James Rogers同日以"Chief Financial Officer"签署同一份10-Q，DEF 14A亦确认其自2021年4月起任职。通道内无开放调查或未定继任披露；结构性治理风险包括CEO/董事长合并、Lefkofsky集三职于一身并控制多个关联实体及一笔关联方飞机租用交易。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。两份 Form 4 均为董事（Doudna、Epstein）按 10b5-1 计划的例行卖出，均无职位变动信息。10-Q 原文确认 Lefkofsky 仍以"CEO、创始人兼董事长"身份在任，Rogers 仍以"CFO"身份在任；DEF 14A 亦注明 Rogers 自 2021 年 4 月起任职。通道内无开放调查或未定继任披露，结构性风险（CEO/董事长合并）沿用已知记录。
 
 - 支持 [ev_430fce4670be8dee](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Eric Lefkofsky Chief Executive Officer, Founder and Chairman (Principal Executive Officer)
 - 支持 [ev_ea6e05efc2b4810e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): James Rogers Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_7378b22ab04e98a3](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers 40 Chief Financial Officer
 - 支持 [ev_bd6ff1cb922d867e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers has served as our Chief Financial Officer since April 2021.
 
 ## TLX · complete

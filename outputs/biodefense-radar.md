@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-03。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-04。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 24 笔（≥500 万美元），合计 $860M，其中 8 家上市公司；近 60 天 WHO 疫情通报 13 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 23 笔（≥500 万美元），合计 $851M，其中 8 家上市公司；近 60 天 WHO 疫情通报 13 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -24,7 +24,6 @@
 | 2026-09-18 | 4J THERAPEUTICS INC | 非上市/未匹配 | $10.6M | — | [THE PURPOSE OF THIS MODIFICATION IS TO UPDATE ARTICLE B.3 ESTIMATED CO](https://www.usaspending.gov/award/CONT_AWD_75A50124C00052_7505_-NONE-_-NONE-) |
 | 2026-09-15 | GIGAGEN INC | 非上市/未匹配 | $10.0M | — | [EXERCISE OPTION 8 CLIN0009 FOR $9,985,386.00.](https://www.usaspending.gov/award/CONT_AWD_75A50124C00049_7505_-NONE-_-NONE-) |
 | 2026-09-25 | OXOS MEDICAL INC | 非上市/未匹配 | $9.6M | — | [DEVELOP AND VALIDATE THE OXOS X3, A PORTABLE X-RAY SYSTEM DESIGNED TO ](https://www.usaspending.gov/award/CONT_AWD_75A50126C00011_7505_-NONE-_-NONE-) |
-| 2026-09-04 | OSSIUM HEALTH, INC. | 非上市/未匹配 | $8.9M | — | [1) EXERCISE AND FUND OPTION 2 - CLIN 0003 IN THE AMOUNT OF $$8,897,961](https://www.usaspending.gov/award/CONT_AWD_75A50124C00032_7505_-NONE-_-NONE-) |
 | 2026-09-30 | ADVANCED TECHNOLOGY INTERNATIONAL | 非上市/未匹配 | $8.9M | — | [OT TASK ORDER 2](https://www.usaspending.gov/award/CONT_AWD_75A50123F61002_7505_75A50123D00005_7505) |
 | 2026-09-30 | HIKMA PHARMACEUTICALS USA INC. | Hikma (LSE: HIK) | $7.5M | — | [FY26 SNS PHARMACEUTICAL LOGISTIC REPLENISHMENT - DIAZEPAM](https://www.usaspending.gov/award/CONT_AWD_75A50326C00012_7505_-NONE-_-NONE-) |
 | 2026-09-08 | MEDLINE INDUSTRIES, LP | 非上市/未匹配 | $7.1M | — | [BPA CALL ORDER FOR RESP IV ADULT](https://www.usaspending.gov/award/CONT_AWD_75A50326F63012_7505_75A50121A00003_7505) |
@@ -64,4 +63,3 @@
 | 2026-05-09 | 528 | [2026 Multi-country Hantavirus Cluster Linked to Cruise Ship](https://www.cdc.gov/han/php/notices/han00528.html) | — |
 | 2026-04-02 | 527 | [Medetomidine in the U.S. Illegal Fentanyl Supply Increasing Risk for Overdose and Severe Withdrawal Syndrome](https://www.cdc.gov/han/php/notices/han00527.html) | — |
 | 2026-01-20 | 526 | [New World Screwworm: Outbreak Moves into Northern Mexico](https://www.cdc.gov/han/php/notices/han00526.html) | — |
-| 2025-12-03 | 525 | [First Reported Outbreak Caused by Marburg Virus in Ethiopia](https://www.cdc.gov/han/php/notices/han00525.html) | — |

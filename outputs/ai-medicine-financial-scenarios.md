@@ -460,20 +460,20 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.1x, SIBN 5.3x, SYK 4.5x, ZBH 2.3x, ATEC 1.3x; 2026-12-03): 3.1x; bull = top quartile of the same comparables (4.5x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.2x, SIBN 5.4x, SYK 4.6x, ZBH 2.4x, ATEC 1.3x; 2026-12-04): 3.2x; bull = top quartile of the same comparables (4.6x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 12.5% | 8.0% | n/a | 3.1x | $155.2M | -6.3% |
-| base | 45% | 29.3% | 5.0% | n/a | 3.1x | $311.3M | 9.8% |
-| bull | 20% | 36.4% | 3.0% | n/a | 4.5x | $406.6M | 26.7% |
+| bear | 35% | 12.5% | 8.0% | n/a | 3.2x | $155.2M | -5.8% |
+| base | 45% | 29.3% | 5.0% | n/a | 3.2x | $311.3M | 10.5% |
+| bull | 20% | 36.4% | 3.0% | n/a | 4.6x | $406.6M | 27.2% |
 
-**默认期望财富口径：10.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.5%。
+**默认期望财富口径：10.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：8.1%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.38（相对当前 -9.4%）；悲观达到门槛所需价格 $22.11（相对当前 22.2%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.89（相对当前 -6.7%）；悲观达到门槛所需价格 $22.76（相对当前 25.8%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: long-term debt $15.4M less cash $35.9M and short-term investments $24.0M. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 

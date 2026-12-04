@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-03。OpenAlex 论文 256 篇，PubMed 独立记录 41 条；目标研究机构相关 15 篇，直接公司提及 1 篇。
+> 截至 2026-12-04。OpenAlex 论文 290 篇，PubMed 独立记录 41 条；目标研究机构相关 16 篇，直接公司提及 1 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -12,8 +12,10 @@
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
 | 2026-11-26 | Protein and antibody design | [Modeling Protein Evolution with Generative Models: From Extant Sequence Data to Evolutionary Dynamics](https://doi.org/10.1007/s00239-026-10369-6) | University of British Columbia, Michael Smith Laboratories, Centre National de la Recherche Scientifique | — | 48 |
 | 2026-11-27 | AI drug discovery | [End-to-end deep learning versus machine learning for biomarker discovery in cancer genomes](https://doi.org/10.1186/s13073-026-01829-1) | Else Kröner Fresenius Center for Digital Health, Technische Universität Dresden, Helmholtz-Zentrum Dresden-Rossendorf | — | 46 |
+| 2026-12-02 | Protein and antibody design | [A general framework for modelling realistic protein evolution in time](https://doi.org/10.1038/s41586-026-11370-1) | University of California, Berkeley, Howard Hughes Medical Institute, Innovative Genomics Institute | — | 46 |
 | 2026-11-30 | AI drug discovery | [Generative pseudo-force fields for molecular generation](https://doi.org/10.1088/2632-2153/aec2a2) | Berlin Institute for the Foundations of Learning and Data, Technische Universität Berlin, Freie Universität Berlin | — | 45 |
-| 2026-12-02 | Protein and antibody design | [uSort-M: Scalable Isolation of User-Defined Sequences from Diverse Pooled Libraries](https://doi.org/10.1021/acssynbio.6c00404) | Stanford University, Chan Zuckerberg Initiative (United States) | — | 45 |
+| 2026-12-02 | Protein and antibody design | [uSort-M: Scalable Isolation of User-Defined Sequences from Diverse Pooled Libraries](https://doi.org/10.1021/acssynbio.6c00404) | Stanford University, Chan Zuckerberg Biohub San Francisco | — | 45 |
+| 2026-12-03 | Novel therapeutic platforms | [Allele-selective meganuclease editing of P23H rhodopsin in adRP pigs induces rod function and restores morphology](https://doi.org/10.1172/jci.insight.211539) | University of Louisville, National Institutes of Health, National Eye Institute | — | 44 |
 | 2026-11-24 | AI drug discovery | [Optimized conformal selection: powerful selective inference after data-dependent score construction](https://doi.org/10.1093/jrsssb/qkag139) | Stanford University, University of Pennsylvania | — | 43 |
 | 2026-11-27 | AI drug discovery | [Composable physicochemical intelligence guides catalyst discovery for chemical synthesis](https://doi.org/10.21203/rs.3.rs-11778774/v1) | Tsinghua University, National University of Singapore, Wanhua Chemical (China) | — | 43 |
 | 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
@@ -34,8 +36,6 @@
 | 2026-11-26 | Protein and antibody design | [Engineering human biology In vitro: a comparative assessment of biodesign, manufacturing and validation strategies for next-generation non-animal models and new approach methodologies](https://doi.org/10.1007/s44164-026-00164-4) | SASTRA University, University of Minho, Royal National Orthopaedic Hospital | — | 37 |
 | 2026-11-30 | AI drug discovery | [COMRADE: Hybrid Machine Learning Using Biophysicochemical Insights for Protein–Ligand Interaction Discovery](https://doi.org/10.1093/gpbjnl/qzag114) | Agency for Science, Technology and Research, Institute of Molecular and Cell Biology, Rutgers, The State University of New Jersey | SDGR (候选) | 37 |
 | 2026-11-13 | Precision oncology and clinical genomics | [Multimodal Liquid Biopsy Improves Longitudinal Circulating Tumor DNA Detection in Children with Central Nervous System Tumors](https://doi.org/10.64898/2026.11.11.766035) | Translational Genomics Research Institute, Medical College of Wisconsin, Phoenix Children's Hospital | — | 36 |
-| 2026-11-27 | Medical imaging and clinical decision AI | [Radiopharmaceuticals meet immunotherapy: mechanistic rationale and translational opportunities in gastrointestinal cancers](https://doi.org/10.3389/fimmu.2026.2006967) | Shandong University, Qilu Hospital of Shandong University, Shandong Tumor Hospital | — | 36 |
-| 2026-11-28 | AI drug discovery | [Regulated Cell Death and Cancer Drug Resistance: From Molecular Mechanisms to Clinical Translations](https://doi.org/10.7150/ijbs.130805) | Shiraz University of Medical Sciences, University of Michigan, Fudan University | — | 36 |
 
 ## 下一验证步骤
 
