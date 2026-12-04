@@ -3,7 +3,8 @@
 For each company in a snapshot (Codex T10, scripts/gate_backtest.py) this uses only the 10-K and 10-Q filed on or before
 the date, and the same code paths as the live review:
   1. AI check (candidate_filter): AI sentences from the 10-K (10-Q fallback), the model labels them, the quote is verified.
-     Only AI-medicine companies (AI core to a medical decision, research or clinical workflow) go on.
+     Only AI-medicine companies (AI in its own product, core or feature, for a medical decision, research or clinical
+     workflow) go on; the core/feature label is kept.
   2. Gates: customer (claude_customer_review), supply chain + earnings (claude_chain_review), chokepoint + multi-node
      (claude_control_review), counter-thesis (claude_counter_review). The model extracts quoted facts; code grades them.
 Differences from the live system, so nothing from after the date leaks in:
@@ -53,8 +54,11 @@ def ai_check(c: dict, model: str) -> dict:
 
 
 def is_ai_medicine(ai: dict) -> bool:
-    # Historical FDA device lists are not rebuilt, so only "core" AI counts (the live filter also admits a cleared feature).
-    return ai.get("verdict") == "core" and ai.get("use") in ("medical_decision", "research_development", "clinical_workflow")
+    # AI in the company's own product (core or a real feature) used for a medical decision, research or clinical workflow.
+    # The live filter admits a feature only with an FDA-cleared AI device; that list is not rebuilt for history, and the
+    # model's core/feature label for the same company flips from year to year (RLAY's Dynamo: core in 2022, feature in
+    # 2023), so the backtest keeps both and records the label.
+    return ai.get("verdict") in ("core", "feature") and ai.get("use") in ("medical_decision", "research_development", "clinical_workflow")
 
 
 def decision(gates: dict) -> str:
@@ -69,7 +73,8 @@ def decision(gates: dict) -> str:
 def grade(c: dict, model: str) -> dict:
     t = c["ticker"]
     filings = [(f["form"], f["filed"], f["url"]) for f in c.get("filings", [])]
-    ai = ai_check(c, model)
+    known = (c.get("gates") or {}).get("ai")
+    ai = known if known and known.get("verdict") else ai_check(c, model)   # an earlier run's AI check is reused
     out = {"ai": {k: ai.get(k) for k in ("verdict", "use", "quote", "reason", "filing")}}
     if not is_ai_medicine(ai):
         out["decision"] = "not-ai-medicine"
@@ -109,7 +114,8 @@ def main() -> None:
         sys.exit("Set SEC_USER_AGENT with your contact email (SEC fair-access policy).")
     for day in args.as_of or gb.DATES:
         snap = gb.load_snapshot(day)
-        todo = [c for c in snap["companies"] if (c.get("gates") or {}).get("decision") in (None, "incomplete")]
+        todo = [c for c in snap["companies"] if (c.get("gates") or {}).get("decision") in (None, "incomplete")
+                or ((c.get("gates") or {}).get("decision") == "not-ai-medicine" and is_ai_medicine((c.get("gates") or {}).get("ai") or {}))]
         print(f"{day}: {len(todo)} of {len(snap['companies'])} to grade")
 
         def one(c):

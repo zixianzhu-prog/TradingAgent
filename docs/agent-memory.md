@@ -71,3 +71,4 @@
 - 2026-12-02 Claude：每日变化报告、网页和简报新增"接近买入区间"：等待中、现价高出限价不到 20% 的公司，附上次的差距。它是状态提示，不算变化，不影响"无变化"的判断。
 - 2026-12-02 Claude：卡脖子证据里，公司自己的专利、版权、商业秘密（"we rely on unpatented trade secrets"、"we owned 40 patents"）算公司自己的保护（最多 partial），不再被"we rely"规则误判为依赖别人；授权进来的仍算依赖。SDGR 因此从 unknown 回到 partial。T10 历史回测名单已生成（15/33/29 家，含后来退市公司）。
 - 2026-12-03 Claude：事件监控的别名只放公司名和产品名，不放行业术语。CERT 的别名原来含 "biosimulation" 和 "model-informed drug development"，FDA 更新 MIDD 项目页被当成"公司名称直接匹配"，打开复核、把 CERT 试探仓改成了等待；已改为 Certara、Simcyp。
+- 2026-12-03 用户问 changedetection.io 是否继续：Claude 建议不部署常驻服务，改由 Codex 做轻量版官网页面监控（scripts/page_watch.py，T14），已加入每日脚本（python3 -I），先只报告变化，观察几天噪音后再接入事件复核。Codex T11–T14 已合并。手动重建：SEC_USER_AGENT=… sh scripts/rebuild_pages.sh [--from tickets]。门槛历史回测里，AI 是"核心"或"功能"都算 AI 医疗（模型对同一公司的 core/feature 标签逐年来回变）。

@@ -15,5 +15,6 @@ def test_decision_mirrors_gate_engine_without_governance():
 
 def test_only_core_medical_ai_counts():
     assert gbg.is_ai_medicine({"verdict": "core", "use": "research_development"})
-    assert not gbg.is_ai_medicine({"verdict": "feature", "use": "medical_decision"})
+    assert gbg.is_ai_medicine({"verdict": "feature", "use": "medical_decision"})
+    assert not gbg.is_ai_medicine({"verdict": "marketing", "use": "medical_decision"})
     assert not gbg.is_ai_medicine({"verdict": "core", "use": "other"})

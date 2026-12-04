@@ -102,6 +102,9 @@ trend-agent/.venv/bin/python scripts/form4_agent.py \
 # Insider buys and departures are written to the news store, so the re-check rule below sees them.
 (cd scripts && ../trend-agent/.venv/bin/python early_signals.py --days 30)
 trend-agent/.venv/bin/python scripts/management_radar.py
+# Company websites (leadership / pipeline / partnership pages of the deep-review queue): changes often come before SEC
+# filings. Reported for review; not yet a re-check trigger. No model calls.
+python3 -I scripts/page_watch.py || note_fail "Page watch failed; keeping the last snapshots"
 trend-agent/.venv/bin/python scripts/event_revalidation_agent.py \
   --config trend-agent/event-watchlist.json \
   --database trend-agent/state/daily-news.db \
