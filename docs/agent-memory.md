@@ -75,3 +75,4 @@
 - 2026-12-05 Claude：官网页面监控第一条真实变化：ODTX 管线页删掉 IRAK4 Scaffolding Inhibitor，TSLP/IL-33 改名 OD-004；11-04 的 10-Q 已不提 IRAK4，所以是网站补上文件已有的信息，不算新事件。门槛回测里"非医疗的 AI 公司"（NVDA、MTTR 等，AI 用途为 other）单独分组、不作对照，基准是 XBI，先看中位数。
 - 2026-12-05 Claude（按 Codex T18 审查修复）：净现金法扣除有息负债（rnpv_valuation.debt_m，取 SEC 债务科目最大值，不累加）；现金消耗未知时不算底线（不再当作 0）；非药物公司的净现金区间也适用"现金不足 6 个月不下单"；回测里 AI 检查没拿到答案记为 incomplete（不记成非 AI）；卡脖子：含 license 字样的专利句不改判为自有，唯一供应按分句判断。page_watch 在 -I 下显式加入 scripts/ 目录以做文件核对；delisted_prices 用系统证书。
 - 2026-12-05 用户：耗额度的工作先分给 Codex。Claude：模型摘录可改由 Codex 执行（Codex T20，scripts/claude_cli.py，EXTRACT_BACKEND=claude|codex|auto）；每日脚本默认 auto（先用 Claude，额度用完自动换 Codex）；门槛历史回测剩余部分用 codex。规则不变：模型只摘录引文，代码逐字核对并按规则判分。换模型后头几天留意每日变化里的门槛翻转。
+- 2026-12-05 Claude：Serenity 门槛历史回测完成（outputs/gate-backtest.md）：research-ready 29、watch 16（3 个时点合计）；两组都大幅跑输 XBI；research-ready 中位数比 watch 高 24/31/15 个百分点（1/2/3 年），90% 区间都跨 0。门槛只作研究排序，不作为买入信号；买入仍以价格区间为准。
