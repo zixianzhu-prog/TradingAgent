@@ -201,7 +201,11 @@ def test_sole_property_is_not_a_sole_source():
 def test_own_ip_is_control_not_dependency():
     q = "we had approximately 68 copyright registrations covering our proprietary software code, and we rely upon unpatented trade secrets and confidential know-how"
     assert ccr.barrier_role({"kind": "patent", "quote": q, "role": "company_depends"}) == "company_controls"
-    assert ccr.barrier_role({"kind": "patent", "quote": "we owned or held exclusive license rights to approximately 40 patents and patent applications", "role": "unclear"}) == "company_controls"
+    assert ccr.barrier_role({"kind": "patent", "quote": "we owned approximately 40 patents and patent applications", "role": "unclear"}) == "company_controls"
+    # owned and licensed mixed (Codex T18): the model's direction stands
+    assert ccr.barrier_role({"kind": "patent", "quote": "we owned or held exclusive license rights to approximately 40 patents and patent applications", "role": "unclear"}) == "unclear"
+    assert ccr.barrier_role({"kind": "patent", "quote": "We rely on patents licensed exclusively by a university to the company.", "role": "company_depends"}) == "company_depends"
+    assert ccr.barrier_is_specific({"kind": "sole_source", "quote": "We are the sole supplier of the device; the data are our sole property."})
     # licensed-in IP stays a dependency; own IP alone is only partial
     assert ccr.barrier_role({"kind": "patent", "quote": "we rely on patents licensed from Columbia University", "role": "company_depends"}) == "company_depends"
     assert ccr.chokepoint_status([{"kind": "patent", "quote": q, "role": "company_depends"}])[0] == "partial"

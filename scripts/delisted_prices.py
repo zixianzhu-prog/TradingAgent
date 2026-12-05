@@ -18,9 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'state/gate-backtest/delisted-prices.json'
 
 
+def _context():
+    # The system CA bundle, as beneficiary_mapper.http_json uses (the venv's Python has no default CA path).
+    import ssl
+    ca = Path('/etc/ssl/cert.pem')
+    return ssl.create_default_context(cafile=str(ca) if ca.exists() else None)
+
+
 def fetch(url, agent):
     time.sleep(0.12)
-    with urlopen(Request(url, headers={'User-Agent': agent}), timeout=30) as response:
+    with urlopen(Request(url, headers={'User-Agent': agent}), timeout=30, context=_context()) as response:
         return response.read().decode('utf-8', errors='replace')
 
 

@@ -112,9 +112,18 @@ def load_filings(tickers):
     agent = os.environ.get('SEC_USER_AGENT', '').strip()
     if not agent:
         return {}, '未设置 SEC_USER_AGENT，跳过文件核对'
-    import beneficiary_mapper as mapper
-    import claude_serenity_memo as csm
-    import prepare_claude_review as pcr
+    import sys
+    # Run with python3 -I (it parses downloaded pages): -I drops the script's folder from the path, so add our own
+    # scripts/ folder explicitly; the current directory and PYTHONPATH stay excluded.
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import beneficiary_mapper as mapper
+        import claude_serenity_memo as csm
+        import prepare_claude_review as pcr
+    except ImportError as exc:
+        return {}, f'文件核对模块无法导入（{exc}），跳过'
     try:
         mapping = mapper.http_json('https://www.sec.gov/files/company_tickers.json', agent)
         ciks = {str(row['ticker']).upper(): str(row['cik_str']) for row in mapping.values()}

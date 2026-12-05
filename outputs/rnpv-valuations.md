@@ -1,6 +1,6 @@
 # rNPV 下单区间（无收入的药物开发公司）
 
-生成时间：2026-12-05T22:55:35+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
+生成时间：2026-12-05T23:06:41+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
 峰值销售是未核实的分析师先验（熊 150 / 基准 500 / 牛 1500 百万美元），除非标注了来源；“现价隐含峰值销售”是反推结果，用来判断市场假设是否合理。
 
 | 代码 | 阶段 | 获批概率 | 距上市(年) | 现价 | 下单上限 | 安全底线 | 状态 | 现价隐含峰值销售 | 备注 |
@@ -40,7 +40,7 @@
 | RXRX | 2 | 15% | 6.4 | $3.20 | $1.20 | $0.00 | above | $23,938M | discovery platform: one-asset rNPV understates it, so the order range is net cash $1.20 a share; today the market pays $1,249M for the pipeline and platform (2.6 years of burn) |
 | TECX | 2 | 15% | 6.4 | $21.91 | $5.54 | $3.79 | above | $3,781M |  |
 | YARW | 2 | 15% | 6.4 | $17.49 | $0.89 | $0.00 | above | $3,036M |  |
-| IBIO | 1 | 8% | 9.4 | $0.88 | $1.09 | $0.02 | in-range | $2,339M | discovery platform: one-asset rNPV understates it, so the order range is net cash $1.09 a share; today the market pays $-15M for the pipeline and platform (-0.4 years of burn) |
+| IBIO | 1 | 8% | 9.4 | $0.88 | $1.08 | $0.01 | in-range | $2,339M | discovery platform: one-asset rNPV understates it, so the order range is net cash $1.08 a share; today the market pays $-14M for the pipeline and platform (-0.4 years of burn) |
 | JANX | 1 | 8% | 9.4 | $11.28 | $18.05 | $15.68 | below-floor | $-4,468M |  |
 | NVCT | 1 | 8% | 9.4 | $21.28 | $0.82 | $0.45 | above | $19,482M |  |
 | STRO | 1 | 8% | 9.4 | $12.50 | $0.00 | $0.00 | above | $11,773M | existing revenue $102M a year is not in the model；today's price implies 24.5% of 240,000 patients at $200,000 a year |

@@ -107,3 +107,11 @@ def test_report_handles_net_cash_rows():
     rows = rv.net_cash_rows([{"ticker": "FRNM", "company": "F", "price": 10.0, "marketCapM": 1000, "sharesM": 100.0, "cashM": 180.0, "burnPerYearM": 78.0}])
     text = rv.report({"generatedAt": "t", "source": "s", "companies": rows, "skipped": []})
     assert "| FRNM | — |" in text
+
+
+def test_net_cash_subtracts_debt_and_keeps_unknown_burn():
+    o = rv.net_cash_range({"price": 5.0, "marketCapM": 50, "sharesM": 10.0, "cashM": 100.0, "debtM": 80.0, "burnPerYearM": None})
+    assert o["upper"] == 2.0 and o["floor"] is None and o["debtM"] == 80.0
+    rows = rv.net_cash_rows([{"ticker": "X", "company": "X", "price": 5.0, "marketCapM": 50, "sharesM": 10.0, "cashM": 100.0,
+                              "debtM": None, "burnPerYearM": 400.0}])
+    assert rows[0]["rangeUsable"] is False and any("no debt line" in n for n in rows[0]["notes"])

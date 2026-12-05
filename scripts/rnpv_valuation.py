@@ -126,18 +126,44 @@ def implied_share_text(row: dict) -> str | None:
     return f"today's price implies {share:.1%} of {patients_text(patients)} patients at ${price:,.0f} {unit}"
 
 
+DEBT_TAGS = ("LongTermDebt", "LongTermDebtNoncurrent", "ConvertibleNotesPayable", "ConvertibleLongTermNotesPayable",
+             "LongTermNotesPayable", "NotesPayable", "LongTermLoansPayable", "SeniorNotes", "LongTermDebtAndCapitalLeaseObligations")
+
+
+def debt_m(ticker: str, as_of: str | None = None) -> float | None:
+    """Interest-bearing debt ($M) from the cached SEC company facts (Codex T18: net cash must subtract debt).
+    The largest of the debt tags at the latest balance-sheet date, not their sum (a convertible note is often inside
+    LongTermDebt too). None when the company reports no debt tag at all; a tag older than 200 days before as_of is stale."""
+    import small_cap_stage as scs
+    facts = scs.companyfacts(ticker, "0", False)
+    if not facts:
+        return None
+    gaap = facts.get("facts", {}).get("us-gaap", {})
+    rows = [(x["end"], x["val"]) for tag in DEBT_TAGS for x in gaap.get(tag, {}).get("units", {}).get("USD", []) if not x.get("start")]
+    if not rows:
+        return None
+    end = max(e for e, _ in rows)
+    if as_of and (datetime.fromisoformat(as_of) - datetime.fromisoformat(end)).days > 200:
+        return 0.0
+    return round(max(v for e, v in rows if e == end) / 1e6, 1)
+
+
 def net_cash_range(company: dict, burn_years: float = 2.0) -> dict:
     """Order range for a discovery platform: the pipeline and the platform counted at zero. upper = net cash per share
     (buying there pays nothing for them); floor = cash left after burn_years of today's burn. Every input is from the
     filings; nothing about peak sales or milestones is assumed. Debt is not deducted (cashM is cash and securities)."""
-    cash, shares, price = company["cashM"], company["sharesM"], company["price"]
-    burn = company.get("burnPerYearM") or 0.0
-    upper = round(cash / shares, 2)
-    floor = round(max(0.0, cash - burn_years * burn) / shares, 2)
-    status = ("below-floor" if price <= floor else "in-range" if price <= upper
+    shares, price = company["sharesM"], company["price"]
+    debt = company.get("debtM") or 0.0
+    cash = company["cashM"] - debt                     # net of interest-bearing debt
+    burn = company.get("burnPerYearM")
+    upper = round(max(0.0, cash) / shares, 2)
+    # Unknown burn is not zero burn: without it the floor is not computed (it would equal the upper bound).
+    floor = round(max(0.0, cash - burn_years * burn) / shares, 2) if burn is not None else None
+    status = ("below-floor" if floor is not None and price <= floor else "in-range" if price <= upper
               else "at-top" if upper and price / upper - 1 < 0.01 else "above")
     ev = company["marketCapM"] - cash
     return {"price": round(price, 2), "upper": upper, "floor": floor, "status": status, "method": "net cash",
+            "debtM": debt, "debtKnown": company.get("debtM") is not None,
             "gapToUpper": round(price / upper - 1, 3) if upper else None,
             "pipelineValueM": round(ev, 0), "pipelineBurnYears": round(ev / burn, 1) if burn else None,
             "sharesM": shares, "burnPerYearM": burn}
@@ -255,7 +281,9 @@ def sec_inputs(tickers: dict[str, str], fetch: bool = True, price_fn=None, ciks:
         cash, rev = scs.runway(facts), scs.revenue_profile(facts)
         lead = lead_trial(name) or {}
         out.append({"ticker": t, "company": name, "price": m["price"], "marketCapM": round(shares * m["price"] / 1e6),
-                    "sharesM": shares / 1e6, "cashM": cash.get("cashM"), "burnPerYearM": (cash.get("burnPerMonthM") or 0) * 12,
+                    "sharesM": shares / 1e6, "cashM": cash.get("cashM"),
+                    "burnPerYearM": cash["burnPerMonthM"] * 12 if cash.get("burnPerMonthM") is not None else None,
+                    "debtM": debt_m(t, cash.get("cashAsOf")),
                     "revenueM": max(rev.get("fiscalYearM") or 0, (rev.get("quarterM") or 0) * 4), "phase": lead.get("phase"),
                     "lead": lead, "platform": True, "inputsFrom": "SEC XBRL company facts"})
     return out
@@ -270,11 +298,16 @@ def net_cash_rows(companies: list[dict]) -> list[dict]:
         if any(not c.get(k) for k in ("price", "sharesM", "cashM", "marketCapM")):
             continue
         o = {**net_cash_range(c), "subject": "the business"}
+        months = c["cashM"] / (c["burnPerYearM"] / 12) if c.get("burnPerYearM") else None
+        usable = not (months is not None and months < 6)   # same runway rule as build() (Codex T18)
         rows.append({**{k: c.get(k) for k in ("ticker", "company", "price", "marketCapM", "sharesM", "cashM", "burnPerYearM")},
-                     "phase": None, "leadTrial": {}, "platform": True, "rangeUsable": True, "orderRange": o,
+                     "phase": None, "leadTrial": {}, "platform": True, "rangeUsable": usable, "orderRange": o,
                      "inputsVerified": False, "peakSource": "none: net cash only", "netCashOnly": True,
                      "notes": [f"no recurring sales to model; the order range is net cash ${o['upper']:.2f} a share and the business "
-                               f"counts at zero; today the market pays ${o['pipelineValueM']:,.0f}M for it; milestones and royalties are not valued"]})
+                               f"counts at zero; today the market pays ${o['pipelineValueM']:,.0f}M for it; milestones and royalties are not valued"]
+                     + ([f"debt ${o['debtM']:,.0f}M subtracted"] if o["debtM"] else [] if o["debtKnown"] else ["no debt line in the SEC facts; counted as no debt"])
+                     + ([f"cash lasts about {months:.0f} months: range not used for orders until it raises money"] if not usable else [])
+                     + (["cash burn unknown: no floor"] if c.get("burnPerYearM") is None else [])})
     return rows
 
 
@@ -307,7 +340,7 @@ def build(companies: list[dict], overrides: dict) -> dict:
         row["rangeUsable"] = True
         if row["platform"]:
             row["rnpvOrderRange"] = row["orderRange"]
-            row["orderRange"] = net_cash_range(c)
+            row["orderRange"] = net_cash_range({**c, "debtM": c.get("debtM", debt_m(c["ticker"]))})
             o_nc = row["orderRange"]
             notes.append(f"discovery platform: one-asset rNPV understates it, so the order range is net cash ${o_nc['upper']:.2f} a share; "
                          f"today the market pays ${o_nc['pipelineValueM']:,.0f}M for the pipeline and platform"
@@ -342,6 +375,10 @@ def build(companies: list[dict], overrides: dict) -> dict:
             "companies": rows, "skipped": skipped}
 
 
+def _floor(o: dict) -> str:
+    return "—" if o.get("floor") is None else f"${o['floor']:.2f}"
+
+
 def report(payload: dict) -> str:
     lines = ["# rNPV 下单区间（无收入的药物开发公司）", "",
              f"生成时间：{payload['generatedAt']}。成功率与阶段时长：{payload['source']}。",
@@ -351,11 +388,11 @@ def report(payload: dict) -> str:
     for r in payload["companies"]:
         o = r["orderRange"]
         if r.get("netCashOnly"):   # no clinical asset and no sales model: net cash only
-            lines.append(f"| {r['ticker']} | — | — | — | ${o['price']:.2f} | ${o['upper']:.2f} | ${o['floor']:.2f} | {o['status']} | — | "
+            lines.append(f"| {r['ticker']} | — | — | — | ${o['price']:.2f} | ${o['upper']:.2f} | {_floor(o)} | {o['status']} | — | "
                          f"净现金法：没有可建模的经常性收入，业务按零计算；里程碑和分成不计价 |")
             continue
         lines.append(f"| {r['ticker']} | {r['phase']} | {r['approvalOdds']:.0%} | {r['yearsToLaunch']} | ${o['price']:.2f} | "
-                     f"${o['upper']:.2f} | ${o['floor']:.2f} | {o['status']} | ${r['impliedPeakSalesM']:,.0f}M | {'；'.join(r['notes'])} |")
+                     f"${o['upper']:.2f} | {_floor(o)} | {o['status']} | ${r['impliedPeakSalesM']:,.0f}M | {'；'.join(r['notes'])} |")
     lines += ["", "单一管线的药物开发公司用 rNPV 区间下单；平台型公司用净现金区间（管线和平台按零计算：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金），rNPV 只作参考。"]
     if payload["skipped"]:
         lines += ["", "未估值：" + "；".join(f"{s['ticker']}（{s['reason']}）" for s in payload["skipped"])]

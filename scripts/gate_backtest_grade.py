@@ -41,15 +41,21 @@ NO_VALUATION = {"examined": True, "summary": "历史回测：没有当时的估�
 def ai_check(c: dict, model: str) -> dict:
     filings = [(f["form"], f["filed"], f["url"]) for f in c.get("filings", [])]
     order = [f for f in filings if f[0] == "10-K"] + [f for f in filings if f[0] == "10-Q"]
+    fetched = False
     for form, filed, url in order:
         text = pcr.filing_text(url, allow_fetch=True) or ""
+        fetched = fetched or bool(text)
         picked = cf.ai_sentences(text)
         if not picked:
             continue
         ans = cf.ask(c["ticker"], c["company"], picked, model) or {}
-        if ans and not pcr.locate(text, ans.get("quote") or ""):
+        if not ans.get("verdict"):
+            continue   # no usable answer: try the next filing; never recorded as "not AI" (Codex T18)
+        if not pcr.locate(text, ans.get("quote") or ""):
             ans = {**ans, "verdict": "unverified", "reason": "quote not found in the filing"}
         return {"filing": url, **ans}
+    if not fetched or any(cf.ai_sentences(pcr.filing_text(u, allow_fetch=False) or "") for _, _, u in order):
+        return {}   # filings unreadable, or AI text without a usable answer: retry on the next run
     return {"verdict": "none", "use": "none", "quote": None, "reason": "no AI sentence in the 10-K or 10-Q"}
 
 
@@ -76,6 +82,9 @@ def grade(c: dict, model: str) -> dict:
     known = (c.get("gates") or {}).get("ai")
     ai = known if known and known.get("verdict") else ai_check(c, model)   # an earlier run's AI check is reused
     out = {"ai": {k: ai.get(k) for k in ("verdict", "use", "quote", "reason", "filing")}}
+    if not ai.get("verdict"):
+        out["decision"] = "incomplete"   # the AI check did not finish; a rerun retries it
+        return out
     if not is_ai_medicine(ai):
         out["decision"] = "not-ai-medicine"
         return out

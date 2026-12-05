@@ -58,6 +58,11 @@ GATE_FOR_DIMENSION = {
 SCORE_NOISE = 3  # rank gaps smaller than this are within scoring noise
 
 
+
+def floor_text(o: dict) -> str:
+    """The safety floor, or a dash when it is unknown (net cash with unknown cash burn)."""
+    return "—" if o.get("floor") is None else f"${o['floor']:,.2f}"
+
 def load(path: Path, default=None):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -444,7 +449,7 @@ def order_block(o: dict | None) -> str:
             "below-floor": ("ok", "Below safety floor")}[o["status"]]
     return (f'<div class="order"><h4>Order range (from 5-year scenarios)</h4>'
             f'<p><span class="chip {chip[0]}">{esc(chip[1])}</span> Price now <strong>${o["price"]:,.2f}</strong> · '
-            f'consider at or below <strong>${o["upper"]:,.2f}</strong> · safety floor <strong>${o["floor"]:,.2f}</strong></p>'
+            f'consider at or below <strong>${o["upper"]:,.2f}</strong> · safety floor <strong>{floor_text(o)}</strong></p>'
             f'{implied_line(o)}'
             f'<p class="muted-note">At today\'s price the base case returns {o["baseReturn"]:+.1%} a year and the bear case {o["bearReturn"]:+.1%}. '
             'Upper: base case ≥12% a year and bear case no worse than −10%. Floor: bear case does not lose money. '
@@ -1087,7 +1092,7 @@ def rnpv_cell(r: dict | None, money) -> str:
     if not o["upper"]:
         return f"base case worth $0 a share: burn exceeds the risk-adjusted value<br>{implied}"
     state = {"in-range": "inside range", "below-floor": "below floor", "at-top": "at the top"}.get(o["status"], f"{o['gapToUpper']:+.0%} vs range")
-    return f'≤ ${o["upper"]:.2f} · floor ${o["floor"]:.2f}<br><span class="muted-note">{state}</span><br>{implied}'
+    return f'≤ ${o["upper"]:.2f} · floor {floor_text(o)}<br><span class="muted-note">{state}</span><br>{implied}'
 
 
 def small_caps_section(root: Path) -> str:

@@ -102,6 +102,17 @@ def ask(ticker: str, passages: list[dict], model: str, timeout: int = 600) -> di
         return None
 
 
+def _sole_source_clause(quote: str) -> bool:
+    # "non-exclusive" or "not the sole" describe the opposite of a chokepoint
+    return bool(re.search(r"(?<![-\w])(?<!not )(?<!non-)\b(?:only|sole|exclusive|single[- ]source)\b", quote, re.I)
+                and not re.search(r"\bnon-exclusive\b|\bnot (?:the )?(?:only|sole|exclusive)\b", quote, re.I)
+                # an exclusive license is a deal term (the licensor cannot license others), not control of a scarce input
+                and not re.search(r"\bexclusive\b[^.]{0,40}\blicen[cs]e|\blicen[cs]e[^.]{0,40}\bexclusive\b", quote, re.I)
+                # "our sole and exclusive property" is ownership of an asset, not being the only supplier others need
+                and not re.search(r"\b(?:sole|exclusive)\b(?:\s+and\s+exclusive)?\s+(?:property|owner(?:ship)?|discretion|"
+                                  r"responsibility|right|title|benefit|remedy|cost|expense|risk)\b", quote, re.I))
+
+
 def barrier_is_specific(barrier: dict) -> bool:
     """Require kind-specific language; a random number or "unique" is not a moat."""
     quote = barrier.get("quote", "")
@@ -118,14 +129,9 @@ def barrier_is_specific(barrier: dict) -> bool:
                 r"\b(?:provider|supplier|company|manufacturer|player|vendor|seller|laborator(?:y|ies)|share)\b")
         return bool(re.search(share, quote, re.I) or re.search(rank, quote, re.I))
     if kind == "sole_source":
-        # "non-exclusive" or "not the sole" describe the opposite of a chokepoint
-        return bool(re.search(r"(?<![-\w])(?<!not )(?<!non-)\b(?:only|sole|exclusive|single[- ]source)\b", quote, re.I)
-                    and not re.search(r"\bnon-exclusive\b|\bnot (?:the )?(?:only|sole|exclusive)\b", quote, re.I)
-                    # an exclusive license is a deal term (the licensor cannot license others), not control of a scarce input
-                    and not re.search(r"\bexclusive\b[^.]{0,40}\blicen[cs]e|\blicen[cs]e[^.]{0,40}\bexclusive\b", quote, re.I)
-                    # "our sole and exclusive property" is ownership of an asset, not being the only supplier others need
-                    and not re.search(r"\b(?:sole|exclusive)\b(?:\s+and\s+exclusive)?\s+(?:property|owner(?:ship)?|discretion|"
-                                      r"responsibility|right|title|benefit|remedy|cost|expense|risk)\b", quote, re.I))
+        # Judged clause by clause (Codex T18): "We are the sole supplier of the device; the data are our sole property"
+        # is a supply claim, even though the second clause is about ownership.
+        return any(_sole_source_clause(c) for c in re.split(r"[;.]\s+|;", quote))
     if kind == "only_cleared":
         return bool(re.search(r"\b(?:only|sole|first and only)\b", quote, re.I) and
                     re.search(r"\b(?:FDA|cleared|approved|authorized)\b", quote, re.I))
@@ -149,7 +155,7 @@ def barrier_role(barrier: dict) -> str:
     own_ip = (r"\bwe\s+(?:rely|depend)\s+(?:up)?on\s+(?:a\s+combination\s+of\s+)?(?:our\s+)?(?:unpatented\s+)?"
               r"(?:patents?|trade\s+secrets?|copyrights?|know-how|intellectual\s+property|confidentiality)|"
               r"\bwe\s+(?:own|owned|hold|held|have\s+been\s+issued)\b[^.]{0,60}\bpatents?\b")
-    if barrier.get("kind") == "patent" and re.search(own_ip, quote, re.I) and not re.search(r"\blicen[cs]e[sd]?\s+(?:to\s+us|from)\b", quote, re.I):
+    if barrier.get("kind") == "patent" and re.search(own_ip, quote, re.I) and not re.search(r"\blicen[cs]", quote, re.I):   # licensed IP: keep the model's direction (Codex T18)
         return "company_controls"
     dependency = (r"\bwe\s+(?:rely|depend)\b|\bour\s+(?:only|sole|single[- ]source|exclusive)\s+supplier\b|"
                   r"\b(?:only|sole|single[- ]source|exclusive)\s+supplier\s+(?:to|for)\s+us\b|"

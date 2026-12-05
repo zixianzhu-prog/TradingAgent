@@ -18,3 +18,11 @@ def test_only_core_medical_ai_counts():
     assert gbg.is_ai_medicine({"verdict": "feature", "use": "medical_decision"})
     assert not gbg.is_ai_medicine({"verdict": "marketing", "use": "medical_decision"})
     assert not gbg.is_ai_medicine({"verdict": "core", "use": "other"})
+
+
+def test_failed_ai_check_is_incomplete_not_non_ai(monkeypatch):
+    monkeypatch.setattr(gbg.pcr, "filing_text", lambda url, allow_fetch=True: "Our machine learning platform designs drugs for patients with cancer today.")
+    monkeypatch.setattr(gbg.cf, "ask", lambda *a, **k: None)
+    c = {"ticker": "X", "company": "X", "filings": [{"form": "10-K", "filed": "2021-03-01", "url": "u1"}, {"form": "10-Q", "filed": "2021-05-01", "url": "u2"}]}
+    assert gbg.ai_check(c, "sonnet") == {}
+    assert gbg.grade(c, "sonnet")["decision"] == "incomplete"
