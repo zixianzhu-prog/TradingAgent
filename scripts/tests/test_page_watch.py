@@ -30,6 +30,43 @@ def test_first_run_and_failure_preserves_snapshot(tmp_path):
     assert first[0]['status'] == 'baseline' and not first[0]['added']
     files = list(tmp_path.iterdir())
     before = files[0].read_text()
-    failed = pw.run(watch, tmp_path, lambda _: '<script>empty</script>')
+    failed = pw.run(watch, tmp_path, lambda _: '<script>empty</script>', sleep=lambda _: None)
     assert failed[0]['status'] == 'error' and files[0].read_text() == before
     assert pw.run(watch, tmp_path, lambda _: '<p>Jane Doe, CEO.</p>')[0]['status'] == 'unchanged'
+
+
+
+def test_retry_and_fallback(tmp_path):
+    calls, waits = [], []
+    def fetch(url):
+        calls.append(url)
+        if url == 'primary':
+            raise ValueError('blocked')
+        return '<p>Example content</p>'
+    watch = {'companies': [{'ticker': 'T', 'pages': [{'type': 'pipeline', 'url': 'primary', 'fallback': 'backup'}]}]}
+    result = pw.run(watch, tmp_path, fetch, sleep=waits.append)
+    assert calls == ['primary'] * 3 + ['backup']
+    assert waits == [1, 2] and result[0]['fetchedUrl'] == 'backup'
+
+
+def test_three_consecutive_failure_days(tmp_path):
+    from datetime import date
+    watch = {'companies': [{'ticker': 'T', 'pages': [{'type': 'pipeline', 'url': 'primary'}]}]}
+    def fail(_):
+        raise ValueError('blocked')
+    for day in (1, 2, 3):
+        result = pw.run(watch, tmp_path, fail, sleep=lambda _: None, today=date(2026, 12, day))[0]
+        assert result['consecutiveFailureDays'] == day
+    assert result['needsReplacement']
+    assert pw.run(watch, tmp_path, lambda _: '<p>Working page</p>', today=date(2026, 12, 3))[0]['status'] == 'baseline'
+
+
+def test_filing_check_latest_and_unknown():
+    filings = [('10-K', '2026-01-01', 'annual', 'IRAK4 mentioned'),
+               ('10-Q', '2026-11-04', 'quarterly', 'Other programs')]
+    check = pw.check_change('IRAK4 Scaffolding Inhibitor', 'removed', 'pipeline', filings)
+    assert check['status'] == '文件已反映' and check['url'] == 'quarterly'
+    filings[1] = ('10-Q', '2026-11-04', 'quarterly', 'IRAK4 remains')
+    assert pw.check_change('IRAK4 Scaffolding Inhibitor', 'removed', 'pipeline', filings)['status'] == '新信息，建议复核'
+    assert pw.check_change('Jane Doe', 'removed', 'leadership', [], '未设置 SEC_USER_AGENT')['status'] == '待核实'
+    assert pw.check_change('Unknown program', 'removed', 'pipeline', filings)['status'] == '待核实'

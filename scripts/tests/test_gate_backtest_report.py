@@ -27,3 +27,31 @@ def test_non_medical_ai_is_kept_apart():
     snap = {"as_of": "2021-06-30", "companies": [{"ticker": "NVDA", "gates": {"decision": "not-ai-medicine", "ai": {"use": "other"}}}]}
     out = r.evaluate([snap], {"XBI": XBI, "NVDA": {"2021-06-30": 1.0, "2022-06-30": 3.0}}, "2026-12-02")["1"]
     assert out["non-medical-ai"]["n"] == 1 and out["not-ai-medicine"]["n"] == 0
+
+
+def test_delisted_outcome_requires_baseline_and_precedes_horizon():
+    snap = {"as_of": "2021-06-30", "companies": [
+        {"ticker": "A", "gates": {"decision": "watch"}},
+        {"ticker": "B", "gates": {"decision": "watch"}},
+        {"ticker": "C", "gates": {"decision": "watch"}}]}
+    prices = {"XBI": XBI, "A": {"2021-06-30": 10}, "B": {"2021-06-30": 10}}
+    outcomes = {"A": {"kind": "acquired", "date": "2022-01-01", "price": 15},
+                "B": {"kind": "unknown", "date": "2022-01-01", "price": None},
+                "C": {"kind": "bankrupt", "date": "2022-01-01", "price": 0}}
+    result = r.evaluate([snap], prices, "2026-12-02", outcomes)["1"]["watch"]
+    a = next(row for row in result["rows"] if row["ticker"] == "A")
+    assert a["filingEstimate"] and a["excess"] == 0.7
+    assert "C@2021" in result["noPrice"]
+    assert "B@2021" in result["noPrice"]
+
+
+def test_robustness_date_and_ai_groups_and_bootstrap():
+    snapshots = [{"as_of": day, "companies": [{"ticker": ticker, "gates": {"decision": "watch", "ai": {"verdict": label}}}]}
+                 for day, ticker, label in [("2021-06-30", "A", "core"), ("2022-06-30", "B", "feature")]]
+    prices = {"XBI": XBI, "A": {"2021-06-30": 10, "2022-06-30": 12}, "B": {"2022-06-30": 10, "2023-06-30": 11}}
+    result = r.robustness(snapshots, prices, "2026-12-02")
+    assert result["byDate"]["2021-06-30"]["1"]["watch"]["n"] == 1
+    assert result["byAi"]["core"]["1"]["watch"]["n"] == 1
+    assert result["byAi"]["feature"]["1"]["watch"]["n"] == 1
+    assert r.bootstrap_difference(list(range(10)), list(range(10))) == r.bootstrap_difference(list(range(10)), list(range(10)))
+    assert r.bootstrap_difference(list(range(9)), list(range(10)))["interval90"] is None
