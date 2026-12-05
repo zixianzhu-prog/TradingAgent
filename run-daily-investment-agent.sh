@@ -7,6 +7,9 @@ case "$AGENT_MODE" in
   collect|deep) ;;
   *) echo "Unknown AGENT_MODE=$AGENT_MODE (use collect or deep)" >&2; exit 2 ;;
 esac
+# Model extraction (quoted facts only; code grades): Claude first, Codex when Claude's quota runs out (scripts/claude_cli.py).
+EXTRACT_BACKEND=${EXTRACT_BACKEND:-auto}
+export EXTRACT_BACKEND
 echo "Agent mode: $AGENT_MODE (collect=no model calls except the daily Serenity re-review of changed packets; deep=all model validation)"
 FREE_KB=$(df -Pk "$PROJECT_DIR" | awk 'NR==2 {print $4}')
 MIN_FREE_KB=1048576
