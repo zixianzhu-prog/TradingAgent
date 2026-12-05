@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-12-04
+生成日期：2026-12-05
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -142,7 +142,7 @@
 
 ### NVDA · 60/100
 - [The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)（媒体报道，无对应公司发布）
-- 同一事件的报道：2 篇；[AP News](https://news.google.com/rss/articles/CBMirwFBVV95cUxOMXV5YnFkUE10NXl3SjktNHV6dmVoeVBkd3puRjl3V3F1TVM3NVhFNWxHSnY5ckJHNkdfeFA2MEN0R1Y3UVduaUZuZWdDOXRKTll4UkhJLWhlMnRpTE9DWC0wVXFVb1UySmdXYjh4WW1Vd1oteWtScGREOHhUSHBjTEUzUnQ4ajlGQjZnalNtYmxkeU5DSkpVVTNHOUx5QjRLaXFEcFhhZ2NLZm5Ca2d3?oc=5)
+- 同一事件的报道：4 篇；[AP News](https://news.google.com/rss/articles/CBMirwFBVV95cUxOMXV5YnFkUE10NXl3SjktNHV6dmVoeVBkd3puRjl3V3F1TVM3NVhFNWxHSnY5ckJHNkdfeFA2MEN0R1Y3UVduaUZuZWdDOXRKTll4UkhJLWhlMnRpTE9DWC0wVXFVb1UySmdXYjh4WW1Vd1oteWtScGREOHhUSHBjTEUzUnQ4ajlGQjZnalNtYmxkeU5DSkpVVTNHOUx5QjRLaXFEcFhhZ2NLZm5Ca2d3?oc=5)；[CBS News](https://news.google.com/rss/articles/CBMihwFBVV95cUxOQU94UUJFM09SVlp0NjNZdVllYXh5cVhQcVlSX3lqX3B5bjBxdktEdjdhSzRkWVpDQjdQZWFfVWV0eGs0T1lVOEZ2M0FHWnV6eXNvdENaRm0xZlpWNGEyUnJuQVR2NWJ5VWFtTjBZbjR3cUgyY3JKT3FFOGo1ckJoeGZ3aERva1U?oc=5)；[The New York Times](https://news.google.com/rss/articles/CBMilAFBVV95cUxPd3VPQ2o0UEZUOUJNeWlFVXQ0VzVFSjR5bnFpYXdQZHY3eDBLejhEd01YM3NQUndHa3cycVo5TV9JV1doZ3U0cUJPLXJkZEg2QUtGajNvMExieVd4ZXQyWkppS2J2Z0hUeHdVZlZwaUpiLXE3X05aaWNYck9BZUpzbXoyQkx2SWVNY3VQWklOS0EtT1M5?oc=5)
 - 事件类型：leadership, reputational
 - 信息可用：2026-12-02T15:49:09.405468+00:00；最早进入研究：2026-12-03
 - 日期校验：verified-ordering

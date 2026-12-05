@@ -21,3 +21,9 @@ def test_evaluate_counts_missing_prices_per_group():
     assert out["research-ready"]["n"] == 1 and out["research-ready"]["noPrice"] == ["B@2021"]
     assert out["not-ai-medicine"]["n"] == 1 and out["research-ready"]["status"] == "样本不足"
     assert "| 1 年 | research-ready | 1 |" in r.render({"generatedAt": "t", "dates": ["2021-06-30"], "method": "m", "horizons": {"1": out}})
+
+
+def test_non_medical_ai_is_kept_apart():
+    snap = {"as_of": "2021-06-30", "companies": [{"ticker": "NVDA", "gates": {"decision": "not-ai-medicine", "ai": {"use": "other"}}}]}
+    out = r.evaluate([snap], {"XBI": XBI, "NVDA": {"2021-06-30": 1.0, "2022-06-30": 3.0}}, "2026-12-02")["1"]
+    assert out["non-medical-ai"]["n"] == 1 and out["not-ai-medicine"]["n"] == 0

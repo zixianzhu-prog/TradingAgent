@@ -6,7 +6,7 @@
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 65 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 66 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | ALEC | 1 | 5 | 6 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -100,13 +100,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：391 papers since 2023-12-01 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
+- [OpenAlex author affiliation](https://doi.org/10.26434/chemrxiv.15013306/v1) · researcher_company_affiliation：Soumyajit Mandal is affiliated with Central University of Rajasthan on UniPPI-OWL: A Client-Side Multi-Modal Resource for Confidence-Weighted Biophysical Auditing of AlphaFold 3, Boltz-1, and Experimental Complexes
 - [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Aryan Rana is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
 - [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Pankaj Kumar is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Yang Wang is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Chengjie Guo is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Wen Chen is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
 - [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Hongxia Wu is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
-- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.1950497) · researcher_company_affiliation：Linlin Cao is affiliated with Central Hospital of Zibo on From traditional to precise: advances in clinical application and laboratory medicine of sepsis biomarkers (2025–2026)
 
 ## RXRX · Recursion Pharmaceuticals
 

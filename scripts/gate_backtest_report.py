@@ -20,7 +20,7 @@ import gate_backtest as gb
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "state/gate-backtest-results.json"
 REPORT = ROOT / "outputs/gate-backtest.md"
-GROUPS = ("research-ready", "watch", "reject", "not-ai-medicine")
+GROUPS = ("research-ready", "watch", "reject", "not-ai-medicine", "non-medical-ai")
 HORIZONS = (1, 2, 3)
 MIN_SAMPLE = 30
 
@@ -66,6 +66,10 @@ def evaluate(snapshots: list[dict], prices: dict, today: str) -> dict:
         for snap in snapshots:
             for c in snap["companies"]:
                 g = (c.get("gates") or {}).get("decision")
+                # AI companies outside health care (NVIDIA, Matterport, TuSimple ...) entered through the AI phrases; they
+                # are no control for AI-medicine and are kept apart. The benchmark is XBI.
+                if g == "not-ai-medicine" and ((c.get("gates") or {}).get("ai") or {}).get("use") == "other":
+                    g = "non-medical-ai"
                 if g not in groups:
                     continue
                 kind, x = excess(prices.get(c["ticker"], {}), xbi, snap["as_of"], years, today)
@@ -89,7 +93,8 @@ def evaluate(snapshots: list[dict], prices: dict, today: str) -> dict:
 
 
 def render(payload: dict) -> str:
-    zh = {"research-ready": "research-ready", "watch": "watch", "reject": "reject", "not-ai-medicine": "非 AI 医疗（对照组）"}
+    zh = {"research-ready": "research-ready", "watch": "watch", "reject": "reject", "not-ai-medicine": "医疗公司但 AI 不是自家产品",
+          "non-medical-ai": "非医疗的 AI 公司（不作对照）"}
     pct = lambda x: "—" if x is None else f"{x:+.0%}"
     lines = ["# Serenity 门槛历史回测", "", f"生成：{payload['generatedAt']}。时点：{'、'.join(payload['dates'])}；只用当时已提交的 10-K/10-Q。",
              "", payload["method"], "",
@@ -103,7 +108,8 @@ def render(payload: dict) -> str:
     missing = sorted({x for groups in payload["horizons"].values() for s in groups.values() for x in s["noPrice"]})
     if missing:
         lines += ["", "缺行情（多为后来退市或被收购，雅虎不保留其历史价格；没有算进收益）：" + "、".join(missing)]
-    lines += ["", "说明：样本少于 30 的组只能看方向，不能下结论。治理门槛没有按历史判分；反方门槛没有当时的估值模型，估值一项按已检验处理。"]
+    lines += ["", "基准是 XBI（每个数都是相对 XBI 的超额）。平均数会被个别大涨股拉高，先看中位数；watch 组缺行情的公司多（多为后来退市），它的真实表现大概率比表中更差。",
+              "", "说明：样本少于 30 的组只能看方向，不能下结论。治理门槛没有按历史判分；反方门槛没有当时的估值模型，估值一项按已检验处理。"]
     return "\n".join(lines) + "\n"
 
 

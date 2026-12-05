@@ -14,11 +14,7 @@
 
 ## 今日结构化变化
 
-### RXRX · REC-4881 · material-review
-- [Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP)](https://clinicaltrials.gov/study/NCT05552755)
-- 变化：`{"lastUpdated": {"from": "2026-06-05", "to": "2026-12-04"}}`
-- 重新检查：clinical_validation, falsifiers, valuation
-
+没有检测到相对于上一份快照的结构化字段变化；首次运行只建立基线。
 
 ## 当前不利状态
 

@@ -72,3 +72,4 @@
 - 2026-12-02 Claude：卡脖子证据里，公司自己的专利、版权、商业秘密（"we rely on unpatented trade secrets"、"we owned 40 patents"）算公司自己的保护（最多 partial），不再被"we rely"规则误判为依赖别人；授权进来的仍算依赖。SDGR 因此从 unknown 回到 partial。T10 历史回测名单已生成（15/33/29 家，含后来退市公司）。
 - 2026-12-03 Claude：事件监控的别名只放公司名和产品名，不放行业术语。CERT 的别名原来含 "biosimulation" 和 "model-informed drug development"，FDA 更新 MIDD 项目页被当成"公司名称直接匹配"，打开复核、把 CERT 试探仓改成了等待；已改为 Certara、Simcyp。
 - 2026-12-03 用户问 changedetection.io 是否继续：Claude 建议不部署常驻服务，改由 Codex 做轻量版官网页面监控（scripts/page_watch.py，T14），已加入每日脚本（python3 -I），先只报告变化，观察几天噪音后再接入事件复核。Codex T11–T14 已合并。手动重建：SEC_USER_AGENT=… sh scripts/rebuild_pages.sh [--from tickets]。门槛历史回测里，AI 是"核心"或"功能"都算 AI 医疗（模型对同一公司的 core/feature 标签逐年来回变）。
+- 2026-12-05 Claude：官网页面监控第一条真实变化：ODTX 管线页删掉 IRAK4 Scaffolding Inhibitor，TSLP/IL-33 改名 OD-004；11-04 的 10-Q 已不提 IRAK4，所以是网站补上文件已有的信息，不算新事件。门槛回测里"非医疗的 AI 公司"（NVDA、MTTR 等，AI 用途为 other）单独分组、不作对照，基准是 XBI，先看中位数。

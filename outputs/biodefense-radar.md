@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-04。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-05。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 23 笔（≥500 万美元），合计 $851M，其中 8 家上市公司；近 60 天 WHO 疫情通报 13 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 23 笔（≥500 万美元），合计 $851M，其中 8 家上市公司；近 60 天 WHO 疫情通报 14 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -37,6 +37,7 @@
 
 | 日期 | 通报 | 有合同的应对方 |
 |---|---|---|
+| 2026-12-04 | [Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632) | REGN |
 | 2026-12-03 | [Arboviral diseases (chikungunya, dengue, Zika) - Global](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631) | — |
 | 2026-11-24 | [Influenza A(H5N1) - United States of America](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629) | ADVANCED TECHNOLOGY INTERNATIONAL, SAPPHIROS LLC, SNY (Sanofi) |
 | 2026-11-23 | [Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628) | — |
@@ -55,6 +56,7 @@
 
 | 日期 | 编号 | 警报 | 有合同的应对方 |
 |---|---|---|---|
+| 2026-12-04 | 534 | [Ongoing Measles Transmission in the United States: Guidance on Prevention, Case Identification, and Reporting](https://www.cdc.gov/han/php/notices/han00534.html) | — |
 | 2026-09-10 | 533 | [Nationwide Increase in Reported Human Rabies Exposures: Rabies Post-exposure Prophylaxis Administration](https://www.cdc.gov/han/php/notices/han00533.html) | — |
 | 2026-08-11 | 532 | [Risk of Severe Arboviral Disease in Patients Receiving B Cell-Depleting or Modulating Medications](https://www.cdc.gov/han/php/notices/han00532.html) | — |
 | 2026-07-14 | 531 | [Domestically Acquired Cyclosporiasis Cases in Multiple U.S. States, 2026](https://www.cdc.gov/han/php/notices/han00531.html) | — |

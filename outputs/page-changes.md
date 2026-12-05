@@ -59,7 +59,9 @@
 
 ## RDNT · leadership
 
-[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · unchanged · 建议复核：management_governance
+[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · error · 建议复核：management_governance
+
+抓取失败：The read operation timed out
 
 
 ## TEM · leadership
@@ -76,6 +78,14 @@
 
 ## ODTX · pipeline
 
-[https://odysseytx.com/pipeline/](https://odysseytx.com/pipeline/) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://odysseytx.com/pipeline/](https://odysseytx.com/pipeline/) · changed · 建议复核：counter_thesis, earnings_validation
 
+- 新增：TSLP/IL-33 (OD-004)
+- 删除：Our program is designed to address the shortcomings of other programs targeting IRAK4, including small molecule kinase inhibitors and degraders, by achieving the desired pharmacology to block cytokine production across disease-relevant cell types, both inside and outside of the immune system.
+- 删除：TSLP/IL-33
+- 删除：IRAK4 Scaffolding Inhibitor
+- 删除：Atopic dermatitis, hidradenitis suppurativa
+- 删除：We are developing an oral small molecule IRAK4 scaffolding inhibitor designed to block inflammatory signaling by the myddosome, a protein complex found in multiple cell types across tissues.
+- 删除：The myddosome serves as a key junction of inflammatory signaling where innate immune signals converge to initiate a broad downstream cytokine response.
+- 删除：We believe IRAK4 scaffolding inhibition has the potential to be developed for multiple inflammatory diseases, including atopic dermatitis and hidradenitis suppurativa.
 

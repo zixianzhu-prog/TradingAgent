@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 46 份；本次新增 11 份；已确认公开市场交易 59 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 2 份；已确认公开市场交易 59 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -70,17 +70,19 @@
 
 ## 最近申报（含非市场交易）
 
-- 2026-12-04 · CBLL · Woo Raymond · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml) **NEW**
-- 2026-12-04 · CBLL · Chao Xingjuan · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml) **NEW**
-- 2026-12-04 · CBLL · Blumberg Scott · M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml) **NEW**
-- 2026-12-03 · GEHC · Sandy Neal Joseph · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000007/xslF345X06/wk-form4_1796332730.xml) **NEW**
-- 2026-12-03 · GEHC · Estrampes Catherine · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000213138326000008/xslF345X06/wk-form4_1796332773.xml) **NEW**
-- 2026-12-03 · CAI · Spetzler David Baxley · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/2019410/000207195326000009/xslF345X06/wk-form4_1796337751.xml) **NEW**
-- 2026-12-03 · GEHC · Newcomb George A. · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000195215826000010/xslF345X06/wk-form4_1796332812.xml) **NEW**
-- 2026-12-03 · TEM · Doudna Jennifer A · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000173909026000014/xslF345X06/form4-12032026_041213.xml) **NEW**
-- 2026-12-03 · GH · Saia John G. · M 期权行权或转换, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000173784026000024/xslF345X06/wk-form4_1796342530.xml) **NEW**
-- 2026-12-03 · TEM · Epstein David R · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000144582626000022/xslF345X06/form4-12032026_041216.xml) **NEW**
-- 2026-12-03 · TEM · Bartolucci Ryan M · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000119312526487027/xslF345X06/ownership.xml) **NEW**
+- 2026-12-04 · RDNT · Levitt Lawrence L · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009321/xslF345X06/ownership.xml) **NEW**
+- 2026-12-04 · NVDA · COXE TENCH · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml) **NEW**
+- 2026-12-04 · CBLL · Woo Raymond · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
+- 2026-12-04 · CBLL · Chao Xingjuan · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml)
+- 2026-12-04 · CBLL · Blumberg Scott · M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml)
+- 2026-12-03 · GEHC · Sandy Neal Joseph · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000007/xslF345X06/wk-form4_1796332730.xml)
+- 2026-12-03 · GEHC · Estrampes Catherine · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000213138326000008/xslF345X06/wk-form4_1796332773.xml)
+- 2026-12-03 · CAI · Spetzler David Baxley · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/2019410/000207195326000009/xslF345X06/wk-form4_1796337751.xml)
+- 2026-12-03 · GEHC · Newcomb George A. · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000195215826000010/xslF345X06/wk-form4_1796332812.xml)
+- 2026-12-03 · TEM · Doudna Jennifer A · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000173909026000014/xslF345X06/form4-12032026_041213.xml)
+- 2026-12-03 · GH · Saia John G. · M 期权行权或转换, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000173784026000024/xslF345X06/wk-form4_1796342530.xml)
+- 2026-12-03 · TEM · Epstein David R · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000144582626000022/xslF345X06/form4-12032026_041216.xml)
+- 2026-12-03 · TEM · Bartolucci Ryan M · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000119312526487027/xslF345X06/ownership.xml)
 - 2026-12-02 · SDGR · Lorton Kenneth Patrick · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml)
 - 2026-12-02 · GH · Eltoukhy Helmy · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml)
 - 2026-12-01 · NTRA · Rubin Eric H · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000186720426000010/xslF345X06/form4-12012026_091217.xml)
@@ -88,8 +90,6 @@
 - 2026-12-01 · NTRA · Marcus Gail Boxer · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000170217626000006/xslF345X06/form4-12012026_091212.xml)
 - 2026-12-01 · RDNT · Katz David Jeffrey · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009213/xslF345X06/ownership.xml)
 - 2026-12-01 · NTRA · ROSENMAN HERM · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000123005726000006/xslF345X06/form4-12012026_091214.xml)
-- 2026-11-24 · SOPH · Van Well Daan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000366/xslF345X06/wk-form4_1795554087.xml)
-- 2026-11-23 · NVDA · Teter Timothy S. · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml)
 
 ## 解释规则
 
