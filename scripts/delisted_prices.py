@@ -4,10 +4,11 @@ Requires SEC_USER_AGENT. Only completed acquisitions with explicit cash consider
 in the completion filing are priced; filing dates are used as event-date proxies.
 """
 import json
+import html
 import os
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -51,27 +52,49 @@ def classify(filings, get_text):
         if f['form'] == '8-K' and re.search(r'\b1\.03\b', f['items']):
             return dict(kind='bankrupt', date=f['date'], price=0, source=f['url'],
                         note='8-K Item 1.03；破产后价格假设为 0，日期为申报日。')
+    delist = next ( (f for f in filings if re.match(r'^(25(?:-NSE)?|15-12[BG])(?:/A)?$', f['form'])), None)
+    completion = None
+    documents = []
     for f in filings:
-        if f['form'] != '8-K' or not re.search(r'\b2\.01\b', f['items']):
+        if delist:
+            days = (date.fromisoformat(delist['date']) - date.fromisoformat(f['date'])).days
+            if not 0 <= days <= 120:
+                continue
+        if not (f['form'] in ('DEFM14A', 'SC TO-T', 'SC 14D9', '425') or
+                (f['form'] == '8-K' and re.search(r'\b2\.01\b', f['items']))):
             continue
         try:
-            text = re.sub(r'<[^>]+>', ' ', get_text(f['url']))
-            text = re.sub(r'\s+', ' ', text.replace('&nbsp;', ' '))
+            text = html.unescape(re.sub(r'<[^>]+>', ' ', get_text(f['url'])))
+            text = re.sub(r'\s+', ' ', text).strip()
         except Exception:
             continue
-        # Require completion and per-share cash in the same short passage, to avoid
-        # treating an announced or terminated transaction as a completed sale.
-        for m in re.finditer(r'\$\s*([\d,]+(?:\.\d{1,2})?)\s+per\s+share\s+in\s+cash', text, re.I):
-            context = text[max(0, m.start()-500):m.end()+500]
-            if (re.search(r'\b(completed|consummated|closed|completion of)\b', context, re.I)
-                    and not re.search(r'\b(terminated|not completed|will be completed)\b', context, re.I)):
-                return dict(kind='acquired', date=f['date'], price=float(m.group(1).replace(',', '')),
-                            source=f['url'], note='现金对价；完成日期以完成交易的 8-K 申报日近似。')
-    for f in filings:
-        if re.match(r'^(25(?:-NSE)?|15-12[BG])(?:/A)?$', f['form']):
-            return dict(kind='delisted', date=f['date'], price=None, source=f['url'],
-                        note='摘牌或终止注册申报；最终价格未知，日期为申报日。')
+        documents.append((f, text))
+        if f['form'] == '8-K' and re.search(r'\b(completed|consummated|closed|completion of)\b', text, re.I) and not re.search(r'\b(will be completed|not completed|terminated)\b', text, re.I):
+            completion = f
+    if completion:
+        for f, text in sorted(documents, key=lambda x: x[0] is not completion):
+            for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', text):
+                m = re.search(r'\$\s*([\d,]+(?:\.\d{1,2})?)\s+(?:in cash\s+per\s+share|per\s+share\s+in cash)', sentence, re.I)
+                if not m or re.search(r'\b(exercise price|options|warrants)\b', sentence, re.I):
+                    continue
+                if re.search(r'\b(terminated|not completed|will be completed)\b', sentence, re.I):
+                    continue
+                mixed = bool(re.search(r'\b(stock|shares of|exchange ratio)\b', sentence, re.I))
+                return dict(kind='acquired', date=completion['date'],
+                            price=None if mixed else float(m.group(1).replace(',', '')),
+                            source=f['url'], note=('现金部分 + 股票部分（未折算）；' if mixed else '现金对价；') +
+                            '完成日期以 8-K 申报日近似。原文：' + sentence)
+    if delist:
+        return dict(kind='delisted', date=delist['date'], price=None, source=delist['url'],
+                    note='摘牌或终止注册申报；最终价格未知，日期为申报日。')
     return dict(kind='unknown', date='', price=None, source='', note='未找到可核实的结局；可能仍在交易或文件未能读取。')
+
+
+def validate_date(result, earliest):
+    if result['date'] and result['date'] < earliest:
+        return dict(kind='unknown', date='', price=None, source=result['source'],
+                    note='结局日期早于该公司最早回测时点，不能用于回测；原日期：' + result['date'])
+    return result
 
 
 def outcome(cik, agent, fetcher=fetch):
@@ -103,10 +126,15 @@ def main():
     snapshots = [gb.load_snapshot(d) for d in gb.DATES if gb.snapshot_path(d).exists()]
     tickers = [c['ticker'] for s in snapshots for c in s['companies']]
     prices = report.closes(tickers, min(s['as_of'] for s in snapshots)[:4] + '-01-01')
+    earliest = {}
+    for snap in snapshots:
+        for company in snap['companies']:
+            ticker = company['ticker']
+            earliest[ticker] = min(earliest.get(ticker, snap['as_of']), snap['as_of'])
     results = {}
     for ticker, cik in sorted(missing_companies(snapshots, prices).items()):
         try:
-            results[ticker] = outcome(cik, agent)
+            results[ticker] = validate_date(outcome(cik, agent), earliest[ticker])
         except Exception as exc:
             results[ticker] = dict(kind='unknown', date='', price=None, source='', note=f'SEC 查询失败：{type(exc).__name__}')
     OUTPUT.write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
