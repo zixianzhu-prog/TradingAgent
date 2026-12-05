@@ -34,7 +34,16 @@ def apply_calibrated_growth(scenario_inputs: dict, calibration: dict | None) -> 
             "revenue_history_m": calibration.get("revenue_history_m", [])}
 
 
-def analyze(row: dict, calibration: dict | None = None, growth: dict | None = None) -> dict:
+def apply_calibrated_dilution(scenario_inputs: dict, calibration: dict | None) -> dict | None:
+    if not calibration or any(calibration.get(name) is None for name in scenario_inputs["cases"]):
+        return None
+    for name, case in scenario_inputs["cases"].items():
+        case["annual_share_dilution"] = float(calibration[name])
+        case["annual_share_dilution_basis"] = calibration["basis"][name]
+    return {"basis": calibration["basis"]}
+
+
+def analyze(row: dict, calibration: dict | None = None, growth: dict | None = None, dilution: dict | None = None) -> dict:
     market_cap_m = row["price"] * row["shares"] / 1_000_000
     guide = row.get("full_year_revenue_guide_m")
     annualized_revenue = guide or row["quarterly_revenue_m"] * 4
@@ -85,6 +94,7 @@ def analyze(row: dict, calibration: dict | None = None, growth: dict | None = No
     if scenario_inputs:
         multiples_source = apply_calibrated_multiples(scenario_inputs, calibration)
         growth_source = apply_calibrated_growth(scenario_inputs, growth)
+        dilution_source = apply_calibrated_dilution(scenario_inputs, dilution)
         years = int(scenario_inputs["horizon_years"])
         if years <= 0:
             raise ValueError(f"{row['ticker']}: scenario horizon must be positive")
@@ -163,6 +173,7 @@ def analyze(row: dict, calibration: dict | None = None, growth: dict | None = No
             "inputs_verified": inputs_verified,
             "multiples_source": multiples_source,
             "growth_source": growth_source,
+            **({"dilution_source": dilution_source} if dilution is not None else {}),
             "exclusion_test_pass": exclusion_pass,
             "limitation": "Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.",
         }
@@ -195,11 +206,13 @@ def main() -> None:
     parser.add_argument("--markdown-output", required=True)
     parser.add_argument("--multiples", help="state/multiple-calibration.json from calibrate_multiples.py")
     parser.add_argument("--growth", help="state/growth-calibration.json from calibrate_growth.py")
+    parser.add_argument("--dilution", help="state/dilution-calibration.json")
     args = parser.parse_args()
     source = json.loads(Path(args.financials).read_text(encoding="utf-8"))
     calibrated = json.loads(Path(args.multiples).read_text(encoding="utf-8"))["companies"] if args.multiples else {}
     growth = json.loads(Path(args.growth).read_text(encoding="utf-8"))["companies"] if args.growth else {}
-    companies = [analyze(row, calibrated.get(row["ticker"]), growth.get(row["ticker"])) for row in source["companies"]]
+    dilution = json.loads(Path(args.dilution).read_text(encoding="utf-8"))["companies"] if args.dilution else {}
+    companies = [analyze(row, calibrated.get(row["ticker"]), growth.get(row["ticker"]), dilution.get(row["ticker"])) for row in source["companies"]]
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "asOf": source["as_of"],
@@ -247,6 +260,8 @@ def main() -> None:
             if model.get("growth_source"):
                 g = model["growth_source"]
                 lines[-3:-3] = [f"增速来源：起点 {g['start']:.1%}（{g['start_basis']}），{g['method']}；行业基本增速 {g['industry_fundamental_growth']:.1%}，行业 5 年收入 CAGR {g['industry_historical_cagr']:.1%}。", ""]
+            if model.get("dilution_source"):
+                lines[-3:-3] = ["稀释率依据：" + "; ".join(f"{k}: {v}" for k, v in model["dilution_source"]["basis"].items()), ""]
             for name in ("bear", "base", "bull"):
                 case = model["cases"][name]
                 margin = f"{case['terminal_margin']:.1%}" if case.get("terminal_margin") is not None else "n/a"
