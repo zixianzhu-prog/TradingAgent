@@ -35,7 +35,12 @@ def apply_calibrated_growth(scenario_inputs: dict, calibration: dict | None) -> 
 
 
 def apply_calibrated_dilution(scenario_inputs: dict, calibration: dict | None) -> dict | None:
+    """Sourced dilution (calibrate_dilution.py), only where the base comes from the company's own post-listing share
+    history. Young companies fall back to a peer median pulled down by buyback companies, which understates dilution
+    for a cash-burning issuer (GRAL burns ~$320M a year); they keep the analyst-set values until a burn-based rule exists."""
     if not calibration or any(calibration.get(name) is None for name in scenario_inputs["cases"]):
+        return None
+    if not str((calibration.get("basis") or {}).get("base", "")).startswith("company post-listing"):
         return None
     for name, case in scenario_inputs["cases"].items():
         case["annual_share_dilution"] = float(calibration[name])

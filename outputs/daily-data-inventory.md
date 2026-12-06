@@ -1,6 +1,6 @@
 # 每日运行数据台账
 
-生成时间：2026-12-05T22:58:09.587163+00:00
+生成时间：2026-12-06T02:36:09.854462+00:00
 
 > 原始运行可以重复保存，但冻结预测按股票和市场日期去重。重复运行不会伪造新的独立预测样本。
 
@@ -108,11 +108,11 @@
 
 ## 主要报告
 
-- ✅ `outputs/daily-investment-agent.md` · 2026-12-05T22:56:42.398801+00:00
+- ✅ `outputs/daily-investment-agent.md` · 2026-12-06T02:36:08.404790+00:00
 - ✅ `outputs/hidden-gems.md` · 2026-12-05T22:55:37.452676+00:00
 - ✅ `outputs/market-profile-audit.md` · 2026-12-05T22:55:37.362680+00:00
-- ✅ `outputs/ai-medicine-5-10-year-thesis.md` · 2026-12-05T22:56:42.434719+00:00
-- ✅ `outputs/serenity-gate-audit.md` · 2026-12-05T22:56:42.358277+00:00
+- ✅ `outputs/ai-medicine-5-10-year-thesis.md` · 2026-12-06T02:36:08.495479+00:00
+- ✅ `outputs/serenity-gate-audit.md` · 2026-12-06T02:36:08.290627+00:00
 - ✅ `outputs/event-revalidation-queue.md` · 2026-12-05T22:52:34.557768+00:00
 - ✅ `outputs/finrobot-event-analysis.md` · 2026-11-13T14:24:31.189055+00:00
 - ✅ `outputs/agent-benchmark-validation.md` · 2026-12-05T22:55:41.599469+00:00
@@ -124,7 +124,7 @@
 - ✅ `outputs/uspto-assignment-validation.md` · 2026-12-05T22:54:03.547680+00:00
 - ✅ `outputs/institutional-ownership.md` · 2026-12-05T22:55:22.577703+00:00
 - ✅ `outputs/management-radar.md` · 2026-12-05T22:49:32.007073+00:00
-- ✅ `dashboard/dist/data.json` · 2026-12-05T22:58:09.385198+00:00
+- ✅ `dashboard/dist/data.json` · 2026-12-06T02:36:09.553064+00:00
 
 ## 数据完整性规则
 

@@ -1,4 +1,4 @@
-from calibrate_dilution import share_series, share_growth, calibrate
+from calibrate_dilution import share_series, share_growth, calibrate, cleaned_history
 from exit_multiple_history import ttm_revenue, calculate
 from build_financial_scenarios import apply_calibrated_dilution
 
@@ -12,16 +12,16 @@ def test_growth_and_buyback_and_fallback():
     peer = facts([(2022,100),(2025,133.1)])
     buyback = facts([(2022,100),(2025,80)])
     rows = [{'ticker': 'TEM'}, {'ticker':'SDGR'}, {'ticker':'SOPH'}]
-    out = calibrate(rows, {'TEM':peer, 'SDGR':buyback, 'SOPH':{}})['companies']
+    out = calibrate(rows, {'TEM':peer, 'SDGR':buyback, 'SOPH':{}}, {t: [{'form':'10-K', 'date':'2020-01-01'}] for t in ('TEM','SDGR','SOPH')})['companies']
     assert out['SDGR']['base'] == 0 and 'floored' in out['SDGR']['basis']['base']
     assert out['SOPH']['base'] is not None and 'unavailable' in out['SOPH']['basis']['base']
 
 def test_apply():
     cases = {'cases': {n:{} for n in ('bear','base','bull')}}
-    cal = {'bear':.1,'base':.05,'bull':.02,'basis':{n:n for n in cases['cases']}}
+    cal = {'bear':.1,'base':.05,'bull':.02,'basis':{n:('company post-listing CAGR' if n=='base' else n) for n in cases['cases']}}
     assert apply_calibrated_dilution(cases, cal)
     assert cases['cases']['base']['annual_share_dilution'] == .05
-    assert cases['cases']['base']['annual_share_dilution_basis'] == 'base'
+    assert cases['cases']['base']['annual_share_dilution_basis'] == 'company post-listing CAGR'
 
 def test_historical_ps_point_in_time():
     f = facts([(2023,100)])
@@ -37,9 +37,43 @@ def test_cli_dilution(tmp_path):
     source = json.loads((root/'trend-agent/ai-medicine-financials.json').read_text())
     source['companies'] = [next(r for r in source['companies'] if r['ticker'] == 'TEM')]
     inp = tmp_path/'input.json'; inp.write_text(json.dumps(source))
-    cal = tmp_path/'cal.json'; cal.write_text(json.dumps({'companies': {'TEM': {'bear':.1,'base':.05,'bull':.02,'basis': {'bear':'b','base':'a','bull':'c'}}}}))
+    cal = tmp_path/'cal.json'; cal.write_text(json.dumps({'companies': {'TEM': {'bear':.1,'base':.05,'bull':.02,'basis': {'bear':'b','base':'company post-listing CAGR','bull':'c'}}}}))
     out = tmp_path/'out.json'
     subprocess.run([sys.executable, str(root/'scripts/build_financial_scenarios.py'), '--financials',str(inp), '--json-output',str(out), '--markdown-output',str(tmp_path/'out.md'), '--dilution',str(cal)], check=True, capture_output=True)
     model = json.loads(out.read_text())['companies'][0]['scenario_model']
     assert model['cases']['base']['annual_share_dilution'] == .05
-    assert model['cases']['base']['annual_share_dilution_basis'] == 'a'
+    assert model['cases']['base']['annual_share_dilution_basis'] == 'company post-listing CAGR'
+
+
+def test_ipo_and_acquisition_are_removed():
+    series = [('2020-06-30',100), ('2021-06-30',200), ('2022-06-30',220), ('2023-06-30',440), ('2024-06-30',484)]
+    filings = [{'form':'424B4','date':'2020-07-01'}, {'form':'8-K','date':'2023-04-01','items':'2.01'}]
+    adjusted, years, _ = cleaned_history(series, filings)
+    assert adjusted[0] == ('2022-06-30',220)
+    assert adjusted[1][1] == 220 and years == ['2023']
+    assert abs(share_growth(adjusted, 2) - (1.1**.5-1)) < .001
+
+def test_peer_winsorization_and_short_history_fallback():
+    rows = [{'ticker':'AAA'}, {'ticker':'BBB'}, {'ticker':'CCC'}]
+    data = {'AAA': facts([(2021,100),(2024,800)]), 'BBB':facts([(2021,100),(2024,133.1)]), 'CCC':facts([(2023,100),(2024,110)])}
+    filings = {'AAA':[{'form':'10-K','date':'2019-01-01'}], 'BBB':[{'form':'10-K','date':'2019-01-01'}], 'CCC':[{'form':'424B4','date':'2022-01-01'}]}
+    out = calibrate(rows, data, filings)['companies']
+    assert out['CCC']['base'] is not None and out['CCC']['base'] < .15
+    assert out['CCC']['peerQuartiles']['q3'] <= .15
+    assert 'less than 2 years' in out['CCC']['basis']['base']
+
+def test_acquisition_note():
+    rows = [{'ticker':'AAA'}, {'ticker':'BBB'}]
+    data = {'AAA':facts([(2020,100),(2021,110),(2022,220),(2023,242)]), 'BBB':facts([(2020,100),(2023,120)])}
+    filings = {'AAA':[{'form':'10-K','date':'2018-01-01'}, {'form':'S-4','date':'2022-01-01'}], 'BBB':[{'form':'10-K','date':'2018-01-01'}]}
+    out = calibrate(rows, data, filings)['companies']['AAA']
+    assert '剔除 2022 年换股收购' in out['basis']['base']
+    assert out['threeYear'] < .1
+
+
+def test_peer_based_dilution_is_not_applied():
+    from build_financial_scenarios import apply_calibrated_dilution
+    cases = {'cases': {'bear': {'annual_share_dilution': .08}, 'base': {'annual_share_dilution': .05}, 'bull': {'annual_share_dilution': .03}}}
+    cal = {'bear': .02, 'base': .01, 'bull': 0, 'basis': {'bear': 'x', 'base': 'same industry peers median; company history unavailable', 'bull': 'y'}}
+    assert apply_calibrated_dilution(cases, cal) is None
+    assert cases['cases']['base']['annual_share_dilution'] == .05

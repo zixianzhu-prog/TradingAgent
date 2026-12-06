@@ -28,9 +28,9 @@
 | 股票 | XBI | IHI | SPY |
 | --- | ---: | ---: | ---: |
 | SDGR | 0.52 | 0.28 | 0.40 |
-| SOPH | 0.28 | 0.15 | 0.23 |
 | TEM | 0.47 | 0.32 | 0.45 |
 | CAI | 0.39 | 0.30 | 0.35 |
+| SOPH | 0.28 | 0.15 | 0.23 |
 | CERT | 0.32 | 0.30 | 0.24 |
 | HNGE | 0.21 | 0.19 | 0.28 |
 
@@ -39,15 +39,15 @@
 | 股票 | ≥10% 跳空次数 | 最差跳空 | 建议金额/60日均成交额 |
 | --- | ---: | ---: | ---: |
 | SDGR | 2 | -5.4% | 0.0016% |
-| SOPH | 0 | -8.6% | 0.0101% |
 | TEM | 3 | -6.0% | 0.0002% |
 | CAI | 3 | -18.2% | 0.0004% |
+| SOPH | 0 | -8.6% | 0.0101% |
 | CERT | 2 | -22.6% | 0.0036% |
 | HNGE | 1 | -3.7% | 0.0005% |
 
 ## 共同事件暴露
 
-- FDA diagnostic guidance：SOPH, TEM, CAI
-- CMS/reimbursement policy：SOPH, TEM, CAI, HNGE
-- payer coverage：SOPH, TEM, CAI
-- clinical validation：SOPH, TEM, CAI
+- FDA diagnostic guidance：TEM, CAI, SOPH
+- CMS/reimbursement policy：TEM, CAI, SOPH, HNGE
+- payer coverage：TEM, CAI, SOPH
+- clinical validation：TEM, CAI, SOPH

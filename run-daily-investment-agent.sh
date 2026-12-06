@@ -225,10 +225,14 @@ ai-fund-lab/.venv/bin/python scripts/peer_multiples.py || note_fail "Own-peer mu
 PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/calibrate_multiples.py
 # Growth with a source: the company's own reported growth fading to Damodaran industry rates (SEC XBRL needs SEC_USER_AGENT).
 PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/calibrate_growth.py
+# Dilution with a source: each company's own post-listing share growth (IPO conversions and stock-funded mergers
+# removed); young companies keep the analyst-set values until a burn-based rule exists (Codex T21/T22).
+PYTHONPATH=scripts trend-agent/.venv/bin/python scripts/calibrate_dilution.py || note_fail "Dilution calibration failed; keeping the last result"
 trend-agent/.venv/bin/python scripts/build_financial_scenarios.py \
   --financials trend-agent/ai-medicine-financials.json \
   --multiples state/multiple-calibration.json \
   --growth state/growth-calibration.json \
+  --dilution state/dilution-calibration.json \
   --json-output state/ai-medicine-financial-scenarios.json \
   --markdown-output outputs/ai-medicine-financial-scenarios.md
 trend-agent/.venv/bin/python scripts/build_ai_medicine_report.py \
