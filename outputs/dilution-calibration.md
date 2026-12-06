@@ -1,27 +1,27 @@
 # 稀释率校准
 
-同业按 Damodaran 行业，行业无可用同业时用 AI 医疗同行；负增长按零计。缓存数据，需核验。
+上市满一年后取股数，剔除符合条件的收购跳增；同行缩尾至 0–15%。基准价值方向仅反映稀释变化，其他假设不变。
 
-| 股票 | 3年 | 5年 | 悲观 | 基准 | 乐观 | 基准依据 |
-|---|---:|---:|---:|---:|---:|---|
-| TEM | 40.3% | 缺失 | 40.3% | 40.3% | 0.5% | company 3-year CAGR |
-| SDGR | 1.1% | 4.1% | 21.2% | 1.1% | 1.1% | company 3-year CAGR |
-| RXRX | 36.6% | 83.0% | 36.6% | 36.6% | 0.0% | company 3-year CAGR |
-| ABCL | 缺失 | 缺失 | 6.5% | 4.7% | 0.0% | AI-medicine peers median; company 3-year history unavailable |
-| CERT | -1.5% | -0.9% | 21.2% | 0.0% | 0.0% | company 3-year CAGR; negative share growth (buybacks or other causes) floored to 0 |
-| NTRA | 6.5% | 8.9% | 6.5% | 6.5% | 0.0% | company 3-year CAGR |
-| SOPH | 2.2% | 缺失 | 20.7% | 2.2% | 0.5% | company 3-year CAGR |
-| GH | 4.7% | 5.9% | 6.0% | 4.7% | 0.0% | company 3-year CAGR |
-| GEHC | -0.2% | 缺失 | 6.0% | 0.0% | 0.0% | company 3-year CAGR; negative share growth (buybacks or other causes) floored to 0 |
-| RDNT | 5.1% | 8.1% | 6.8% | 5.1% | 0.0% | company 3-year CAGR |
-| ISRG | -0.5% | -0.6% | 6.0% | 0.0% | 0.0% | company 3-year CAGR; negative share growth (buybacks or other causes) floored to 0 |
-| IQV | -3.3% | -2.9% | 6.8% | 0.0% | 0.0% | company 3-year CAGR; negative share growth (buybacks or other causes) floored to 0 |
-| NVDA | 缺失 | 缺失 | 6.5% | 4.7% | 0.0% | AI-medicine peers median; company 3-year history unavailable |
-| HTFL | 缺失 | 缺失 | 11.7% | 1.6% | 0.8% | same industry peers median; company 3-year history unavailable |
-| CBLL | 缺失 | 缺失 | 5.8% | 4.7% | 0.0% | same industry peers median; company 3-year history unavailable |
-| CAI | 缺失 | 缺失 | 11.7% | 1.6% | 0.8% | same industry peers median; company 3-year history unavailable |
-| CARL | 缺失 | 缺失 | 5.8% | 4.7% | 0.0% | same industry peers median; company 3-year history unavailable |
-| GRAL | 5.8% | 缺失 | 5.8% | 5.8% | 0.0% | company 3-year CAGR |
-| HNGE | 缺失 | 缺失 | 11.7% | 1.6% | 0.8% | same industry peers median; company 3-year history unavailable |
-| OABI | 7.9% | 缺失 | 7.9% | 7.9% | 0.0% | company 3-year CAGR |
-| GENB | 缺失 | 缺失 | 6.5% | 4.7% | 0.0% | AI-medicine peers median; company 3-year history unavailable |
+| 股票 | 人工 悲观/基准/乐观 | 校准 悲观/基准/乐观 | 基准稀释变化及每股价值方向 | 基准依据 |
+|---|---|---|---|---|
+| TEM | 5.0% / 3.0% / 2.0% | 1.6% / 1.1% / 0.5% | -1.9%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| SDGR | 3.0% / 2.0% / 1.0% | 1.6% / 1.1% / 0.5% | -0.9%；每股价值上升 | company post-listing CAGR |
+| RXRX | 缺失 / 缺失 / 缺失 | 24.5% / 24.5% / 0.0% | 缺失 | company post-listing CAGR; 剔除 2024 年换股收购 |
+| ABCL | 缺失 / 缺失 / 缺失 | 5.8% / 2.2% / 0.0% | 缺失 | AI-medicine peers median; company history unavailable or less than 2 years after listing |
+| CERT | 1.0% / 1.0% / 0.0% | 1.9% / 0.0% / 0.0% | -1.0%；每股价值上升 | company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0 |
+| NTRA | 3.0% / 2.0% / 1.0% | 6.5% / 6.5% / 0.0% | +4.5%；每股价值下降 | company post-listing CAGR |
+| SOPH | 8.0% / 5.0% / 3.0% | 2.2% / 2.2% / 0.3% | -2.8%；每股价值上升 | company post-listing CAGR |
+| GH | 4.0% / 3.0% / 2.0% | 4.7% / 4.7% / 0.0% | +1.7%；每股价值下降 | company post-listing CAGR |
+| GEHC | 0.0% / 0.0% / 0.0% | 5.6% / 0.0% / 0.0% | +0.0%；每股价值不变 | company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0 |
+| RDNT | 2.0% / 1.0% / 0.5% | 6.0% / 5.1% / 0.0% | +4.1%；每股价值下降 | company post-listing CAGR |
+| ISRG | 0.0% / 0.0% / 0.0% | 5.6% / 0.0% / 0.0% | +0.0%；每股价值不变 | company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0 |
+| IQV | 缺失 / 缺失 / 缺失 | 6.1% / 0.0% / 0.0% | 缺失 | company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0; 剔除 2016 年换股收购 |
+| NVDA | 缺失 / 缺失 / 缺失 | 5.8% / 2.2% / 0.0% | 缺失 | AI-medicine peers median; company history unavailable or less than 2 years after listing |
+| HTFL | 4.0% / 3.0% / 2.0% | 1.6% / 1.1% / 0.5% | -1.9%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| CBLL | 8.0% / 5.0% / 3.0% | 5.1% / 2.3% / 0.0% | -2.7%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| CAI | 3.0% / 2.0% / 1.0% | 1.6% / 1.1% / 0.5% | -0.9%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| CARL | 8.0% / 5.0% / 3.0% | 5.1% / 2.3% / 0.0% | -2.7%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| GRAL | 6.0% / 4.0% / 2.0% | 5.1% / 2.3% / 0.0% | -1.7%；每股价值上升 | same industry peers median; company history unavailable or less than 2 years after listing |
+| HNGE | 1.0% / 1.0% / 0.0% | 1.6% / 1.1% / 0.5% | +0.1%；每股价值下降 | same industry peers median; company history unavailable or less than 2 years after listing |
+| OABI | 3.0% / 2.0% / 1.0% | 7.9% / 7.9% / 0.0% | +5.9%；每股价值下降 | company post-listing CAGR |
+| GENB | 缺失 / 缺失 / 缺失 | 5.8% / 2.2% / 0.0% | 缺失 | AI-medicine peers median; company history unavailable or less than 2 years after listing |
