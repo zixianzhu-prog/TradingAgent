@@ -1419,8 +1419,8 @@ def changes_block(root: Path) -> str:
         return ""
     near = c.get("nearLimit") or []
     near_li = (f'<li><span>Close to the order range (waiting, price under 20% above the limit):</span> ' + "; ".join(
-        f'<strong>{esc(r["ticker"])}</strong> +{r["gap"]:.0%} (${r["price"]:.2f} vs ${r["limit"]:.2f}'
-        + (f', was +{r["gapBefore"]:.0%}' if r.get("gapBefore") is not None else "") + ")"
+        f'<strong>{esc(r["ticker"])}</strong> +{r["gap"]:.1%} (${r["price"]:.2f} vs ${r["limit"]:.2f}'
+        + (f', was +{r["gapBefore"]:.1%}' if r.get("gapBefore") is not None else "") + ")"
         + (" research-ready" if r.get("researchReady") else "") for r in near) + "</li>") if near else ""
     if c.get("quiet"):
         quiet = f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'

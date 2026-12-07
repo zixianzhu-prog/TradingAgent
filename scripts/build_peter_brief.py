@@ -47,6 +47,33 @@ def rank_note(ranking: list[dict], tickets: dict) -> str:
     return f"{top} 排名第一，当前动作是{ACTION_ZH.get(tk.get('action'), '等待')}。"
 
 
+ITEM_ZH = {"2.02": "季报", "5.02": "高管变动", "1.01": "重大协议", "8.01": "其他事项"}
+
+
+def below_floor_text(tickets: dict) -> str:
+    """Which tickets sit below their safety floor, how the stock moved against XBI and peers, and the filing it started
+    from (order_tickets belowFloorContext). Written from today's data, so it never repeats an outdated explanation."""
+    parts = []
+    for t, tk in sorted(tickets.items()):
+        ctx = tk.get("belowFloorContext") or {}
+        m = (ctx.get("market") or {}).get("20") or {}
+        if not m:
+            continue
+        line = f"{t} 近 20 个交易日 {m['stockReturn']:+.0%}（XBI {m['xbiReturn']:+.0%}，同行中位数 {m['peerMedianReturn']:+.0%}，{m.get('assessment', '')}）"
+        reports = [f for f in ctx.get("filings", []) if "2.02" in (f.get("items") or "") or (f.get("title") or "").startswith("6-K")]
+        if reports:
+            first = min(reports, key=lambda f: f["date"])
+            line += f"，起点是 {first['date'][5:]} 的{'季报 6-K' if first['title'].startswith('6-K') else '季报 8-K'}"
+        g = ctx.get("guidance")
+        if g:
+            line += "，" + {"raised": "但季报上调了全年指引", "lowered": "季报下调了全年指引", "narrowed": "季报收窄了全年指引",
+                           "upper end": "季报预计达到指引上沿", "reaffirmed": "季报维持全年指引"}[g["direction"]]
+        parts.append(line)
+    if not parts:
+        return "今天没有公司跌破安全底线。"
+    return "；".join(parts) + "。这几家只给试探仓，要先读完季报、确认不是基本面变坏，再决定是否升为正常仓位。"
+
+
 def chart_rows(tickets: dict, companies: dict, limit: int = 14) -> list[dict]:
     order = {"buy": 0, "starter": 1, "wait": 2}
     picked = [t for t, x in tickets.items() if x.get("action") in ("buy", "starter")]
@@ -89,7 +116,7 @@ def changes_line(c: dict) -> str:
     if not c.get("since"):
         return "这是第一份快照，还没有可对比的上一次运行。"
     near = c.get("nearLimit") or []
-    near_txt = ("接近买入区间：" + "、".join(f"{r['ticker']} 高出限价 {r['gap']:.0%}" for r in near) + "。") if near else ""
+    near_txt = ("接近买入区间：" + "、".join(f"{r['ticker']} 高出限价 {r['gap']:.1%}" for r in near) + "。") if near else ""
     if c.get("quiet"):
         return f"与 {c['since']} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。" + near_txt
     gate_zh = {"supply_chain_map": "供应链", "chokepoint_evidence": "卡脖子证据", "customer_dependency": "客户", "pure_play": "AI 纯度",
@@ -129,6 +156,7 @@ def build() -> str:
         "REPLAY_SCORE": f"{len(hits)} / {len(replay)}" if replay else "—",
         "UNDER1B_COUNT": count,
         "UNDER1B": under,
+        "BELOW_FLOOR": below_floor_text(tickets),
         "CHANGES": changes_line(load("state/daily-changes.json", {})),
         "ROWS": json.dumps(chart_rows(tickets, companies), ensure_ascii=False).replace("</", "<\\/"),   # safe inside <script>
     }

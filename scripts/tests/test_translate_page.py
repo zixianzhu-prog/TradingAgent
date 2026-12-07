@@ -18,3 +18,9 @@ def test_style_blocks_and_mismatched_placeholders_are_left_alone():
     table = {"color": "颜色", "Top {n}": "前 {n} {n}"}
     html, _ = tp.translate("<style>.a{color:red}</style><p>Top 5</p>", table)
     assert "<style>.a{color:red}</style>" in html and "<p>Top 5</p>" in html
+
+
+def test_indexed_placeholders_reorder_numbers():
+    import translate_page as tp
+    assert tp.fill("价格 ${n:1} 比基准 ${n:3} 高 {n:2}%", ["19.35", "481", "3.33"]) == "价格 $19.35 比基准 $3.33 高 481%"
+    assert tp.fill("{n:1} {n:1}", ["1", "2"]) == ""

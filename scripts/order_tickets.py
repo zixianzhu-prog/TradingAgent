@@ -169,6 +169,63 @@ def recent_8k(ticker: str, today: date) -> tuple[list, str]:
         return [], "unavailable"
 
 
+GUIDANCE_WORD = re.compile(r"\b(?:guidance|outlook|now expects|full[- ]year (?:\d{4} )?(?:\w+ ){0,3}range)\b", re.I)
+GUIDANCE_DIRECTION = (   # first match wins: a cut outranks a raise in the same sentence
+    ("lowered", re.compile(r"\b(?:lower(?:s|ed|ing)?|reduc(?:es|ed|ing)|cut(?:s|ting)?|withdr[ae]w)\b", re.I)),
+    ("raised", re.compile(r"\b(?:rais(?:es|ed|ing)|increas(?:es|ed|ing)|boost(?:s|ed)?)\b", re.I)),
+    ("narrowed", re.compile(r"\bnarrow(?:s|ed|ing)?\b", re.I)),
+    ("upper end", re.compile(r"\bupper end\b", re.I)),
+    ("reaffirmed", re.compile(r"\b(?:reaffirm(?:s|ed|ing)?|reiterat(?:es|ed|ing)|maintain(?:s|ed|ing)?)\b", re.I)),
+)
+GUIDANCE_ZH = {"raised": "上调全年指引", "lowered": "下调全年指引", "narrowed": "收窄全年指引", "upper end": "预计达到指引上沿", "reaffirmed": "维持全年指引"}
+
+
+def guidance_from_text(text: str) -> dict | None:
+    """The earnings release's own guidance sentence and its direction, by wording only (no model). The quote is kept
+    verbatim so a reader can check it; a direction is only a pointer to what to read, not a verdict on the business.
+    The strongest direction anywhere in the release wins (a headline "Raises guidance" beats a body "reaffirms"); among
+    sentences with that direction a body sentence (with "expects" or a range) is quoted before the headline."""
+    text = re.sub(r"\s+", " ", text or "")
+    head = re.search(r"Exhibit 99\.\d+\s*", text[:400])
+    text = text[head.end():] if head else text
+    rank = {d: i for i, (d, _) in enumerate(GUIDANCE_DIRECTION)}
+    found = []
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z•“\"])|•", text):
+        if not GUIDANCE_WORD.search(sentence) or re.search(r"forward-looking|safe harbor", sentence, re.I):
+            continue
+        for direction, pattern in GUIDANCE_DIRECTION:
+            hit = pattern.search(sentence)
+            if hit:
+                body = bool(re.search(r"\bexpects?\b|\brange\b", sentence, re.I))
+                start = max(0, hit.start() - 160)
+                start = sentence.rfind(" ", 0, start) + 1 if start else 0
+                found.append((rank[direction], not body, {"direction": direction, "quote": sentence[start:start + 400].strip()}))
+                break
+    return min(found, key=lambda f: f[:2])[2] if found else None
+
+
+def earnings_guidance(filings: list[dict]) -> dict | None:
+    agent = os.environ.get("SEC_USER_AGENT")
+    reports = [f for f in filings if "2.02" in (f.get("items") or "") or (f.get("title") or "").startswith("6-K")]
+    if not agent or not reports:
+        return None
+    try:
+        import html as htmlmod
+        import beneficiary_mapper as mapper
+        for f in sorted(reports, key=lambda f: f["date"], reverse=True):
+            base = f["url"].rsplit("/", 1)[0]
+            names = [i["name"] for i in mapper.http_json(base + "/index.json", agent)["directory"]["item"]
+                     if re.search(r"ex[-_a-z]{0,3}99", i["name"], re.I) and i["name"].endswith((".htm", ".html"))]
+            for name in names:
+                raw = mapper.http_text(f"{base}/{name}", agent)
+                found = guidance_from_text(htmlmod.unescape(re.sub(r"<[^>]+>", " ", raw)))
+                if found:
+                    return {**found, "date": f["date"], "url": f"{base}/{name}"}
+    except Exception:
+        return None
+    return None
+
+
 def context_summary(context: dict) -> str:
     def pct(value):
         return "数据不足" if value is None else f"{value:+.1%}"
@@ -181,6 +238,9 @@ def context_summary(context: dict) -> str:
         parts.append(f"近{CONTEXT_DAYS}天没有公司公告或新闻")
     else:
         parts.append(f"近{CONTEXT_DAYS}天：8-K {len(filings)}条，新闻 {len(news)}条" + ("（部分来源不可用）" if "unavailable" in (context["filingsStatus"], context["newsStatus"]) else ""))
+    g = context.get("guidance")
+    if g:
+        parts.append(f"{g['date']} 季报{GUIDANCE_ZH[g['direction']]}（原文：{g['quote']}）")
     return "；".join(parts) + "。"
 
 
@@ -553,7 +613,8 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
             filings, filing_status = recent_8k(x["ticker"], today)
             news, news_status = recent_company_news(x.get("company") or "", x["ticker"], today)
             x["belowFloorContext"] = {"market": market_context(x["ticker"], peers, prices), "filings": filings,
-                                      "filingsStatus": filing_status, "news": news, "newsStatus": news_status}
+                                      "filingsStatus": filing_status, "news": news, "newsStatus": news_status,
+                                      "guidance": earnings_guidance(filings)}
     order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
     tickets.sort(key=lambda x: (order[x["action"]], x.get("rank") or 99))
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "portfolioUsd": portfolio,

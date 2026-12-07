@@ -32,4 +32,4 @@ def test_near_limit_lists_waiting_names_within_twenty_percent():
     rows = dc.near_limit(old, new)
     assert [r["ticker"] for r in rows] == ["RDNT", "CBLL"]
     assert rows[1]["gap"] == 0.15 and rows[1]["gapBefore"] == 0.2 and rows[1]["researchReady"]
-    assert "CBLL（research-ready） 高出限价 15%" in dc.near_text(rows)
+    assert "CBLL（research-ready） 高出限价 15.0%" in dc.near_text(rows)

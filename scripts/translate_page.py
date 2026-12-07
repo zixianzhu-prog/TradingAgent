@@ -28,7 +28,16 @@ def key_of(text: str) -> tuple[str, list[str]]:
     return NUMBER.sub("{n}", text), NUMBER.findall(text)
 
 
+INDEXED = re.compile(r"\{n:(\d+)\}")
+
+
 def fill(template: str, numbers: list[str]) -> str:
+    # {n:K} (1-based) lets a translation put the numbers in a different order than the English sentence.
+    if INDEXED.search(template):
+        wanted = [int(k) for k in INDEXED.findall(template)]
+        if sorted(wanted) != list(range(1, len(numbers) + 1)):
+            return ""
+        return INDEXED.sub(lambda m: numbers[int(m.group(1)) - 1], template)
     parts = template.split("{n}")
     if len(parts) - 1 != len(numbers):
         return ""

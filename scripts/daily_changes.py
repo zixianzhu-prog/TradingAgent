@@ -93,8 +93,8 @@ def previous(day: str) -> dict | None:
 
 def near_text(rows: list[dict]) -> str:
     def one(r):
-        was = f"，上次 +{r['gapBefore']:.0%}" if r.get("gapBefore") is not None else ""
-        return f"{r['ticker']}{'（research-ready）' if r['researchReady'] else ''} 高出限价 {r['gap']:.0%}（${r['price']:.2f} / ${r['limit']:.2f}{was}）"
+        was = f"，上次 +{r['gapBefore']:.1%}" if r.get("gapBefore") is not None else ""
+        return f"{r['ticker']}{'（research-ready）' if r['researchReady'] else ''} 高出限价 {r['gap']:.1%}（${r['price']:.2f} / ${r['limit']:.2f}{was}）"
     return "接近买入区间（等待中，现价高出限价不到 20%）：" + "；".join(one(r) for r in rows) if rows else ""
 
 

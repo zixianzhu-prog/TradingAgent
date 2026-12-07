@@ -1,6 +1,6 @@
 # Form D 医疗私募融资雷达
 
-生成：2026-12-07T18:07:24+00:00；近 90 天；XML 抓取失败 0 条。
+生成：2026-12-07T19:18:23+00:00；近 90 天；XML 抓取失败 0 条。官网搜索连不上，本次只按公司名和文件描述找 AI 线索。
 
 AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无代码不代表一定未上市。金额为美元，同一融资的修订可能重复出现。
 
@@ -322,7 +322,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | MiramBio, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2026 | 2800000 / 2800000 | 2026-11-24 / 5 | 未发现 AI 关键词 | [D 2026-12-01](https://www.sec.gov/Archives/edgar/data/2167433/000216743326000001/primary_doc.xml) |
 | AmorSui Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 2740932 / 2740932 | 2020-11-06 / 39 | 未发现 AI 关键词 | [D 2026-09-23](https://www.sec.gov/Archives/edgar/data/2148382/000214838226000001/primary_doc.xml) |
 | Axelyf, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2025 | 2700000 / 2631439 | 2026-10-07 / 8 | 未发现 AI 关键词 | [D 2026-10-13](https://www.sec.gov/Archives/edgar/data/2078406/000143774926032509/primary_doc.xml) |
-| North Elam Ambulatory Surgery Center, LLC | 未查到代码 | Other Health Care | NORTH CAROLINA / — | 2695000 / 1827935 | 2026-03-26 / 43 | 未发现 AI 关键词 | [D 2026-10-16](https://www.sec.gov/Archives/edgar/data/2130338/000213033826000004/primary_doc.xml) |
 | Kaliber Labs Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 2681696 / 2681696 | 2018-12-31 / 19 | 未发现 AI 关键词 | [D 2026-11-23](https://www.sec.gov/Archives/edgar/data/2120054/000212005426000002/primary_doc.xml) |
 | Compact Medical Inc. | 未查到代码 | Biotechnology | DELAWARE / 2021 | 2631755 / 100000 | 2026-11-10 / 1 | 未发现 AI 关键词 | [D 2026-11-20](https://www.sec.gov/Archives/edgar/data/1794240/000179424026000001/primary_doc.xml) |
 | Gallusa, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2025 | 2600000 / 185000 | 2026-11-19 / 2 | 未发现 AI 关键词 | [D 2026-12-02](https://www.sec.gov/Archives/edgar/data/2164078/000216407826000001/primary_doc.xml) |
@@ -497,6 +496,7 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | ARC Medical Inc. | 未查到代码 | Biotechnology | BRITISH COLUMBIA, CANADA / — | 167388 / 167388 | 2026-07-24 / 3 | 未发现 AI 关键词 | [D/A 2026-10-09](https://www.sec.gov/Archives/edgar/data/1505556/000091228226001354/primary_doc.xml) |
 | Frictionworx Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 150000 / 40000 | 2023-07-20 / 3 | 未发现 AI 关键词 | [D 2026-10-13](https://www.sec.gov/Archives/edgar/data/2159575/000215957526000001/primary_doc.xml) |
 | Lymphatix, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2025 | 150000 / 25000 | 2026-11-24 / 1 | 未发现 AI 关键词 | [D 2026-11-27](https://www.sec.gov/Archives/edgar/data/2167344/000216734426000001/primary_doc.xml) |
+| PulsePoint EP, LLC | 未查到代码 | Other Health Care | DELAWARE / 2026 | 150000 / 0 | — / 0 | 未发现 AI 关键词 | [D 2026-12-07](https://www.sec.gov/Archives/edgar/data/2152510/000215251026000004/primary_doc.xml) |
 | Upstream Metabolics, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 150000 / 50000 | 2026-09-21 / 1 | 未发现 AI 关键词 | [D 2026-09-29](https://www.sec.gov/Archives/edgar/data/2151718/000215171826000001/primary_doc.xml) |
 | PeopleOne Health, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 138168 / 138168 | 2026-11-17 / 1 | 未发现 AI 关键词 | [D 2026-12-04](https://www.sec.gov/Archives/edgar/data/1681977/000168197726000004/primary_doc.xml) |
 | Lexaria Bioscience Corp. | 已上市 LEXX | Biotechnology | NEVADA / — | 113492 / 113492 | 2026-09-09 / 3 | 未发现 AI 关键词 | [D 2026-09-21](https://www.sec.gov/Archives/edgar/data/1348362/000134836226000002/primary_doc.xml) |

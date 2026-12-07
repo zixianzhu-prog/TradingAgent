@@ -209,3 +209,14 @@ def test_below_floor_market_context_and_recent_sources(tmp_path, monkeypatch):
     assert status == 'ok' and filings[0]['items'] == '2.02, 9.01' and filings[0]['url'].endswith('/doc.htm')
     assert '近45天' in ot.context_summary({'market': market, 'filings': filings, 'news': news, 'filingsStatus': 'ok', 'newsStatus': 'ok'})
 
+
+def test_guidance_direction_from_release_wording():
+    import order_tickets as o
+    headline = ("EX-99.1 Exhibit 99.1 Acme Reports Third Quarter Results and Increases 2026 Revenue Guidance. "
+                "Acme now expects full year 2026 revenue in the range of $1.04 to $1.05 billion and reaffirms its volume guidance.")
+    g = o.guidance_from_text(headline)
+    assert g["direction"] == "raised" and "Exhibit" not in g["quote"]
+    assert o.guidance_from_text("We are narrowing our 2026 full year revenue growth range to 2% to 3%.")["direction"] == "narrowed"
+    assert o.guidance_from_text("Acme raises sales targets. Acme lowers its full-year outlook to $10 million.")["direction"] == "lowered"
+    assert o.guidance_from_text("This press release contains forward-looking statements regarding our guidance, which may increase.") is None
+    assert o.guidance_from_text("Revenue increased 27% over the prior year period.") is None
