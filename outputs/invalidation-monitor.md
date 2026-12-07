@@ -73,7 +73,7 @@
 
 ## HNGE：需人工
 
-- 安全底线｜未触发：价格 119.33（2026-12-07），安全底线 88.21；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 118.96（2026-12-07），安全底线 88.21；价格取自单子，需核对时效
 - 全年指引｜未触发：2026-11-02 raised: 2026 revenue guidance midpoint raised to $880 million, reflecting 50% year-over-year growth（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-q32026112xex991.htm)）
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码

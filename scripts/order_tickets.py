@@ -336,13 +336,32 @@ def growth_trends(tickers: list[str]) -> dict:
     return out
 
 
-def next_earnings(ticker: str, watch: dict, today: date) -> str | None:
+def next_earnings(ticker: str, watch: dict, today: date, fallback: dict | None = None) -> str | None:
     for company in watch.get("companies", []):
         if company["ticker"] == ticker:
             for e in company.get("events", []):
                 if e.get("type") == "earnings" and e.get("date") and e["date"] >= today.isoformat():
                     return e["date"]
-    return None
+    # Not in the hand-kept watchlist: the market-data calendar's estimate (earnings_calendar), if it is in the future.
+    day = (fallback or {}).get(ticker)
+    return day if day and day >= today.isoformat() else None
+
+
+def earnings_calendar(tickers: list[str]) -> dict:
+    """Next earnings date per ticker from the yfinance calendar (an estimate until the company confirms it)."""
+    out = {}
+    try:
+        import yfinance as yf
+    except ImportError:
+        return out
+    for t in dict.fromkeys(tickers):
+        try:
+            days = (yf.Ticker(t).calendar or {}).get("Earnings Date") or []
+            if days:
+                out[t] = min(days).isoformat()
+        except Exception:
+            continue
+    return out
 
 
 # Filings and news window for a below-floor ticket: covers the 20-trading-day return window (about 28 calendar days)
@@ -537,7 +556,7 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
         adjustments.append("micro-cap: maximum position halved to 5%")
     size = round(min(size, position_cap), 4) if action in ("buy", "starter") else 0.0
     # 3. Timing: split around the next earnings print; scale only on validation.
-    earnings = next_earnings(t, ctx["watch"], today)
+    earnings = next_earnings(t, ctx["watch"], today, ctx.get("earningsCalendar"))
     near = earnings and (date.fromisoformat(earnings) - today).days <= 60
     now_part = round(size / 2, 4) if near and size else size
     target = round(min(position_cap, (STANDARD if tier == "starter" else CAP)), 4)
@@ -604,6 +623,7 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
     if queue_extra:
         ctx["risk"].update(price_fn([r["ticker"] for r in queue_extra]))
         ctx["trends"].update(growth_trends([r["ticker"] for r in queue_extra]))
+    ctx["earningsCalendar"] = earnings_calendar([r["ticker"] for r in ranking + small_rows + queue_extra])
     tickets = [ticket(r, ctx, portfolio, today) for r in ranking + small_rows + queue_extra]
     below = [x for x in tickets if x["action"] == "starter" and any("is below the safety floor" in reason for reason in x["reasons"])]
     if below:

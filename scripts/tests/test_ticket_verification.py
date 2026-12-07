@@ -97,3 +97,11 @@ def test_compare_guards_dates_staleness_and_units():
     assert tv.compare({'value': 181311, 'date': recent}, {'value': 194917240}, .05)['status'] == '无法核对'
     assert tv.compare({'value': 100, 'date': recent}, {'value': 120, 'date': recent}, .05)['status'] == '不通过'
     tv.TODAY = None
+
+
+def test_revenue_equal_to_quarter_annualized_passes(monkeypatch):
+    import ticket_verification as tv
+    monkeypatch.setattr(tv, 'ttm_revenue', lambda facts: (425.8, '2026-09-30'))
+    monkeypatch.setattr(tv.scs, 'revenue_profile', lambda facts: {'quarterM': 94.9, 'quarterEnd': '2026-09-30', 'fiscalYearEnd': None})
+    r = tv.revenue_check({'facts': {}}, 379.6, 'model')
+    assert r['status'] == '通过' and '最近一季' in r['note']

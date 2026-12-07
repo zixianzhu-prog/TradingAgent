@@ -220,3 +220,12 @@ def test_guidance_direction_from_release_wording():
     assert o.guidance_from_text("Acme raises sales targets. Acme lowers its full-year outlook to $10 million.")["direction"] == "lowered"
     assert o.guidance_from_text("This press release contains forward-looking statements regarding our guidance, which may increase.") is None
     assert o.guidance_from_text("Revenue increased 27% over the prior year period.") is None
+
+
+def test_next_earnings_falls_back_to_calendar_estimate():
+    import order_tickets as o
+    from datetime import date
+    watch = {"companies": [{"ticker": "AAA", "events": [{"type": "earnings", "date": "2027-01-10"}]}]}
+    assert o.next_earnings("AAA", watch, date(2026, 12, 7), {"AAA": "2027-02-01"}) == "2027-01-10"
+    assert o.next_earnings("BBB", watch, date(2026, 12, 7), {"BBB": "2027-02-23"}) == "2027-02-23"
+    assert o.next_earnings("CCC", watch, date(2026, 12, 7), {"CCC": "2026-11-01"}) is None

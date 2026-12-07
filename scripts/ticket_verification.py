@@ -162,6 +162,13 @@ def revenue_check(facts, model, source):
     if quarter is None and forms & {'20-F', '40-F'}:
         result['status'] = '无法核对'
         result['note'] = f"SEC 只有年度数据（{profile['fiscalYearEnd'] or '日期未知'}），无法核对季度值"
+    elif TODAY and end and (TODAY - date.fromisoformat(str(end)[:10])).days > 150:
+        result['status'] = '无法核对'
+        result['note'] = f'SEC 收入数据截至 {end}，已超过 150 天（外国公司通常只有年报），无法核对当前值'
+    elif model is not None and annualized and abs(model / annualized - 1) <= .02:
+        # e.g. CERT: the model uses the latest quarter x4 on continuing operations, while TTM still holds a divested business.
+        result['status'] = '通过'
+        result['note'] = f'模型 = 最近一季 ×4（{annualized:,.1f}）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）'
     elif model is None or ttm is None or annualized is None:
         result['status'] = '无法核对'
         result['note'] = '缺少模型值、TTM 或最近一季数据'

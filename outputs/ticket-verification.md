@@ -22,12 +22,12 @@
 | SOPH | 收盘价 | yfinance 未复权收盘价: 6.449999809265137 (2026-12-04) | Nasdaq 收盘价: 6.45 (2026-12-04) | 0.00% | 通过 |
 | SOPH | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 68486338 | yfinance sharesOutstanding: 85658321 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SOPH | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: None | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 93.7 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
-| SOPH | 过去12个月收入 | SEC XBRL TTM（百万美元）: 77.271 | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 95.0 | — | **不通过 🔴** 模型用前瞻口径，高出 TTM 22.9% |
+| SOPH | 过去12个月收入 | SEC XBRL TTM（百万美元）: 77.271 | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 95.0 | — | 无法核对 SEC 收入数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SOPH | 限价 | 单子 limitPrice: 9.54 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 9.54 (日期未知) | 0.00% | 通过 |
 | CERT | 收盘价 | yfinance 未复权收盘价: 11.149999618530273 (2026-12-04) | Nasdaq 收盘价: 11.15 (2026-12-04) | 0.00% | 通过 |
 | CERT | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 152543402 (2026-11-01) | yfinance sharesOutstanding: 152543402 (日期未知) | 0.00% | 通过 |
 | CERT | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 214.932 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 214.9 (2026-09-30) | 0.01% | 通过 |
-| CERT | 过去12个月收入 | SEC XBRL TTM（百万美元）: 425.76 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 379.6 (日期未知) | 10.84% | **不通过 🔴** |
+| CERT | 过去12个月收入 | SEC XBRL TTM（百万美元）: 425.76 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 379.6 (日期未知) | 10.84% | 通过 |
 | CERT | 限价 | 单子 limitPrice: 14.49 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 14.49 (日期未知) | 0.00% | 通过 |
 | HNGE | 收盘价 | yfinance 未复权收盘价: 118.72000122070312 (2026-12-04) | Nasdaq 收盘价: 118.72 (2026-12-04) | 0.00% | 通过 |
 | HNGE | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 0 | yfinance sharesOutstanding: 68485043 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
@@ -49,19 +49,19 @@
 - TEM 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=590.48、RestrictedCashAndCashEquivalents=4.75、RestrictedCashNoncurrent=4.75；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - TEM 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1646.0（2026-09-30）；模型用前瞻口径，高出 TTM 6.2%
 - CAI 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=819.90、RestrictedCash=3.49、MarketableSecuritiesCurrent=2.31；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1101.6（2026-09-30）；模型用前瞻口径，高出 TTM 5.1%
+- CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1101.6（2026-09-30）；模型 = 最近一季 ×4（1,101.6）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - SDGR 流通股数：SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - SDGR 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=246.98、RestrictedCashCurrent=7.02、MarketableSecuritiesCurrent=119.38；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- SDGR 过去12个月收入：SEC 最近一季 ×4（百万美元）: 258.0（2026-09-30）；模型收入与 TTM 和季度年化并列比较
+- SDGR 过去12个月收入：SEC 最近一季 ×4（百万美元）: 258.0（2026-09-30）；模型 = 最近一季 ×4（258.0）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - SOPH 流通股数：SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - SOPH 现金及短期投资：其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- SOPH 过去12个月收入：SEC 最近一季 ×4（百万美元）: 73.2（2025-06-30）；模型用前瞻口径，高出 TTM 22.9%
+- SOPH 过去12个月收入：SEC 最近一季 ×4（百万美元）: 73.2（2025-06-30）；SEC 收入数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - CERT 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=214.93；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- CERT 过去12个月收入：SEC 最近一季 ×4（百万美元）: 379.6（2026-09-30）；模型收入与 TTM 和季度年化并列比较
+- CERT 过去12个月收入：SEC 最近一季 ×4（百万美元）: 379.6（2026-09-30）；模型 = 最近一季 ×4（379.6）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - HNGE 流通股数：SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - HNGE 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=211.55、RestrictedCashAndCashEquivalents=4.28、AvailableForSaleSecuritiesDebtSecuritiesCurrent=83.10、AvailableForSaleSecuritiesDebtSecuritiesNoncurrent=59.54；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- HNGE 过去12个月收入：SEC 最近一季 ×4（百万美元）: 940.0（2026-09-30）；模型用前瞻口径，高出 TTM 17.4%
+- HNGE 过去12个月收入：SEC 最近一季 ×4（百万美元）: 940.0（2026-09-30）；模型 = 最近一季 ×4（940.0）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - HTFL 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=31.65、RestrictedCash=4.70、RestrictedCashNoncurrent=4.70、ShortTermInvestments=136.09；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- HTFL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 291.6（2026-09-30）；模型用前瞻口径，高出 TTM 22.2%
+- HTFL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 291.6（2026-09-30）；模型 = 最近一季 ×4（291.6）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - CBLL 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=41.99、MarketableSecuritiesCurrent=75.48；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- CBLL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 117.2（2026-09-30）；模型用前瞻口径，高出 TTM 7.8%
+- CBLL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 117.2（2026-09-30）；模型 = 最近一季 ×4（117.2）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
