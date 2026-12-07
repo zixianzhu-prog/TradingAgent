@@ -37,3 +37,12 @@ def test_web_lookups_never_get_sec_contact_and_cache_skips_refetch():
     assert seen and all(a == radar.WEB_AGENT for a in seen)
     again = radar.build(date(2026, 12, 1), 'SEC contact', fetch, xml, home, {}, discover, cache=cache)
     assert len(fetched) == 1 and again['filings'][0]['possibleAI']
+
+
+def test_parse_related_people():
+    xml = '''<edgarSubmission><relatedPersonsList><relatedPersonInfo>
+    <relatedPersonName><firstName>Jane</firstName><middleName>Q.</middleName><lastName>Doe</lastName></relatedPersonName>
+    <relatedPersonRelationshipList><relationship>Executive Officer</relationship><relationship>Director</relationship></relatedPersonRelationshipList>
+    </relatedPersonInfo></relatedPersonsList></edgarSubmission>'''
+    row = radar.parse_xml(xml)
+    assert row['relatedPersons'] == [{'name': 'Jane Q. Doe', 'relationships': ['Executive Officer', 'Director']}]

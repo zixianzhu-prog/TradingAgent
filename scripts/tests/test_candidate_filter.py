@@ -74,3 +74,12 @@ def test_queue_keeps_slots_for_names_never_regraded():
     q = cf.deep_review_queue(passed, regraded)
     assert q[:15] == [f"T{i}" for i in range(15)] and q[15:] == ["NEW"]
     assert cf.deep_review_queue(passed) == [f"T{i}" for i in range(15)]   # old behaviour without the re-grade set
+
+
+def test_micro_tradability_requires_source_and_20_day_volume():
+    assert check(base(marketCapM=100, microCapEligible=True, adv20UsdM=0.5))["pass"]
+    unknown = check(base(marketCapM=100, microCapEligible=True, adv20UsdM=None))
+    assert unknown["pass"] and "unknown" in next(x for x in unknown["checks"] if x["check"] == "tradable")["detail"]
+    assert not check(base(marketCapM=100, microCapEligible=True, adv20UsdM=0.499))["pass"]
+    assert not check(base(marketCapM=100, microCapEligible=False))["pass"]
+    assert not check(base(marketCapM=49, microCapEligible=True, adv20UsdM=1))["pass"]

@@ -162,10 +162,12 @@ def source_funnel(candidates: list[dict], screened: list[dict]) -> dict:
                 if screened_row:
                     if not screened_row.get("marketCapM"):
                         reason = "missing market cap or price history"
-                    elif (screened_row.get("advUsdM") or 0) < 2:
+                    elif screened_row["marketCapM"] < 50:
+                        reason = "market cap below $50M"
+                    elif screened_row["marketCapM"] < 300 and screened_row.get("adv20UsdM") is not None and screened_row["adv20UsdM"] < 0.5:
+                        reason = "20-day average dollar volume below $500K"
+                    elif screened_row["marketCapM"] >= 300 and (screened_row.get("advUsdM") or 0) < 2:
                         reason = "average dollar volume below $2M"
-                    elif screened_row["marketCapM"] < 300:
-                        reason = "market cap below $300M"
                 elif not candidate.get("devices") and not is_health_sic(candidate.get("sics") or []):
                     reason = "listing is outside healthcare SIC codes"
                 result[source]["blocked"].append({"ticker": candidate["ticker"], "reason": reason})

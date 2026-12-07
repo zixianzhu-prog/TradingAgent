@@ -360,6 +360,11 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
     risk = ctx["risk"].get(t, {})
     o = refresh_range(row.get("orderRange") or {}, risk, (ctx.get("rangeDates") or {}).get(t))
     small = ctx["small"].get(t)
+    screen = (ctx.get("screen") or {}).get(t, {})
+    cap_m = (small or {}).get("marketCapM")
+    if cap_m is None:
+        cap_m = screen.get("marketCapM")
+    micro = bool(row.get("microCap") or screen.get("microCap") or (cap_m is not None and 50 <= cap_m < 300))
     reasons, adjustments = [], []
     decision = row.get("gateDecision")
     open_events = row.get("openEvents") or []
@@ -467,12 +472,15 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
         if liquidity_cap < size:
             size = liquidity_cap
             adjustments.append(f"daily trading ${risk['advUsd'] / 1e6:.1f}M: at most 2% of a day's volume")
-    size = round(min(size, CAP), 4) if action in ("buy", "starter") else 0.0
+    position_cap = CAP / 2 if micro else CAP
+    if micro:
+        adjustments.append("micro-cap: maximum position halved to 5%")
+    size = round(min(size, position_cap), 4) if action in ("buy", "starter") else 0.0
     # 3. Timing: split around the next earnings print; scale only on validation.
     earnings = next_earnings(t, ctx["watch"], today)
     near = earnings and (date.fromisoformat(earnings) - today).days <= 60
     now_part = round(size / 2, 4) if near and size else size
-    target = round(min(CAP, (STANDARD if tier == "starter" else CAP)), 4)
+    target = round(min(position_cap, (STANDARD if tier == "starter" else CAP)), 4)
     deal_cues = [f"{r['filed']} {('IND clearance' if r['kind'] == 'ind' else 'big-pharma deal')}" for r in ctx["deals"].get(t, [])]
     scale = (f"add after earnings, a customer or a deal confirms the thesis, up to {target:.0%}; never because the price rose"
              + (f". Next earnings {earnings}: buy half now" if near else ""))
@@ -484,7 +492,7 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
     trim = ctx["bull"].get(t)
     return {
         "ticker": t, "company": row.get("company"), "rank": row.get("rank"), "potential": row.get("potential"),
-        "action": action, "reasons": reasons, "serenityDecision": decision, "serenityTier": tier,
+        "action": action, "reasons": reasons, "serenityDecision": decision, "serenityTier": tier, "microCap": micro,
         "price": o.get("price") or risk.get("price"), "priceDate": o.get("priceDate") or risk.get("priceDate"), "limitPrice": o.get("upper") if action in ("buy", "starter", "wait") and o else None,
         "safetyFloor": o.get("floor"), "positionPct": size, "buyNowPct": now_part, "positionUsd": round(size * portfolio),
         "sizeAdjustments": adjustments, "scalePlan": scale, "scaleCues": deal_cues, "nextEarnings": earnings,
@@ -520,6 +528,7 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
     ctx = {"financials": financials, "rangeDates": {t: (c or {}).get("asOf") for t, c in read(ROOT / "state/market-validation.json", {}).get("companies", {}).items()},
            "risk": price_fn([r["ticker"] for r in ranking]) if ranking else {},
            "small": {r["ticker"]: r for r in read(SMALL_CAPS, {}).get("companies", [])},
+           "screen": {r["ticker"]: r for r in read(ROOT / "state/ai-medicine-universe-screen.json", {}).get("companies", [])},
            "events": events, "departures": departures, "deals": deals, "watch": read(WATCHLIST, {}),
            "trends": growth_trends([r["ticker"] for r in ranking]),
            "adversarial": read(ROOT / "state/serenity-adversarial.json", {}).get("companies", {}),

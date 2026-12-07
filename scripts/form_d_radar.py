@@ -80,7 +80,15 @@ def parse_xml(data):
     issuer = 'primaryIssuer/'
     offer = 'offeringData/'
     description = ' '.join((n.text or '').strip() for n in root.iter() if n.tag in ('descriptionOfBusiness', 'businessDescription', 'descriptionOfOtherIndustry') and n.text)
-    return {'company': get(issuer+'entityName'), 'state': get(issuer+'jurisdictionOfInc'),
+    persons = []
+    for person in root.findall('.//relatedPersonsList/relatedPersonInfo'):
+        name = person.find('relatedPersonName')
+        if name is None: continue
+        parts = [(name.findtext(tag) or '').strip() for tag in ('firstName', 'middleName', 'lastName')]
+        relationships = [(n.text or '').strip() for n in person.findall('.//relationship') if (n.text or '').strip()]
+        if parts[0] and parts[2]:
+            persons.append({'name': ' '.join(part for part in parts if part), 'relationships': relationships})
+    return {'relatedPersons': persons, 'company': get(issuer+'entityName'), 'state': get(issuer+'jurisdictionOfInc'),
             'year': get(issuer+'yearOfInc/value') or None, 'industry': get(offer+'industryGroup/industryGroupType'),
             'offering': num(offer+'offeringSalesAmounts/totalOfferingAmount'), 'sold': num(offer+'offeringSalesAmounts/totalAmountSold'),
             'firstSale': get(offer+'typeOfFiling/dateOfFirstSale/value') or None,
@@ -147,7 +155,7 @@ def build(today, agent, fetch_json=mapper.http_json, fetch_text=mapper.http_text
     rows, failures, pending = [], 0, []
     for hit in search(today-timedelta(days=90), today, agent, fetch_json):
         src = hit['_source']; cik = str(int((src.get('ciks') or ['0'])[0])); adsh = src.get('adsh') or hit['_id'].split(':')[0]
-        if adsh in cache:
+        if adsh in cache and (cache[adsh] is None or 'relatedPersons' in cache[adsh]):
             if cache[adsh]: rows.append(dict(cache[adsh], ticker=tickers.get(cik), status='listed' if cik in tickers else 'unlisted_or_unknown'))
             continue
         url = mapper.filing_url(cik, adsh+':primary_doc.xml')

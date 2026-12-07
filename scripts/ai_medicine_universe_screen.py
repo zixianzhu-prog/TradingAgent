@@ -13,7 +13,7 @@ Replaces "we picked 17 names" with a funnel anyone can rerun:
 3. Evidence: count distinct phrase pairs and add FDA AI-enabled device clearances
             matched to the company (manufacturer name or a known subsidiary).
             Keep companies with at least two pairs or one FDA AI device.
-4. Investable: market cap >= $300M and 60-day average dollar volume >= $2M.
+4. Investable: >= $300M uses 60-day $2M volume; $50M–$300M uses 20-day $500K, or unknown.
 5. Serenity pre-screen (from the aleabit-stock-selection skill): market-cap band
             ($400M-$5B is the skill's sweet spot; $50B+ "institutions already
             there"), and a bucket hint, "asymmetric upside" for sweet-spot names
@@ -26,6 +26,7 @@ finds who to research, it does not rank potential.
 """
 from __future__ import annotations
 
+import math
 import argparse
 import json
 import re
@@ -157,10 +158,12 @@ def market_data(tickers: list[str]) -> dict[str, dict]:
             if sub.empty:
                 continue
             adv = float((sub["Close"] * sub["Volume"]).mean())
-            out[ticker] = {"price": float(sub["Close"].iloc[-1]), "advUsd": adv}
+            out[ticker] = {"price": float(sub["Close"].iloc[-1]), "advUsd": adv,
+                           "adv20Usd": float((sub["Close"] * sub["Volume"]).tail(20).mean())}
         except Exception:
             continue
-    for ticker in [t for t, v in out.items() if v["advUsd"] >= 2_000_000]:
+    for ticker in tickers:
+        out.setdefault(ticker, {})
         try:
             cap = yf.Ticker(ticker).fast_info["market_cap"]  # .get() silently returns None on FastInfo
             out[ticker]["marketCapM"] = float(cap) / 1e6 if cap else None
@@ -260,7 +263,11 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
     for ticker, row in own_product.items():
         m = market.get(ticker, {})
         cap = m.get("marketCapM")
-        investable = bool(m) and m.get("advUsd", 0) >= min_adv and (cap or 0) >= min_cap_m
+        micro = cap is not None and 50 <= cap < 300
+        adv20 = m.get("adv20Usd")
+        if adv20 is not None and not math.isfinite(adv20):
+            adv20 = None
+        investable = (adv20 is None or adv20 >= 500_000) if micro else (cap or 0) >= min_cap_m and (m.get("advUsd") or 0) >= min_adv
         devices_for = fda.get(ticker, [])
         score = 2 * min(len(row["queries"]), 6) + 4 * min(row["ownership"], 2) + min(len(devices_for), 10) * 0.6 + len(row["segments"])
         segment_size = defaultdict(int)
@@ -274,7 +281,8 @@ def screen(as_of: date, devices: list[dict], known: set[str], fetch=mapper.http_
             "segment": primary, "ownershipPhrases": row["ownership"],
             "segments": sorted(row["segments"]), "phrasePairs": len(row["queries"]), "fdaAiDevices": len(devices_for),
             "fdaExamples": devices_for[:2], "evidenceScore": round(score, 1),
-            "marketCapM": round(cap) if cap else None, "advUsdM": round(m.get("advUsd", 0) / 1e6, 1) if m else None,
+            "marketCapM": cap, "advUsdM": m.get("advUsd") / 1e6 if m.get("advUsd") is not None else None,
+            "adv20UsdM": adv20 / 1e6 if adv20 is not None else None, "microCap": micro, "liquidityUnknown": micro and adv20 is None,
             "investable": investable, "capBand": cap_band(cap), "bucketHint": bucket_hint(cap, row["segments"]),
             "deepReviewed": ticker in known, "filings": [{"form": f["form"], "filed": f["filed"], "url": f["url"]} for f in sample],
             "discoverySources": source_by_ticker.get(ticker, {}).get("sources", ["sec-periodic-phrase-funnel"]),
@@ -305,7 +313,7 @@ def write_markdown(payload: dict, path: Path) -> None:
     f = payload["funnel"]
     lines = ["# AI 医疗全市场筛选", "",
              f"截至 {payload['asOf']}，检索 {payload['window']['start']} 至 {payload['window']['end']} 的 SEC 年报、季报和招股书。", "",
-             "> 规则化筛选：提到 AI 医疗短语组合的公司 → 医疗行业的运营公司 → AI 证据充分（≥2 组短语或有 FDA AI 设备）→ AI 是公司自己的产品（文件中用“our machine learning”等第一人称描述，或有 FDA AI 设备）→ 可投资（市值 ≥3 亿美元、日均成交额 ≥200 万美元）→ 进入 Serenity 深审队列。"
+             "> 规则化筛选：提到 AI 医疗短语组合的公司 → 医疗行业的运营公司 → AI 证据充分（≥2 组短语或有 FDA AI 设备）→ AI 是公司自己的产品（文件中用“our machine learning”等第一人称描述，或有 FDA AI 设备）→ 可投资（市值 ≥3 亿美元且 60 日日均成交额 ≥200 万美元；或市值 5000 万–3 亿美元且 20 日日均成交额 ≥50 万美元（未知时保留））→ 进入 Serenity 深审队列。"
              "在文件里提到 AI 不等于靠 AI 赚钱；这里决定研究谁，不决定潜力排名。", "",
              "| 阶段 | 公司数 |", "| --- | ---: |",
              f"| SEC 文件中提到 AI 医疗短语组合 | {f['filersFound']} |", f"| 医疗行业运营公司 | {f['healthOperating']} |",

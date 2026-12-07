@@ -20,6 +20,7 @@ Pass all -> deep-review list. Fail -> the first failed check is the reason, show
 """
 from __future__ import annotations
 
+import math
 import argparse
 import json
 import os
@@ -85,8 +86,15 @@ def check(c: dict) -> dict:
                            ("pharma deal or IND", c.get("dealOrInd")), ("registered clinical trial", (c.get("trials") or 0) > 0)) if has]
     checks.append(("hard_evidence", bool(ev), "; ".join(ev) or "no FDA device, revenue, pharma deal, IND or trial"))
     cap, adv = c.get("marketCapM"), c.get("advUsdM")
-    checks.append(("tradable", cap is not None and cap >= MIN_CAP_M and adv is not None and adv >= MIN_ADV_M,
-                   f"market value ${cap or 0:,.0f}M, ${adv or 0:.1f}M a day"))
+    micro = cap is not None and 50 <= cap < 300 and c.get("microCapEligible", c.get("microCap", False))
+    if micro:
+        adv20 = c.get("adv20UsdM")
+        tradable = adv20 is None or adv20 >= 0.5
+        detail = f"market value ${cap:,.1f}M, 20-day volume " + ("unknown" if adv20 is None else f"${adv20:.3f}M a day")
+    else:
+        tradable = cap is not None and cap >= 300 and adv is not None and adv >= MIN_ADV_M
+        detail = f"market value ${cap or 0:,.0f}M, ${adv or 0:.1f}M a day"
+    checks.append(("tradable", tradable, detail))
     risks = []
     if c.get("runwayMonths") is not None and c["runwayMonths"] < MIN_RUNWAY:
         risks.append(f"cash for {c['runwayMonths']:.0f} months")
@@ -143,7 +151,10 @@ def market_fill(tickers: list[str]) -> dict[str, dict]:
             info = yf.Ticker(t).fast_info
             hist = yf.Ticker(t).history(period="3mo")
             adv = float((hist["Close"] * hist["Volume"]).tail(60).mean()) / 1e6 if len(hist) else None
-            out[t] = {"price": float(info["last_price"]), "marketCapM": float(info["market_cap"]) / 1e6, "advUsdM": adv}
+            adv20 = float((hist["Close"] * hist["Volume"]).tail(20).mean()) / 1e6 if len(hist) else None
+            if adv20 is not None and not math.isfinite(adv20):
+                adv20 = None
+            out[t] = {"price": float(info["last_price"]), "marketCapM": float(info["market_cap"]) / 1e6, "advUsdM": adv, "adv20UsdM": adv20}
         except Exception:
             continue
     return out
@@ -153,7 +164,8 @@ def assemble() -> dict[str, dict]:
     gates = load(ROOT / "state/serenity-gate-results.json", {}).get("companies", [])
     small = {r["ticker"]: r for r in load(ROOT / "state/small-cap-stage.json", {}).get("companies", [])}
     screen = {r["ticker"]: r for r in load(ROOT / "state/ai-medicine-universe-screen.json", {}).get("companies", [])}
-    ipo_listed = {r["ticker"] for r in load(ROOT / "state/ipo-watch.json", {}).get("companies", []) if r.get("ticker")}
+    ipo_listed = {r["ticker"] for path in (ROOT / "state").glob("ipo-watch*.json")
+                  for r in load(path, {}).get("companies", []) if r.get("ticker")}
     theme = {r["ticker"]: r for r in load(ROOT / "trend-agent/theme-company-map.json", {}).get("themes", {}).get("ai_medicine", [])}
     tickets = {t["ticker"]: t for t in load(ROOT / "state/order-tickets.json", {}).get("tickets", [])}
     raises = load(ROOT / "state/equity-raises.json", {}).get("companies", {})
@@ -187,11 +199,17 @@ def assemble() -> dict[str, dict]:
                   "raisedM": (raises.get(t) or {}).get("totalUsdM"), "revenueM": revenue,
                   "fdaAiDevices": sc.get("fdaAiDevices", 0), "dealOrInd": t in deals,
                   "trials": max((sm.get("clinical") or {}).get("trials") or 0, trials.get(t, 0)),
+                  "microCapEligible": t in screen or t in ipo_listed,
+                  "adv20UsdM": sc.get("adv20UsdM"),
                   "serenity": g.get("decision"), "completeness": g.get("completenessScore")}
-    gaps = [t for t, c in out.items() if not c["marketCapM"] or not c["advUsdM"] or not c["price"]]
+    gaps = [t for t, c in out.items() if not c["marketCapM"] or not c["advUsdM"] or not c["price"] or (c["microCapEligible"] and c["marketCapM"] is not None and 50 <= c["marketCapM"] < 300 and c.get("adv20UsdM") is None)]
     for t, m in market_fill(gaps).items():
         for k, v in m.items():
             out[t][k] = out[t].get(k) or v
+    for c in out.values():
+        cap = c.get("marketCapM")
+        c["microCap"] = bool(c["microCapEligible"] and cap is not None and 50 <= cap < 300)
+        c["liquidityUnknown"] = c["microCap"] and c.get("adv20UsdM") is None
     # Companies that never went through the small-cap pipeline (new listings, screen names) have no trial count, so a
     # clinical-stage company read as "no trial". Look up its own sponsored trials on ClinicalTrials.gov (cached a week).
     # A new listing has no company name here, only its ticker; take the name from the SEC ticker list so look-ups by

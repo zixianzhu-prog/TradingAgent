@@ -33,7 +33,7 @@ def fake_fetch(url, agent):
 
 def fake_prices(tickers):
     data = {"HTFL": {"advUsd": 50e6, "marketCapM": 4300}, "GPX": {"advUsd": 80e6, "marketCapM": 20000},
-            "TINY": {"advUsd": 0.5e6, "marketCapM": 120}}
+            "TINY": {"advUsd": 0.5e6, "adv20Usd": 0.4e6, "marketCapM": 120}}
     return {t: data[t] for t in tickers if t in data}
 
 
@@ -44,7 +44,7 @@ def test_funnel_filters_each_stage():
     assert f["filersFound"] == 6
     assert f["healthOperating"] == 3          # SPAC, restaurant and single-phrase software dropped
     assert f["ownProduct"] == 2                # pharma that only mentions AI is dropped
-    assert f["investable"] == 1                # TINY fails cap and liquidity
+    assert f["investable"] == 1                # TINY fails liquidity
     row = next(r for r in result["companies"] if r["ticker"] == "HTFL")
     assert row["fdaAiDevices"] == 1 and row["capBand"].startswith("Sweet spot") and row["bucketHint"].startswith("Asymmetric")
     assert row["shortlisted"] and row["deepReviewed"]
@@ -105,3 +105,14 @@ def test_fda_name_collisions_are_rejected_but_subsidiaries_match():
               "iRhythm Technologies, Inc.", "Alphatec Spine, Inc.", "BRUKER DALTONICS, INC", "Nano-X AI Ltd.", "Procept BioRobotics"]
     matched = screen_mod.fda_counts([{"manufacturer": m} for m in makers], companies)
     assert set(matched) == {"IRTC", "ATEC", "BRKR", "NNOX", "PRCT"}
+
+
+def test_micro_screen_boundaries_and_unknown_liquidity():
+    for cap, adv, expected in [(50, 500000, True), (120, None, True), (120, 499999, False), (49.99, 900000, False)]:
+        def prices(tickers):
+            return {"TINY": {"marketCapM": cap, "adv20Usd": adv}}
+        result = screen_mod.screen(date(2026, 11, 15), [], set(), fetch=fake_fetch, prices=prices)
+        row = next(r for r in result["companies"] if r["ticker"] == "TINY")
+        assert row["investable"] == expected
+        assert row["microCap"] == (50 <= cap < 300)
+        assert row["liquidityUnknown"] == (50 <= cap < 300 and adv is None)

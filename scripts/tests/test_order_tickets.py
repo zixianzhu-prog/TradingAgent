@@ -20,6 +20,15 @@ def test_in_range_standard_name_gets_standard_size_and_falsifiers():
     assert "growth below 15%" in t["invalidation"]
 
 
+def test_micro_cap_halves_position_ceiling_and_scale_target():
+    t = ot.ticket(row(microCap=True), CTX, 100_000, date(2026, 11, 17))
+    assert t["microCap"] and t["positionPct"] == 0.05
+    assert "up to 5%" in t["scalePlan"]
+    assert any("maximum position halved" in s for s in t["sizeAdjustments"])
+    inferred = ot.ticket(row(), {**CTX, "small": {"X": {"marketCapM": 200}}}, 100_000, date(2026, 11, 17))
+    assert inferred["microCap"] and "up to 5%" in inferred["scalePlan"]
+
+
 def test_wait_when_above_range_or_evidence_pending_and_avoid_on_reject():
     above = row(orderRange={"price": 15.0, "upper": 12.0, "floor": 8.0, "status": "above", "gapToUpper": 0.25,
                             "impliedGrowth": 0.2, "baseGrowth": 0.12})
@@ -199,3 +208,4 @@ def test_below_floor_market_context_and_recent_sources(tmp_path, monkeypatch):
     filings, status = ot.recent_8k('X', date(2026, 12, 7))
     assert status == 'ok' and filings[0]['items'] == '2.02, 9.01' and filings[0]['url'].endswith('/doc.htm')
     assert '近45天' in ot.context_summary({'market': market, 'filings': filings, 'news': news, 'filingsStatus': 'ok', 'newsStatus': 'ok'})
+
