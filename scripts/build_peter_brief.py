@@ -74,6 +74,39 @@ def below_floor_text(tickets: dict) -> str:
     return "；".join(parts) + "。这几家只给试探仓，要先读完季报、确认不是基本面变坏，再决定是否升为正常仓位。"
 
 
+def readiness_rows() -> str:
+    """How far today's tickets are from a real order: track record, second-source data check, human approval,
+    invalidation checks, broker. Each row is built from today's files; nothing is typed in."""
+    rows = []
+    pp = load("state/paper-portfolio.json", {})
+    agent = pp.get("agent") or {}
+    sessions, need = agent.get("sessions", 0), pp.get("minimumSessions", 60)
+    xbi = (pp.get("xbi") or {}).get("cumulativeReturn")
+    ret = agent.get("cumulativeReturn")
+    perf = f"纸面组合 {sessions} / {need} 个交易日" + (f"，累计 {ret:+.2%}" if ret is not None else "") + (f"（XBI {xbi:+.2%}）" if xbi is not None else "")
+    rows.append(("业绩记录", perf + "；历史回测里没有一组跑赢 XBI", "no" if sessions < need else "wip", "样本不足" if sessions < need else "可以评估"))
+    ver = load("state/ticket-verification.json", {}).get("tickets", [])
+    counts = {"通过": 0, "不通过": 0, "无法核对": 0}
+    for t in ver:
+        for c in (t.get("checks") or {}).values():
+            counts[c.get("status", "无法核对")] = counts.get(c.get("status", "无法核对"), 0) + 1
+    rows.append(("数据核对（第二来源）", f"{len(ver)} 张单子：通过 {counts['通过']} 项、有差异 {counts['不通过']} 项、无法核对 {counts['无法核对']} 项；有差异的要人工看口径",
+                 "wip" if counts["不通过"] or counts["无法核对"] else "yes", "部分完成" if counts["不通过"] or counts["无法核对"] else "已核对"))
+    approvals = 0
+    try:
+        approvals = sum(1 for line in (ROOT / "outputs/order-approvals.jsonl").read_text(encoding="utf-8").splitlines() if line.strip())
+    except OSError:
+        pass
+    rows.append(("人工审批", f"审批台账 {approvals} 条；订单单子已按股数、限价、有效期生成（outputs/order-sheet.md）", "wip" if not approvals else "yes", "等待审批" if not approvals else "有记录"))
+    mon = load("state/invalidation-monitor.json", {}).get("tickets", [])
+    hit = [t["ticker"] for t in mon if any(c.get("status") == "触发" for c in t.get("checks", []))]
+    manual = sum(1 for t in mon for c in t.get("checks", []) if c.get("status") == "需人工")
+    rows.append(("认错条件每日检查", f"{len(mon)} 张单子；触发：{'、'.join(hit) or '无'}（多为跌破安全底线）；另有 {manual} 条需人工判断",
+                 "wip" if hit else "yes", "有触发" if hit else "未触发"))
+    rows.append(("券商", "按规则不连接；真实下单由人在券商按订单单子完成", "wip", "人工"))
+    return "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=\"{c}\">{esc(d)}</td></tr>" for a, b, c, d in rows)
+
+
 def chart_rows(tickets: dict, companies: dict, limit: int = 14) -> list[dict]:
     order = {"buy": 0, "starter": 1, "wait": 2}
     picked = [t for t, x in tickets.items() if x.get("action") in ("buy", "starter")]
@@ -157,12 +190,13 @@ def build() -> str:
         "UNDER1B_COUNT": count,
         "UNDER1B": under,
         "BELOW_FLOOR": below_floor_text(tickets),
+        "READINESS": readiness_rows(),
         "CHANGES": changes_line(load("state/daily-changes.json", {})),
         "ROWS": json.dumps(chart_rows(tickets, companies), ensure_ascii=False).replace("</", "<\\/"),   # safe inside <script>
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:

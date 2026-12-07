@@ -15,7 +15,8 @@ def test_interpreters_match_daily_script():
     daily = python_steps(ROOT / 'run-daily-investment-agent.sh')
     expected = ['prepare_claude_review.py', 'serenity_review_status.py',
                 'build_top5_brief.py', 'order_tickets.py', 'portfolio_risk.py',
-                'paper_portfolio.py', 'candidate_filter.py', 'daily_changes.py',
+                'paper_portfolio.py', 'ticket_verification.py', 'invalidation_monitor.py', 'order_sheet.py',
+                'candidate_filter.py', 'daily_changes.py',
                 'data_freshness.py', 'build_top5_brief.py', 'translate_page.py',
                 'build_peter_brief.py']
     assert [script for _, script in rebuild] == expected

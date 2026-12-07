@@ -422,6 +422,10 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_tickets.py
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/portfolio_risk.py || note_fail "Portfolio risk report failed; keeping the last result"
 # The tickets replayed as one paper portfolio since the ledger began: daily value against XBI and a random basket.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/paper_portfolio.py || note_fail "Paper portfolio failed; keeping the last result"
+# Order readiness: second-source data check, daily invalidation check, and the order sheet a person places from.
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_verification.py || note_fail "Ticket verification failed; keeping the last result"
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/invalidation_monitor.py || note_fail "Invalidation monitor failed; keeping the last result"
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_sheet.py || note_fail "Order sheet failed; keeping the last result"
 # Hard filter before deep review: AI as product, hard evidence, tradability, survival; deep-review queue of up to 15.
 # Sonnet reads new 10-Ks only in deep mode; otherwise cached AI judgments are reused.
 if [ "$AGENT_MODE" = "deep" ]; then

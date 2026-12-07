@@ -46,12 +46,30 @@ class Providers:
         return json.loads(request(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json', agent))
 
 
+TODAY = None   # set by main(); fixed-date fixtures in tests skip the staleness guard
+
+
 def compare(a, b, threshold, reason=None):
     result = {'sourceA': a, 'sourceB': b, 'difference': None, 'status': '无法核对'}
     if reason:
         result['note'] = reason
     if a.get('value') is not None and b.get('value') is not None and not reason:
         av, bv = a['value'], b['value']
+        # Guards (Claude, 12-07): values from different period ends, stale SEC data, or a unit mismatch are not
+        # comparable, so they are "cannot check", never "fail".
+        da, db = a.get('date'), b.get('date')
+        try:
+            if da and db and abs((date.fromisoformat(str(da)[:10]) - date.fromisoformat(str(db)[:10])).days) > 45:
+                result['note'] = f'两边期末日期不同（{da} / {db}），不能直接比较'
+                return result
+            if TODAY and da and (TODAY - date.fromisoformat(str(da)[:10])).days > 150:
+                result['note'] = f'SEC 最新数据截至 {da}，已超过 150 天（外国公司通常只有年报），无法核对当前值'
+                return result
+        except ValueError:
+            pass
+        if av and bv and not (1 / 50 < abs(bv / av) < 50):
+            result['note'] = '两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对'
+            return result
         diff = abs(av - bv) / abs(av) if av else (0 if bv == 0 else None)
         result['difference'] = diff
         result['status'] = ('通过' if diff <= threshold + 1e-12 else '不通过') if diff is not None else '无法核对'
@@ -226,6 +244,8 @@ def verify(tickets, financials, rnpvs, ciks, provider, sec_agent=None):
 
 
 def main():
+    global TODAY
+    TODAY = date.today()
     tickets = read('state/order-tickets.json')['tickets']
     fin = {x['ticker']: x for x in read('state/ai-medicine-financial-scenarios.json')['companies']}
     rn = {x['ticker']: x for x in read('state/rnpv-valuations.json')['companies']}

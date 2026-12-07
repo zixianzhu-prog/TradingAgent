@@ -85,3 +85,15 @@ def test_nasdaq_parser_and_agent(monkeypatch):
     monkeypatch.setattr(v, 'request', request)
     assert v.Providers().nasdaq('TEM') == {'2026-12-01': 12.34}
 
+
+def test_compare_guards_dates_staleness_and_units():
+    import ticket_verification as tv
+    from datetime import date, timedelta
+    tv.TODAY = date.today()
+    recent = (date.today() - timedelta(days=60)).isoformat()
+    older = (date.today() - timedelta(days=250)).isoformat()
+    assert tv.compare({'value': 100, 'date': older}, {'value': 130, 'date': recent}, .05)['status'] == '无法核对'
+    assert tv.compare({'value': 100, 'date': older}, {'value': 130}, .05)['status'] == '无法核对'
+    assert tv.compare({'value': 181311, 'date': recent}, {'value': 194917240}, .05)['status'] == '无法核对'
+    assert tv.compare({'value': 100, 'date': recent}, {'value': 120, 'date': recent}, .05)['status'] == '不通过'
+    tv.TODAY = None
