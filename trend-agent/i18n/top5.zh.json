@@ -715,7 +715,7 @@
   "Specialist funds holding {n}%+": "持股 {n}% 以上的专业基金",
   "Pharma deal / IND ({n} days)": "药企合作 / IND（{n} 天）",
   "The chain Peter asked for: which university or institute the technology came from, who founded the company, whether specialist biotech funds own it, and whether pharma or the FDA has engaged. Origins and founders are quoted from each company's own {n}-K (every quote checked against the filing); funds come from Schedule {n}D/{n}G; deals and IND clearances from {n}-K press releases.": "Peter 要的这条链：技术来自哪所大学或研究所、谁创办了公司、有没有专业生物医药基金持股、药企或 FDA 是否已经介入。研究来源和创始人逐字引自公司自己的 {n}-K（每条引文都核对过原文）；基金来自 Schedule {n}D/{n}G；合作和 IND 来自 {n}-K 新闻稿。",
-  "Price ${n} is {n}% above the rNPV base value ${n}; it implies ${n}M peak sales for the lead asset": "价格 ${n} 比 rNPV 基准价值 ${n} 高 {n}%；相当于主药峰值销售 ${n}M",
+  "Price ${n} is {n}% above the rNPV base value ${n}; it implies ${n}M peak sales for the lead asset": "价格 ${n:1} 比 rNPV 基准价值 ${n:3} 高 {n:2}%；相当于主药峰值销售 ${n:4}M",
   "{n} · Out of sample: {n} health-care companies the rule never saw": "{n} · 样本外：规则从未见过的 {n} 家医疗公司",
   "The same rules replayed on {n} filings from listed health-care companies (drugs, diagnostics, biologics, devices, labs) that were not in the sample above. Each cell: median excess return vs XBI · share that lost {n}%+ vs XBI · filings.": "同样的规则，在不在上面样本里的上市医疗公司（药物、诊断、生物制品、器械、检测）的 {n} 份年报上重跑。每格：相对 XBI 的中位超额收益 · 比 XBI 少赚 {n}% 以上的比例 · 年报数。",
   "What held up:": "站得住的结论：",
