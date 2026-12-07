@@ -20,7 +20,10 @@ def read(path):
 
 
 def request(url, agent):
-    with urlopen(Request(url, headers={'User-Agent': agent}), timeout=20) as response:
+    import ssl
+    ca = Path('/etc/ssl/cert.pem')   # the venv Python lacks a CA bundle; use the system one (as beneficiary_mapper does)
+    context = ssl.create_default_context(cafile=str(ca) if ca.exists() else None)
+    with urlopen(Request(url, headers={'User-Agent': agent}), timeout=20, context=context) as response:
         return response.read().decode('utf-8')
 
 
