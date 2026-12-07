@@ -1,10 +1,8 @@
 """Cross-check actionable tickets. Network providers are injectable; no credentials are persisted."""
-import csv
-import io
 import json
 import os
 import sys
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -12,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import small_cap_stage as scs
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_AGENT = 'serenity-ticket-verification/1.0'
+WEB_AGENT = 'Mozilla/5.0 (compatible; serenity-ticket-verification/1.0)'
 
 
 def read(path):
@@ -28,9 +26,15 @@ def request(url, agent):
 
 
 class Providers:
-    def stooq(self, ticker):
-        rows = list(csv.DictReader(io.StringIO(request('https://stooq.com/q/d/l/?s=' + ticker.lower().replace('.', '-') + '.us&i=d', WEB_AGENT))))
-        return {r['Date']: float(r['Close']) for r in rows if r.get('Date') and r.get('Close')}
+    def nasdaq(self, ticker):
+        end = date.today()
+        start = end - timedelta(days=45)
+        url = (f'https://api.nasdaq.com/api/quote/{ticker}/historical?assetclass=stocks'
+               f'&fromdate={start.isoformat()}&todate={end.isoformat()}&limit=30')
+        payload = json.loads(request(url, WEB_AGENT))
+        rows = payload['data']['tradesTable']['rows']
+        return {datetime.strptime(r['date'], '%m/%d/%Y').date().isoformat():
+                float(r['close'].replace('$', '').replace(',', '')) for r in rows}
 
     def yahoo(self, ticker):
         import yfinance as yf
@@ -73,6 +77,84 @@ def ttm_revenue(facts):
     return (a['val'] + current['val'] - prior['val']) / 1e6, current['end']
 
 
+def sec_cash(facts):
+    """Sum separate balance-sheet components at the latest cash reporting date.
+
+    Alias tags within a category are alternatives, never additive. Aggregate tags
+    are preferred over their narrower aliases to avoid double counting.
+    """
+    blocks = facts.get('facts', {})
+    gaap = blocks.get('us-gaap', {})
+    cash_tags = ['CashAndCashEquivalentsAtCarryingValue']
+    cash_values = gaap.get(cash_tags[0], {}).get('units', {}).get('USD', [])
+    if not cash_values:
+        return None, None, {}, 0
+    end = max(x.get('end', '') for x in cash_values)
+    def value(block, tag):
+        vals = [x for x in block.get(tag, {}).get('units', {}).get('USD', []) if x.get('end') == end and not x.get('start')]
+        return max(vals, key=lambda x: x.get('filed', '')).get('val') if vals else None
+    components = {}
+    def select(tags, block=gaap):
+        for tag in tags:
+            v = value(block, tag)
+            if v is not None:
+                components[tag] = v / 1e6
+                return
+    select(cash_tags)
+    select(['RestrictedCashAndCashEquivalentsCurrent', 'RestrictedCashCurrent', 'RestrictedCashAndCashEquivalents', 'RestrictedCash'])
+    select(['RestrictedCashAndCashEquivalentsNoncurrent', 'RestrictedCashNoncurrent'])
+    select(['ShortTermInvestments', 'MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent'])
+    select(['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'])
+    equity = 0
+    for namespace, block in blocks.items():
+        if namespace in ('us-gaap', 'ifrs-full', 'dei'):
+            continue
+        for tag in block:
+            if 'marketableequitysecurities' in tag.lower():
+                v = value(block, tag)
+                if v is not None:
+                    components[namespace + ':' + tag] = v / 1e6
+                    equity += v / 1e6
+    return sum(components.values()), end, components, equity
+
+
+def sec_shares(facts):
+    for namespace, tag in [('dei', 'EntityCommonStockSharesOutstanding'),
+                           ('us-gaap', 'CommonStockSharesOutstanding'),
+                           ('us-gaap', 'WeightedAverageNumberOfSharesOutstandingBasic')]:
+        values = facts.get('facts', {}).get(namespace, {}).get(tag, {}).get('units', {}).get('shares', [])
+        if tag.startswith('Weighted'):
+            values = [x for x in values if scs._days(x) and 80 <= scs._days(x) <= 100]
+        if values:
+            item = max(values, key=lambda x: (x.get('end', ''), x.get('filed', '')))
+            return item.get('val'), item.get('end'), namespace + ':' + tag
+    return None, None, 'SEC 股数'
+
+
+def revenue_check(facts, model, source):
+    ttm, end = ttm_revenue(facts)
+    profile = scs.revenue_profile(facts)
+    quarter = profile['quarterM']
+    annualized = quarter * 4 if quarter is not None else None
+    a = {'source': 'SEC XBRL TTM（百万美元）', 'value': ttm, 'date': end}
+    b = {'source': source, 'value': model}
+    result = compare(a, b, .05)
+    result['quarterAnnualized'] = {'source': 'SEC 最近一季 ×4（百万美元）', 'value': annualized, 'date': profile['quarterEnd']}
+    forms = {x.get('form') for tag in scs.REVENUE for x in scs._facts(facts, (tag,))}
+    if quarter is None and forms & {'20-F', '40-F'}:
+        result['status'] = '无法核对'
+        result['note'] = f"SEC 只有年度数据（{profile['fiscalYearEnd'] or '日期未知'}），无法核对季度值"
+    elif model is None or ttm is None or annualized is None:
+        result['status'] = '无法核对'
+        result['note'] = '缺少模型值、TTM 或最近一季数据'
+    else:
+        low = model < ttm * .95 - 1e-9
+        high = model > annualized * 1.10 + 1e-9
+        result['status'] = '不通过' if low or high else '通过'
+        result['note'] = f'模型用前瞻口径，高出 TTM {(model / ttm - 1):.1%}' if ttm > 0 and model > ttm else '模型收入与 TTM 和季度年化并列比较'
+    return result
+
+
 def model_limit(fin, rn):
     if fin and (m := fin.get('scenario_model')) and m.get('cases'):
         try:
@@ -110,29 +192,33 @@ def verify(tickets, financials, rnpvs, ciks, provider, sec_agent=None):
         if fin and not (fin.get('scenario_model') or {}).get('cases'): fin = None
         try: yahoo, shares = provider.yahoo(ticker)
         except Exception: yahoo, shares = {}, None
-        try: stooq = provider.stooq(ticker)
-        except Exception: stooq = {}
-        common = sorted(set(yahoo) & set(stooq))
+        try: nasdaq = provider.nasdaq(ticker)
+        except Exception: nasdaq = {}
+        common = sorted(set(yahoo) & set(nasdaq))
         day = common[-1] if common else None
-        checks = {'收盘价': compare({'source': 'yfinance 未复权收盘价', 'value': yahoo.get(day), 'date': day}, {'source': 'Stooq 收盘价', 'value': stooq.get(day), 'date': day}, .01, None if day else '没有同日收盘价')}
+        checks = {'收盘价': compare({'source': 'yfinance 未复权收盘价', 'value': yahoo.get(day), 'date': day}, {'source': 'Nasdaq 收盘价', 'value': nasdaq.get(day), 'date': day}, .01, None if day else '没有同日收盘价')}
         facts = None
         if sec_agent and ciks.get(ticker):
             try: facts = provider.sec(ciks[ticker], sec_agent)
             except Exception: pass
-        dei = ((facts or {}).get('facts', {}).get('dei', {}).get('EntityCommonStockSharesOutstanding', {}).get('units', {}).get('shares', []))
-        latest = max(dei, key=lambda x: (x.get('end', ''), x.get('filed', ''))) if dei else None
-        secshares = latest.get('val') if latest else None
-        checks['流通股数'] = compare({'source': 'SEC dei:EntityCommonStockSharesOutstanding', 'value': secshares, 'date': latest.get('end') if latest else None}, {'source': 'yfinance sharesOutstanding', 'value': shares}, .05)
-        cash = scs.runway(facts).get('cashM') if facts else None
-        cashdate = scs.runway(facts).get('cashAsOf') if facts else None
-        rev, revdate = ttm_revenue(facts) if facts else (None, None)
+        secshares, sharesdate, sharetag = sec_shares(facts or {})
+        checks['流通股数'] = compare({'source': 'SEC ' + sharetag, 'value': secshares, 'date': sharesdate}, {'source': 'yfinance sharesOutstanding', 'value': shares}, .05)
+        cash, cashdate, components, equity = sec_cash(facts or {})
         modelcash = fin.get('cash_and_securities_m') if fin else (rn or {}).get('cashM')
         cashsource = 'state/ai-medicine-financial-scenarios.json: cash_and_securities_m' if fin else 'state/rnpv-valuations.json: cashM'
         checks['现金及短期投资'] = compare({'source': 'SEC XBRL 现金及短期投资（百万美元）', 'value': cash, 'date': cashdate}, {'source': cashsource, 'value': modelcash, 'date': fin.get('financial_date') if fin else None}, .05)
+        profile = scs.revenue_profile(facts or {})
+        revenue_forms = {x.get('form') for tag in scs.REVENUE for x in scs._facts(facts or {}, (tag,))}
+        annual_only = profile['quarterM'] is None and bool(revenue_forms & {'20-F', '40-F'})
+        if annual_only:
+            checks['现金及短期投资']['status'] = '无法核对'
+            checks['现金及短期投资']['note'] = f"SEC 只有年度数据（{profile['fiscalYearEnd'] or cashdate or '日期未知'}），无法核对季度值"
+        checks['现金及短期投资']['components'] = components
+        checks['现金及短期投资']['equitySecuritiesM'] = equity
+        checks['现金及短期投资']['note'] = (checks['现金及短期投资'].get('note', '') + '；' if annual_only else '') + ('其中权益类证券 %.2f 百万美元，价格会波动，不应当作现金' % equity)
         modelrev = (fin.get('scenario_model') or {}).get('revenue_basis_m') if fin else (rn or {}).get('revenueM')
         revsource = 'state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m' if fin else 'state/rnpv-valuations.json: revenueM'
-        checks['过去12个月收入'] = compare({'source': 'SEC XBRL TTM（百万美元）', 'value': rev, 'date': revdate}, {'source': revsource, 'value': modelrev}, .05)
-        checks['过去12个月收入']['note'] = '模型收入为全年指引或季度年化，并非 TTM；差异需人工解释'
+        checks['过去12个月收入'] = revenue_check(facts or {}, modelrev, revsource)
         calculated, source = model_limit(fin, rn)
         checks['限价'] = compare({'source': '单子 limitPrice', 'value': limit}, {'source': source, 'value': calculated}, 0.001)
         out.append({'ticker': ticker, 'action': t['action'], 'checks': checks})
@@ -148,11 +234,23 @@ def main():
     data = {'generatedAt': datetime.now(timezone.utc).isoformat(), 'tickets': rows}
     (ROOT / 'state/ticket-verification.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     lines = ['# 下单前数据核对', '', '自动交叉核对不等于人工核验；限价重算不验证模型假设。金额单位为百万美元（限价和收盘价除外）。', '', '| 代码 | 项目 | 来源 A | 来源 B | 差异 | 结果 |', '|---|---|---|---|---|---|']
+    detail_lines = []
     for row in rows:
         for name, c in row['checks'].items():
             a, b = c['sourceA'], c['sourceB']; diff = c['difference']
             status = '**不通过 🔴**' if c['status'] == '不通过' else c['status']
             lines.append(f"| {row['ticker']} | {name} | {a['source']}: {a['value']} ({a.get('date') or '日期未知'}) | {b['source']}: {b['value']} ({b.get('date') or '日期未知'}) | {diff:.2%} | {status} |" if diff is not None else f"| {row['ticker']} | {name} | {a['source']}: {a['value']} | {b['source']}: {b['value']} | — | {status} {c.get('note', '')} |")
+            details = []
+            if c.get('components'):
+                details.append('SEC 分项：' + '、'.join(f'{k}={v:.2f}' for k, v in c['components'].items()))
+            if c.get('quarterAnnualized'):
+                q = c['quarterAnnualized']
+                details.append(f"{q['source']}: {q['value']}（{q.get('date') or '日期未知'}）")
+            if c.get('note'):
+                details.append(c['note'])
+            if details:
+                detail_lines.append(f"- {row['ticker']} {name}：" + '；'.join(details))
+    lines += ['', *detail_lines]
     (ROOT / 'outputs/ticket-verification.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 if __name__ == '__main__':

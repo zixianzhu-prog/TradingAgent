@@ -39,3 +39,11 @@ def test_approved_and_costs():
     assert abs(trades[0]['price'] - 10.01) < 1e-9
     assert trades[0]['commission'] == .00001
     assert result['approved']['cumulativeReturn'] < 0
+
+
+def test_sheet_precision_earnings_and_small_turnover():
+    from datetime import date
+    payload = {'generatedAt': '2026-12-07', 'tickets': [{'ticker': 'A', 'action': 'buy', 'price': 10.123, 'limitPrice': 10.5, 'positionUsd': 105, 'adv20Usd': 2000000, 'nextEarnings': '2026-12-09'}]}
+    result = render(payload, [], date(2026, 12, 7))
+    assert '10.50 美元' in result and '10.12' in result
+    assert '<0.01%' in result and '5 个交易日内有财报' in result

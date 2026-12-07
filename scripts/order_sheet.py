@@ -30,11 +30,11 @@ def render(payload, approvals, today=None):
         if approval:
             status += f"（{approval.get('by')}，{approval.get('timestamp')}）"
         price_check = ('是' if price <= limit else '否，警告') if isinstance(price, (int, float)) and isinstance(limit, (int, float)) else '无法核对'
-        volume_check = f'{ratio:.2%}' + ('，警告：超过 5%' if ratio > .05 else '') if ratio is not None else '无法核对（缺少 20 日平均成交额）'
+        volume_check = ('<0.01%' if ratio < .0001 else f'{ratio:.2%}') + ('，警告：超过 5%' if ratio > .05 else '') if ratio is not None else '无法核对（缺少 20 日平均成交额）'
         lines += [f"## {t['ticker']} {'（微盘股）' if t.get('microCap') else ''}", '',
-                  f'- 方向：买入；股数：{shares if shares is not None else "无法计算"}；订单类型：限价单；限价：{limit} 美元。',
+                  f'- 方向：买入；股数：{shares if shares is not None else "无法计算"}；订单类型：限价单；限价：{limit:.2f} 美元。' if isinstance(limit, (int, float)) else f'- 方向：买入；股数：{shares if shares is not None else "无法计算"}；订单类型：限价单；限价：未知。',
                   f'- 有效期：至 {expiry(day)}；审批状态：{status}。',
-                  f'- 下单前核对：最近记录价格 {price}（日期 {t.get("priceDate", "未知")}）是否 ≤ 限价：{price_check}；需人工核对实时价。',
+                  f'- 下单前核对：最近记录价格 {f"{price:.2f}" if isinstance(price, (int, float)) else "未知"}（日期 {t.get("priceDate", "未知")}）是否 ≤ 限价：{price_check}；需人工核对实时价。',
                   f'- 订单金额占 20 日平均成交额：{volume_check}；{earnings_check}。', '']
     return '\n'.join(lines)
 
