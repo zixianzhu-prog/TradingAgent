@@ -198,4 +198,4 @@ def test_below_floor_market_context_and_recent_sources(tmp_path, monkeypatch):
     monkeypatch.setattr(beneficiary_mapper, 'http_json', lambda *args: {'filings': {'recent': {'form': ['8-K'], 'filingDate': ['2026-12-01'], 'accessionNumber': ['0001-26-000001'], 'primaryDocument': ['doc.htm'], 'items': ['2.02, 9.01']}}})
     filings, status = ot.recent_8k('X', date(2026, 12, 7))
     assert status == 'ok' and filings[0]['items'] == '2.02, 9.01' and filings[0]['url'].endswith('/doc.htm')
-    assert '近30天' in ot.context_summary({'market': market, 'filings': filings, 'news': news, 'filingsStatus': 'ok', 'newsStatus': 'ok'})
+    assert '近45天' in ot.context_summary({'market': market, 'filings': filings, 'news': news, 'filingsStatus': 'ok', 'newsStatus': 'ok'})

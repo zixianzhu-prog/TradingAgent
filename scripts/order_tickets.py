@@ -135,7 +135,7 @@ def recent_company_news(company: str, ticker: str, today: date, path: Path | Non
         return [], "unavailable"
     try:
         with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
-            rows = db.execute("SELECT title, url, published_at FROM articles WHERE substr(published_at,1,10) >= ? AND substr(published_at,1,10) <= ?", ((today - timedelta(days=30)).isoformat(), today.isoformat())).fetchall()
+            rows = db.execute("SELECT title, url, published_at FROM articles WHERE substr(published_at,1,10) >= ? AND substr(published_at,1,10) <= ?", ((today - timedelta(days=CONTEXT_DAYS)).isoformat(), today.isoformat())).fetchall()
         terms = [x for x in (company, ticker) if x]
         found = [{"title": title, "url": url, "date": published[:10]} for title, url, published in rows
                  if any(re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", title, re.I) for term in terms)]
@@ -158,7 +158,7 @@ def recent_8k(ticker: str, today: date) -> tuple[list, str]:
         found = []
         for i, form in enumerate(recent.get("form", [])):
             day = recent["filingDate"][i]
-            if form not in ("8-K", "8-K/A") or not ((today - timedelta(days=30)).isoformat() <= day <= today.isoformat()):
+            if form not in ("8-K", "8-K/A", "6-K", "6-K/A") or not ((today - timedelta(days=CONTEXT_DAYS)).isoformat() <= day <= today.isoformat()):
                 continue
             accession = recent["accessionNumber"][i].replace("-", "")
             items = (recent.get("items") or [])[i] if i < len(recent.get("items") or []) else ""
@@ -178,9 +178,9 @@ def context_summary(context: dict) -> str:
         parts.append(f"{days}交易日：个股{pct(row['stockReturn'])}、XBI {pct(row['xbiReturn'])}、同行中位数{pct(row['peerMedianReturn'])}（{row['assessment']}）")
     filings, news = context["filings"], context["news"]
     if not filings and not news and context["filingsStatus"] == context["newsStatus"] == "ok":
-        parts.append("近30天没有公司公告或新闻")
+        parts.append(f"近{CONTEXT_DAYS}天没有公司公告或新闻")
     else:
-        parts.append(f"近30天：8-K {len(filings)}条，新闻 {len(news)}条" + ("（部分来源不可用）" if "unavailable" in (context["filingsStatus"], context["newsStatus"]) else ""))
+        parts.append(f"近{CONTEXT_DAYS}天：8-K {len(filings)}条，新闻 {len(news)}条" + ("（部分来源不可用）" if "unavailable" in (context["filingsStatus"], context["newsStatus"]) else ""))
     return "；".join(parts) + "。"
 
 
@@ -285,6 +285,9 @@ def next_earnings(ticker: str, watch: dict, today: date) -> str | None:
     return None
 
 
+# Filings and news window for a below-floor ticket: covers the 20-trading-day return window (about 28 calendar days)
+# plus the days before it, so an earnings 8-K that started the drop is not just outside the window (CAI, 11-04 vs 12-07).
+CONTEXT_DAYS = 45
 DILUTION_FLAG = 0.30  # equity raised in 24 months / market value (scripts/equity_raises.py)
 
 

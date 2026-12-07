@@ -44,16 +44,18 @@
 
 增速来源：起点 23.0%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 5.3%，行业 5 年收入 CAGR 15.6%。
 
+稀释率依据：base: burn-implied: funding gap + stock compensation; bear: burn-implied: funding gap + stock compensation; 1.5 × base; bull: burn-implied: funding gap + stock compensation; 0.5 × base
+
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 7.0% | 5.0% | n/a | 4.7x | $2250.7M | -8.2% |
-| base | 45% | 12.3% | 3.0% | n/a | 8.6x | $2859.6M | 10.8% |
-| bull | 20% | 18.5% | 2.0% | n/a | 14.8x | $3747.6M | 31.7% |
+| bear | 35% | 7.0% | 2.7% | n/a | 4.7x | $2250.7M | -6.1% |
+| base | 45% | 12.3% | 1.8% | n/a | 8.6x | $2859.6M | 12.2% |
+| bull | 20% | 18.5% | 0.9% | n/a | 14.8x | $3747.6M | 33.1% |
 
-**默认期望财富口径：12.1%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：8.3%。
+**默认期望财富口径：13.6%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：10.0%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $65.99（相对当前 -5.2%）；悲观达到门槛所需价格 $76.95（相对当前 10.6%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $70.06（相对当前 0.7%）；悲观达到门槛所需价格 $86.12（相对当前 23.8%）。
 
 权重依据：Analyst-set conservative priors reflecting premium valuation and unresolved debt/dilution evidence; not empirical probabilities. 净负债假设：Debt was not verified in the current snapshot; zero is a simplifying assumption and must be replaced before an investment conclusion. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -387,16 +389,18 @@
 
 增速来源：起点 39.9%（fiscal 2025 over 2024），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 5.3%，行业 5 年收入 CAGR 15.6%。
 
+稀释率依据：base: burn-implied: funding gap + stock compensation; bear: burn-implied: funding gap + stock compensation; 1.5 × base; bull: burn-implied: funding gap + stock compensation; 0.5 × base
+
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 8.6% | 4.0% | n/a | 4.7x | $439.9M | -15.5% |
-| base | 45% | 18.8% | 3.0% | n/a | 8.6x | $688.6M | 4.3% |
-| bull | 20% | 25.1% | 2.0% | n/a | 14.8x | $893.8M | 23.3% |
+| bear | 35% | 8.6% | 1.5% | n/a | 4.7x | $439.9M | -13.4% |
+| base | 45% | 18.8% | 1.0% | n/a | 8.6x | $688.6M | 6.3% |
+| bull | 20% | 25.1% | 0.5% | n/a | 14.8x | $893.8M | 25.1% |
 
-**默认期望财富口径：5.0%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：1.2%。
+**默认期望财富口径：6.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：3.2%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $33.91（相对当前 -30.0%）；悲观达到门槛所需价格 $35.40（相对当前 -27.0%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $37.36（相对当前 -22.9%）；悲观达到门槛所需价格 $39.90（相对当前 -17.7%）。
 
 权重依据：Analyst-set priors reflecting a ~15x sales valuation; not empirical probabilities. 净负债假设：Cash and short-term investments from the Q3 2026 10-Q XBRL; no long-term debt tag found. Verify before an investment conclusion. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -418,16 +422,18 @@
 
 增速来源：起点 30.0%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
+稀释率依据：base: burn-implied: funding gap + stock compensation; bear: burn-implied: funding gap + stock compensation; 1.5 × base; bull: burn-implied: funding gap + stock compensation; 0.5 × base
+
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 40% | 9.4% | 8.0% | n/a | 4.4x | $183.9M | -9.2% |
-| base | 45% | 16.2% | 5.0% | n/a | 8.6x | $248.0M | 11.7% |
-| bull | 15% | 23.0% | 3.0% | n/a | 14.8x | $330.0M | 33.6% |
+| bear | 40% | 9.4% | 6.6% | n/a | 4.4x | $183.9M | -8.1% |
+| base | 45% | 16.2% | 4.4% | n/a | 8.6x | $248.0M | 12.3% |
+| bull | 15% | 23.0% | 2.2% | n/a | 14.8x | $330.0M | 34.6% |
 
-**默认期望财富口径：10.7%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：6.6%。
+**默认期望财富口径：11.6%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.5%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $25.76（相对当前 -1.5%）；悲观达到门槛所需价格 $27.29（相对当前 4.4%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $26.48（相对当前 1.3%）；悲观达到门槛所需价格 $29.08（相对当前 11.2%）。
 
 权重依据：Analyst-set downside-skewed priors reflecting widening losses and funding needs; not empirical probabilities. 净负债假设：Cash and marketable securities from the Q3 2026 10-Q XBRL; no long-term debt tag found. Verify before an investment conclusion. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -480,16 +486,18 @@
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
+稀释率依据：base: burn-implied: funding gap + stock compensation; bear: burn-implied: funding gap + stock compensation; 1.5 × base; bull: burn-implied: funding gap + stock compensation; 0.5 × base
+
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 12.5% | 8.0% | n/a | 3.2x | $155.2M | -5.8% |
-| base | 45% | 29.3% | 5.0% | n/a | 3.2x | $311.3M | 10.5% |
-| bull | 20% | 36.4% | 3.0% | n/a | 4.6x | $406.6M | 27.2% |
+| bear | 35% | 12.5% | 8.0% | n/a | 3.2x | $155.2M | -5.7% |
+| base | 45% | 29.3% | 5.3% | n/a | 3.2x | $311.3M | 10.1% |
+| bull | 20% | 36.4% | 2.7% | n/a | 4.6x | $406.6M | 27.6% |
 
 **默认期望财富口径：10.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：8.1%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.89（相对当前 -6.7%）；悲观达到门槛所需价格 $22.76（相对当前 25.8%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.64（相对当前 -8.0%）；悲观达到门槛所需价格 $22.80（相对当前 26.0%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: long-term debt $15.4M less cash $35.9M and short-term investments $24.0M. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -511,16 +519,18 @@
 
 增速来源：起点 3.7%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
+稀释率依据：base: burn-implied: funding gap + stock compensation; bear: burn-implied: funding gap + stock compensation; 1.5 × base; bull: burn-implied: funding gap + stock compensation; 0.5 × base
+
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 3.7% | 6.0% | n/a | 4.4x | $180.0M | -24.1% |
-| base | 45% | 3.7% | 4.0% | n/a | 8.6x | $180.0M | -16.3% |
-| bull | 20% | 12.4% | 2.0% | n/a | 14.8x | $270.0M | -1.5% |
+| bear | 35% | 3.7% | 10.4% | n/a | 4.4x | $180.0M | -27.2% |
+| base | 45% | 3.7% | 6.9% | n/a | 8.6x | $180.0M | -18.6% |
+| bull | 20% | 12.4% | 3.5% | n/a | 14.8x | $270.0M | -2.9% |
 
-**默认期望财富口径：-14.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-16.1%。
+**默认期望财富口径：-16.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-18.4%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $24.23（相对当前 -76.7%）；悲观达到门槛所需价格 $44.26（相对当前 -57.4%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $21.09（相对当前 -79.7%）；悲观达到门槛所需价格 $36.13（相对当前 -65.2%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: cash, cash equivalents and short-term investments $787.6M (the filing's own total); no debt tagged. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
