@@ -1,6 +1,6 @@
 # AI Medicine: 5–10 Year Leaders
 
-> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-04.
+> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-07.
 
 | # | Ticker | Company | Potential | Evidence | Flag |
 | ---: | --- | --- | ---: | ---: | --- |
@@ -20,7 +20,7 @@
 | 14 | GH | Guardant Health | 61.3 | 48 | evidence incomplete |
 | 15 | ABCL | AbCellera Biologics | 58.0 | 64 |  |
 
-## 1. CAI — Caris Life Sciences（Durable compounders）
+## 1. CAI — Caris Life Sciences（Asymmetric upside）
 
 **Chokepoint:** A data network across testing, AI products and pharma services, similar to Tempus but with its own sequencing scale.
 
@@ -71,23 +71,6 @@ Sources: https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl
 
 Sources: https://www.sec.gov/Archives/edgar/data/1861107/000119312526067238/cbll-20251231.htm, https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm
 
-## 4. SDGR — Schrodinger（Asymmetric upside）
-
-**Chokepoint:** A horizontal discovery layer used across multiple customers and drug programs; more diversified than betting on one molecule.
-
-**Why it can win:** A picks-and-shovels approach to AI medicine: pharma customers use its physics-based and AI software across many programs, while its proprietary pipeline preserves additional upside.
-
-**Why now:** Software ACV growth, pharmaceutical collaborations and continuing product development provide commercial evidence outside any one clinical asset.
-
-**Strongest case against:** Pharma customers may build comparable tools internally, hosted adoption may pressure economics, and proprietary drug programs may consume capital without validating the software advantage.
-
-**We are wrong if:**
-- Software ACV or retention weakens for two consecutive reported periods
-- Software gross margin fails to recover during the hosted transition
-- Major pharmaceutical collaborations contract without replacement
-
-Sources: https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Second-Quarter-2026-Financial-Results/, https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx, https://clinicaltrials.gov/study/NCT05544019, https://clinicaltrials.gov/study/NCT05961839
-
 ## 5. ISRG — Intuitive Surgical（Durable compounders）
 
 **Chokepoint:** Strong customer workflow dependence and multiple revenue nodes; the main issue is valuation and whether AI creates incremental economics beyond the existing platform moat.
@@ -121,5 +104,22 @@ Sources: https://isrg.intuitive.com/news-releases/news-release-details/intuitive
 - Competitors match key functionality without meaningful switching cost
 
 Sources: https://investor.gehealthcare.com/news-releases/news-release-details/ge-healthcare-reports-third-quarter-2026-financial-results, https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices
+
+## 9. NTRA — Natera（Durable compounders）
+
+**Chokepoint:** The defensible node is not AI alone but the combination of validated assays, longitudinal testing data, reimbursement, clinician adoption and laboratory execution.
+
+**Why it can win:** Natera combines cfDNA molecular testing, bioinformatics and AI with scaled clinical workflows across oncology, women's health and organ health, producing a large and growing real-world evidence network.
+
+**Why now:** Q3 2026 revenue grew 34%, oncology test volume grew 61%, cash increased sequentially and full-year guidance called for positive cash flow.
+
+**Strongest case against:** Excellent diagnostic execution may already be reflected in a very large market value, while reimbursement, litigation or weaker incremental test economics could compress returns.
+
+**We are wrong if:**
+- Oncology or MRD volume growth decelerates materially for two consecutive quarters
+- Gross margin deteriorates as volume scales
+- Cash flow fails to remain positive despite raised revenue guidance
+
+Sources: https://investor.natera.com/overview/, https://investor.natera.com/news/news-details/2026/Natera-Reports-Third-Quarter-2026-Financial-Results/default.aspx
 
 Potential = Moat 35 + AI-medicine exposure 20 + Proven growth 30 + Financial durability 15. Evidence = Serenity gate completeness and evidence quality.

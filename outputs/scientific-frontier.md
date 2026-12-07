@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-07。OpenAlex 论文 334 篇，PubMed 独立记录 41 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
+> 截至 2026-12-07。OpenAlex 论文 348 篇，PubMed 独立记录 41 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -30,12 +30,12 @@
 | 2026-12-01 | Protein and antibody design | [Tissue reconstruction with generative AI](https://doi.org/10.1038/s41592-026-03332-2) | École Polytechnique Fédérale de Lausanne, SIB Swiss Institute of Bioinformatics | — | 40 |
 | 2026-12-03 | Protein and antibody design | [A somatic model of IDH-mutant astrocytoma reveals spatially organized tumor states conserved in human disease](https://doi.org/10.64898/2026.12.02.770562) | University College London, Memorial Sloan Kettering Cancer Center, German Center for Neurodegenerative Diseases | — | 40 |
 | 2026-12-04 | Protein and antibody design | [Hit identification and optimization in the era of AI/ML-powered drug discovery](https://doi.org/10.1080/17460441.2026.2769815) | Sanofi (France), Vernalis (R&D) Limited (United Kingdom), AstraZeneca (United Kingdom) | — | 40 |
+| 2026-12-04 | Novel therapeutic platforms | [Biomolecular Liquid–Liquid Phase Separation as a Programmable Platform for Adaptive Biomedical Materials](https://doi.org/10.3390/gels12121109) | Suzhou University of Technology, Ningxia University, Collaborative Innovation Center of Advanced Microstructures | — | 40 |
 | 2026-11-20 | Precision oncology and clinical genomics | [Editorial: Precision medicine and targeted therapies in gastrointestinal and genitourinary solid tumors](https://doi.org/10.3389/fimmu.2026.2048707) | The Ohio State University Comprehensive Cancer Center – Arthur G. James Cancer Hospital and Richard J. Solove Research Institute, Harvard University, Massachusetts General Hospital | GH (候选) | 39 |
 | 2026-11-27 | Novel therapeutic platforms | [Modulating Lipid Nanoparticles for Spleen Targeted RNA Delivery](https://doi.org/10.1021/acs.nanolett.6c04231) | Stanford Medicine, Stanford University, Institute for Stem Cell Biology and Regenerative Medicine | — | 39 |
 | 2026-12-03 | Precision oncology and clinical genomics | [Multimodal Data Integration Stratifies Gastric Cancer and Highlights MERTK + Macrophages as a Potential Therapeutic Target](https://doi.org/10.1002/advs.79130) | Shanghai Jiao Tong University, XinHua Hospital, Fudan University Shanghai Cancer Center | — | 39 |
 | 2026-11-23 | Protein and antibody design | [Application of omics in tree species](https://doi.org/10.3389/fpls.2026.1965896) | University of Lisbon, Dalhousie University, Iowa State University | — | 37 |
 | 2026-11-23 | Protein and antibody design | [AI and biofoundries in metabolic engineering: linking biological data, predictions, and experimental validation](https://doi.org/10.3389/fbioe.2026.2013853) | Korea Research Institute of Bioscience and Biotechnology, Korea Advanced Institute of Science and Technology, Korea University of Science and Technology | — | 37 |
-| 2026-11-23 | Precision oncology and clinical genomics | [Immunomodulatory peptides for cancer therapy: mechanisms, applications, and precision immunotherapy](https://doi.org/10.1186/s40164-026-00838-5) | Nanjing Drum Tower Hospital, State Key Laboratory of Pharmaceutical Biotechnology, Nanjing University | — | 37 |
 
 ## 下一验证步骤
 

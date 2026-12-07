@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-07T05:35:12.580938+00:00
+生成时间：2026-12-07T14:38:09.415079+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$138.81；技术方向：hold；Kronos 五日预测：+2.47%
+- NVDA 最新本地市场快照：$127.16；技术方向：hold；Kronos 五日预测：+10.16%
 - Serenity 事件重审任务：17 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -43,7 +43,6 @@
 
 ## 自动发现的相关报道
 
-- [NVIDIA Announces Expanded National Security and Export Controls Compliance Programs](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs) — NVIDIA News · Mon, 30 Nov 2026 14:00:00 GMT
 - [NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 - [NVIDIA and Partners Power Israel’s AI Infrastructure Buildout](https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout) — NVIDIA News · Mon, 30 Nov 2026 17:00:00 GMT
 - [NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
@@ -53,5 +52,6 @@
 - [NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit](https://blogs.nvidia.com/blog/geonemo-open-toolkit/) — NVIDIA News · Tue, 01 Dec 2026 10:00:47 GMT
 - [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 - [NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research](https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
+- [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261207-003509.json`
+市场快照文件：`outputs/nvidia-market/run-20261207-093806.json`

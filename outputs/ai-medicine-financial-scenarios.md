@@ -476,7 +476,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.2x, SIBN 5.3x, SYK 4.6x, ZBH 2.4x, ATEC 1.3x; 2026-12-07): 3.2x; bull = top quartile of the same comparables (4.6x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.2x, SIBN 5.2x, SYK 4.6x, ZBH 2.4x, ATEC 1.3x; 2026-12-07): 3.2x; bull = top quartile of the same comparables (4.6x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 

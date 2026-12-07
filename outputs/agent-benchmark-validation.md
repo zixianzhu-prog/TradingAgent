@@ -6,8 +6,8 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 234 | 18 | -0.22% | +0.43% | -0.65% | -2.02% | -0.72% | +52.14% | 可进行描述性评估 |
-| 5 | 171 | 14 | -0.47% | +4.30% | -4.76% | -6.31% | -2.56% | +57.31% | 可进行描述性评估 |
+| 1 | 250 | 19 | -0.35% | +0.30% | -0.65% | -2.03% | -0.78% | +52.00% | 可进行描述性评估 |
+| 5 | 187 | 15 | -0.48% | +4.02% | -4.49% | -6.05% | -2.34% | +55.61% | 可进行描述性评估 |
 | 20 | 4 | 1 | -7.82% | +3.26% | -11.08% | -25.47% | -11.89% | +25.00% | 样本不足 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
@@ -18,16 +18,16 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 15 | -0.125 | 0.359 | -1.35 | 33% |
-| 1 | 新闻分 | 14 | -0.114 | 0.329 | -1.29 | 29% |
-| 1 | 技术分 | 15 | -0.081 | 0.486 | -0.65 | 47% |
-| 1 | Kronos分 | 15 | +0.104 | 0.265 | +1.52 | 60% |
-| 1 | 20日动量基线 | 15 | -0.048 | 0.417 | -0.45 | 53% |
-| 5 | 综合分 | 11 | -0.113 | 0.378 | -0.99 | 36% |
-| 5 | 新闻分 | 10 | -0.123 | 0.277 | -1.40 | 20% |
-| 5 | 技术分 | 11 | -0.130 | 0.369 | -1.17 | 36% |
-| 5 | Kronos分 | 11 | +0.191 | 0.209 | +3.03 | 91% |
-| 5 | 20日动量基线 | 11 | -0.176 | 0.221 | -2.65 | 18% |
+| 1 | 综合分 | 16 | -0.113 | 0.350 | -1.29 | 38% |
+| 1 | 新闻分 | 15 | -0.134 | 0.327 | -1.59 | 27% |
+| 1 | 技术分 | 16 | -0.060 | 0.477 | -0.50 | 50% |
+| 1 | Kronos分 | 16 | +0.084 | 0.268 | +1.26 | 56% |
+| 1 | 20日动量基线 | 16 | -0.035 | 0.406 | -0.35 | 56% |
+| 5 | 综合分 | 12 | -0.129 | 0.365 | -1.22 | 33% |
+| 5 | 新闻分 | 11 | -0.122 | 0.263 | -1.54 | 18% |
+| 5 | 技术分 | 12 | -0.123 | 0.353 | -1.20 | 33% |
+| 5 | Kronos分 | 12 | +0.141 | 0.266 | +1.83 | 83% |
+| 5 | 20日动量基线 | 12 | -0.142 | 0.242 | -2.03 | 25% |
 | 20 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
@@ -38,8 +38,8 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 15 | -0.71% | 33% |
-| 5 | 11 | -2.49% | 45% |
+| 1 | 16 | -0.71% | 31% |
+| 5 | 12 | -2.80% | 42% |
 | 20 | 0 | 等待数据 | — |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
@@ -50,12 +50,12 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 59 | 12 | +0.01% | [-1.00%, +1.03%] |
-| 1 | watch | 168 | 18 | -0.87% | [-2.12%, +0.24%] |
-| 1 | reject | 7 | 7 | -1.01% | [-2.82%, +0.42%] |
-| 5 | research-ready | 31 | 8 | -4.52% | [-7.23%, -1.38%] |
-| 5 | watch | 136 | 14 | -4.90% | [-7.02%, -2.45%] |
-| 5 | reject | 4 | 4 | -2.04% | [-5.61%, +0.30%] |
+| 1 | research-ready | 66 | 13 | -0.08% | [-0.94%, +0.86%] |
+| 1 | watch | 176 | 19 | -0.86% | [-2.05%, +0.20%] |
+| 1 | reject | 8 | 8 | -0.68% | [-2.26%, +0.65%] |
+| 5 | research-ready | 38 | 9 | -4.23% | [-6.55%, -1.75%] |
+| 5 | watch | 144 | 15 | -4.68% | [-6.70%, -2.21%] |
+| 5 | reject | 5 | 5 | -1.09% | [-4.20%, +1.22%] |
 | 20 | research-ready | 2 | 1 | -13.73% | 预测日不足 |
 | 20 | watch | 2 | 1 | -8.44% | 预测日不足 |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
@@ -261,6 +261,18 @@
 - 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
 
+### CAI · 2026-11-30 · 5日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
+
+### NVDA · 2026-11-30 · 5日
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
 ### NVDA · 2026-12-01 · 1日
 - 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
 - 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
@@ -268,3 +280,6 @@
 - 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
 - 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### CAI · 2026-12-04 · 1日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）

@@ -6,29 +6,29 @@
       "why": "spine and orthopedic implant makers",
       "peers": {
         "GMED": {
-          "marketCapM": 9975.1,
+          "marketCapM": 10008.2,
           "ttmRevenueM": 3139.6,
-          "ps": 3.18
+          "ps": 3.19
         },
         "SIBN": {
-          "marketCapM": 1161.7,
+          "marketCapM": 1157.6,
           "ttmRevenueM": 220.7,
-          "ps": 5.26
+          "ps": 5.25
         },
         "SYK": {
-          "marketCapM": 120408.8,
+          "marketCapM": 121478.5,
           "ttmRevenueM": 26300.0,
-          "ps": 4.58
+          "ps": 4.62
         },
         "ZBH": {
-          "marketCapM": 20662.7,
+          "marketCapM": 20915.4,
           "ttmRevenueM": 8570.4,
-          "ps": 2.41
+          "ps": 2.44
         },
         "ATEC": {
-          "marketCapM": 1091.7,
+          "marketCapM": 1077.2,
           "ttmRevenueM": 839.7,
-          "ps": 1.3
+          "ps": 1.28
         }
       }
     }

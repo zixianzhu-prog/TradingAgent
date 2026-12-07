@@ -98,6 +98,7 @@
 
 | 日期 | 公司 | 文件 | 申报人 | 持股比例 | 类型 | 来源 |
 |---|---|---|---|---:|---|---|
+| 2026-12-07 | JANX | SCHEDULE 13G | Federated Hermes, Inc. | 5.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1817713/000162363226001801/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-12-01 | IBIO | SCHEDULE 13G/A | Coastlands Capital LP | 9.99% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000110465926133006/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-30 | CRBP | SCHEDULE 13G | TANG CAPITAL MANAGEMENT, LLC | 7.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000121465926014882/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-25 | YARW | SCHEDULE 13G/A | Logos Global Management LP | 9.50% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1566044/000093583626000662/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -374,7 +375,6 @@
 | 2026-04-29 | SDGR | SCHEDULE 13G | Vanguard Portfolio Management | 6.04% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000210012126000696/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-04-29 | GEHC | SCHEDULE 13G | Vanguard Capital Management | 7.31% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1932393/000210011926000496/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-04-29 | RDNT | SCHEDULE 13G | Vanguard Portfolio Management | 5.09% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/790526/000210012126000636/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-04-29 | JANX | SCHEDULE 13G | Point72 Asset Management, L.P. | 5.00% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1817713/000091957426002475/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-04-29 | ANIK | SCHEDULE 13G | Vanguard Capital Management | 5.19% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/898437/000210011926000113/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-04-28 | NVDA | SCHEDULE 13G | Vanguard Capital Management | 7.31% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000210011926000017/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-04-28 | BDSX | SCHEDULE 13G | Orin Hirschman | 7.70% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1439725/000149315226019343/xslSCHEDULE_13G_X02/primary_doc.xml) |
