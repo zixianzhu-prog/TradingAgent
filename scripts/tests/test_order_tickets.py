@@ -172,3 +172,30 @@ def test_net_cash_pipeline_value_follows_the_new_price():
          "pipelineValueM": 191, "pipelineBurnYears": 1.2, "sharesM": 85.5, "burnPerYearM": 163.3}
     out = ot.refresh_range(o, {"price": 10.0, "priceDate": "2026-12-01"}, "2026-11-28")
     assert out["price"] == 10.0 and out["pipelineValueM"] == round((10.0 - 6.76) * 85.5)
+
+
+def test_below_floor_market_context_and_recent_sources(tmp_path, monkeypatch):
+    import sqlite3
+    import pandas as pd
+    dates = pd.date_range('2026-08-01', periods=70, freq='B')
+    def series(last):
+        return pd.Series([100.0] * 69 + [last], index=dates)
+    prices = {'X': series(75), 'XBI': series(80), 'P': series(85)}
+    market = ot.market_context('X', ['X', 'P'], prices)
+    assert market['20']['assessment'] == '与板块同跌'
+    assert abs(market['60']['peerMedianReturn'] + .15) < 1e-8
+    prices['X'] = series(65)
+    assert ot.market_context('X', ['X', 'P'], prices)['20']['assessment'] == '个股单独下跌'
+    db = tmp_path / 'news.db'
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE articles (title, url, published_at)')
+        conn.executemany('INSERT INTO articles VALUES (?, ?, ?)', [('X Inc announces results', 'https://example.test', '2026-12-01'), ('unrelated text', 'https://example.test/2', '2026-12-01')])
+    news, status = ot.recent_company_news('X Inc', 'X', date(2026, 12, 7), db)
+    assert status == 'ok' and len(news) == 1
+    monkeypatch.setenv('SEC_USER_AGENT', 'test agent')
+    monkeypatch.setattr(ot, 'read', lambda *args: {'0': {'ticker': 'X', 'cik_str': 123}})
+    import beneficiary_mapper
+    monkeypatch.setattr(beneficiary_mapper, 'http_json', lambda *args: {'filings': {'recent': {'form': ['8-K'], 'filingDate': ['2026-12-01'], 'accessionNumber': ['0001-26-000001'], 'primaryDocument': ['doc.htm'], 'items': ['2.02, 9.01']}}})
+    filings, status = ot.recent_8k('X', date(2026, 12, 7))
+    assert status == 'ok' and filings[0]['items'] == '2.02, 9.01' and filings[0]['url'].endswith('/doc.htm')
+    assert '近30天' in ot.context_summary({'market': market, 'filings': filings, 'news': news, 'filingsStatus': 'ok', 'newsStatus': 'ok'})

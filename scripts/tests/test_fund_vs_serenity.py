@@ -95,3 +95,26 @@ def test_frozen_daily_ratings_are_read_from_the_ledger(tmp_path):
     picked = fvs.assessment_at({"companies": rows}, "TEM", "2026-11-16")
     assert picked["serenity_decision"] == "research-ready"   # the grade frozen before the signal, never a later one
     assert fvs.frozen_ratings(tmp_path / "missing.db") == []
+
+
+def test_post_window_is_separate_and_counts_market_holidays():
+    opinion = {"fund13FSignals": [{"fund": "F", "ticker": "AAA", "filed": "2026-11-16", "change": "new"}]}
+    rows = [{"ticker": "AAA", "as_of": "2026-12-01", "serenity_decision": "research-ready"}]
+    assert fvs.trading_days_after("2026-11-16", "2026-12-01") == 10
+    payload = fvs.build(opinion, {"companies": rows}, {}, datetime(2026, 12, 2, tzinfo=timezone.utc))
+    assert payload["observations"][0]["pairingType"] == "post10"
+    assert payload["summary"]["withContemporaneousSerenity"] == 0
+    assert payload["summary"]["withPost10Serenity"] == 1
+    rows.append({"ticker": "AAA", "as_of": "2026-11-15", "serenity_decision": "watch"})
+    assert fvs.matched_assessment(fvs.normalize_signals(opinion)[0], {"companies": rows}, {})[1] == "prior"
+    assert fvs.matched_assessment(fvs.normalize_signals(opinion)[0], {"companies": rows[:1] + []}, {})[1] == "post10"
+    rows[0]["as_of"] = "2026-12-02"
+    assert fvs.matched_assessment(fvs.normalize_signals(opinion)[0], {"companies": rows[:1]}, {}) == (None, None)
+
+
+def test_company_mapping_by_cik_and_sec_name():
+    registry = {"0": {"ticker": "NEW", "cik_str": 123, "title": "Example Health Inc"}}
+    assessments = {"companies": [{"ticker": "NEW", "as_of": "2026-11-10", "serenity_decision": "watch"}]}
+    for identity in ({"ticker": "OLD", "cik": "000123"}, {"ticker": "OLD", "company": "Example Health Inc"}):
+        signal = {**identity, "visibleDate": "2026-11-16"}
+        assert fvs.matched_assessment(signal, assessments, registry)[1] == "prior"

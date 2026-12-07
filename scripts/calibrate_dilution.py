@@ -3,18 +3,25 @@ and intervals with a >15% jump and an acquisition filing. At least two years
 of post-IPO observations are required; use the peer median otherwise. Peer
 observations are winsorized to [0, 15%] before quartiles; own growth is floored
 at zero. Bear/base/bull are max(base, Q3), own growth or median, min(base, Q1).
-Filing dates approximate listing and acquisition dates, not transaction proof.
+For less than two years of post-listing observations with negative trailing four-quarter
+operating cash flow, base = (1 + max(0, five years of burn minus cash and
+short-term investments) / market cap) ** (1/5) - 1 plus trailing
+four-quarter ShareBasedCompensation / market cap; bear and bull are 1.5
+and 0.5 times the uncapped base. Each is capped to [0, 25%]. Missing inputs fall back
+to peers. Filing dates approximate listing and acquisition dates, not transaction proof.
 """
 from __future__ import annotations
 import json
 import statistics
 import os
 import urllib.request
-from small_cap_stage import _opener
+import sys
 from datetime import date
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from small_cap_stage import _opener
 from calibrate_multiples import FINANCIALS, INDUSTRY, PEER_EXCLUDE
-from small_cap_stage import companyfacts
+from small_cap_stage import companyfacts, _facts, _days, CASH, INVESTMENTS, OPERATING_CF
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -96,8 +103,54 @@ def post_listing_growth(series, years):
         return (series[-1][1] / series[0][1]) ** (1 / elapsed) - 1
     return None
 
-def calibrate(companies, facts, filings=None):
+def trailing_flow(facts, tags):
+    """Latest annual flow or annual + current YTD - prior comparable YTD."""
+    flows = [x for x in _facts(facts, tags) if _days(x) and x.get('filed') and x['filed'] <= date.today().isoformat()]
+    if not flows:
+        return None
+    latest_end = max(x['end'] for x in flows)
+    latest = max((x for x in flows if x['end'] == latest_end), key=lambda x: (_days(x), x['filed']))
+    days = _days(latest)
+    if 350 <= days <= 380:
+        return latest['val']
+    annuals = [x for x in flows if 350 <= _days(x) <= 380 and x['end'] < latest_end and x['start'] < latest['start']]
+    if not annuals:
+        return None
+    annual = max(annuals, key=lambda x: (x['end'], x['filed']))
+    prior = [x for x in flows if x['start'] == annual['start'] and abs(_days(x) - days) <= 7 and x['end'] < annual['end']]
+    if not prior:
+        return None
+    return annual['val'] + latest['val'] - max(prior, key=lambda x: x['filed'])['val']
+
+def trailing_operating_cash_flow(facts):
+    return trailing_flow(facts, OPERATING_CF)
+
+def burn_calibration(facts, market_cap_m):
+    flow = trailing_operating_cash_flow(facts)
+    sbc = trailing_flow(facts, ('ShareBasedCompensation',))
+    cash = [x for x in _facts(facts, CASH) if not x.get('start') and x.get('filed') and x['filed'] <= date.today().isoformat()]
+    if flow is None or flow >= 0 or sbc is None or sbc < 0 or not cash or not market_cap_m or market_cap_m <= 0:
+        return None
+    current = max(cash, key=lambda x: (x['end'], x['filed']))
+    investments = [x for x in _facts(facts, INVESTMENTS) if not x.get('start') and x.get('filed') and x['filed'] <= date.today().isoformat() and x['end'] == current['end']]
+    total = current['val'] + (max(investments, key=lambda x: x['filed'])['val'] if investments else 0)
+    gap = max(0, -5 * flow - total)
+    raw = (1 + gap / (market_cap_m * 1e6)) ** .2 - 1
+    sbc_rate = sbc / (market_cap_m * 1e6)
+    combined = raw + sbc_rate
+    cap = lambda x: min(.25, max(0, x))
+    basis = 'burn-implied: funding gap + stock compensation'
+    return {'base': cap(combined), 'bear': cap(combined * 1.5), 'bull': cap(combined * .5),
+            'basis': {'base': basis, 'bear': basis + '; 1.5 × base', 'bull': basis + '; 0.5 × base'},
+            'burnInputs': {'operatingCashFlowTTM': flow, 'cashAndInvestments': total, 'marketCapM': market_cap_m, 'fundingGap': gap, 'fundingGapRate': raw, 'stockCompensationTTM': sbc, 'stockCompensationRate': sbc_rate}}
+
+def short_history(history):
+    observations = history['adjustedObservations']
+    return history['historyNote'] != 'listing filing unavailable' and (len(observations) < 2 or (date.fromisoformat(observations[-1][0]) - date.fromisoformat(observations[0][0])).days < 2 * 365.2425)
+
+def calibrate(companies, facts, filings=None, market_caps=None):
     filings = filings or {}
+    market_caps = market_caps or {}
     histories = {}
     for row in companies:
         t = row['ticker']
@@ -111,6 +164,13 @@ def calibrate(companies, facts, filings=None):
     out = {}
     for row in companies:
         t = row['ticker']; h = histories[t]
+        cap = market_caps.get(t)
+        if cap is None and row.get('price') and row.get('shares'):
+            cap = row['price'] * row['shares'] / 1e6
+        burn = burn_calibration(facts.get(t) or {}, cap) if short_history(h) else None
+        if burn is not None:
+            out[t] = {**h, **burn}
+            continue
         def peer_value(v): return min(.15, max(0, v))
         group = [peer_value(v['threeYear']) for name,v in histories.items() if name != t and name not in PEER_EXCLUDE and INDUSTRY.get(t) and INDUSTRY.get(name) == INDUSTRY[t] and v['threeYear'] is not None]
         scope = 'same industry peers'
@@ -162,9 +222,11 @@ def load_facts(companies):
 
 def main():
     companies = json.loads(FINANCIALS.read_text())['companies']
-    result = calibrate(companies, load_facts(companies), load_filings(companies))
+    candidates = json.loads((ROOT/'state/candidate-filter.json').read_text()).get('companies', {})
+    caps = {t: row.get('marketCapM') for t, row in candidates.items()}
+    result = calibrate(companies, load_facts(companies), load_filings(companies), caps)
     (ROOT/'state/dilution-calibration.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
-    lines = ['# 稀释率校准', '', '上市满一年后取股数，剔除符合条件的收购跳增；同行缩尾至 0–15%。基准价值方向仅反映稀释变化，其他假设不变。', '', '| 股票 | 人工 悲观/基准/乐观 | 校准 悲观/基准/乐观 | 基准稀释变化及每股价值方向 | 基准依据 |', '|---|---|---|---|---|']
+    lines = ['# 稀释率校准', '', '上市满一年后取股数，剔除符合条件的收购跳增；同行缩尾至 0–15%。基准价值方向仅反映稀释变化，其他假设不变。', '', '| 股票 | 人工 悲观/基准/乐观 | 校准 悲观/基准/乐观 | 基准稀释变化及每股价值方向 | 基准依据 | 资金缺口 / 股权激励稀释 |', '|---|---|---|---|---|---|']
     fmt = lambda x: f'{x:.1%}' if x is not None else '缺失'
     for row in companies:
         t = row['ticker']; r = result['companies'][t]
@@ -176,6 +238,8 @@ def main():
         else:
             delta = r['base'] - manual[1]
             direction = f"{delta:+.1%}；每股价值{'下降' if delta > 0 else '上升' if delta < 0 else '不变'}"
-        lines.append(f"| {t} | {' / '.join(map(fmt, manual))} | {' / '.join(map(fmt, calibrated))} | {direction} | {r['basis']['base']} |")
+        inputs = r.get('burnInputs')
+        components = f"{fmt(inputs['fundingGapRate'])} / {fmt(inputs['stockCompensationRate'])}" if inputs else '—'
+        lines.append(f"| {t} | {' / '.join(map(fmt, manual))} | {' / '.join(map(fmt, calibrated))} | {direction} | {r['basis']['base']} | {components} |")
     (ROOT/'outputs/dilution-calibration.md').write_text('\n'.join(lines)+'\n')
 if __name__ == '__main__': main()

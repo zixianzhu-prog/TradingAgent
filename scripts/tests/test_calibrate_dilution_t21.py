@@ -77,3 +77,37 @@ def test_peer_based_dilution_is_not_applied():
     cal = {'bear': .02, 'base': .01, 'bull': 0, 'basis': {'bear': 'x', 'base': 'same industry peers median; company history unavailable', 'bull': 'y'}}
     assert apply_calibrated_dilution(cases, cal) is None
     assert cases['cases']['base']['annual_share_dilution'] == .05
+
+
+def test_burn_implied_gap_and_caps():
+    from calibrate_dilution import burn_calibration, calibrate
+    def financial(cash, flow, sbc=20e6):
+        return {'facts': {'us-gaap': {
+            'CashAndCashEquivalentsAtCarryingValue': {'units': {'USD': [{'end':'2025-12-31','filed':'2026-02-01','val':cash}]}},
+            'ShareBasedCompensation': {'units': {'USD': [{'start':'2025-01-01','end':'2025-12-31','filed':'2026-02-01','val':sbc}]}},
+            'NetCashProvidedByUsedInOperatingActivities': {'units': {'USD': [{'start':'2025-01-01','end':'2025-12-31','filed':'2026-02-01','val':flow}]}}}}}
+    assert burn_calibration(financial(600e6, -100e6), 1000)['base'] == .02
+    b = burn_calibration(financial(100e6, -100e6), 1000)
+    assert abs(b['base'] - (1.4**.2 - 1 + .02)) < 1e-12
+    high = burn_calibration(financial(0, -1000e6), 1)
+    assert (high['base'], high['bear'], high['bull']) == (.25, .25, .25)
+    row = {'ticker':'NEW', 'price':10, 'shares':100e6}
+    result = calibrate([row], {'NEW':financial(100e6, -100e6)}, {'NEW':[{'form':'424B4','date':'2024-01-01'}]})['companies']['NEW']
+    assert result['basis']['base'].startswith('burn-implied')
+    cases = {'cases': {n:{} for n in ('bear','base','bull')}}
+    assert apply_calibrated_dilution(cases, result)
+    assert cases['cases']['base']['annual_share_dilution'] == result['base']
+    result['basis']['base'] = 'burn-implied: 5-year funding gap / market cap'
+    assert apply_calibrated_dilution(cases, result) is None
+    assert burn_calibration(financial(600e6, -100e6, 0), 1000)['base'] == 0
+    assert burn_calibration(financial(600e6, -100e6, 300e6), 1000)['bull'] == .15
+    missing = financial(600e6, -100e6)
+    del missing['facts']['us-gaap']['ShareBasedCompensation']
+    assert burn_calibration(missing, 1000) is None
+
+def test_trailing_cash_flow_uses_prior_ytd():
+    from calibrate_dilution import trailing_operating_cash_flow
+    flows = [{'start':'2024-01-01','end':'2024-09-30','filed':'2024-11-01','val':-60},
+             {'start':'2024-01-01','end':'2024-12-31','filed':'2025-02-01','val':-100},
+             {'start':'2025-01-01','end':'2025-09-30','filed':'2025-11-01','val':-90}]
+    assert trailing_operating_cash_flow({'facts':{'us-gaap':{'NetCashProvidedByUsedInOperatingActivities':{'units':{'USD':flows}}}}}) == -130

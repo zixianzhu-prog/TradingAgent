@@ -25,6 +25,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
+import sqlite3
+from statistics import median
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -78,6 +82,106 @@ def price_risk(tickers: list[str]) -> dict[str, dict]:
         except Exception:
             continue
     return out
+
+
+def context_prices(tickers: list[str]) -> dict:
+    """Adjusted closes on common trading dates; missing histories stay unavailable."""
+    import yfinance as yf
+    try:
+        frame = yf.download(tickers, period="5mo", auto_adjust=True, progress=False,
+                            group_by="ticker", threads=True)
+        series = {}
+        for t in tickers:
+            try:
+                sub = frame[t] if len(tickers) > 1 else frame
+                series[t] = sub["Close"].dropna()
+            except (KeyError, TypeError):
+                continue
+        return series
+    except Exception:
+        return {}
+
+
+def market_context(ticker: str, peers: list[str], prices: dict) -> dict:
+    result = {}
+    for days in (20, 60):
+        stock, benchmark = prices.get(ticker), prices.get("XBI")
+        returns = {}
+        if stock is not None and benchmark is not None:
+            common = stock.index.intersection(benchmark.index).sort_values()
+            if len(common) > days:
+                start, end = common[-days - 1], common[-1]
+                for name in [ticker, "XBI"] + [p for p in peers if p != ticker and p != "XBI"]:
+                    values = prices.get(name)
+                    if values is not None and start in values.index and end in values.index:
+                        a, b = float(values.loc[start]), float(values.loc[end])
+                        if a > 0:
+                            returns[name] = b / a - 1
+                peer_returns = [returns[p] for p in peers if p != ticker and p != "XBI" and p in returns]
+                result[str(days)] = {"stockReturn": returns.get(ticker), "xbiReturn": returns.get("XBI"),
+                                     "peerMedianReturn": median(peer_returns) if peer_returns else None,
+                                     "peerCount": len(peer_returns), "startDate": str(start)[:10], "endDate": str(end)[:10]}
+                stock_return, xbi = returns.get(ticker), returns.get("XBI")
+                result[str(days)]["assessment"] = ("与板块同跌" if xbi < 0 and stock_return >= xbi - 0.10 else "个股单独下跌") if stock_return is not None and xbi is not None and stock_return < 0 else "无法判断下跌归因"
+                continue
+        result[str(days)] = {"stockReturn": None, "xbiReturn": None, "peerMedianReturn": None,
+                             "peerCount": 0, "assessment": "行情不足，无法判断"}
+    return result
+
+
+def recent_company_news(company: str, ticker: str, today: date, path: Path | None = None) -> tuple[list, str]:
+    path = path or ROOT / "trend-agent/state/daily-news.db"
+    if not path.exists():
+        return [], "unavailable"
+    try:
+        with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
+            rows = db.execute("SELECT title, url, published_at FROM articles WHERE substr(published_at,1,10) >= ? AND substr(published_at,1,10) <= ?", ((today - timedelta(days=30)).isoformat(), today.isoformat())).fetchall()
+        terms = [x for x in (company, ticker) if x]
+        found = [{"title": title, "url": url, "date": published[:10]} for title, url, published in rows
+                 if any(re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", title, re.I) for term in terms)]
+        return found, "ok"
+    except sqlite3.Error:
+        return [], "unavailable"
+
+
+def recent_8k(ticker: str, today: date) -> tuple[list, str]:
+    agent = os.environ.get("SEC_USER_AGENT")
+    if not agent:
+        return [], "unavailable"
+    try:
+        import beneficiary_mapper as mapper
+        mapping = read(ROOT / "state/sec-company-tickers.json", {})
+        cik = next((v["cik_str"] for v in mapping.values() if v.get("ticker", "").upper() == ticker.upper()), None)
+        if cik is None:
+            return [], "unavailable"
+        recent = mapper.http_json(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", agent)["filings"]["recent"]
+        found = []
+        for i, form in enumerate(recent.get("form", [])):
+            day = recent["filingDate"][i]
+            if form not in ("8-K", "8-K/A") or not ((today - timedelta(days=30)).isoformat() <= day <= today.isoformat()):
+                continue
+            accession = recent["accessionNumber"][i].replace("-", "")
+            items = (recent.get("items") or [])[i] if i < len(recent.get("items") or []) else ""
+            found.append({"title": f"{form} ({items or 'Item 未提供'})", "items": items,
+                          "date": day, "url": f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession}/{recent['primaryDocument'][i]}"})
+        return found, "ok"
+    except Exception:
+        return [], "unavailable"
+
+
+def context_summary(context: dict) -> str:
+    def pct(value):
+        return "数据不足" if value is None else f"{value:+.1%}"
+    parts = []
+    for days in ("20", "60"):
+        row = context["market"][days]
+        parts.append(f"{days}交易日：个股{pct(row['stockReturn'])}、XBI {pct(row['xbiReturn'])}、同行中位数{pct(row['peerMedianReturn'])}（{row['assessment']}）")
+    filings, news = context["filings"], context["news"]
+    if not filings and not news and context["filingsStatus"] == context["newsStatus"] == "ok":
+        parts.append("近30天没有公司公告或新闻")
+    else:
+        parts.append(f"近30天：8-K {len(filings)}条，新闻 {len(news)}条" + ("（部分来源不可用）" if "unavailable" in (context["filingsStatus"], context["newsStatus"]) else ""))
+    return "；".join(parts) + "。"
 
 
 def flip_points(o: dict, rnpv: dict | None) -> list[str]:
@@ -429,6 +533,15 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
         ctx["risk"].update(price_fn([r["ticker"] for r in queue_extra]))
         ctx["trends"].update(growth_trends([r["ticker"] for r in queue_extra]))
     tickets = [ticket(r, ctx, portfolio, today) for r in ranking + small_rows + queue_extra]
+    below = [x for x in tickets if x["action"] == "starter" and any("is below the safety floor" in reason for reason in x["reasons"])]
+    if below:
+        peers = [x["ticker"] for x in tickets]
+        prices = context_prices(list(dict.fromkeys(peers + ["XBI"])))
+        for x in below:
+            filings, filing_status = recent_8k(x["ticker"], today)
+            news, news_status = recent_company_news(x.get("company") or "", x["ticker"], today)
+            x["belowFloorContext"] = {"market": market_context(x["ticker"], peers, prices), "filings": filings,
+                                      "filingsStatus": filing_status, "news": news, "newsStatus": news_status}
     order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
     tickets.sort(key=lambda x: (order[x["action"]], x.get("rank") or 99))
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "portfolioUsd": portfolio,
@@ -460,6 +573,11 @@ def report(payload: dict) -> str:
             continue
         lines += ["", f"## {x['ticker']} · {ACTION_ZH[x['action']]} {x['positionPct']:.1%}（${x['positionUsd']:,}）", ""]
         lines += [f"- 理由：{'；'.join(x['reasons'])}", f"- Serenity：{x['serenityDecision']}，分档 {x['serenityTier']}"]
+        if x.get("belowFloorContext"):
+            context = x["belowFloorContext"]
+            lines.append("- 跌破底线背景：" + context_summary(context))
+            for item in context["filings"] + context["news"]:
+                lines.append(f"  - {item['date']} [{item['title']}]({item['url']})")
         if x["sizeAdjustments"]:
             lines.append(f"- 仓位调整：{'；'.join(x['sizeAdjustments'])}")
         lines.append(f"- 加仓：{x['scalePlan']}" + (f"（近期信号：{'、'.join(x['scaleCues'])}）" if x["scaleCues"] else ""))
