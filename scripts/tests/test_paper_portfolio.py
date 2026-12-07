@@ -27,8 +27,8 @@ def test_snapshot_executes_next_session_and_respects_frozen_limit():
     assert next(row for row in trades if row["ticker"] == "AAA")["status"] == "filled"
     assert next(row for row in trades if row["ticker"] == "BBB")["status"] == "limit-not-reached"
     assert not any(row["ticker"] == "WAIT" for row in trades)
-    # 10% bought at 10 and marked at 11; 90% remains zero-return cash.
-    assert payload["agent"]["daily"][0]["nav"] == pytest.approx(1.01)
+    # 10% bought at 10 plus slippage and commission, then marked at 11.
+    assert payload["agent"]["daily"][0]["nav"] == pytest.approx(1.00989)
 
 
 def test_weight_change_trades_and_contributions_reconcile_to_nav():

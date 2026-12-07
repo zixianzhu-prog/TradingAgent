@@ -14,6 +14,7 @@ import json
 import math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from approve_order import read_approvals, decision_for, expiry
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "outputs/order-ticket-ledger.jsonl"
@@ -122,6 +123,7 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
     shares: dict[str, float] = {}
     prior_closes: dict[str, float] = {}
     cash = previous_nav = 1.0
+    commission = 1.0 / 100000.0
     cumulative_turnover = 0.0
     contributions: dict[str, float] = {}
     daily, trades = [], []
@@ -142,7 +144,7 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
         snapshot = schedule.get(day)
         if snapshot:
             targets = snapshot["targets"]
-            all_tickers = sorted(held | set(targets))
+            all_tickers = sorted(set(snapshot["tradeTickers"]) if "tradeTickers" in snapshot else held | set(targets))
             desired = {}
             for ticker in all_tickers:
                 bar = bars.get(ticker)
@@ -154,12 +156,14 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
                 if not bar or wanted is None or wanted >= current:
                     continue
                 delta = wanted - current
-                cash -= delta * bar[0]
+                execution_price = bar[0] * 0.999
+                contributions[ticker] = contributions.get(ticker, 0.0) - abs(delta) * (bar[0] - execution_price) - commission
+                cash -= delta * execution_price + commission
                 shares[ticker] = wanted
-                notional = abs(delta * bar[0])
+                notional = abs(delta * execution_price)
                 day_turnover += notional / pre_open if pre_open else 0.0
                 trades.append({"adviceDate": snapshot["adviceDate"], "date": day, "ticker": ticker,
-                               "side": "sell", "price": bar[0], "weightTarget": targets.get(ticker, 0.0),
+                               "side": "sell", "price": execution_price, "commission": commission, "weightTarget": targets.get(ticker, 0.0),
                                "notional": notional, "status": "filled"})
 
             for ticker in all_tickers:
@@ -176,15 +180,19 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
                                    "weightTarget": targets.get(ticker, 0.0), "status": "limit-not-reached"})
                     continue
                 delta = wanted - current
-                notional = delta * bar[0]
-                if notional > cash + 1e-12:
-                    delta = max(0.0, cash / bar[0])
-                    notional = delta * bar[0]
-                cash -= notional
+                execution_price = bar[0] * 1.001
+                notional = delta * execution_price
+                if notional + commission > cash + 1e-12:
+                    delta = max(0.0, (cash - commission) / execution_price)
+                    notional = delta * execution_price
+                if delta <= 0:
+                    continue
+                cash -= notional + commission
+                contributions[ticker] = contributions.get(ticker, 0.0) - delta * (execution_price - bar[0]) - commission
                 shares[ticker] = current + delta
                 day_turnover += notional / pre_open if pre_open else 0.0
                 trades.append({"adviceDate": snapshot["adviceDate"], "date": day, "ticker": ticker,
-                               "side": "buy", "price": bar[0], "close": bar[1], "limitPrice": limit,
+                               "side": "buy", "price": execution_price, "commission": commission, "close": bar[1], "limitPrice": limit,
                                "weightTarget": targets.get(ticker, 0.0), "notional": notional, "status": "filled"})
 
         live = {ticker for ticker, quantity in shares.items() if abs(quantity) > 1e-12}
@@ -225,11 +233,39 @@ def summary(result: dict) -> dict:
             "maxDrawdown": max_drawdown(daily), "turnover": result["turnover"]}
 
 
-def build(rows: list[dict], price_rows: dict[str, list[dict]], generated_at: datetime | None = None) -> dict:
+def approved_schedule(rows, approvals, calendar):
+    # Decisions only become available after their recorded day; never backdate fills.
+    schedule, targets, limits = {}, {}, {}
+    latest = {(str(r['date'])[:10], str(r['ticker']).upper()): r for r in rows}
+    applied = set()
+    for session in calendar:
+        changed = False
+        trade_tickers = set()
+        for (day, ticker), row in sorted(latest.items()):
+            if row.get('action') not in ACTIVE_ACTIONS or day >= session or session > expiry(day).isoformat():
+                continue
+            ticket = dict(row, ticker=ticker, positionUsd=row.get('positionUsd', (row.get('positionPct') or 0) * 100000))
+            # Only decisions made before this session may drive its opening trade.
+            prior = date.fromisoformat(session) - timedelta(days=1)
+            decision = decision_for(approvals, ticket, day, prior)
+            key = (day, ticker)
+            if decision and decision.get('decision') == 'approve' and key not in applied:
+                targets[ticker] = float(row.get('positionPct') or 0)
+                limits[ticker] = row.get('limitPrice')
+                applied.add(key)
+                changed = True
+                trade_tickers.add(ticker)
+        if changed:
+            schedule[session] = {'adviceDate': session, 'targets': dict(targets), 'limits': dict(limits), 'pool': sorted(targets), 'tradeTickers': sorted(trade_tickers)}
+    return schedule
+
+
+def build(rows: list[dict], price_rows: dict[str, list[dict]], generated_at: datetime | None = None, approvals=None) -> dict:
     snapshots = target_snapshots(rows)
     schedule = execution_schedule(snapshots, market_calendar(price_rows))
     xbi_schedule, random_schedule = benchmark_schedules(schedule)
     agent = simulate(schedule, price_rows, enforce_limits=True)
+    approved = simulate(approved_schedule(rows, approvals or [], market_calendar(price_rows)), price_rows, enforce_limits=True)
     xbi = simulate(xbi_schedule, price_rows, enforce_limits=False)
     random_result = simulate(random_schedule, price_rows, enforce_limits=False)
     agent_summary, xbi_summary, random_summary = summary(agent), summary(xbi), summary(random_result)
@@ -243,6 +279,7 @@ def build(rows: list[dict], price_rows: dict[str, list[dict]], generated_at: dat
             "target": "buy/starter uses positionPct; every other action is zero",
             "execution": "next market session open; close fallback; agent buy does not fill when that session close is above frozen limitPrice",
             "cashReturn": 0,
+            "costs": "10 bps adverse slippage and $1 commission per trade; $100,000 initial capital",
             "randomSeed": RANDOM_SEED,
         },
         "status": "样本不足，仅供观察" if sessions < MIN_SESSIONS else "可进行描述性评估，仍不代表预测有效",
@@ -250,6 +287,7 @@ def build(rows: list[dict], price_rows: dict[str, list[dict]], generated_at: dat
         "snapshots": len(snapshots),
         "agent": {**agent_summary, "daily": agent["daily"], "trades": agent["trades"],
                   "contributions": agent["contributions"]},
+        "approved": {**summary(approved), "daily": approved["daily"], "trades": approved["trades"], "contributions": approved["contributions"]},
         "xbi": {**xbi_summary, "daily": xbi["daily"], "trades": xbi["trades"]},
         "random": {**random_summary, "daily": random_result["daily"], "trades": random_result["trades"]},
         "excessXbi": agent_summary["cumulativeReturn"] - xbi_summary["cumulativeReturn"],
@@ -273,7 +311,8 @@ def render(payload: dict) -> str:
         f"> 当前状态：**{payload['status']}**（组合交易日 {agent['sessions']}；最低要求 {payload['minimumSessions']}）。", "",
         "## 结果", "",
         "| 组合 | 累计收益 | 最大回撤 | 累计换手率 |", "| --- | ---: | ---: | ---: |",
-        f"| Serenity 纸面组合 | {pct(agent['cumulativeReturn'])} | {pct(agent['maxDrawdown']['value'])} | {pct(agent['turnover'])} |",
+        f"| 已批准组合 | {pct(payload['approved']['cumulativeReturn'])} | {pct(payload['approved']['maxDrawdown']['value'])} | {pct(payload['approved']['turnover'])} |",
+        f"| Serenity 模型组合 | {pct(agent['cumulativeReturn'])} | {pct(agent['maxDrawdown']['value'])} | {pct(agent['turnover'])} |",
         f"| XBI 等仓位基准 | {pct(xbi['cumulativeReturn'])} | {pct(xbi['maxDrawdown']['value'])} | {pct(xbi['turnover'])} |",
         f"| 固定种子随机组合 | {pct(random['cumulativeReturn'])} | {pct(random['maxDrawdown']['value'])} | {pct(random['turnover'])} |", "",
         f"- 相对 XBI 超额：**{pct(payload['excessXbi'])}**",
@@ -288,7 +327,8 @@ def render(payload: dict) -> str:
         lines.append(f"| {trade.get('adviceDate','—')} | {trade.get('date','—')} | {trade['ticker']} | {trade['side']} | "
                      f"{trade['status']} | {money(trade.get('price'))} | {money(trade.get('limitPrice'))} |")
     lines += ["", "## 规则与边界", "",
-              "- 每个建议日按完整目标仓位快照处理；未投资部分保留为零收益现金。",
+              "- 模型组合按完整目标仓位快照处理；已批准组合只处理有效批准，审批记录次日才可成交。",
+              "- 两种组合以 10 万美元初始本金计，每笔成交加不利滑点 10 个基点及 1 美元佣金；基准也采用相同成本。",
               "- 建议只在下一交易日处理，避免使用建议日收盘后的信息。",
               "- 买入若下一交易日收盘价高于冻结限价则不成交；卖出不受买入限价限制。",
               "- XBI 使用相同总仓位；随机组合使用相同持仓数量和仓位权重、同日候选池及固定种子。",
@@ -328,7 +368,7 @@ def main() -> None:
     prices = download_ohlc(tickers, start, (date.today() + timedelta(days=2)).isoformat())
     if not prices.get("XBI"):
         raise RuntimeError("No XBI market calendar downloaded; refusing to write an empty report")
-    payload = build(rows, prices)
+    payload = build(rows, prices, approvals=read_approvals())
     Path(args.json_output).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(args.markdown_output).write_text(render(payload), encoding="utf-8")
     print(json.dumps({"sessions": payload["agent"]["sessions"], "status": payload["status"],
