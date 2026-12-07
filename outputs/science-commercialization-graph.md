@@ -20,7 +20,6 @@
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 9 | 0 | 4 | 0 | 0 | 0 | 0 | science-linked |
 | OCGN | 1 | 1 | 3 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -32,6 +31,7 @@
 | TEM | 1 | 2 | 0 | 1 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | CBIO | 0 | 0 | 0 | 3 | 8 | 0 | 0 | 0 | evidence-fragment |
 | DTIL | 1 | 1 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 9 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | MGTX | 0 | 0 | 2 | 1 | 7 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | ZNTL | 1 | 1 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | AVBP | 0 | 1 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
@@ -356,26 +356,25 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
 
-## IONS · IONIS PHARMACEUTICALS INC
+## OCGN · Ocugen, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
 
 **尚缺证据**
-- 缺公司专利、专利受让或大学技术许可的明确证据
-- 缺 13D/13G 重要股东证据；这与公司融资是两个不同信号
+- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
 - 缺大药厂付费、许可或具有经济条款的合作证据
 - 缺 IND 生效或已登记临床试验证据
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefaan S. P. Hessmann is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Khaled Kahouli is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefan Gugler is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Michael Plainer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Klaus Robert Müller is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Niklas W. A. Gebauer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1038/s42256-026-01329-2) · researcher_company_affiliation：Ravi Shah is affiliated with Institute for Foundations of Machine Learning on Generating proteins with computationally predicted functions and multiple states via multimodal diffusion
-- [OpenAlex author affiliation](https://doi.org/10.1038/s42256-026-01329-2) · researcher_company_affiliation：Adam R. Klivans is affiliated with Institute for Foundations of Machine Learning on Generating proteins with computationally predicted functions and multiple states via multimodal diffusion
+- [OpenAlex company institution](https://doi.org/10.3389/fopht.2023.1327883) · company_authored_research：19 papers since 2023-12-01 list Ocugen, Inc. (United States) as an author institution; most cited: Geographic atrophy: pathophysiology and current therapeutic strategies
+- [OpenAlex author affiliation](https://doi.org/10.3389/fopht.2023.1327883) · researcher_company_affiliation：Kalpana Rajanala, Farokh Dotiwala, Arun K. Upadhyay affiliated with Ocugen, Inc. (United States) on Geographic atrophy: pathophysiology and current therapeutic strategies
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：These licensing and development arrangements include the licensing agreement with The Schepens Eye Research Institute, Inc.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement (as amended, the "WU License Agreement") with Washington University in St. Louis ("Washington University") with respect to mucosal COVID-19 vaccines in the United States, Canada, Europe, Japan, South Korea, Australia, China, and Hong Kong (the "Mucosal Vaccine Territory")
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement with the University of Colorado ("CU") pursuant to which we acquired rights to the transferrin-tumstatin fusion protein technology used in our OCU200 product candidate.
+- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1372299/000162828026069835/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $38.6M (10-K); 2025-01-01 to 2025-12-31: $19.9M (10-K); 2026-01-01 to 2026-09-30: $23.4M (10-Q)
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000127417326000196/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：JANUS HENDERSON GROUP Ltd. reported beneficial ownership of 3.0% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000009375126000513/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：STATE STREET CORPORATION reported beneficial ownership of 6.3% on SCHEDULE 13G.
 
 ## 如何补齐
 

@@ -1,6 +1,6 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-05T22:53:36.874421+00:00
+生成时间：2026-12-07T05:35:12.580938+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
@@ -54,4 +54,4 @@
 - [NVIDIA and US Technology Leaders Make Agents Faster and Safer](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 - [NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research](https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research) — NVIDIA News · Tue, 01 Dec 2026 10:00:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261205-175333.json`
+市场快照文件：`outputs/nvidia-market/run-20261207-003509.json`
