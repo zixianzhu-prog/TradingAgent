@@ -55,7 +55,7 @@ def test_openalex_cache_and_scientist_matching():
     data = n.build(radar, {'works': []}, person_cache=cache)
     assert data['summary']['scientistCompanies'] == 1
     assert len(data['companies'][0]['matches']) == 2
-    assert '同名需人工确认' in n.render(data)
+    assert 'Jane Doe' in n.render(data)
     assert '2022-01-01' in calls[1][1]['filter']
 
 
@@ -71,3 +71,35 @@ def test_openalex_institution_and_failed_query_retry():
     empty = {}
     assert n.fetch_people({'filings': [filing]}, empty, fail)
     assert not empty
+
+
+def test_common_names_are_skipped_and_institution_match_is_strong():
+    import new_company_funding as ncf
+    filing = {'company': 'Galvanize Therapeutics, Inc.', 'relatedPersons': [{'name': 'David Lewis', 'relationships': ['Director']},
+                                                                            {'name': 'Iker Huerga', 'relationships': ['Executive Officer']}]}
+    author = lambda inst: {'author': {'display_name': 'x', 'id': 'A1', 'last_known_institutions': [{'display_name': inst}]},
+                           'works': [{'topics': [{'display_name': 'Cancer research'}]}], 'recentWorksCount': 6}
+    cache = {'david lewis': {'authors': [author('U')] * 5}, 'iker huerga': {'authors': [author('Galvanize Research Lab')]}}
+    m = ncf.scientist_matches(filing, cache)
+    assert [x['person'] for x in m] == ['Iker Huerga'] and m[0]['strong'] and m[0]['sameName'] == 1
+
+
+def test_lookup_stops_after_repeated_rate_limits(monkeypatch):
+    import new_company_funding as ncf
+    monkeypatch.setattr(ncf, 'MAX_RATE_LIMITED', 2)
+    radar = {'filings': [{'company': 'X', 'relatedPersons': [{'name': f'Person Number{i}', 'relationships': ['Director']} for i in range(6)]}]}
+    calls = []
+    def get(endpoint, params):
+        calls.append(params['search']); raise OSError('HTTP Error 429')
+    cache = {}
+    errors = ncf.fetch_people(radar, cache, get=get)
+    assert len(calls) == 2 and cache == {} and len(errors) == 6
+
+
+def test_generic_industry_words_do_not_make_a_strong_match():
+    import new_company_funding as ncf
+    filing = {'company': 'Alpfa Medical, Inc.', 'relatedPersons': [{'name': 'Andrew Elbardissi', 'relationships': ['Director']}]}
+    hit = {'author': {'display_name': 'A', 'id': 'A1', 'last_known_institutions': [{'display_name': 'Beth Israel Deaconess Medical Center'}]},
+           'works': [{'topics': [{'display_name': 'Medicine'}]}], 'recentWorksCount': 3}
+    m = ncf.scientist_matches(filing, {'andrew elbardissi': {'authors': [hit]}})
+    assert m and not m[0]['strong']

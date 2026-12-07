@@ -74,6 +74,31 @@ def below_floor_text(tickets: dict) -> str:
     return "；".join(parts) + "。这几家只给试探仓，要先读完季报、确认不是基本面变坏，再决定是否升为正常仓位。"
 
 
+def newco_rows(limit: int = 6) -> str:
+    """Form D companies whose filing names one of our tracked core people, or a scientist whose OpenAlex institution
+    contains the company's distinctive name. Both still need a person to confirm it is the same individual."""
+    rows = []
+    for c in load("state/new-company-funding.json", {}).get("companies", []):
+        clues = []
+        for m in c.get("matches", []):
+            if m.get("type") == "tracked_person":
+                clues.append(f"我们追踪的 {m['ticker']} {m['trackedName']}（{m.get('title') or '职务未列明'}）任本公司{'、'.join(m.get('relationships') or []) or '关联人'}")
+            elif m.get("type") == "scientist" and m.get("strong"):
+                # Unique-name matches stay in outputs/new-company-funding.md: too often a different person to show Peter.
+                kind = "作者机构含公司名"
+                clues.append(f"{m['person']}：OpenAlex {kind}，近 5 年论文 {m.get('recentWorksCount')} 篇（{'、'.join((m.get('topics') or [])[:2]) or '主题未列明'}）")
+        if clues:
+            rows.append((c.get("sold") or 0, c.get("company"), c.get("url"), clues))
+    rows.sort(key=lambda r: -r[0])
+    if not rows:
+        return '<tr><td colspan="3">今天没有对得上的新公司。</td></tr>'
+    out = []
+    for sold, name, url, clues in rows[:limit]:
+        out.append(f'<tr><td><a href="{esc(url)}" rel="noopener" target="_blank">{esc(name)}</a></td><td>${sold / 1e6:,.1f}M</td>'
+                   f'<td>{"<br>".join(esc(x) for x in clues[:3])}（需人工确认是同一人）</td></tr>')
+    return "".join(out)
+
+
 def readiness_rows() -> str:
     """How far today's tickets are from a real order: track record, second-source data check, human approval,
     invalidation checks, broker. Each row is built from today's files; nothing is typed in."""
@@ -191,12 +216,13 @@ def build() -> str:
         "UNDER1B": under,
         "BELOW_FLOOR": below_floor_text(tickets),
         "READINESS": readiness_rows(),
+        "NEWCO": newco_rows(),
         "CHANGES": changes_line(load("state/daily-changes.json", {})),
         "ROWS": json.dumps(chart_rows(tickets, companies), ensure_ascii=False).replace("</", "<\\/"),   # safe inside <script>
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:
