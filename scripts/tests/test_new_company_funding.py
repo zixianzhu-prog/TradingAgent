@@ -36,3 +36,38 @@ def test_tracked_core_person_in_a_new_form_d():
     assert m['type'] == 'tracked_person' and m['ticker'] == 'TEM' and m['candidate']
     assert data['summary']['trackedPeopleCompanies'] == 1 and '核心人物' in ncf.render(data)
     assert ncf.build(radar, {'works': []}, {'companies': {}})['companies'] == []
+
+
+def test_openalex_cache_and_scientist_matching():
+    import new_company_funding as n
+    radar = {'filings': [{'company': 'Acme Labs', 'cik': '1', 'sold': 12, 'url': 'form', 'relatedPersons': [{'name': 'Jane Doe', 'relationships': ['Director']}]}]}
+    calls = []
+    def get(endpoint, params):
+        calls.append((endpoint, params))
+        if endpoint == 'authors':
+            return {'results': [{'id': 'https://openalex.org/A1', 'display_name': 'Jane Doe', 'works_count': 5}, {'id': 'https://openalex.org/A2', 'display_name': 'Jane Doe', 'works_count': 8}, {'id': 'https://openalex.org/A3', 'display_name': 'Janet Doe', 'works_count': 20}, {'id': 'https://openalex.org/A4', 'display_name': 'Jane Doe', 'works_count': 4}], 'meta': {'count': 4}}
+        return {'results': [{'display_name': 'Study', 'id': 'https://openalex.org/W1', 'cited_by_count': 4, 'topics': [{'display_name': 'Cancer biology'}]}], 'meta': {'count': 1}}
+    cache = {}
+    assert n.fetch_people(radar, cache, get, 2026) == []
+    assert len(calls) == 3
+    n.fetch_people(radar, cache, get, 2026)
+    assert len(calls) == 3
+    data = n.build(radar, {'works': []}, person_cache=cache)
+    assert data['summary']['scientistCompanies'] == 1
+    assert len(data['companies'][0]['matches']) == 2
+    assert '同名需人工确认' in n.render(data)
+    assert '2022-01-01' in calls[1][1]['filter']
+
+
+def test_openalex_institution_and_failed_query_retry():
+    import new_company_funding as n
+    filing = {'company': 'Acme Labs Inc', 'relatedPersons': [{'name': 'Jane Doe', 'relationships': ['Executive Officer']}]}
+    cache = {'jane doe': {'authors': [{'author': {'display_name': 'Jane Doe', 'id': 'a', 'works_count': 5, 'affiliations': [{'institution': {'display_name': 'Acme Research'}}]}, 'works': [], 'recentWorksCount': 0}]}}
+    assert len(n.scientist_matches(filing, cache)) == 1
+    filing['company'] = 'Other Labs'
+    assert not n.scientist_matches(filing, cache)
+    def fail(*args):
+        raise OSError('offline')
+    empty = {}
+    assert n.fetch_people({'filings': [filing]}, empty, fail)
+    assert not empty

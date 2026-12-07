@@ -6,7 +6,7 @@ from pathlib import Path
 from approve_order import ROOT, TICKETS, read_approvals, order_date, expiry, sessions_after, decision_for
 
 
-def render(payload, approvals, today=None):
+def render(payload, approvals, today=None, account=None):
     today = today or date.today()
     day = order_date(payload)
     lines = ['# 纸面订单', '', '> 纸面模拟，本系统不连接券商；真实下单由人在券商完成。', '',
@@ -15,6 +15,8 @@ def render(payload, approvals, today=None):
         if t.get('action') not in {'buy', 'starter'}:
             continue
         limit, amount = t.get('limitPrice'), t.get('positionUsd')
+        if isinstance(account, dict) and isinstance(account.get('accountUsd'), (int, float)) and account['accountUsd'] > 0 and isinstance(t.get('positionPct'), (int, float)):
+            amount = account['accountUsd'] * t['positionPct']
         shares = math.floor(amount / limit) if isinstance(amount, (int, float)) and isinstance(limit, (int, float)) and limit > 0 and amount >= 0 else None
         price = t.get('price')
         adv = t.get('adv20Usd') # Do not use risk.advUsd: it is a 60-day average.
@@ -60,7 +62,11 @@ def main():
     for ticket in payload['tickets']:
         if ticket.get('action') in {'buy', 'starter'}:
             refresh_market(ticket)
-    (ROOT / 'outputs/order-sheet.md').write_text(render(payload, read_approvals()), encoding='utf-8')
+    try:
+        account = json.loads((ROOT / 'trend-agent/account.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        account = None
+    (ROOT / 'outputs/order-sheet.md').write_text(render(payload, read_approvals(), account=account), encoding='utf-8')
 
 if __name__ == '__main__':
     main()

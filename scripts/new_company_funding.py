@@ -4,6 +4,8 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))   # runs under python3 -I in the daily script
 from form_d_radar import AI
 
@@ -30,7 +32,91 @@ def people_index(key_people):
     return index
 
 
-def build(radar, frontier, key_people=None):
+OPENALEX = 'https://api.openalex.org/'
+TOPIC = re.compile(r"medic|health|clinical|disease|biolog|biomed|genetic|molecular|cancer|drug|pharma|chem|artificial intelligence|machine learning|deep learning", re.I)
+COMPANY_STOP = {'inc', 'llc', 'ltd', 'corp', 'corporation', 'company', 'co', 'the', 'holdings', 'group', 'bio', 'biotech', 'therapeutics', 'pharmaceuticals', 'technologies', 'technology', 'health', 'life', 'sciences'}
+
+
+def openalex_get(endpoint, params):
+    url = OPENALEX + endpoint + '?' + urlencode(params)
+    with urlopen(Request(url, headers={'User-Agent': 'ResearchFundingMonitor/1.0', 'Accept': 'application/json'}), timeout=20) as response:
+        return json.load(response)
+
+
+def eligible_person(person):
+    roles = person.get('relationships') or []
+    return any(re.search(r'executive officer|director', role, re.I) for role in roles) and name_parts(person.get('name', ''))
+
+
+def fetch_people(radar, cache, get=openalex_get, year=None):
+    """Cache only complete successful queries, so transient failures can be retried."""
+    year = year or datetime.now(timezone.utc).year
+    errors = []
+    for filing in radar.get('filings', []):
+        if filing.get('ticker') or filing.get('status') == 'listed':
+            continue
+        for person in filing.get('relatedPersons') or []:
+            if not eligible_person(person):
+                continue
+            name = person['name']
+            key = name.casefold().strip()
+            if key in cache:
+                continue
+            try:
+                authors = []
+                page = 1
+                while True:
+                    result = get('authors', {'search': name, 'per-page': 200, 'page': page})
+                    batch = result['results']
+                    for author in batch:
+                        if name_parts(author.get('display_name', '')) != name_parts(name) or author.get('works_count', 0) < 5:
+                            continue
+                        works = []
+                        work_page = 1
+                        while True:
+                            response = get('works', {'filter': 'author.id:' + author['id'].rsplit('/', 1)[-1] + ',from_publication_date:' + str(year - 4) + '-01-01', 'per-page': 200, 'page': work_page, 'sort': 'cited_by_count:desc'})
+                            works.extend(response['results'])
+                            if len(works) >= response['meta']['count'] or not response['results']:
+                                break
+                            work_page += 1
+                        authors.append({'author': author, 'works': works, 'recentWorksCount': response['meta']['count']})
+                    if page * 200 >= result['meta']['count'] or not batch:
+                        break
+                    page += 1
+                cache[key] = {'name': name, 'queriedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'authors': authors}
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                errors.append((name, str(exc)))
+    return errors
+
+
+def scientist_matches(filing, cache):
+    words = {w.casefold() for w in re.findall(r'[A-Za-z0-9]+', filing.get('company') or '') if len(w) >= 4 and w.casefold() not in COMPANY_STOP}
+    matches = []
+    for person in filing.get('relatedPersons') or []:
+        if not eligible_person(person):
+            continue
+        entry = cache.get(person['name'].casefold().strip(), {})
+        for hit in entry.get('authors', []):
+            author, works = hit['author'], hit['works']
+            institutions = list(author.get('last_known_institutions') or [])
+            institutions += [a.get('institution') or {} for a in author.get('affiliations') or []]
+            institution_names = [i.get('display_name', '') for i in institutions]
+            matched_institutions = [n for n in institution_names if words & {w.casefold() for w in re.findall(r'[A-Za-z0-9]+', n)}]
+            topics = []
+            for work in works:
+                topics.extend(t.get('display_name', '') for t in (work.get('topics') or []) + (work.get('concepts') or []) if TOPIC.search(t.get('display_name', '')))
+            if not matched_institutions and not topics:
+                continue
+            top = max(works, key=lambda w: w.get('cited_by_count') or 0, default={})
+            matches.append({'type': 'scientist', 'person': person['name'], 'relationships': person.get('relationships', []),
+                            'author': author.get('display_name'), 'authorUrl': author.get('id'), 'worksCount': author.get('works_count'),
+                            'recentWorksCount': hit['recentWorksCount'], 'topics': list(dict.fromkeys(topics)),
+                            'institutions': list(dict.fromkeys(matched_institutions)), 'paperTitle': top.get('display_name') or top.get('title'),
+                            'paperUrl': top.get('doi') or top.get('id'), 'candidate': True})
+    return matches
+
+
+def build(radar, frontier, key_people=None, person_cache=None):
     works = frontier.get('works', [])
     tracked = people_index(key_people)
     rows = []
@@ -61,6 +147,7 @@ def build(radar, frontier, key_people=None):
                 matches.append({'type': 'tracked_person', 'person': person['name'], 'relationships': person.get('relationships', []),
                                 'ticker': hit['ticker'], 'listedCompany': hit['company'], 'title': hit['title'],
                                 'founder': hit['founder'], 'trackedName': hit['name'], 'candidate': True})
+        matches.extend(scientist_matches(filing, person_cache or {}))
         ai = AI.search(filing.get('company') or '')
         if ai:
             matches.append({'type': 'company_ai', 'sourceText': filing['company'], 'keyword': ai.group()})
@@ -79,8 +166,9 @@ def build(radar, frontier, key_people=None):
     rows = list(unique.values())
     frontier_rows = [r for r in rows if any(m['type'] in ('author', 'technology') for m in r['matches'])]
     people_rows = [r for r in rows if any(m['type'] == 'tracked_person' for m in r['matches'])]
+    scientist_rows = [r for r in rows if any(m['type'] == 'scientist' for m in r['matches'])]
     return {'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-            'summary': {'frontierCompanies': len(frontier_rows), 'frontierSold': sum(r['sold'] or 0 for r in frontier_rows),
+            'summary': {'openalexCachedPeople': len(person_cache or {}), 'scientistCompanies': len(scientist_rows), 'frontierCompanies': len(frontier_rows), 'frontierSold': sum(r['sold'] or 0 for r in frontier_rows),
                         'aiNameOnlyCompanies': len([r for r in rows if r not in frontier_rows and r not in people_rows]),
                         'trackedPeopleCompanies': len(people_rows), 'trackedPeopleSold': sum(r['sold'] or 0 for r in people_rows),
                         'filingsMissingRelatedPersons': sum('relatedPersons' not in r for r in radar.get('filings', []))}, 'companies': rows}
@@ -93,6 +181,16 @@ def render(data):
              f"前沿候选 {s['frontierCompanies']} 家，已售金额合计 ${s['frontierSold']:,}；公司名 AI 关键词但未匹配前沿 {s['aiNameOnlyCompanies']} 家。", '',
              f"{s['filingsMissingRelatedPersons']} 份旧记录缺少关联人，无法进行人名匹配。已售金额按公司取已售最高的一份申报，不累加修订；未知金额按零计，金额并非估值。未查到股票代码不等于确认未上市。", '',
              '同名作者仅为候选，需人工确认身份；技术词组重合和 AI 名称只是线索，不证明科研关系或商业应用。', '']
+    lines += ['## 科学家参与的新融资公司', '', f"共 {s.get('scientistCompanies', 0)} 家；OpenAlex 已缓存 {s.get('openalexCachedPeople', 0)} 人，未查询的人不代表没有匹配。姓名相同仅为候选，同名需人工确认。按已售金额排序。", '']
+    for row in data['companies']:
+        scientists = [m for m in row['matches'] if m['type'] == 'scientist']
+        if not scientists:
+            continue
+        sold = '未知' if row['sold'] is None else f"${row['sold']:,}"
+        lines.append(f"- {row['company']}：已售 {sold}；[Form D]({row['url']})。")
+        for m in scientists:
+            lines.append(f"  - 同名需人工确认：{m['person']} / [{m['author']}]({m['authorUrl']})；近 5 年论文 {m['recentWorksCount']} 篇；主题：{', '.join(m['topics']) or '未列明'}；匹配机构：{', '.join(m['institutions']) or '无'}；引用最多的近 5 年论文：[{m['paperTitle'] or '无'}]({m['paperUrl'] or m['authorUrl']})。")
+    lines += ['', '## 原有匹配', '']
     for row in data['companies']:
         sold = '未知' if row['sold'] is None else f"${row['sold']:,}"
         offering = '未知' if row['offering'] is None else f"${row['offering']:,}"
@@ -105,7 +203,7 @@ def render(data):
                 lines.append(f"- 核心人物（全名一致，需人工确认是同一人）：{m['person']}（本公司 {role}）= 我们追踪的 {m['ticker']} {m['trackedName']}（{m['title'] or '职务未列明'}{'，创始人' if m['founder'] else ''}）。")
             elif m['type'] == 'technology':
                 lines.append(f"- 技术词组：{m['phrase']}；公司原文：{m['sourceText']}；[{m['paperTitle']}]({m['paperUrl']})。")
-            else:
+            elif m['type'] == 'company_ai':
                 lines.append(f"- 公司名 AI 关键词：{m['keyword']}；原文：{m['sourceText']}（未据此推断具体论文）。")
         lines.append('')
     return '\n'.join(lines)+'\n'
@@ -115,7 +213,13 @@ def main():
     radar = json.loads((ROOT/'state/form-d-radar.json').read_text())
     frontier = json.loads((ROOT/'state/scientific-frontier.json').read_text())
     people_path = ROOT/'state/key-people.json'
-    data = build(radar, frontier, json.loads(people_path.read_text()) if people_path.exists() else None)
+    cache_path = ROOT/'state/openalex-person-cache.json'
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    errors = fetch_people(radar, cache)
+    cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2)+'\n')
+    if errors:
+        print(f'OpenAlex 查询失败 {len(errors)} 人，将在下次重试。', file=sys.stderr)
+    data = build(radar, frontier, json.loads(people_path.read_text()) if people_path.exists() else None, cache)
     (ROOT/'state/new-company-funding.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
     (ROOT/'outputs/new-company-funding.md').write_text(render(data))
 

@@ -1,0 +1,7 @@
+{
+  "accountUsd": 100000,
+  "singleStockMaxPct": 0.05,
+  "totalPositionMaxPct": 0.50,
+  "sectorMaxPct": 0.25,
+  "dailyNewPositionMaxPct": 0.05
+}
