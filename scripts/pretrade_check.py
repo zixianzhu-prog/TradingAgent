@@ -18,7 +18,10 @@ def quote_yahoo(ticker):
 
 def quote_nasdaq(ticker):
     req = Request(f'https://api.nasdaq.com/api/quote/{ticker}/info?assetclass=stocks', headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
-    with urlopen(req, timeout=10) as response: data = json.load(response)['data']['primaryData']
+    import ssl
+    ca = Path('/etc/ssl/cert.pem')   # the venv Python has no CA bundle (Claude, 12-07)
+    context = ssl.create_default_context(cafile=str(ca) if ca.exists() else None)
+    with urlopen(req, timeout=10, context=context) as response: data = json.load(response)['data']['primaryData']
     def number(v): return float(str(v).replace('$','').replace(',','').replace('%','').strip())
     price = number(data['lastSalePrice']); change = number(data['percentageChange']) / 100
     return {'price': price, 'previousClose': price / (1 + change)}
@@ -84,7 +87,10 @@ def main():
         except (OSError, ValueError): return default
     payload = load('state/order-tickets.json', {}); ticket = next((x for x in payload.get('tickets', []) if x['ticker'] == a.ticker.upper()), None)
     if not ticket: raise SystemExit('不要下单：找不到单子')
-    if a.sector: ticket = dict(ticket, sector=a.sector)
+    import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from record_fill import default_sector
+    sector = a.sector or default_sector(ticket['ticker'])
+    if sector: ticket = dict(ticket, sector=sector)
     quotes = {}
     for name, fn in [('yfinance', quote_yahoo), ('nasdaq', quote_nasdaq)]:
         try: quotes[name] = fn(ticket['ticker'])

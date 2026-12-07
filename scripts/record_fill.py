@@ -15,6 +15,22 @@ def read_fills(path=FILLS):
     return [json.loads(line) for line in Path(path).read_text(encoding='utf-8').splitlines() if line.strip()]
 
 
+def default_sector(ticker, root=None):
+    # One sector name for both the pre-trade check and the fill ledger: the company's segment from the candidate
+    # filter, else the market-wide screen (Claude, 12-07). None when neither knows the company.
+    root = root or Path(__file__).resolve().parents[1]
+    for path, key in (('state/candidate-filter.json', 'companies'), ('state/ai-medicine-universe-screen.json', 'companies')):
+        try:
+            data = json.loads((root / path).read_text(encoding='utf-8')).get(key) or {}
+        except (OSError, ValueError):
+            continue
+        rows = data.values() if isinstance(data, dict) else data
+        for row in rows:
+            if str(row.get('ticker', '')).upper() == ticker.upper() and row.get('segment'):
+                return row['segment']
+    return None
+
+
 def append_fill(ticker, side, shares, price, day, by, path=FILLS, sector=None):
     ticker = ticker.upper().strip()
     date.fromisoformat(day)
@@ -37,7 +53,7 @@ def main():
     p.add_argument('ticker'); p.add_argument('side', choices=['buy', 'sell']); p.add_argument('shares', type=float); p.add_argument('price', type=float)
     p.add_argument('--date', required=True); p.add_argument('--by', required=True); p.add_argument('--sector')
     a = p.parse_args()
-    append_fill(a.ticker, a.side, a.shares, a.price, a.date, a.by, sector=a.sector)
+    append_fill(a.ticker, a.side, a.shares, a.price, a.date, a.by, sector=a.sector or default_sector(a.ticker))
 
 if __name__ == '__main__':
     main()

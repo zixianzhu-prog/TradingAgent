@@ -48,7 +48,7 @@ def eligible_person(person):
     return any(re.search(r'executive officer|director', role, re.I) for role in roles) and name_parts(person.get('name', ''))
 
 
-def fetch_people(radar, cache, get=openalex_get, year=None):
+def fetch_people(radar, cache, get=openalex_get, year=None, save=None):
     """Cache only complete successful queries, so transient failures can be retried."""
     year = year or datetime.now(timezone.utc).year
     errors = []
@@ -62,6 +62,8 @@ def fetch_people(radar, cache, get=openalex_get, year=None):
             key = name.casefold().strip()
             if key in cache:
                 continue
+            if save and len(cache) % 50 == 0:
+                save(cache)   # a long first run keeps its progress if stopped
             try:
                 authors = []
                 page = 1
@@ -215,7 +217,7 @@ def main():
     people_path = ROOT/'state/key-people.json'
     cache_path = ROOT/'state/openalex-person-cache.json'
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
-    errors = fetch_people(radar, cache)
+    errors = fetch_people(radar, cache, save=lambda c: cache_path.write_text(json.dumps(c, ensure_ascii=False, indent=2)+'\n'))
     cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2)+'\n')
     if errors:
         print(f'OpenAlex 查询失败 {len(errors)} 人，将在下次重试。', file=sys.stderr)

@@ -80,3 +80,11 @@ def test_same_period_real_return():
     assert comparable_return(fills, history, 1000, '2026-12-07', '2026-12-08') == pytest.approx(.02)
     assert comparable_return(fills, {}, 1000, '2026-12-07', '2026-12-08') is None
 
+
+
+def test_default_sector_from_candidate_filter(tmp_path):
+    import json, record_fill
+    (tmp_path / 'state').mkdir()
+    (tmp_path / 'state/candidate-filter.json').write_text(json.dumps({'companies': {'TEM': {'ticker': 'TEM', 'segment': 'Diagnostics'}}}))
+    assert record_fill.default_sector('tem', tmp_path) == 'Diagnostics'
+    assert record_fill.default_sector('XYZ', tmp_path) is None
