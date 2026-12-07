@@ -1,7 +1,7 @@
 # Serenity 门槛历史回测
 
 1 年 research-ready 中位数比 watch 高 +24.0 个百分点，90% 区间 [-35.0, 44.9]，跨 0；2 年 research-ready 中位数比 watch 高 +30.6 个百分点，90% 区间 [-12.1, 66.0]，跨 0；3 年 research-ready 中位数比 watch 高 +14.9 个百分点，90% 区间 [-58.1, 50.4]，跨 0。
-生成：2026-12-05T23:19:05+00:00。时点：2021-06-30、2022-06-30、2023-06-30；只用当时已提交的 10-K/10-Q。
+生成：2026-12-07T18:35:01+00:00。时点：2021-06-30、2022-06-30、2023-06-30；只用当时已提交的 10-K/10-Q。
 
 Groups: research-ready, watch, reject, and not-AI-medicine (the screen found them, the AI check did not admit them),
 pooled over the three dates. For each 1/2/3-year horizon: the stock's return minus XBI's over the same dates, the

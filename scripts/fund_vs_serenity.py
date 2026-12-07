@@ -181,7 +181,11 @@ def matched_assessment(signal: dict, assessments: dict, registry: dict) -> tuple
         return max(prior, key=reviewed_day), "prior"
     later = [r for r in rows if reviewed_day(r) > signal["visibleDate"]
              and trading_days_after(signal["visibleDate"], reviewed_day(r)) <= 10]
-    return (min(later, key=reviewed_day), "post10") if later else (None, None)
+    if later:
+        return min(later, key=reviewed_day), "post10"
+    # Historical re-grade (fund_signal_regrade.py): filings up to the signal date, graded later; reported separately.
+    regrade = [r for r in assessments.get("regrades", []) if company_key(r, registry) == key and reviewed_day(r) == signal["visibleDate"]]
+    return (regrade[0], "regrade") if regrade else (None, None)
 
 
 def price_outcome(ticker: str, visible: str, direction: str, horizon: int,
@@ -272,8 +276,9 @@ def build(opinion: dict, assessments: dict, prices: dict[str, dict[str, float]],
                        "saved Serenity history may be incomplete; subsequent reviews are retrospective and not predictive", "regular NYSE holidays used; exceptional closures not modeled", "fewer than 30 mature paired observations means no conclusion"],
             "summary": {"signals": len(signals), "directionalFundSignals": sum(r["direction"] != NEUTRAL for r in signals),
                         "withContemporaneousSerenity": sum(r["pairingType"] == "prior" for r in observations),
-                        "withPost10Serenity": sum(r["pairingType"] == "post10" for r in observations)},
-            "horizons": by_horizon, "pairingMetrics": {kind: {str(h): group_metrics([r["horizons"][str(h)]["serenity"] for r in observations if r["pairingType"] == kind and r["horizons"][str(h)]["serenity"]]) for h in HORIZONS} for kind in ("prior", "post10")}, "observations": observations}
+                        "withPost10Serenity": sum(r["pairingType"] == "post10" for r in observations),
+                        "withHistoricalRegrade": sum(r["pairingType"] == "regrade" for r in observations)},
+            "horizons": by_horizon, "pairingMetrics": {kind: {str(h): group_metrics([r["horizons"][str(h)]["serenity"] for r in observations if r["pairingType"] == kind and r["horizons"][str(h)]["serenity"]]) for h in HORIZONS} for kind in ("prior", "post10", "regrade")}, "observations": observations}
 
 
 def render(payload: dict) -> str:
@@ -282,11 +287,11 @@ def render(payload: dict) -> str:
              f"> 生成：{payload['generatedAt']}。基金信号 {summary['signals']} 条，其中有方向 {summary['directionalFundSignals']} 条；"
              f"信号当日或之前存在 Serenity 评级 {summary['withContemporaneousSerenity']} 条；事后 10 个交易日内 {summary['withPost10Serenity']} 条。", "",
              "> 13F 一律从 SEC 申报日开始计算，不使用季度末日期。13D/13G 修订没有足够交易方向信息，保持中性。所有交易均为纸面评测。", ""]
-    lines += ["## 配对分栏", "", "| 指标 | 事前配对 | 事后 10 日内评级 |", "|---|---:|---:|", f"| 信号数 | {summary['withContemporaneousSerenity']} | {summary['withPost10Serenity']} |"]
+    lines += ["## 配对分栏", "", "| 指标 | 事前配对 | 事后 10 日内评级 | 历史重评 |", "|---|---:|---:|---:|", f"| 信号数 | {summary['withContemporaneousSerenity']} | {summary['withPost10Serenity']} | {summary.get('withHistoricalRegrade', 0)} |"]
     for h in HORIZONS:
-        lines.append(f"| {h} 日 Serenity 成熟方向样本 | {payload['pairingMetrics']['prior'][str(h)]['samples']} | {payload['pairingMetrics']['post10'][str(h)]['samples']} |")
-    lines += ["", "事后评级仅供回顾，不代表申报时已知，交易日按纽约证券交易所常规休市日计算。", ""]
-    for kind, title in (("prior", "事前配对"), ("post10", "事后 10 日内评级")):
+        lines.append(f"| {h} 日 Serenity 成熟方向样本 | {payload['pairingMetrics']['prior'][str(h)]['samples']} | {payload['pairingMetrics']['post10'][str(h)]['samples']} | {payload['pairingMetrics'].get('regrade', {}).get(str(h), {}).get('samples', 0)} |")
+    lines += ["", "事后评级仅供回顾，不代表申报时已知，交易日按纽约证券交易所常规休市日计算。历史重评只用信号日当天或之前提交的 10-K/10-Q，按同一规则事后重算，是重建结果而不是当时有人看到的评级，不并入事前配对。", ""]
+    for kind, title in (("prior", "事前配对"), ("post10", "事后 10 日内评级"), ("regrade", "历史重评（只用信号日前的文件）")):
         lines += [f"### {title}", "", "| 公司 | 信号日期 | 冻结评级日期 | 评级 |", "|---|---|---|---|"]
         for row in payload["observations"]:
             if row["pairingType"] == kind:
@@ -351,7 +356,8 @@ def main() -> None:
     parser.add_argument("--no-market", action="store_true", help="write waiting rows without downloading prices")
     args = parser.parse_args()
     opinion, assessments = load(OPINIONS, {}), load(ASSESSMENTS, {"companies": []})
-    assessments = {"companies": frozen_ratings()}
+    import fund_signal_regrade
+    assessments = {"companies": frozen_ratings(), "regrades": fund_signal_regrade.as_assessments(fund_signal_regrade.load())}
     signals = normalize_signals(opinion)
     prices = {}
     if signals and not args.no_market:

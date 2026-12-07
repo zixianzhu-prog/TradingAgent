@@ -118,3 +118,15 @@ def test_company_mapping_by_cik_and_sec_name():
     for identity in ({"ticker": "OLD", "cik": "000123"}, {"ticker": "OLD", "company": "Example Health Inc"}):
         signal = {**identity, "visibleDate": "2026-11-16"}
         assert fvs.matched_assessment(signal, assessments, registry)[1] == "prior"
+
+
+def test_historical_regrade_is_a_separate_pairing_type():
+    import fund_signal_regrade as fsr
+    rows = fsr.as_assessments({"ABC|2026-02-17": {"decision": "research-ready"}, "XYZ|2026-02-17": {"decision": "not-ai-medicine"},
+                               "QQQ|2026-02-17": {"decision": "incomplete"}})
+    assert rows == [{"ticker": "ABC", "as_of": "2026-02-17", "serenity_decision": "research-ready", "source": "historical regrade"}]
+    signal = {"ticker": "ABC", "visibleDate": "2026-02-17"}
+    match, kind = fvs.matched_assessment(signal, {"companies": [], "regrades": rows}, {})
+    assert kind == "regrade" and match["serenity_decision"] == "research-ready"
+    # a regrade dated another day is not used
+    assert fvs.matched_assessment({"ticker": "ABC", "visibleDate": "2026-03-01"}, {"companies": [], "regrades": rows}, {}) == (None, None)
