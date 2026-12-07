@@ -8,6 +8,7 @@ import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -17,6 +18,10 @@ import beneficiary_mapper as mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 INDUSTRIES = ('Biotechnology', 'Pharmaceuticals', 'Other Health Care')
+# Only SEC requests carry the SEC contact; search engines and company sites get a generic client name.
+WEB_AGENT = 'Mozilla/5.0 (compatible; research-reader/1.0)'
+WEB_TIMEOUT = 8
+CACHE = ROOT/'state/form-d-cache.json'
 AI = re.compile(r'\b(?:artificial intelligence|machine learning|deep learning|AI(?:-[\w]+)?)\b', re.I)
 
 class SearchParser(HTMLParser):
@@ -38,7 +43,7 @@ def discover_homepage(name, agent):
     words = re.findall(r'[a-z0-9]+', core.lower())
     if len(''.join(words)) < 5: return None
     url = 'https://html.duckduckgo.com/html/?' + urllib.parse.urlencode({'q': name + ' official website'})
-    parser = SearchParser(); parser.feed(mapper.http_text(url, agent))
+    parser = SearchParser(); parser.feed(mapper.http_text(url, agent, timeout=WEB_TIMEOUT))
     for link, title in parser.results:
         normalized = re.findall(r'[a-z0-9]+', title.lower())
         if not all(word in normalized for word in words): continue
@@ -112,37 +117,63 @@ def ticker_map():
 def homepage(url, agent):
     parts = urllib.parse.urlsplit(url if '://' in url else 'https://'+url)
     if parts.scheme not in ('http', 'https') or not parts.netloc: return ''
-    page = mapper.http_text(urllib.parse.urlunsplit((parts.scheme, parts.netloc, '/', '', '')), agent)
+    page = mapper.http_text(urllib.parse.urlunsplit((parts.scheme, parts.netloc, '/', '', '')), agent, timeout=WEB_TIMEOUT)
     parser = TextParser(); parser.feed(page)
     return ''.join(parser.parts)
 
-def build(today, agent, fetch_json=mapper.http_json, fetch_text=mapper.http_text, home=homepage, tickers=None, discover=discover_homepage):
+SEARCH_FAILS = {'n': 0}
+SEARCH_GIVE_UP = 20
+
+def web_lead(row, home, discover):
+    # Runs off the SEC connection: only WEB_AGENT ever reaches non-SEC hosts.
+    try:
+        if not row['website'] and SEARCH_FAILS['n'] < SEARCH_GIVE_UP:
+            try:
+                row['website'] = discover(row['company'], WEB_AGENT) or ''
+                SEARCH_FAILS['n'] = 0
+            except Exception:
+                SEARCH_FAILS['n'] += 1   # search engine unreachable: stop after 20 straight failures
+                raise
+        if row['website']:
+            ai = quote(home(row['website'], WEB_AGENT))
+            if ai: return ai, 'homepage (candidate)'
+    except Exception: pass
+    return None, None
+
+def build(today, agent, fetch_json=mapper.http_json, fetch_text=mapper.http_text, home=homepage, tickers=None,
+          discover=discover_homepage, cache=None, save=None, workers=8):
     tickers = ticker_map() if tickers is None else tickers
-    rows, failures = [], 0
+    cache = {} if cache is None else cache
+    rows, failures, pending = [], 0, []
     for hit in search(today-timedelta(days=90), today, agent, fetch_json):
         src = hit['_source']; cik = str(int((src.get('ciks') or ['0'])[0])); adsh = src.get('adsh') or hit['_id'].split(':')[0]
+        if adsh in cache:
+            if cache[adsh]: rows.append(dict(cache[adsh], ticker=tickers.get(cik), status='listed' if cik in tickers else 'unlisted_or_unknown'))
+            continue
         url = mapper.filing_url(cik, adsh+':primary_doc.xml')
         try: row = parse_xml(fetch_text(url, agent))
         except Exception:
             failures += 1; continue
-        if row['industry'].casefold() not in {x.casefold() for x in INDUSTRIES}: continue
-        ai = quote(row['company']) or quote(row['description']); source = 'filing'
-        if not ai:
-            try:
-                row['website'] = row['website'] or discover(row['company'], agent) or ''
-                if row['website']:
-                    ai = quote(home(row['website'], agent)); source = 'homepage (candidate)'
-            except Exception: pass
-        row.update({'cik': cik, 'ticker': tickers.get(cik), 'status': 'listed' if cik in tickers else 'unlisted_or_unknown',
+        if row['industry'].casefold() not in {x.casefold() for x in INDUSTRIES}:
+            cache[adsh] = None; continue
+        ai = quote(row['company']) or quote(row['description'])
+        row.update({'adsh': adsh, 'cik': cik, 'ticker': tickers.get(cik), 'status': 'listed' if cik in tickers else 'unlisted_or_unknown',
                     'form': src.get('form'), 'filed': src.get('file_date'), 'url': url,
-                    'aiQuote': ai, 'aiSource': source if ai else None, 'possibleAI': bool(ai)})
-        rows.append(row)
+                    'aiQuote': ai, 'aiSource': 'filing' if ai else None, 'possibleAI': bool(ai)})
+        (rows if ai else pending).append(row)
+        if ai: cache[adsh] = row
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for n, (row, (ai, source)) in enumerate(zip(pending, pool.map(lambda r: web_lead(r, home, discover), pending)), 1):
+            row.update({'aiQuote': ai, 'aiSource': source, 'possibleAI': bool(ai)})
+            rows.append(row); cache[row['adsh']] = row
+            if save and n % 100 == 0: save(cache)
+    if save: save(cache)
     rows.sort(key=lambda r: (r['offering'] is None, -(r['offering'] or 0), r['company']))
     return {'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'windowDays': 90,
-            'filingErrors': failures, 'filings': rows}
+            'filingErrors': failures, 'searchUnavailable': SEARCH_FAILS['n'] >= SEARCH_GIVE_UP, 'filings': rows}
 
 def render(data):
-    lines = ['# Form D 医疗私募融资雷达', '', f"生成：{data['generatedAt']}；近 90 天；XML 抓取失败 {data['filingErrors']} 条。", '',
+    lines = ['# Form D 医疗私募融资雷达', '', f"生成：{data['generatedAt']}；近 90 天；XML 抓取失败 {data['filingErrors']} 条。" + ('官网搜索连不上，本次只按公司名和文件描述找 AI 线索。' if data.get('searchUnavailable') else ''), '',
              'AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无代码不代表一定未上市。金额为美元，同一融资的修订可能重复出现。', '',
              '| 公司 | 上市状态 | 行业 | 州 / 成立年 | 融资总额 / 已售 | 首次出售 / 投资人数 | AI 原文 | 文件 |', '|---|---|---|---|---|---|---|---|']
     def val(x): return '—' if x is None or x == '' else str(x).replace('|', '/')
@@ -155,7 +186,9 @@ def render(data):
 def main():
     agent = os.getenv('SEC_USER_AGENT', '')
     if not agent: raise SystemExit('Set SEC_USER_AGENT in the environment before running.')
-    payload = build(date.today(), agent)
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    def save(data): CACHE.write_text(json.dumps(data, ensure_ascii=False)+'\n')
+    payload = build(date.today(), agent, cache=cache, save=save)
     (ROOT/'state/form-d-radar.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
     (ROOT/'outputs/form-d-radar.md').write_text(render(payload))
     print(f"{len(payload['filings'])} filings; {payload['filingErrors']} XML errors")

@@ -451,6 +451,7 @@ if [ "$AGENT_MODE" = "deep" ] && [ "${RUN_CLAUDE_SERENITY_REVIEW:-1}" = "1" ]; t
 fi
 # AI-medicine IPO filings and new listings, before any ticker-based screen sees them (state/ipo-watch.json).
 PYTHONPATH=scripts python3 scripts/ipo_watch.py || note_fail "IPO watch failed; keeping the last list"
+python3 -I scripts/form_d_radar.py || note_fail "Form D radar failed; keeping the last list"
 # What changed since the last run: research-ready names, order actions, gate flips, limit moves (state/daily-changes.json).
 python3 scripts/daily_changes.py || note_fail "Daily change report failed"
 python3 scripts/data_freshness.py || note_fail "Freshness check failed"

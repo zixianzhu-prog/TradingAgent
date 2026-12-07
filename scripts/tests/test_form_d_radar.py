@@ -24,3 +24,16 @@ def test_search_and_build():
 def test_company_quote_and_null_amounts():
     row = radar.parse_xml(XML.replace('Example Health', 'Example AI Health').replace('1000000', 'Indefinite'))
     assert row['offering'] is None and radar.quote(row['company']) == 'Example AI Health'
+
+def test_web_lookups_never_get_sec_contact_and_cache_skips_refetch():
+    hits = [{'_id': 'a:primary_doc.xml', '_source': {'adsh': 'a', 'ciks': ['1'], 'form': 'D', 'file_date': '2026-11-01'}}]
+    seen, fetched = [], []
+    def fetch(url, agent): return {'hits': {'hits': hits, 'total': {'value': 1}}}
+    def xml(url, agent): fetched.append(url); return XML
+    def home(url, agent): seen.append(agent); return 'We apply machine learning to pathology.'
+    def discover(name, agent): seen.append(agent); return 'https://example.org/'
+    cache = {}
+    radar.build(date(2026, 12, 1), 'SEC contact', fetch, xml, home, {}, discover, cache=cache)
+    assert seen and all(a == radar.WEB_AGENT for a in seen)
+    again = radar.build(date(2026, 12, 1), 'SEC contact', fetch, xml, home, {}, discover, cache=cache)
+    assert len(fetched) == 1 and again['filings'][0]['possibleAI']
