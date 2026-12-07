@@ -4,7 +4,7 @@
 
 ## TEM：需人工
 
-- 安全底线｜未触发：价格 61.28（2026-12-07），安全底线 50.86；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 61.28（2026-12-07），安全底线 48.07；价格取自单子，需核对时效
 - 全年指引｜未触发：2026-11-02 raised: Increasing full year 2026 revenue guidance to $1.60 to $1.605 billion and expect full year Adjusted EBITDA of ~$65 million（[原文](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442619/tem-ex99_1.htm)）
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
@@ -13,8 +13,8 @@
 - 单子原文｜需人工：Gross margin or cash-flow progress deteriorates despite higher volume
 - 单子原文｜需人工：open counter-point: related-party revenue (~20% of data revenue from Pathos)
 - 单子原文｜需人工：open counter-point: debt exceeds cash
-- 单子原文｜需人工：base-case growth can fall 3.0 points a year (from 12.3% to 9.3%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 13% before the price leaves the range
+- 单子原文｜需人工：base-case growth can fall 2.4 points a year (from 12.3% to 9.9%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 10% before the price leaves the range
 
 ## CAI：触发
 
@@ -45,7 +45,7 @@
 
 ## SOPH：触发
 
-- 安全底线｜触发：价格 6.55（2026-12-07），安全底线 7.62；价格取自单子，需核对时效
+- 安全底线｜触发：价格 6.55（2026-12-07），安全底线 7.11；价格取自单子，需核对时效
 - 全年指引｜未触发：2026-11-03 upper end: The company now expects full-year 2026 revenue to be at the upper end of its previously issued guidance range of $94 million to $96 million, reflecting strong business performance partially offset by the impact of foreign exchange rate movements at the end of the third quarter, which, if sustained would be a headwind to fourth-quarter revenue.（[原文](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm)）
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
@@ -54,8 +54,8 @@
 - 单子原文｜需人工：Cash runway falls below two years without financing
 - 单子原文｜需人工：open counter-point: repeated dilution
 - 单子原文｜需人工：open counter-point: high-cost debt
-- 单子原文｜需人工：base-case growth can fall 8.8 points a year (from 13.1% to 4.3%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 31% before the price leaves the range
+- 单子原文｜需人工：base-case growth can fall 7.8 points a year (from 13.1% to 5.2%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 29% before the price leaves the range
 
 ## CERT：触发
 
@@ -73,7 +73,7 @@
 
 ## HNGE：需人工
 
-- 安全底线｜未触发：价格 118.96（2026-12-07），安全底线 88.21；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 119.04（2026-12-07），安全底线 88.21；价格取自单子，需核对时效
 - 全年指引｜未触发：2026-11-02 raised: 2026 revenue guidance midpoint raised to $880 million, reflecting 50% year-over-year growth（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-q32026112xex991.htm)）
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码

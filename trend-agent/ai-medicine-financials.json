@@ -24,8 +24,8 @@
         "horizon_years": 5,
         "metric": "sales",
         "inputs_verified": false,
-        "net_debt_assumption_m": 0,
-        "net_debt_assumption_note": "Debt was not verified in the current snapshot; zero is a simplifying assumption and must be replaced before an investment conclusion.",
+        "net_debt_assumption_m": 579.7,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (tem-20260930.htm): convertible senior notes, net $1,174.9M less cash and cash equivalents $590.5M and restricted cash $4.8M. Marketable equity securities ($259.2M) are not counted as cash because their price moves. Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set conservative priors reflecting premium valuation and unresolved debt/dilution evidence; not empirical probabilities.",
         "cases": {
           "bear": {
@@ -86,7 +86,7 @@
         "metric": "sales",
         "inputs_verified": false,
         "net_debt_assumption_m": -373.0,
-        "net_debt_assumption_note": "Cash and securities ($373M, latest quarter) treated as net cash; debt not separately verified.",
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (sdgr-20260930.htm): balance sheet shows no borrowings or notes (only operating leases and deferred revenue); cash and securities $373M are net cash. Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set priors: software growth slowed to ~6% while drug-discovery revenue is lumpy; not empirical probabilities.",
         "cases": {
           "bear": {
@@ -293,8 +293,8 @@
         "horizon_years": 5,
         "metric": "sales",
         "inputs_verified": false,
-        "net_debt_assumption_m": -93.7,
-        "net_debt_assumption_note": "Uses reported cash and securities as net cash because debt was not separately verified; replace with audited net debt before an investment conclusion.",
+        "net_debt_assumption_m": -45.5,
+        "net_debt_assumption_note": "SEC 6-K 2026-11-03 interim balance sheet (2026-09-30): cash and cash equivalents $93.7M less borrowings $48.1M (Perceptive term loan). Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set downside-skewed priors reflecting negative EBITDA and financing risk; not empirical probabilities.",
         "cases": {
           "bear": {
@@ -469,8 +469,8 @@
         "horizon_years": 5,
         "metric": "ebitda",
         "inputs_verified": false,
-        "net_debt_assumption_m": 700,
-        "net_debt_assumption_note": "Approximation from the company-reported 1.66x net-debt/adjusted-EBITDA ratio and annualized Q3 adjusted EBITDA; replace with audited balance-sheet debt before an investment conclusion.",
+        "net_debt_assumption_m": 895.6,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (rdnt-20260930.htm): notes payable $1,325.3M (current $31.8M + long-term $1,293.5M) plus finance leases $5.3M less cash $750.6M = net debt $580.0M, plus noncontrolling interests $315.6M (book value; their share of value does not belong to RadNet holders). Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set priors for a mature imaging operator with a smaller AI option; not empirical probabilities.",
         "cases": {
           "bear": {
@@ -663,7 +663,7 @@
         "metric": "sales",
         "inputs_verified": false,
         "net_debt_assumption_m": -167.7,
-        "net_debt_assumption_note": "Cash and short-term investments from the Q3 2026 10-Q XBRL; no long-term debt tag found. Verify before an investment conclusion.",
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (htfl-20260930x10q.htm): no borrowings or notes on the balance sheet (only operating leases); cash and short-term investments are net cash. Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set priors reflecting a ~15x sales valuation; not empirical probabilities.",
         "cases": {
           "bear": {
@@ -719,7 +719,7 @@
         "metric": "sales",
         "inputs_verified": false,
         "net_debt_assumption_m": -117.5,
-        "net_debt_assumption_note": "Cash and marketable securities from the Q3 2026 10-Q XBRL; no long-term debt tag found. Verify before an investment conclusion.",
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (cbll-20260930.htm): no borrowings or notes on the balance sheet (only operating leases); cash and marketable securities are net cash. Verified by Claude 2026-12-07.",
         "probability_basis": "Analyst-set downside-skewed priors reflecting widening losses and funding needs; not empirical probabilities.",
         "cases": {
           "bear": {

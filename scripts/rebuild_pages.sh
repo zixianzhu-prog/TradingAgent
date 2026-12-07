@@ -19,6 +19,11 @@ run_step() {
 }
 
 if [ "$start" = all ]; then
+  # Valuation inputs (trend-agent/ai-medicine-financials.json) feed the order ranges, so a full rebuild regenerates them.
+  run_step build_financial_scenarios trend-agent/.venv/bin/python scripts/build_financial_scenarios.py \
+    --financials trend-agent/ai-medicine-financials.json --multiples state/multiple-calibration.json \
+    --growth state/growth-calibration.json --dilution state/dilution-calibration.json \
+    --json-output state/ai-medicine-financial-scenarios.json --markdown-output outputs/ai-medicine-financial-scenarios.md
   run_step prepare_claude_review env PYTHONPATH=scripts python3 scripts/prepare_claude_review.py
   run_step finalize_codex_serenity ./scripts/finalize_codex_serenity.sh state/serenity-claude-response.json
   run_step serenity_review_status trend-agent/.venv/bin/python scripts/serenity_review_status.py
