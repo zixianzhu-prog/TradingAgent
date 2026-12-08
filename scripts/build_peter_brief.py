@@ -245,6 +245,19 @@ def under_1b(companies: dict, tickets: dict, cites: dict) -> tuple[int, str]:
     return len(rows), "\n        ".join(parts)
 
 
+def mgmt_text() -> str:
+    """Management changes from state/management-changes.json: high and medium first, one sentence each."""
+    events = load("state/management-changes.json", {}).get("events", [])
+    order = {"高": 0, "中": 1, "低": 2}
+    keyed = sorted((e for e in events if e["level"] in ("高", "中") and e["kind"] != "unknown"), key=lambda e: (order[e["level"]], e["date"]))
+    if not keyed:
+        return "近 60 天单子和深审队列公司没有 CEO、CFO 等关键岗位变化。"
+    kind = {"leave": "离任", "join": "新任"}
+    parts = [f"{e['ticker']}（{e['date'][5:]}，{kind[e['kind']]}，{'重要' if e['level'] == '高' else '注意'}）：{e['quote'][:110]}" for e in keyed[:5]]
+    low = sum(e["level"] == "低" for e in events)
+    return "；".join(parts) + f"。另有 {low} 条董事或其他岗位变化。全部列表和原文见 outputs/management-changes.md；关键岗位离任会重新打开治理门槛，需人工读原文。"
+
+
 def changes_line(c: dict) -> str:
     """One sentence: what changed since the last run."""
     if not c.get("since"):
@@ -252,6 +265,8 @@ def changes_line(c: dict) -> str:
     near = c.get("nearLimit") or []
     near_txt = ("接近买入区间：" + "、".join(f"{r['ticker']} 高出限价 {r['gap']:.1%}" for r in near) + "。") if near else ""
     files = c.get("highFilings") or []
+    mg = c.get("mgmtChanges") or []
+    near_txt = (("管理层变化：" + "、".join(f"{m['ticker']}（{m['level']}）" for m in mg) + "，请读原文。") if mg else "") + near_txt
     near_txt = (("重要新文件：" + "、".join(f"{a['ticker']} {a['form']}（{a['date']}）" for a in files) + "，请读原文。") if files else "") + near_txt
     if c.get("quiet"):
         return f"与 {c['since']} 的运行相比：research-ready 名单、下单动作、门槛结论和限价都没有变化。" + near_txt
@@ -294,6 +309,7 @@ def build() -> str:
         "UNDER1B": under,
         "BELOW_FLOOR": below_floor_text(tickets),
         "READINESS": readiness_rows(),
+        "MGMT": mgmt_text(),
         "NEWCO": newco_rows(),
         "EVENTS": event_rows(),
         "GUIDANCE_TEXT": guidance_text(),

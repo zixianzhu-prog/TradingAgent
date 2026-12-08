@@ -995,6 +995,37 @@ def early_signals_section(root: Path) -> str:
   </section>"""
 
 
+MGMT_KIND_EN = {"leave": "Leaving", "join": "Joining", "unknown": "Officer change"}
+MGMT_LEVEL = {"高": ("High", "alert"), "中": ("Medium", "warn"), "低": ("Low", "plain")}
+MGMT_WHY_EN = {"模拟买入": "simulated buy", "模拟试探仓": "simulated starter", "等待": "wait", "深审队列": "deep-review queue", "真实持仓": "real holding"}
+
+
+def management_changes_section(root: Path) -> str:
+    """Who joined or left, in what role (scripts/management_changes.py): 8-K Item 5.02 text, Form 3, leadership pages."""
+    data = load(root / "state/management-changes.json", {})
+    watch = {t["ticker"]: t["action"] for t in load(root / "state/order-tickets.json", {}).get("tickets", [])}
+    order = {"高": 0, "中": 1, "低": 2}
+    events = sorted(data.get("events", []), key=lambda e: (order.get(e["level"], 3), e["date"]), reverse=False)
+    events = sorted(events, key=lambda e: order.get(e["level"], 3))
+    if not events:
+        return ""
+    rows = ""
+    for e in events[:14]:
+        label, chip = MGMT_LEVEL.get(e["level"], ("Low", "plain"))
+        rows += (f'<tr><td><span class="chip {chip}">{label}</span></td><td class="tk">{esc(e["ticker"])}</td>'
+                 f'<td>{esc(e["date"])}</td><td>{MGMT_KIND_EN.get(e["kind"], e["kind"])}</td>'
+                 f'<td style="white-space:normal">{esc(e["quote"][:220])}</td>'
+                 f'<td><a href="{esc(e["url"])}">{esc(e["source"].replace("官网（未经 SEC 文件核实）", "company site (not yet checked against SEC filings)"))}</a></td></tr>')
+    high = sum(e["level"] == "高" for e in events)
+    return f"""
+  <section class="section" id="management-changes" aria-labelledby="mgmt-changes-h">
+    <h2 id="mgmt-changes-h">Management changes (last 60 days)</h2>
+    <p>Who joined or left, and in what role, for the names with a ticket and the deep-review queue: the text of each 8-K Item 5.02, first insider filings (Form 3) and the company's own leadership page. A CEO, CFO or president leaving is marked high and reopens the governance gate; read the filing before acting. Quotes are verbatim; the classification is by wording only.</p>
+    <p class="note">{len(events)} changes; {high} high.</p>
+    <div class="table-wrap"><table><thead><tr><th>Level</th><th>Ticker</th><th>Date</th><th>Change</th><th>Filing text</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
+  </section>"""
+
+
 def management_radar_section(root: Path) -> str:
     """A compact people/governance view from SEC 8-K and Form 4 evidence."""
     data = load(root / "state/management-radar.json", {})
@@ -1427,8 +1458,15 @@ def changes_block(root: Path) -> str:
         f'<a href="{esc(a["url"])}"><strong>{esc(a["ticker"])}</strong> {esc(a["form"])}</a> {esc(a["date"])}' for a in files) + "</li>") if files else ""
     if c.get("quiet"):
         quiet = f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'
-        return quiet + (f'<ul class="plain-list">{files_li}{near_li}</ul>' if near_li or files_li else "")
-    items = [li for li in (files_li, near_li) if li]
+        mg = c.get("mgmtChanges") or []
+        mg_li = (f'<li><span>Management changes (read the filing):</span> ' + "; ".join(
+            f'<a href="{esc(m["url"])}"><strong>{esc(m["ticker"])}</strong></a> {esc(m["quote"][:90])}' for m in mg) + "</li>") if mg else ""
+        return quiet + (f'<ul class="plain-list">{mg_li}{files_li}{near_li}</ul>' if near_li or files_li or mg_li else "")
+    mg = c.get("mgmtChanges") or []
+    mg_li = (f'<li><span>Management changes (read the filing):</span> ' + "; ".join(
+        f'<a href="{esc(m["url"])}"><strong>{esc(m["ticker"])}</strong></a> {esc(MGMT_KIND_EN.get(m["kind"], m["kind"]).lower())} '
+        f'({esc(MGMT_LEVEL.get(m["level"], ("Low", ""))[0].lower())}) {esc(m["quote"][:90])}' for m in mg) + "</li>") if mg else ""
+    items = [li for li in (mg_li, files_li, near_li) if li]
     if c.get("enteredResearchReady") or c.get("leftResearchReady"):
         items.append(f'<li><span>Research-ready, new:</span> <strong>{esc(", ".join(c.get("enteredResearchReady") or ["none"]))}</strong>'
                      f'<span>; dropped:</span> <strong>{esc(", ".join(c.get("leftResearchReady") or ["none"]))}</strong></li>')
@@ -2431,6 +2469,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
 {news_html}
 {early_signals_section(root)}
 {commercialization_chain_section(root)}
+{management_changes_section(root)}
 {management_radar_section(root)}
 {candidate_filter_section(root)}
 {blind_test_section(root)}

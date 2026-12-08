@@ -57,8 +57,10 @@ def snapshot(state: Path, day: str) -> dict:
     cites = load(state / "serenity-claude-citations.json", {}).get("companies", {})
     watched = set(flt.get("deepReview", [])) | {t["ticker"] for t in tickets}
     alerts = [a for a in load(state / "filing-alerts.json", {}).get("alerts", []) if a.get("level") == "高"]
+    mgmt = [e for e in load(state / "management-changes.json", {}).get("events", []) if e.get("level") in ("高", "中")]
     return {
         "date": day,
+        "mgmt": [{k: e.get(k) for k in ("id", "ticker", "date", "kind", "level", "quote", "url", "source")} for e in mgmt],
         "highFilings": [{k: a.get(k) for k in ("ticker", "form", "date", "label", "url", "accession")} for a in alerts],
         "researchReady": sorted(t for t, c in companies.items() if c.get("serenity") == "research-ready"),
         "tickets": {t["ticker"]: {"action": t.get("action"), "limit": t.get("limitPrice"), "price": t.get("price")} for t in tickets},
@@ -86,6 +88,7 @@ def compare(old: dict, new: dict) -> dict:
             "enteredResearchReady": sorted(rr_new - rr_old), "leftResearchReady": sorted(rr_old - rr_new),
             "ticketActions": actions, "limitMoves": limits, "gateFlips": gates, "nearLimit": near_limit(old, new),
             "highFilings": new_filings(old, new),
+            "mgmtChanges": new_mgmt(old, new),
             "quiet": not (rr_new ^ rr_old or actions or limits or gates)}
 
 
@@ -108,6 +111,20 @@ def new_filings(old: dict, new: dict) -> list[dict]:
     return list(out.values())
 
 
+def new_mgmt(old: dict, new: dict) -> list[dict]:
+    """High and medium management changes (scripts/management_changes.py) the last run had not seen. Without the field
+    in the old snapshot, only changes dated after it count, so the first run does not replay two months."""
+    if "mgmt" in old:
+        before = {e["id"] for e in old["mgmt"]}
+        return [e for e in new.get("mgmt", []) if e["id"] not in before]
+    return [e for e in new.get("mgmt", []) if e["date"] > (old.get("date") or "")]
+
+
+def mgmt_text(rows: list[dict]) -> str:
+    kind = {"leave": "离任", "join": "新任", "unknown": "人事变动"}
+    return "管理层变化（请读原文）：" + "；".join(f"{e['ticker']} {e['date']} {kind.get(e['kind'], e['kind'])}（{e['level']}）{e['quote'][:80]}" for e in rows) if rows else ""
+
+
 def filings_text(rows: list[dict]) -> str:
     return "重要新文件（请读原文，单子不因此自动改变）：" + "；".join(f"{a['ticker']} {a['date']} {a['form']} {a['label']}" for a in rows) if rows else ""
 
@@ -125,7 +142,7 @@ def render(c: dict) -> str:
     lines = ["# 每日变化", "", f"{c['today']} 对比 {c['since']}。", ""]
     near = near_text(c.get("nearLimit") or [])
     files = filings_text(c.get("highFilings") or [])
-    notes = [f"- {x}" for x in (files, near) if x]
+    notes = [f"- {x}" for x in (mgmt_text(c.get("mgmtChanges") or []), files, near) if x]
     if c["quiet"]:
         return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""] + (notes + [""] if notes else []))
     lines += notes

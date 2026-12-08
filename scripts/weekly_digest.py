@@ -126,6 +126,14 @@ def filing_lines(today: date) -> list[str]:
         or ["No important new SEC filings for held or ticketed names this week."]
 
 
+def mgmt_lines() -> list[str]:
+    events = load("state/management-changes.json", {}).get("events", [])
+    kind = {"leave": "leaving", "join": "joining", "unknown": "officer change"}
+    rows = [e for e in events if e["level"] in ("高", "中") and e["kind"] != "unknown"]
+    return [f"{e['date']} {e['ticker']} ({kind[e['kind']]}, {'important' if e['level'] == '高' else 'note'}): {e['quote'][:140]}" for e in rows][:6] \
+        or ["No CEO, CFO or other key officer changes in the last 60 days for ticketed or deep-review names."]
+
+
 def event_lines(today: date, days: int = 14) -> list[str]:
     end = (today + timedelta(days=days)).isoformat()
     out = []
@@ -164,6 +172,7 @@ def build(today: date | None = None) -> str:
         (f"Weekly research update - {today.isoformat()}", [perf + ". Paper only; every ticket needs human approval; no broker connection."]),
         ("What changed this week", week_changes(today)),
         ("Paper tickets today", ticket_lines() + chase_lines() + ([guidance_note()] if guidance_note() else [])),
+        ("Management changes (last 60 days)", mgmt_lines()),
         ("New SEC filings (held or ticketed names)", filing_lines(today)),
         ("Next two weeks", event_lines(today)),
         ("New private companies (Form D)", newco_lines()),

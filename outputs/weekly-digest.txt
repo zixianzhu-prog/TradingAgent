@@ -5,12 +5,12 @@ Paper portfolio: 10 of 60 trading days, +0.25% vs XBI +0.20%. Paper only; every 
 What changed this week
 
 - Became research-ready: CARL, FRNM
-- CARL: limit $30.34 -> $16.64
+- CARL: limit $30.34 -> $16.14
 - CERT: limit $13.79 -> $14.49
 - GENB: no longer on the ticket list
 - GH: limit $92.78 -> $85.62
-- GRAL: limit $24.23 -> $21.09
-- HTFL: limit $33.91 -> $37.36
+- GRAL: limit $24.23 -> $21.15
+- HTFL: limit $33.91 -> $37.25
 - NTRA: limit $212.17 -> $171.20
 - OABI: limit $0.46 -> $0.34
 - PBLS: no longer on the ticket list
@@ -27,7 +27,15 @@ Paper tickets today
 - CERT: paper starter 1.0%, price $11.26, limit $14.49; below the safety floor $12.51 (20-day -8% vs XBI +1%); last report narrowed guidance
 - HNGE: paper starter 1.0%, price $122.10, limit $149.39
 - CARL (wait): raised guidance on 2026-11-10, then +60% vs XBI in 20 trading days. Warning only: do not chase.
-- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (85 cases, 2021-2025), it trailed XBI by a median 4% over the next year (all raises: 7%); 48% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 17%, clearly worse than the base, so we do not chase them either. Guidance cuts (45 cases): after the next day's close they trailed XBI by a median 8% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
+- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, clearly worse than the base, so we do not chase them either. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
+
+Management changes (last 60 days)
+
+- 2026-11-18 GEHC (joining, note): Sandy Neal Joseph, CEO, Patient Care Solutions (Form 3: first insider filing)
+- 2026-11-02 HNGE (leaving, important): Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of hi
+- 2026-11-02 HNGE (joining, note): Appointment of Daniel Perez as President In connection with Mr.
+- 2026-10-14 IAM (joining, note): Secora Michael, CFO & Chief Corp Dev Ofcr (Form 3: first insider filing)
+- 2026-10-14 IAM (joining, note): Miller Thomas F., Chief Executive Officer (Form 3: first insider filing)
 
 New SEC filings (held or ticketed names)
 
