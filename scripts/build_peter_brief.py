@@ -118,6 +118,18 @@ def chase_sentence(g: dict) -> str:
             + ("，明显比基准差，不要追涨" if worse else "，和基准的区间重叠"))
 
 
+def first_patient_text() -> str:
+    """outputs/first-patient-backtest.md: the stage step from preparation into a running trial, against the same
+    companies on random dates."""
+    d = load("state/first-patient-backtest/results.json", {})
+    v = d.get("verdict") or {}
+    if v.get("better") is None:
+        return "回测样本不足"
+    return (f"2021–2025 年医疗公司宣布首位患者给药 {d.get('events')} 次（有股价 {v['n']} 次）：之后 12 个月中位数相对 XBI {v['median']:+.0%}，"
+            f"同一批公司随机日期是 {v['baseMedian']:+.0%}，" + ("区间重叠，" if not (v.get("better") or v.get("worse")) else "")
+            + "说明进入临床本身不带来超额收益；它用来标记阶段，买不买仍看价格和门槛")
+
+
 def guidance_text() -> str:
     g = guidance_stats()
     if not g:
@@ -334,6 +346,7 @@ def build() -> str:
         "BELOW_FLOOR": below_floor_text(tickets),
         "READINESS": readiness_rows(),
         "MGMT": mgmt_text(),
+        "FIRST_PATIENT": first_patient_text(),
         "SBIR_SUMMARY": sbir_rows()[0],
         "SBIR": sbir_rows()[1],
         "NEWCO": newco_rows(),
