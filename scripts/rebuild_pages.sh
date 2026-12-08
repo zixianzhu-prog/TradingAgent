@@ -35,6 +35,7 @@ run_step paper_portfolio env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scr
 run_step ticket_verification env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_verification.py
 run_step invalidation_monitor env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/invalidation_monitor.py
 run_step order_sheet env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_sheet.py
+run_step event_calendar env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/event_calendar.py
 run_step candidate_filter env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --no-model
 run_step daily_changes python3 scripts/daily_changes.py
 run_step data_freshness python3 scripts/data_freshness.py

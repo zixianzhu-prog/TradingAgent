@@ -74,6 +74,22 @@ def below_floor_text(tickets: dict) -> str:
     return "；".join(parts) + "。这几家只给试探仓，要先读完季报、确认不是基本面变坏，再决定是否升为正常仓位。"
 
 
+def event_rows(limit: int = 10) -> str:
+    """Next events from state/event-calendar.json: held or starter names and non-earnings events first, then by date."""
+    events = load("state/event-calendar.json", {}).get("events", [])
+    held = {"buy": 0, "starter": 1}
+    events = sorted(events, key=lambda e: (held.get(e.get("action"), 2), e["kind"] == "财报", e["date"]))[:limit]
+    events.sort(key=lambda e: e["date"])
+    if not events:
+        return '<tr><td colspan="4">未来 90 天没有找到事件。</td></tr>'
+    out = []
+    for e in events:
+        what = e["kind"] + (f"：{e['quote'][:80]}" if e.get("quote") else "") + ("（预估）" if e.get("estimate") else "")
+        link = f'<a href="{esc(e["url"])}" rel="noopener" target="_blank">{esc(what)}</a>' if e.get("url") else esc(what)
+        out.append(f"<tr><td>{esc(e['date'])}</td><td>{esc(e['ticker'])}</td><td>{esc(ACTION_ZH.get(e.get('action'), '观察'))}</td><td>{link}</td></tr>")
+    return "".join(out)
+
+
 def newco_rows(limit: int = 6) -> str:
     """Form D companies whose filing names one of our tracked core people, or a scientist whose OpenAlex institution
     contains the company's distinctive name. Both still need a person to confirm it is the same individual."""
@@ -217,12 +233,13 @@ def build() -> str:
         "BELOW_FLOOR": below_floor_text(tickets),
         "READINESS": readiness_rows(),
         "NEWCO": newco_rows(),
+        "EVENTS": event_rows(),
         "CHANGES": changes_line(load("state/daily-changes.json", {})),
         "ROWS": json.dumps(chart_rows(tickets, companies), ensure_ascii=False).replace("</", "<\\/"),   # safe inside <script>
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:

@@ -15,7 +15,7 @@ def test_interpreters_match_daily_script():
     daily = python_steps(ROOT / 'run-daily-investment-agent.sh')
     expected = ['build_financial_scenarios.py', 'prepare_claude_review.py', 'serenity_review_status.py',
                 'build_top5_brief.py', 'order_tickets.py', 'portfolio_risk.py',
-                'paper_portfolio.py', 'ticket_verification.py', 'invalidation_monitor.py', 'order_sheet.py',
+                'paper_portfolio.py', 'ticket_verification.py', 'invalidation_monitor.py', 'order_sheet.py', 'event_calendar.py',
                 'candidate_filter.py', 'daily_changes.py',
                 'data_freshness.py', 'build_top5_brief.py', 'translate_page.py',
                 'build_peter_brief.py']
