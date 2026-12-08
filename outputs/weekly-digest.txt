@@ -27,7 +27,7 @@ Paper tickets today
 - CERT: paper starter 1.0%, price $11.26, limit $14.49; below the safety floor $12.51 (20-day -8% vs XBI +1%); last report narrowed guidance
 - HNGE: paper starter 1.0%, price $122.10, limit $149.39
 - CARL (wait): raised guidance on 2026-11-10, then +60% vs XBI in 20 trading days. Warning only: do not chase.
-- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, clearly worse than the base, so we do not chase them either. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
+- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (nominally significant, not after correcting for the 18+ hypotheses we tested), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
 
@@ -42,6 +42,12 @@ FDA Class I recalls (last year)
 New SEC filings (held or ticketed names)
 
 - No important new SEC filings for held or ticketed names this week.
+
+Research notes
+
+- Backtest ledger: 19 hypotheses tested; 2 nominally significant, 0 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
+- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 14 drug valuations (mostly oncology) and raise 16; reference only until you confirm this is the MIT paper you meant.
+- Monte Carlo around the drug rNPV (39 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, BMEA, KROS; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
 Next two weeks
 

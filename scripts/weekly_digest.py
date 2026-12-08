@@ -140,6 +140,28 @@ def recall_lines() -> list[str]:
         or ["No Class I FDA recalls in the last year for ticketed or deep-review names."]
 
 
+def research_lines() -> list[str]:
+    out = []
+    led = load("state/backtest-ledger.json", {}).get("tests", [])
+    if led:
+        nominal = [t for t in led if t.get("p") is not None and t["p"] < 0.05]
+        kept = [t for t in led if t.get("survives")]
+        out.append(f"Backtest ledger: {len(led)} hypotheses tested; {len(nominal)} nominally significant, {len(kept)} survive a "
+                   "Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, "
+                   "not proven buy signals.")
+    mit = [r for r in load("state/mit-pos-sensitivity.json", {}).get("rows", []) if r.get("ratio") is not None]
+    if mit:
+        out.append(f"Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower "
+                   f"{sum(r['ratio'] < 0.8 for r in mit)} drug valuations (mostly oncology) and raise {sum(r['ratio'] > 1.25 for r in mit)}; "
+                   "reference only until you confirm this is the MIT paper you meant.")
+    mc = load("state/rnpv-monte-carlo.json", {}).get("rows", [])
+    if mc:
+        likely = [r["ticker"] for r in mc if (r.get("probAbovePrice") or 0) >= 0.6]
+        out.append(f"Monte Carlo around the drug rNPV ({len(mc)} names): value above price in 60%+ of draws for {', '.join(likely) or 'none'}; "
+                   "peak-sales cases are mostly unverified, so treat this as a screen, not a call.")
+    return out or ["No research notes this week."]
+
+
 def event_lines(today: date, days: int = 14) -> list[str]:
     end = (today + timedelta(days=days)).isoformat()
     out = []
@@ -181,6 +203,7 @@ def build(today: date | None = None) -> str:
         ("Management changes (last 60 days)", mgmt_lines()),
         ("FDA Class I recalls (last year)", recall_lines()),
         ("New SEC filings (held or ticketed names)", filing_lines(today)),
+        ("Research notes", research_lines()),
         ("Next two weeks", event_lines(today)),
         ("New private companies (Form D)", newco_lines()),
         ("Needs your input", ["Which MIT paper you had in mind (we use three MIT sources for now).",

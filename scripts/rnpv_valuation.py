@@ -20,6 +20,7 @@ Method (deterministic, no model calls):
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -169,9 +170,23 @@ def net_cash_range(company: dict, burn_years: float = 2.0) -> dict:
             "sharesM": shares, "burnPerYearM": burn}
 
 
+def mit_scale(company: dict, phase: int) -> tuple[float, str | None]:
+    """POS_SOURCE=mit (off by default): approval odds from MIT Project ALPHA for the lead trial's therapeutic area
+    (Wong, Siah & Lo 2019, Table 2; scripts/mit_pos_sensitivity.py) instead of BIO's all-indication average, as a
+    ratio on the risked sales value. Unknown area or phase: BIO (ratio 1)."""
+    if os.environ.get("POS_SOURCE", "bio").lower() != "mit":
+        return 1.0, None
+    import mit_pos_sensitivity as mp
+    title = ((company.get("lead") or company.get("leadTrial") or {}).get("title")) or ""
+    area = mp.area_of(title)
+    odds = mp.mit_odds(area, phase) if area else None
+    return (odds / approval_odds(phase), area) if odds else (1.0, None)
+
+
 def value(company: dict, peaks: dict[str, float], economics: tuple[float, int] = (MARGIN, LIFE)) -> dict:
     phase = int(company["phase"])
-    k = value_per_peak_dollar(phase, margin=economics[0], years=economics[1])
+    scale, area = mit_scale(company, phase)
+    k = value_per_peak_dollar(phase, margin=economics[0], years=economics[1]) * scale
     cost = development_cost_pv(phase, company["burnPerYearM"])
     cash, shares = company["cashM"], company["sharesM"]
     cases = {name: round(max(0.0, cash - cost + k * peak) / shares, 2) for name, peak in peaks.items()}
@@ -182,7 +197,7 @@ def value(company: dict, peaks: dict[str, float], economics: tuple[float, int] =
     status = ("below-floor" if price <= floor else "in-range" if price <= upper
               else "at-top" if upper and price / upper - 1 < 0.01 else "above")
     return {
-        "approvalOdds": round(approval_odds(phase), 3), "yearsToLaunch": round(years_to_launch(phase), 1),
+        "approvalOdds": round(approval_odds(phase) * scale, 3), "posSource": f"MIT Project ALPHA ({area})" if area else "BIO 2011-2020", "yearsToLaunch": round(years_to_launch(phase), 1),
         "developmentCostPvM": round(cost, 1), "valuePerPeakDollar": round(k, 4),
         "peakSalesM": peaks, "valuePerShare": cases,
         "impliedPeakSalesM": round(implied, 0) if implied is not None else None,
