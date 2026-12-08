@@ -109,6 +109,7 @@ trend-agent/.venv/bin/python scripts/management_radar.py
 # filings. Reported for review; not yet a re-check trigger. No model calls.
 python3 -I scripts/page_watch.py || note_fail "Page watch failed; keeping the last snapshots"
 python3 -I scripts/management_changes.py || note_fail "Management change report failed; keeping the last result"
+python3 -I scripts/nih_sbir.py || note_fail "NIH SBIR report failed; keeping the last result"
 trend-agent/.venv/bin/python scripts/event_revalidation_agent.py \
   --config trend-agent/event-watchlist.json \
   --database trend-agent/state/daily-news.db \

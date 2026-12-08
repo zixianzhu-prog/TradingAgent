@@ -55,3 +55,8 @@ def test_assess_orderly_vs_serious():
     out = mc.assess({"level": "中"}, bad, [{"name": "Jane Roe", "founder": True}], 1)
     assert out["verdict"] == "需重点复核" and "离任者是创始人" in out["red"] and any("另有 1 人" in r for r in out["red"])
     assert mc.departing_name("On May 1, 2026, Jane Roe notified the Company that she will resign.") == "Jane Roe"
+
+
+def test_form4_checkbox_wins_over_footnote_text():
+    assert mc.form4_codes("<aff10b5One>1</aff10b5One><transactionCode>S</transactionCode>") == ["S10b5"]
+    assert mc.form4_codes("<aff10b5One>false</aff10b5One><transactionCode>S</transactionCode> plan adopted under Rule 10b5-1 in 2024") == ["S"]

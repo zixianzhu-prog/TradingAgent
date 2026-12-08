@@ -168,6 +168,25 @@ def newco_rows(limit: int = 6) -> str:
     return "".join(out)
 
 
+def sbir_rows(limit: int = 6) -> tuple[str, str]:
+    """NIH SBIR/STTR AI-medicine awards (scripts/nih_sbir.py): Phase II companies first, then by amount."""
+    d = load("state/nih-sbir.json", {})
+    rows = d.get("companies", [])
+    if not rows:
+        return "还没有数据。", '<tr><td colspan="4">还没有数据。</td></tr>'
+    years = d.get("fiscalYears") or []
+    joined = [c["company"] for c in rows if c.get("formD") or c.get("trackedPeople")]
+    summary = (f"财年 {years[0]}–{years[-1]} 共 {len(rows)} 家公司，其中拿到二期的 {sum(1 for c in rows if c['phase2'])} 家；"
+               + (f"已同时出现在 Form D 私募里的：{'、'.join(joined[:4])}。" if joined else "目前没有同时出现在 Form D 私募里的。")
+               + "完整列表见 outputs/nih-sbir.md。")
+    out = []
+    for c in rows[:limit]:
+        top = c["projects"][0]
+        out.append(f'<tr><td>{esc(c["company"].title())}（{esc(c.get("state") or "")}）</td><td>{c["phase2"]}/{c["phase1"]}</td>'
+                   f'<td>${c["total"] / 1e6:,.2f}M</td><td><a href="{esc(top["url"])}" rel="noopener" target="_blank">{esc((top["title"] or "")[:90])}</a></td></tr>')
+    return summary, "".join(out)
+
+
 def readiness_rows() -> str:
     """How far today's tickets are from a real order: track record, second-source data check, human approval,
     invalidation checks, broker. Each row is built from today's files; nothing is typed in."""
@@ -315,6 +334,8 @@ def build() -> str:
         "BELOW_FLOOR": below_floor_text(tickets),
         "READINESS": readiness_rows(),
         "MGMT": mgmt_text(),
+        "SBIR_SUMMARY": sbir_rows()[0],
+        "SBIR": sbir_rows()[1],
         "NEWCO": newco_rows(),
         "EVENTS": event_rows(),
         "GUIDANCE_TEXT": guidance_text(),
@@ -323,7 +344,7 @@ def build() -> str:
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:

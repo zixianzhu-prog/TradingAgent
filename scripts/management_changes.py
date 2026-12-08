@@ -288,7 +288,9 @@ def form4_codes(xml: str) -> list[str]:
     """Open-market purchases (P) and sales (S) in one Form 4; grants, exercises and tax withholding are ignored. A sale
     in a filing that cites a Rule 10b5-1 plan or a sale to cover taxes on vesting is returned as 'S10b5' (set up in
     advance or mechanical, weaker evidence)."""
-    planned = bool(re.search(r"10b5-1|sell[- ]to[- ]cover|tax withholding|satisfy (?:the )?(?:tax|withholding)", xml or "", re.I))
+    flag = re.search(r"<aff10b5One>\s*(\w+)\s*</aff10b5One>", xml or "")      # the Form 4 checkbox (since 2023)
+    tax = bool(re.search(r"sell[- ]to[- ]cover|tax withholding|satisfy (?:the )?(?:tax|withholding)", xml or "", re.I))
+    planned = (flag.group(1).lower() in ("1", "true") if flag else bool(re.search(r"10b5-1", xml or "", re.I))) or tax
     codes = [c for c in re.findall(r"<transactionCode>\s*([A-Z])\s*</transactionCode>", xml or "") if c in ("P", "S")]
     return ["S10b5" if c == "S" and planned else c for c in codes]
 
