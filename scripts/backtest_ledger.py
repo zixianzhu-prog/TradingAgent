@@ -1,0 +1,156 @@
+"""Backtest ledger: every hypothesis we have tested, in one table, with a multiple-testing correction.
+
+Testing many ideas makes some look significant by luck. Borrowed from open-source backtest-overfitting tools
+(deflated Sharpe ratio, Benjamini-Hochberg): each comparison gets a two-sided p-value, and the whole family is
+corrected with Benjamini-Hochberg at a 10% false discovery rate. A rule should rest only on results that survive.
+
+  - Row-level studies: permutation test on the difference in medians (group vs its own control), 4000 shuffles,
+    fixed seed. Sources: state/guidance-backtest, state/guidance-cut-backtest, state/first-patient-backtest,
+    state/crl-drift-study.json, state/gate-backtest-results.json.
+  - Studies that saved only summaries (insider buys, fund stakes): their z statistic for the share beating XBI
+    against the any-month control, converted to a two-sided normal p-value.
+No model, no network.
+
+    python3 scripts/backtest_ledger.py      -> state/backtest-ledger.json, outputs/backtest-ledger.md
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import statistics
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STATE = ROOT / "state/backtest-ledger.json"
+REPORT = ROOT / "outputs/backtest-ledger.md"
+Q = 0.10
+SHUFFLES = 4000
+
+
+def load(name: str, default):
+    try:
+        return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def permutation_p(a: list[float], b: list[float], shuffles: int = SHUFFLES, seed: int = 11) -> float | None:
+    """Two-sided p-value for the difference in medians, by shuffling group labels."""
+    if len(a) < 10 or len(b) < 10:
+        return None
+    observed = abs(statistics.median(a) - statistics.median(b))
+    pooled = a + b
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(shuffles):
+        rng.shuffle(pooled)
+        if abs(statistics.median(pooled[:len(a)]) - statistics.median(pooled[len(a):])) >= observed - 1e-12:
+            hits += 1
+    return (hits + 1) / (shuffles + 1)
+
+
+def z_p(z: float | None) -> float | None:
+    return None if z is None else math.erfc(abs(z) / math.sqrt(2))
+
+
+def bh(pvalues: list[float | None], q: float = Q) -> list[tuple[float | None, bool]]:
+    """Benjamini-Hochberg: adjusted p-values (monotone) and whether each survives at false discovery rate q."""
+    idx = [i for i, p in enumerate(pvalues) if p is not None]
+    m = len(idx)
+    order = sorted(idx, key=lambda i: pvalues[i])
+    adjusted = [None] * len(pvalues)
+    running = 1.0
+    for rank in range(m, 0, -1):
+        i = order[rank - 1]
+        running = min(running, pvalues[i] * m / rank)
+        adjusted[i] = running
+    return [(adjusted[i], adjusted[i] is not None and adjusted[i] <= q) for i in range(len(pvalues))]
+
+
+def row_test(name, use, a, b, label_a, label_b, horizon):
+    return {"name": name, "use": use, "horizon": horizon, "kind": "置换检验（中位数差）",
+            "n": len(a), "nControl": len(b), "effect": (statistics.median(a) - statistics.median(b)) if a and b else None,
+            "detail": f"{label_a} 中位 {statistics.median(a):+.1%}（{len(a)}） vs {label_b} {statistics.median(b):+.1%}（{len(b)}）" if a and b else "数据不足",
+            "p": permutation_p(a, b)}
+
+
+def tests() -> list[dict]:
+    out = []
+    g = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if "252" in r]
+    if g:
+        drop = [r["252"] for r in g if r["move20"] <= -0.15]
+        up = [r["252"] for r in g if r["move20"] >= 0.15]
+        out.append(row_test("上调指引后 20 日大跌 15% 以上", "不抄底（只给试探仓）", drop, [r["252"] for r in g if r["move20"] > -0.15],
+                            "大跌组", "其余上调", "12 个月"))
+        out.append(row_test("上调指引后 20 日大涨 15% 以上", "追涨提醒", up, [r["252"] for r in g if r["move20"] < 0.15],
+                            "大涨组", "其余上调", "12 个月"))
+    cut = load("state/guidance-cut-backtest/results.json", {})
+    if cut.get("baseRows"):
+        out.append(row_test("指引下调（第二天卖出之后）", "认错复核", [r["252"] for r in cut["rows"] if "252" in r],
+                            [r["252"] for r in cut["baseRows"] if "252" in r], "下调", "上调对照", "12 个月"))
+    fp = load("state/first-patient-backtest/results.json", {})
+    if fp.get("baseRows"):
+        out.append(row_test("宣布首位患者给药", "只作阶段标记", [r["252"] for r in fp["rows"] if r.get("252") is not None],
+                            [r["252"] for r in fp["baseRows"] if r.get("252") is not None], "事件", "同公司随机日期", "12 个月"))
+    crl = load("state/crl-drift-study.json", {}).get("eventRows", [])
+    if crl:
+        heavy = [r["12m"] for r in crl if r.get("severity") == "heavy" and r.get("12m") is not None]
+        light = [r["12m"] for r in crl if r.get("severity") == "light" and r.get("12m") is not None]
+        out.append(row_test("FDA 拒批信要求新试验（heavy）vs 较轻（light）", "近 12 个月有 heavy 拒批信先等待", heavy, light, "heavy", "light", "12 个月"))
+    gate = load("state/gate-backtest-results.json", {}).get("horizons", {})
+    for years, groups in gate.items():
+        rr = [r["excess"] for r in groups.get("research-ready", {}).get("rows", []) if r.get("excess") is not None]
+        wt = [r["excess"] for r in groups.get("watch", {}).get("rows", []) if r.get("excess") is not None]
+        if rr and wt:
+            out.append(row_test(f"Serenity 门槛：research-ready vs watch（{years} 年）", "门槛只作研究排序", rr, wt, "research-ready", "watch", f"{years} 年"))
+    for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
+        groups = load(study, {}).get("groups", {})
+        control = (groups.get("control: any month") or {}).get("12m", {})
+        for name, g12 in ((k, v.get("12m", {})) for k, v in groups.items() if not k.startswith("control")):
+            if g12.get("zBeat") is None:
+                continue
+            out.append({"name": f"{label}：{name}", "use": use, "horizon": "12 个月", "kind": "z 检验（跑赢比例 vs 任意月份）",
+                        "n": g12.get("n"), "nControl": control.get("n"), "effect": (g12.get("beatXbi") or 0) - (control.get("beatXbi") or 0),
+                        "detail": f"跑赢 XBI {g12.get('beatXbi', 0):.0%} vs 任意月份 {control.get('beatXbi', 0):.0%}，z = {g12['zBeat']:+.2f}",
+                        "p": z_p(g12["zBeat"])})
+    return out
+
+
+def render(rows: list[dict], generated: str) -> str:
+    kept = [r for r in rows if r.get("survives")]
+    nominal = [r for r in rows if r.get("p") is not None and r["p"] < 0.05]
+    lines = ["# 回测总账：测过的每个假设，统一校正", "",
+             f"生成：{generated}。一共 {len(rows)} 个假设；不校正时 p < 0.05 的有 {len(nominal)} 个；"
+             f"按 Benjamini-Hochberg 方法把错误发现率控制在 {Q:.0%} 以后，站得住的有 {len(kept)} 个。", "",
+             "为什么要校正：同时测很多个想法，总会有几个碰巧看起来\"显著\"。参考开源回测过拟合工具（deflated Sharpe ratio、BH 校正）的做法，"
+             "所有结论放在一起校正，规则只依据校正后站得住的结果。有逐条数据的用置换检验（中位数差，4000 次，固定种子），"
+             "只保存了汇总的用跑赢比例的 z 值换算。", "",
+             "| 假设 | 期限 | 比较 | p 值 | 校正后 | 结论 | 规则里的用法 |", "|---|---|---|---:|---:|---|---|"]
+    for r in sorted(rows, key=lambda r: (r.get("p") is None, r.get("p") or 1)):
+        p = "—" if r.get("p") is None else f"{r['p']:.3f}"
+        adj = "—" if r.get("adjusted") is None else f"{r['adjusted']:.3f}"
+        verdict = "站得住" if r.get("survives") else ("名义显著，校正后不算" if r.get("p") is not None and r["p"] < 0.05 else "不显著" if r.get("p") is not None else "样本不足")
+        lines.append(f"| {r['name']} | {r['horizon']} | {r['detail']} | {p} | {adj} | {verdict} | {r['use']} |")
+    lines += ["", "## 怎么读", "",
+              "- \"站得住\"：校正后仍显著，可以作为规则依据。",
+              "- \"名义显著，校正后不算\"：单看像有效，但放在这么多次测试里，很可能是运气，不作为规则依据。",
+              "- \"不显著\"：和对照没有可靠差别。很多规则本来就是\"不要因为这个事件买入\"，不显著正好支持这种规则。",
+              "- 局限：各项回测样本有重叠（同一批医疗公司），不是完全独立；已退市公司缺股价，结果偏向幸存公司。", ""]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    rows = tests()
+    for r, (adj, ok) in zip(rows, bh([r.get("p") for r in rows])):
+        r["adjusted"], r["survives"] = adj, ok
+    generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    STATE.write_text(json.dumps({"generatedAt": generated, "q": Q, "tests": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    REPORT.write_text(render(rows, generated), encoding="utf-8")
+    print(json.dumps({"tests": len(rows), "nominal": sum(1 for r in rows if r.get("p") is not None and r["p"] < 0.05),
+                      "survive": sum(1 for r in rows if r.get("survives"))}))
+
+
+if __name__ == "__main__":
+    main()

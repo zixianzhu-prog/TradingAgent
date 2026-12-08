@@ -318,7 +318,7 @@ def chase_check(tickets: list[dict], today: date, prices: dict | None = None) ->
         g = earnings_guidance(filings)
         if g and g["direction"] == "raised":
             x["chaseWarning"] = {"move20": round(m["stockReturn"] - m["xbiReturn"], 4), "guidance": g,
-                                 "note": "上调指引后 20 个交易日相对 XBI 涨了 15% 以上；历史上这一档之后 12 个月明显比所有上调事件差"
+                                 "note": "上调指引后 20 个交易日相对 XBI 涨了 15% 以上；历史上这一档之后 12 个月比其他上调事件差（单看显著，多重检验校正后不显著）"
                                          "（outputs/guidance-drop-backtest.md），不要追涨"}
 
 

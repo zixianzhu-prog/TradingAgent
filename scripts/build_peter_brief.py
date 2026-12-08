@@ -104,6 +104,23 @@ def guidance_stats() -> dict | None:
     return out
 
 
+def ledger_test(prefix: str) -> dict | None:
+    """One hypothesis from outputs/backtest-ledger.md (permutation p-value, Benjamini-Hochberg across all tests)."""
+    tests = load("state/backtest-ledger.json", {}).get("tests", [])
+    return next((t for t in tests if t["name"].startswith(prefix)), None)
+
+
+def ledger_summary() -> str:
+    tests = load("state/backtest-ledger.json", {}).get("tests", [])
+    if not tests:
+        return "回测总账还没有生成"
+    nominal = [t for t in tests if t.get("p") is not None and t["p"] < 0.05]
+    kept = [t for t in tests if t.get("survives")]
+    return (f"一共测了 {len(tests)} 个假设：不校正时 p < 0.05 的 {len(nominal)} 个（{'、'.join(t['name'] for t in nominal) or '无'}）；"
+            f"按 Benjamini-Hochberg 把错误发现率控制在 10% 以后，站得住的 {len(kept)} 个。所以现有规则都是\"不要因为某个事件就买\"的保守纪律，"
+            "没有一条是靠回测证明能赚钱的买入信号（outputs/backtest-ledger.md）")
+
+
 def dip_sentence(g: dict) -> str:
     worse = g["dropCi"][1] < g["base"]
     return (f"上调指引后一个月大跌的 {g['dropN']} 次，12 个月后中位数相对 XBI {g['drop']:+.0%}（90% 区间 {g['dropCi'][0]:+.0%} 至 {g['dropCi'][1]:+.0%}），"
@@ -115,7 +132,15 @@ def chase_sentence(g: dict) -> str:
         return ""
     worse = g["upCi"][1] < g["base"]
     return (f"上调后一个月大涨 15% 以上的 {g['upN']} 次，中位数 {g['up']:+.0%}（90% 区间 {g['upCi'][0]:+.0%} 至 {g['upCi'][1]:+.0%}）"
-            + ("，明显比基准差，不要追涨" if worse else "，和基准的区间重叠"))
+            + ("，比基准差，不要追涨" if worse else "，和基准的区间重叠") + chase_caveat())
+
+
+def chase_caveat() -> str:
+    t = ledger_test("上调指引后 20 日大涨")
+    if not t or t.get("p") is None:
+        return ""
+    return ("" if t.get("survives") else
+            f"（单看 p = {t['p']:.3f}，但和其他 {len(load('state/backtest-ledger.json', {}).get('tests', [])) - 1} 个假设一起校正后不显著，所以只作提醒、不改动作）")
 
 
 def first_patient_text() -> str:
@@ -347,6 +372,7 @@ def build() -> str:
         "READINESS": readiness_rows(),
         "MGMT": mgmt_text(),
         "FIRST_PATIENT": first_patient_text(),
+        "LEDGER": ledger_summary(),
         "SBIR_SUMMARY": sbir_rows()[0],
         "SBIR": sbir_rows()[1],
         "NEWCO": newco_rows(),

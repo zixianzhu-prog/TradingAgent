@@ -295,7 +295,8 @@ def main() -> None:
     base = placebo([r["ticker"] for r in rows], px)
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (CACHE / "results.json").write_text(json.dumps({"generatedAt": generated, "events": len(events), "rows": rows,
-                                                    "baseCount": len(base), "verdict": verdict(rows, base)}, ensure_ascii=False, indent=1))
+                                                    "baseCount": len(base), "verdict": verdict(rows, base),
+                                                    "baseRows": [{k: r.get(k) for k in ("ticker", "filed", "20", "63", "126", "252")} for r in base]}, ensure_ascii=False, indent=1))
     REPORT.write_text(render(rows, base, len(events), generated, events), encoding="utf-8")
     print(f"{len(rows)} with prices; base {len(base)}", flush=True)
 

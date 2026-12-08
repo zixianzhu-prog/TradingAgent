@@ -431,6 +431,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/invalidation_monitor.py 
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_sheet.py || note_fail "Order sheet failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/event_calendar.py || note_fail "Event calendar failed; keeping the last result"
 python3 -I scripts/filing_alerts.py || note_fail "SEC filing alerts failed; keeping the last result"
+python3 scripts/mit_pos_sensitivity.py || note_fail "MIT success-rate sensitivity failed; keeping the last one"
+python3 scripts/backtest_ledger.py || note_fail "Backtest ledger failed; keeping the last one"
 python3 scripts/weekly_digest.py || note_fail "Weekly digest failed; keeping the last one"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/real_portfolio.py || note_fail "Real portfolio failed; keeping the last result"
 # Hard filter before deep review: AI as product, hard evidence, tradability, survival; deep-review queue of up to 15.

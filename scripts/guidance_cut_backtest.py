@@ -135,7 +135,7 @@ def main() -> None:
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (CACHE / "results.json").write_text(json.dumps({"generatedAt": generated, "events": len(events), "rows": cut,
                                                     "verdict": verdict(cut, base),
-                                                    "baseCount": len(base)}, ensure_ascii=False, indent=1))
+                                                    "baseCount": len(base), "baseRows": base}, ensure_ascii=False, indent=1))
     REPORT.write_text(render(cut, base, len(events), generated), encoding="utf-8")
     print(f"{len(cut)} cuts with prices; {len(base)} raises as base", flush=True)
 
