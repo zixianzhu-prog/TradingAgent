@@ -88,3 +88,19 @@ def test_default_sector_from_candidate_filter(tmp_path):
     (tmp_path / 'state/candidate-filter.json').write_text(json.dumps({'companies': {'TEM': {'ticker': 'TEM', 'segment': 'Diagnostics'}}}))
     assert record_fill.default_sector('tem', tmp_path) == 'Diagnostics'
     assert record_fill.default_sector('XYZ', tmp_path) is None
+
+
+def test_holding_action_rules():
+    import real_portfolio as rp
+    h = {'ticker': 'AAA', 'close': 10.0, 'marketValue': 300.0}
+    t = {'action': 'buy', 'positionPct': 0.01, 'limitPrice': 12.0, 'safetyFloor': 8.0, 'trimAbove': 30.0}
+    assert rp.holding_action(h, None, None, 100000).startswith('卖出')
+    assert rp.holding_action(h, t, {'checks': [{'type': '全年指引', 'status': '触发'}]}, 100000).startswith('认错复核')
+    assert rp.holding_action(dict(h, close=31.0), t, None, 100000).startswith('考虑减仓')
+    assert rp.holding_action(h, dict(t, action='wait'), None, 100000, streak=2).startswith('持有，不加仓')
+    assert rp.holding_action(h, dict(t, action='wait'), None, 100000, streak=6).startswith('卖出')
+    assert rp.holding_action(dict(h, close=7.0), t, None, 100000).startswith('持有，不加仓（跌破')
+    assert rp.holding_action(h, t, None, 100000).startswith('可加仓')
+    assert rp.holding_action(dict(h, marketValue=900.0), t, None, 100000) == '持有'
+    ledger = [{'date': '2026-12-0%d' % d, 'ticker': 'AAA', 'action': a} for d, a in ((1, 'buy'), (2, 'wait'), (3, 'wait'))]
+    assert rp.wait_streak(ledger, 'AAA') == 2

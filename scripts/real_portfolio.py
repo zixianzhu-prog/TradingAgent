@@ -45,6 +45,45 @@ def build(fills, prices, account_usd, xbi_prices=None, paper=None):
             'comparisonNote': 'XBI 与纸面组合按首笔成交日之后共同交易日计算；真实收益以初始账户规模为分母，按最新持仓价格计算，未计佣金和分红。'}
 
 
+WAIT_GRACE = 5   # same as paper_portfolio: a held name that stays "wait" this many advice days is sold
+EXIT_CHECKS = ('全年指引', 'FDA 拒批信')
+
+
+def wait_streak(ledger, ticker):
+    days = {}
+    for row in ledger:
+        if str(row.get('ticker', '')).upper() == ticker:
+            days[str(row['date'])[:10]] = row.get('action')
+    streak = 0
+    for day in sorted(days, reverse=True):
+        if days[day] != 'wait':
+            break
+        streak += 1
+    return streak
+
+
+def holding_action(h, ticket, monitor, account_usd, streak=0):
+    """Today's action for one real holding, from today's ticket, the invalidation checks and the trim level.
+    A suggestion for the person who places orders; the system never sends one."""
+    if not ticket or ticket.get('action') == 'avoid':
+        return '卖出：已不在单子名单或改为回避'
+    hits = [c['type'] for c in (monitor or {}).get('checks', []) if c.get('status') == '触发' and c.get('type') in EXIT_CHECKS]
+    if hits:
+        return f"认错复核：{'、'.join(hits)}已触发，读原文后人工决定是否卖出"
+    close, trim = h.get('close'), ticket.get('trimAbove')
+    if close is not None and trim and close >= trim:
+        return f'考虑减仓：现价高于 ${trim:.2f}（乐观情景下之后年化也不到 12%）'
+    if ticket.get('action') == 'wait':
+        return '卖出：单子已连续等待超过 5 天' if streak > WAIT_GRACE else f'持有，不加仓（单子为等待，第 {streak} 天）'
+    floor = ticket.get('safetyFloor')
+    if close is not None and floor and close < floor:
+        return f'持有，不加仓（跌破安全底线 ${floor:.2f}，只保留试探仓）'
+    target = (ticket.get('positionPct') or 0) * account_usd
+    if h.get('marketValue') is not None and target and h['marketValue'] < 0.75 * target:
+        return f"可加仓到约 ${target:,.0f}（限价 ${ticket['limitPrice']:.2f}）"
+    return '持有'
+
+
 def comparable_return(fills, histories, capital, start, end):
     if not start or not end: return None
     values = []
@@ -64,9 +103,13 @@ def comparable_return(fills, histories, capital, start, end):
 def render(data):
     def fmt(x): return '无法计算' if x is None else f'{x:,.2f}'
     def pct(x): return '无法比较' if x is None else f'{x:+.2%}'
-    lines = ['# 真实持仓（人工登记）', '', data['comparisonNote'], '', '| 股票 | 股数 | 成本 | 收盘价 | 市值 | 未实现盈亏 |', '| --- | ---: | ---: | ---: | ---: | ---: |']
+    lines = ['# 真实持仓（人工登记）', '', data['comparisonNote'], '',
+             '"今天的动作"由当天单子、认错检查和减仓价按规则给出，只是建议；下单仍由人在券商完成。', '',
+             '| 股票 | 股数 | 成本 | 收盘价 | 市值 | 未实现盈亏 | 今天的动作 |', '| --- | ---: | ---: | ---: | ---: | ---: | --- |']
     for h in data['holdings']:
-        lines.append(f"| {h['ticker']} | {fmt(h['shares'])} | {fmt(h['cost'])} | {fmt(h['close'])} | {fmt(h['marketValue'])} | {fmt(h['unrealizedPnl'])} |")
+        lines.append(f"| {h['ticker']} | {fmt(h['shares'])} | {fmt(h['cost'])} | {fmt(h['close'])} | {fmt(h['marketValue'])} | {fmt(h['unrealizedPnl'])} | {h.get('action') or '—'} |")
+    if not data['holdings']:
+        lines.append('| （还没有登记成交） | | | | | | |')
     lines += ['', f"已实现盈亏：{fmt(data['realizedPnl'])} 美元。", f"真实账户累计收益：{pct(data['return'])}。", f"同期（{data.get('comparisonStart') or '未知'} 至 {data.get('comparisonEnd') or '未知'}）：真实账户 {pct(data.get('comparisonRealReturn'))}；XBI {pct(data['xbiReturn'])}；已批准纸面组合 {pct(data['approvedPaperReturn'])}；相对纸面组合 {pct(data.get('executionDifference'))}。", '']
     return '\n'.join(lines)
 
@@ -87,6 +130,18 @@ def main():
     paper_path = ROOT/'state/paper-portfolio.json'
     paper = json.loads(paper_path.read_text()) if paper_path.exists() else {}
     result = build(fills, {t: rows[-1]['close'] for t,rows in data.items() if rows}, account['accountUsd'], data['XBI'], paper)
+    def read_json(path, default):
+        try: return json.loads(path.read_text(encoding='utf-8'))
+        except (OSError, ValueError): return default
+    tickets = {t['ticker']: t for t in read_json(ROOT/'state/order-tickets.json', {}).get('tickets', [])}
+    monitor = {t['ticker']: t for t in read_json(ROOT/'state/invalidation-monitor.json', {}).get('tickets', [])}
+    ledger = []
+    try:
+        ledger = [json.loads(l) for l in (ROOT/'outputs/order-ticket-ledger.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    except (OSError, ValueError):
+        pass
+    for h in result['holdings']:
+        h['action'] = holding_action(h, tickets.get(h['ticker']), monitor.get(h['ticker']), account['accountUsd'], wait_streak(ledger, h['ticker']))
     result['comparisonRealReturn'] = comparable_return(fills, data, account['accountUsd'], result['comparisonStart'], result['comparisonEnd'])
     actual, simulated = result['comparisonRealReturn'], result['approvedPaperReturn']
     result['executionDifference'] = actual - simulated if actual is not None and simulated is not None else None
