@@ -115,6 +115,14 @@ def chase_lines() -> list[str]:
     return out
 
 
+def filing_lines(today: date) -> list[str]:
+    since = (today - timedelta(days=7)).isoformat()
+    rows = [a for a in load("state/filing-alerts.json", {}).get("alerts", []) if a["date"] >= since and a["level"] != "低"]
+    level = {"高": "important", "看": "to read"}
+    return [f"{a['date']} {a['ticker']} {a['form']} ({level[a['level']]}): {a['url']}" for a in sorted(rows, key=lambda a: (a["level"] != "高", a["date"]))][:8] \
+        or ["No important new SEC filings for held or ticketed names this week."]
+
+
 def event_lines(today: date, days: int = 14) -> list[str]:
     end = (today + timedelta(days=days)).isoformat()
     out = []
@@ -153,6 +161,7 @@ def build(today: date | None = None) -> str:
         (f"Weekly research update - {today.isoformat()}", [perf + ". Paper only; every ticket needs human approval; no broker connection."]),
         ("What changed this week", week_changes(today)),
         ("Paper tickets today", ticket_lines() + chase_lines() + ([guidance_note()] if guidance_note() else [])),
+        ("New SEC filings (held or ticketed names)", filing_lines(today)),
         ("Next two weeks", event_lines(today)),
         ("New private companies (Form D)", newco_lines()),
         ("Needs your input", ["Which MIT paper you had in mind (we use three MIT sources for now).",

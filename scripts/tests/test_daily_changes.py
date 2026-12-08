@@ -33,3 +33,14 @@ def test_near_limit_lists_waiting_names_within_twenty_percent():
     assert [r["ticker"] for r in rows] == ["RDNT", "CBLL"]
     assert rows[1]["gap"] == 0.15 and rows[1]["gapBefore"] == 0.2 and rows[1]["researchReady"]
     assert "CBLL（research-ready） 高出限价 15.0%" in dc.near_text(rows)
+
+
+def test_high_filings_are_reported_once():
+    import daily_changes as dc
+    a = {"ticker": "AAA", "form": "8-K", "date": "2026-12-08", "label": "高管或董事变动", "url": "u", "accession": "1"}
+    b = dict(a, accession="0", date="2026-12-01")
+    old = {"date": "2026-12-07", "tickets": {}, "researchReady": []}
+    new = {"date": "2026-12-08", "tickets": {}, "researchReady": [], "highFilings": [a, b]}
+    assert dc.compare(old, new)["highFilings"] == [a]                 # old snapshot without the field: by date
+    assert dc.compare(dict(new, date="2026-12-08"), new)["highFilings"] == []
+    assert "AAA" in dc.render(dict(dc.compare(old, new), since="2026-12-07", today="2026-12-08"))

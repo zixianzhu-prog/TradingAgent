@@ -243,3 +243,16 @@ def test_chase_warning_on_raised_guidance_run_up(monkeypatch):
     tickets = [{"ticker": "AAA", "action": "wait"}, {"ticker": "BBB", "action": "starter"}]
     o.chase_check(tickets, date(2026, 11, 12), prices)
     assert tickets[0]["chaseWarning"]["move20"] == 0.25 and "chaseWarning" not in tickets[1]
+
+
+def test_guidance_direction_ignores_words_that_are_not_about_guidance():
+    import order_tickets as o
+    g = lambda t: (o.guidance_from_text(t) or {}).get("direction")
+    assert g("Despite the challenges, we delivered revenues within the lower end of our guidance.") is None
+    assert g("Raising 2024 Total Revenue Growth Guidance to 30%-32% at CER. Reducing non-GAAP Operating Expense Guidance to $340M to $350M.") == "raised"
+    assert g("Full year 2024 R&D expense guidance range lowered to $210 to $230 million.") is None
+    assert g("Raises 2021 guidance range for revenue growth to 8.5% to 9.75%. Lowers 2021 guidance range for GAAP diluted EPS.") == "raised"
+    assert g("For 2021, we are lowering our constant currency revenue guidance range and raising the adjusted EPS guidance range.") == "lowered"
+    assert g("Artivion is raising the lower end of its revenue guidance and now expects growth of 9% to 11%.") == "raised"
+    assert g("Lowered fiscal year 2024 Core Illumina revenue guidance to decline about 3%.") == "lowered"
+    assert g("Significantly lowered Adjusted EBITDA loss by 21% versus the same quarter last year, as cost reduction initiatives achieved desired outcomes Full Year 2024 Financial Guidance") is None

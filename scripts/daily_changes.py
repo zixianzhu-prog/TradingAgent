@@ -56,8 +56,10 @@ def snapshot(state: Path, day: str) -> dict:
     tickets = load(state / "order-tickets.json", {}).get("tickets", [])
     cites = load(state / "serenity-claude-citations.json", {}).get("companies", {})
     watched = set(flt.get("deepReview", [])) | {t["ticker"] for t in tickets}
+    alerts = [a for a in load(state / "filing-alerts.json", {}).get("alerts", []) if a.get("level") == "高"]
     return {
         "date": day,
+        "highFilings": [{k: a.get(k) for k in ("ticker", "form", "date", "label", "url", "accession")} for a in alerts],
         "researchReady": sorted(t for t, c in companies.items() if c.get("serenity") == "research-ready"),
         "tickets": {t["ticker"]: {"action": t.get("action"), "limit": t.get("limitPrice"), "price": t.get("price")} for t in tickets},
         "gates": {t: {g: {"status": v.get("status"), "reason": (v.get("reason") or "")[:140]} for g, v in (cites.get(t) or {}).get("gates", {}).items()}
@@ -83,12 +85,27 @@ def compare(old: dict, new: dict) -> dict:
     return {"since": old.get("date"), "today": new.get("date"),
             "enteredResearchReady": sorted(rr_new - rr_old), "leftResearchReady": sorted(rr_old - rr_new),
             "ticketActions": actions, "limitMoves": limits, "gateFlips": gates, "nearLimit": near_limit(old, new),
+            "highFilings": new_filings(old, new),
             "quiet": not (rr_new ^ rr_old or actions or limits or gates)}
 
 
 def previous(day: str) -> dict | None:
     files = sorted(p for p in SNAPSHOTS.glob("*.json") if p.stem < day)
     return load(files[-1], None) if files else None
+
+
+def new_filings(old: dict, new: dict) -> list[dict]:
+    """Important SEC filings (scripts/filing_alerts.py) on held or ticketed names that the last run had not seen.
+    A pointer to read the filing, like nearLimit: it does not count as a change in our own outputs."""
+    if "highFilings" in old:
+        before = {a["accession"] for a in old["highFilings"]}
+    else:   # older snapshot without the field: anything filed after its date is new
+        before = {a["accession"] for a in new.get("highFilings", []) if a["date"] <= (old.get("date") or "")}
+    return [a for a in new.get("highFilings", []) if a["accession"] not in before]
+
+
+def filings_text(rows: list[dict]) -> str:
+    return "重要新文件（请读原文，单子不因此自动改变）：" + "；".join(f"{a['ticker']} {a['date']} {a['form']} {a['label']}" for a in rows) if rows else ""
 
 
 def near_text(rows: list[dict]) -> str:
@@ -103,10 +120,11 @@ def render(c: dict) -> str:
         return "# 每日变化\n\n第一份快照，没有可对比的上一次运行。\n"
     lines = ["# 每日变化", "", f"{c['today']} 对比 {c['since']}。", ""]
     near = near_text(c.get("nearLimit") or [])
+    files = filings_text(c.get("highFilings") or [])
+    notes = [f"- {x}" for x in (files, near) if x]
     if c["quiet"]:
-        return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""] + ([f"- {near}", ""] if near else []))
-    if near:
-        lines.append(f"- {near}")
+        return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""] + (notes + [""] if notes else []))
+    lines += notes
     if c["enteredResearchReady"] or c["leftResearchReady"]:
         lines.append(f"- research-ready 新进：{'、'.join(c['enteredResearchReady']) or '无'}；掉出：{'、'.join(c['leftResearchReady']) or '无'}")
     for a in c["ticketActions"]:

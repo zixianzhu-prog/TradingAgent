@@ -1422,10 +1422,13 @@ def changes_block(root: Path) -> str:
         f'<strong>{esc(r["ticker"])}</strong> +{r["gap"]:.1%} (${r["price"]:.2f} vs ${r["limit"]:.2f}'
         + (f', was +{r["gapBefore"]:.1%}' if r.get("gapBefore") is not None else "") + ")"
         + (" research-ready" if r.get("researchReady") else "") for r in near) + "</li>") if near else ""
+    files = c.get("highFilings") or []
+    files_li = (f'<li><span>Important new SEC filings (read the filing; tickets do not change on their own):</span> ' + "; ".join(
+        f'<a href="{esc(a["url"])}"><strong>{esc(a["ticker"])}</strong> {esc(a["form"])}</a> {esc(a["date"])}' for a in files) + "</li>") if files else ""
     if c.get("quiet"):
         quiet = f'<p class="meta"><span>Since the run of {esc(c["since"])}: no change in research-ready names, order actions, gate verdicts or limit prices.</span></p>'
-        return quiet + (f'<ul class="plain-list">{near_li}</ul>' if near_li else "")
-    items = [near_li] if near_li else []
+        return quiet + (f'<ul class="plain-list">{files_li}{near_li}</ul>' if near_li or files_li else "")
+    items = [li for li in (files_li, near_li) if li]
     if c.get("enteredResearchReady") or c.get("leftResearchReady"):
         items.append(f'<li><span>Research-ready, new:</span> <strong>{esc(", ".join(c.get("enteredResearchReady") or ["none"]))}</strong>'
                      f'<span>; dropped:</span> <strong>{esc(", ".join(c.get("leftResearchReady") or ["none"]))}</strong></li>')

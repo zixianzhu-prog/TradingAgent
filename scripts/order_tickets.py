@@ -180,11 +180,40 @@ GUIDANCE_DIRECTION = (   # first match wins: a cut outranks a raise in the same 
 GUIDANCE_ZH = {"raised": "上调全年指引", "lowered": "下调全年指引", "narrowed": "收窄全年指引", "upper end": "预计达到指引上沿", "reaffirmed": "维持全年指引"}
 
 
+GUIDANCE_NEAR = 80     # the direction word and the guidance word must sit this close in one sentence
+NOT_A_DIRECTION = re.compile(r"^\W*(?:end|half|portion|bound|than|average|share|tax|interest|borrowing|cost|debt|the risk)\b", re.I)
+EXPENSE = re.compile(r"\b(?:expenses?|opex|r&d|sg&a|costs?|loss(?:es)?|burn|tax|interest|borrowing|debt|share count|capital expenditures?|capex)\b", re.I)
+TOP_LINE = re.compile(r"\b(?:revenues?|sales|top[- ]line)\b", re.I)
+
+
+def _direction_hits(sentence: str):
+    """(direction, top_line) for each direction word that is about guidance itself: near a guidance word, not part of
+    a fixed phrase ("lower end", "lower share count", "reducing the risk"), and not about expenses or losses (a cut
+    to expense guidance is not a guidance cut). A raise to the lower end of a range is still a raise."""
+    anchors = [m.span() for m in GUIDANCE_WORD.finditer(sentence)]
+    for direction, pattern in GUIDANCE_DIRECTION:
+        for hit in pattern.finditer(sentence):
+            if direction in ("lowered", "raised") and NOT_A_DIRECTION.match(sentence[hit.end():hit.end() + 12]):
+                continue
+            near = [(gs, ge) for gs, ge in anchors if max(gs - hit.end(), hit.start() - ge) <= GUIDANCE_NEAR]
+            if not near:
+                continue
+            gs, ge = min(near, key=lambda g: abs(g[0] - hit.start()))
+            lo, hi = min(gs, hit.start()), max(ge, hit.end())
+            span = sentence[lo:hi]
+            wide = sentence[max(0, lo - 25):hi + 40]
+            top = bool(TOP_LINE.search(wide))
+            if direction in ("lowered", "raised") and EXPENSE.search(wide) and not TOP_LINE.search(span):
+                continue
+            yield direction, top, hit
+
+
 def guidance_from_text(text: str) -> dict | None:
     """The earnings release's own guidance sentence and its direction, by wording only (no model). The quote is kept
     verbatim so a reader can check it; a direction is only a pointer to what to read, not a verdict on the business.
-    The strongest direction anywhere in the release wins (a headline "Raises guidance" beats a body "reaffirms"); among
-    sentences with that direction a body sentence (with "expects" or a range) is quoted before the headline."""
+    The strongest direction anywhere in the release wins (a headline "Raises guidance" beats a body "reaffirms").
+    Revenue guidance outranks other lines (a revenue raise with an EPS cut reads as raised); a cut outranks a raise
+    on the same line. Among sentences with that direction a body sentence (with "expects" or a range) is quoted first."""
     text = re.sub(r"\s+", " ", text or "")
     head = re.search(r"Exhibit 99\.\d+\s*", text[:400])
     text = text[head.end():] if head else text
@@ -193,15 +222,16 @@ def guidance_from_text(text: str) -> dict | None:
     for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z•“\"])|•", text):
         if not GUIDANCE_WORD.search(sentence) or re.search(r"forward-looking|safe harbor", sentence, re.I):
             continue
-        for direction, pattern in GUIDANCE_DIRECTION:
-            hit = pattern.search(sentence)
-            if hit:
-                body = bool(re.search(r"\bexpects?\b|\brange\b", sentence, re.I))
-                start = max(0, hit.start() - 160)
-                start = sentence.rfind(" ", 0, start) + 1 if start else 0
-                found.append((rank[direction], not body, {"direction": direction, "quote": sentence[start:start + 400].strip()}))
-                break
-    return min(found, key=lambda f: f[:2])[2] if found else None
+        hits = list(_direction_hits(sentence))
+        if not hits:
+            continue
+        direction, top, hit = min(hits, key=lambda h: (rank[h[0]] >= 2, not h[1], rank[h[0]]))
+        body = bool(re.search(r"\bexpects?\b|\brange\b", sentence, re.I))
+        start = max(0, hit.start() - 160)
+        start = sentence.rfind(" ", 0, start) + 1 if start else 0
+        key = (rank[direction] >= 2, not top, rank[direction], not body)
+        found.append((key, {"direction": direction, "quote": sentence[start:start + 400].strip()}))
+    return min(found, key=lambda f: f[0])[1] if found else None
 
 
 def earnings_guidance(filings: list[dict]) -> dict | None:
