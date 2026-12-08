@@ -69,7 +69,7 @@ def phase_for(sentences):
     value = min(choices)[2]
     return {"i": "1", "ii": "2", "iii": "3", "i/ii": "1/2"}.get(value, value)
 
-def confirm(hits, agent, cache, fetch=sec_fetch):
+def confirm(hits, agent, cache, fetch=sec_fetch, cache_path=None):
     confirmed = []
     for e in hits:
         adsh = e["id"].split(":", 1)[0]
@@ -98,6 +98,8 @@ def confirm(hits, agent, cache, fetch=sec_fetch):
                     if sentences:
                         docs.append({"url": base + name, "sentences": sentences})
                 cache[key] = {"documents": docs}
+                if cache_path is not None:
+                    cache_path.write_text(json.dumps(cache, ensure_ascii=False))
             except Exception as exc:
                 print(f"Unable to read filing {key}: {type(exc).__name__}", file=sys.stderr)
                 continue
@@ -255,7 +257,7 @@ def main() -> None:
         unique.setdefault((h["ticker"], h["filed"]), h)
     docs_path = CACHE / "docs.json"
     docs = json.loads(docs_path.read_text()) if docs_path.exists() else {}
-    events = dedupe(confirm(list(unique.values()), agent, docs))
+    events = dedupe(confirm(list(unique.values()), agent, docs, cache_path=docs_path))
     docs_path.write_text(json.dumps(docs, ensure_ascii=False))
     print(f"{len(hits)} hits, {len(events)} events", flush=True)
     px = gb.prices([e["ticker"] for e in events])
