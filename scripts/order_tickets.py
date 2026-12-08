@@ -171,19 +171,20 @@ def recent_8k(ticker: str, today: date) -> tuple[list, str]:
 
 GUIDANCE_WORD = re.compile(r"\b(?:guidance|outlook|now expects|full[- ]year (?:\d{4} )?(?:\w+ ){0,3}range)\b", re.I)
 GUIDANCE_DIRECTION = (   # first match wins: a cut outranks a raise in the same sentence
-    ("lowered", re.compile(r"\b(?:lower(?:s|ed|ing)?|reduc(?:es|ed|ing)|cut(?:s|ting)?|withdr[ae]w)\b", re.I)),
+    ("lowered", re.compile(r"\b(?:lower(?:s|ed|ing)?|reduc(?:es|ed|ing)|cut(?:s|ting)?)\b", re.I)),
     ("raised", re.compile(r"\b(?:rais(?:es|ed|ing)|increas(?:es|ed|ing)|boost(?:s|ed)?)\b", re.I)),
+    ("withdrawn", re.compile(r"\b(?:withdr[ae]w(?:s|n|ing)?|suspend(?:s|ed|ing)?|discontinu(?:es|ed|ing) providing)\b", re.I)),
     ("narrowed", re.compile(r"\bnarrow(?:s|ed|ing)?\b", re.I)),
     ("upper end", re.compile(r"\bupper end\b", re.I)),
     ("reaffirmed", re.compile(r"\b(?:reaffirm(?:s|ed|ing)?|reiterat(?:es|ed|ing)|maintain(?:s|ed|ing)?)\b", re.I)),
 )
-GUIDANCE_ZH = {"raised": "上调全年指引", "lowered": "下调全年指引", "narrowed": "收窄全年指引", "upper end": "预计达到指引上沿", "reaffirmed": "维持全年指引"}
+GUIDANCE_ZH = {"raised": "上调全年指引", "lowered": "下调全年指引", "withdrawn": "撤回全年指引", "narrowed": "收窄全年指引", "upper end": "预计达到指引上沿", "reaffirmed": "维持全年指引"}
 
 
 GUIDANCE_NEAR = 80     # a direction word before the guidance word may sit this far from it in the same clause
 GUIDANCE_AFTER = 30    # after it, only a short gap ("guidance range narrowed and lowered")
-NOT_A_DIRECTION = re.compile(r"^\W*(?:end|half|portion|bound|than|average|share|tax|interest|borrowing|cost|debt|the risk)\b", re.I)
-EXPENSE = re.compile(r"\b(?:expenses?|opex|r&d|sg&a|costs?|loss(?:es)?|burn|tax|interest|borrowing|debt|share count|capital expenditures?|capex|"
+NOT_A_DIRECTION = re.compile(r"^\W*(?:end|half|portion|bound|than|average|share|tax|interest|borrowing|cost|debt|the risk|and upper|or upper|\$)", re.I)
+EXPENSE = re.compile(r"\b(?:expenses?|opex|r&d|sg&a|costs?|loss(?:es)?|burn|tax|interest|borrowing|debt|share count|capital expenditures?|capex|leverage|"
                      r"spend(?:ing)?|cash (?:outflow|use)|free cash|salar(?:y|ies)|wages|benefits)\b", re.I)
 TOP_LINE = re.compile(r"\b(?:revenues?|sales|top[- ]line)\b", re.I)
 NEGATED = re.compile(r"\b(?:not|n't|no longer|without|never)\b[^.;]{0,20}$", re.I)
@@ -257,20 +258,20 @@ def guidance_from_text(text: str) -> dict | None:
     rank = {d: i for i, (d, _) in enumerate(GUIDANCE_DIRECTION)}
     found = []
     for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z•“\"])|•", text):
-        if not GUIDANCE_WORD.search(sentence) or re.search(r"forward-looking|safe harbor", sentence, re.I):
-            continue
+        if not GUIDANCE_WORD.search(sentence) or re.search(r"forward-looking|safe harbor", sentence, re.I) or sentence.rstrip().endswith("?"):
+            continue   # a question (an analyst on a call transcript) is not the company's guidance
         hits = list(_direction_hits(sentence))
         if not hits:
             continue
-        direction, top, hit = min(hits, key=lambda h: (rank[h[0]] >= 2, not h[1], rank[h[0]]))
+        direction, top, hit = min(hits, key=lambda h: (rank[h[0]] >= 3, not h[1], rank[h[0]]))
         body = bool(re.search(r"\bexpects?\b|\brange\b", sentence, re.I))
         start = max(0, hit.start() - 160)
         start = sentence.rfind(" ", 0, start) + 1 if start else 0
-        key = (rank[direction] >= 2, not top, rank[direction], not body)
+        key = (rank[direction] >= 3, not top, rank[direction], not body)
         found.append((key, {"direction": direction, "quote": sentence[start:start + 400].strip()}))
     moved = _range_update(text)
     if moved:
-        found.append(((rank[moved["direction"]] >= 2, not moved["top"], rank[moved["direction"]], False),
+        found.append(((rank[moved["direction"]] >= 3, not moved["top"], rank[moved["direction"]], False),
                       {"direction": moved["direction"], "quote": moved["quote"]}))
     return min(found, key=lambda f: f[0])[1] if found else None
 

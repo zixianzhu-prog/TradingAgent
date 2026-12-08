@@ -67,7 +67,7 @@ def below_floor_text(tickets: dict) -> str:
             line += f"，起点是 {first['date'][5:]} 的{'季报 6-K' if first['title'].startswith('6-K') else '季报 8-K'}"
         g = ctx.get("guidance")
         if g:
-            line += "，" + {"raised": "但季报上调了全年指引", "lowered": "季报下调了全年指引", "narrowed": "季报收窄了全年指引",
+            line += "，" + {"raised": "但季报上调了全年指引", "lowered": "季报下调了全年指引", "withdrawn": "季报撤回了全年指引", "narrowed": "季报收窄了全年指引",
                            "upper end": "季报预计达到指引上沿", "reaffirmed": "季报维持全年指引"}[g["direction"]]
         parts.append(line)
     if not parts:

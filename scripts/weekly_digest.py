@@ -16,7 +16,7 @@ OUT = ROOT / "outputs/weekly-digest.txt"
 ACTION = {"buy": "paper buy", "starter": "paper starter", "wait": "wait", "avoid": "avoid"}
 KIND = {"财报": "earnings (estimated)", "临床试验主要完成": "trial primary completion (estimated)", "FDA 审批截止日": "FDA action date",
         "FDA 顾问委员会": "FDA advisory committee", "数据读出": "data readout", "大会报告": "conference presentation", "投资者活动": "investor event"}
-GUIDE = {"raised": "raised full-year guidance", "lowered": "lowered guidance", "narrowed": "narrowed guidance",
+GUIDE = {"raised": "raised full-year guidance", "lowered": "lowered guidance", "withdrawn": "withdrew guidance", "narrowed": "narrowed guidance",
          "upper end": "expects the upper end of guidance", "reaffirmed": "reaffirmed guidance"}
 
 

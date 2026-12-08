@@ -23,7 +23,7 @@ def check_ticket(ticket, filings, filings_status, guidance, crl_rows, crl_availa
     add('安全底线', ('触发' if price < floor else '未触发') if valid_price else '需人工',
         f"价格 {price}（{ticket.get('priceDate') or '日期未知'}），安全底线 {floor}；价格取自单子，需核对时效")
     if guidance:
-        add('全年指引', '触发' if guidance.get('direction') == 'lowered' else '未触发',
+        add('全年指引', '触发' if guidance.get('direction') == 'lowered' else '需人工' if guidance.get('direction') == 'withdrawn' else '未触发',
             f"{guidance.get('date', '')} {guidance.get('direction', '')}: {guidance.get('quote', '')}", guidance.get('url'))
     else:
         add('全年指引', '需人工', '未取得可判断的季报全年指引')

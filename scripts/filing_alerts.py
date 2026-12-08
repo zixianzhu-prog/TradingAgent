@@ -148,6 +148,8 @@ def scan(names: dict, state: dict, agent: str, today: date, fetch_json=mapper.ht
                     row["guidance"] = g
                     if g["direction"] == "lowered":
                         row["level"], row["label"] = "高", row["label"] + "；下调全年指引（认错条件）"
+                    elif g["direction"] == "withdrawn":
+                        row["level"], row["label"] = "高", row["label"] + "；撤回全年指引（需人工复核）"
             new.append(row)
         seen[ticker] = known
         time.sleep(0.12)

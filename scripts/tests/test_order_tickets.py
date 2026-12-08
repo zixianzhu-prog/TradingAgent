@@ -272,3 +272,13 @@ def test_guidance_direction_cases_from_codex_t40_t42():
              "This compares to prior 2021 revenue guidance of $48 to $50 million.") == "raised"
     assert g("Updating 2024 Guidance Drive full year 2024 revenues between $235 to $245 million (previously $220-230 million)") == "raised"
     assert g("Revenue guidance range narrowed and lowered to $6.15 billion to $6.25 billion.") == "lowered"
+
+
+def test_guidance_direction_cases_from_codex_t43():
+    import order_tickets as o
+    g = lambda t: (o.guidance_from_text(t) or {}).get("direction")
+    assert g("The company has elected to withdraw its guidance at this time.") == "withdrawn"
+    assert g("The company raised $0.5 million under its ATM and continues to expect full year revenue guidance of $10 million.") != "raised"
+    assert g("We reduced our total leverage ratio to 3.0x and our outlook for adjusted EBITDA is unchanged.") != "lowered"
+    assert g("What are you assuming at the lower and upper end of your guidance?") is None
+    assert g("Raises full-year 2026 revenue guidance to $78 million to $80 million.") == "raised"
