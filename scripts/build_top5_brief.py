@@ -1000,6 +1000,35 @@ MGMT_LEVEL = {"高": ("High", "alert"), "中": ("Medium", "warn"), "低": ("Low"
 MGMT_WHY_EN = {"模拟买入": "simulated buy", "模拟试探仓": "simulated starter", "等待": "wait", "深审队列": "deep-review queue", "真实持仓": "real holding"}
 
 
+MGMT_FLAG_EN = [("需重点复核", "close review"), ("像有序交接", "looks like an orderly handover"), ("需复核", "review"),
+                ("被解职", "dismissed"), ("退休", "retirement"), ("辞职", "resignation"), ("立即生效", "effective immediately"),
+                ("两周内生效", "effective within two weeks"), ("临时接任", "interim replacement"), ("正在寻找继任者", "searching for a successor"),
+                ("已有继任安排", "successor named"), ("公司称没有分歧", "no disagreement stated"), ("离任者是创始人", "a founder is leaving"),
+                ("离任者是核心科学家", "a key scientist is leaving")]
+
+
+def mgmt_context_en(e: dict) -> str:
+    """The departure checklist verdict and its signals, in English (scripts/management_changes.assess)."""
+    a = e.get("assessment")
+    if not a:
+        return "—"
+    def en(text):
+        for zh, eng in MGMT_FLAG_EN:
+            text = text.replace(zh, eng)
+        text = re.sub(r"提前 (\d+) 天宣布", r"announced \1 days ahead", text)
+        text = re.sub(r"近 180 天另有 (\d+) 人离任", r"\1 other departures in 180 days", text)
+        text = re.sub(r"前后 30 天内部人公开市场卖出 (\d+) 笔（未注明 10b5-1 计划或代扣税）", r"\1 insider open-market sales within 30 days, not under a 10b5-1 plan or for taxes", text)
+        text = re.sub(r"前后 30 天内部人买入 (\d+) 笔", r"\1 insider purchases within 30 days", text)
+        text = re.sub(r"前后 30 天有(.+)", r"filings within 30 days: \1", text)
+        return text
+    parts = [en(a["verdict"])]
+    if a["red"]:
+        parts.append("risk: " + "; ".join(en(x) for x in a["red"]))
+    if a["green"]:
+        parts.append("offsetting: " + "; ".join(en(x) for x in a["green"]))
+    return ". ".join(parts)
+
+
 def management_changes_section(root: Path) -> str:
     """Who joined or left, in what role (scripts/management_changes.py): 8-K Item 5.02 text, Form 3, leadership pages."""
     data = load(root / "state/management-changes.json", {})
@@ -1015,6 +1044,7 @@ def management_changes_section(root: Path) -> str:
         rows += (f'<tr><td><span class="chip {chip}">{label}</span></td><td class="tk">{esc(e["ticker"])}</td>'
                  f'<td>{esc(e["date"])}</td><td>{MGMT_KIND_EN.get(e["kind"], e["kind"])}</td>'
                  f'<td style="white-space:normal">{esc(e["quote"][:220])}</td>'
+                 f'<td style="white-space:normal">{esc(mgmt_context_en(e))}</td>'
                  f'<td><a href="{esc(e["url"])}">{esc(e["source"].replace("官网（未经 SEC 文件核实）", "company site (not yet checked against SEC filings)"))}</a></td></tr>')
     high = sum(e["level"] == "高" for e in events)
     return f"""
@@ -1022,7 +1052,7 @@ def management_changes_section(root: Path) -> str:
     <h2 id="mgmt-changes-h">Management changes (last 60 days)</h2>
     <p>Who joined or left, and in what role, for the names with a ticket and the deep-review queue: the text of each 8-K Item 5.02, first insider filings (Form 3) and the company's own leadership page. A CEO, CFO or president leaving is marked high and reopens the governance gate; read the filing before acting. Quotes are verbatim; the classification is by wording only.</p>
     <p class="note">{len(events)} changes; {high} high.</p>
-    <div class="table-wrap"><table><thead><tr><th>Level</th><th>Ticker</th><th>Date</th><th>Change</th><th>Filing text</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Level</th><th>Ticker</th><th>Date</th><th>Change</th><th>Filing text</th><th>Departure check</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div>
   </section>"""
 
 

@@ -253,7 +253,12 @@ def mgmt_text() -> str:
     if not keyed:
         return "近 60 天单子和深审队列公司没有 CEO、CFO 等关键岗位变化。"
     kind = {"leave": "离任", "join": "新任"}
-    parts = [f"{e['ticker']}（{e['date'][5:]}，{kind[e['kind']]}，{'重要' if e['level'] == '高' else '注意'}）：{e['quote'][:110]}" for e in keyed[:5]]
+    def one(e):
+        a = e.get("assessment")
+        check = (f"背景核查：{a['verdict']}" + (f"，风险信号：{'、'.join(a['red'])}" if a["red"] else "")
+                 + (f"，缓和信号：{'、'.join(a['green'])}" if a["green"] else "")) if a else ""
+        return f"{e['ticker']}（{e['date'][5:]}，{kind[e['kind']]}，{'重要' if e['level'] == '高' else '注意'}）：{e['quote'][:110]}" + (f"（{check}）" if check else "")
+    parts = [one(e) for e in keyed[:5]]
     low = sum(e["level"] == "低" for e in events)
     return "；".join(parts) + f"。另有 {low} 条董事或其他岗位变化。全部列表和原文见 outputs/management-changes.md；关键岗位离任会重新打开治理门槛，需人工读原文。"
 

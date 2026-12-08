@@ -35,6 +35,7 @@ import claude_cli
 ROOT = Path(__file__).resolve().parents[1]
 CITATIONS = ROOT / "state/serenity-claude-citations.json"
 RADAR = ROOT / "state/management-radar.json"
+MGMT = ROOT / "state/management-changes.json"
 ASSESSMENTS = ROOT / "state/serenity-auto-assessments.json"
 GATE = "management_governance"
 TERMS = re.compile(r"resign|retire|appoint|successor|interim|separation|depart|terminat|chief executive|"
@@ -341,6 +342,19 @@ def main() -> None:
     rows = radar["companies"] if isinstance(radar["companies"], list) else list(radar["companies"].values())
     todo = [(r["ticker"], [e for e in r.get("timeline", []) if str(e.get("url", "")).startswith("https://www.sec.gov/")])
             for r in rows if r["ticker"] in citations["companies"] and (not args.tickers or r["ticker"] in args.tickers)]
+    # Officer departures and key joins from scripts/management_changes.py cover every ticketed and deep-review name,
+    # not only the radar's companies, so a president leaving HNGE also reopens its governance gate.
+    changes = {}
+    for e in json.loads(MGMT.read_text(encoding="utf-8")).get("events", []) if MGMT.exists() else []:
+        if e.get("level") in ("高", "中") and e.get("kind") in ("leave", "unknown") and str(e.get("url", "")).startswith("https://www.sec.gov/"):
+            changes.setdefault(e["ticker"], []).append({"date": e["date"], "url": e["url"], "title": f"8-K Item 5.02: {e['quote'][:160]}",
+                                                         "interpretation": (e.get("assessment") or {}).get("verdict")})
+    merged = {t: ev for t, ev in todo}
+    for t, ev in changes.items():
+        if t in citations["companies"] and (not args.tickers or t in args.tickers):
+            have = {x.get("url") for x in merged.get(t, [])}
+            merged[t] = merged.get(t, []) + [x for x in ev if x["url"] not in have]
+    todo = list(merged.items())
     # Re-grade only when the company's SEC event list changed since the last management review.
     events_key = lambda ev: ser.digest(sorted(str(e.get("url")) + str(e.get("date")) for e in ev))
     if args.proxy:

@@ -1386,5 +1386,6 @@
   "company site (not yet checked against SEC filings)": "官网（未经 SEC 文件核实）",
   "Management changes (last {n} days)": "管理层变化（近 {n} 天）",
   "Who joined or left, and in what role, for the names with a ticket and the deep-review queue: the text of each {n}-K Item {n}, first insider filings (Form {n}) and the company's own leadership page. A CEO, CFO or president leaving is marked high and reopens the governance gate; read the filing before acting. Quotes are verbatim; the classification is by wording only.": "单子和深审队列公司里，谁上任、谁离任、什么职务：来源是每份 {n}-K Item {n} 原文、新任高管或董事的首次申报（Form {n}）和公司官网管理层页面。CEO、CFO 或总裁离任标为\"高\"，会重新打开治理门槛，行动前请读原文。原文逐字引用，只按措辞分类。",
-  "{n} changes; {n} high.": "共 {n} 条变化，其中 {n} 条为\"高\"。"
+  "{n} changes; {n} high.": "共 {n} 条变化，其中 {n} 条为\"高\"。",
+  "Departure check": "离任背景核查"
 }

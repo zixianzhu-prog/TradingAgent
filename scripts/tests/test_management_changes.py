@@ -30,3 +30,28 @@ def test_form3_officer_is_a_join_and_ten_percent_owner_is_not():
 def test_segment_ceo_form3_is_low():
     xml = "<rptOwnerName>Sandy Neal</rptOwnerName><isOfficer>1</isOfficer><officerTitle>CEO, Patient Care Solutions</officerTitle>"
     assert mc.form3_event(xml)["level"] == "低"
+
+
+def test_wording_checks_reason_timing_successor():
+    w = mc.wording_checks("John Doe will retire as CFO effective March 31, 2027. The Board appointed Ann Lee to succeed him. "
+                          "His decision is not the result of any disagreement with the Company.", "2026-11-01")
+    assert w["reason"] == "退休" and w["timing"].startswith("提前") and w["successor"] == "已有继任安排" and w["disagreement"]
+    w2 = mc.wording_checks("The Board terminated the CEO effective immediately and named Sam Roe interim CEO.", "2026-11-01")
+    assert w2 == {"reason": "被解职", "timing": "立即生效", "successor": "临时接任"}
+    assert "reason" not in mc.wording_checks("Hinge Health announced that the President will resign.", "2026-11-01") or \
+        mc.wording_checks("Hinge Health announced that the President will resign.", "2026-11-01")["reason"] == "辞职"
+
+
+def test_form4_codes_separate_planned_sales():
+    assert mc.form4_codes("<transactionCode>S</transactionCode> 10b5-1 plan adopted") == ["S10b5"]
+    assert mc.form4_codes("<transactionCode>S</transactionCode><transactionCode>P</transactionCode><transactionCode>M</transactionCode>") == ["S", "P"]
+
+
+def test_assess_orderly_vs_serious():
+    calm = {"wording": {"reason": "退休", "timing": "提前 90 天宣布", "successor": "已有继任安排"}, "nearby": [], "sells": 0}
+    assert mc.assess({"level": "高"}, calm, [], 0)["verdict"] == "像有序交接"
+    bad = {"wording": {"reason": "辞职", "timing": "立即生效", "successor": "临时接任"}, "person": "Jane Roe",
+           "nearby": [{"date": "2026-11-02", "what": "重组或裁员", "bad": True}], "sells": 0}
+    out = mc.assess({"level": "中"}, bad, [{"name": "Jane Roe", "founder": True}], 1)
+    assert out["verdict"] == "需重点复核" and "离任者是创始人" in out["red"] and any("另有 1 人" in r for r in out["red"])
+    assert mc.departing_name("On May 1, 2026, Jane Roe notified the Company that she will resign.") == "Jane Roe"
