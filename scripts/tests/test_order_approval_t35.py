@@ -47,3 +47,11 @@ def test_sheet_precision_earnings_and_small_turnover():
     result = render(payload, [], date(2026, 12, 7))
     assert '10.50 美元' in result and '10.12' in result
     assert '<0.01%' in result and '5 个交易日内有财报' in result
+
+
+def test_volatility_reference_line():
+    from order_sheet import vol_line
+    acct = {'accountUsd': 100000}
+    assert '可考虑减量' in vol_line({'vol60': 0.8}, 1000, 50, acct)       # cap 625 < 1000
+    assert '范围内' in vol_line({'vol60': 0.3}, 1000, 50, acct)           # cap 1667
+    assert '数据不足' in vol_line({}, 1000, 50, acct)

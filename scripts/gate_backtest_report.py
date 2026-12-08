@@ -26,6 +26,9 @@ HORIZONS = (1, 2, 3)
 MIN_SAMPLE = 30
 
 
+LOOKAHEAD = "前视偏差提醒：摘录引文的模型训练时可能已经知道这些公司后来的结果（参考 Look-Ahead-Bench, arXiv 2601.13770）。这里模型只摘录当时文件里的原文，引文逐字核对、由代码按规则判分，模型不打分，所以影响比让模型直接判断小，但不能完全排除：例如模型可能更倾向于摘录后来被证明重要的句子。"
+
+
 def closes(tickers: list[str], start: str) -> dict[str, dict[str, float]]:
     import yfinance as yf
     frame = yf.download(sorted(set(tickers)), start=start, auto_adjust=True, progress=False, group_by="ticker", threads=True)
@@ -138,7 +141,7 @@ def render(payload: dict) -> str:
           "non-medical-ai": "非医疗的 AI 公司（不作对照）"}
     pct = lambda x: "—" if x is None else f"{x:+.0%}"
     lines = ["# Serenity 门槛历史回测", "", f"生成：{payload['generatedAt']}。时点：{'、'.join(payload['dates'])}；只用当时已提交的 10-K/10-Q。",
-             "", payload["method"], "",
+             "", payload["method"], "", LOOKAHEAD, "",
              "| 期限 | 组别 | 样本 | 平均超额（对 XBI） | 中位数超额 | 跑赢 XBI 比例 | 中途停止交易 | 缺行情 | 未到期 | 判断 |",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     for years, groups in payload["horizons"].items():

@@ -6,6 +6,22 @@ from pathlib import Path
 from approve_order import ROOT, TICKETS, read_approvals, order_date, expiry, sessions_after, decision_for
 
 
+RISK_BUDGET = 0.005   # reference only: one name's yearly volatility exposure up to 0.5% of the account (as in open-source risk-manager agents)
+
+
+def vol_line(t, amount, limit, account):
+    """60-day annualized volatility and the position that keeps its yearly swing within RISK_BUDGET of the account.
+    A reference for the person placing the order; the ticket's size does not change."""
+    vol = t.get('vol60')
+    acct = account.get('accountUsd') if isinstance(account, dict) else None
+    if not isinstance(vol, (int, float)) or vol <= 0 or not isinstance(acct, (int, float)) or not isinstance(limit, (int, float)):
+        return '- 波动参考：数据不足。'
+    cap = acct * RISK_BUDGET / vol
+    if isinstance(amount, (int, float)) and amount > cap:
+        return f'- 波动参考：60 日年化波动 {vol:.0%}；按单只股票年波动风险不超过账户 {RISK_BUDGET:.1%}，参考上限约 {cap:,.0f} 美元（约 {math.floor(cap / limit)} 股），比单子金额小，可考虑减量；只作参考，单子不变。'
+    return f'- 波动参考：60 日年化波动 {vol:.0%}；参考上限约 {cap:,.0f} 美元，单子金额在范围内。'
+
+
 def render(payload, approvals, today=None, account=None):
     today = today or date.today()
     day = order_date(payload)
@@ -37,7 +53,8 @@ def render(payload, approvals, today=None, account=None):
                   f'- 方向：买入；股数：{shares if shares is not None else "无法计算"}；订单类型：限价单；限价：{limit:.2f} 美元。' if isinstance(limit, (int, float)) else f'- 方向：买入；股数：{shares if shares is not None else "无法计算"}；订单类型：限价单；限价：未知。',
                   f'- 有效期：至 {expiry(day)}；审批状态：{status}。',
                   f'- 下单前核对：最近记录价格 {f"{price:.2f}" if isinstance(price, (int, float)) else "未知"}（日期 {t.get("priceDate", "未知")}）是否 ≤ 限价：{price_check}；需人工核对实时价。',
-                  f'- 订单金额占 20 日平均成交额：{volume_check}；{earnings_check}。', '']
+                  f'- 订单金额占 20 日平均成交额：{volume_check}；{earnings_check}。',
+                  vol_line(t, amount, limit, account), '']
     return '\n'.join(lines)
 
 
@@ -45,7 +62,7 @@ def refresh_market(ticket):
     """Obtain latest close and 20-session turnover; leave unknown on failure."""
     try:
         import yfinance as yf
-        frame = yf.Ticker(ticket['ticker']).history(period='2mo', auto_adjust=False)
+        frame = yf.Ticker(ticket['ticker']).history(period='4mo', auto_adjust=False)
         valid = frame[['Close', 'Volume']].dropna()
         valid = valid[(valid['Close'] > 0) & (valid['Volume'] > 0)]
         if not valid.empty:
@@ -53,6 +70,9 @@ def refresh_market(ticket):
             ticket['priceDate'] = valid.index[-1].date().isoformat()
         if len(valid) >= 20:
             ticket['adv20Usd'] = float((valid['Close'] * valid['Volume']).tail(20).mean())
+        rets = valid['Close'].pct_change().dropna().tail(60)
+        if len(rets) >= 40:
+            ticket['vol60'] = float(rets.std() * (252 ** 0.5))
     except Exception:
         pass
 

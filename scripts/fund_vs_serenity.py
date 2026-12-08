@@ -290,7 +290,7 @@ def render(payload: dict) -> str:
     lines += ["## 配对分栏", "", "| 指标 | 事前配对 | 事后 10 日内评级 | 历史重评 |", "|---|---:|---:|---:|", f"| 信号数 | {summary['withContemporaneousSerenity']} | {summary['withPost10Serenity']} | {summary.get('withHistoricalRegrade', 0)} |"]
     for h in HORIZONS:
         lines.append(f"| {h} 日 Serenity 成熟方向样本 | {payload['pairingMetrics']['prior'][str(h)]['samples']} | {payload['pairingMetrics']['post10'][str(h)]['samples']} | {payload['pairingMetrics'].get('regrade', {}).get(str(h), {}).get('samples', 0)} |")
-    lines += ["", "事后评级仅供回顾，不代表申报时已知，交易日按纽约证券交易所常规休市日计算。历史重评只用信号日当天或之前提交的 10-K/10-Q，按同一规则事后重算，是重建结果而不是当时有人看到的评级，不并入事前配对。", ""]
+    lines += ["", "事后评级仅供回顾，不代表申报时已知，交易日按纽约证券交易所常规休市日计算。历史重评只用信号日当天或之前提交的 10-K/10-Q，按同一规则事后重算，是重建结果而不是当时有人看到的评级，不并入事前配对。重评时摘录引文的模型可能已经知道后来的结果（前视偏差），模型只摘原文、由代码判分，影响较小但不能排除。", ""]
     for kind, title in (("prior", "事前配对"), ("post10", "事后 10 日内评级"), ("regrade", "历史重评（只用信号日前的文件）")):
         lines += [f"### {title}", "", "| 公司 | 信号日期 | 冻结评级日期 | 评级 |", "|---|---|---|---|"]
         for row in payload["observations"]:
