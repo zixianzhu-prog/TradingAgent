@@ -35,6 +35,10 @@ Management changes (last 60 days)
 - 2026-11-02 HNGE (leaving, important): Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of hi
 - 2026-11-02 HNGE (joining, note): Appointment of Daniel Perez as President In connection with Mr.
 
+FDA Class I recalls (last year)
+
+- 2026-05-13 ISRG Class I recall: Intuitive 8 mm SureForm 30 Gray Reloads   Reference Numbers: 48230M-05 and 48230M-06 (Reloads for curved-tipped stapler may potentially produce an incomplete staple l)
+
 New SEC filings (held or ticketed names)
 
 - No important new SEC filings for held or ticketed names this week.

@@ -134,6 +134,12 @@ def mgmt_lines() -> list[str]:
         or ["No CEO, CFO or other key officer changes in the last 60 days for ticketed or deep-review names."]
 
 
+def recall_lines() -> list[str]:
+    rows = [(t, r) for t, rs in load("state/fda-recalls.json", {}).get("companies", {}).items() for r in rs if r.get("level") == "高"]
+    return [f"{r['date']} {t} Class I recall: {r['product'][:90]} ({r['reason'][:80]})" for t, r in sorted(rows, key=lambda x: x[1]["date"], reverse=True)][:5] \
+        or ["No Class I FDA recalls in the last year for ticketed or deep-review names."]
+
+
 def event_lines(today: date, days: int = 14) -> list[str]:
     end = (today + timedelta(days=days)).isoformat()
     out = []
@@ -173,6 +179,7 @@ def build(today: date | None = None) -> str:
         ("What changed this week", week_changes(today)),
         ("Paper tickets today", ticket_lines() + chase_lines() + ([guidance_note()] if guidance_note() else [])),
         ("Management changes (last 60 days)", mgmt_lines()),
+        ("FDA Class I recalls (last year)", recall_lines()),
         ("New SEC filings (held or ticketed names)", filing_lines(today)),
         ("Next two weeks", event_lines(today)),
         ("New private companies (Form D)", newco_lines()),

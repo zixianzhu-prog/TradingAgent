@@ -15,6 +15,7 @@
 - 单子原文｜需人工：open counter-point: debt exceeds cash
 - 单子原文｜需人工：base-case growth can fall 2.5 points a year (from 12.3% to 9.8%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 11% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
 
 ## CAI：触发
 
@@ -29,6 +30,7 @@
 - 单子原文｜需人工：open counter-point: $400M term loan; sole-source sequencers
 - 单子原文｜需人工：base-case growth can fall 13.8 points a year (from 13.8% to 0.0%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 47% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
 
 ## SDGR：触发
 
@@ -42,6 +44,7 @@
 - 单子原文｜需人工：open counter-point: software growth slowed to 6%
 - 单子原文｜需人工：base-case growth can fall 4.7 points a year (from 10.7% to 6.1%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 18% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
 
 ## SOPH：触发
 
@@ -56,6 +59,7 @@
 - 单子原文｜需人工：open counter-point: high-cost debt
 - 单子原文｜需人工：base-case growth can fall 7.4 points a year (from 13.1% to 5.6%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 28% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
 
 ## CERT：触发
 
@@ -70,6 +74,7 @@
 - 单子原文｜需人工：open counter-point: $295.5M credit-agreement debt
 - 单子原文｜需人工：base-case growth can fall 5.0 points a year (from 4.0% to -1.0%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 22% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
 
 ## HNGE：需人工
 
@@ -81,3 +86,5 @@
 - 单子原文｜需人工：open counter-point: No chokepoint: AI MSK care platforms face low barriers to replication; no supply concentration or switching-cost evidence in the record
 - 单子原文｜需人工：base-case growth can fall 8.8 points a year (from 22.8% to 14.0%) before today's price leaves the range
 - 单子原文｜需人工：the terminal sales multiple can shrink 18% before the price leaves the range
+- FDA 召回｜未触发：近 90 天没有匹配到一级召回
+- 高管离任背景｜需人工：2026-11-02 需重点复核；风险信号：前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）；缓和信号：提前 63 天宣布、已有继任安排、公司称没有分歧（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm)）

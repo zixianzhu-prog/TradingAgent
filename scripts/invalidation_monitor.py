@@ -55,6 +55,31 @@ def check_ticket(ticket, filings, filings_status, guidance, crl_rows, crl_availa
     return {'ticker': ticket['ticker'], 'action': ticket.get('action'), 'checks': checks,
             'status': '触发' if any(c['status'] == '触发' for c in checks) else ('需人工' if any(c['status'] == '需人工' for c in checks) else '未触发')}
 
+def extra_checks(row, today, recalls=None, mgmt=None):
+    """FDA Class I recalls in the last 90 days (scripts/fda_recalls.py) and officer departures with their checklist
+    verdict (scripts/management_changes.py). Both need a person: neither changes the ticket by itself."""
+    recalls = recalls if recalls is not None else read(ROOT / 'state/fda-recalls.json', {}).get('companies', {})
+    mgmt = mgmt if mgmt is not None else read(ROOT / 'state/management-changes.json', {}).get('events', [])
+    since = (today - timedelta(days=90)).isoformat()
+    serious = [r for r in recalls.get(row['ticker'], []) if r.get('level') == '高' and r.get('date', '') >= since]
+    if serious:
+        for r in serious:
+            row['checks'].append({'type': 'FDA 召回', 'status': '需人工', 'detail': f"{r['date']} 一级召回：{r['product'][:80]}；{r['reason'][:100]}", 'url': r.get('url')})
+    else:
+        row['checks'].append({'type': 'FDA 召回', 'status': '未触发', 'detail': '近 90 天没有匹配到一级召回', 'url': None})
+    for e in mgmt:
+        if e.get('ticker') == row['ticker'] and e.get('kind') == 'leave' and e.get('assessment') and e.get('date', '') >= (today - timedelta(days=60)).isoformat():
+            a = e['assessment']
+            status = '需人工' if a['verdict'] != '像有序交接' else '未触发'
+            row['checks'].append({'type': '高管离任背景', 'status': status,
+                                  'detail': f"{e['date']} {a['verdict']}；风险信号：{'、'.join(a['red']) or '无'}；缓和信号：{'、'.join(a['green']) or '无'}", 'url': e.get('url')})
+    if any(c['status'] == '触发' for c in row['checks']):
+        row['status'] = '触发'
+    elif any(c['status'] == '需人工' for c in row['checks']):
+        row['status'] = '需人工'
+    return row
+
+
 def build(tickets, crl, financials, today, fetch_filings=order_tickets.recent_8k, fetch_guidance=order_tickets.earnings_guidance):
     crl_available = isinstance(crl, dict) and isinstance(crl.get('rows'), list)
     profiles = {r.get('ticker'): r for r in financials.get('companies', [])}
@@ -64,7 +89,7 @@ def build(tickets, crl, financials, today, fetch_filings=order_tickets.recent_8k
             continue
         filings, status = fetch_filings(t['ticker'], today)
         guidance = fetch_guidance(filings)
-        rows.append(check_ticket(t, filings, status, guidance, crl.get('rows', []) if crl_available else [], crl_available, profiles.get(t['ticker']), today))
+        rows.append(extra_checks(check_ticket(t, filings, status, guidance, crl.get('rows', []) if crl_available else [], crl_available, profiles.get(t['ticker']), today), today))
     return {'generatedAt': datetime.now(timezone.utc).isoformat(), 'asOf': today.isoformat(), 'tickets': rows}
 
 def report(data):

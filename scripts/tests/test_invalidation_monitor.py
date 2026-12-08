@@ -21,4 +21,5 @@ def test_missing_sources_and_no_false_growth_match():
     checks = data['tickets'][0]['checks']
     assert len(data['tickets']) == 1
     assert next(c for c in checks if c['type'] == '安全底线')['status'] == '未触发'
-    assert all(c['status'] == '需人工' for c in checks[1:])
+    # FDA recall and departure checks read local state files (scripts/fda_recalls.py, management_changes.py), not the fetchers here
+    assert all(c['status'] == '需人工' for c in checks[1:] if c['type'] not in ('FDA 召回', '高管离任背景'))

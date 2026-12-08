@@ -58,8 +58,10 @@ def snapshot(state: Path, day: str) -> dict:
     watched = set(flt.get("deepReview", [])) | {t["ticker"] for t in tickets}
     alerts = [a for a in load(state / "filing-alerts.json", {}).get("alerts", []) if a.get("level") == "高"]
     mgmt = [e for e in load(state / "management-changes.json", {}).get("events", []) if e.get("level") in ("高", "中")]
+    recalls = [dict(r, ticker=t) for t, rs in load(state / "fda-recalls.json", {}).get("companies", {}).items() for r in rs if r.get("level") == "高"]
     return {
         "date": day,
+        "recalls": [{k: r.get(k) for k in ("id", "ticker", "date", "product", "url")} for r in recalls],
         "mgmt": [{k: e.get(k) for k in ("id", "ticker", "date", "kind", "level", "quote", "url", "source")} for e in mgmt],
         "highFilings": [{k: a.get(k) for k in ("ticker", "form", "date", "label", "url", "accession")} for a in alerts],
         "researchReady": sorted(t for t, c in companies.items() if c.get("serenity") == "research-ready"),
@@ -89,6 +91,8 @@ def compare(old: dict, new: dict) -> dict:
             "ticketActions": actions, "limitMoves": limits, "gateFlips": gates, "nearLimit": near_limit(old, new),
             "highFilings": new_filings(old, new),
             "mgmtChanges": new_mgmt(old, new),
+            "classOneRecalls": [r for r in new.get("recalls", []) if r["id"] not in {x["id"] for x in old.get("recalls", [])}
+                                and ("recalls" in old or r["date"] > (old.get("date") or ""))],
             "quiet": not (rr_new ^ rr_old or actions or limits or gates)}
 
 
@@ -142,7 +146,8 @@ def render(c: dict) -> str:
     lines = ["# 每日变化", "", f"{c['today']} 对比 {c['since']}。", ""]
     near = near_text(c.get("nearLimit") or [])
     files = filings_text(c.get("highFilings") or [])
-    notes = [f"- {x}" for x in (mgmt_text(c.get("mgmtChanges") or []), files, near) if x]
+    recall = ("新的 FDA 一级召回（请读原文）：" + "；".join(f"{r['ticker']} {r['date']} {r['product'][:60]}" for r in c.get("classOneRecalls") or [])) if c.get("classOneRecalls") else ""
+    notes = [f"- {x}" for x in (mgmt_text(c.get("mgmtChanges") or []), recall, files, near) if x]
     if c["quiet"]:
         return "\n".join(lines + ["没有变化：research-ready 名单、下单动作、门槛结论和限价都和上一次一样。", ""] + (notes + [""] if notes else []))
     lines += notes
