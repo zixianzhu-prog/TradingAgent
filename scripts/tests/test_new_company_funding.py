@@ -103,3 +103,18 @@ def test_generic_industry_words_do_not_make_a_strong_match():
            'works': [{'topics': [{'display_name': 'Medicine'}]}], 'recentWorksCount': 3}
     m = ncf.scientist_matches(filing, {'andrew elbardissi': {'authors': [hit]}})
     assert m and not m[0]['strong']
+
+
+def test_ipo_status_only_for_leads():
+    import new_company_funding as ncf
+    data = {'summary': {}, 'companies': [
+        {'company': 'Lead AI', 'cik': '5', 'matches': [{'type': 'company_ai'}]},
+        {'company': 'No lead', 'cik': '6', 'matches': [{'type': 'scientist', 'strong': False}]}]}
+    calls = []
+    def fetch(url, agent):
+        calls.append(url)
+        return {'filings': {'recent': {'form': ['8-K', 'S-1'], 'filingDate': ['2026-10-01', '2026-11-20'],
+                                       'accessionNumber': ['0001-26-1', '0001-26-2'], 'primaryDocument': ['a.htm', 's1.htm']}}}
+    ncf.add_ipo_status(data, 'agent', fetch)
+    assert len(calls) == 1 and data['companies'][0]['ipo']['form'] == 'S-1' and 'ipo' not in data['companies'][1]
+    assert data['summary']['ipoFilers'] == 1

@@ -121,6 +121,8 @@ def newco_rows(limit: int = 6) -> str:
                 # Unique-name matches stay in outputs/new-company-funding.md: too often a different person to show Peter.
                 kind = "作者机构含公司名"
                 clues.append(f"{m['person']}：OpenAlex {kind}，近 5 年论文 {m.get('recentWorksCount')} 篇（{'、'.join((m.get('topics') or [])[:2]) or '主题未列明'}）")
+        if c.get("ipo"):
+            clues.insert(0, f"已递交上市申请：{c['ipo']['form']}（{c['ipo']['date']}）")
         if clues:
             rows.append((c.get("sold") or 0, c.get("company"), c.get("url"), clues))
     rows.sort(key=lambda r: -r[0])

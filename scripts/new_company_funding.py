@@ -1,5 +1,6 @@
 """Match Form D leads to frontier publications using explicit, deterministic evidence."""
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -202,6 +203,33 @@ def build(radar, frontier, key_people=None, person_cache=None):
                         'filingsMissingRelatedPersons': sum('relatedPersons' not in r for r in radar.get('filings', []))}, 'companies': rows}
 
 
+IPO_FORMS = ('S-1', 'S-1/A', 'F-1', 'F-1/A', '424B4', '8-A12B')
+
+
+def add_ipo_status(data, agent, fetch=None):
+    """For Form D companies with a lead (tracked person, institution-matched scientist, AI in the name), check SEC for a
+    registration statement (S-1/F-1, 424B4 prospectus, 8-A listing). Only SEC is called, with the SEC contact (Claude)."""
+    if fetch is None:
+        import beneficiary_mapper as mapper
+        fetch = mapper.http_json
+    for row in data['companies']:
+        lead = any(m['type'] == 'tracked_person' or (m['type'] == 'scientist' and m.get('strong')) or m['type'] == 'company_ai'
+                   for m in row['matches'])
+        if not lead or not row.get('cik'):
+            continue
+        try:
+            recent = fetch(f"https://data.sec.gov/submissions/CIK{int(row['cik']):010d}.json", agent)['filings']['recent']
+        except Exception:
+            continue
+        hits = [(recent['filingDate'][i], form, recent['accessionNumber'][i], recent['primaryDocument'][i])
+                for i, form in enumerate(recent.get('form', [])) if form in IPO_FORMS]
+        if hits:
+            day, form, acc, doc = max(hits)
+            row['ipo'] = {'form': form, 'date': day, 'url': f"https://www.sec.gov/Archives/edgar/data/{int(row['cik'])}/{acc.replace('-', '')}/{doc}"}
+    data['summary']['ipoFilers'] = sum(1 for r in data['companies'] if r.get('ipo'))
+    return data
+
+
 def render(data):
     s = data['summary']
     lines = ['# 新公司融资与科研前沿', '',
@@ -215,7 +243,8 @@ def render(data):
         if not scientists:
             continue
         sold = '未知' if row['sold'] is None else f"${row['sold']:,}"
-        lines.append(f"- {row['company']}：已售 {sold}；[Form D]({row['url']})。")
+        ipo = f"；**已递交上市申请 [{row['ipo']['form']} {row['ipo']['date']}]({row['ipo']['url']})**" if row.get('ipo') else ''
+        lines.append(f"- {row['company']}：已售 {sold}；[Form D]({row['url']}){ipo}。")
         for m in scientists:
             label = '强匹配（作者机构含公司名）' if m.get('strong') else ('唯一同名作者，需人工确认' if m.get('sameName') == 1 else f"同名 {m.get('sameName')} 人之一，需人工确认")
             lines.append(f"  - {label}：{m['person']} / [{m['author']}]({m['authorUrl']})；近 5 年论文 {m['recentWorksCount']} 篇；主题：{', '.join(m['topics'][:6]) or '未列明'}；匹配机构：{', '.join(m['institutions']) or '无'}；引用最多的近 5 年论文：[{m['paperTitle'] or '无'}]({m['paperUrl'] or m['authorUrl']})。")
@@ -249,6 +278,8 @@ def main():
     if errors:
         print(f'OpenAlex 查询失败 {len(errors)} 人，将在下次重试。', file=sys.stderr)
     data = build(radar, frontier, json.loads(people_path.read_text()) if people_path.exists() else None, cache)
+    if os.environ.get('SEC_USER_AGENT') and '--no-fetch' not in sys.argv:
+        add_ipo_status(data, os.environ['SEC_USER_AGENT'])
     (ROOT/'state/new-company-funding.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
     (ROOT/'outputs/new-company-funding.md').write_text(render(data))
 
