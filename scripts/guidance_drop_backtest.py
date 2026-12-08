@@ -60,7 +60,7 @@ def ticker_of(display: str) -> str | None:
     return m.group(1) if m else None
 
 
-def search(agent: str, fetch=mapper.http_json, queries=QUERIES) -> list[dict]:
+def search(agent: str, fetch=mapper.http_json, queries=QUERIES, item: str | None = "2.02") -> list[dict]:
     seen, out = set(), []
     for q in queries:
         offset = 0
@@ -70,7 +70,7 @@ def search(agent: str, fetch=mapper.http_json, queries=QUERIES) -> list[dict]:
             page = data.get("hits", [])
             for h in page:
                 src = h.get("_source", {})
-                if "2.02" not in (src.get("items") or []) or not health_sic(src.get("sics")):
+                if (item and item not in (src.get("items") or [])) or not health_sic(src.get("sics")):
                     continue
                 ticker = ticker_of((src.get("display_names") or [""])[0])
                 key = (src.get("adsh"), h["_id"])
@@ -91,17 +91,21 @@ def confirm(events: list[dict], agent: str, cache: dict, direction: str = "raise
     kept = []
     for e in events:
         key = e["id"]
-        if key not in cache:
+        if key not in cache or "sentences" not in cache[key]:
             adsh, name = key.split(":", 1)
             url = f"https://www.sec.gov/Archives/edgar/data/{e['cik']}/{adsh.replace('-', '')}/{name}"
             try:
-                text = html.unescape(re.sub(r"<[^>]+>", " ", mapper.http_text(url, agent)))
-                g = ot.guidance_from_text(text)
-                cache[key] = {"url": url, "direction": g and g["direction"], "quote": g and g["quote"]}
+                text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", mapper.http_text(url, agent))))
+                # keep only sentences with a guidance word, so a rule change can be re-run without fetching again
+                cache[key] = {"url": url, "sentences": " ".join(x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z•“\"])|•", text)
+                                                                if ot.GUIDANCE_WORD.search(x))}
             except Exception as exc:   # unreadable filing: retried on the next run
                 cache[key] = {"url": url, "error": str(exc)[:120]}
             time.sleep(0.12)
         c = cache[key]
+        if "sentences" in c:
+            g = ot.guidance_from_text(c["sentences"])
+            c["direction"], c["quote"] = g and g["direction"], g and g["quote"]
         if c.get("direction") == direction:
             kept.append({**e, "url": c["url"], "quote": c["quote"]})
     # one event per company per filing date (the release can match several queries)

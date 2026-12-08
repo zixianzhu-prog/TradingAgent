@@ -91,12 +91,15 @@ def guidance_note() -> str | None:
     base = statistics.median(r["252"] for r in rows)
     med = statistics.median(r["252"] for r in drop)
     beat = sum(r["252"] > 0 for r in drop) / len(drop)
+    worse = med < base - 0.03
     note = (f"Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month "
             f"({len(drop)} cases, 2021-2025), it trailed XBI by a median {abs(med):.0%} over the next year "
-            f"(all raises: {abs(base):.0%}); {beat:.0%} beat XBI. So those names stay at a starter position, not a buy-the-dip add.")
+            f"(all raises: {abs(base):.0%}); {beat:.0%} beat XBI. "
+            + ("Worse than the base, so those names stay at a starter position, not a buy-the-dip add."
+               if worse else "No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position."))
     up = bucket_median(rows, 0.15, 9)
     if up is not None:
-        note += f" The reverse is worse: names that rose 15%+ after raising trailed by a median {abs(up):.0%}, so we do not chase them either."
+        note += f" Names that rose 15%+ after raising trailed by a median {abs(up):.0%}, clearly worse than the base, so we do not chase them either."
     cut = load("state/guidance-cut-backtest/results.json", {}).get("verdict") or {}
     if cut.get("supported") is not None:
         note += (f" Guidance cuts ({cut['n']} cases): after the next day's close they trailed XBI by a median {abs(cut['median']):.0%} over a year"

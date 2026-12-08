@@ -256,7 +256,7 @@ def earnings_guidance(filings: list[dict]) -> dict | None:
     return None
 
 
-CHASE_MOVE = 0.15   # guidance_drop_backtest: raised guidance then +15% vs XBI in 20 days -> median -22% vs XBI over a year
+CHASE_MOVE = 0.15   # guidance_drop_backtest: raised guidance then +15% vs XBI in 20 days -> median -19% vs XBI over a year (base -8%)
 
 
 def chase_check(tickets: list[dict], today: date, prices: dict | None = None) -> None:
@@ -276,7 +276,8 @@ def chase_check(tickets: list[dict], today: date, prices: dict | None = None) ->
         g = earnings_guidance(filings)
         if g and g["direction"] == "raised":
             x["chaseWarning"] = {"move20": round(m["stockReturn"] - m["xbiReturn"], 4), "guidance": g,
-                                 "note": "上调指引后 20 个交易日相对 XBI 涨了 15% 以上；历史上这一档之后 12 个月中位落后 XBI 约 22%，不要追涨"}
+                                 "note": "上调指引后 20 个交易日相对 XBI 涨了 15% 以上；历史上这一档之后 12 个月明显比所有上调事件差"
+                                         "（outputs/guidance-drop-backtest.md），不要追涨"}
 
 
 def context_summary(context: dict) -> str:
