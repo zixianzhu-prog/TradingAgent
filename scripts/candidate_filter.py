@@ -166,6 +166,10 @@ def assemble() -> dict[str, dict]:
     screen = {r["ticker"]: r for r in load(ROOT / "state/ai-medicine-universe-screen.json", {}).get("companies", [])}
     ipo_listed = {r["ticker"] for path in (ROOT / "state").glob("ipo-watch*.json")
                   for r in load(path, {}).get("companies", []) if r.get("ticker")}
+    # Listed sponsors of FDA AI-enabled devices (scripts/fda_ai_device_universe.py): an FDA authorization of an AI device is
+    # official evidence that AI is the company's own product, like a first-person registration statement.
+    fda_listed = {r["ticker"]: r for r in load(ROOT / "state/fda-ai-device-universe.json", {}).get("companies", []) if r.get("ticker")}
+    ipo_listed = ipo_listed | set(fda_listed)
     theme = {r["ticker"]: r for r in load(ROOT / "trend-agent/theme-company-map.json", {}).get("themes", {}).get("ai_medicine", [])}
     tickets = {t["ticker"]: t for t in load(ROOT / "state/order-tickets.json", {}).get("tickets", [])}
     raises = load(ROOT / "state/equity-raises.json", {}).get("companies", {})
@@ -197,7 +201,7 @@ def assemble() -> dict[str, dict]:
                   or ((tk.get("risk") or {}).get("advUsd") or 0) / 1e6 or None,
                   "price": sm.get("price") or tk.get("price") or fr.get("price"), "runwayMonths": sm.get("runwayMonths"),
                   "raisedM": (raises.get(t) or {}).get("totalUsdM"), "revenueM": revenue,
-                  "fdaAiDevices": sc.get("fdaAiDevices", 0), "dealOrInd": t in deals,
+                  "fdaAiDevices": sc.get("fdaAiDevices") or (fda_listed.get(t) or {}).get("devices", 0), "dealOrInd": t in deals,
                   "trials": max((sm.get("clinical") or {}).get("trials") or 0, trials.get(t, 0)),
                   "microCapEligible": t in screen or t in ipo_listed,
                   "adv20UsdM": sc.get("adv20UsdM"),

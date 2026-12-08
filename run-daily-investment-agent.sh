@@ -111,6 +111,7 @@ python3 -I scripts/page_watch.py || note_fail "Page watch failed; keeping the la
 python3 -I scripts/management_changes.py || note_fail "Management change report failed; keeping the last result"
 python3 -I scripts/nih_sbir.py || note_fail "NIH SBIR report failed; keeping the last result"
 python3 -I scripts/fda_recalls.py || note_fail "FDA recall report failed; keeping the last result"
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/fda_ai_device_universe.py || note_fail "FDA AI device universe failed; keeping the last result"
 trend-agent/.venv/bin/python scripts/event_revalidation_agent.py \
   --config trend-agent/event-watchlist.json \
   --database trend-agent/state/daily-news.db \

@@ -43,6 +43,8 @@ FACTS = [
 
 
 def cik_from(row: dict) -> str | None:
+    if row.get("cik"):
+        return str(int(row["cik"]))
     for filing in row.get("filings", []):
         match = re.search(r"/edgar/data/(\d+)/", filing.get("url", ""))
         if match:
@@ -215,7 +217,8 @@ SMALL_CAP_CONTEXT = ("stage", "stageDetail", "marketCapM", "revenueRunRateM", "q
 
 
 def prepare(screen: dict, devices: list[dict], skills: list[dict], fetch_primary: bool, limit: int, fetch=mapper.http_json,
-            small_caps: dict | None = None, only: set[str] | None = None, annual: bool = False, ipo_watch: dict | None = None) -> dict:
+            small_caps: dict | None = None, only: set[str] | None = None, annual: bool = False, ipo_watch: dict | None = None,
+            device_universe: dict | None = None) -> dict:
     queue = [r for r in screen.get("companies", []) if r.get("shortlisted") and not r.get("deepReviewed")][:limit]
     small = {r["ticker"]: r for r in (small_caps or {}).get("companies", []) if not r.get("deepReviewed")}
     by_ticker = {r["ticker"]: r for r in screen.get("companies", [])}
@@ -229,7 +232,16 @@ def prepare(screen: dict, devices: list[dict], skills: list[dict], fetch_primary
            for r in (ipo_watch or {}).get("companies", [])
            if r.get("ticker") and r.get("status") in ("listed", "now trading") and r["ticker"] not in queued
            and not by_ticker.get(r["ticker"], {}).get("deepReviewed")]
-    queue = ipo + queue
+    # Listed FDA AI-device sponsors outside our universe (scripts/fda_ai_device_universe.py) come next; the FDA record is
+    # their official source. Mega caps (over $10B) are skipped: AI is a sliver of their business.
+    queued |= {r["ticker"] for r in ipo}
+    device = [{"ticker": r["ticker"], "company": r["secName"], "cik": r.get("cik"), "segment": None, "fdaAiDevices": r["devices"],
+               "marketCapM": round(r["marketCap"] / 1e6) if r.get("marketCap") else None,
+               "filings": [{"form": "FDA AI-enabled device", "filed": x["date"], "url": x["url"]} for x in r.get("recent", []) if x.get("url")]}
+              for r in (device_universe or {}).get("companies", [])
+              if not r.get("inUniverse") and (r.get("marketCap") or 0) < 10e9 and r["ticker"] not in queued
+              and not by_ticker.get(r["ticker"], {}).get("deepReviewed")]
+    queue = ipo + device + queue
     if only:
         queue = [r for r in queue if r["ticker"] in only]
     inbox = ROOT / "state/serenity-codex-inbox"
@@ -286,7 +298,8 @@ def prepare(screen: dict, devices: list[dict], skills: list[dict], fetch_primary
         }
         packet_path.write_text(json.dumps(packet, ensure_ascii=False, indent=2), encoding="utf-8")
         manifest["companies"].append({"ticker": ticker, "inputHash": identity,
-                                      "source": "small-cap" if ticker in small else "ipo-watch" if any(r["ticker"] == ticker for r in ipo) else "shortlist", "packetPath": str(packet_path.relative_to(ROOT)),
+                                      "source": "small-cap" if ticker in small else "ipo-watch" if any(r["ticker"] == ticker for r in ipo)
+                                      else "fda-device" if any(r["ticker"] == ticker for r in device) else "shortlist", "packetPath": str(packet_path.relative_to(ROOT)),
                                       "status": "pending", "evidencePassages": len(passages),
                                       "primaryPassages": sum(1 for p in passages if p.get("primary")), "sourceErrors": len(errors + collect_errors)})
         print(f"[Serenity queue] {ticker}: {len(passages)} passages ({manifest['companies'][-1]['primaryPassages']} primary)", flush=True)
@@ -308,8 +321,11 @@ def main() -> None:
     devices = json.loads(Path(args.fda).read_text(encoding="utf-8")).get("devices", []) if Path(args.fda).exists() else []
     ipo_path = ROOT / "state/ipo-watch.json"
     ipo_watch = json.loads(ipo_path.read_text(encoding="utf-8")) if ipo_path.exists() else None
+    device_path = ROOT / "state/fda-ai-device-universe.json"
+    device_universe = json.loads(device_path.read_text(encoding="utf-8")) if device_path.exists() else None
     manifest = prepare(screen, devices, ser.methodology(), args.fetch_primary, args.limit, small_caps=small_caps,
-                       only=set(args.tickers) if args.tickers else None, annual=args.annual_report, ipo_watch=ipo_watch)
+                       only=set(args.tickers) if args.tickers else None, annual=args.annual_report, ipo_watch=ipo_watch,
+                       device_universe=device_universe)
     out = ROOT / "state/serenity-codex-queue.json"
     if args.tickers and out.exists():         # merge: replace only the rebuilt entries
         rebuilt = {c["ticker"]: c for c in manifest["companies"]}
