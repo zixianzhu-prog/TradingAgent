@@ -10,6 +10,7 @@ dashboard/dist/brief.html. No model is used.
 from __future__ import annotations
 
 import html
+from datetime import date, timedelta
 import json
 import re
 from pathlib import Path
@@ -173,7 +174,14 @@ def readiness_rows() -> str:
     manual = sum(1 for t in mon for c in t.get("checks", []) if c.get("status") == "需人工")
     rows.append(("认错条件每日检查", f"{len(mon)} 张单子；触发：{'、'.join(hit) or '无'}（多为跌破安全底线）；另有 {manual} 条需人工判断",
                  "wip" if hit else "yes", "有触发" if hit else "未触发"))
-    rows.append(("券商", "按规则不连接；真实下单由人在券商按订单单子完成", "wip", "人工"))
+    fa = load("state/filing-alerts.json", {})
+    if fa.get("checkedAt"):
+        week = [a for a in fa.get("alerts", []) if a.get("date", "") >= (date.today() - timedelta(days=7)).isoformat()]
+        high = sorted({a["ticker"] for a in week if a.get("level") == "高"})
+        rows.append(("持仓新文件提醒", f"单子和持仓公司的 SEC 新文件，每日运行必查，工作日白天另有每小时补查（最近 {fa['checkedAt'][:16].replace('T', ' ')} UTC）；"
+                     f"近 7 天 {len(week)} 份，重要的：{'、'.join(high) or '无'}；季报会读原文判断指引方向",
+                     "wip" if high else "yes", "有重要文件" if high else "已运行"))
+    rows.append(("券商", "按规则不连接；真实下单由人在券商按订单单子完成；持仓每天给出持有、加仓、减仓或卖出的建议（outputs/real-portfolio.md）", "wip", "人工"))
     return "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=\"{c}\">{esc(d)}</td></tr>" for a, b, c, d in rows)
 
 
