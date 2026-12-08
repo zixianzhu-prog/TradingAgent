@@ -11,7 +11,7 @@ import beneficiary_mapper as mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'state' / 'gate-backtest'
-DATES = ('2021-06-30', '2022-06-30', '2023-06-30')
+DATES = ('2020-06-30', '2021-06-30', '2022-06-30', '2023-06-30', '2024-06-30')
 
 
 def agent():
