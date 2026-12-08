@@ -23,6 +23,8 @@ MARKDOWN_OUTPUT = ROOT / "outputs/paper-portfolio.md"
 ACTIVE_ACTIONS = {"buy", "starter"}
 RANDOM_SEED = 20261201
 MIN_SESSIONS = 60
+WAIT_GRACE = 5          # a held name that turns "wait" is held (no adds) for up to 5 advice days before it is sold
+REBALANCE_BAND = 0.25   # a held position is resized only when it is off its target by 25%+ (a person would not place $5 orders)
 
 
 def read_ledger(path: Path) -> list[dict]:
@@ -45,14 +47,30 @@ def target_snapshots(rows: list[dict]) -> dict[str, dict]:
     for row in rows:
         days.setdefault(str(row["date"])[:10], {})[str(row["ticker"]).upper()] = row
     snapshots = {}
+    held: dict[str, float] = {}      # last active weight of names the ticket list holds
+    waits: dict[str, int] = {}
     for day, by_ticker in sorted(days.items()):
-        targets, limits = {}, {}
+        targets, limits, hold = {}, {}, []
         for ticker, row in sorted(by_ticker.items()):
             weight = float(row.get("positionPct") or 0.0) if row.get("action") in ACTIVE_ACTIONS else 0.0
+            if weight > 0:
+                held[ticker], waits[ticker] = weight, 0
+            elif row.get("action") == "wait" and ticker in held and waits.get(ticker, 0) < WAIT_GRACE:
+                # A held name turning "wait" (a gate to re-check, an event to review) is held, not sold, while the
+                # flag is fresh: both whipsaws so far (SDGR 12-01, CERT 12-03) cleared within two days.
+                waits[ticker] = waits.get(ticker, 0) + 1
+                weight = held[ticker]
+                hold.append(ticker)
+            else:
+                held.pop(ticker, None)
+                waits.pop(ticker, None)
             targets[ticker] = max(0.0, weight)
             limits[ticker] = float(row["limitPrice"]) if row.get("limitPrice") is not None else None
+        for ticker in [t for t in held if t not in by_ticker]:     # dropped from the list entirely: sell
+            held.pop(ticker)
+            waits.pop(ticker, None)
         snapshots[day] = {"adviceDate": day, "targets": targets, "limits": limits,
-                          "pool": sorted(by_ticker)}
+                          "pool": sorted(by_ticker), "hold": hold}
     return snapshots
 
 
@@ -100,7 +118,7 @@ def benchmark_schedules(agent_schedule: dict[str, dict]) -> tuple[dict[str, dict
     return xbi, random
 
 
-def _bar(index: dict[str, dict[str, dict]], ticker: str, day: str, prior_close: float | None) -> tuple[float, float] | None:
+def _bar(index: dict[str, dict[str, dict]], ticker: str, day: str, prior_close: float | None) -> tuple[float, float, float | None] | None:
     row = index.get(ticker, {}).get(day)
     if row:
         close = float(row["close"])
@@ -108,10 +126,33 @@ def _bar(index: dict[str, dict[str, dict]], ticker: str, day: str, prior_close: 
         opening = float(opening) if opening is not None else close
         if not math.isfinite(opening) or opening <= 0:
             opening = close
-        return opening, close
+        low = row.get("low")
+        low = float(low) if low is not None and math.isfinite(float(low)) and float(low) > 0 else None
+        return opening, close, low
     if prior_close is not None:
-        return prior_close, prior_close
+        return prior_close, prior_close, None
     return None
+
+
+def limit_fill(bar: tuple, limit: float | None) -> float | None:
+    """Price a day limit order placed before the open would get, or None if it would not fill. With the day's low:
+    an open at or under the limit fills at the open plus 10 bp slippage, never above the limit; an open above the
+    limit fills at the limit only if the day traded down to it. Without a low (old data): fill at the open only when
+    the close is at or under the limit, as before."""
+    if limit is None:
+        return None
+    opening, close, low = bar[0], bar[1], (bar[2] if len(bar) > 2 else None)
+    if low is None:
+        return opening * 1.001 if close <= limit else None
+    if opening <= limit:
+        return min(opening * 1.001, limit)
+    return limit if low <= limit else None
+
+
+def outside_band(current: float, wanted: float, target_weight: float, pre_open: float, price: float) -> bool:
+    if current <= 1e-12 or wanted <= 1e-12:      # opening or closing a position always trades
+        return True
+    return abs(wanted - current) * price >= REBALANCE_BAND * target_weight * pre_open
 
 
 def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, enforce_limits: bool) -> dict:
@@ -149,11 +190,15 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
             for ticker in all_tickers:
                 bar = bars.get(ticker)
                 desired[ticker] = pre_open * float(targets.get(ticker, 0.0)) / bar[0] if bar and bar[0] else None
+                if ticker in snapshot.get("hold", ()):     # hold only: neither add nor trim
+                    desired[ticker] = shares.get(ticker, 0.0)
 
             # Reductions first release cash. Missing-price positions cannot trade.
             for ticker in all_tickers:
                 bar, current, wanted = bars.get(ticker), shares.get(ticker, 0.0), desired[ticker]
                 if not bar or wanted is None or wanted >= current:
+                    continue
+                if not outside_band(current, wanted, float(targets.get(ticker, 0.0)), pre_open, bar[0]):
                     continue
                 delta = wanted - current
                 execution_price = bar[0] * 0.999
@@ -173,14 +218,17 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
                         trades.append({"adviceDate": snapshot["adviceDate"], "date": day, "ticker": ticker,
                                        "side": "buy", "status": "no-price"})
                     continue
+                if not outside_band(current, wanted, float(targets.get(ticker, 0.0)), pre_open, bar[0]):
+                    continue
                 limit = snapshot.get("limits", {}).get(ticker)
-                if enforce_limits and (limit is None or bar[1] > limit):
+                fill = limit_fill(bar, limit) if enforce_limits else bar[0] * 1.001
+                if fill is None:
                     trades.append({"adviceDate": snapshot["adviceDate"], "date": day, "ticker": ticker,
                                    "side": "buy", "price": bar[0], "close": bar[1], "limitPrice": limit,
                                    "weightTarget": targets.get(ticker, 0.0), "status": "limit-not-reached"})
                     continue
                 delta = wanted - current
-                execution_price = bar[0] * 1.001
+                execution_price = fill
                 notional = delta * execution_price
                 if notional + commission > cash + 1e-12:
                     delta = max(0.0, (cash - commission) / execution_price)
@@ -277,7 +325,7 @@ def build(rows: list[dict], price_rows: dict[str, list[dict]], generated_at: dat
         "method": {
             "ledger": "append-only; never rewritten",
             "target": "buy/starter uses positionPct; every other action is zero",
-            "execution": "next market session open; close fallback; agent buy does not fill when that session close is above frozen limitPrice",
+            "execution": "next market session; agent buys are day limit orders at the frozen limitPrice: open at or under the limit fills at the open + 10 bp (capped at the limit), open above it fills at the limit only if the day low reached it; held positions resize only when 25%+ off target",
             "cashReturn": 0,
             "costs": "10 bps adverse slippage and $1 commission per trade; $100,000 initial capital",
             "randomSeed": RANDOM_SEED,
@@ -348,7 +396,7 @@ def download_ohlc(tickers: list[str], start: str, end: str) -> dict[str, list[di
                 def scalar(name):
                     value = row[name]
                     return float(value.iloc[0] if getattr(value, "ndim", 0) else value)
-                rows.append({"date": index.date().isoformat(), "open": scalar("Open"), "close": scalar("Close")})
+                rows.append({"date": index.date().isoformat(), "open": scalar("Open"), "low": scalar("Low"), "close": scalar("Close")})
         output[ticker] = rows
     return output
 

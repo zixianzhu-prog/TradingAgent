@@ -60,9 +60,9 @@ def ticker_of(display: str) -> str | None:
     return m.group(1) if m else None
 
 
-def search(agent: str, fetch=mapper.http_json) -> list[dict]:
+def search(agent: str, fetch=mapper.http_json, queries=QUERIES) -> list[dict]:
     seen, out = set(), []
-    for q in QUERIES:
+    for q in queries:
         offset = 0
         while offset < 10000:
             params = {"q": q, "forms": "8-K", "dateRange": "custom", "startdt": START, "enddt": END, "from": offset}
@@ -86,8 +86,8 @@ def search(agent: str, fetch=mapper.http_json) -> list[dict]:
     return out
 
 
-def confirm(events: list[dict], agent: str, cache: dict) -> list[dict]:
-    """Read each press release; keep it only if the order-ticket rule says guidance was raised."""
+def confirm(events: list[dict], agent: str, cache: dict, direction: str = "raised") -> list[dict]:
+    """Read each press release; keep it only if the order-ticket rule gives this direction (raised by default)."""
     kept = []
     for e in events:
         key = e["id"]
@@ -102,7 +102,7 @@ def confirm(events: list[dict], agent: str, cache: dict) -> list[dict]:
                 cache[key] = {"url": url, "error": str(exc)[:120]}
             time.sleep(0.12)
         c = cache[key]
-        if c.get("direction") == "raised":
+        if c.get("direction") == direction:
             kept.append({**e, "url": c["url"], "quote": c["quote"]})
     # one event per company per filing date (the release can match several queries)
     unique = {}

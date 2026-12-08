@@ -78,15 +78,41 @@ def ticket_lines() -> list[str]:
     return lines or ["No buy or starter tickets today."]
 
 
+def bucket_median(rows: list[dict], lo: float, hi: float) -> float | None:
+    vals = [r["252"] for r in rows if lo < r["move20"] <= hi and "252" in r]
+    return statistics.median(vals) if len(vals) >= 30 else None
+
+
 def guidance_note() -> str | None:
-    rows = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if r.get("drop") and "252" in r]
-    if len(rows) < 30:
+    rows = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if "252" in r]
+    drop = [r for r in rows if r.get("drop")]
+    if len(drop) < 30:
         return None
-    med = statistics.median(r["252"] for r in rows)
-    beat = sum(r["252"] > 0 for r in rows) / len(rows)
-    return (f"Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month "
-            f"({len(rows)} cases, 2021-2025), it trailed XBI by a median {abs(med):.0%} over the next year; {beat:.0%} beat XBI. "
-            "So those names stay at a starter position, not a buy-the-dip add.")
+    base = statistics.median(r["252"] for r in rows)
+    med = statistics.median(r["252"] for r in drop)
+    beat = sum(r["252"] > 0 for r in drop) / len(drop)
+    note = (f"Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month "
+            f"({len(drop)} cases, 2021-2025), it trailed XBI by a median {abs(med):.0%} over the next year "
+            f"(all raises: {abs(base):.0%}); {beat:.0%} beat XBI. So those names stay at a starter position, not a buy-the-dip add.")
+    up = bucket_median(rows, 0.15, 9)
+    if up is not None:
+        note += f" The reverse is worse: names that rose 15%+ after raising trailed by a median {abs(up):.0%}, so we do not chase them either."
+    cut = load("state/guidance-cut-backtest/results.json", {}).get("verdict") or {}
+    if cut.get("supported") is not None:
+        note += (f" Guidance cuts ({cut['n']} cases): after the next day's close they trailed XBI by a median {abs(cut['median']):.0%} over a year"
+                 + (", worse than raises, so a cut stays an exit trigger." if cut["supported"] else
+                    ", not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance."))
+    return note
+
+
+def chase_lines() -> list[str]:
+    out = []
+    for t in load("state/order-tickets.json", {}).get("tickets", []):
+        c = t.get("chaseWarning")
+        if c:
+            out.append(f"{t['ticker']} ({ACTION.get(t['action'], t['action'])}): raised guidance on {c['guidance']['date']}, "
+                       f"then {c['move20']:+.0%} vs XBI in 20 trading days. Warning only: do not chase.")
+    return out
 
 
 def event_lines(today: date, days: int = 14) -> list[str]:
@@ -126,7 +152,7 @@ def build(today: date | None = None) -> str:
     sections = [
         (f"Weekly research update - {today.isoformat()}", [perf + ". Paper only; every ticket needs human approval; no broker connection."]),
         ("What changed this week", week_changes(today)),
-        ("Paper tickets today", ticket_lines() + ([guidance_note()] if guidance_note() else [])),
+        ("Paper tickets today", ticket_lines() + chase_lines() + ([guidance_note()] if guidance_note() else [])),
         ("Next two weeks", event_lines(today)),
         ("New private companies (Form D)", newco_lines()),
         ("Needs your input", ["Which MIT paper you had in mind (we use three MIT sources for now).",

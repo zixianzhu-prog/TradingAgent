@@ -34,7 +34,7 @@ def test_snapshot_executes_next_session_and_respects_frozen_limit():
 def test_weight_change_trades_and_contributions_reconcile_to_nav():
     ledger = [
         {"date": "2026-01-02", "ticker": "AAA", "action": "buy", "positionPct": 0.20, "limitPrice": 100},
-        {"date": "2026-01-05", "ticker": "AAA", "action": "wait", "positionPct": 0, "limitPrice": 100},
+        {"date": "2026-01-05", "ticker": "AAA", "action": "avoid", "positionPct": 0, "limitPrice": 100},
     ]
     market = {
         "AAA": prices("AAA", [("2026-01-02", 10, 10), ("2026-01-05", 10, 11), ("2026-01-06", 12, 12)]),
@@ -63,3 +63,34 @@ def test_benchmarks_are_deterministic_and_under_60_sessions_is_observation_only(
     assert first["xbi"]["trades"][0]["weightTarget"] == pytest.approx(0.15)
     assert first["status"] == "样本不足，仅供观察"
     assert "样本不足，仅供观察" in pp.render(first)
+
+
+def test_limit_order_fills_like_a_real_day_limit_order():
+    assert pp.limit_fill((10.0, 12.0, 9.5), 11.0) == pytest.approx(10.01)     # open under limit: open + slippage
+    assert pp.limit_fill((10.99, 12.0, 10.5), 11.0) == pytest.approx(11.0)    # slippage never above the limit
+    assert pp.limit_fill((12.0, 12.5, 10.8), 11.0) == pytest.approx(11.0)     # gapped up, traded down to the limit
+    assert pp.limit_fill((12.0, 11.5, 11.2), 11.0) is None                    # never reached the limit
+    assert pp.limit_fill((10.0, 12.0, None), 11.0) is None                    # no low: old close rule
+
+
+def test_small_drift_is_not_rebalanced():
+    ledger = [
+        {"date": "2026-01-02", "ticker": "AAA", "action": "buy", "positionPct": 0.10, "limitPrice": 100},
+        {"date": "2026-01-05", "ticker": "AAA", "action": "buy", "positionPct": 0.10, "limitPrice": 100},
+    ]
+    rows = [("2026-01-02", 10, 10), ("2026-01-05", 10, 10.5), ("2026-01-06", 10.5, 10.5)]
+    market = {"AAA": [{"date": d, "open": o, "low": min(o, c), "close": c} for d, o, c in rows],
+              "XBI": prices("XBI", [(d, 100, 100) for d, _, _ in rows])}
+    filled = [t for t in pp.build(ledger, market)["agent"]["trades"] if t["status"] == "filled"]
+    assert len(filled) == 1        # the 5% drift on day two is inside the band
+
+
+def test_held_name_turning_wait_is_held_then_sold_after_grace():
+    days = ["2026-01-0%d" % d for d in range(1, 10)]
+    ledger = [{"date": days[0], "ticker": "AAA", "action": "buy", "positionPct": 0.10, "limitPrice": 100}]
+    ledger += [{"date": d, "ticker": "AAA", "action": "wait", "positionPct": 0, "limitPrice": 100} for d in days[1:]]
+    snaps = pp.target_snapshots(ledger)
+    assert [snaps[d]["targets"]["AAA"] for d in days] == [0.10] * (1 + pp.WAIT_GRACE) + [0.0] * (8 - pp.WAIT_GRACE)
+    assert snaps[days[1]]["hold"] == ["AAA"]
+    never_held = pp.target_snapshots([{"date": days[0], "ticker": "BBB", "action": "wait", "positionPct": 0, "limitPrice": 1}])
+    assert never_held[days[0]]["targets"]["BBB"] == 0.0
