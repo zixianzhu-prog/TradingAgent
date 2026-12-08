@@ -36,7 +36,7 @@ def test_approved_and_costs():
     result = build(rows, prices, approvals=approvals)
     trades = result['approved']['trades']
     assert {t['ticker'] for t in trades} == {'AAA'}
-    assert abs(trades[0]['price'] - 10.01) < 1e-9
+    assert abs(trades[0]['price'] - 10.0) < 1e-9   # open at the 10 limit: slippage cannot push a limit order above it
     assert trades[0]['commission'] == .00001
     assert result['approved']['cumulativeReturn'] < 0
 

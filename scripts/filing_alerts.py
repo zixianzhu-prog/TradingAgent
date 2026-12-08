@@ -85,17 +85,25 @@ def classify(form: str, items: str) -> tuple[str, str]:
     return form, "低"
 
 
-def guidance(cik: int, accession: str, agent: str, fetch_json=mapper.http_json, fetch_text=mapper.http_text) -> dict | None:
+def guidance(cik: int, accession: str, agent: str, fetch_json=mapper.http_json, fetch_text=mapper.http_text,
+             primary: str | None = None) -> dict | None:
+    """Press-release exhibits first (ex99, exhibit99), then the main document (a 6-K often carries the release in its
+    body). One unreadable file does not stop the others."""
     base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession}"
     try:
-        names = [i["name"] for i in fetch_json(base + "/index.json", agent)["directory"]["item"]
-                 if re.search(r"ex[-_a-z]{0,3}99", i["name"], re.I) and i["name"].endswith((".htm", ".html"))]
-        for name in names:
-            g = ot.guidance_from_text(html.unescape(re.sub(r"<[^>]+>", " ", fetch_text(f"{base}/{name}", agent))))
-            if g:
-                return {**g, "url": f"{base}/{name}"}
+        items = [i["name"] for i in fetch_json(base + "/index.json", agent)["directory"]["item"]]
     except Exception:
-        return None
+        items = []
+    names = [n for n in items if re.search(r"ex(?:hibit)?[-_a-z]{0,3}99", n, re.I) and n.endswith((".htm", ".html"))]
+    if primary and primary not in names:
+        names.append(primary)
+    for name in names:
+        try:
+            g = ot.guidance_from_text(html.unescape(re.sub(r"<[^>]+>", " ", fetch_text(f"{base}/{name}", agent))))
+        except Exception:
+            continue
+        if g:
+            return {**g, "url": f"{base}/{name}"}
     return None
 
 
@@ -103,6 +111,13 @@ def scan(names: dict, state: dict, agent: str, today: date, fetch_json=mapper.ht
     mapping = load(ROOT / "state/sec-company-tickers.json", {})
     ciks = {v.get("ticker", "").upper(): int(v["cik_str"]) for v in mapping.values() if v.get("ticker")}
     seen = state.setdefault("seen", {})
+    cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
+    for t in list(seen):     # {accession: filing date}; older lists are migrated, old and unwatched entries dropped
+        if isinstance(seen[t], list):
+            seen[t] = {a: today.isoformat() for a in seen[t]}
+        seen[t] = {a: d for a, d in seen[t].items() if d >= cutoff}
+        if t not in names or not seen[t]:
+            seen.pop(t)
     new = []
     for ticker, why in sorted(names.items()):
         cik = ciks.get(ticker)
@@ -113,13 +128,13 @@ def scan(names: dict, state: dict, agent: str, today: date, fetch_json=mapper.ht
         except Exception:
             continue
         first = ticker not in seen
-        known = set(seen.get(ticker, []))
+        known = dict(seen.get(ticker, {}))
         for i, form in enumerate(recent.get("form", [])):
             acc = recent["accessionNumber"][i]
             day = recent["filingDate"][i]
             if acc in known or day < (today - timedelta(days=KEEP_DAYS)).isoformat():
                 continue
-            known.add(acc)
+            known[acc] = day
             if first and day < (today - timedelta(days=FIRST_RUN_DAYS)).isoformat():
                 continue
             items = (recent.get("items") or [""] * (i + 1))[i] if i < len(recent.get("items") or []) else ""
@@ -128,13 +143,13 @@ def scan(names: dict, state: dict, agent: str, today: date, fetch_json=mapper.ht
                    "label": label, "level": level,
                    "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{recent['primaryDocument'][i]}"}
             if form.startswith(("8-K", "6-K")) and ("2.02" in items or form.startswith("6-K")):
-                g = guidance(cik, acc.replace("-", ""), agent, fetch_json, fetch_text)
+                g = guidance(cik, acc.replace("-", ""), agent, fetch_json, fetch_text, recent["primaryDocument"][i])
                 if g:
                     row["guidance"] = g
                     if g["direction"] == "lowered":
                         row["level"], row["label"] = "高", row["label"] + "；下调全年指引（认错条件）"
             new.append(row)
-        seen[ticker] = sorted(known)
+        seen[ticker] = known
         time.sleep(0.12)
     return new
 

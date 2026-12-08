@@ -50,31 +50,41 @@ EXIT_CHECKS = ('全年指引', 'FDA 拒批信')
 
 
 def wait_streak(ledger, ticker):
-    days = {}
+    """Consecutive advice days on 'wait', counted over every advice day in the ledger, like the paper portfolio: a day
+    on which the name was missing from the list ends the hold (the paper portfolio sold it), so it counts as past the grace."""
+    days, mine = set(), {}
     for row in ledger:
+        day = str(row['date'])[:10]
+        days.add(day)
         if str(row.get('ticker', '')).upper() == ticker:
-            days[str(row['date'])[:10]] = row.get('action')
+            mine[day] = row.get('action')
     streak = 0
     for day in sorted(days, reverse=True):
-        if days[day] != 'wait':
+        action = mine.get(day)
+        if action == 'wait':
+            streak += 1
+        elif action is None and streak:
+            return WAIT_GRACE + 1
+        else:
             break
-        streak += 1
     return streak
 
 
 def holding_action(h, ticket, monitor, account_usd, streak=0):
     """Today's action for one real holding, from today's ticket, the invalidation checks and the trim level.
     A suggestion for the person who places orders; the system never sends one."""
-    if not ticket or ticket.get('action') == 'avoid':
-        return '卖出：已不在单子名单或改为回避'
     hits = [c['type'] for c in (monitor or {}).get('checks', []) if c.get('status') == '触发' and c.get('type') in EXIT_CHECKS]
+    if not ticket or ticket.get('action') == 'avoid':
+        return '卖出：已不在单子名单或改为回避' + (f"（另有{'、'.join(hits)}触发）" if hits else '')
     if hits:
         return f"认错复核：{'、'.join(hits)}已触发，读原文后人工决定是否卖出"
+    if ticket.get('action') == 'wait' and streak > WAIT_GRACE:
+        return '卖出：单子已连续等待超过 5 天'
     close, trim = h.get('close'), ticket.get('trimAbove')
     if close is not None and trim and close >= trim:
         return f'考虑减仓：现价高于 ${trim:.2f}（乐观情景下之后年化也不到 12%）'
     if ticket.get('action') == 'wait':
-        return '卖出：单子已连续等待超过 5 天' if streak > WAIT_GRACE else f'持有，不加仓（单子为等待，第 {streak} 天）'
+        return f'持有，不加仓（单子为等待，第 {streak} 天）'
     floor = ticket.get('safetyFloor')
     if close is not None and floor and close < floor:
         return f'持有，不加仓（跌破安全底线 ${floor:.2f}，只保留试探仓）'

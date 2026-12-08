@@ -104,3 +104,12 @@ def test_holding_action_rules():
     assert rp.holding_action(dict(h, marketValue=900.0), t, None, 100000) == '持有'
     ledger = [{'date': '2026-12-0%d' % d, 'ticker': 'AAA', 'action': a} for d, a in ((1, 'buy'), (2, 'wait'), (3, 'wait'))]
     assert rp.wait_streak(ledger, 'AAA') == 2
+
+
+def test_wait_past_grace_beats_trim_and_gap_days_end_the_hold():
+    import real_portfolio as rp
+    t = {'action': 'wait', 'positionPct': 0.01, 'limitPrice': 12.0, 'trimAbove': 100.0}
+    assert rp.holding_action({'close': 120.0, 'marketValue': 1.0}, t, {}, 100000, 6).startswith('卖出')
+    ledger = [{'date': '2026-12-01', 'ticker': 'A', 'action': 'buy'}, {'date': '2026-12-02', 'ticker': 'B', 'action': 'buy'},
+              {'date': '2026-12-03', 'ticker': 'A', 'action': 'wait'}]
+    assert rp.wait_streak(ledger, 'A') > rp.WAIT_GRACE

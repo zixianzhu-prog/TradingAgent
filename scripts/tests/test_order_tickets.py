@@ -256,3 +256,19 @@ def test_guidance_direction_ignores_words_that_are_not_about_guidance():
     assert g("Artivion is raising the lower end of its revenue guidance and now expects growth of 9% to 11%.") == "raised"
     assert g("Lowered fiscal year 2024 Core Illumina revenue guidance to decline about 3%.") == "lowered"
     assert g("Significantly lowered Adjusted EBITDA loss by 21% versus the same quarter last year, as cost reduction initiatives achieved desired outcomes Full Year 2024 Financial Guidance") is None
+
+
+def test_guidance_direction_cases_from_codex_t40_t42():
+    import order_tickets as o
+    g = lambda t: (o.guidance_from_text(t) or {}).get("direction")
+    assert g("We did not lower our full-year revenue guidance.") is None
+    assert g("We raised our quarterly revenue guidance.") is None
+    assert g("Company raises full-year base revenue guidance, enabling investments while absorbing lower COVID-only diagnostic testing revenue.") == "raised"
+    assert g("This guidance takes into account the impact of market challenges that we are facing and reduced DTC marketing spend from earlier this year.") is None
+    assert g("We are reducing our original net cash spend guidance of $220-250 million down to a lower range of $190-220 million.") is None
+    assert g("We are maintaining our full-year outlook of $35-38 million of revenue while lowering our free cash outflow outlook.") in (None, "reaffirmed")
+    assert g("Although we anticipated increased salaries, benefits, and wages in our initial guidance, the labor market has been more challenging.") is None
+    assert g("Pulmonx is updating its full year 2021 revenue guidance to be in the range of $49 to $51 million, which represents 50% growth. "
+             "This compares to prior 2021 revenue guidance of $48 to $50 million.") == "raised"
+    assert g("Updating 2024 Guidance Drive full year 2024 revenues between $235 to $245 million (previously $220-230 million)") == "raised"
+    assert g("Revenue guidance range narrowed and lowered to $6.15 billion to $6.25 billion.") == "lowered"

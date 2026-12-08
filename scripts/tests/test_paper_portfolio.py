@@ -25,10 +25,12 @@ def test_snapshot_executes_next_session_and_respects_frozen_limit():
     trades = payload["agent"]["trades"]
     assert all(row["date"] == "2026-01-05" for row in trades)
     assert next(row for row in trades if row["ticker"] == "AAA")["status"] == "filled"
-    assert next(row for row in trades if row["ticker"] == "BBB")["status"] == "limit-not-reached"
+    # BBB opened at 18, under its 19 limit: a day limit order fills at the open even though it closed at 20
+    assert next(row for row in trades if row["ticker"] == "BBB")["status"] == "filled"
     assert not any(row["ticker"] == "WAIT" for row in trades)
-    # 10% bought at 10 plus slippage and commission, then marked at 11.
-    assert payload["agent"]["daily"][0]["nav"] == pytest.approx(1.00989)
+    # 10% AAA bought at 10 and 20% BBB at 18, each plus 10 bp slippage and commission, marked at 11 and 20.
+    expected = 1 + 0.10 / 10 * (11 - 10.01) + 0.20 / 18 * (20 - 18.018) - 2e-5   # shares sized at the open
+    assert payload["agent"]["daily"][0]["nav"] == pytest.approx(expected)
 
 
 def test_weight_change_trades_and_contributions_reconcile_to_nav():
@@ -70,7 +72,9 @@ def test_limit_order_fills_like_a_real_day_limit_order():
     assert pp.limit_fill((10.99, 12.0, 10.5), 11.0) == pytest.approx(11.0)    # slippage never above the limit
     assert pp.limit_fill((12.0, 12.5, 10.8), 11.0) == pytest.approx(11.0)     # gapped up, traded down to the limit
     assert pp.limit_fill((12.0, 11.5, 11.2), 11.0) is None                    # never reached the limit
-    assert pp.limit_fill((10.0, 12.0, None), 11.0) is None                    # no low: old close rule
+    assert pp.limit_fill((10.0, 12.0, None), 11.0) == pytest.approx(10.01)    # no low: the open rule still holds
+    assert pp.limit_fill((110.0, 99.0, None), 100.0) == pytest.approx(100.0)  # close under limit proves it traded there
+    assert pp.limit_fill((110.0, 105.0, None), 100.0) is None
 
 
 def test_small_drift_is_not_rebalanced():

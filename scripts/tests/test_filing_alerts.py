@@ -25,3 +25,14 @@ def test_scan_reports_only_new_filings_and_flags_a_guidance_cut(monkeypatch):
     assert [a["accession"] for a in first] == ["0001-26-2"]           # first run: only the last 3 days
     assert first[0]["level"] == "高" and "下调" in first[0]["label"]
     assert fa.scan({"AAA": "模拟买入"}, state, "agent", date(2026, 12, 8), fetch_json, lambda url, agent: text) == []
+
+
+def test_guidance_reads_the_6k_body_and_survives_a_bad_exhibit():
+    def fetch_json(url, agent):
+        return {"directory": {"item": [{"name": "exhibit99.htm"}, {"name": "report.htm"}]}}
+    def fetch_text(url, agent):
+        if url.endswith("exhibit99.htm"):
+            raise OSError("boom")
+        return "The company lowered its full-year revenue guidance to $10 to $12 million."
+    g = fa.guidance(1, "0001", "agent", fetch_json, fetch_text, "report.htm")
+    assert g["direction"] == "lowered" and g["url"].endswith("report.htm")

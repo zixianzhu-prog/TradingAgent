@@ -180,22 +180,34 @@ GUIDANCE_DIRECTION = (   # first match wins: a cut outranks a raise in the same 
 GUIDANCE_ZH = {"raised": "上调全年指引", "lowered": "下调全年指引", "narrowed": "收窄全年指引", "upper end": "预计达到指引上沿", "reaffirmed": "维持全年指引"}
 
 
-GUIDANCE_NEAR = 80     # the direction word and the guidance word must sit this close in one sentence
+GUIDANCE_NEAR = 80     # a direction word before the guidance word may sit this far from it in the same clause
+GUIDANCE_AFTER = 30    # after it, only a short gap ("guidance range narrowed and lowered")
 NOT_A_DIRECTION = re.compile(r"^\W*(?:end|half|portion|bound|than|average|share|tax|interest|borrowing|cost|debt|the risk)\b", re.I)
-EXPENSE = re.compile(r"\b(?:expenses?|opex|r&d|sg&a|costs?|loss(?:es)?|burn|tax|interest|borrowing|debt|share count|capital expenditures?|capex)\b", re.I)
+EXPENSE = re.compile(r"\b(?:expenses?|opex|r&d|sg&a|costs?|loss(?:es)?|burn|tax|interest|borrowing|debt|share count|capital expenditures?|capex|"
+                     r"spend(?:ing)?|cash (?:outflow|use)|free cash|salar(?:y|ies)|wages|benefits)\b", re.I)
 TOP_LINE = re.compile(r"\b(?:revenues?|sales|top[- ]line)\b", re.I)
+NEGATED = re.compile(r"\b(?:not|n't|no longer|without|never)\b[^.;]{0,20}$", re.I)
+QUARTERLY = re.compile(r"\b(?:quarter(?:ly)?|[1-4]Q|Q[1-4])\b", re.I)
+ANNUAL = re.compile(r"\b(?:full[- ]year|annual|fiscal(?: year)?|year|20\d\d)\b", re.I)
+CLAUSE_BREAK = re.compile(r";|\s(?:while|although|whereas|but|as well as|despite)\s", re.I)
 
 
 def _direction_hits(sentence: str):
-    """(direction, top_line) for each direction word that is about guidance itself: near a guidance word, not part of
-    a fixed phrase ("lower end", "lower share count", "reducing the risk"), and not about expenses or losses (a cut
-    to expense guidance is not a guidance cut). A raise to the lower end of a range is still a raise."""
+    """(direction, top_line) for each direction word that is about full-year guidance itself: in the same clause as a
+    guidance word (before it, or right after it), not negated, not part of a fixed phrase ("lower end", "lower share
+    count", "reducing the risk"), not about expenses, spending or losses (a cut to expense guidance is not a guidance
+    cut) and not about a quarter only. A raise to the lower end of a range is still a raise."""
     anchors = [m.span() for m in GUIDANCE_WORD.finditer(sentence)]
+    breaks = [m.start() for m in CLAUSE_BREAK.finditer(sentence)]
     for direction, pattern in GUIDANCE_DIRECTION:
         for hit in pattern.finditer(sentence):
             if direction in ("lowered", "raised") and NOT_A_DIRECTION.match(sentence[hit.end():hit.end() + 12]):
                 continue
-            near = [(gs, ge) for gs, ge in anchors if max(gs - hit.end(), hit.start() - ge) <= GUIDANCE_NEAR]
+            if NEGATED.search(sentence[max(0, hit.start() - 30):hit.start()]):
+                continue
+            near = [(gs, ge) for gs, ge in anchors
+                    if (0 <= gs - hit.end() <= GUIDANCE_NEAR or 0 <= hit.start() - ge <= GUIDANCE_AFTER)
+                    and not any(min(gs, hit.start()) < b < max(ge, hit.end()) for b in breaks)]
             if not near:
                 continue
             gs, ge = min(near, key=lambda g: abs(g[0] - hit.start()))
@@ -205,7 +217,32 @@ def _direction_hits(sentence: str):
             top = bool(TOP_LINE.search(wide))
             if direction in ("lowered", "raised") and EXPENSE.search(wide) and not TOP_LINE.search(span):
                 continue
+            if QUARTERLY.search(wide) and not ANNUAL.search(span):
+                continue
             yield direction, top, hit
+
+
+MONEY_RANGE = r"\$\s?([\d,.]+)\s?(?:million|billion|[MB])?\s?(?:to|-|–|—)\s?\$?\s?([\d,.]+)"
+RANGE_UPDATE = re.compile(r"(?:updat|revis)\w*[^.]{0,80}?(?:guidance|outlook)[^$]{0,120}?" + MONEY_RANGE +
+                          r"[^$]{0,200}?(?:prior|previous(?:ly)?|from)[^$]{0,60}?" + MONEY_RANGE, re.I)
+
+
+def _range_update(text: str) -> dict | None:
+    """'Updating full-year revenue guidance to $49 to $51 million ... prior guidance of $48 to $50 million': both
+    ends moved the same way gives the direction; mixed or equal ends abstain."""
+    for m in RANGE_UPDATE.finditer(text):
+        try:
+            new_lo, new_hi, old_lo, old_hi = (float(x.replace(",", "").rstrip(".")) for x in m.groups())
+        except ValueError:
+            continue
+        if new_lo > old_lo and new_hi > old_hi:
+            direction = "raised"
+        elif new_lo < old_lo and new_hi < old_hi:
+            direction = "lowered"
+        else:
+            continue
+        return {"direction": direction, "quote": m.group(0)[:400].strip(), "top": bool(TOP_LINE.search(m.group(0)))}
+    return None
 
 
 def guidance_from_text(text: str) -> dict | None:
@@ -231,6 +268,10 @@ def guidance_from_text(text: str) -> dict | None:
         start = sentence.rfind(" ", 0, start) + 1 if start else 0
         key = (rank[direction] >= 2, not top, rank[direction], not body)
         found.append((key, {"direction": direction, "quote": sentence[start:start + 400].strip()}))
+    moved = _range_update(text)
+    if moved:
+        found.append(((rank[moved["direction"]] >= 2, not moved["top"], rank[moved["direction"]], False),
+                      {"direction": moved["direction"], "quote": moved["quote"]}))
     return min(found, key=lambda f: f[0])[1] if found else None
 
 

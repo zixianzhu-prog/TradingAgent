@@ -101,7 +101,11 @@ def new_filings(old: dict, new: dict) -> list[dict]:
         before = {a["accession"] for a in old["highFilings"]}
     else:   # older snapshot without the field: anything filed after its date is new
         before = {a["accession"] for a in new.get("highFilings", []) if a["date"] <= (old.get("date") or "")}
-    return [a for a in new.get("highFilings", []) if a["accession"] not in before]
+    out = {}
+    for a in new.get("highFilings", []):
+        if a["accession"] not in before:
+            out.setdefault(a["accession"], a)
+    return list(out.values())
 
 
 def filings_text(rows: list[dict]) -> str:

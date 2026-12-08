@@ -137,16 +137,15 @@ def _bar(index: dict[str, dict[str, dict]], ticker: str, day: str, prior_close: 
 def limit_fill(bar: tuple, limit: float | None) -> float | None:
     """Price a day limit order placed before the open would get, or None if it would not fill. With the day's low:
     an open at or under the limit fills at the open plus 10 bp slippage, never above the limit; an open above the
-    limit fills at the limit only if the day traded down to it. Without a low (old data): fill at the open only when
-    the close is at or under the limit, as before."""
+    limit fills at the limit only if the day traded down to it. Without a low: the open rule is the same, and a close at
+    or under the limit proves the day traded there, so an open above it fills at the limit; never above the limit."""
     if limit is None:
         return None
     opening, close, low = bar[0], bar[1], (bar[2] if len(bar) > 2 else None)
-    if low is None:
-        return opening * 1.001 if close <= limit else None
     if opening <= limit:
         return min(opening * 1.001, limit)
-    return limit if low <= limit else None
+    reached = low if low is not None else close
+    return limit if reached <= limit else None
 
 
 def outside_band(current: float, wanted: float, target_weight: float, pre_open: float, price: float) -> bool:
@@ -202,6 +201,7 @@ def simulate(schedule: dict[str, dict], price_rows: dict[str, list[dict]], *, en
                     continue
                 delta = wanted - current
                 execution_price = bar[0] * 0.999
+                commission = min(1.0 / 100000.0, abs(delta) * execution_price)   # a tiny sale never drives cash negative
                 contributions[ticker] = contributions.get(ticker, 0.0) - abs(delta) * (bar[0] - execution_price) - commission
                 cash -= delta * execution_price + commission
                 shares[ticker] = wanted
