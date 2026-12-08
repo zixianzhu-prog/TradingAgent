@@ -226,6 +226,29 @@ def earnings_guidance(filings: list[dict]) -> dict | None:
     return None
 
 
+CHASE_MOVE = 0.15   # guidance_drop_backtest: raised guidance then +15% vs XBI in 20 days -> median -22% vs XBI over a year
+
+
+def chase_check(tickets: list[dict], today: date, prices: dict | None = None) -> None:
+    """Warn on buy/wait tickets that just raised guidance and then ran up 15%+ against XBI: historically the worst
+    bucket (outputs/guidance-drop-backtest.md). A warning only; it does not change the action."""
+    names = [x["ticker"] for x in tickets if x["action"] in ("buy", "wait")]
+    if not names or not os.environ.get("SEC_USER_AGENT"):
+        return
+    prices = prices if prices is not None else context_prices(list(dict.fromkeys(names + ["XBI"])))
+    for x in tickets:
+        if x["action"] not in ("buy", "wait"):
+            continue
+        m = market_context(x["ticker"], [], prices).get("20") or {}
+        if m.get("stockReturn") is None or m.get("xbiReturn") is None or m["stockReturn"] - m["xbiReturn"] < CHASE_MOVE:
+            continue
+        filings, _ = recent_8k(x["ticker"], today)
+        g = earnings_guidance(filings)
+        if g and g["direction"] == "raised":
+            x["chaseWarning"] = {"move20": round(m["stockReturn"] - m["xbiReturn"], 4), "guidance": g,
+                                 "note": "上调指引后 20 个交易日相对 XBI 涨了 15% 以上；历史上这一档之后 12 个月中位落后 XBI 约 22%，不要追涨"}
+
+
 def context_summary(context: dict) -> str:
     def pct(value):
         return "数据不足" if value is None else f"{value:+.1%}"
@@ -635,6 +658,7 @@ def build(portfolio: float, price_fn=price_risk) -> dict:
             x["belowFloorContext"] = {"market": market_context(x["ticker"], peers, prices), "filings": filings,
                                       "filingsStatus": filing_status, "news": news, "newsStatus": news_status,
                                       "guidance": earnings_guidance(filings)}
+    chase_check(tickets, today)
     order = {"buy": 0, "starter": 1, "wait": 2, "avoid": 3}
     tickets.sort(key=lambda x: (order[x["action"]], x.get("rank") or 99))
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "portfolioUsd": portfolio,
@@ -671,6 +695,9 @@ def report(payload: dict) -> str:
             lines.append("- 跌破底线背景：" + context_summary(context))
             for item in context["filings"] + context["news"]:
                 lines.append(f"  - {item['date']} [{item['title']}]({item['url']})")
+        if x.get("chaseWarning"):
+            c = x["chaseWarning"]
+            lines.append(f"- 追涨提醒：{c['note']}（20 日相对 XBI {c['move20']:+.0%}；[季报原文]({c['guidance']['url']})）")
         if x["sizeAdjustments"]:
             lines.append(f"- 仓位调整：{'；'.join(x['sizeAdjustments'])}")
         lines.append(f"- 加仓：{x['scalePlan']}" + (f"（近期信号：{'、'.join(x['scaleCues'])}）" if x["scaleCues"] else ""))

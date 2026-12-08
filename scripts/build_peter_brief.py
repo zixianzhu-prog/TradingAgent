@@ -74,6 +74,9 @@ def below_floor_text(tickets: dict) -> str:
     text = "；".join(parts) + "。这几家只给试探仓，要先读完季报、确认不是基本面变坏，再决定是否升为正常仓位。"
     raised = [t for t, tk in tickets.items() if ((tk.get("belowFloorContext") or {}).get("guidance") or {}).get("direction") == "raised"]
     rows = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if r.get("drop") and "252" in r]
+    chase = [f"{t}（上调指引后 20 日相对 XBI {tk['chaseWarning']['move20']:+.0%}）" for t, tk in sorted(tickets.items()) if tk.get("chaseWarning")]
+    if chase:
+        text += "追涨提醒：" + "、".join(chase) + "。历史上上调指引后一个月大涨 15% 以上的，之后 12 个月中位数落后 XBI 约 22%，比所有上调事件的基准（约 -10%）还差。"
     if raised and len(rows) >= 30:
         import statistics
         med = statistics.median(r["252"] for r in rows)
@@ -88,8 +91,14 @@ def guidance_text() -> str:
     rows = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if r.get("drop") and "252" in r]
     if len(rows) < 30:
         return "回测样本不足"
-    return (f"2021–2025 年医疗公司 {len(rows)} 次：12 个月后中位数相对 XBI {statistics.median(r['252'] for r in rows):+.0%}，"
-            f"只有 {sum(r['252'] > 0 for r in rows) / len(rows):.0%} 跑赢；跌了的通常继续落后")
+    allrows = [r for r in load("state/guidance-backtest/results.json", {}).get("rows", []) if "252" in r]
+    base = statistics.median(r["252"] for r in allrows)
+    up = [r["252"] for r in allrows if r["move20"] >= 0.15]
+    text = (f"2021–2025 年医疗公司上调指引后一个月大跌的 {len(rows)} 次：12 个月后中位数相对 XBI {statistics.median(r['252'] for r in rows):+.0%}，"
+            f"所有上调事件的基准是 {base:+.0%}，只有 {sum(r['252'] > 0 for r in rows) / len(rows):.0%} 跑赢，大跌不等于便宜")
+    if len(up) >= 30:
+        text += f"；上调后大涨 15% 以上的（{len(up)} 次）更差，中位数 {statistics.median(up):+.0%}，不要追涨"
+    return text
 
 
 def event_rows(limit: int = 10) -> str:

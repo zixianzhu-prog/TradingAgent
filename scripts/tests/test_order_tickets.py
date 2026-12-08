@@ -229,3 +229,17 @@ def test_next_earnings_falls_back_to_calendar_estimate():
     assert o.next_earnings("AAA", watch, date(2026, 12, 7), {"AAA": "2027-02-01"}) == "2027-01-10"
     assert o.next_earnings("BBB", watch, date(2026, 12, 7), {"BBB": "2027-02-23"}) == "2027-02-23"
     assert o.next_earnings("CCC", watch, date(2026, 12, 7), {"CCC": "2026-11-01"}) is None
+
+
+def test_chase_warning_on_raised_guidance_run_up(monkeypatch):
+    import order_tickets as o
+    import pandas as pd
+    from datetime import date
+    idx = pd.date_range("2026-10-01", periods=30, freq="B")
+    prices = {"AAA": pd.Series([10.0] * 15 + [12.5] * 15, index=idx), "XBI": pd.Series([100.0] * 30, index=idx)}
+    monkeypatch.setenv("SEC_USER_AGENT", "test")
+    monkeypatch.setattr(o, "recent_8k", lambda t, d: ([{"items": "2.02", "date": "2026-11-01", "title": "8-K", "url": "u/x.htm"}], "ok"))
+    monkeypatch.setattr(o, "earnings_guidance", lambda f: {"direction": "raised", "quote": "raises", "date": "2026-11-01", "url": "u"})
+    tickets = [{"ticker": "AAA", "action": "wait"}, {"ticker": "BBB", "action": "starter"}]
+    o.chase_check(tickets, date(2026, 11, 12), prices)
+    assert tickets[0]["chaseWarning"]["move20"] == 0.25 and "chaseWarning" not in tickets[1]

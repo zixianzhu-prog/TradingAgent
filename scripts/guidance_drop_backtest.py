@@ -41,6 +41,7 @@ START, END = "2021-01-01", "2025-09-30"
 DROP = -0.15
 SIGNAL_DAY = 20
 HORIZONS = (63, 126, 252)
+BUCKETS = (("跌 15% 以上", -9, -0.15), ("跌 0–15%", -0.15, 0.0), ("涨 0–15%", 0.0, 0.15), ("涨 15% 以上", 0.15, 9))
 
 
 def health_sic(sics: list) -> bool:
@@ -170,6 +171,17 @@ def render(rows: list[dict], events: int, generated: str) -> str:
                 lines.append(f"| {h} 交易日 | {name} | {s['n']} | {pct(s['median'])} | {pct(s['mean'])} | {s['beatXbi']:.0%} | {pct(s['ci90'][0])} 至 {pct(s['ci90'][1])} |")
             else:
                 lines.append(f"| {h} 交易日 | {name} | 0 | — | — | — | — |")
+    lines += ["", "## 按上调后 20 个交易日的走势分档", "",
+              "所有分档都是负的：单只医疗股的中位数本来就跑输 XBI（基准水平见\"全部\"一行），所以要和基准比，而不是和 0 比。", "",
+              "| 上调后 20 日相对 XBI | 样本 | 之后 63 日中位 | 126 日中位 | 252 日中位 | 252 日 90% 区间 | 252 日跑赢比例 |", "|---|---:|---:|---:|---:|---|---:|"]
+    for name, lo, hi in BUCKETS + (("全部", None, None),):
+        grp = rows if lo is None else [r for r in rows if (r["move20"] > lo if lo > -9 else True) and r["move20"] <= hi]
+        cells = [summary([r[str(h)] for r in grp if str(h) in r]) for h in HORIZONS]
+        last = cells[-1]
+        if not last["n"]:
+            continue
+        lines.append(f"| {name} | {len(grp)} | {pct(cells[0].get('median'))} | {pct(cells[1].get('median'))} | {pct(last['median'])} | "
+                     f"{pct(last['ci90'][0])} 至 {pct(last['ci90'][1])} | {last['beatXbi']:.0%} |")
     lines += ["", "## 结论", "", conclusion(drop, rest), "",
               "## 局限", "",
               "- 已退市、被收购的公司在 Yahoo 常常没有股价，样本偏向活下来的公司，结果可能偏乐观。",
