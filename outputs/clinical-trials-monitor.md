@@ -4,7 +4,7 @@
 
 | 股票 | 项目 | NCT | 阶段 | 状态 | 入组 | 最后更新 |
 | --- | --- | --- | --- | --- | ---: | --- |
-| ABCL | ABCL575 | [NCT07108894](https://clinicaltrials.gov/study/NCT07108894) | PHASE1 | ACTIVE_NOT_RECRUITING | 40 | 2026-06-16 |
+| ABCL | ABCL575 | [NCT07108894](https://clinicaltrials.gov/study/NCT07108894) | PHASE1 | ACTIVE_NOT_RECRUITING | 40 | 2026-12-08 |
 | ABCL | ABCL635 | [NCT07118891](https://clinicaltrials.gov/study/NCT07118891) | PHASE1/PHASE2 | ACTIVE_NOT_RECRUITING | 136 | 2026-10-27 |
 | RXRX | REC-1245 | [NCT06678659](https://clinicaltrials.gov/study/NCT06678659) | PHASE1/PHASE2 | RECRUITING | 310 | 2026-11-19 |
 | RXRX | REC-4881 | [NCT05552755](https://clinicaltrials.gov/study/NCT05552755) | PHASE1/PHASE2 | RECRUITING | 67 | 2026-12-04 |
@@ -14,7 +14,11 @@
 
 ## 今日结构化变化
 
-没有检测到相对于上一份快照的结构化字段变化；首次运行只建立基线。
+### ABCL · ABCL575 · material-review
+- [A First-in-Human Phase 1 Single-Ascending Dose Study of ABCL575 in Healthy Participants](https://clinicaltrials.gov/study/NCT07108894)
+- 变化：`{"lastUpdated": {"from": "2026-06-16", "to": "2026-12-08"}}`
+- 重新检查：clinical_validation, falsifiers, valuation
+
 
 ## 当前不利状态
 

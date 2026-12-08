@@ -2,7 +2,7 @@
 
 我们追踪的核心人物出现在 1 家新融资公司的 Form D 里（已售合计 $237,523,833）。
 
-前沿候选 0 家，已售金额合计 $0；公司名 AI 关键词但未匹配前沿 21 家。
+前沿候选 0 家，已售金额合计 $0；公司名 AI 关键词但未匹配前沿 20 家。
 
 0 份旧记录缺少关联人，无法进行人名匹配。已售金额按公司取已售最高的一份申报，不累加修订；未知金额按零计，金额并非估值。未查到股票代码不等于确认未上市。
 
@@ -10,15 +10,11 @@
 
 ## 科学家参与的新融资公司
 
-共 21 家；OpenAlex 已缓存 160 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
+共 20 家；OpenAlex 已缓存 160 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
 
 - Pathos AI, Inc.：已售 $237,523,833；[Form D](https://www.sec.gov/Archives/edgar/data/1967854/000196785426000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Iker Huerga / [Iker Huerga](https://openalex.org/A5046875593)；近 5 年论文 10 篇；主题：Advanced Breast Cancer Therapies, Breast Cancer Treatment Studies, Cancer-related Molecular Pathways, Breast cancer, Cancer research, Cancer；匹配机构：无；引用最多的近 5 年论文：[Long-term breast cancer response to CDK4/6 inhibition defined by TP53-mediated geroconversion](https://doi.org/10.1016/j.ccell.2024.09.009)。
   - 唯一同名作者，需人工确认：Ryan Fukushima / [Ryan Fukushima](https://openalex.org/A5004316624)；近 5 年论文 1 篇；主题：Machine Learning in Healthcare, Radiomics and Machine Learning in Medical Imaging, Artificial Intelligence in Healthcare and Education, Medicine, Cancer, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[A Multimodal Foundation Model for Longitudinal Patient Representation and Scalable Insight Generation in Oncology](https://doi.org/10.48550/arxiv.2608.24688)。
-- Rightway Healthcare, Inc.：已售 $154,999,891；[Form D](https://www.sec.gov/Archives/edgar/data/1769765/000176976526000003/primary_doc.xml)。
-  - 唯一同名作者，需人工确认：Jordan Feldman / [Jordan Feldman](https://openalex.org/A5104241860)；近 5 年论文 5 篇；主题：Biology, Neuroscience and Neuropharmacology Research；匹配机构：无；引用最多的近 5 年论文：[Controllability of nonlinear epileptic-seizure spreading dynamics in large-scale subject-specific brain networks](https://doi.org/10.1038/s41598-025-90632-w)。
-  - 同名 3 人之一，需人工确认：Theodore Feldman / [Theodore Feldman](https://openalex.org/A5059011391)；近 5 年论文 49 篇；主题：Medicine, Internal medicine, Coronary artery disease, Environmental health, Lipoproteins and Cardiovascular Health, Dietary Effects on Health；匹配机构：无；引用最多的近 5 年论文：[Coronary Atherosclerosis in an Asymptomatic U.S. Population: Miami Heart Study at Baptist Health South Florida](https://doi.org/10.1016/j.jcmg.2022.03.010)。
-  - 同名 3 人之一，需人工确认：Theodore Feldman / [Theodore C. Feldman](https://openalex.org/A5003227772)；近 5 年论文 10 篇；主题：Electronic Health Records Systems, Artificial Intelligence in Healthcare and Education, Machine Learning in Healthcare, Clinical trial, Medicine, Medical physics；匹配机构：无；引用最多的近 5 年论文：[Matching Patients to Accelerate Clinical Trials (MPACT): Enabling Technology for Oncology Clinical Trial Workflow](https://doi.org/10.3233/shti231132)。
 - Endogenex, Inc.：已售 $132,351,879；[Form D](https://www.sec.gov/Archives/edgar/data/1730881/000173088126000004/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：James Eadie / [James A. Eadie](https://openalex.org/A5012498898)；近 5 年论文 2 篇；主题：Retinal Diseases and Treatments, Health Systems, Economic Evaluations, Quality of Life, Medicine, Internal medicine, Chemotherapy, Environmental health；匹配机构：无；引用最多的近 5 年论文：[Cost-Utility Comparison of Bevacizumab and Aflibercept in the Treatment of Central or Hemiretinal Vein Occlusion in the SCORE2 Trial](https://doi.org/10.1001/jamaophthalmol.2023.1463)。
   - 唯一同名作者，需人工确认：Doug Reed / [Doug Reed](https://openalex.org/A5112028863)；近 5 年论文 3 篇；主题：Polarization (electrochemistry), Chemistry, Physical chemistry；匹配机构：无；引用最多的近 5 年论文：[Developing a MIMO Test Methodology using Dynamic Channel Models and Link Adaptation](https://doi.org/10.23919/eucap53622.2022.9769451)。
@@ -88,11 +84,6 @@
 - 核心人物（全名一致，需人工确认是同一人）：Eric Lefkofsky（本公司 Director）= 我们追踪的 TEM Eric P Lefkofsky（CEO and Chairman，创始人）。
 - 核心人物（全名一致，需人工确认是同一人）：Ryan Fukushima（本公司 Director）= 我们追踪的 TEM Ryan Fukushima（CEO, Data）。
 - 公司名 AI 关键词：AI；原文：Pathos AI, Inc.（未据此推断具体论文）。
-
-## Rightway Healthcare, Inc.
-
-已售 $154,999,891；融资总额 $154,999,891；首次出售 2026-08-25；[Form D](https://www.sec.gov/Archives/edgar/data/1769765/000176976526000003/primary_doc.xml)。
-
 
 ## Endogenex, Inc.
 

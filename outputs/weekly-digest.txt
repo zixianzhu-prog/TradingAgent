@@ -1,6 +1,6 @@
 Weekly research update - 2026-12-08
 
-Paper portfolio: 9 of 60 trading days, +0.24% vs XBI +0.29%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 10 of 60 trading days, +0.25% vs XBI +0.20%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -20,14 +20,14 @@ What changed this week
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $61.28, limit $68.41
-- CAI: paper starter 0.5%, price $17.39, limit $33.12; below the safety floor $23.38 (20-day -31% vs XBI +6%); last report raised full-year guidance
-- SDGR: paper starter 1.0%, price $24.59, limit $29.26; below the safety floor $25.24 (20-day -18% vs XBI +6%); last report raised full-year guidance
-- SOPH: paper starter 0.5%, price $6.55, limit $9.25; below the safety floor $7.11 (20-day -7% vs XBI +6%); last report expects the upper end of guidance
-- CERT: paper starter 1.0%, price $11.15, limit $14.49; below the safety floor $12.51 (20-day -6% vs XBI +6%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $119.04, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +73% vs XBI in 20 trading days. Warning only: do not chase.
-- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (109 cases, 2021-2025), it trailed XBI by a median 15% over the next year (all raises: 10%); 41% beat XBI. So those names stay at a starter position, not a buy-the-dip add. The reverse is worse: names that rose 15%+ after raising trailed by a median 22%, so we do not chase them either. Guidance cuts (100 cases): after the next day's close they trailed XBI by a median 8% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
+- TEM: paper buy 1.0%, price $61.24, limit $68.83
+- CAI: paper starter 0.5%, price $17.67, limit $33.12; below the safety floor $23.38 (20-day -31% vs XBI +1%); last report raised full-year guidance
+- SDGR: paper starter 1.0%, price $24.13, limit $29.26; below the safety floor $25.24 (20-day -28% vs XBI +1%); last report raised full-year guidance
+- SOPH: paper starter 0.5%, price $6.66, limit $9.25; below the safety floor $7.11 (20-day -11% vs XBI +1%); last report expects the upper end of guidance
+- CERT: paper starter 1.0%, price $11.26, limit $14.49; below the safety floor $12.51 (20-day -8% vs XBI +1%); last report narrowed guidance
+- HNGE: paper starter 1.0%, price $122.10, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +60% vs XBI in 20 trading days. Warning only: do not chase.
+- Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (85 cases, 2021-2025), it trailed XBI by a median 4% over the next year (all raises: 7%); 48% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 17%, clearly worse than the base, so we do not chase them either. Guidance cuts (45 cases): after the next day's close they trailed XBI by a median 8% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 New SEC filings (held or ticketed names)
 

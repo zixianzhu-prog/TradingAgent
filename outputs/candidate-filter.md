@@ -15,7 +15,7 @@
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 87 |
-| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (medical_decision) | registered clinical trial | 85 |
+| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug developer | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
 | TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |

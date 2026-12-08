@@ -1,6 +1,6 @@
 # 前沿趋势投资研究 Agent：演示结果
 
-生成时间：2026-12-07 09:37:02 EST
+生成时间：2026-12-08 09:58:56 EST
 
 > 研究与 dry-run 演示，不构成投资建议；未连接券商，未产生任何成交。
 
@@ -8,7 +8,7 @@
 
 - 主题：前沿生物科技、AI 临床研究与 mRNA 供应链
 - 当日趋势评分：77/100（accelerating）
-- 证据：10 条近期匹配内容，来自 10 个独立来源
+- 证据：9 条近期匹配内容，来自 9 个独立来源
 - 正式研究触发门槛：70；评分用于排列研究优先级，不代表新闻真实性或上涨概率
 
 ## 2. 公司证据门槛
@@ -22,43 +22,43 @@
 
 | 股票 | 收盘价 | MA20 | MA50 | ATR14 | 技术方向 | Kronos 5日 | 研究动作 |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
-| TEM | $60.90 | 64.64 | 69.53 | 4.89 | hold | -1.69% | hold |
-| SDGR | $24.59 | 27.16 | 27.17 | 2.11 | hold | +4.65% | hold |
-| RXRX | $3.11 | 3.07 | 3.59 | 0.30 | hold | -3.46% | hold |
-| CERT | $11.09 | 11.25 | 10.53 | 0.50 | hold | +0.26% | hold |
-| NTRA | $300.77 | 304.81 | 362.04 | 16.22 | hold | -1.98% | hold |
-| SOPH | $6.56 | 7.01 | 7.25 | 0.46 | hold | +1.57% | hold |
-| GH | $162.33 | 155.51 | 164.07 | 8.18 | hold | +1.04% | hold |
-| ABCL | $12.04 | 11.40 | 12.14 | 0.71 | hold | +0.97% | hold |
-| GEHC | $84.30 | 82.96 | 75.84 | 1.97 | hold | -1.61% | hold |
-| RDNT | $73.01 | 73.20 | 72.12 | 3.25 | hold | -0.91% | hold |
-| ISRG | $422.05 | 428.78 | 429.82 | 13.77 | hold | +1.18% | hold |
-| IQV | $265.18 | 260.58 | 264.40 | 9.25 | hold | -0.05% | hold |
-| NVDA | $126.80 | 154.09 | 192.75 | 13.30 | hold | +7.98% | hold |
-| HTFL | $44.62 | 48.72 | 51.18 | 2.52 | hold | -0.86% | hold |
-| CBLL | $29.50 | 28.15 | 26.81 | 1.14 | hold | -1.96% | hold |
-| CAI | $17.39 | 19.96 | 26.46 | 1.35 | hold | +0.29% | hold |
+| TEM | $61.17 | 63.50 | 69.06 | 4.61 | hold | -1.21% | hold |
+| SDGR | $24.18 | 26.70 | 27.07 | 2.03 | hold | +0.50% | hold |
+| RXRX | $3.11 | 3.03 | 3.58 | 0.27 | hold | -3.73% | hold |
+| CERT | $11.30 | 11.21 | 10.58 | 0.51 | hold | -0.00% | hold |
+| NTRA | $310.77 | 304.47 | 360.07 | 15.65 | hold | -3.79% | hold |
+| SOPH | $6.73 | 6.98 | 7.22 | 0.46 | hold | -0.36% | hold |
+| GH | $164.14 | 155.77 | 163.81 | 7.90 | hold | +0.60% | hold |
+| ABCL | $11.42 | 11.31 | 12.08 | 0.75 | hold | +1.23% | hold |
+| GEHC | $84.12 | 82.97 | 76.19 | 1.95 | hold | -0.53% | hold |
+| RDNT | $70.91 | 72.71 | 72.05 | 3.31 | hold | +0.17% | hold |
+| ISRG | $419.28 | 426.58 | 429.86 | 13.43 | hold | +1.60% | hold |
+| IQV | $264.93 | 259.48 | 264.14 | 9.30 | hold | +0.46% | hold |
+| NVDA | $130.60 | 151.89 | 190.86 | 12.95 | hold | +5.95% | hold |
+| HTFL | $44.63 | 48.12 | 51.08 | 2.48 | hold | -0.79% | hold |
+| CBLL | $28.86 | 28.21 | 26.89 | 1.11 | buy | +0.21% | paper intent |
+| CAI | $17.73 | 19.56 | 26.18 | 1.26 | hold | +1.43% | hold |
 
 ## 4. 新闻与市场综合研究评分
 
 | 股票 | 新闻关联度 | 来源可靠度 | 新闻情绪 | 新闻评分 | 技术评分 | Kronos评分 | 综合分 | 置信度 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| TEM | 0 | 0 | +0.00 | 0 | 0 | 42 | 8 | low |
-| SDGR | 0 | 0 | +0.00 | 0 | 49 | 73 | 32 | low |
-| RXRX | 0 | 0 | +0.00 | 0 | 0 | 33 | 7 | low |
-| CERT | 0 | 0 | +0.00 | 0 | 100 | 51 | 45 | low |
-| NTRA | 0 | 0 | +0.00 | 0 | 0 | 40 | 8 | low |
-| SOPH | 0 | 0 | +0.00 | 0 | 9 | 58 | 15 | low |
-| GH | 0 | 0 | +0.00 | 0 | 0 | 55 | 11 | low |
-| ABCL | 0 | 0 | +0.00 | 0 | 0 | 55 | 11 | low |
-| GEHC | 0 | 0 | +0.00 | 0 | 100 | 42 | 43 | low |
-| RDNT | 0 | 0 | +0.00 | 0 | 68 | 45 | 33 | low |
-| ISRG | 0 | 0 | +0.00 | 0 | 47 | 56 | 28 | low |
-| IQV | 0 | 0 | +0.00 | 0 | 33 | 50 | 22 | low |
-| NVDA | 100 | 48 | +0.33 | 78 | 0 | 90 | 53 | high |
+| TEM | 0 | 0 | +0.00 | 0 | 0 | 44 | 9 | low |
+| SDGR | 0 | 0 | +0.00 | 0 | 34 | 52 | 22 | low |
+| RXRX | 0 | 0 | +0.00 | 0 | 0 | 31 | 6 | low |
+| CERT | 0 | 0 | +0.00 | 0 | 100 | 50 | 45 | low |
+| NTRA | 0 | 0 | +0.00 | 0 | 0 | 31 | 6 | low |
+| SOPH | 0 | 0 | +0.00 | 0 | 9 | 48 | 13 | low |
+| GH | 0 | 0 | +0.00 | 0 | 0 | 53 | 11 | low |
+| ABCL | 0 | 0 | +0.00 | 0 | 0 | 56 | 11 | low |
+| GEHC | 0 | 0 | +0.00 | 0 | 100 | 47 | 44 | low |
+| RDNT | 0 | 0 | +0.00 | 0 | 61 | 51 | 32 | low |
+| ISRG | 0 | 0 | +0.00 | 0 | 41 | 58 | 26 | low |
+| IQV | 0 | 0 | +0.00 | 0 | 29 | 52 | 21 | low |
+| NVDA | 48 | 50 | +0.00 | 49 | 0 | 80 | 38 | low |
 | HTFL | 0 | 0 | +0.00 | 0 | 0 | 46 | 9 | insufficient |
-| CBLL | 0 | 0 | +0.00 | 0 | 100 | 40 | 43 | insufficient |
-| CAI | 0 | 0 | +0.00 | 0 | 0 | 51 | 10 | insufficient |
+| CBLL | 0 | 0 | +0.00 | 0 | 100 | 51 | 45 | insufficient |
+| CAI | 0 | 0 | +0.00 | 0 | 0 | 57 | 11 | insufficient |
 
 综合分 = 新闻评分45% + 技术评分35% + Kronos方向评分20%。
 这是透明的MVP研究优先级，不是收益概率；新闻证据不足时置信度会保持低。
@@ -79,7 +79,7 @@
 | RDNT | pass | partial | pass | partial | pass | research-ready |
 | ISRG | partial | partial | partial | partial | pass | watch |
 | IQV | partial | fail | partial | pass | pass | reject |
-| NVDA | unknown | unknown | unknown | partial | pass | watch |
+| NVDA | unknown | partial | unknown | unknown | pass | watch |
 | HTFL | pass | partial | pass | pass | pass | research-ready |
 | CBLL | pass | partial | pass | pass | pass | research-ready |
 | CAI | pass | partial | pass | pass | pass | research-ready |
@@ -132,7 +132,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 - MRNA：supply_chain_map: 证据列出了下游客户（FFF Enterprises、Cardinal Health、加拿大政府、英国UKHSA、日本厚生省等政府机构）及产品线（COVID-19疫苗、RSV疫苗），但缺乏对上游关键原料（脂质纳米颗粒、核苷酸、质粒DNA等）供应商的具体描述。10-Q仅泛泛提及第三方供应商和制造商，未具体列出。；chokepoint_evidence: 证据中没有显示Moderna控制任何供应链瓶颈节点。Moderna是mRNA疫苗的制造商和销售方，但mRNA技术本身有多个竞争者（BioNTech/Pfizer、CureVac等）。$90B市值的大型药企不符合aleabit方法中的'供应集中度'或'替代壁垒'标准。NVIDIA Nemotron新闻提及Therna做mRNA设计，说明mRNA领域存在多个参与者。；customer_dependency: 10-K的XBRL标签显示客户集中风险披露，包括FFF Enterprises、Cardinal Health、加拿大政府、英国UKHSA、日本厚生省、墨西哥Medistik、韩国Boryung、台湾FDA等。但这些仅是XBRL标签，缺乏具体收入金额或百分比的引用。合作方面有Merck（个性化癌症疫苗）、Vertex、Blackstone的披露。；pure_play: Moderna几乎100%收入来自mRNA平台产品。收入分为COVID-19疫苗和RSV疫苗两个主要产品线，加上少量合作收入、拨款和许可费。所有业务均围绕mRNA技术，是典型的纯mRNA平台公司。但注意：mRNA药物开发是否属于'AI医药'主题需要更多证据。；multi_node_control: 证据中未显示Moderna控制两个或以上相连的供应链节点。Moderna拥有mRNA设计、制造和商业化能力，但这属于单一企业的垂直整合，不等同于控制供应链上的多个瓶颈节点。缺乏Moderna控制上游关键原料或下游分销渠道瓶颈的证据。；earnings_validation: Q3 2026实际财务数据充分：收入$1.313B（同比+29.2%），净利润$162M（去年同期亏损$200M），实现季度盈利。净产品销售$1.273B。总资产$13.468B，现金+投资合计约$7.976B。但YTD经营现金流为-$2.715B，新增$2.958B可转换债券。财务数据支持公司仍有充足运营资金。；counter_thesis: 部分反面论点已有证据支持：(1)YTD经营现金流为负$2.715B，尽管Q3盈利但全年仍在消耗现金；(2)新增$2.958B可转换债券，增加了杠杆和潜在稀释；(3)与Pfizer/BioNTech及Arbutus的专利诉讼仍在进行中；(4)首席法务官Klinger离职，诉讼管理可能受影响；(5)mRNA领域竞争加剧（Therna等新进入者）。但缺乏对COVID疫苗需求下降风险、地缘政治风险、估值角度的系统压力测试。；management_governance: 证据显示首席法务官Shannon Thyme Klinger已签署退休协议，将离职。CFO James M. Mock正常签署多份SEC文件。Klinger的离职发生在公司与Pfizer/BioNTech及Arbutus的关键专利诉讼期间，法务领导层的更替是治理风险。信贷协议修订由Ares Capital进行，利率降低0.75个百分点，显示贷款方对公司信用的认可。但缺乏CEO及董事会整体治理评估。
 - NAUT：supply_chain_map: 证据显示NAUT开发蛋白质组学平台（Nautilus Voyager），收入来自拨款（GrantRevenue）和服务（ServiceRevenue），但证据包中缺少具体上游供应商、关键原材料输入及下游终端用户的详细披露。仅能从10-Q前瞻性声明中确认产品定位。；chokepoint_evidence: 证据包中没有任何段落证明NAUT在蛋白质组学供应链中拥有供应集中度、替代壁垒或不可绕过的瓶颈地位。平台仍处于开发阶段，尚未商业化，无法评估其是否构成chokepoint。；customer_dependency: 证据仅显示收入分为拨款和服务两类，Q3 2026收入仅$234K，但无任何具体客户名称、采用案例或合作协议的披露。无法判断是否有实际客户依赖。；pure_play: NAUT仅有一个报告分部（ReportableSegment），前瞻性声明明确围绕Nautilus Voyager蛋白质组学平台，收入来源为相关拨款和服务。这表明高度聚焦于蛋白质组学/药物发现主题，但因平台尚在开发阶段、收入极低，主题收入敞口尚无法充分验证。；multi_node_control: 证据包中没有任何段落表明NAUT控制供应链中两个或以上相连节点。公司专注于单一平台开发，无纵向整合的披露。；earnings_validation: 准备阶段公司，以资金能力而非收入评判。XBRL显示现金仅$10.5M，但公司持有大量可供出售证券（国债、商业票据、公司债、政府机构债券），背景数据显示总流动性约$86.6M。9个月运营现金流出$40.1M（约$4.5M/月），R&D支出$10.2M/季度与平台开发一致。预估跑道约19个月，超过12个月门槛，可支撑下一阶段里程碑。但证据包内无法直接引用投资总额的确切数字，仅能确认现金偏低。；counter_thesis: 可识别多个反面论据：1）平台仍处开发阶段，科学和技术验证风险高；2）收入极低（$234K/季），商业化时间不确定；3）每季度亏损$15.6M，持续消耗现金；4）蛋白质组学市场竞争激烈（质谱、SomaScan等替代路线）。跑道约19个月（financingRisk: false），短期内无强制融资稀释风险。但证据包缺少竞争格局、地缘政治和估值角度的具体数据，压力测试不完整。；management_governance: 证据包中除了标准SEC合规声明外，没有关于管理层背景、治理结构、领导层变动或调查的具体信息。10-Q包含风险因素章节但证据未抽取相关内容。无法评估治理质量或领导层连续性。
 - NTRA：supply_chain_map: 依赖少数供应商（含单一来源），与医疗机构和合作实验室协作；收入集中于 Signatera、Panorama、Horizon 三类检测。；chokepoint_evidence: Signatera 获 CMS 的 ADLT 资格，形成报销与证据壁垒；但肿瘤检测领域竞争者众多。；customer_dependency: 商业保险覆盖政策提供需求支撑，但缺少客户或付款方集中度数据。；pure_play: AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，不是核心业务。；multi_node_control: 自建实验室并扩张产能，但证据包未显示对上游或数据节点的控制。；earnings_validation: 2026 年前三季度经营活动现金流为正，约 1.389 亿美元。；counter_thesis: 持续亏损、股权稀释与 FDA 监管 LDT 的风险已用原文检验。；management_governance: 内控有效；联合创始人兼董事 Sheena Jonathan 的三笔卖出均依据 10b5-1 计划执行，属董事级别（非 CEO/CFO），且规模相对持仓极小，不构成治理负面信号；但 1,000 万美元关联方投资仍存在，治理门维持 partial。
-- NVDA：supply_chain_map: 证据明确列出上游封装/基板供应商（Amkor、IBIDEN、Samsung Electro-Mechanics等），产品为AI加速计算平台（Vera Rubin NVL72、Grace Blackwell），下游客户包括CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud、Meta、OpenAI等超大规模云厂商，供应链各节点均有具体命名关系。；chokepoint_evidence: CUDA生态系统的开发者规模和MLPerf全面领先提供了替代壁垒的间接证据，但证据中无NVIDIA在AI芯片市场份额的量化数据，亦无竞争对手替代周期的具体描述。AI相关性本身不足以支撑卡喉节点评级，须有供应集中或替代壁垒的直接证据。；customer_dependency: 证据显示Vera Rubin NVL72机架已在CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud等命名客户处实际运行，并非仅为合作公告；Data Center营收$1076亿印证了真实采购规模。；pure_play: Data Center营收$1076亿占总营收$1158亿的约93%，AI计算主题收入敞口高度集中；边缘计算$82亿为次要分部。证据支持NVIDIA为AI加速计算的高纯度标的。；multi_node_control: 证据显示NVIDIA在同一数据中心AI供应链中同时控制计算（GPU Vera Rubin、CPU Vera）、网络（Spectrum-X交换机、BlueField-4 DPU、NIC）和系统集成（NVL72机架）等多个相连节点，符合至少两个相连节点的要求。；earnings_validation: 2026年10月25日结束的Q3 FY2027财季提供了完整的经审计财务报表：营收$1158亿（同比+103%）、净利润$653亿、毛利率74.8%，均为有日期的实际财务结果，充分验证AI计算需求主题。；counter_thesis: 证据涉及中国出口管制（中国收入已从展望中排除）、国家安全调查风险及CEO领导层动荡三项反论，但缺乏竞争替代（AMD/Intel抢占份额）、需求放缓及估值风险的具体证据，反论压力测试不完整。；management_governance: Jensen Huang已于2026年11月23日恢复职务，接班问题已解决；但董事会调查明确表示将继续进行至结论，属于未结案调查，依据规则必须保持partial而非pass。国家安全与出口管制监督委员会已新设，合规体系正在重建中。
+- NVDA：supply_chain_map: 证据列出上游制造伙伴（Amkor、IBIDEN、King Yuan等）、核心产品（Vera Rubin GPU、Vera CPU、Spectrum-X）及下游具名客户（CoreWeave、Google Cloud、Azure、Oracle、Meta等），供应链上下游关系具体有据可查。；chokepoint_evidence: CUDA生态系统1100万开发者构成软件替代壁垒，但按Serenity方法论NVIDIA是超大规模厂商的明显受益者而非其必须依赖的物理瓶颈节点。证据未提供NVDA控制某一物理输入的供应集中度数据或替代周期量化。；customer_dependency: 多家具名超大规模客户已被明确披露为Vera Rubin等产品的现有部署客户，远超合作公告层级，客户采用关系具体有据可查。；pure_play: Q3 FY2027数据中心收入1076亿美元占总收入1158亿美元约93%，AI计算主题收入集中度极高，Edge Computing仅82亿美元，无非AI业务拖累主题暴露度。；multi_node_control: 证据显示NVDA同时覆盖GPU、CPU、网络及CUDA软件平台多个相关节点，但多为自研或联合开发，未明确说明NVDA对任意两个连续供应链节点具有独占性控制。；earnings_validation: Q3 FY2027实际财报（截至2026年10月25日）显示收入1158亿美元、同比+103%、净利润653亿美元、毛利率74.8%，SEC XBRL亦印证Q2实际收入962亿美元，均为已公开的实际业绩数据，充分验证AI算力收入论题。；counter_thesis: 地缘政治风险已被量化（中国收入不计入展望）、出口管制监管压力有新设委员会佐证、创始人涉外情报调查已披露，但证据缺少替代性芯片夺取份额的具体数据、需求放缓场景压测及估值层面反驳，反论考察不完整。；management_governance: Jensen Huang已于2026年11月23日恢复职务，但独立调查委员会明确声明调查将进行至结论，且公司仍在配合持续进行的政府调查和询问，存在未解决的调查，依规则不能评为pass。
 - OABI：supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。地图：OmniAb 以 xPloration® AI 高通量单 B 细胞筛选平台及抗体发现技术授权给制药/生物技术公司和学术机构，上游依赖合同制造商提供仪器及第三方知识产权许可，下游伙伴通过许可费、里程碑、服务费、版权费及仪器销售付款。结果对比：FY2025 总收入同比下降 29%、服务收入下降 39%，与 AI 产品采用增长的论点相悖；但 2026 年前九个月总收入同比增长 209%、xPloration 收入增长 165%、许可与里程碑收入增长 458%，并于 2026 年 8 月新签含 1250 万美元预付款的合作协议，整体支持该论点。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 9 条原文）。壁垒方面，公司持有 OmniAb 转基因动物平台和 xPloration B 细胞筛选平台的大量自有专利（company_controls），同时依赖斯克里普斯研究所对 ultralong CDRH3、ABSI 对 Picobody 技术和斯坦福对微毛细管方法的独家/非独家许可（company_depends）；文中未点名任何竞争对手。自营节点覆盖 NGS 数据挖掘、AI/ML 软件工具、抗原设计、转基因动物与耗材生产、技术许可销售及研究服务，形成从数据到服务的全链条自主经营。；customer_dependency: 按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了可量化的客户采用证据：截至2026年9月30日有111个活跃合作方、433个活跃项目、34个临床项目及3个获批产品；2025年收入前三大合作方（Partner A 15%、B 12%、C 10%）均有付费记录；2026年8月新签协议含1250万美元不可退还首付款。同时存在客户集中风险（前三方占应收款83%）及合同可无故终止条款。；pure_play: 公司明确只运营单一业务分部，所有收入均来源于抗体发现平台（许可证、服务、里程碑、royalty），无多元化收入分散主题敞口。；multi_node_control: 按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（data、model_software、design、manufacturing、sales、service）（沿用上次核实、仍在当前文件中的 9 条原文）。壁垒方面，公司持有 OmniAb 转基因动物平台和 xPloration B 细胞筛选平台的大量自有专利（company_controls），同时依赖斯克里普斯研究所对 ultralong CDRH3、ABSI 对 Picobody 技术和斯坦福对微毛细管方法的独家/非独家许可（company_depends）；文中未点名任何竞争对手。自营节点覆盖 NGS 数据挖掘、AI/ML 软件工具、抗原设计、转基因动物与耗材生产、技术许可销售及研究服务，形成从数据到服务的全链条自主经营。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 2 条反向结果，记为反证）。地图：OmniAb 以 xPloration® AI 高通量单 B 细胞筛选平台及抗体发现技术授权给制药/生物技术公司和学术机构，上游依赖合同制造商提供仪器及第三方知识产权许可，下游伙伴通过许可费、里程碑、服务费、版权费及仪器销售付款。结果对比：FY2025 总收入同比下降 29%、服务收入下降 39%，与 AI 产品采用增长的论点相悖；但 2026 年前九个月总收入同比增长 209%、xPloration 收入增长 165%、许可与里程碑收入增长 458%，并于 2026 年 8 月新签含 1250 万美元预付款的合作协议，整体支持该论点。；counter_thesis: 按 Serenity 规则：以下方面尚未检验：geopolitics。现有段落足以检验供给（专利／开源）、需求（收入规模与融资依赖）、替代（竞争者复制风险）三个维度的反面案例，但地缘政治维度在段落中完全缺失，无法从文件中支持或反驳。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。代理声明（截至2026年4月23日）及2026年10月30日10-Q签名页均确认 Matthew W. Foehr 任 CEO、Kurt A. Gustafson 任 CFO、John Higgins 任董事会主席，三人均在任；通道文件未披露任何未决政府/监管/董事会调查，亦无继任空缺或过渡安排。
 - ODTX：supply_chain_map: 按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。地图：公司以 AI/ML 平台为核心，通过 Pfizer MTA 和 J&J 合作协议向下游制药巨头提供小分子靶点发现研发服务；上游依赖第三方 CMO（制造原料药/药品）和分布于中国、乌克兰等地的 CRO（开展临床前及临床研究），Terray 为另一历史合作方。结果与论点相悖：Pfizer 和 J&J 两份协议均于 2025 年底履约完毕，2026 年前三季度合作收入降至零（vs. 2025 年同期 300 万美元），公司明确表示短期内不预期产生产品销售收入，也不预期从现有 Pfizer/J&J 协议获得任何新收入，无新合作或替代收入在报告期内出现。；chokepoint_evidence: 按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒（沿用上次核实、仍在当前文件中的 3 条原文）。瓶颈证据方面，公司依赖第三方数据库和云基础设施（company_depends），OD-001 持有组合物专利（company_controls），但原文未披露任何市场份额、排名或客户/市场对本公司的依赖，无法支持"卡脖子"门槛；多环节控制方面，公司自建 AI/ML 平台（model_software，inHouse），但数据（第三方数据库）、基础设施（外包云服务）、制造（CRO/CMO）和销售（合作方）均依赖外部，原文未将任何两个相邻节点绑定到同一产品并由公司同时掌控。；customer_dependency: 按 Serenity 规则：只有合作公告，最多 partial。所有段落均为 10-Q 风险披露，公司尚未商业化，无任何产品销售、客户采用或付费使用记录。曾与 Pfizer、J&J、Terray 签订研发合作协议，但 Pfizer 协议已于 2025 年到期，公司明确表示不预期从 Pfizer 或 J&J 获得额外收入。；pure_play: 10-Q明确披露公司作为单一报告分部运营，专注于自身免疫和炎症疾病领域，具备纯玩特征；但无收入数据支持主题收入敞口评估。；multi_node_control: 按 Serenity 规则：自己控制的环节（model_software、design）不足两个或互不相连（沿用上次核实、仍在当前文件中的 3 条原文）。瓶颈证据方面，公司依赖第三方数据库和云基础设施（company_depends），OD-001 持有组合物专利（company_controls），但原文未披露任何市场份额、排名或客户/市场对本公司的依赖，无法支持"卡脖子"门槛；多环节控制方面，公司自建 AI/ML 平台（model_software，inHouse），但数据（第三方数据库）、基础设施（外包云服务）、制造（CRO/CMO）和销售（合作方）均依赖外部，原文未将任何两个相邻节点绑定到同一产品并由公司同时掌控。；earnings_validation: 按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 6 条反向结果，记为反证）。地图：公司以 AI/ML 平台为核心，通过 Pfizer MTA 和 J&J 合作协议向下游制药巨头提供小分子靶点发现研发服务；上游依赖第三方 CMO（制造原料药/药品）和分布于中国、乌克兰等地的 CRO（开展临床前及临床研究），Terray 为另一历史合作方。结果与论点相悖：Pfizer 和 J&J 两份协议均于 2025 年底履约完毕，2026 年前三季度合作收入降至零（vs. 2025 年同期 300 万美元），公司明确表示短期内不预期产生产品销售收入，也不预期从现有 Pfizer/J&J 协议获得任何新收入，无新合作或替代收入在报告期内出现。；counter_thesis: 按 Serenity 规则：供应、需求、替代、地缘、估值均已检验，有证伪条件和有出处的反证（不代表风险消失）。文件段落支持对反论四个维度（供应、需求、替代、地缘政治）的全面审查，均找到具体的反面证据；估值维度依指令不作评级。；management_governance: 按 Serenity 规则：领导层连续，且无未结调查或未定继任。Gary D. Glick（总裁兼CEO）和 Jason Haas（CFO）于2026年11月4日共同签署10-Q，证明两人均在任。通道内未披露任何调查、继任变动或其他治理风险。
 - OM：supply_chain_map: 上游：约100家供应商提供泵、电机、阀门、PCBA等关键组件，部分为单一来源供应商；墨西哥和东南亚有合同制造商。产品：Tablo透析系统（主机、耗材滤芯、云服务TabloHub）。下游：美国急性、急性后护理及家庭透析市场，通过直销团队销售。供应链结构基本清晰，但缺少具体供应商名称和地理集中度量化数据。；chokepoint_evidence: Outset Medical是透析设备制造商，不是供应链瓶颈节点。公司明确表示几乎所有材料和组件都存在替代供应商，不具备供应集中度或替代壁垒。33项美国专利提供一定知识产权保护，但无证据表明其在任何供应链节点具有垄断或寡头地位。与AI无明确关联。；customer_dependency: 披露了客户集中度数据：最大客户占收入15%（2025年），两个客户分别占应收账款11%和10%。但未披露任何具体客户名称，无法确认是否有设计锁定或长期合约依赖关系。销售团队占全职员工58%，表明积极的客户开发，但缺乏具体采用案例。；pure_play: 公司100%聚焦于Tablo透析系统：主机26%、耗材45%、服务29%（2025年收入）。是透析设备的纯正标的，但无任何证据将其业务与AI医疗主题关联。筛选上下文标记为Imaging & devices，但实际产品为透析设备，不涉及成像或AI。；multi_node_control: 公司在透析领域覆盖硬件（主机）、耗材（滤芯）、软件（TabloHub云平台）和服务，但这些是同一产品的不同收入组成部分，不构成对供应链中两个相连节点的控制。无证据表明公司控制上游关键材料或下游分销渠道的瓶颈节点。；earnings_validation: 公司有实际收入：2025年全年$119.5M，Q3 2026收入$33.6M同比增长14.2%。但仍在亏损（Q3 2026净亏损$14.7M）。现金及投资合计约$136.6M（上下文），月均消耗约$3.65M，跑道约37个月，短期无融资风险。收入从2023年$130M下降至2024年$114M后恢复增长，趋势需关注。无AI医疗论点可供财务验证。；counter_thesis: 反面论点部分可检验：1）供应端——依赖单一来源供应商，替代需要时间和成本；2）需求端——收入曾从$130M降至$114M，主机收入占比从47%降至26%，增长依赖耗材和服务转化；3）替代——传统透析巨头资源远超OM，可能开发竞品；4）估值——$60M市值对应$134M收入和持续亏损，可能是价值陷阱；5）AI关联——无证据支持AI医疗主题。缺乏竞争对手具体动态的引用数据。；management_governance: 内部控制有效（截至2025年12月31日），经独立审计确认。2026年2月批准关键高管（Renee Gaeta、John Brottem、Marc Nash）一次性现金留任奖金，旨在支持领导层连续性。无10b5-1交易安排变更。但缺乏CEO身份确认、董事会构成、以及近期高管变动情况的详细证据。留任奖金暗示可能存在人才流失风险。
@@ -163,6 +163,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 | 股票 | 数量 | 参考价 | 止损参考 | 止盈参考 | 成交 |
 | --- | ---: | ---: | ---: | ---: | --- |
+| CBLL | 449 | $28.86 | $26.63 | $33.31 | 否（dry-run） |
 
 仓位由单笔风险 1%、单仓上限 20%、总敞口上限 60% 和现金约束共同决定。
 这些是市场模型单独产生的技术面订单意图；新闻综合分尚未授权触发交易。
@@ -195,7 +196,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 ## 9. 审计文件
 
-- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261207-093742.json`
+- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261208-095931.json`
 - 每日公司新闻评分：`trend-agent/reports/daily/company-news/company-news-scores.json`
 - 每日趋势评分：`trend-agent/reports/daily/trends/latest-trends.json`
 - Serenity 门槛：`state/serenity-auto-assessments.json`

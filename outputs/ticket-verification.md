@@ -8,7 +8,7 @@
 | TEM | 流通股数 | SEC us-gaap:WeightedAverageNumberOfSharesOutstandingBasic: 181311 | yfinance sharesOutstanding: 194917240 | — | 无法核对 两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对 |
 | TEM | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 599.989 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 854.4 (2026-09-30) | 42.40% | **不通过 🔴** |
 | TEM | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1509.35 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1602.5 (日期未知) | 6.17% | 通过 |
-| TEM | 限价 | 单子 limitPrice: 68.41 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 68.41 (日期未知) | 0.00% | 通过 |
+| TEM | 限价 | 单子 limitPrice: 68.83 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 68.83 (日期未知) | 0.00% | 通过 |
 | CAI | 收盘价 | yfinance 未复权收盘价: 17.3799991607666 (2026-12-07) | Nasdaq 收盘价: 17.38 (2026-12-07) | 0.00% | 通过 |
 | CAI | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 286784504 (2026-11-02) | yfinance sharesOutstanding: 286784504 (日期未知) | 0.00% | 通过 |
 | CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 825.705 | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
@@ -38,12 +38,12 @@
 | HTFL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 87887561 (2026-10-31) | yfinance sharesOutstanding: 87887561 (日期未知) | 0.00% | 通过 |
 | HTFL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 177.141 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 167.7 (2026-09-30) | 5.33% | **不通过 🔴** |
 | HTFL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 238.656 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 291.6 (日期未知) | 22.18% | 通过 |
-| HTFL | 限价 | 单子 limitPrice: 37.36 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 37.36 (日期未知) | 0.00% | 通过 |
+| HTFL | 限价 | 单子 limitPrice: 37.25 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 37.25 (日期未知) | 0.00% | 通过 |
 | CBLL | 收盘价 | yfinance 未复权收盘价: 29.420000076293945 (2026-12-07) | Nasdaq 收盘价: 29.42 (2026-12-07) | 0.00% | 通过 |
 | CBLL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 38835010 (2026-10-30) | yfinance sharesOutstanding: 38835010 (日期未知) | 0.00% | 通过 |
 | CBLL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 117.46699999999998 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 117.5 (2026-09-30) | 0.03% | 通过 |
 | CBLL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 108.717 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 117.2 (日期未知) | 7.80% | 通过 |
-| CBLL | 限价 | 单子 limitPrice: 26.48 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 26.48 (日期未知) | 0.00% | 通过 |
+| CBLL | 限价 | 单子 limitPrice: 26.35 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 26.35 (日期未知) | 0.00% | 通过 |
 
 - TEM 流通股数：两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对
 - TEM 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=590.48、RestrictedCashAndCashEquivalents=4.75、RestrictedCashNoncurrent=4.75；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金

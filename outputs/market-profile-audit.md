@@ -4,16 +4,16 @@
 
 | 股票 | 市值 | 60日平均成交额 | 流动性 | 年化波动 | 状态 |
 |---|---:|---:|---|---:|---|
-| ABCL | $3.64B | $48.41M | pass | 73.6% | current |
-| CERT | $1.82B | $27.59M | pass | 53.1% | current |
-| GEHC | $37.49B | $275.18M | pass | 29.5% | current |
-| GH | $20.29B | $327.92M | pass | 51.8% | current |
-| IQV | $44.23B | $390.49M | pass | 27.0% | current |
-| ISRG | $156.63B | $985.30M | pass | 35.6% | current |
-| NTRA | $45.64B | $697.09M | pass | 59.6% | current |
-| NVDA | $3890.46B | $35858.56M | pass | 82.8% | current |
-| RDNT | $6.02B | $51.02M | pass | 42.8% | current |
-| RXRX | $2.00B | $96.62M | pass | 104.6% | current |
-| SDGR | $2.19B | $62.94M | pass | 106.2% | current |
-| SOPH | $0.66B | $4.91M | pass | 70.4% | current |
-| TEM | $12.69B | $477.89M | pass | 88.3% | current |
+| ABCL | $3.64B | $48.30M | pass | 74.9% | current |
+| CERT | $1.82B | $27.84M | pass | 52.8% | current |
+| GEHC | $37.49B | $277.70M | pass | 29.3% | current |
+| GH | $20.29B | $327.02M | pass | 51.4% | current |
+| IQV | $44.23B | $389.47M | pass | 26.8% | current |
+| ISRG | $156.63B | $981.02M | pass | 35.3% | current |
+| NTRA | $45.64B | $695.97M | pass | 59.2% | current |
+| NVDA | $3890.46B | $36059.13M | pass | 81.7% | current |
+| RDNT | $6.02B | $50.13M | pass | 42.8% | current |
+| RXRX | $2.00B | $96.46M | pass | 103.8% | current |
+| SDGR | $2.19B | $62.81M | pass | 105.4% | current |
+| SOPH | $0.66B | $4.90M | pass | 70.2% | current |
+| TEM | $12.69B | $476.51M | pass | 87.5% | current |

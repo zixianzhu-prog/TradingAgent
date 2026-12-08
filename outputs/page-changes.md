@@ -29,8 +29,22 @@
 
 ## HTFL · leadership
 
-[https://www.heartflow.com/about/](https://www.heartflow.com/about/) · unchanged · 建议复核：management_governance
+[https://www.heartflow.com/about/](https://www.heartflow.com/about/) · changed · 建议复核：management_governance
 
+| 页面变化 | 文件核对 |
+| --- | --- |
+| 新增：Heartflow Begins Enrollment in High-Risk Asymptomatic Randomized Controlled Trials; Appoints Preventive Cardiology Leader Ron Blankstein, M.D., as Chief Scientific Officer | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：>800K | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Heartflow Has Helped Clinicians Manage Over 800,000 Patients Worldwide | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：AHA 2026: Heartflow Plaque Analysis Associated with 34% Fewer Major CVD Events and Half the Rate of Heart Attack at One Year in Prospective DECIDE Registry | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：TCT 2026: CT-guided PCI Matches IVUS Outcomes in Randomized P4 Trial; Heartflow PCI Navigator Changes PCI Plans in Approximately 70% of Patients | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：DOC-125675228 V15 | 待核实：仅核对可识别的删除项目名或人名 |
+| 删除：>750K | 待核实：仅核对可识别的删除项目名或人名 |
+| 删除：Heartflow Has Helped Clinicians Manage Over 650,000 Patients Worldwide | 待核实：最新文件缺失或正文读取失败 |
+| 删除：Heartflow Builds Evidence Base Across the Heart Disease Care Continuum, From Precision Risk Stratification to CT-Guided Intervention Planning | 待核实：最新文件缺失或正文读取失败 |
+| 删除：Heartflow Plaque Analysis Now Supported by Scientific Statements From American College of Cardiology and American Heart Association for Personalized Management of Patients with Suspected CAD | 待核实：最新文件缺失或正文读取失败 |
+| 删除：AHA 2025: Late-Breaking Data Reinforce the Prognostic Power of AI-Driven Heartflow Plaque Analysis as the Most Clinically Validated Framework for Coronary Risk Stratification | 待核实：最新文件缺失或正文读取失败 |
+| 删除：DOC-125675228 V14 | 待核实：仅核对可识别的删除项目名或人名 |
 
 ## RXRX · pipeline
 
@@ -66,7 +80,7 @@
 
 [https://www.tempus.com/about-us/our-team/](https://www.tempus.com/about-us/our-team/) · error · 建议复核：management_governance
 
-抓取失败：HTTP Error 429: Too Many Requests（连续 1 天）
+抓取失败：HTTP Error 429: Too Many Requests（连续 2 天）
 
 
 ## HNGE · leadership

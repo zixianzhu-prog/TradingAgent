@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-07。OpenAlex 论文 348 篇，PubMed 独立记录 41 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
+> 截至 2026-12-08。OpenAlex 论文 348 篇，PubMed 独立记录 41 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -36,6 +36,15 @@
 | 2026-12-03 | Precision oncology and clinical genomics | [Multimodal Data Integration Stratifies Gastric Cancer and Highlights MERTK + Macrophages as a Potential Therapeutic Target](https://doi.org/10.1002/advs.79130) | Shanghai Jiao Tong University, XinHua Hospital, Fudan University Shanghai Cancer Center | — | 39 |
 | 2026-11-23 | Protein and antibody design | [Application of omics in tree species](https://doi.org/10.3389/fpls.2026.1965896) | University of Lisbon, Dalhousie University, Iowa State University | — | 37 |
 | 2026-11-23 | Protein and antibody design | [AI and biofoundries in metabolic engineering: linking biological data, predictions, and experimental validation](https://doi.org/10.3389/fbioe.2026.2013853) | Korea Research Institute of Bioscience and Biotechnology, Korea Advanced Institute of Science and Technology, Korea University of Science and Technology | — | 37 |
+
+## 数据源警告
+
+- OpenAlex / ai_drug_discovery：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / protein_design：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / precision_oncology：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / novel_therapeutic_platforms：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / biosecurity：HTTPError: HTTP Error 429: Too Many Requests
 
 ## 下一验证步骤
 
