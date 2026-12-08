@@ -44,6 +44,24 @@ def fill(template: str, numbers: list[str]) -> str:
     return "".join(p + (numbers[i] if i < len(numbers) else "") for i, p in enumerate(parts))
 
 
+SPLITS = ((". ", "。"), ("; ", "；"), (", ", "、"))
+
+
+def piecewise(text: str, table: dict[str, str], depth: int = 0) -> str:
+    """The whole text if the table has it; otherwise split on sentences, then "; ", then ", " and translate each part,
+    keeping the result only when every part is in the table (a half-translated line is worse than English)."""
+    key, numbers = key_of(text)
+    if key in table:
+        return fill(table[key], numbers)
+    if depth >= len(SPLITS):
+        return ""
+    sep, joiner = SPLITS[depth]
+    if sep in text:
+        parts = [piecewise(part.strip().rstrip("."), table, depth + 1) for part in text.split(sep) if part.strip()]
+        return joiner.join(parts) + ("。" if joiner == "。" else "") if parts and all(parts) else ""
+    return piecewise(text, table, depth + 1)
+
+
 def translate(html: str, table: dict[str, str]) -> tuple[str, set[str]]:
     out, missing, skipping, anchor = [], set(), False, 0
     for piece in TOKEN.split(html):
@@ -63,11 +81,7 @@ def translate(html: str, table: dict[str, str]) -> tuple[str, set[str]]:
             out.append(piece)
             continue
         key, numbers = key_of(htmllib.unescape(text))
-        chinese = fill(table[key], numbers) if key in table else ""
-        if not chinese and "; " in text:
-            # Ticket reasons are joined with "; ": translate each reason on its own.
-            parts = [fill(table.get(k, ""), n) for k, n in map(key_of, htmllib.unescape(text).split("; "))]
-            chinese = "；".join(parts) if all(parts) else ""
+        chinese = piecewise(htmllib.unescape(text), table)
         if chinese:
             lead, trail = piece[:len(piece) - len(piece.lstrip())], piece[len(piece.rstrip()):]
             out.append(lead + htmllib.escape(chinese, quote=False) + trail)

@@ -24,3 +24,12 @@ def test_indexed_placeholders_reorder_numbers():
     import translate_page as tp
     assert tp.fill("价格 ${n:1} 比基准 ${n:3} 高 {n:2}%", ["19.35", "481", "3.33"]) == "价格 $19.35 比基准 $3.33 高 481%"
     assert tp.fill("{n:1} {n:1}", ["1", "2"]) == ""
+
+
+def test_piecewise_translates_sentences_and_lists_or_nothing():
+    import translate_page as tp
+    table = {"close review": "需重点复核", "successor named": "已有继任安排", "offsetting: announced {n} days ahead": "缓和信号：提前 {n} 天宣布",
+             "chokepoint evidence": "卡脖子证据", "pure play": "AI 纯度"}
+    assert tp.piecewise("close review. offsetting: announced 63 days ahead; successor named", table) == "需重点复核。缓和信号：提前 63 天宣布；已有继任安排。"
+    assert tp.piecewise("chokepoint evidence, pure play", table) == "卡脖子证据、AI 纯度"
+    assert tp.piecewise("chokepoint evidence, unknown thing", table) == ""
