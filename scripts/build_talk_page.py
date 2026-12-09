@@ -1,4 +1,4 @@
-"""The talk page for the Peter meeting: the left contents list is only the parts of the spoken script, and each part
+"""The talk page: the left contents list is only the parts of the spoken script, and each part
 shows the words to say next to the evidence to put on screen, built from today's data.
 
     python3 scripts/build_talk_page.py   -> dashboard/dist/talk.html
@@ -27,6 +27,13 @@ def esc(v) -> str:
     return html.escape(str(v), quote=True)
 
 
+def clean(text: str) -> str:
+    """No names or meeting framing on the page: it may be shown on screen as is."""
+    text = text.replace("Peter，", "").replace("Peter 可能追问", "可能被问到的问题").replace("给 Peter 看", "给对方看")
+    text = re.sub(r"\s*Peter\s*", "", text)
+    return text
+
+
 def inline(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(text))
 
@@ -35,6 +42,7 @@ def sections(md: str) -> tuple[list[str], list[dict]]:
     """Notes above the first heading, then each '## ' part with its paragraphs and bullet items."""
     head, parts, cur = [], [], None
     for line in md.splitlines():
+        line = clean(line)
         if line.startswith("## "):
             cur = {"title": line[3:].strip(), "paras": [], "bullets": []}
             parts.append(cur)
@@ -236,15 +244,16 @@ def build() -> str:
         show = evidence(name)
         body += (f'<section class="part" id="{pid}"><h2>{esc(name)}<small>{esc(timing)}</small></h2>'
                  f'<div class="cols{"" if show else " solo"}"><div class="say">{say}</div>{f"<div class=show>{show}</div>" if show else ""}</div></section>')
-    notes = "".join(f"<p>{inline(n)}</p>" for n in head)
-    return (f'<title>Peter 会议讲稿</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+    asof = next((re.sub(r"（.*?）", "", n.split("。")[0]) + "。" for n in head if n.startswith("数字截至")), "")
+    notes = f"<p>{inline(asof)}</p>" if asof else ""
+    return (f'<title>研究代理讲稿</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">\n'
             f"<style>{CSS}</style>\n"
             f'<nav class="rail" aria-label="讲稿目录"><h2>讲稿目录</h2><p>按讲的顺序；"重点"是要多停留的部分。</p><ol>{nav}</ol></nav>'
             '<button class="menu" type="button">目录</button>'
-            f'<main><header class="intro"><h1>12-09 与 Peter 会议 · 讲稿和屏幕</h1>{notes}'
-            '<p>左边讲稿目录只放要讲的部分；每一部分左栏是要说的话，右栏是给 Peter 看的数据，都来自今天的运行。</p></header>'
+            f'<main><header class="intro"><h1>AI 医疗研究代理 · 讲稿</h1>{notes}'
+            '<p>左边目录只放要讲的部分；每一部分左栏是要说的话，右栏是对应的数据，都来自今天的运行。所有单子都是纸面模拟，需要人工批准。</p></header>'
             f"{body}</main>{JS}")
 
 
