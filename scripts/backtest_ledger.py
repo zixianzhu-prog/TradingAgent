@@ -95,11 +95,18 @@ def tests() -> list[dict]:
         out.append(row_test("宣布首位患者给药", "只作阶段标记", [r["252"] for r in fp["rows"] if r.get("252") is not None],
                             [r["252"] for r in fp["baseRows"] if r.get("252") is not None], "事件", "同公司随机日期", "12 个月"))
     dep = load("state/departure-backtest/results.json", {}).get("rows", [])
-    for h, label in (("63", "3 个月"), ("126", "6 个月"), ("252", "12 个月")):
-        close = [r[h] for r in dep if r.get("verdict") == "需重点复核" and h in r]
-        calm = [r[h] for r in dep if r.get("verdict") == "像有序交接" and h in r]
-        if close and calm:
-            out.append(row_test(f"高管离任：需重点复核 vs 像有序交接（{label}）", "离任背景核查的复核优先级", close, calm, "需重点复核", "像有序交接", label))
+    hold = [r for r in dep if r.get("filed", "") >= "2024-01-01"]     # weights were set on 2021-2023 only
+    for h, label in (("63", "3 个月"), ("126", "6 个月")):
+        high = [r[h] for r in hold if r.get("verdict") == "需重点复核" and h in r]
+        low = [r[h] for r in hold if r.get("verdict") == "像有序交接" and h in r]
+        if high and low:
+            out.append(row_test(f"高管离任打分：高风险 vs 低风险（检验期 2024–25，{label}）", "离任背景核查的复核优先级", high, low,
+                                "高风险", "低风险", label))
+    high = [r["252"] for r in dep if r.get("verdict") == "需重点复核" and "252" in r]
+    low = [r["252"] for r in dep if r.get("verdict") == "像有序交接" and "252" in r]
+    if high and low:
+        out.append(row_test("高管离任打分：高风险 vs 低风险（全样本，含训练期，12 个月）", "离任背景核查的复核优先级", high, low,
+                            "高风险", "低风险", "12 个月"))
     crl = load("state/crl-drift-study.json", {}).get("eventRows", [])
     if crl:
         heavy = [r["12m"] for r in crl if r.get("severity") == "heavy" and r.get("12m") is not None]

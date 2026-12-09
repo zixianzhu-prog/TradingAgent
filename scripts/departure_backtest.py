@@ -77,7 +77,7 @@ def classify(hit: dict, agent: str, docs: dict, subs: dict) -> dict | None:
     ctx = {"wording": d["wording"] or {}, "nearby": near["events"], "sells": 0, "buys": 0}
     a = mc.assess(d["event"], ctx, [], 0)
     return {"ticker": hit["ticker"], "filed": hit["filed"], "company": hit["company"], "url": d["url"], "quote": d["event"]["quote"][:240],
-            "verdict": a["verdict"], "red": a["red"], "green": a["green"]}
+            "verdict": a["verdict"], "tier": a.get("tier"), "score": a.get("score"), "red": a["red"], "green": a["green"]}
 
 
 def dedupe(rows: list[dict]) -> list[dict]:
@@ -104,6 +104,16 @@ def render(rows: list[dict], events: int, generated: str) -> str:
             s = gb.summary([r[str(h)] for r in rows if r["verdict"] == v and str(h) in r])
             if s["n"]:
                 lines.append(f"| {h} 交易日 | {v} | {s['n']} | {pct(s['median'])} | {s['beatXbi']:.0%} | {pct(s['ci90'][0])} 至 {pct(s['ci90'][1])} |")
+    lines += ["", "## 分训练期和检验期（防止看着结果定规则）", "",
+              "打分权重只用 2021–2023 年的数据确定（每个信号的方向），2024–2025 年是规则没见过的检验期。", "",
+              "| 时期 | 档位 | 样本 | 63 日中位 | 63 日 90% 区间 | 126 日中位 | 126 日 90% 区间 |", "|---|---|---:|---:|---|---:|---|"]
+    for period, part in (("训练 2021–2023", [r for r in rows if r["filed"] < "2024-01-01"]), ("检验 2024–2025", [r for r in rows if r["filed"] >= "2024-01-01"])):
+        for v in VERDICTS:
+            a = gb.summary([r["63"] for r in part if r["verdict"] == v and "63" in r])
+            b = gb.summary([r["126"] for r in part if r["verdict"] == v and "126" in r])
+            if a["n"]:
+                lines.append(f"| {period} | {v} | {a['n']} | {pct(a['median'])} | {pct(a['ci90'][0])} 至 {pct(a['ci90'][1])} | "
+                             f"{pct(b.get('median'))} | {pct(b['ci90'][0]) if b['n'] else '—'} 至 {pct(b['ci90'][1]) if b['n'] else '—'} |")
     lines += ["", "## 公告当天反应", "", "| 结论 | 样本 | 中位反应 |", "|---|---:|---:|"]
     for v in VERDICTS:
         s = gb.summary([r["reaction"] for r in rows if r["verdict"] == v])
@@ -112,7 +122,8 @@ def render(rows: list[dict], events: int, generated: str) -> str:
     lines += ["", "## 局限", "",
               "- 已退市、被收购的公司常常没有股价，样本偏向幸存公司。",
               "- 清单只按公告措辞判断，可能误读；结论是复核优先级，不是对公司的判断。",
-              "- 这里少了内部人交易和创始人两项信号，比实时系统宽松。", ""]
+              "- 这里少了内部人交易和创始人两项信号，比实时系统宽松。",
+              "- 分档：像有序交接 = 低风险（总分 ≤ 0），需复核 = 中风险（1–2 分），需重点复核 = 高风险（≥ 3 分），权重见 scripts/management_changes.py。", ""]
     return "\n".join(lines)
 
 

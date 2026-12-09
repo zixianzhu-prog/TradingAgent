@@ -1004,7 +1004,8 @@ MGMT_FLAG_EN = [("需重点复核", "close review"), ("像有序交接", "looks 
                 ("被解职", "dismissed"), ("退休", "retirement"), ("辞职", "resignation"), ("立即生效", "effective immediately"),
                 ("两周内生效", "effective within two weeks"), ("临时接任", "interim replacement"), ("正在寻找继任者", "searching for a successor"),
                 ("已有继任安排", "successor named"), ("公司称没有分歧", "no disagreement stated"), ("离任者是创始人", "a founder is leaving"),
-                ("离任者是核心科学家", "a key scientist is leaving")]
+                ("离任者是核心科学家", "a key scientist is leaving"), ("特别声明没有分歧（多见于突然辞职）", "a 'no disagreement' statement (common in sudden exits)"),
+                ("低风险", "low risk"), ("中风险", "medium risk"), ("高风险", "high risk")]
 
 
 def mgmt_context_en(e: dict) -> str:
@@ -1016,12 +1017,13 @@ def mgmt_context_en(e: dict) -> str:
         for zh, eng in MGMT_FLAG_EN:
             text = text.replace(zh, eng)
         text = re.sub(r"提前 (\d+) 天宣布", r"announced \1 days ahead", text)
+        text = re.sub(r"（([+-]\d+)）", r" (\1)", text)
         text = re.sub(r"近 180 天另有 (\d+) 人离任", r"\1 other departures in 180 days", text)
         text = re.sub(r"前后 30 天内部人公开市场卖出 (\d+) 笔（未注明 10b5-1 计划或代扣税）", r"\1 insider open-market sales within 30 days, not under a 10b5-1 plan or for taxes", text)
         text = re.sub(r"前后 30 天内部人买入 (\d+) 笔", r"\1 insider purchases within 30 days", text)
         text = re.sub(r"前后 30 天有(.+)", r"filings within 30 days: \1", text)
         return text
-    parts = [en(a["verdict"])]
+    parts = [en(a["verdict"]) + (f" (score {a['score']:+d}, {en(a.get('tier', ''))})" if a.get("score") is not None else "")]
     if a["red"]:
         parts.append("risk: " + "; ".join(en(x) for x in a["red"]))
     if a["green"]:

@@ -53,10 +53,24 @@ def test_assess_orderly_vs_serious():
     bad = {"wording": {"reason": "辞职", "timing": "立即生效", "successor": "临时接任"}, "person": "Jane Roe",
            "nearby": [{"date": "2026-11-02", "what": "重组或裁员", "bad": True}], "sells": 0}
     out = mc.assess({"level": "中"}, bad, [{"name": "Jane Roe", "founder": True}], 1)
-    assert out["verdict"] == "需重点复核" and "离任者是创始人" in out["red"] and any("另有 1 人" in r for r in out["red"])
+    assert out["verdict"] == "需重点复核" and out["score"] == 5 and any(r.startswith("离任者是创始人") for r in out["red"])
+    assert any("另有 1 人" in r for r in out["red"])
     assert mc.departing_name("On May 1, 2026, Jane Roe notified the Company that she will resign.") == "Jane Roe"
 
 
 def test_form4_checkbox_wins_over_footnote_text():
     assert mc.form4_codes("<aff10b5One>1</aff10b5One><transactionCode>S</transactionCode>") == ["S10b5"]
     assert mc.form4_codes("<aff10b5One>false</aff10b5One><transactionCode>S</transactionCode> plan adopted under Rule 10b5-1 in 2024") == ["S"]
+
+
+def test_points_and_tiers():
+    calm = {"wording": {"reason": "退休", "timing": "提前 120 天宣布", "successor": "已有继任安排"}, "nearby": []}
+    assert mc.assess({"level": "高"}, calm, [], 0)["tier"] == "低风险"
+    mid = {"wording": {"reason": "辞职", "timing": "立即生效", "successor": "已有继任安排"},
+           "nearby": [{"what": "发行或注册（可能融资）", "bad": True}]}
+    out = mc.assess({"level": "高"}, mid, [], 0)
+    assert (out["score"], out["tier"], out["verdict"]) == (1, "中风险", "需复核")
+    severe = {"wording": {"reason": "辞职"}, "nearby": [{"what": "退市通知", "bad": True}]}
+    assert mc.assess({"level": "高"}, severe, [], 0)["tier"] == "高风险"
+    noted = {"wording": {"reason": "辞职", "disagreement": "公司称没有分歧"}, "nearby": []}
+    assert mc.assess({"level": "高"}, noted, [], 0)["score"] == 1          # the boilerplate is not a calming signal

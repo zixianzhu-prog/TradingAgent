@@ -99,7 +99,10 @@ def guidance_note() -> str | None:
                if worse else "No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position."))
     up = bucket_median(rows, 0.15, 9)
     if up is not None:
-        note += f" Names that rose 15%+ after raising trailed by a median {abs(up):.0%}, worse than the base (nominally significant, not after correcting for the 18+ hypotheses we tested), so this is a warning, not a rule."
+        t = next((x for x in load("state/backtest-ledger.json", {}).get("tests", []) if x["name"].startswith("上调指引后 20 日大涨")), None)
+        verdict = ("it survives the multiple-testing correction, though only at the margin" if t and t.get("survives")
+                   else "nominally significant only, not after correcting for all the hypotheses we tested")
+        note += f" Names that rose 15%+ after raising trailed by a median {abs(up):.0%}, worse than the base ({verdict}), so this is a warning, not a rule."
     cut = load("state/guidance-cut-backtest/results.json", {}).get("verdict") or {}
     if cut.get("supported") is not None:
         note += (f" Guidance cuts ({cut['n']} cases): after the next day's close they trailed XBI by a median {abs(cut['median']):.0%} over a year"

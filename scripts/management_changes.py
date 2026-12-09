@@ -295,56 +295,69 @@ def form4_codes(xml: str) -> list[str]:
     return ["S10b5" if c == "S" and planned else c for c in codes]
 
 
+# Points per signal, fixed from the 2021-2023 half of the departure backtest only (outputs/departure-backtest.md) and
+# checked on 2024-2025: integer weights by severity, not fitted magnitudes. Founder, scientist and insider-trade points
+# are priors (the backtest could not measure them).
+NEARBY_POINTS = {"退市或不符合上市标准通知": 3, "退市通知": 3, "破产": 3, "财报不可依赖": 3, "财报延迟": 2, "发行或注册（可能融资）": 1,
+                 "终止重大协议": 1, "重组或裁员": 1, "重大减值": 1}
+TIERS = ((0, "像有序交接", "低风险"), (2, "需复核", "中风险"))     # score <= 0 low, 1-2 medium, 3+ high
+
+
 def assess(event: dict, ctx: dict, roster: list[dict], prior_leaves: int) -> dict:
-    """Peter's checklist turned into flags; the verdict is a pointer for a human, not a call on the company."""
-    red, green, notes = [], [], []
+    """Peter's checklist as a points score; the verdict is a review priority for a human, not a call on the company.
+    Backtest (2021-2025, 724 CEO/CFO/president departures): the high tier did clearly worse over the next 3 and 6 months
+    in both halves; low vs medium held in 2021-2023 but not clearly in 2024-2025."""
+    red, green, notes, score = [], [], [], 0
+    def add(points, text):
+        nonlocal score
+        score += points
+        (red if points > 0 else green).append(f"{text}（{points:+d}）")
     w = ctx.get("wording", {})
     reason, timing, succ = w.get("reason"), w.get("timing"), w.get("successor")
     if reason == "被解职":
-        red.append("被解职")
+        add(1, "被解职")
     elif reason == "退休":
-        green.append("退休")
+        add(-1, "退休")
     elif reason:
         notes.append(reason)
-    if timing == "立即生效" or timing == "两周内生效":
-        red.append(timing)
+    if timing in ("立即生效", "两周内生效"):
+        add(1, timing)
     elif timing:
-        green.append(timing)
+        add(-1, timing)
     if succ in ("临时接任", "正在寻找继任者"):
-        red.append(succ)
+        add(1, succ)
     elif succ:
-        green.append(succ)
+        add(-1, succ)
     if w.get("disagreement"):
-        green.append(w["disagreement"])
-    bad = [e for e in ctx.get("nearby", []) if e["bad"]]
+        # Backtest: the "no disagreement" sentence goes with sudden resignations (6-month median -33% vs -13%), not calm ones.
+        add(1, "特别声明没有分歧（多见于突然辞职）")
+    for what in sorted({e["what"] for e in ctx.get("nearby", []) if e["bad"]}):
+        add(NEARBY_POINTS.get(what, 1), f"前后 30 天有{what}")
     plain = [e for e in ctx.get("nearby", []) if not e["bad"]]
-    if bad:
-        red.append("前后 30 天有" + "、".join(sorted({e["what"] for e in bad})))
     if plain:
         notes.append("前后 30 天有" + "、".join(sorted({e["what"] for e in plain})))
     if prior_leaves:
-        red.append(f"近 180 天另有 {prior_leaves} 人离任")
+        add(1, f"近 180 天另有 {prior_leaves} 人离任")
     name = ctx.get("person")
     if name:
         last = name.split()[-1].lower()
         hit = next((p for p in roster if last in p.get("name", "").lower()), None)
         if hit and hit.get("founder"):
-            red.append("离任者是创始人")
+            add(1, "离任者是创始人")
         elif hit and hit.get("scientist"):
-            red.append("离任者是核心科学家")
+            add(1, "离任者是核心科学家")
     founders = [p["name"] for p in roster if p.get("founder") and (not name or name.split()[-1].lower() not in p["name"].lower())]
     if founders:
         notes.append("仍在名单的创始人：" + "、".join(founders[:3]))
     sells, buys = ctx.get("sells", 0), ctx.get("buys", 0)
     if sells:
-        red.append(f"前后 30 天内部人公开市场卖出 {sells} 笔（未注明 10b5-1 计划或代扣税）")
+        add(1, f"前后 30 天内部人公开市场卖出 {sells} 笔（未注明 10b5-1 计划或代扣税）")
     if ctx.get("plannedSells"):
         notes.append(f"前后 30 天按 10b5-1 预设计划或为缴税卖出 {ctx['plannedSells']} 笔")
     if buys:
-        green.append(f"前后 30 天内部人买入 {buys} 笔")
-    serious = len(red) >= 2 or (event["level"] == "高" and red)
-    verdict = "需重点复核" if serious else "像有序交接" if len(green) >= 2 and not red else "需复核"
-    return {"red": red, "green": green, "notes": notes, "verdict": verdict}
+        add(-1, f"前后 30 天内部人买入 {buys} 笔")
+    verdict, tier = next(((v, t) for cut, v, t in TIERS if score <= cut), ("需重点复核", "高风险"))
+    return {"red": red, "green": green, "notes": notes, "verdict": verdict, "tier": tier, "score": score}
 
 
 def context_text(e: dict) -> str:
