@@ -33,3 +33,13 @@ def test_piecewise_translates_sentences_and_lists_or_nothing():
     assert tp.piecewise("close review. offsetting: announced 63 days ahead; successor named", table) == "需重点复核。缓和信号：提前 63 天宣布；已有继任安排。"
     assert tp.piecewise("chokepoint evidence, pure play", table) == "卡脖子证据、AI 纯度"
     assert tp.piecewise("chokepoint evidence, unknown thing", table) == ""
+
+
+def test_toc_lists_section_headings_before_main():
+    import translate_page as tp
+    page = '<title>X</title><style>a{}</style><main class="page"><h2 id="a-h">第一节</h2><p>x</p><h2 id="b-h">第二 <em>节</em></h2></main>'
+    out = tp.add_toc(page)
+    assert out.startswith('<title>X</title>')
+    assert out.index('<nav class="toc"') < out.index('<main class="page">')
+    assert '<a href="#a-h">第一节</a>' in out and '<a href="#b-h">第二 节</a>' in out
+    assert out.rstrip().endswith('</script>')
