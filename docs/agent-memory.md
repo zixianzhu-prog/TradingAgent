@@ -107,3 +107,4 @@
 - 2026-12-09 用户：高管离任单独成一个模块。简报新增"高管离任：按清单打分"一节（规则、三档回测、检验期、现在的离任打分），首页在"管理层变化"后新增同名一节（中英文），口语稿新增"四之二"一段，书面汇报和演示手册同步。
 - 2026-12-09 用户确认、Claude 核对 SEC 原文：Pathos AI 的董事 Eric Lefkofsky 就是 Tempus 创始人；联合创始人兼 CEO Ryan Fukushima 自 2015 年 9 月起任 Tempus 首席运营官，Tempus 2025 年 S-1 写明其工资因 Pathos 工作按 75% 折算（Pathos 2023-12 SC TO-T、Tempus 2025-02 S-1）。新增 trend-agent/identity-confirmations.json 记录人工确认的身份匹配（附 SEC 原文），new_company_funding 和简报对已确认的匹配不再显示"需人工确认"。
 - 2026-12-09 用户：新开讲稿网页（scripts/build_talk_page.py → dashboard/dist/talk.html）：左边目录只放口语稿各段，每段左栏讲稿、右栏当天数据（复用简报的生成函数），每日运行重建。
+- 2026-12-09 用户：讲稿和网页分开。讲稿网页（dashboard/dist/talk.html，同一链接）改为从中文完整页精选的小节，按讲解顺序分 9 组（新公司、药企与临床、资金、人、离任、FDA、价格和下单、生物安全、对标与跟踪），左侧目录只列这些；不放讲稿文字，页面上不出现指向 Peter 本人的说法（名单里其他叫 Peter 的人保留）。
