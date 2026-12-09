@@ -1,6 +1,6 @@
 # 公开观点人工核验队列
 
-> 生成：2026-12-08T22:48:40+00:00。扫描 21 条；可映射候选 0 条；新增 0 条；待核验 0 条。
+> 生成：2026-12-09T14:56:23+00:00。扫描 18 条；可映射候选 0 条；新增 0 条；待核验 0 条。
 
 > 这里只负责发现，不判断观点方向，也不自动形成买卖信号。必须打开原始来源，确认确切原文、发布时间、股票、方向和证伪条件后，才能写入 opinion-calls.json 并开始前瞻计分。
 
@@ -12,13 +12,12 @@
 
 | 评论者 | RSS 返回 |
 |---|---:|
-| brad-loncar | 2 |
-| adam-feuerstein | 14 |
+| brad-loncar | 1 |
+| adam-feuerstein | 12 |
 | peter-kolchinsky | 5 |
 
 以下内容被发现，但未提到当前深审公司，因此不能冒充可计分的个股观点：
 
-- 2026-11-18 · Brad Loncar · [Roivant CEO Matt Gline: AI Won't Cure All Disease, and Biotech Is a "Wood Chipper for Souls"](https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xWW5ZQTBqQUV0VkwzSUdDRzVjMkVYQm44b0k0VFY2T1BVaGo4N3NmSG5ReEdLOEhmTEFzY1paTWNkS3JTcjNuTnUzWUIySmJHTjlzaWVBUkxFZUE?oc=5)
 - 2026-11-10 · Brad Loncar · [Cullinan's Nadim Ahmed: T-Cell Engagers Will Reach Autoimmune Patients Before Cell Therapy](https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CclV0VUFvTmluX3pvdlQ0aUFHZzgybXlFN2Uxb1M0d1A2Y29idjlqdUVjYnRrZEdUOExSbVh2R2pQTnZWWUx3d1BVZEVlWDBYXzFTY29HcGkyRlE?oc=5)
 - 2026-11-17 · Adam Feuerstein · [Sellas’ experimental blood cancer immunotherapy reduced risk of death in clinical trial](https://news.google.com/rss/articles/CBMimgFBVV95cUxPeS0wYzFpWVF6bzNsZzRnWGlNYnFfWnQ0LWdXVi1lZGFUQlBhN2ZrNi0yMzZVQWY1Z2lzRnU3SHFveFh4ZVctVE83MkIwVFJJUFQtSGpRMTZvaWF0SnV1eDVadExIVHpmM1NiTDdkR1FodU9yQ3RWbmZyVlIteWpHX2daRTdFSGFnMHhJVE04d1ZnTjJqbDhGV0ln?oc=5)
 - 2026-10-29 · Adam Feuerstein · [Vertex kidney disease drug scrutinized for infection risk](https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdGtOVm5MaC1raWdHdWxtVlFGQm9nLVJ1b2pyN1ZwaFJzTmIwbDU3RENTSTFrSUM2Qk8yNU1CcW5VMDFpSGw4LTF1Sk9kNnBIR1ZlTXZIYUgxSV8tdHdreHlHdDkxSkJVX1hpWHZFZGgxT2kwQzhUQ1BqcmN3cF9tdkU5eW1kUXA2dlJMYVJKTTc5NUZqYXB4WnhudFBnU0lfU0dBaW5WV3JYSUE?oc=5)
@@ -26,6 +25,7 @@
 - 2026-12-03 · Adam Feuerstein · [The fragility of ImmunityBio’s brain tumor survival data](https://news.google.com/rss/articles/CBMikwFBVV95cUxQaWZDMTdDZUUzYlp0RW4yT0R6b3RjbEQ4SC1QZTRvTnFZM1k3ZVNibjYtaWluTk41MnE0SE1QLUFxQmJvZW93SjVmbWFhZzZxdVhPNkNqUlE2Y0lodU9fOFBwQ3dFZ1AwLWpORU9xME9JUW1Qc25KYlB0aWtNaWI2RVh6VWRidnJqRW5ZNjZlNlFDWkU?oc=5)
 - 2026-11-20 · Adam Feuerstein · [FDA rejects Capricor Therapeutics' Duchenne therapy, a decision that was a long time coming](https://news.google.com/rss/articles/CBMif0FVX3lxTE9Nakdta19TM0VQMjFkMU5pcHJVajVsY2hsRDdlb3RkbEFSYm1TaERxR0RMSHdjbXhvNF9SUDhwZUxGM2VPdGxKSnZ3VjhKa29Hc3dEenZPSF8tU0RBZzBnaW1KWU5SR1R0Z3BJZ0luaEFGV3dMUi1KanpUcVkxbEE?oc=5)
 - 2026-11-18 · Adam Feuerstein · [FDA discloses reasons for rejecting Summit drug](https://news.google.com/rss/articles/CBMingFBVV95cUxPaGE3Zm45bjB1UjlPSDcwNVAyME1JQlJpbVJDaXhUenZ4ckZFeGttOFhicWdJUFc4WGRDR3pvN3JPMTlHQVp6Y0Jzd2VCT3FlZHNYUU1OXzlVbW5BZzJ2TURWamVaWnhsYnoxQTFVUUhtbnFISUNaeGUxQ0tvVmFUVWVpa1c2T2p2V2VKbzBOZlJITlVnLVZBWXc1dzRMdw?oc=5)
+- 2026-11-19 · Adam Feuerstein · [In cancer drug development, the spotlight shifts onto Erasca’s KRAS-targeted treatment](https://news.google.com/rss/articles/CBMimgFBVV95cUxOR3pZYjRzY09MREJnc2tNNzRId2IxM2xQUHU5NjVGdXFoOVlkazFFcWRQNEVoaDN5cVk3Q2prbzVsQzZMMmJtNkRPNGRZVzF2SFZpYkFZLUJKcGN2eG5fU3ZiV2Zta2R3UXd1SWp6OWZIaWpFdjJVSlJOTHJZenVRUHF5QVYtcWgxRHRWOFFoTEd6QU1DQnI1SWVR?oc=5)
 
 ## 人工核验后需要记录
 

@@ -2,37 +2,36 @@
 
 > 记录系统在每次运行时知道什么、排名如何变化、哪些事件让 Serenity 门槛失效。它是审计轨迹，不是预测能力证明。
 
-覆盖 16 家公司；保留 33 个不同状态快照；本次 16 家发生变化，共 17 个字段变化。
+覆盖 16 家公司；保留 34 个不同状态快照；本次 16 家发生变化，共 16 个字段变化。
 
 ## 本次变化
 
 ### TEM
-- `forecastReturn`：`-0.012096` → `-0.034067`
+- `forecastReturn`：`-0.034067` → `0.011552`
 ### SDGR
-- `forecastReturn`：`0.004965` → `0.023201`
+- `forecastReturn`：`0.023201` → `-0.019126`
 ### RXRX
-- `forecastReturn`：`-0.037307` → `-0.034815`
+- `forecastReturn`：`-0.034815` → `-0.033945`
 ### ABCL
-- `forecastReturn`：`0.012346` → `-0.009654`
+- `forecastReturn`：`-0.009654` → `0.019944`
 ### CERT
-- `forecastReturn`：`-2.2e-05` → `0.026048`
+- `forecastReturn`：`0.026048` → `0.041518`
 ### NTRA
-- `forecastReturn`：`-0.037854` → `-0.026145`
+- `forecastReturn`：`-0.026145` → `-0.00968`
 ### SOPH
-- `forecastReturn`：`-0.003557` → `0.005389`
+- `forecastReturn`：`0.005389` → `0.009717`
 ### GH
-- `forecastReturn`：`0.005959` → `-0.004025`
+- `forecastReturn`：`-0.004025` → `0.007098`
 ### GEHC
-- `forecastReturn`：`-0.005251` → `0.017782`
+- `forecastReturn`：`0.017782` → `0.002053`
 ### RDNT
-- `forecastReturn`：`0.001673` → `-0.009088`
+- `forecastReturn`：`-0.009088` → `-0.002247`
 ### ISRG
-- `forecastReturn`：`0.016045` → `0.007467`
+- `forecastReturn`：`0.007467` → `0.010127`
 ### IQV
-- `forecastReturn`：`0.004579` → `0.005817`
+- `forecastReturn`：`0.005817` → `0.004171`
 ### NVDA
-- `completenessScore`：`5` → `0`
-- `forecastReturn`：`0.059496` → `0.096292`
+- `forecastReturn`：`0.096292` → `0.051937`
 - 关联事件：NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee；影响门槛：counter_thesis, earnings_validation, management_governance, reputation_risk
 - 关联事件：NVIDIA Announces Expanded National Security and Export Controls Compliance Programs；影响门槛：integration_execution, valuation
 - 关联事件：NVIDIA Announces Financial Results for Third Quarter Fiscal 2027；影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation
@@ -51,90 +50,90 @@
 - 关联事件：NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing；影响门槛：customer_dependency, integration_execution, partner_economics, valuation
 - 关联事件：Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times；影响门槛：counter_thesis, management_governance, reputation_risk
 ### HTFL
-- `forecastReturn`：`-0.007851` → `-0.017275`
+- `forecastReturn`：`-0.017275` → `-0.003265`
 ### CBLL
-- `forecastReturn`：`0.002143` → `-0.014949`
+- `forecastReturn`：`-0.014949` → `0.001662`
 ### CAI
-- `forecastReturn`：`0.01431` → `-0.03433`
+- `forecastReturn`：`-0.03433` → `-0.021304`
 
 ## 当前记忆
 
 | 股票 | 排名 | Serenity | 完整度 | 估值 | 融资风险 | 5日环境 |
 |---|---:|---|---:|---|---|---:|
-| TEM | 1 | research-ready | 85 | growth valuation; requires continued validation | low | -3.41% |
-| SDGR | 2 | research-ready | 90 | premium; execution-sensitive | medium | +2.32% |
-| CERT | 3 | watch | 80 | growth valuation; requires continued validation | low | +2.60% |
-| NTRA | 4 | watch | 72 | premium; execution-sensitive | low | -2.61% |
-| RXRX | 5 | watch | 90 | pipeline optionality; revenue multiple not decision-useful | medium | -3.48% |
-| SOPH | 6 | research-ready | 90 | growth valuation; requires continued validation | high | +0.54% |
-| GH | 7 | watch | 38 | premium; execution-sensitive | low | -0.40% |
-| ABCL | 8 | watch | 53 | pipeline optionality; revenue multiple not decision-useful | medium | -0.97% |
-| GEHC | None | watch | 69 | not obviously premium on sales; inspect quality and dilution | low | +1.78% |
-| RDNT | None | research-ready | 85 | not obviously premium on sales; inspect quality and dilution | low | -0.91% |
-| ISRG | None | watch | 69 | premium; execution-sensitive | low | +0.75% |
-| IQV | None | reject | 56 | not obviously premium on sales; inspect quality and dilution | low | +0.58% |
-| NVDA | None | revalidate | 0 | premium; execution-sensitive | low | +9.63% |
-| HTFL | None | research-ready | 90 | premium; execution-sensitive | low | -1.73% |
-| CBLL | None | research-ready | 90 | premium; execution-sensitive | high | -1.49% |
-| CAI | None | research-ready | 95 | growth valuation; requires continued validation | low | -3.43% |
+| TEM | 1 | research-ready | 85 | growth valuation; requires continued validation | low | +1.16% |
+| SDGR | 2 | research-ready | 90 | premium; execution-sensitive | medium | -1.91% |
+| CERT | 3 | watch | 80 | growth valuation; requires continued validation | low | +4.15% |
+| NTRA | 4 | watch | 72 | premium; execution-sensitive | low | -0.97% |
+| RXRX | 5 | watch | 90 | pipeline optionality; revenue multiple not decision-useful | medium | -3.39% |
+| SOPH | 6 | research-ready | 90 | growth valuation; requires continued validation | high | +0.97% |
+| GH | 7 | watch | 38 | premium; execution-sensitive | low | +0.71% |
+| ABCL | 8 | watch | 53 | pipeline optionality; revenue multiple not decision-useful | medium | +1.99% |
+| GEHC | None | watch | 69 | not obviously premium on sales; inspect quality and dilution | low | +0.21% |
+| RDNT | None | research-ready | 85 | not obviously premium on sales; inspect quality and dilution | low | -0.22% |
+| ISRG | None | watch | 69 | premium; execution-sensitive | low | +1.01% |
+| IQV | None | reject | 56 | not obviously premium on sales; inspect quality and dilution | low | +0.42% |
+| NVDA | None | revalidate | 0 | premium; execution-sensitive | low | +5.19% |
+| HTFL | None | research-ready | 90 | premium; execution-sensitive | low | -0.33% |
+| CBLL | None | research-ready | 90 | premium; execution-sensitive | high | +0.17% |
+| CAI | None | research-ready | 95 | growth valuation; requires continued validation | low | -2.13% |
 
 ## 决策引用记忆
 
-- **TEM：** `mem_de163cf67560`, `mem_f3047466ac1f`, `mem_4645d21f8a09`, `mem_c0ed500c6dda`, `mem_57759c1502f1`, `mem_789be8dca6e3`
-- **SDGR：** `mem_fb0d82cf5ae9`, `mem_d7409eb7f180`, `mem_1881bdf5663f`, `mem_20fc5b48bc74`, `mem_2935e77a4a36`, `mem_e0ce8e0a71ff`
-- **CERT：** `mem_52c78a3331e6`, `mem_8e7729b470a7`, `mem_9c26e964c49e`, `mem_832f3c19cdb7`, `mem_12642c97257c`
-- **NTRA：** `mem_e418ba1c6db8`, `mem_c72c64a041bb`, `mem_4aa4df572dae`, `mem_00b12ac11075`, `mem_2a5199a9b7dd`
-- **RXRX：** `mem_4210c0474e91`, `mem_796975290c26`, `mem_4109ca0ee4fa`, `mem_150b5a635f32`, `mem_9338b39325ad`, `mem_ec53d74ae5da`
-- **SOPH：** `mem_0c93ef03256e`, `mem_67adcf1bce2e`, `mem_9fdd929ccde9`, `mem_ef031810d1b2`, `mem_e9397da97c7f`
-- **GH：** `mem_6602d88df826`, `mem_f776df745f4f`, `mem_7ca3c4c11e45`, `mem_492b730756bf`, `mem_89237944e0ff`
-- **ABCL：** `mem_ba0e8c9a24a6`, `mem_d96018c9348a`, `mem_089b6540b2d3`, `mem_46500d5a6035`, `mem_f1965b888e53`, `mem_650125221d78`
-- **GEHC：** `mem_d7f3333a79a4`, `mem_62de0a6fe442`, `mem_ed4c4183c556`, `mem_87cb5410eb49`, `mem_bd9285d5a2c9`
-- **RDNT：** `mem_1967f2b37f1f`, `mem_87a3ecb0a0fb`, `mem_962e42552623`, `mem_2e776095fc84`, `mem_9ce47bc5e41c`
-- **ISRG：** `mem_045f7ab206eb`, `mem_c2d0b38e7bdf`, `mem_4437c75c3fc7`, `mem_6951d28c7fd6`, `mem_4dfa978a1202`
-- **IQV：** `mem_e04e724dd736`, `mem_4d092213a4ee`, `mem_6b5d9f20c75b`, `mem_79a565cd2000`, `mem_db2f4c9ca776`
-- **NVDA：** `mem_083844db6cd3`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_5e7c151c28dd`, `mem_673b5bbef4c9`, `mem_bd8bed337798`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_202f8ddebb54`, `mem_d6431821612b`, `mem_6888a63988ed`, `mem_5159bd284e74`, `mem_90d4523b3386`, `mem_50e52b87d8c6`, `mem_357257f17019`, `mem_f3a3ce4c2913`, `mem_9be1024d2ae0`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_1a5058c7120a`, `mem_a7925e0f28da`, `mem_8662e616839e`
-- **HTFL：** `mem_dc0ce62ea8e0`, `mem_96341927af15`, `mem_b4ccc7ce7f8c`, `mem_6edfde2d39ac`, `mem_caa07129c2d4`
-- **CBLL：** `mem_3ca81479335f`, `mem_19b2ea2b2f50`, `mem_cc0560e6d954`, `mem_5b82ed3dc221`, `mem_62dda6f6d4ab`
-- **CAI：** `mem_9f9272b8de81`, `mem_9b3d785255fe`, `mem_06c169b9b11f`, `mem_6fdea7602d57`, `mem_0d15299547a1`
+- **TEM：** `mem_391f83533669`, `mem_f3047466ac1f`, `mem_4645d21f8a09`, `mem_3734cd969d67`, `mem_e9bf9713e4a4`, `mem_d1e648d48428`
+- **SDGR：** `mem_083568a28a7c`, `mem_d7409eb7f180`, `mem_1881bdf5663f`, `mem_957cb3e9e619`, `mem_b2efffb4c165`, `mem_67de7861a5f6`
+- **CERT：** `mem_667aff82871f`, `mem_8e7729b470a7`, `mem_9c26e964c49e`, `mem_8017e2797326`, `mem_1e8758a9a6fe`
+- **NTRA：** `mem_900d964597ab`, `mem_c72c64a041bb`, `mem_4aa4df572dae`, `mem_bd7a5760d891`, `mem_6a1c296c864c`
+- **RXRX：** `mem_d021df24c68d`, `mem_796975290c26`, `mem_4109ca0ee4fa`, `mem_b3b9b9d4e0be`, `mem_faa9471e1805`, `mem_7a205f03573c`
+- **SOPH：** `mem_4cbf467fa8b9`, `mem_67adcf1bce2e`, `mem_9fdd929ccde9`, `mem_66db5081f857`, `mem_7c4e3bdc06eb`
+- **GH：** `mem_9d837e11296e`, `mem_f776df745f4f`, `mem_7ca3c4c11e45`, `mem_42aa9800f24c`, `mem_fbbcbb3b4394`
+- **ABCL：** `mem_db9e6f1bf36e`, `mem_d96018c9348a`, `mem_089b6540b2d3`, `mem_74c78333301a`, `mem_3c544acfb020`, `mem_deb373e30297`
+- **GEHC：** `mem_9f09c2597887`, `mem_62de0a6fe442`, `mem_ed4c4183c556`, `mem_b1a33316bc79`, `mem_dd81d690896e`
+- **RDNT：** `mem_2bfa4448ff44`, `mem_87a3ecb0a0fb`, `mem_962e42552623`, `mem_75ade91befcd`, `mem_30b249e468c9`
+- **ISRG：** `mem_a8498f958e84`, `mem_c2d0b38e7bdf`, `mem_4437c75c3fc7`, `mem_7ce321e74c16`, `mem_5f79bd39c602`
+- **IQV：** `mem_788a7572c50e`, `mem_4d092213a4ee`, `mem_6b5d9f20c75b`, `mem_add7e5050dc4`, `mem_db2f4c9ca776`
+- **NVDA：** `mem_e1af9aa5db94`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_5e7c151c28dd`, `mem_673b5bbef4c9`, `mem_bd8bed337798`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_202f8ddebb54`, `mem_d6431821612b`, `mem_6888a63988ed`, `mem_5159bd284e74`, `mem_90d4523b3386`, `mem_50e52b87d8c6`, `mem_357257f17019`, `mem_f3a3ce4c2913`, `mem_9be1024d2ae0`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_970dd07deb90`, `mem_9012b1468364`, `mem_2aa3e83b4516`
+- **HTFL：** `mem_2acbe5bf6aa2`, `mem_96341927af15`, `mem_b4ccc7ce7f8c`, `mem_ca8449627ebe`, `mem_191e6f1a8d4c`
+- **CBLL：** `mem_9d41df0d791b`, `mem_19b2ea2b2f50`, `mem_cc0560e6d954`, `mem_fc9f123d7869`, `mem_ee93a63e2109`
+- **CAI：** `mem_44f98b483f7b`, `mem_9b3d785255fe`, `mem_06c169b9b11f`, `mem_f3dbfdf200a5`, `mem_212c07318f6a`
 
 ## 已实现表现反思
 
 | 股票 | 周期 | 实际收益 | 超额 SPY | 超额 XLV | 超额 XBI | 方向正确 |
 |---|---:|---:|---:|---:|---:|---|
-| TEM | 1 | +0.76% | +0.62% | +0.75% | +2.75% | 否 |
-| TEM | 5 | -4.45% | -2.17% | -6.99% | -3.22% | 是 |
-| TEM | 20 | -26.97% | -22.91% | -25.40% | -27.92% | 是 |
-| SDGR | 1 | -1.87% | -2.01% | -1.89% | +0.12% | 否 |
-| SDGR | 5 | -12.03% | -9.74% | -14.56% | -10.80% | 是 |
-| SDGR | 20 | -26.05% | -21.99% | -24.48% | -27.00% | 是 |
-| CERT | 1 | +1.58% | +1.44% | +1.56% | +3.57% | 是 |
-| CERT | 5 | +1.44% | +3.73% | -1.09% | +2.67% | 是 |
-| NTRA | 1 | +3.49% | +3.35% | +3.48% | +5.48% | 否 |
-| NTRA | 5 | -3.39% | -1.10% | -5.92% | -2.16% | 是 |
-| RXRX | 1 | -0.48% | -0.62% | -0.50% | +1.51% | 是 |
-| RXRX | 5 | -8.57% | -6.29% | -11.11% | -7.34% | 是 |
-| RXRX | 20 | -18.68% | -14.62% | -17.11% | -19.63% | 否 |
-| SOPH | 1 | +1.52% | +1.39% | +1.51% | +3.51% | 是 |
-| SOPH | 5 | +0.45% | +2.74% | -2.08% | +1.68% | 是 |
-| GH | 1 | +1.08% | +0.94% | +1.06% | +3.07% | 是 |
-| GH | 5 | +1.17% | +3.46% | -1.36% | +2.40% | 否 |
-| ABCL | 1 | -4.69% | -4.83% | -4.71% | -2.70% | 否 |
-| ABCL | 5 | -3.61% | -1.32% | -6.15% | -2.38% | 是 |
-| ABCL | 20 | -7.01% | -2.95% | -5.44% | -7.96% | 否 |
-| GEHC | 1 | -0.44% | -0.58% | -0.46% | +1.55% | 是 |
-| GEHC | 5 | -0.53% | +1.75% | -3.07% | +0.70% | 是 |
-| RDNT | 1 | -2.60% | -2.73% | -2.61% | -0.61% | 是 |
-| RDNT | 5 | +1.14% | +3.43% | -1.39% | +2.37% | 是 |
-| ISRG | 1 | -0.39% | -0.53% | -0.41% | +1.60% | 否 |
-| ISRG | 5 | -0.19% | +2.10% | -2.72% | +1.04% | 否 |
-| IQV | 1 | +0.12% | +0.80% | +0.23% | +1.68% | 否 |
+| TEM | 1 | +3.38% | +3.05% | +3.42% | +1.51% | 否 |
+| TEM | 5 | +1.57% | +3.22% | +0.94% | +3.87% | 是 |
+| TEM | 20 | -20.81% | -17.72% | -18.76% | -24.33% | 否 |
+| SDGR | 1 | +0.93% | +0.61% | +0.98% | -0.94% | 是 |
+| SDGR | 5 | -10.90% | -9.25% | -11.53% | -8.60% | 是 |
+| SDGR | 20 | -23.54% | -20.45% | -21.49% | -27.06% | 否 |
+| CERT | 1 | -2.61% | -2.94% | -2.56% | -4.48% | 是 |
+| CERT | 5 | -5.13% | -3.49% | -5.77% | -2.83% | 是 |
+| NTRA | 1 | -1.11% | -1.43% | -1.06% | -2.97% | 是 |
+| NTRA | 5 | -4.69% | -3.05% | -5.33% | -2.39% | 是 |
+| RXRX | 1 | +2.40% | +2.07% | +2.44% | +0.53% | 否 |
+| RXRX | 5 | -4.80% | -3.15% | -5.43% | -2.50% | 是 |
+| RXRX | 20 | -9.79% | -6.69% | -7.74% | -13.30% | 是 |
+| SOPH | 1 | +1.15% | +0.82% | +1.19% | -0.72% | 否 |
+| SOPH | 5 | -0.07% | +1.57% | -0.71% | +2.23% | 是 |
+| GH | 1 | +2.52% | +2.20% | +2.57% | +0.66% | 是 |
+| GH | 5 | +1.64% | +3.28% | +1.00% | +3.94% | 否 |
+| ABCL | 1 | +0.53% | +0.20% | +0.57% | -1.34% | 是 |
+| ABCL | 5 | -2.26% | -0.61% | -2.89% | +0.04% | 否 |
+| ABCL | 20 | -5.51% | -2.42% | -3.47% | -9.03% | 否 |
+| GEHC | 1 | -2.52% | -2.84% | -2.47% | -4.39% | 是 |
+| GEHC | 5 | -2.73% | -1.08% | -3.36% | -0.43% | 是 |
+| RDNT | 1 | +2.21% | +1.89% | +2.26% | +0.35% | 是 |
+| RDNT | 5 | +7.73% | +9.37% | +7.09% | +10.03% | 是 |
+| ISRG | 1 | +1.19% | +0.87% | +1.24% | -0.67% | 是 |
+| ISRG | 5 | +2.01% | +3.66% | +1.38% | +4.31% | 是 |
+| IQV | 1 | -0.33% | -0.65% | -0.28% | -2.19% | 否 |
 | IQV | 5 | +3.02% | +5.31% | +0.49% | +4.25% | 否 |
-| NVDA | 1 | +3.14% | +3.00% | +3.12% | +5.12% | 是 |
-| NVDA | 5 | -16.83% | -14.55% | -19.37% | -15.60% | 否 |
-| NVDA | 20 | -26.50% | -22.44% | -24.93% | -27.44% | 否 |
-| HTFL | 1 | -0.38% | -0.52% | -0.40% | +1.61% | 是 |
-| HTFL | 5 | -6.60% | -4.31% | -9.13% | -5.37% | 否 |
-| CBLL | 1 | -1.98% | -2.12% | -2.00% | +0.00% | 是 |
-| CBLL | 5 | -3.44% | -1.15% | -5.97% | -2.21% | 是 |
-| CAI | 1 | +1.64% | +1.50% | +1.62% | +3.63% | 是 |
-| CAI | 5 | -5.98% | -3.70% | -8.52% | -4.75% | 是 |
+| NVDA | 1 | +1.05% | +0.72% | +1.09% | -0.82% | 是 |
+| NVDA | 5 | -12.63% | -10.98% | -13.27% | -10.33% | 否 |
+| NVDA | 20 | -21.03% | -17.93% | -18.98% | -24.54% | 否 |
+| HTFL | 1 | +0.74% | +0.41% | +0.79% | -1.13% | 否 |
+| HTFL | 5 | -0.30% | +1.35% | -0.94% | +2.00% | 否 |
+| CBLL | 1 | +2.03% | +1.70% | +2.08% | +0.16% | 是 |
+| CBLL | 5 | -0.36% | +1.29% | -0.99% | +1.95% | 是 |
+| CAI | 1 | +4.68% | +4.36% | +4.73% | +2.82% | 是 |
+| CAI | 5 | +2.34% | +3.99% | +1.71% | +4.64% | 是 |

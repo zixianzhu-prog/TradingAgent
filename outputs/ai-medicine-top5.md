@@ -1,6 +1,6 @@
 # AI Medicine: 5–10 Year Leaders
 
-> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-08.
+> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-09.
 
 | # | Ticker | Company | Potential | Evidence | Flag |
 | ---: | --- | --- | ---: | ---: | --- |
@@ -8,7 +8,7 @@
 | 2 | HTFL | HeartFlow | 84.7 | 79 |  |
 | 3 | CBLL | Ceribell | 81.7 | 79 |  |
 | 4 | SDGR | Schrodinger | 80.7 | 78 |  |
-| 5 | ISRG | Intuitive Surgical | 79.7 | 72 |  |
+| 5 | ISRG | Intuitive Surgical | 79.7 | 68 |  |
 | 6 | SOPH | SOPHiA GENETICS | 78.7 | 80 |  |
 | 7 | GEHC | GE HealthCare Technologies | 76.3 | 64 |  |
 | 8 | RXRX | Recursion Pharmaceuticals | 75.3 | 81 |  |

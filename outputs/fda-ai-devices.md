@@ -2,16 +2,16 @@
 
 > 官方 FDA 授权记录只证明具体设备通过相应上市前路径，不自动证明公司收入、竞争壁垒或股票会上涨。
 
-- FDA 清单设备数：**1614**
-- 最新决定日期：**06/29/2026**
-- 较上次新增/移除：**+0 / -0**
+- FDA 清单设备数：**1709**
+- 最新决定日期：**09/30/2026**
+- 较上次新增/移除：**+95 / -0**
 - [FDA 官方清单](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
 
 ## 候选公司映射
 
 | 股票 | 公司 | 匹配设备数 | 解释 | 最近设备 |
 |---|---|---:|---|---|
-| GEHC | GE HealthCare Technologies | 107 | direct-or-subsidiary-device-sponsor-evidence | 06/24/2026 Enhanced Boundary for PCCT (K253560)；04/14/2026 Critical Care Suite with Enteric Tube Positioning AI Algorithm (K253502)；03/27/2026 Automated Aortic Stenosis Software (AutoAS) (K254161) |
+| GEHC | GE HealthCare Technologies | 113 | direct-or-subsidiary-device-sponsor-evidence | 09/16/2026 EchoPAC Software Only / EchoPAC Plug-in (v211) (K261623)；09/02/2026 Vivid Explorer/Vivid Advanced/Vivid Focus (K261313)；08/13/2026 AIR Recon DL (K253808) |
 | RDNT | RadNet / DeepHealth | 9 | direct-or-subsidiary-device-sponsor-evidence | 06/15/2026 Saige-Dx (K253825)；05/21/2026 BAC (K254131)；08/11/2025 Saige-Dx (K251873) |
 | ISRG | Intuitive Surgical | 2 | direct-or-subsidiary-device-sponsor-evidence | 12/16/2025 IRISeg (K251763)；12/10/2024 IRISeg (K242461) |
 | IQV | IQVIA | 0 | no-direct-device-sponsor-match; retain as adjacent workflow/infrastructure exposure | 无直接申报方匹配 |

@@ -42,7 +42,7 @@
 | IMTX | watch | 5/100 | 42/100 | 20/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | IQV | reject | 56/100 | 79/100 | 65/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | IRD | watch | 43/100 | 64/100 | 51/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| ISRG | watch | 69/100 | 76/100 | 72/100 | supply_chain_map, customer_dependency | 无 | 是 |
+| ISRG | watch | 69/100 | 67/100 | 68/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | KALA | watch | 19/100 | 40/100 | 27/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | KARD | watch | 17/100 | 51/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | MDT | watch | 14/100 | 44/100 | 26/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

@@ -3890,7 +3890,7 @@ Viatris是RYZUMVI的独家商业化合作伙伴，产生版税收入，但Proces
 
 ## ISRG · complete
 
-审查记录：`state/serenity-reviews/ISRG-claude-41c862f3068dd66678f4.json`
+审查记录：`state/serenity-reviews/ISRG-claude-ad99cc599918e5e21bfb.json`
 
 ### supply_chain_map: partial
 
@@ -3951,20 +3951,12 @@ Q3 2026 收入增长 22% 至 30.5 亿美元；2025 年收入增长 21% 至 101 �
 
 ### management_governance: partial
 
-新Form 4文件显示Brosius（EVP制造与供应链）和Loeb（EVP法务与合规）的所有出售均在10b5-1预定计划下执行，均为EVP级别非CEO/CFO，出售后持仓显著（Loeb保留6,236股，Brosius保留227股），不构成治理警示；但反垄断和解中行为禁令救济义务是否完全解除仍无任何新披露，原有未决问题未关闭，治理门维持partial。
+按 Serenity 规则：一手材料尚未证明领导层连续。所给段落仅记录高管交易，未确认CEO及CFO目前在任，也未披露正在进行的调查或未解决的继任；缺少披露不能证明这些问题不存在。此前反垄断和解行为禁令义务是否完全解除仍未得到解答，但不能据此认定存在正在进行的调查。
 
-- 支持 [ev_acf8b8ba65302d9d](https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm) (primary-document): The Company recorded a charge of $ 450 million in operating
-- 反证 [ev_eec247964452de61](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml) (primary-document): EVP & Chief Mfg and Supply Cha
-- 反证 [ev_e14e4d94b22fbf81](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml) (primary-document): The transaction took place in accordance with a Trading Plan that complies with SEC Rule 10b5-1 and expires on February 14, 2027.
-- 反证 [ev_e262ea3a62aca926](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml) (primary-document): Common Stock 11/18/2026 S (1) 46 D $ 430.63 319 D
-- 反证 [ev_1f37f529a0a53801](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) (primary-document): The transaction took place in accordance with a Trading Plan that complies with SEC Rule 10b5-1 and expires on February 14, 2027.
-- 反证 [ev_bf4e40b95ccc9d69](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) (primary-document): Common Stock 11/20/2026 S (1) 46 D $ 407.24 227 D
-- 反证 [ev_7efdb057b474f35e](https://www.sec.gov/Archives/edgar/data/1035267/000156173326000018/xslF345X06/edgardoc.xml) (primary-document): EVP & Chief Legal and Complian
-- 反证 [ev_cd401389090cf4a3](https://www.sec.gov/Archives/edgar/data/1035267/000156173326000018/xslF345X06/edgardoc.xml) (primary-document): The transaction took place in accordance with a Trading Plan that complies with SEC Rule 10b5-1 and expires on January 29, 2027.
-- 反证 [ev_0deea2a346202b5f](https://www.sec.gov/Archives/edgar/data/1035267/000156173326000018/xslF345X06/edgardoc.xml) (primary-document): Common Stock 11/10/2026 S (1) 400 D $ 458.15 6,236 D
-- 缺口：无任何文件披露反垄断和解中行为禁令救济义务的解除或终止情况，原有未决问题无法关闭
-- 证伪条件：若出现CEO或CFO在无10b5-1计划下的大额出售，或有文件披露高管离职/继任空缺，或有新监管调查开启，则应降级至pending
-- 证伪条件：若有SEC或法院文件明确披露反垄断行为禁令救济义务已全部解除，则可升级至pass
+- 缺口：确认CEO和CFO目前在任的证据
+- 缺口：CEO、CFO及董事长职位和继任安排的证据
+- 缺口：反垄断和解中行为禁令救济义务是否完全解除的证据
+- 缺口：是否存在正在进行的政府、监管或董事会调查的证据
 
 ## KALA · complete
 
@@ -5844,7 +5836,7 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ## RXRX · complete
 
-审查记录：`state/serenity-reviews/RXRX-claude-80e64339cfeee740e252.json`
+审查记录：`state/serenity-reviews/RXRX-claude-1d5bbde6c1bbd692b009.json`
 
 ### supply_chain_map: pass
 
@@ -5952,15 +5944,13 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 
 ### management_governance: partial
 
-按 Serenity 规则：继任未定，不能评为通过。CEO（Najat Khan）与CFO（Ben Taylor）经2026年11月2日10-Q签署及2026年4月21日代理委托书确认在任；无开放性调查披露；但董事会主席Gibson不寻常连任且无具名继任人，接任人选待董事会另行任命，构成未决继任问题。
+按 Serenity 规则：继任未定，不能评为通过。所给材料显示CEO和CFO在任，未披露开放性调查。董事长继任人尚未具名，后续材料也未解答该问题。
 
 - 支持 [ev_758aec7c922db4ec](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm) (primary-document): By: /s/ Najat Khan Najat Khan Chief Executive Officer (Principal Executive Officer) By: /s/ Ben Taylor Ben Taylor Chief Financial Officer (Principal Financial and Accounting Officer)
-- 支持 [ev_c9fb81d03523d858](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): Name Age Position Najat Khan 42 Chief Executive Officer and President Ben Taylor 48 Chief Financial Officer and President of Recursion UK
-- 支持 [ev_a26c6da34310582d](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): The following table sets forth information for our executive officers as of April 21, 2026:
 - 反证 [ev_0abaa2b30bb04421](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): Dr. Gibson is not standing for re-election and his current term will expire at the Annual Meeting.
 - 反证 [ev_c5d66dbf69ee3b0a](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): Upon Dr. Gibson’s departure from the Board following the Annual Meeting, Dr. Hershberg will continue as Lead Independent Director until such time that the Board appoints a new Chair.
-- 反证 [ev_8a8336ae5223c4b3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) (primary-document): We currently expect and intend the positions of Chair of the Board of Directors and Chief Executive Officer to continue to be held by two individuals in the future.
-- 缺口：一手材料未证明 CEO、CFO 在任
+- 缺口：未提供明确说明是否存在开放性调查的段落。
+- 缺口：未提供董事会任命新任主席的后续材料。
 
 ## RYTM · complete
 

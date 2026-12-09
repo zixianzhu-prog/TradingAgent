@@ -20,18 +20,18 @@
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
-| OCGN | 1 | 1 | 3 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CRBP | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 10 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | KROS | 1 | 1 | 2 | 0 | 8 | 0 | 0 | 0 | science-linked |
+| OCGN | 1 | 1 | 3 | 1 | 6 | 0 | 0 | 0 | science-linked |
 | SRZN | 0 | 1 | 2 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | STRO | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | TEM | 1 | 2 | 0 | 1 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | CBIO | 0 | 0 | 0 | 3 | 8 | 0 | 0 | 0 | evidence-fragment |
 | DTIL | 1 | 1 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 9 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | MGTX | 0 | 0 | 2 | 1 | 7 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | ZNTL | 1 | 1 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | AVBP | 0 | 1 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
@@ -62,8 +62,8 @@
 | NVCT | 0 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | BDTX | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 0 | evidence-fragment |
-| BMEA | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | evidence-fragment |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
+| BMEA | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | evidence-fragment |
 | CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | DMAC | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
@@ -356,25 +356,25 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
 
-## OCGN · Ocugen, Inc.
+## ANTX · AN2 Therapeutics, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
 
 **尚缺证据**
-- 公司已在 SEC 披露专利/许可，但尚缺 USPTO 或大学技术转移材料独立复核
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺融资投资人身份及资金进入的原始证据
 - 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.3389/fopht.2023.1327883) · company_authored_research：19 papers since 2023-12-01 list Ocugen, Inc. (United States) as an author institution; most cited: Geographic atrophy: pathophysiology and current therapeutic strategies
-- [OpenAlex author affiliation](https://doi.org/10.3389/fopht.2023.1327883) · researcher_company_affiliation：Kalpana Rajanala, Farokh Dotiwala, Arun K. Upadhyay affiliated with Ocugen, Inc. (United States) on Geographic atrophy: pathophysiology and current therapeutic strategies
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：These licensing and development arrangements include the licensing agreement with The Schepens Eye Research Institute, Inc.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement (as amended, the "WU License Agreement") with Washington University in St. Louis ("Washington University") with respect to mucosal COVID-19 vaccines in the United States, Canada, Europe, Japan, South Korea, Australia, China, and Hong Kong (the "Mucosal Vaccine Territory")
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm) · license：the license agreement with the University of Colorado ("CU") pursuant to which we acquired rights to the transferrin-tumstatin fusion protein technology used in our OCU200 product candidate.
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1372299/000162828026069835/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $38.6M (10-K); 2025-01-01 to 2025-12-31: $19.9M (10-K); 2026-01-01 to 2026-09-30: $23.4M (10-Q)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000127417326000196/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：JANUS HENDERSON GROUP Ltd. reported beneficial ownership of 3.0% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1372299/000009375126000513/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：STATE STREET CORPORATION reported beneficial ownership of 6.3% on SCHEDULE 13G.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · license：In October 2023, we announced an exclusive license agreement with the University of Georgia Research Foundation to advance the development of AN2-502998, originally discovered by researchers at Anacor, in close collaboration with the University of Georgia.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · exclusive_license：We have sublicensed certain patents from Anacor that are owned, maintained and prosecuted by GlaxoSmithKline plc (“GSK”).
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71941/309) · uspto_assignment：USPTO recorded assignment 071941/0309 from AUBREY, MARISSA CAROLINE; NIEMAN, JAMES A. to AN2 THERAPEUTICS, INC. on 2025-08-05
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000048/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000207367926000066/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Almitas Capital LLC reported beneficial ownership of 4.1% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000014/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G.
 
 ## 如何补齐
 

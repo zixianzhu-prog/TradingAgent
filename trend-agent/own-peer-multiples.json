@@ -1,32 +1,32 @@
 {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "source": "Yahoo Finance via yfinance: market cap / trailing-12-month revenue",
   "groups": {
     "CARL": {
       "why": "spine and orthopedic implant makers",
       "peers": {
         "GMED": {
-          "marketCapM": 9977.8,
+          "marketCapM": 9999.6,
           "ttmRevenueM": 3139.6,
           "ps": 3.18
         },
         "SIBN": {
-          "marketCapM": 1120.6,
+          "marketCapM": 1124.0,
           "ttmRevenueM": 220.7,
-          "ps": 5.08
+          "ps": 5.09
         },
         "SYK": {
-          "marketCapM": 116384.9,
+          "marketCapM": 117009.2,
           "ttmRevenueM": 26300.0,
-          "ps": 4.43
+          "ps": 4.45
         },
         "ZBH": {
-          "marketCapM": 20310.7,
+          "marketCapM": 20452.7,
           "ttmRevenueM": 8570.4,
-          "ps": 2.37
+          "ps": 2.39
         },
         "ATEC": {
-          "marketCapM": 1068.7,
+          "marketCapM": 1069.5,
           "ttmRevenueM": 839.7,
           "ps": 1.27
         }

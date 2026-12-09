@@ -482,7 +482,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.2x, SIBN 5.1x, SYK 4.4x, ZBH 2.4x, ATEC 1.3x; 2026-12-08): 3.2x; bull = top quartile of the same comparables (4.4x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.2x, SIBN 5.1x, SYK 4.5x, ZBH 2.4x, ATEC 1.3x; 2026-12-09): 3.2x; bull = top quartile of the same comparables (4.5x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -493,9 +493,9 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | bear | 35% | 12.5% | 8.0% | n/a | 3.2x | $155.2M | -5.7% |
 | base | 45% | 29.3% | 5.3% | n/a | 3.2x | $311.3M | 10.1% |
-| bull | 20% | 36.4% | 2.7% | n/a | 4.4x | $406.6M | 26.5% |
+| bull | 20% | 36.4% | 2.7% | n/a | 4.5x | $406.6M | 27.1% |
 
-**默认期望财富口径：10.4%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.9%。
+**默认期望财富口径：10.6%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：8.0%。
 
 排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.64（相对当前 -8.0%）；悲观达到门槛所需价格 $22.80（相对当前 26.0%）。
 

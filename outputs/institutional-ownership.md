@@ -1,6 +1,6 @@
 # SEC 13D/13G 重要股东雷达
 
-> 状态：ok。覆盖队列 65 家；文件 377 份；13D 37；13G 340。
+> 状态：ok。覆盖队列 65 家；文件 375 份；13D 37；13G 338。
 
 > 13D/13G 证明重要股东的受益所有权，不等于公司获得新融资。13D 可能带有影响控制的意图；13G 通常是被动或合格机构申报。
 
@@ -474,5 +474,3 @@
 | 2026-01-05 | ZNTL | SCHEDULE 13G/A | Walters William T | 19.70% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1725160/000121390026001456/xslSCHEDULE_13G_X01/primary_doc.xml) |
 | 2026-01-02 | MGTX | SCHEDULE 13D/A | Perceptive Advisors LLC | 12.90% | potential-control-or-active | [SEC](https://www.sec.gov/Archives/edgar/data/1735438/000119312526000949/xslSCHEDULE_13D_X01/primary_doc.xml) |
 | 2025-12-18 | SGMT | SCHEDULE 13G/A | KPCB Pandemic and Bio Defense Fund, LLC | 0.00% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1400118/000110465925122583/xslSCHEDULE_13G_X01/primary_doc.xml) |
-| 2025-12-08 | OCGN | SCHEDULE 13G | JANUS HENDERSON GROUP PLC | 6.00% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1372299/000127417325000339/xslSCHEDULE_13G_X01/primary_doc.xml) |
-| 2025-12-08 | BMEA | SCHEDULE 13G | JANUS HENDERSON GROUP PLC | 8.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1840439/000127417325000333/xslSCHEDULE_13G_X01/primary_doc.xml) |

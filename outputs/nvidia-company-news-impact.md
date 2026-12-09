@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-08T22:46:17.407025+00:00
+生成时间：2026-12-09T14:54:02.854668+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$129.86；技术方向：hold；Kronos 五日预测：+9.84%
+- NVDA 最新本地市场快照：$132.00；技术方向：hold；Kronos 五日预测：+6.11%
 - Serenity 事件重审任务：17 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -50,8 +50,8 @@
 - [NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench](https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/) — NVIDIA News · Thu, 03 Dec 2026 16:00:33 GMT
 - [Nvidia CEO faces ridicule and rebuke from both parties over affair scandal - Reuters](https://news.google.com/rss/articles/CBMivgFBVV95cUxNemt6ZDhvUldremRUUEd2bXp5NTFGRkhvdW42Wk5BeExLV2N2bjktVUxtY0IwbTVQN3JmcFI5QWh4V3d3bHI2Z1hDSGZBOU5oaFV3djNxV2ZIdmt0ZVlFSG1kWFc1RldqaWExUHlOOGVsWmtqWkJoR3JvU3E3MVpMMEFqMUMwZktEbFNNZFF3MWRmT21kR0RkNFZ4RjBvUEVqUlRHMEhqUG10TjRSemNfcHZxOUxhWkQwNVJLY3VB?oc=5) — Reuters · Thu, 03 Dec 2026 11:02:00 GMT
 - [‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year](https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/) — NVIDIA News · Wed, 02 Dec 2026 21:58:18 GMT
-- [NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines](https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/) — NVIDIA News · Wed, 02 Dec 2026 01:19:00 GMT
 - [Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/) — NVIDIA News · Tue, 08 Dec 2026 16:12:03 GMT
-- [NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’](https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/) — NVIDIA News · Tue, 01 Dec 2026 23:13:57 GMT
+- [American Manufacturing Needs You, NVIDIA’s Suppliers Say](https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/) — NVIDIA News · Mon, 07 Dec 2026 23:05:46 GMT
+- [NVIDIA Open Models Invite Researchers to Break Ground Across Fields](https://blogs.nvidia.com/blog/neurips-open-models-research/) — NVIDIA News · Mon, 07 Dec 2026 22:09:17 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261208-174614.json`
+市场快照文件：`outputs/nvidia-market/run-20261209-095400.json`

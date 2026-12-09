@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-08；覆盖 16 家公司、39 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-09；覆盖 16 家公司、39 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -17,11 +17,11 @@
 | 监控 | TEM | 3 | 2 | 0 | 2 | — |
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
-| 监控 | RDNT | 3 | 1 | 0 | 1 | — |
+| 监控 | RXRX | 3 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
 | 监控 | GEHC | 3 | 0 | 0 | 0 | — |
 | 监控 | NTRA | 3 | 0 | 0 | 0 | — |
-| 监控 | RXRX | 3 | 0 | 0 | 0 | — |
+| 监控 | RDNT | 3 | 0 | 0 | 0 | — |
 
 ## NVDA · 紧急重审
 
@@ -122,10 +122,10 @@
 - 2026-11-09 · **Sherbet Eric open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml)
   - 4,446 shares; value $1,239,678; code S
 
-## RDNT · 监控
+## RXRX · 监控
 
-- 2026-11-30 · **Katz David Jeffrey open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/790526/000168316826009213/xslF345X06/ownership.xml)
-  - 13,600 shares; value $1,000,824; code S
+- 2026-12-07 · **Khan Najat open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000159/xslF345X06/wk-form4_1796772505.xml)
+  - 17,623 shares; value $54,684; code S
 
 ## 判断边界
 

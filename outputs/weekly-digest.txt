@@ -1,6 +1,6 @@
 Weekly research update - 2026-12-09
 
-Paper portfolio: 10 of 60 trading days, +0.30% vs XBI +0.16%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 11 of 60 trading days, +0.33% vs XBI +0.25%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -16,13 +16,13 @@ What changed this week
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $62.17, limit $68.83
-- CAI: paper starter 0.5%, price $18.22, limit $33.12; below the safety floor $23.38 (20-day -29% vs XBI +0%); last report raised full-year guidance
-- SDGR: paper starter 1.0%, price $24.39, limit $29.26; below the safety floor $25.24 (20-day -27% vs XBI +0%); last report raised full-year guidance
-- SOPH: paper starter 0.5%, price $6.89, limit $9.25; below the safety floor $7.11 (20-day -8% vs XBI +0%); last report expects the upper end of guidance
-- CERT: paper starter 1.0%, price $11.10, limit $14.49; below the safety floor $12.51 (20-day -9% vs XBI +0%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $122.65, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +59% vs XBI in 20 trading days. Warning only: do not chase.
+- TEM: paper buy 1.0%, price $63.19, limit $68.83
+- CAI: paper starter 0.5%, price $18.65, limit $33.12; below the safety floor $23.38 (20-day -24% vs XBI +3%); last report raised full-year guidance
+- SDGR: paper starter 1.0%, price $24.41, limit $29.26; below the safety floor $25.24 (20-day -25% vs XBI +3%); last report raised full-year guidance
+- SOPH: paper starter 0.5%, price $6.81, limit $9.25; below the safety floor $7.11 (20-day -13% vs XBI +3%); last report expects the upper end of guidance
+- CERT: paper starter 1.0%, price $11.06, limit $14.49; below the safety floor $12.51 (20-day -9% vs XBI +3%); last report narrowed guidance
+- HNGE: paper starter 1.0%, price $123.26, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +69% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
