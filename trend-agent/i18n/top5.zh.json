@@ -1417,5 +1417,8 @@
   "Low risk": "低风险",
   "Medium risk": "中风险",
   "High risk": "高风险",
-  "{n} departures at health-care companies, {n}-{n}, medians. Source: outputs/departure-backtest.md; the multiple-testing check is in outputs/backtest-ledger.md.": "{n:2}–{n:3} 年医疗公司 {n:1} 次离任，均为中位数。来源：outputs/departure-backtest.md；多重检验校正见 outputs/backtest-ledger.md。"
+  "{n} departures at health-care companies, {n}-{n}, medians. Source: outputs/departure-backtest.md; the multiple-testing check is in outputs/backtest-ledger.md.": "{n:2}–{n:3} 年医疗公司 {n:1} 次离任，均为中位数。来源：outputs/departure-backtest.md；多重检验校正见 outputs/backtest-ledger.md。",
+  "Tempus founder, CEO and chairman: Eric Lefkofsky (confirmed)": "Tempus 创始人、CEO 兼董事长：Eric Lefkofsky（已确认）",
+  "(same name, to confirm)": "（同名，待确认）",
+  "Tempus chief operating officer since {n}: Ryan Fukushima (confirmed)": "Tempus 首席运营官（{n} 年起）：Ryan Fukushima（已确认）"
 }

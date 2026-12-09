@@ -945,16 +945,30 @@ def early_signals_section(root: Path) -> str:
         return ""
     money = lambda v: (f"${v / 1e6:,.1f}M" if v and v >= 1e6 else f"${v / 1e3:,.0f}K" if v else "—")
     private = [c for c in radar.get("companies", []) if not c.get("listedTicker")]
+    # People we track who sit on a private company's Form D (scripts/new_company_funding.py), with any identity a person
+    # has confirmed (trend-agent/identity-confirmations.json): the strongest clue, shown before "AI in name".
+    confirmed = {(x["company"], x["person"]): x for x in load(root / "trend-agent/identity-confirmations.json", {}).get("confirmations", [])}
+    tracked = {}
+    for f in load(root / "state/new-company-funding.json", {}).get("companies", []):
+        for m in f.get("matches", []):
+            if m.get("type") == "tracked_person":
+                tracked.setdefault(f.get("company"), []).append(m)
     rows = ""
     for c in private[:10]:
-        flags = []
+        flags, names = [], []
+        for m in tracked.get(c.get("name"), []):
+            conf = confirmed.get((c.get("name"), m["person"]))
+            role = (conf or {}).get("role", {}).get("en") or f"{m.get('listedCompany')} {m.get('title') or 'key person'}"
+            flags.append(f'<span class="chip warn">{esc(role)}: {esc(m["person"])} {"(confirmed)" if conf else "(same name, to confirm)"}</span>')
+            names.append(m["person"])
         if c.get("aiName"):
             flags.append('<span class="chip ok">AI in name</span>')
         if c.get("newsMentions"):
             flags.append(f'<span class="chip warn">in frontier news ×{c["newsMentions"]}</span>')
         if c.get("young"):
             flags.append('<span class="chip plain">founded ≤5 yrs</span>')
-        execs = ", ".join(p["name"] for p in c.get("people", [])[:2]) or "—"
+        others = [p["name"] for p in c.get("people", []) if p["name"] not in names]
+        execs = ", ".join((names + others)[:max(2, len(names))]) or "—"
         rows += (f'<tr><td><a href="{esc(c["url"])}" target="_blank" rel="noopener"><strong>{esc(c["name"])}</strong></a><br><span class="muted-note">{esc(c.get("location") or "")}</span></td>'
                  f'<td>{esc(c.get("industry") or "")}</td><td class="n">{money(c.get("sold"))}</td><td class="n">{esc(c.get("firstSale") or "—")}</td>'
                  f'<td style="white-space:normal">{esc(execs)}</td><td>{" ".join(flags) or "—"}</td></tr>')

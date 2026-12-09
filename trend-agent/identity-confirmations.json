@@ -14,7 +14,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1724979/000199937123001230/pathos_sctot-122723.htm",
           "quote": "Ryan Fukushima and Eric Lefkofsky are the directors of Merger Sub."
         }
-      ]
+      ],
+      "role": {
+        "en": "Tempus founder, CEO and chairman",
+        "zh": "Tempus 创始人、CEO 兼董事长"
+      }
     },
     {
       "company": "Pathos AI, Inc.",
@@ -37,7 +41,11 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312525034442/d870966ds1.htm",
           "quote": "Fukushima’s base salary represents a 75% proration based on the amount of time he devotes to outside activities with respect to Pathos AI, Inc."
         }
-      ]
+      ],
+      "role": {
+        "en": "Tempus chief operating officer since 2015",
+        "zh": "Tempus 首席运营官（2015 年起）"
+      }
     }
   ]
 }
