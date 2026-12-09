@@ -432,6 +432,7 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/invalidation_monitor.py 
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_sheet.py || note_fail "Order sheet failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/event_calendar.py || note_fail "Event calendar failed; keeping the last result"
 python3 -I scripts/filing_alerts.py || note_fail "SEC filing alerts failed; keeping the last result"
+PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/valuation_crosscheck.py || note_fail "Valuation cross-check failed; keeping the last one"
 python3 scripts/mit_pos_sensitivity.py || note_fail "MIT success-rate sensitivity failed; keeping the last one"
 python3 scripts/rnpv_monte_carlo.py || note_fail "rNPV Monte Carlo failed; keeping the last one"
 python3 scripts/backtest_ledger.py || note_fail "Backtest ledger failed; keeping the last one"

@@ -225,6 +225,26 @@ def sbir_rows(limit: int = 6) -> tuple[str, str]:
     return summary, "".join(out)
 
 
+def xcheck_rows() -> tuple[str, str]:
+    """scripts/valuation_crosscheck.py: reverse DCF, industry multiple and street target for today's buy and starter tickets."""
+    rows = [r for r in load("state/valuation-crosscheck.json", {}).get("rows", []) if r["action"] in ("buy", "starter")]
+    if not rows:
+        return "还没有数据。", '<tr><td colspan="6">还没有数据。</td></tr>'
+    pct = lambda v: "—" if v is None else f"{v:.0%}"
+    cheap = [r["ticker"] for r in rows if r.get("impliedGrowthPeer") is not None and r.get("growthNow") is not None and r["impliedGrowthPeer"] < r["growthNow"]]
+    hold = [r["ticker"] for r in rows if r["price"] <= r["limitIndustry"]]
+    summary = (f"今天 {len(rows)} 张买入或试探仓单子里，价格隐含的增长低于公司最近实际增速的有 {len(cheap)} 张（{'、'.join(cheap) or '无'}），"
+               f"也就是市场的预期比公司现在的表现保守；但换成更保守的行业倍数后，现价仍低于限价的有 {len(hold)} 张"
+               + (f"（{'、'.join(hold)}）" if hold else "") + "，说明现有限价偏宽松。完整表见 outputs/valuation-crosscheck.md。")
+    out = []
+    for r in rows:
+        s = r.get("street") or {}
+        out.append(f"<tr><td>{esc(r['ticker'])}</td><td>${r['price']:.2f}</td><td>{pct(r.get('impliedGrowthPeer'))} / {pct(r.get('impliedGrowthIndustry'))}</td>"
+                   f"<td>{pct(r.get('growthNow'))}</td><td>${r['limit']:.2f} / ${r['limitIndustry']:.2f}</td>"
+                   f"<td>{('$%.2f（%s 人）' % (s['target'], s.get('analysts') or '?')) if s.get('target') else '—'}</td></tr>")
+    return summary, "".join(out)
+
+
 def readiness_rows() -> str:
     """How far today's tickets are from a real order: track record, second-source data check, human approval,
     invalidation checks, broker. Each row is built from today's files; nothing is typed in."""
@@ -374,6 +394,8 @@ def build() -> str:
         "MGMT": mgmt_text(),
         "FIRST_PATIENT": first_patient_text(),
         "LEDGER": ledger_summary(),
+        "XCHECK_SUMMARY": xcheck_rows()[0],
+        "XCHECK": xcheck_rows()[1],
         "SBIR_SUMMARY": sbir_rows()[0],
         "SBIR": sbir_rows()[1],
         "NEWCO": newco_rows(),
@@ -384,7 +406,7 @@ def build() -> str:
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR", "XCHECK") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:
