@@ -156,6 +156,7 @@ def build() -> str:
     # Left out of this shorter page at the user's request: the order-rule backtest block of the track record
     # (it stays on the full page and in outputs/order-rule-backtest.md).
     body = re.sub(r'<h3 class="bucket-h">4 · 下单规则在.*?(?=</section>)', "", body, flags=re.S)
+    body = re.sub(r'<p class="note"><span>今天：</span>.*?</p>', "", body, count=1, flags=re.S)   # the sizing note, at the user's request
     intro = ('<header class="intro"><h1>AI 医疗研究代理 · 精选</h1>'
              f'<p>从完整页面里精选的部分，按讲解顺序排列{("；数据截至 " + asof.group(1)) if asof else ""}。'
              '所有单子都是纸面模拟，需要人工批准，不连接券商。</p></header>')
