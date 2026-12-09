@@ -1,6 +1,6 @@
 # 12-09 下午演示手册（3:30 与 Peter）
 
-配套口语稿：outputs/peter-meeting-script-zh.md；完整书面汇报：outputs/peter-report-2026-12-09-zh.md（可会后发给 Peter）。冻结副本：dashboard/demo-2026-12-09/。所有单子都是纸面模拟，需要人工批准，不连接券商。
+配套口语稿：outputs/peter-meeting-script-zh.md；完整书面汇报：outputs/peter-report-2026-12-09-zh.md（可会后发给 Peter）；问答准备：outputs/peter-qa-2026-12-09-zh.md。冻结副本：dashboard/demo-2026-12-09/。所有单子都是纸面模拟，需要人工批准，不连接券商。
 
 ## 时间安排
 
