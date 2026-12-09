@@ -14,6 +14,7 @@
 
 ## 要打开的页面（按顺序）
 
+0. **讲稿网页**（你自己看，也可以投屏）：https://claude.ai/artifact/LNXX1SqxKd6AQVs4CaGHTq ：左边目录只放要讲的部分，每段左栏讲稿、右栏当天数据。
 1. **简报**（主讲用）：https://claude.ai/artifact/HpJ9GjTSKCSq3kPksYnZMJ
 2. **中文完整页面**（追问时打开对应小节）：https://claude.ai/artifact/RwkAGL1UdgPUk2orFFDHXG
 3. **英文完整页面**（给 Peter 看原文链接）：https://claude.ai/artifact/8rUFfAn1Q8jhWVa6T6WnTe

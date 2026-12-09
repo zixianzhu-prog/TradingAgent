@@ -477,6 +477,7 @@ trend-agent/.venv/bin/python scripts/build_top5_brief.py
 python3 scripts/translate_page.py
 # Peter's one-page demo brief, rebuilt from today's data (dashboard/dist/brief.html).
 python3 scripts/build_peter_brief.py || note_fail "Demo brief failed; keeping the last version"
+python3 scripts/build_talk_page.py || note_fail "Talk page failed; keeping the last version"
 trend-agent/.venv/bin/python scripts/thesis_memory_agent.py \
   --theses trend-agent/ai-medicine-theses.json \
   --gates state/serenity-gate-results.json \
