@@ -1058,6 +1058,36 @@ def management_changes_section(root: Path) -> str:
   </section>"""
 
 
+def departure_section(root: Path) -> str:
+    """The departure checklist as its own module: rules, backtest by tier (state/departure-backtest/results.json)."""
+    import statistics
+    rows = load(root / "state/departure-backtest/results.json", {}).get("rows", [])
+    if not rows:
+        return ""
+    med = lambda v: f"{statistics.median(v):+.0%}" if v else "—"
+    body = ""
+    for verdict, tier in (("像有序交接", "Low risk"), ("需复核", "Medium risk"), ("需重点复核", "High risk")):
+        allr = [r for r in rows if r.get("verdict") == verdict]
+        hold = [r for r in allr if r.get("filed", "") >= "2024-01-01"]
+        body += (f'<tr><td>{tier}</td><td class="n">{len(allr)}</td><td class="n">{med([r["126"] for r in allr if "126" in r])}</td>'
+                 f'<td class="n">{med([r["252"] for r in allr if "252" in r])}</td>'
+                 f'<td class="n">{med([r["63"] for r in hold if "63" in r])}</td><td class="n">{med([r["126"] for r in hold if "126" in r])}</td></tr>')
+    return f"""
+  <section class="section" id="departures" aria-labelledby="departures-h">
+    <h2 id="departures-h">Executive departures: the checklist score</h2>
+    <p>A departure is not bad news by itself. Each CEO, CFO or president departure in an 8-K Item 5.02 is scored from the filing's own words and the company's filings within 30 days.</p>
+    <ul class="plain-list">
+      <li>Plus 3: delisting notice, bankruptcy or non-reliance on past financials within 30 days.</li>
+      <li>Plus 2: a late financial filing within 30 days.</li>
+      <li>Plus 1 each: a share offering, effective immediately or within two weeks, an interim replacement, a successor search, a dismissal, a terminated material agreement, a restructuring, a stated "no disagreement".</li>
+      <li>Minus 1 each: retirement, announced well ahead, a named successor, insider purchases.</li>
+    </ul>
+    <p>Score of zero or less is low risk, one or two is medium, three or more is high. The signs were set on 2021-2023 only; 2024-2025 is a holdout the rules never saw. High-risk departures reopen the governance gate and go to the daily invalidation checks. A risk signal for holdings, not a buy signal.</p>
+    <div class="table-wrap"><table><thead><tr><th>Tier</th><th class="n">Departures</th><th class="n">6 months vs XBI</th><th class="n">12 months vs XBI</th><th class="n">Holdout: 3 months</th><th class="n">Holdout: 6 months</th></tr></thead><tbody>{body}</tbody></table></div>
+    <p class="note">{len(rows)} departures at health-care companies, 2021-2025, medians. Source: outputs/departure-backtest.md; the multiple-testing check is in outputs/backtest-ledger.md.</p>
+  </section>"""
+
+
 def management_radar_section(root: Path) -> str:
     """A compact people/governance view from SEC 8-K and Form 4 evidence."""
     data = load(root / "state/management-radar.json", {})
@@ -2502,6 +2532,7 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
 {early_signals_section(root)}
 {commercialization_chain_section(root)}
 {management_changes_section(root)}
+{departure_section(root)}
 {management_radar_section(root)}
 {candidate_filter_section(root)}
 {blind_test_section(root)}

@@ -1402,5 +1402,20 @@
   "customer dependency": "客户依赖",
   "multi node control": "多环节控制",
   "pure play": "AI 纯度",
-  "supply chain map": "供应链图谱"
+  "supply chain map": "供应链图谱",
+  "Executive departures: the checklist score": "高管离任：按清单打分",
+  "A departure is not bad news by itself. Each CEO, CFO or president departure in an {n}-K Item {n} is scored from the filing's own words and the company's filings within {n} days.": "高管离职本身不一定是坏消息。每份 {n}-K Item {n} 里的 CEO、CFO 或总裁离任，都按公告原文和公司前后 {n} 天的其他文件打分。",
+  "Plus {n}: delisting notice, bankruptcy or non-reliance on past financials within {n} days.": "加 {n} 分：前后 {n} 天有退市通知、破产或此前财报不可依赖。",
+  "Plus {n}: a late financial filing within {n} days.": "加 {n} 分：前后 {n} 天有财报延迟。",
+  "Plus {n} each: a share offering, effective immediately or within two weeks, an interim replacement, a successor search, a dismissal, a terminated material agreement, a restructuring, a stated \"no disagreement\".": "各加 {n} 分：融资发行、立即或两周内生效、临时接任、正在找继任者、被解职、终止重大协议、重组、特别声明\"没有分歧\"。",
+  "Minus {n} each: retirement, announced well ahead, a named successor, insider purchases.": "各减 {n} 分：退休、提前宣布、已有继任安排、内部人买入。",
+  "Score of zero or less is low risk, one or two is medium, three or more is high. The signs were set on {n}-{n} only; {n}-{n} is a holdout the rules never saw. High-risk departures reopen the governance gate and go to the daily invalidation checks. A risk signal for holdings, not a buy signal.": "总分 0 及以下为低风险，1–2 分为中风险，3 分及以上为高风险。分数方向只用 {n}–{n} 年的数据确定，{n}–{n} 年是规则没见过的检验期。高风险离任会重新打开治理门槛，并进入每日认错检查。这是持仓的风险信号，不是买入信号。",
+  "Tier": "档位",
+  "Departures": "离任次数",
+  "{n} months vs XBI": "{n} 个月（相对 XBI）",
+  "Holdout: {n} months": "检验期：{n} 个月",
+  "Low risk": "低风险",
+  "Medium risk": "中风险",
+  "High risk": "高风险",
+  "{n} departures at health-care companies, {n}-{n}, medians. Source: outputs/departure-backtest.md; the multiple-testing check is in outputs/backtest-ledger.md.": "{n:2}–{n:3} 年医疗公司 {n:1} 次离任，均为中位数。来源：outputs/departure-backtest.md；多重检验校正见 outputs/backtest-ledger.md。"
 }

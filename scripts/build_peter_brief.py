@@ -245,6 +245,36 @@ def xcheck_rows() -> tuple[str, str]:
     return summary, "".join(out)
 
 
+def departure_module() -> tuple[str, str, str]:
+    """The departure checklist as its own module: backtest evidence by tier (outputs/departure-backtest.md), the
+    ledger verdict, and today's scored departures (state/management-changes.json)."""
+    import statistics
+    rows = load("state/departure-backtest/results.json", {}).get("rows", [])
+    tiers = (("像有序交接", "低风险"), ("需复核", "中风险"), ("需重点复核", "高风险"))
+    med = lambda v: f"{statistics.median(v):+.0%}" if v else "—"
+    evidence = []
+    for verdict, tier in tiers:
+        allr = [r for r in rows if r.get("verdict") == verdict]
+        hold = [r for r in allr if r.get("filed", "") >= "2024-01-01"]
+        evidence.append(f"<tr><td>{tier}（{verdict}）</td><td>{len(allr)}</td><td>{med([r['126'] for r in allr if '126' in r])}</td>"
+                        f"<td>{med([r['252'] for r in allr if '252' in r])}</td>"
+                        f"<td>{med([r['63'] for r in hold if '63' in r])} / {med([r['126'] for r in hold if '126' in r])}</td></tr>")
+    tests = [t for t in load("state/backtest-ledger.json", {}).get("tests", []) if t["name"].startswith("高管离任打分")]
+    kept = [t for t in tests if t.get("survives")]
+    summary = (f"2021–2025 年医疗公司 {len(rows)} 次 CEO、CFO、总裁离任回测（有股价的）：分数越高，之后表现越差；"
+               f"放进回测总账和其他假设一起做多重检验校正，离任打分的 {len(tests)} 项检验里 {len(kept)} 项站得住，包括检验期的结果。"
+               "它是风险信号：持仓公司出现高风险档的离任，要读原文、考虑减仓；它不是买入信号。高风险档会重新打开治理门槛，并进入每日认错检查。")
+    live = []
+    for e in load("state/management-changes.json", {}).get("events", []):
+        a = e.get("assessment")
+        if e.get("kind") != "leave" or not a:
+            continue
+        live.append(f"<tr><td>{esc(e['ticker'])}</td><td>{esc(e['date'])}</td><td>{esc(a.get('tier') or '')}·{esc(a['verdict'])}（{a.get('score', 0):+d}）</td>"
+                    f"<td>{esc('；'.join(a['red']) or '无')}</td><td>{esc('；'.join(a['green']) or '无')}</td>"
+                    f"<td><a href=\"{esc(e['url'])}\" rel=\"noopener\" target=\"_blank\">{esc(e['quote'][:120])}</a></td></tr>")
+    return summary, "".join(evidence), "".join(live) or '<tr><td colspan="6">近 60 天没有关键岗位离任。</td></tr>'
+
+
 def readiness_rows() -> str:
     """How far today's tickets are from a real order: track record, second-source data check, human approval,
     invalidation checks, broker. Each row is built from today's files; nothing is typed in."""
@@ -394,6 +424,9 @@ def build() -> str:
         "MGMT": mgmt_text(),
         "FIRST_PATIENT": first_patient_text(),
         "LEDGER": ledger_summary(),
+        "DEP_SUMMARY": departure_module()[0],
+        "DEP_EVIDENCE": departure_module()[1],
+        "DEP_LIVE": departure_module()[2],
         "XCHECK_SUMMARY": xcheck_rows()[0],
         "XCHECK": xcheck_rows()[1],
         "SBIR_SUMMARY": sbir_rows()[0],
@@ -406,7 +439,7 @@ def build() -> str:
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR", "XCHECK") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR", "XCHECK", "DEP_EVIDENCE", "DEP_LIVE") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:
