@@ -153,6 +153,9 @@ def build() -> str:
         body += f'<h2 class="group-h" id="{gid}">{html.escape(label)}</h2>' + "".join(s for _, s in parts)
     for a, b in NEUTRAL:
         body = body.replace(a, b)
+    # Left out of this shorter page at the user's request: the order-rule backtest block of the track record
+    # (it stays on the full page and in outputs/order-rule-backtest.md).
+    body = re.sub(r'<h3 class="bucket-h">4 · 下单规则在.*?(?=</section>)', "", body, flags=re.S)
     intro = ('<header class="intro"><h1>AI 医疗研究代理 · 精选</h1>'
              f'<p>从完整页面里精选的部分，按讲解顺序排列{("；数据截至 " + asof.group(1)) if asof else ""}。'
              '所有单子都是纸面模拟，需要人工批准，不连接券商。</p></header>')
