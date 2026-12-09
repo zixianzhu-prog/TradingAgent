@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-08T14:59:52.682998+00:00
+生成时间：2026-12-08T22:46:17.407025+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$130.74；技术方向：hold；Kronos 五日预测：+6.53%
+- NVDA 最新本地市场快照：$129.86；技术方向：hold；Kronos 五日预测：+9.84%
 - Serenity 事件重审任务：17 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -44,14 +44,14 @@
 ## 自动发现的相关报道
 
 - [Jensen Huang Joins Agent Safety Panel at GTC Washington, DC](https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/) — NVIDIA News · Wed, 02 Dec 2026 19:50:00 GMT
-- [NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/) — NVIDIA News · Tue, 01 Dec 2026 18:00:22 GMT
 - [NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’](https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/) — NVIDIA News · Thu, 03 Dec 2026 23:53:06 GMT
 - [Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid](https://blogs.nvidia.com/blog/grid-data-centers/) — NVIDIA News · Thu, 03 Dec 2026 23:41:53 GMT
 - [NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline](https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/) — NVIDIA News · Thu, 03 Dec 2026 17:43:50 GMT
 - [NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench](https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/) — NVIDIA News · Thu, 03 Dec 2026 16:00:33 GMT
-- [The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5) — Fox Business · Tue, 01 Dec 2026 16:36:00 GMT
 - [Nvidia CEO faces ridicule and rebuke from both parties over affair scandal - Reuters](https://news.google.com/rss/articles/CBMivgFBVV95cUxNemt6ZDhvUldremRUUEd2bXp5NTFGRkhvdW42Wk5BeExLV2N2bjktVUxtY0IwbTVQN3JmcFI5QWh4V3d3bHI2Z1hDSGZBOU5oaFV3djNxV2ZIdmt0ZVlFSG1kWFc1RldqaWExUHlOOGVsWmtqWkJoR3JvU3E3MVpMMEFqMUMwZktEbFNNZFF3MWRmT21kR0RkNFZ4RjBvUEVqUlRHMEhqUG10TjRSemNfcHZxOUxhWkQwNVJLY3VB?oc=5) — Reuters · Thu, 03 Dec 2026 11:02:00 GMT
 - [‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year](https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/) — NVIDIA News · Wed, 02 Dec 2026 21:58:18 GMT
 - [NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines](https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/) — NVIDIA News · Wed, 02 Dec 2026 01:19:00 GMT
+- [Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/) — NVIDIA News · Tue, 08 Dec 2026 16:12:03 GMT
+- [NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’](https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/) — NVIDIA News · Tue, 01 Dec 2026 23:13:57 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261208-095950.json`
+市场快照文件：`outputs/nvidia-market/run-20261208-174614.json`

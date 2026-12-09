@@ -1,23 +1,23 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-08；覆盖 16 家公司、41 名已读取申报人、37 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-08；覆盖 16 家公司、39 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
 | 紧急重审 | NVDA | 2 | 3 | 0 | 1 | counter_thesis, earnings_validation, management_governance, reputation_risk |
-| 监控 | CBLL | 3 | 6 | 0 | 6 | — |
-| 监控 | ISRG | 2 | 6 | 0 | 6 | — |
+| 监控 | ISRG | 1 | 6 | 0 | 6 | — |
 | 监控 | HTFL | 3 | 5 | 0 | 5 | — |
+| 监控 | CBLL | 2 | 4 | 0 | 4 | — |
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
 | 监控 | GH | 3 | 3 | 0 | 3 | — |
 | 监控 | SOPH | 1 | 3 | 0 | 3 | — |
-| 监控 | RDNT | 3 | 2 | 0 | 2 | — |
 | 监控 | SDGR | 3 | 2 | 0 | 2 | — |
 | 监控 | TEM | 3 | 2 | 0 | 2 | — |
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
+| 监控 | RDNT | 3 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
 | 监控 | GEHC | 3 | 0 | 0 | 0 | — |
 | 监控 | NTRA | 3 | 0 | 0 | 0 | — |
@@ -32,23 +32,10 @@
 - 2026-11-10 · **Independent board investigation** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
 
-## CBLL · 监控
-
-- 2026-12-02 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
-  - 5,247 shares; value $157,462; code S
-- 2026-12-02 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml)
-  - 11,754 shares; value $352,738; code S
-- 2026-12-02 · **Blumberg Scott open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml)
-  - 7,181 shares; value $215,502; code S
-- 2026-12-01 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
-  - 5,908 shares; value $174,877; code S
-- 2026-12-01 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml)
-  - 5,661 shares; value $169,830; code S
-- 2026-12-01 · **Blumberg Scott open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml)
-  - 1,440 shares; value $43,214; code S
-
 ## ISRG · 监控
 
+- 2026-12-07 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml)
+  - 40 shares; value $16,892; code S
 - 2026-11-20 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
   - 46 shares; value $18,733; code S
 - 2026-11-19 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
@@ -59,8 +46,6 @@
   - 46 shares; value $20,117; code S
 - 2026-11-16 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml)
   - 46 shares; value $20,441; code S
-- 2026-11-10 · **LOEB GARY open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000156173326000018/xslF345X06/edgardoc.xml)
-  - 400 shares; value $183,260; code S
 
 ## HTFL · 监控
 
@@ -74,6 +59,17 @@
   - 5,654 shares; value $311,027; code S
 - 2026-09-18 · **Rogers Campbell open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml)
   - 5,653 shares; value $283,498; code S
+
+## CBLL · 监控
+
+- 2026-12-04 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491069/xslF345X06/ownership.xml)
+  - 5,205 shares; value $156,462; code S
+- 2026-12-04 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml)
+  - 16,655 shares; value $500,649; code S
+- 2026-12-02 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
+  - 5,247 shares; value $157,462; code S
+- 2026-12-01 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
+  - 5,908 shares; value $174,877; code S
 
 ## CAI · 监控
 
@@ -102,13 +98,6 @@
 - 2026-11-16 · **Van Well Daan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000364/xslF345X06/wk-form4_1794949249.xml)
   - 1,224 shares; value $9,462; code S
 
-## RDNT · 监控
-
-- 2026-11-30 · **Katz David Jeffrey open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/790526/000168316826009213/xslF345X06/ownership.xml)
-  - 13,600 shares; value $1,000,824; code S
-- 2026-11-11 · **Patel Mital open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/790526/000168316826008638/xslF345X06/ownership.xml)
-  - 44,661 shares; value $3,506,335; code S
-
 ## SDGR · 监控
 
 - 2026-12-01 · **Lorton Kenneth Patrick open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml)
@@ -132,6 +121,11 @@
 
 - 2026-11-09 · **Sherbet Eric open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml)
   - 4,446 shares; value $1,239,678; code S
+
+## RDNT · 监控
+
+- 2026-11-30 · **Katz David Jeffrey open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/790526/000168316826009213/xslF345X06/ownership.xml)
+  - 13,600 shares; value $1,000,824; code S
 
 ## 判断边界
 

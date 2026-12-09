@@ -75,7 +75,7 @@
 | 股票 | AI医疗暴露类型 | 研究优先分 | 完整度 | 证据质量 | 具体未完成门槛 | 价格/日期 | P/S及口径 | EV/EBITDA | OCF收益率 | 行动层级 |
 |---|---|---:|---:|---:|---|---|---|---:|---:|---|
 | TEM | 直接精准医疗数据平台 | 93.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
-| GEHC | 大型影像设备平台，AI为产品功能层 | 88.0 | 69/100 | 61/100 | 产业链:partial；瓶颈:partial；纯业务暴露:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| GEHC | 大型影像设备平台，AI为产品功能层 | 88.0 | 69/100 | 57/100 | 产业链:partial；瓶颈:partial；纯业务暴露:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | SDGR | infrastructure research candidate | 86.0 | 90/100 | 60/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | CERT | validated workflow infrastructure challenger | 86.0 | 80/100 | 63/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | ISRG | 高质量手术机器人平台，AI为次要增量 | 86.0 | 69/100 | 76/100 | 产业链:partial；客户依赖:partial；瓶颈:partial；纯业务暴露:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
@@ -89,7 +89,7 @@
 | SOPH | 直接精准医疗数据平台 | 75.0 | 90/100 | 65/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | GH | scaled precision-oncology challenger | 74.0 | 38/100 | 64/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:unknown；纯业务暴露:partial；多节点控制:unknown；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 观察 |
 | ABCL | secondary watchlist | 69.0 | 53/100 | 81/100 | 产业链:partial；客户依赖:partial；财报:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；反方论点:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 观察 |
-| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 74/100 | 产业链:unknown；客户依赖:stale；财报:stale；瓶颈:partial；纯业务暴露:unknown；多节点控制:unknown；反方论点:stale；治理:stale | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 事件重验证 |
+| NVDA | 算力基准，非AI医疗纯业务 | 60.0 | 暂停评分（事件重验证） | 74/100 | 产业链:unknown；客户依赖:stale；财报:stale；瓶颈:unknown；纯业务暴露:unknown；多节点控制:unknown；反方论点:stale；治理:stale | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 事件重验证 |
 
 **当前没有任何公司达到正式‘推荐/投资通过’。** 这是因为至少一项硬门槛、证据质量、估值或事件重验证尚未完成。
 
@@ -110,7 +110,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 
 ### GEHC — GE HealthCare Technologies
 
-- **当前行动层级：** 优先深挖；研究优先分 88.0，完整度 69/100，证据质量 61/100，有据分 66/100。
+- **当前行动层级：** 优先深挖；研究优先分 88.0，完整度 69/100，证据质量 57/100，有据分 64/100。
 - **长期逻辑：** GE HealthCare combines a large hospital installed base, imaging hardware, service relationships and an extensive FDA AI-device footprint. Its potential advantage is distribution and workflow integration, not a single algorithm.
 - **为什么现在关注：** Q3 2026 revenue grew 7.2%, backlog was $23.7 billion and the FDA mapping identified 107 AI-enabled device records under GE manufacturer names.
 - **Serenity作用：** A multi-node distribution and workflow platform, but not a pure AI play; the open question is whether AI raises replacement demand, attachment revenue or pricing power.
@@ -174,7 +174,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 
 ### NVDA — NVIDIA
 
-- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 74/100，有据分 33/100。
+- **当前行动层级：** 事件重验证；研究优先分 60.0，完整度 暂停评分（事件重验证），证据质量 74/100，有据分 30/100。
 - **长期逻辑：** NVIDIA supplies accelerated compute and software used in imaging and digital biology, but healthcare is not separately disclosed and cannot be valued as a pure AI-medicine business.
 - **为什么现在关注：** Q2 FY2027 revenue reached $96.2 billion and Data Center revenue $89.0 billion; the scale validates infrastructure demand but not healthcare-specific economics.
 - **Serenity作用：** An enabling platform rather than the narrow downstream medical chokepoint Serenity normally seeks. It is a benchmark and infrastructure exposure, not a like-for-like pure-play candidate.
@@ -312,7 +312,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **Serenity 作用：** The chokepoint candidate is the combination of liquid-biopsy evidence, physician workflow, payer access and accumulating genomic/clinical data rather than a standalone AI model.
 - **关键风险：** Large ongoing cash burn, screening commercialization costs, reimbursement, regulation, competitive liquid biopsy platforms and difficulty isolating AI-specific economics.
 - **未来验证：** Track Shield adoption, oncology and recurrence volumes, payer coverage, gross margin, free cash flow, clinical utility evidence and biopharma-data growth.
-- **Serenity 结论：** supply_chain_map: 证据显示上游依赖Illumina独家测序仪和试剂供应，下游客户涵盖临床医生、生物制药公司和国际实验室合作伙伴，但各节点之间的具体商业关系和物流流程未完整呈现；单一实验室设施构成供应链集中风险。；chokepoint_evidence: 证据仅显示GH依赖Illumina作为独家测序仪供应商，说明GH处于一个瓶颈节点的下游，而非自身控制瓶颈节点；专利组合处于多项挑战之中，不能构成可靠的替代壁垒；没有任何证据表明GH在其所在供应链中拥有高度集中的供应控制力。；customer_dependency: 10-Q披露客户A在2026年第三季度和前九个月均占总收入的28%，表明客户集中度显著；收入来自肿瘤临床检测和生物制药服务两条线，说明存在真实客户采购关系，但客户身份匿名，无法核实是否为超大规模云计算或科技公司。；pure_play: 两个收入板块（肿瘤临床检测和生物制药/数据服务）均属精准肿瘤学液体活检领域，未见无关多元化，符合纯标的特征；但证据未提供各板块的具体收入金额或占比，无法量化主题敞口。；multi_node_control: 证据仅显示GH在单一实验室设施运营液体活检检测服务，GuardantINFORM为数据服务产品，但这两者均属于同一服务层次，不构成供应链上相互关联的不同节点控制；无垂直整合证据。；earnings_validation: 10-Q提供了截至2026年9月30日的实际财务数据：前九个月净亏损3.566亿美元（同比扩大约24%），第三季度净亏损1.244亿美元；公司有实际收入（客户A占28%），为商业化阶段公司，但亏损持续扩大且证据中未披露现金余额，无法评估资金充足性。；counter_thesis: 证据中存在多个具体反驳因素：TwinStrand专利诉讼陪审团裁决（2023年11月）对公司不利，构成实质性法律风险；Illumina独家供应商依赖造成供应端集中风险；亏损持续扩大（前九个月同比增加约6900万美元）。估值压力、替代技术路径（如纳米孔测序）和地缘政治维度在证据中未被检验。；management_governance: 按 Serenity 规则：一手材料尚未证明领导层连续。通道材料仅确认 Helmy Eltoukhy 以联合CEO身份在职（2026-12-01 Form 4 及章程条款），第二位联合CEO和CFO在现有通道材料中均无点名，领导层连续性无法完整成立。无调查披露，无继任空缺迹象；CFO 缺失为证据空白，不等于职位空缺。
+- **Serenity 结论：** supply_chain_map: 证据显示上游依赖Illumina独家测序仪和试剂供应，下游客户涵盖临床医生、生物制药公司和国际实验室合作伙伴，但各节点之间的具体商业关系和物流流程未完整呈现；单一实验室设施构成供应链集中风险。；chokepoint_evidence: 证据仅显示GH依赖Illumina作为独家测序仪供应商，说明GH处于一个瓶颈节点的下游，而非自身控制瓶颈节点；专利组合处于多项挑战之中，不能构成可靠的替代壁垒；没有任何证据表明GH在其所在供应链中拥有高度集中的供应控制力。；customer_dependency: 10-Q披露客户A在2026年第三季度和前九个月均占总收入的28%，表明客户集中度显著；收入来自肿瘤临床检测和生物制药服务两条线，说明存在真实客户采购关系，但客户身份匿名，无法核实是否为超大规模云计算或科技公司。；pure_play: 两个收入板块（肿瘤临床检测和生物制药/数据服务）均属精准肿瘤学液体活检领域，未见无关多元化，符合纯标的特征；但证据未提供各板块的具体收入金额或占比，无法量化主题敞口。；multi_node_control: 证据仅显示GH在单一实验室设施运营液体活检检测服务，GuardantINFORM为数据服务产品，但这两者均属于同一服务层次，不构成供应链上相互关联的不同节点控制；无垂直整合证据。；earnings_validation: 10-Q提供了截至2026年9月30日的实际财务数据：前九个月净亏损3.566亿美元（同比扩大约24%），第三季度净亏损1.244亿美元；公司有实际收入（客户A占28%），为商业化阶段公司，但亏损持续扩大且证据中未披露现金余额，无法评估资金充足性。；counter_thesis: 证据中存在多个具体反驳因素：TwinStrand专利诉讼陪审团裁决（2023年11月）对公司不利，构成实质性法律风险；Illumina独家供应商依赖造成供应端集中风险；亏损持续扩大（前九个月同比增加约6900万美元）。估值压力、替代技术路径（如纳米孔测序）和地缘政治维度在证据中未被检验。；management_governance: 按 Serenity 规则：一手材料尚未证明领导层连续。两位联合CEO（Helmy Eltoukhy 和 AmirAli Talasaz）均经通道材料点名在任：Eltoukhy 的 Form 4（2026-12-01）明确标注职务"Co-Chief Executive Officer"，8-K（2026-11-02）同时点名 Talasaz 并确认两人继续领导公司；无调查披露，无继任空缺；但 CFO 在全部通道材料中均未点名，属证据空白，连续性无法完整成立。
 - **证据完整度：** 38/100；当前门槛为 watch。
 - **官方来源：** [来源 1](https://investors.guardanthealth.com/) · [来源 2](https://investors.guardanthealth.com/press-releases/press-releases/2026/Guardant-Health-Reports-Third-Quarter-2026-Financial-Results-and-Increases-2026-Revenue-Guidance/default.aspx)
 

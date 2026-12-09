@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-08。OpenAlex 论文 348 篇，PubMed 独立记录 41 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
+> 截至 2026-12-08。OpenAlex 论文 348 篇，PubMed 独立记录 21 条；目标研究机构相关 18 篇，直接公司提及 1 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -43,6 +43,7 @@
 - OpenAlex / protein_design：HTTPError: HTTP Error 429: Too Many Requests
 - OpenAlex / precision_oncology：HTTPError: HTTP Error 429: Too Many Requests
 - OpenAlex / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
+- PubMed / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
 - OpenAlex / novel_therapeutic_platforms：HTTPError: HTTP Error 429: Too Many Requests
 - OpenAlex / biosecurity：HTTPError: HTTP Error 429: Too Many Requests
 

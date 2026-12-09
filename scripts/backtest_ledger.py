@@ -94,6 +94,12 @@ def tests() -> list[dict]:
     if fp.get("baseRows"):
         out.append(row_test("宣布首位患者给药", "只作阶段标记", [r["252"] for r in fp["rows"] if r.get("252") is not None],
                             [r["252"] for r in fp["baseRows"] if r.get("252") is not None], "事件", "同公司随机日期", "12 个月"))
+    dep = load("state/departure-backtest/results.json", {}).get("rows", [])
+    for h, label in (("63", "3 个月"), ("126", "6 个月"), ("252", "12 个月")):
+        close = [r[h] for r in dep if r.get("verdict") == "需重点复核" and h in r]
+        calm = [r[h] for r in dep if r.get("verdict") == "像有序交接" and h in r]
+        if close and calm:
+            out.append(row_test(f"高管离任：需重点复核 vs 像有序交接（{label}）", "离任背景核查的复核优先级", close, calm, "需重点复核", "像有序交接", label))
     crl = load("state/crl-drift-study.json", {}).get("eventRows", [])
     if crl:
         heavy = [r["12m"] for r in crl if r.get("severity") == "heavy" and r.get("12m") is not None]

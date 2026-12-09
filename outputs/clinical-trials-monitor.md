@@ -14,11 +14,7 @@
 
 ## 今日结构化变化
 
-### ABCL · ABCL575 · material-review
-- [A First-in-Human Phase 1 Single-Ascending Dose Study of ABCL575 in Healthy Participants](https://clinicaltrials.gov/study/NCT07108894)
-- 变化：`{"lastUpdated": {"from": "2026-06-16", "to": "2026-12-08"}}`
-- 重新检查：clinical_validation, falsifiers, valuation
-
+没有检测到相对于上一份快照的结构化字段变化；首次运行只建立基线。
 
 ## 当前不利状态
 

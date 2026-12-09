@@ -1337,7 +1337,7 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-2ac664f0f3f9dc107ad4.json`
+审查记录：`state/serenity-reviews/CBLL-claude-8a14b969e8ef95c4273e.json`
 
 ### supply_chain_map: pass
 
@@ -1433,12 +1433,12 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Chao（President &amp; CEO）和 CFO Blumberg 均在 2026 年 11 月 3 日 10-Q 认证页及 12 月 Form 4 中以现任头衔出现，Robertson 仍任董事会主席；Iancovici 于 2025 年 12 月 31 日辞任的是普通董事席位，不涉及主席或高管职位，无未定继任；段落中未披露任何公开调查。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Chao（President &amp; CEO）和 CFO Blumberg 均在 2026-11-03 的 10-Q 认证页以现任头衔签名，并在 12 月 Form 4 中以相同头衔出现，领导层连续在任；Robertson 仍任董事会主席；Iancovici 离任的是普通董事席位，不涉及主席或高管，且段落中未披露任何公开调查或未定继任。
 
 - 支持 [ev_7b3c6d20cfd02542](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By: /s/ Xingjuan (Jane) Chao, Ph.D. Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_0168fae02b0f4ac7](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487969/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) President and CEO
+- 支持 [ev_4eb50f27ebba8bd6](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) President and CEO
 - 支持 [ev_b425e38e53f786fd](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
-- 支持 [ev_1f6d56fa27258256](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board. In that role, Ms. Robertson presides over the executive sessions of the Board and serves as a liaison between management and the Board.
+- 支持 [ev_2799d972a0b0fd63](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board.
 - 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
 
 ## CCLD · complete
@@ -2163,7 +2163,7 @@ CEO Bob Valamehr在任并领导公司战略执行，新任商业负责人Jamie H
 
 ## GEHC · complete
 
-审查记录：`state/serenity-reviews/GEHC-claude-e06c0641819c896db736.json`
+审查记录：`state/serenity-reviews/GEHC-claude-35609e6ff0cfe33620c6.json`
 
 ### supply_chain_map: partial
 
@@ -2225,15 +2225,11 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: partial
 
-患者护理解决方案部门总裁兼CEO（事业部负责人）已辞职，属于事业部级别离职，严重性低于公司CEO/CFO；首席科学与技术官仍主导AI影像战略；但与GE分拆的应税风险赔偿敞口尚未解除，整体治理延续性仍存疑。
+按 Serenity 规则：一手材料尚未证明领导层连续。原文未出现公司层面CEO或CFO的姓名及在职确认，无法从现有段落证实领导层延续性；两起离职（CSTO及事业部CEO）均非公司级CEO/CFO/董事长，不触发"继任未定"条件；无开放性调查披露；但CSTO（AI战略核心职位）离任无继任者、分拆应税风险未解除，列为其他治理风险。
 
-- 支持 [ev_4aa8116dd0668411](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm) (primary-document): he is driving advancements in AI-based medical imaging, diagnostics, and health system operational efficiency
-- 反证 [ev_6a0d1f6bae27477a](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000007/gehc-20251231.htm) (primary-document): If the Spin-Off is determined to be a taxable transaction, it could result in significant tax liability to GE and its stockholders
-- 反证 [ev_209ca8051864ea86](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/gehc-20261022.htm) (primary-document): On October 22, 2026, Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions. Ms. Bankes' last day at GE HealthCare will be November 15, 2026.
-- 缺口：Successor for Bankes' Patient Care Solutions role not announced in the 8-K
-- 缺口：No update on GE spin-off tax indemnification resolution in the available passages
-- 证伪条件：Company-level CEO or CFO departure without named successor would push status to pending
-- 证伪条件：Resolution of the GE spin-off tax indemnification exposure would remove the primary counter and support upgrade to pass
+- 支持 [ev_9773c6272ee0fdb7](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000063/gehc-20261104.htm) (primary-document): Taha Kass-Hout notified GE HealthCare Technologies Inc. (“GE HealthCare”) that he will resign as Chief Science and Technology Officer. Mr. Kass-Hout’s last day at GE HealthCare will be December 31, 2026.
+- 支持 [ev_fb3bfa2d9722bf6d](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/gehc-20261022.htm) (primary-document): Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions. Ms. Bankes' last day at GE HealthCare will be November 15, 2026.
+- 缺口：一手材料未证明 CEO、CFO 在任
 
 ## GENB · complete
 
@@ -2341,7 +2337,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GH · complete
 
-审查记录：`state/serenity-reviews/GH-claude-1fff6ee8cfce6e905e3b.json`
+审查记录：`state/serenity-reviews/GH-claude-214394e67ee57b5727ff.json`
 
 ### supply_chain_map: partial
 
@@ -2428,14 +2424,14 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。通道材料仅确认 Helmy Eltoukhy 以联合CEO身份在职（2026-12-01 Form 4 及章程条款），第二位联合CEO和CFO在现有通道材料中均无点名，领导层连续性无法完整成立。无调查披露，无继任空缺迹象；CFO 缺失为证据空白，不等于职位空缺。
+按 Serenity 规则：一手材料尚未证明领导层连续。两位联合CEO（Helmy Eltoukhy 和 AmirAli Talasaz）均经通道材料点名在任：Eltoukhy 的 Form 4（2026-12-01）明确标注职务"Co-Chief Executive Officer"，8-K（2026-11-02）同时点名 Talasaz 并确认两人继续领导公司；无调查披露，无继任空缺；但 CFO 在全部通道材料中均未点名，属证据空白，连续性无法完整成立。
 
 - 支持 [ev_420e013ac83bb4cb](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) (primary-document): Co-Chief Executive Officer
-- 支持 [ev_420e013ac83bb4cb](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) (primary-document): Co-Chief Executive Officer
-- 支持 [ev_7e80a3f28aa94c27](https://www.sec.gov/Archives/edgar/data/1576280/000157628026000013/gh-20251231.htm) (primary-document): a special meeting of stockholders may be called only by our board of directors, its chairman, or our co-chief executive officers
-- 缺口：第二位联合CEO的姓名及在职证据
-- 缺口：CFO（或同等职务）的姓名及在职证据
-- 缺口：董事会主席身份及在职证据
+- 支持 [ev_d0959b6c731bc6ae](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz (the “Co-CEOs”)
+- 支持 [ev_4b4ed30898c40e0e](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): Under the leadership of Drs. Eltoukhy and Talasaz, the Company delivered exceptional returns to stockholders
+- 支持 [ev_45dbf24cc3fe02e2](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): The Board believes that the Co-CEOs’ continued leadership is critical as the Company advances its growth strategy
+- 支持 [ev_e8f503acf842d366](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): subject to the Co-CEO’s continued service through that date
+- 缺口：CFO（或等效财务主管）在任证明：现有通道材料未出现任何 CFO 姓名或职务确认
 
 ## GLUE · complete
 
@@ -2654,105 +2650,95 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GSK · complete
 
-审查记录：`state/serenity-reviews/GSK-claudecli-200582e0f0ff127e2555.json`
+审查记录：`state/serenity-reviews/GSK-claudecli-3e36b5e1048a923a452a.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据显示GSK的治疗领域（HIV、呼吸/免疫、肿瘤、疫苗、肝病）和部分上游许可来源（Hansoh Pharma授权Ris-Rez和Mo-Rez，Ionis授权bepirovirsen，AnaptysBio/TESARO授权dostarlimab），但缺乏完整的物理供应链映射（原料→制造→分销→终端用户），无法识别集中度瓶颈节点。
+FDA通道确认GSK有已批准产品dostarlimab-gxly（下游患者群体可识别），新加坡设施揭示制造节点，但证据中没有上游原料/API供应商信息，也没有经销商或医院客户的具体关系描述。供应链地图仅部分可见。
 
-- 支持 [ev_2988321eb4c612ba](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): GSK licensed bepirovirsen from Ionis Pharmaceuticals and collaborated with them on its development
-- 支持 [ev_90ab54fddf673183](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009036/a5712z.htm) (primary-document): Jemperli was discovered by AnaptysBio, Inc. and licensed to TESARO, Inc., under a collaboration and exclusive license agreement signed in March 2014
-- 缺口：完整的原料药/API供应商清单及地理集中度
-- 缺口：制造设施产能及外包比例
-- 缺口：分销渠道及终端客户结构
-- 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：如果GSK的关键API全部可从多家供应商获得，则不存在供应链瓶颈
+- 支持 [ev_22b9a340187909c2](http://www.fda.gov/drugs/cancer-approvals/fda-expands-endometrial-cancer-indication-dostarlimab-gxly-chemotherapy) (primary-feed): the Food and Drug Administration approved dostarlimab-gxly (Jemperli, GSK) with carboplatin and paclitaxel, followed by single-agent dostarlimab-gxly, for adult patients with primary advanced or recurrent endometrial cancer
+- 支持 [ev_7cc318851c513b4c](https://news.google.com/rss/articles/CBMizAFBVV95cUxQRHE2SzFaRWlPSU0wX0RKTnpyMEdtX3FLX2lfM3h4amQ3UTlWRHN5bFNHbVA2ZFZyYmVCTWpucnRVamttUnctelM3VlRIbDMxcDJBaGlaN2xiR3RFbWFPUHlFa2EydWkyOEJFQVlnWjc0YzdSNmttNTlveUJkWkFieVFoOFd5S0JIM3hhMndudUUtal9MOC1FNE9ONGxlUmViRGsxVUdQM3lIeXkyRmdIQUNsOXlmS0w0TzFCU1FRTnhVNWNyaEpBa2lacHI?oc=5) (news-feed): GSK opens first high-potency facility in Singapore to produce drugs for cancer treatment
+- 支持 [ev_c79c6979db7a655c](https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQzVxaTZLMV9qV2tIcVIxYjlpQnNkTzlvc18zeW9BNVpNZ2xDWG1pUm40UUdURTdRM0pkSnRoWWE1UG5UUm1LUEZhb1dwZ25VeFIwdjk2OVphUTlvc1VxQUhGNjhjWFJ0ZkExWUJaNFRBdnVEY0hJeWFiWlhaeTJzRG0yV2VxalVLempTRkRPQ0ZRUkg1bG5Fd1B5RDZqNi1Dd2cwLWJPNGxEdUN2aGs2TUpfYWhPTVFhODZTTVhaNURkcDRHS2cxcC1JQmRwaExkTWc?oc=5) (news-feed): GSK invests S$343 million in state-of-the-art vaccines facility expansion at Tuas Singapore
+- 缺口：上游原料/API供应商名称及集中度
+- 缺口：经销商、医院或支付方的具体合同关系
+- 缺口：各产品线的收入规模及占比
+- 证伪条件：若上游供应商由单一独家来源控制且GSK未披露替代方案
 
-### chokepoint_evidence: fail
+### chokepoint_evidence: unknown
 
-GSK是一家大型多元化生物制药公司，证据中未显示任何供应集中度或替代壁垒。其药物许可来自多个合作伙伴（Hansoh、Ionis、AnaptysBio），表明GSK是下游买家而非瓶颈控制者。仅凭AI相关性不足以通过此门。
+全部证据通道中均无任何关于供应集中度、垄断/双寡头控制或替代壁垒的具体描述。GSK作为超大市值多元化制药公司，其'临床数据与软件'分类来自screenContext（不可引用），证据中没有任何节点控制的原始数据。
 
-- 反证 [ev_ba413165f9f7c4bb](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009127/a3306a.htm) (primary-document): GSK acquired exclusive worldwide rights (excluding mainland China, Hong Kong, Macau and Taiwan) from Hansoh Pharma to progress clinical development and commercialisation of Mo-Rez globally
-- 反证 [ev_2988321eb4c612ba](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): GSK licensed bepirovirsen from Ionis Pharmaceuticals and collaborated with them on its development
-- 缺口：GSK在任何关键输入材料上的全球市场份额数据
-- 缺口：替代供应商的转换成本或时间证据
-- 缺口：任何节点的寡头垄断或双寡头证据
-- 证伪条件：若发现GSK控制某关键生物制药输入的50%以上全球供应
+- 缺口：任何特定输入端的全球供应商数量和集中度数据
+- 缺口：GSK在某一关键节点的市场份额或独家性证明
+- 缺口：替代该节点所需的技术壁垒或认证周期描述
+- 证伪条件：若证据显示GSK所处节点有多个可互换供应商
+- 证伪条件：若竞争对手提供同等规格的替代品且客户已切换
 
 ### customer_dependency: partial
 
-证据显示GSK产品已获FDA批准并进入临床使用（Jemperli获批用于MSI-H/dMMR直肠癌，Hibsago获批用于慢性乙肝），表明存在真实的下游患者/医疗系统采用。但缺乏具体客户集中度、处方量或市场份额数据，无法确认关键客户依赖关系。
+FDA批准通道证明产品已进入临床使用（终末期子宫内膜癌患者群体），新加坡制造扩张暗示商业需求，但证据中没有已披露的具体医院采购合同、支付方覆盖率或客户集中度数据。FDA审批记录仅证明产品获批，不证明客户关系。
 
-- 支持 [ev_2577be90e3408916](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009036/a5712z.htm) (primary-document): GSK plc (LSE/NYSE: GSK) today announced the US Food and Drug Administration (FDA) has approved Jemperli (dostarlimab) as the first and only immunotherapy for adults with stage II and III microsatellite instability-high
-- 支持 [ev_6d1a9f3d2abed57e](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): GSK plc (LSE/NYSE: GSK) today announced that the US Food and Drug Administration (FDA) has approved Hibsago (bepirovirsen) for the treatment of chronic hepatitis B (CHB) virus infection
-- 支持 [ev_1210e0f325c874e8](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): Pooled data from the B-Well phase III trials showed that six-month treatment with bepirovirsen achieved a clinically meaningful 19% functional cure response rate (233 of 1,220 vs. 0 of 614 in the placebo group)
-- 缺口：按客户/付款方分类的收入集中度
-- 缺口：具体处方量或市场份额数据
-- 缺口：与医疗系统或保险公司的合同关系
-- 证伪条件：如果GSK的新获批药物未能获得保险覆盖或市场接受度极低
+- 支持 [ev_22b9a340187909c2](http://www.fda.gov/drugs/cancer-approvals/fda-expands-endometrial-cancer-indication-dostarlimab-gxly-chemotherapy) (primary-feed): for adult patients with primary advanced or recurrent endometrial cancer (EC)
+- 缺口：已披露的医院/支付方采购合同或覆盖率数据
+- 缺口：主要客户集中度（前五大客户收入占比）
+- 缺口：处方量或市场渗透率数据
+- 证伪条件：若主要支付方拒绝报销导致实际采用率低
+- 证伪条件：若竞争产品已取得更广泛的处方份额
 
 ### pure_play: unknown
 
-GSK是高度多元化的全球生物制药公司，业务覆盖HIV、呼吸/免疫/炎症、肿瘤、疫苗、肝病等多个治疗领域。XBRL数据明确显示多个商业运营分部。这不是对AI医疗或任何单一主题的纯粹敞口，与Serenity方法偏好的纯粹瓶颈型公司不符。
+XBRL标签显示GSK存在HIV、呼吸/免疫/炎症、肿瘤学、疫苗等多个业务板块，是高度多元化的制药公司。screenContext中'临床数据与软件'分类属于背景信息不可引用。证据中没有任何收入拆分数字可供判断主题收入敞口比例。
 
-- 反证 [ev_bdf6d5c6af72de5a](https://www.sec.gov/Archives/edgar/data/1131399/000113139926000004/gsk-20251231.htm) (primary-document): gsk:CommercialOperationsMember gsk:OncologyMember 2025-01-01 2025-12-31 0001131399 gsk:CommercialOperationsMember gsk:OncologyMember 2024-01-01 2024-12-31
-- 缺口：各治疗领域的收入占比
-- 缺口：AI相关收入的具体金额或比例
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：如果某单一治疗领域（如肿瘤ADC）贡献超过60%收入
+- 反证 [ev_bdf6d5c6af72de5a](https://www.sec.gov/Archives/edgar/data/1131399/000113139926000004/gsk-20251231.htm) (primary-document): gsk:CommercialOperationsMember gsk:HIVMember 2025-01-01 2025-12-31
+- 缺口：各业务板块的具体收入数字及占总收入比例
+- 缺口：AI/数字健康相关收入的独立披露
+- 缺口：主题收入集中度的量化数据
+- 证伪条件：若AI或数字健康收入占比低于10%，纯主题投资论点不成立
 
 ### multi_node_control: unknown
 
-证据显示GSK拥有多种药物产品和治疗领域，但这是产品多元化，不是对同一供应链中两个相连节点的控制。GSK的关键分子来自外部授权（Hansoh、Ionis），GSK主要在开发和商业化节点运营，不控制上游原料或中间体生产节点。
+证据仅显示GSK在新加坡有制造设施（高效能药物设施和疫苗设施），但这属于单一制造节点内的两处工厂，而非供应链不同层级的节点控制。没有证据表明GSK同时控制上游原料、中间体和下游商业化等相互关联的多个节点。
 
-- 反证 [ev_ba413165f9f7c4bb](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009127/a3306a.htm) (primary-document): GSK acquired exclusive worldwide rights (excluding mainland China, Hong Kong, Macau and Taiwan) from Hansoh Pharma to progress clinical development and commercialisation of Mo-Rez globally
-- 缺口：GSK自有原料药生产能力的证据
-- 缺口：垂直整合至上游供应节点的证据
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：如果GSK自主控制关键ADC连接子或payload的全球生产
+- 支持 [ev_7cc318851c513b4c](https://news.google.com/rss/articles/CBMizAFBVV95cUxQRHE2SzFaRWlPSU0wX0RKTnpyMEdtX3FLX2lfM3h4amQ3UTlWRHN5bFNHbVA2ZFZyYmVCTWpucnRVamttUnctelM3VlRIbDMxcDJBaGlaN2xiR3RFbWFPUHlFa2EydWkyOEJFQVlnWjc0YzdSNmttNTlveUJkWkFieVFoOFd5S0JIM3hhMndudUUtal9MOC1FNE9ONGxlUmViRGsxVUdQM3lIeXkyRmdIQUNsOXlmS0w0TzFCU1FRTnhVNWNyaEpBa2lacHI?oc=5) (news-feed): GSK opens first high-potency facility in Singapore to produce drugs for cancer treatment
+- 支持 [ev_c79c6979db7a655c](https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQzVxaTZLMV9qV2tIcVIxYjlpQnNkTzlvc18zeW9BNVpNZ2xDWG1pUm40UUdURTdRM0pkSnRoWWE1UG5UUm1LUEZhb1dwZ25VeFIwdjk2OVphUTlvc1VxQUhGNjhjWFJ0ZkExWUJaNFRBdnVEY0hJeWFiWlhaeTJzRG0yV2VxalVLempTRkRPQ0ZRUkg1bG5Fd1B5RDZqNi1Dd2cwLWJPNGxEdUN2aGs2TUpfYWhPTVFhODZTTVhaNURkcDRHS2cxcC1JQmRwaExkTWc?oc=5) (news-feed): GSK invests S$343 million in state-of-the-art vaccines facility expansion at Tuas Singapore
+- 缺口：上游API或原料自产能力的证明
+- 缺口：跨越至少两个供应链层级的控制证据
+- 缺口：垂直整合节点之间的关联性描述
+- 证伪条件：若GSK的制造完全依赖外包CDMO，则无节点控制
 
 ### earnings_validation: unknown
 
-证据中的20-F文件仅包含XBRL标签元数据（成员名称和日期范围），不含可引用的实际财务数字（收入、利润、利润率等）。6-K文件是产品新闻稿，不含财务业绩。无法从现有证据中验证AI医疗相关论点的财务支撑。
+全部财务相关证据均为XBRL/IFRS标签引用（如ifrs-full:RetainedEarningsMember、gsk:CommercialOperationsMember等），这些是注册表字段名称而非实际财务数字。证据中没有任何带日期的实际营收、利润或现金流数据可供验证投资论点。
 
-- 缺口：可引用的收入、净利润或每股收益数字
-- 缺口：按治疗领域分列的收入明细
-- 缺口：毛利率或营业利润率趋势
-- 缺口：AI/数字化投入的具体支出
-- 证伪条件：如果GSK肿瘤业务收入同比下降或利润率恶化
+- 缺口：2024年或2025年全年实际营收数字
+- 缺口：运营利润或EBITDA的具体披露
+- 缺口：产品线级别的收入增长数据（特别是Jemperli、Shingrix等）
+- 证伪条件：若最新财报显示核心产品收入同比下滑且无增长替代来源
 
 ### counter_thesis: partial
 
-可识别若干反面风险：1）核心药物依赖外部授权（Hansoh、Ionis），供应端受制于人；2）Jemperli适用于仅5-10%的直肠癌亚群（MSI-H/dMMR），市场天花板有限；3）ADC竞争激烈（多家公司开发B7-H3和B7-H4靶向ADC）；4）Hibsago功能性治愈率仅19%。但缺乏估值分析和完整竞争格局数据。
+证据中可识别两个具体反论：一是流感疫苗市场存在CSL Sequiris和Sanofi等命名竞争对手；二是专利悬崖风险被新闻标题明确提及（'Beat the Patent Cliff'）。但这些均来自非主要新闻标题，缺乏量化数据（如到期专利收入规模、竞争产品市场份额）。地缘政治、估值压力和需求替代风险未被任何证据覆盖。
 
-- 支持 [ev_7332a19f2015490b](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009036/a5712z.htm) (primary-document): Around 5–10% of rectal cancers are microsatellite instability-high (MSI-H) or mismatch repair-deficient (dMMR)
-- 支持 [ev_1210e0f325c874e8](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): six-month treatment with bepirovirsen achieved a clinically meaningful 19% functional cure response rate (233 of 1,220 vs. 0 of 614 in the placebo group)
-- 支持 [ev_43c2b9e685640fe8](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009023/a4743z.htm) (primary-document): Ris-Rez has received several global regulatory designations to date, including orphan drug designations in the US, Japan and the EU for SCLC
-- 反证 [ev_2577be90e3408916](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009036/a5712z.htm) (primary-document): Jemperli (dostarlimab) approved in US as first and only immunotherapy for adults with MSI-H/dMMR locally advanced rectal cancer
-- 反证 [ev_6d1a9f3d2abed57e](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009062/a7767z.htm) (primary-document): Bepirovirsen is a first in class antisense oligonucleotide (ASO) and offers unprecedented functional cure rates compared to current standard of care
-- 缺口：当前估值与同业的对比分析
-- 缺口：ADC领域竞争对手（如第一三共、Seagen/辉瑞）的市场份额
-- 缺口：地缘政治风险评估（中国市场排除条款的影响）
-- 缺口：专利到期时间表
-- 证伪条件：Ris-Rez或Mo-Rez的III期试验失败
-- 证伪条件：竞争对手ADC在相同适应症中显示优越疗效
-- 证伪条件：Hibsago在真实世界中功能性治愈率显著低于试验数据
-- 证伪条件：Hansoh Pharma终止授权或提出更苛刻条款
+- 支持 [ev_8ce5628577576b0e](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQlBicnRsU2dPVU9XMVQ1V05BanRTNVZzRnZaRldRTTRMd2d1aVhobDZURVBZdV95MTRCR2VLTS0tbVlqQ2ZwcHpUSnVPS2dWdU92U2hENkFQZWxkMjkxcklCNEM4S3B6dElsbld3SjFCX0Z1R3BMSmo4aUszZlFidWFId19uX2xYRWxhaDBXa0pabVN3U0M4dXcxdW8yR2VLSzNfSy1heHp2UnRJUTVlM1JSM0lnZnpyOU1qTFJrNlV0Rm8?oc=5) (news-feed): vaccine makers GSK, CSL Sequiris and Sanofi take a shot at boosting US uptake
+- 支持 [ev_e57e1b1e9aa1bee0](https://news.google.com/rss/articles/CBMilAFBVV95cUxNeFBWVXlJdDRPSklEV2ZNZk5rOVJ0THdYN2ZrNm05ZlNhck94M0Y1LUctdVpZMnVJM3o0U2VEYVNUX3FvcXR5dnlteWQwQlpnSUppQlBZeVdGdHNXaGp3d2V3QVllM2ZKX0lrMXVjUDZRSkZ6ZEo1Q3dVRlFhbmdSZ0x4SjRsdm5pRUhVTU5pVVkzV2xl?oc=5) (news-feed): Merck, AstraZeneca, Roche, J&J and GSK Spend Billions on Deals to Beat the Patent Cliff
+- 缺口：近期专利到期产品的收入规模及替代管线覆盖度
+- 缺口：Jemperli等核心产品的竞争格局量化数据
+- 缺口：地缘政治风险（如中国原料依赖）的披露
+- 缺口：当前估值倍数与历史或同业的比较
+- 证伪条件：若PD-1/PD-L1竞争产品已在子宫内膜癌适应症中取得更高市场份额
+- 证伪条件：若专利到期收入超过新产品管线未来3年预期收入
 
 ### management_governance: unknown
 
-证据中提及Tony Wood（首席科学官）和Victoria Whyte（授权签署人），以及多位投资者关系和媒体联系人，表明有运营中的治理结构。但缺乏CEO身份、董事会构成、高管变动、薪酬结构或任何调查/诉讼信息。无法充分评估治理质量和领导层连续性。
+证据显示有高管任命（Saubiya Kidwai出任合规VP）和地区领导层（新加坡区域总裁Mike Crichton）的相关信息，以及新加坡制造扩张的战略决策。没有任何公开调查、CEO继任问题或治理争议的披露，但也没有完整的董事会结构、审计独立性或薪酬机制的信息。
 
-- 支持 [ev_5d77a493221fa34b](https://www.sec.gov/Archives/edgar/data/1131399/000165495426009127/a3306a.htm) (primary-document): Victoria Whyte Authorised Signatory for and on behalf of GSK plc
-- 缺口：CEO身份及任期
-- 缺口：董事会构成及独立性
-- 缺口：高管薪酬结构
-- 缺口：未决诉讼或监管调查信息
-- 缺口：近期高管变动记录
+- 支持 [ev_86e5b71af4523307](https://news.google.com/rss/articles/CBMizgFBVV95cUxPVkJjaE1zMUF4SEJ1a25MbmNhY2VydER4YnBDNVpmWjhueUFWMkVvWjg0RnQ3bUg4Yk83eFVUWEVRNXJzb0JRZ0x2YlNmSGhIeDI5NnVRckwzeTVTTzJQRHVtU0tuR1pkLUljRTl4bm83c055VjVBVEZUM1hkZWRoTDJJLVJYX3daUjctWHlMdUJPbkNzZVdWWVhQa2lWSG9XSi12aHRoRmh5Ty1sQWJZWEg2d0pWLTdLZFhXV2NicmQzbElwSVR3dUN0RFpiZw?oc=5) (news-feed): GSK Appoints Saubiya Kidwai as Vice President of Compliance – R&D, Chief Patient Organization & Global Product Strategy
+- 缺口：CEO及CFO的任期稳定性数据
+- 缺口：董事会独立性及审计委员会构成
+- 缺口：未决诉讼或监管调查的披露状态（如Zantac相关遗留事项）
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：CEO或其他关键高管突然离职
-- 证伪条件：重大监管调查或合规问题被披露
+- 证伪条件：若存在未解决的SEC/DOJ调查或重大法律诉讼尚未结案
+- 证伪条件：若CEO在过去12个月内更换且继任计划未披露
 
 ## HCAT · complete
 
@@ -2971,7 +2957,7 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HNGE · complete
 
-审查记录：`state/serenity-reviews/HNGE-claude-842c763c7727ed24a062.json`
+审查记录：`state/serenity-reviews/HNGE-claude-cad65ea4ec47297a4a3c.json`
 
 ### supply_chain_map: partial
 
@@ -3069,12 +3055,11 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至 2026 年 11 月 9 日（10-Q 签署日），CEO Daniel Perez 与 CFO James Budge 均亲签季报，领导层连续在任；通道内无任何政府、监管或董事会未决调查披露，亦无继任空缺或未定接班人情形。其他治理事项包括：双重股权结构（创始人持 Class B）、执行董事长不具独立性、审计委员会独立性过渡安排（依赖 2026-05-21 截止的 12 个月豁免期）、已全额偿清的高管关联贷款，以及 CEO 兄弟与公司法律顾问之间的关联服务关系。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。截至 2026 年 11 月 9 日（10-Q 签署日），CEO Daniel Perez 与 CFO James Budge 均亲签季报，领导层连续在任；总裁 Pursley 于 2027 年 1 月 1 日离任，但 CEO Perez 已被任命为继任总裁，继任有名、不属未定。原文未披露任何政府、监管或董事会未决调查。
 
 - 支持 [ev_d30094a0995d96e8](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Daniel Perez Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ James Budge James Budge Chief Financial Officer (Principal Financial and Accounting Officer)
-- 支持 [ev_bda769c93ce3d94c](https://www.sec.gov/Archives/edgar/data/1673743/000162828026072251/hnge-20260930.htm) (primary-document): Date: November 9, 2026 By: /s/ Daniel Perez Daniel Perez Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ James Budge James Budge Chief Financial Officer (Principal Financial and Accounting Officer)
-- 支持 [ev_7cf0015414fbe860](https://www.sec.gov/Archives/edgar/data/1673743/000162828026025602/hnge-20260416.htm) (primary-document): Our Board of Directors continues to regularly evaluate its succession planning to ensure that we are well-positioned to continue to execute on our corporate strategy.
-- 支持 [ev_831914f2c4613d3d](https://www.sec.gov/Archives/edgar/data/1673743/000162828026025602/hnge-20260416.htm) (primary-document): Our succession planning covers identification of internal and external candidates, and professional and leadership plans for internal candidates.
+- 支持 [ev_87fd145349d6ccd3](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) (primary-document): James Pursley notified the Company of his intention to resign as President of the Company, effective January 1, 2027
+- 支持 [ev_726a9beaae14b6a7](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) (primary-document): Appointment of Daniel Perez as President In connection with Mr. Pursley’s resignation, on October 29, 2026, the Board appointed Daniel
 
 ## HTFL · complete
 
@@ -3813,7 +3798,7 @@ CEO Ari Bousbib与CFO Ronald E. Bruehlman均在职并签署内控报告，PwC已
 
 ## IRD · complete
 
-审查记录：`state/serenity-reviews/IRD-claude-82511e3db9c9186c38eb.json`
+审查记录：`state/serenity-reviews/IRD-claude-e8e99e43cf76dabde8b3.json`
 
 ### supply_chain_map: partial
 
@@ -3896,16 +3881,12 @@ Viatris是RYZUMVI的独家商业化合作伙伴，产生版税收入，但Proces
 
 ### management_governance: partial
 
-内部控制有效，CEO和CFO评估确认截至2025年12月31日内控有效。无重大变更或调查。但缺乏对具体管理层成员的背景、任期、薪酬以及董事会构成的详细信息。
+按 Serenity 规则：一手材料尚未证明领导层连续。原文确认 George Magrath 于2026年10月21日以CEO身份签署文件，CEO在任；CFO身份在所有段落中均未出现，无法确认在任，故连续性不完整。首席科学与开发官（非CEO/CFO/董事长）于2026年10月19日离任，无继任问题。无开放性调查披露。
 
-- 支持 [ev_aa489dee86f9120d](https://www.sec.gov/Archives/edgar/data/1228627/000114036126009247/ef20060643_10k.htm) (primary-document): management has concluded that the Company’s internal control over financial reporting was effective as of December 31, 2025
-- 支持 [ev_e065486ab55dc048](https://www.sec.gov/Archives/edgar/data/1228627/000114036126009247/ef20060643_10k.htm) (primary-document): no director or officer of the Company adopted or terminated a “Rule 10b5-1 trading arrangement” or “non-Rule 10b5-1 trading arrangement,”
-- 缺口：CEO和CFO的具体姓名、背景和任期
-- 缺口：董事会独立性和构成详情
-- 缺口：高管薪酬结构
-- 缺口：近期是否有管理层变动
-- 证伪条件：发现正在进行的SEC调查或审计意见保留
-- 证伪条件：关键高管突然离职且无继任计划
+- 支持 [ev_12224138f64bce3d](https://www.sec.gov/Archives/edgar/data/1228627/000114036126040377/ef20084050_8k.htm) (primary-document): Dr. George Magrath Chief Executive Officer
+- 支持 [ev_048b243c2e37a9af](https://www.sec.gov/Archives/edgar/data/1228627/000114036126040377/ef20084050_8k.htm) (primary-document): By: /s/ George Magrath Dr. George Magrath Chief Executive O
+- 缺口：CFO（或同等职务）的姓名及在任状态在所有段落中均未出现
+- 缺口：董事长身份未披露
 
 ## ISRG · complete
 
@@ -4540,87 +4521,97 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-b1cadcafe5d52a888259.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-373b4aea40476a7e2328.json`
 
 ### supply_chain_map: unknown
 
-证据列出上游制造伙伴（Amkor、IBIDEN、King Yuan等）、核心产品（Vera Rubin GPU、Vera CPU、Spectrum-X）及下游具名客户（CoreWeave、Google Cloud、Azure、Oracle、Meta等），供应链上下游关系具体有据可查。
+证据明确列出了上游制造合作伙伴（Amkor、IBIDEN、Samsung Electro-Mechanics等）、核心产品（Vera Rubin NVL72 GPU、Vera CPU、Spectrum-X网络、BlueField DPU）以及下游具名客户（CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、Meta、Anthropic）。供应链三层结构有据可查。
 
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
+- 缺口：上游原材料（HBM内存、先进封装基板）的供应商集中度数据
+- 缺口：晶圆代工节点依赖的披露
 - 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：超大规模客户转向自研ASIC并大幅削减NVDA采购订单的具体披露
+- 证伪条件：若某关键上游供应商公开披露减少对NVIDIA的供货份额
 
-### chokepoint_evidence: partial
+### chokepoint_evidence: unknown
 
-CUDA生态系统1100万开发者构成软件替代壁垒，但按Serenity方法论NVIDIA是超大规模厂商的明显受益者而非其必须依赖的物理瓶颈节点。证据未提供NVDA控制某一物理输入的供应集中度数据或替代周期量化。
+CUDA开发者生态（1100万+开发者）和MLPerf全项目基准测试拿冠形成较强的技术转换成本壁垒，但证据未量化NVIDIA在AI训练/推理市场的份额集中度，也未披露替代产品的切换周期或设计胜出锁定期，无法满足Serenity要求的具体供应集中度或替代壁垒的完整标准。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
-- 缺口：NVDA在某一关键物理输入的全球供应份额数据
-- 缺口：竞争对手替代CUDA的技术及时间成本量化
-- 证伪条件：AMD或自研ASIC被证实已在主要超大规模客户中大幅替代NVDA份额的具体披露
+- 缺口：AI训练市场份额量化数据
+- 缺口：重新认证竞争GPU所需的设计周期/锁定期披露
+- 缺口：AMD/Google TPU/Trainium替代路径的具体讨论
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：超大规模云厂商公开披露将AI训练工作负载批量迁移至非NVIDIA硬件
+- 证伪条件：CUDA市场份额被第三方数据显示显著下降
 
 ### customer_dependency: unknown
 
-多家具名超大规模客户已被明确披露为Vera Rubin等产品的现有部署客户，远超合作公告层级，客户采用关系具体有据可查。
+证据中明确点名了多个超大规模客户正在部署Vera Rubin NVL72，包括CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、Nebius、Meta、Anthropic及AWS，均为具体披露而非仅合作公告。
 
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
+- 缺口：客户收入集中度（前五大客户占比）
+- 缺口：合同期限或最低购买承诺披露
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：主要客户公开披露大幅削减NVDA采购并转向替代芯片的具体合同或公告
+- 证伪条件：任何具名大客户公开宣布大幅削减NVIDIA采购订单
 
 ### pure_play: unknown
 
-Q3 FY2027数据中心收入1076亿美元占总收入1158亿美元约93%，AI计算主题收入集中度极高，Edge Computing仅82亿美元，无非AI业务拖累主题暴露度。
+数据中心营收1076亿美元占总营收1158亿美元约93%，Edge Computing（88亿）亦为AI推理/自动驾驶场景，整体业务高度集中于AI加速计算主题，分散化风险极低。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
+- 缺口：Gaming细分收入明细（本季度财报未在证据中单独列示）
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：非AI业务段收入占比大幅上升并稀释数据中心主题暴露度的披露
+- 证伪条件：非AI业务收入占比超过30%的分部披露
 
 ### multi_node_control: unknown
 
-证据显示NVDA同时覆盖GPU、CPU、网络及CUDA软件平台多个相关节点，但多为自研或联合开发，未明确说明NVDA对任意两个连续供应链节点具有独占性控制。
+证据显示NVIDIA同时控制AI计算供应链中的多个相连节点：GPU架构（Vera Rubin）、自研CPU（Vera CPU）、网络互联（Spectrum-X、BlueField-4 DPU）以及软件开发平台（CUDA，1100万+开发者）。这四个节点在AI工厂堆栈中串联，构成多节点整合。
 
-- 支持 [ev_bc317cbb306a456a](https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/) (primary-feed): servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing
-- 缺口：NVDA对任意两个上游物理供应链节点独占性控制的证据
-- 缺口：各节点收入拆分或毛利贡献数据
+- 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：证明NVDA在网络或CPU节点依赖第三方且不具定价权的具体合同条款
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：任一核心节点（网络或CPU）被证明市占率低于有意义的门槛，说明控制是名义上的
 
 ### earnings_validation: pass
 
-Q3 FY2027实际财报（截至2026年10月25日）显示收入1158亿美元、同比+103%、净利润653亿美元、毛利率74.8%，SEC XBRL亦印证Q2实际收入962亿美元，均为已公开的实际业绩数据，充分验证AI算力收入论题。
+Q3 FY2027（截至2026年10月25日）实际财务结果已于2026年11月17日披露：营收1158亿美元同比+103%，净利润653亿美元同比+105%，数据中心营收1076亿美元同比+110%。财务数据充分验证AI算力卡口地位。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
-- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811
+- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811 Cost of revenue 29,168 15,157 73,705 45,441 Gross profit 86,676 41,849 219,976 102,370
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Net income $ 65,287 $ 31,910 $ 183,297 $ 77,107
-- 支持 [ev_cb065d593daad7ba](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json) (sec-companyfacts): us-gaap:Revenues: 96221.0 USD_m; period 2026-04-27 to 2026-07-26; filed 2026-08-26; form 10-Q
-- 证伪条件：实际收入或毛利出现同比下滑的已披露季度业绩
+- 证伪条件：下季度实际营收低于指引1300亿美元且伴随数据中心需求下滑说明
 
 ### counter_thesis: unknown
 
-地缘政治风险已被量化（中国收入不计入展望）、出口管制监管压力有新设委员会佐证、创始人涉外情报调查已披露，但证据缺少替代性芯片夺取份额的具体数据、需求放缓场景压测及估值层面反驳，反论考察不完整。
+证据记录了两条主要反论路径：一是中国市场出口管制导致NVIDIA主动将中国数据中心算力营收排除在Q4指引之外；二是Jensen Huang因外国情报事件引发董事会独立调查（尚未结案），叠加短暂的CEO继任风险。然而证据中缺乏对AMD/谷歌TPU/AWS Trainium替代路径、估值压缩风险和超大规模云厂商自研芯片侵蚀份额的系统性压力测试。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook
 - 支持 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
-- 缺口：AMD MI系列或Google TPU替代NVDA份额的具体市场份额数据
-- 缺口：AI资本支出放缓对NVDA收入影响的量化分析
-- 缺口：估值相对历史及同业的压力测试
+- 缺口：AMD MI系列或谷歌TPU/AWS Trainium实际侵蚀NVIDIA份额的证据
+- 缺口：估值倍数压缩场景分析
+- 缺口：美国政府进一步出口管制升级的情景
+- 缺口：超大规模客户自研ASIC占比趋势数据
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：超大规模客户公开披露削减NVDA订单转向替代算力的具体采购数据
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：任何具名超大规模客户公开披露将大比例AI训练工作负载切换至非NVIDIA硬件
+- 证伪条件：国家安全调查结论导致新的出口限制或高管处置
 
 ### management_governance: unknown
 
-Jensen Huang已于2026年11月23日恢复职务，但独立调查委员会明确声明调查将进行至结论，且公司仍在配合持续进行的政府调查和询问，存在未解决的调查，依规则不能评为pass。
+Jensen Huang于2026年11月12日辞职，11月23日恢复职位，但董事会明确声明独立调查将进行至结束，外国情报事件调查尚未结案。存在未解决的正式调查（聘请Wachtell Lipton独立律师）以及新设国家安全与出口管制监督委员会。按规则，开放调查不能评Pass。
 
 - 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board
-- 支持 [ev_05d4ecc300e80577](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) (primary-document): Colette Kress, current Executive Vice President and Chief Financial Officer of NVIDIA, has agreed to serve as Interim Chief Executive Officer
-- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
-- 缺口：独立调查的最终结论或政府调查的结案证明
-- 缺口：首席合规官新职位的任命公告
+- 支持 [ev_2c208231382245a5](https://nvidianews.nvidia.com/news/statement-from-the-independent-members-of-the-nvidia-board) (primary-document): The independent members of the NVIDIA Board have retained former acting U.S. Attorney of the Southern District of New York Joon H. Kim and his firm Wachtell, Lipton, Rosen & Katz to conduct a thorough and independent investigation
+- 反证 [ev_05d4ecc300e80577](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) (primary-document): Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately
+- 缺口：独立调查的最终结论
+- 缺口：首席合规官（新职位）的任命进展
+- 缺口：调查对出口许可或政府合同的潜在影响披露
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：调查结论披露且未发现违规或所有政府调查正式结案的书面声明
+- 证伪条件：调查结论披露CEO存在违规行为或导致新的制裁/出口限制
 
 ## OABI · complete
 
@@ -5523,7 +5514,7 @@ Prime Medicine拥有Prime Editing平台技术和LNP肝脏递送平台，但这�
 
 ## RDNT · complete
 
-审查记录：`state/serenity-reviews/RDNT-claude-6eb9803fb16d49591836.json`
+审查记录：`state/serenity-reviews/RDNT-claude-f8a8243d1b5f6413dec0.json`
 
 ### supply_chain_map: pass
 
@@ -5625,11 +5616,10 @@ AI 业务约占收入 5%，主体是影像中心运营。
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Berger 和 CFO Stolper 均于 2026年11月9日亲签10-Q，确认在任；代理声明无任何法律程序披露；职称变更仅涉及下级高管（Forthuber、Hames、Patel），核心领导层不受影响，亦无继任空缺。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Berger 和 CFO Stolper 均于 2026 年 11 月 9 日亲签 10-Q，确认在任；代理声明无任何需披露的法律程序；Forthuber/Hames/Patel 职称变动仅涉及分部运营，不影响公司级 CEO/CFO；无继任空缺或临时职务。唯一关注点为首席法律官 Katz 近日公开卖出约 100 万美元股票，且未见 10b5-1 计划标注。
 
 - 支持 [ev_e92df83ea24db47d](https://www.sec.gov/Archives/edgar/data/790526/000162828026072345/rdnt-20260930.htm) (primary-document): By: /s/ Howard G. Berger, M.D. Howard G. Berger, M.D., President and Chief Executive Officer (Principal Executive Officer) Date: November 9, 2026 By: /s/ Mark D. Stolper Mark D. Stolper, Chief Financial Officer (Principal Financial and Accounting Officer)
 - 支持 [ev_23f5d928746d2cca](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): Howard G. Berger, M.D. - President and Chief Executive Officer (our principal executive officer) · Mark D. Stolper - Executive Vice President and Chief Financial Officer (our principal financial officer)
-- 支持 [ev_b235d1c398356944](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): Howard G. Berger, M.D . has served as President and Chief Executive Officer of RadNet and its predecessor entities since 1987.
 - 支持 [ev_ec71b4cc364be3cc](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): None of our current directors or executive officers have been, during the past 10 years, involved in any legal proceedings required to be disclosed pursuant to Item 401(t) of Regulation S-K.
 - 支持 [ev_341052c9f1f40de5](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): There have been no material proceedings to which any director, executive officer or affiliate of the Company, any owner of record or beneficially of more than five percent of any class of voting securities of the Company, or any associate of any such director, executive officer, affiliate of the Company, or security holder is a party adverse to the Company or any of its subsidiaries or has a material interest adverse to the Company or any of its subsidiaries.
 - 支持 [ev_3eca75137def773e](https://www.sec.gov/Archives/edgar/data/790526/000168316826003086/radnet_idef14a.htm) (primary-document): three of the above Named Executive Officers had their job titles changed effective as of January 1, 2026 as shown below. Name New Title Stephen Forthuber President and Chief Executive Officer – Eastern Operations Norman Hames President and Chief Executive Officer – Western Operations Mital Patel Executive Vice President and Chief Operating Officer
@@ -6819,104 +6809,79 @@ XBRL标签在2023、2024、2025三个财务年度均标记了PrecisionMedicine�
 
 ## WGS · complete
 
-审查记录：`state/serenity-reviews/WGS-claudecli-d03f8b170d3f3b7005d9.json`
+审查记录：`state/serenity-reviews/WGS-claudecli-bbb2ea0ede1c1f9d18cc.json`
 
-### supply_chain_map: partial
+### supply_chain_map: unknown
 
-XBRL标签揭示了部分供应链结构：上游有SupplierA（诊断试剂盒和材料的关联方采购），公司产品为基因诊断测试，下游有三类付款方（第三方保险、机构客户、自费）。但缺乏具体供应商名称、地理集中度和替代难度的叙述性描述。
+证据中仅有财务数据，无上游原材料投入、公司产品描述或下游客户关系的具体信息，无法绘制供应链图谱。
 
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:SupplierConcentrationRiskMember us-gaap:CostOfGoodsTotalMember wgs:SupplierAMember
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestThirdPartyInsuranceMember
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestInstitutionalCustomersMember
-- 支持 [ev_047bbe73ed56d9e8](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:PurchaseOfDiagnosticTestingKitsAndMaterialsMember us-gaap:RelatedPartyMember
-- 缺口：具体供应商名称及其在成本中的占比百分比
-- 缺口：供应链各节点的地理分布和集中度数据
-- 缺口：替代供应商的可用性和切换时间
-- 证伪条件：如果SupplierA占成本比例低于10%，供应链集中度论点不成立
+- 缺口：公司具体产品或服务描述
+- 缺口：上游供应商或原材料依赖
+- 缺口：下游客户群体及关系
 
 ### chokepoint_evidence: unknown
 
-证据包中没有任何关于基因诊断行业供应集中度或替代壁垒的具体数据。虽然存在SupplierConcentrationRisk的XBRL标签，但没有披露具体百分比或说明GeneDx在供应链中是否占据不可替代的瓶颈位置。基因诊断市场有多家竞争者（Invitae、Illumina等），仅凭AI相关性不足以认定为chokepoint。
+证据中无任何供应集中度、替代壁垒或市场垄断地位的信息，仅凭行业标签无法判断是否存在卡口。
 
-- 缺口：GeneDx在全基因组测序市场的市场份额数据
-- 缺口：供应商集中度的具体百分比
-- 缺口：下游客户切换成本或锁定期的证据
-- 缺口：与竞争对手的技术差异化证据
-- 证伪条件：如果其他基因诊断公司能以相似成本和周转时间提供同等测试，则无chokepoint
-- 证伪条件：如果Illumina等测序平台供应商可自由向所有实验室供货，则上游无瓶颈
+- 缺口：供应节点集中度数据
+- 缺口：替代路径及切换成本
+- 缺口：市场份额或竞争对手信息
 
-### customer_dependency: partial
+### customer_dependency: unknown
 
-XBRL标签证实存在PayorA和PayorB的客户集中度风险披露（收入和应收账款），以及PayorC的应收账款集中度。这说明有实际付费客户，但证据包中缺乏具体集中度百分比、付款方名称或采用率数据。收入按第三方保险、机构客户和自费三个渠道分类报告。
+证据中无任何客户名称、合同关系或采购承诺的披露，无法验证客户依赖关系。
 
-- 支持 [ev_9b81dbb7079d4a4d](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember wgs:PayorAMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_9b81dbb7079d4a4d](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember wgs:PayorBMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember wgs:PayorCMember us-gaap:AccountsReceivableMember
-- 缺口：PayorA和PayorB各占收入的具体百分比
-- 缺口：付款方的具体身份（商业保险还是政府付款方）
-- 缺口：客户续约率或测试量增长趋势
-- 证伪条件：如果单一付款方占收入超过50%，则存在严重客户集中风险而非健康的依赖关系
+- 缺口：已披露的客户名称
+- 缺口：客户集中度数据
+- 缺口：设计获胜或合作协议公告
 
-### pure_play: partial
+### pure_play: unknown
 
-所有收入细分均为诊断测试类别（第三方保险、机构客户、自费），且公司收购了Fabric Genomics以增强AI解读能力，显示聚焦于基因组诊断。但证据包中缺乏各细分的具体收入金额或百分比，也无法确认是否100%收入来自基因组诊断主题。
+证据中无业务分部收入拆分，无法评估主题收入占比。研发支出数据存在，但不能直接反映业务专注度。
 
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestThirdPartyInsuranceMember 2026-07-01 2026-09-30
-- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestSelfPayMember 2026-07-01 2026-09-30
-- 支持 [ev_76d9b3444ecd3520](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:FabricGenomicsInc.Member 2025-04-15 2025-04-15
-- 缺口：各收入细分的具体金额和占比
-- 缺口：基因组诊断测试占总收入的百分比确认
-- 缺口：是否有非诊断业务线（如数据服务、研究服务）
-- 证伪条件：如果存在大量非基因组诊断收入（如传统实验室服务），纯度将显著降低
+- 缺口：业务分部收入拆分
+- 缺口：非核心业务占比说明
 
 ### multi_node_control: unknown
 
-证据包未显示GeneDx控制两个以上相连供应链节点的具体证据。公司进行诊断测试并收购了Fabric Genomics（AI解读），这可能构成'测试执行+AI解读'两个节点，但缺乏关于这两个节点之间的具体控制力和不可替代性的证据。
+证据中无供应链节点控制信息，无法判断公司是否控制两个以上相连节点。
 
-- 缺口：GeneDx自有测序能力vs外包的具体信息
-- 缺口：Fabric Genomics AI平台的独特性和市场地位
-- 缺口：从样本采集到报告出具的完整垂直整合证据
-- 证伪条件：如果GeneDx的测序和解读均可由第三方轻易替代，则不存在多节点控制
+- 缺口：供应链节点控制证据
+- 缺口：垂直整合程度说明
 
 ### earnings_validation: partial
 
-XBRL数据提供了实际财务结果：Q3 2026收入$123.1M（同比+5.4%），净亏损$12.3M，YTD经营现金流-$72.0M，现金$96.1M。收入增长但仍在亏损，现金仅覆盖约12个月的消耗。公司有Blackstone贷款融资渠道。财务数据真实但未显示盈利路径，且缺乏与AI药物发现主题直接相关的收入分解。
+有带日期的实际财务数据：季度营收1.231亿美元，同比增长5.4%，净亏损1,233万美元；公司已有商业收入，非纯研发阶段。但增速温和，且年初至今经营现金流出7,199万美元，期末现金仅9,614万美元，现金流出力度较大，限制了盈利论据的支撑力度。
 
 - 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 123,101,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 116,743,000, a change of +5.4%
 - 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -12,327,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 96,139,000 for as of 2026-09-30
-- 反证 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30
-- 缺口：毛利率趋势及盈利时间表
-- 缺口：AI相关收入或药物发现主题的具体收入贡献
-- 缺口：未来12个月的资金充足性管理层讨论
-- 证伪条件：如果经营现金流持续为负且无法获得新融资，公司可能在12个月内面临资金短缺
-- 证伪条件：如果收入增速持续放缓至低个位数，估值论点难以成立
+- 反证 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 缺口：毛利率及分部利润率数据
+- 缺口：未来指引或收入驱动因素说明
+- 证伪条件：若季度营收出现负增长或现金加速消耗
+- 证伪条件：若披露主要客户流失
 
 ### counter_thesis: partial
 
-可识别的主要风险：(1) 现金$96M vs YTD经营现金流出$72M（9个月），年化约$96M，现金跑道约12个月，存在融资风险；(2) 供应商集中风险（SupplierA）；(3) 客户集中于少数付款方；(4) 仍在亏损。公司有Blackstone贷款但具体条款不明。证据包缺乏竞争格局、替代威胁和估值分析的数据。
+可从财务数据推导出融资风险：截至2026-09-30现金9,614万美元，而年初至今九个月经营现金流出7,199万美元，折算年化约9,600万美元，现金跑道约12个月，存在增发稀释风险。证据不涵盖替代威胁、地缘政治或竞争对手侵蚀，供给侧、需求侧及估值层面压力测试均无法从现有资料中完成。
 
 - 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 96,139,000 for as of 2026-09-30
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30
-- 支持 [ev_047bbe73ed56d9e8](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:SecuredDebtMember wgs:BlackstoneLoanAgreementMember 2026-02-27
-- 缺口：竞争对手（Invitae、Illumina等）的市场份额和定价对比
-- 缺口：保险报销政策变化对收入的潜在影响
-- 缺口：AI药物发现领域的替代方案和技术风险
-- 缺口：估值倍数与同行对比
-- 证伪条件：如果保险公司缩减基因诊断报销范围，收入将大幅下降
-- 证伪条件：如果现金跑道不足12个月且无新融资，可能被迫稀释性增发
-- 证伪条件：如果Illumina或其他平台商向下游整合提供诊断服务，GeneDx面临替代风险
+- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 缺口：竞争替代威胁或市场份额变化
+- 缺口：地缘政治或监管风险
+- 缺口：估值相对同业比较
+- 缺口：替代技术路线（如短读测序平台）的威胁
+- 证伪条件：若未来季度经营现金流出加速超过当前水平且无新融资
+- 证伪条件：若主要竞争对手宣布在同一细分市场大幅降价
 
 ### management_governance: unknown
 
-证据包中没有关于管理层背景、领导层变动、治理结构或调查事项的任何叙述性信息。XBRL标签和10-Q封面页仅提供公司注册信息，无法评估管理层质量或治理风险。
+证据中无任何管理层、董事会构成、薪酬结构或治理事项的信息，无法评估管理层质量与公司治理。
 
-- 缺口：CEO和关键高管的背景和任期信息
-- 缺口：董事会构成和独立性
-- 缺口：近期管理层变动或离职
-- 缺口：任何未决调查或治理争议
-- 证伪条件：如果存在未披露的SEC调查或管理层欺诈，治理评级将立即降为fail
+- 缺口：管理层背景及任期
+- 缺口：董事会独立性信息
+- 缺口：内部调查或监管处罚披露
 
 ## WRBY · complete
 

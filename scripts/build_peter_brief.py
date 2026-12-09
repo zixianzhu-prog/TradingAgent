@@ -117,8 +117,9 @@ def ledger_summary() -> str:
     nominal = [t for t in tests if t.get("p") is not None and t["p"] < 0.05]
     kept = [t for t in tests if t.get("survives")]
     return (f"一共测了 {len(tests)} 个假设：不校正时 p < 0.05 的 {len(nominal)} 个（{'、'.join(t['name'] for t in nominal) or '无'}）；"
-            f"按 Benjamini-Hochberg 把错误发现率控制在 10% 以后，站得住的 {len(kept)} 个。所以现有规则都是\"不要因为某个事件就买\"的保守纪律，"
-            "没有一条是靠回测证明能赚钱的买入信号（outputs/backtest-ledger.md）")
+            f"按 Benjamini-Hochberg 把错误发现率控制在 10% 以后，站得住的 {len(kept)} 个"
+            + (f"（{'、'.join(t['name'] + '：' + t['detail'] for t in kept)}；这是风险信号，用于复核持仓，不是买入信号）" if kept else "")
+            + "。买入方面的规则都是\"不要因为某个事件就买\"的保守纪律，没有一条是靠回测证明能赚钱的买入信号（outputs/backtest-ledger.md）")
 
 
 def dip_sentence(g: dict) -> str:

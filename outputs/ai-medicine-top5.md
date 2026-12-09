@@ -10,7 +10,7 @@
 | 4 | SDGR | Schrodinger | 80.7 | 78 |  |
 | 5 | ISRG | Intuitive Surgical | 79.7 | 72 |  |
 | 6 | SOPH | SOPHiA GENETICS | 78.7 | 80 |  |
-| 7 | GEHC | GE HealthCare Technologies | 76.3 | 66 |  |
+| 7 | GEHC | GE HealthCare Technologies | 76.3 | 64 |  |
 | 8 | RXRX | Recursion Pharmaceuticals | 75.3 | 81 |  |
 | 9 | NTRA | Natera | 75.0 | 72 |  |
 | 10 | TEM | Tempus AI | 73.7 | 73 |  |

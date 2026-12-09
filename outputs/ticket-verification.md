@@ -34,11 +34,6 @@
 | HNGE | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 358.47900000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 354.197 (2026-09-30) | 1.19% | 通过 |
 | HNGE | 过去12个月收入 | SEC XBRL TTM（百万美元）: 800.82 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 939.9 (日期未知) | 17.37% | 通过 |
 | HNGE | 限价 | 单子 limitPrice: 149.39 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 149.39 (日期未知) | 0.00% | 通过 |
-| HTFL | 收盘价 | yfinance 未复权收盘价: 44.63999938964844 (2026-12-07) | Nasdaq 收盘价: 44.64 (2026-12-07) | 0.00% | 通过 |
-| HTFL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 87887561 (2026-10-31) | yfinance sharesOutstanding: 87887561 (日期未知) | 0.00% | 通过 |
-| HTFL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 177.141 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 167.7 (2026-09-30) | 5.33% | **不通过 🔴** |
-| HTFL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 238.656 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 291.6 (日期未知) | 22.18% | 通过 |
-| HTFL | 限价 | 单子 limitPrice: 37.25 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 37.25 (日期未知) | 0.00% | 通过 |
 | CBLL | 收盘价 | yfinance 未复权收盘价: 29.420000076293945 (2026-12-07) | Nasdaq 收盘价: 29.42 (2026-12-07) | 0.00% | 通过 |
 | CBLL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 38835010 (2026-10-30) | yfinance sharesOutstanding: 38835010 (日期未知) | 0.00% | 通过 |
 | CBLL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 117.46699999999998 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 117.5 (2026-09-30) | 0.03% | 通过 |
@@ -61,7 +56,5 @@
 - HNGE 流通股数：SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - HNGE 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=211.55、RestrictedCashAndCashEquivalents=4.28、AvailableForSaleSecuritiesDebtSecuritiesCurrent=83.10、AvailableForSaleSecuritiesDebtSecuritiesNoncurrent=59.54；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - HNGE 过去12个月收入：SEC 最近一季 ×4（百万美元）: 940.0（2026-09-30）；模型 = 最近一季 ×4（940.0）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
-- HTFL 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=31.65、RestrictedCash=4.70、RestrictedCashNoncurrent=4.70、ShortTermInvestments=136.09；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- HTFL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 291.6（2026-09-30）；模型 = 最近一季 ×4（291.6）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - CBLL 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=41.99、MarketableSecuritiesCurrent=75.48；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - CBLL 过去12个月收入：SEC 最近一季 ×4（百万美元）: 117.2（2026-09-30）；模型 = 最近一季 ×4（117.2）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）

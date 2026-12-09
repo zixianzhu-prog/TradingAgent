@@ -1,6 +1,6 @@
 # SEC 13D/13G 重要股东雷达
 
-> 状态：ok。覆盖队列 65 家；文件 377 份；13D 36；13G 341。
+> 状态：ok。覆盖队列 65 家；文件 377 份；13D 37；13G 340。
 
 > 13D/13G 证明重要股东的受益所有权，不等于公司获得新融资。13D 可能带有影响控制的意图；13G 通常是被动或合格机构申报。
 
@@ -10,6 +10,7 @@
 
 | 日期 | 公司 | 基金 | 持股比例 | 首次/修订 | 文件 | 来源 |
 |---|---|---|---:|---|---|---|
+| 2026-12-08 | CBIO | Fairmount Funds Management LLC | 14.71% | 修订 | SCHEDULE 13D/A | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000110465926135621/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-11-25 | YARW | Logos Global Management LP | 9.50% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1566044/000093583626000662/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-17 | YARW | Logos Global Management LP | 9.99% | 修订 | SCHEDULE 13G/A | [SEC](https://www.sec.gov/Archives/edgar/data/1566044/000093583626000626/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | IMTX | Vestal Point Capital, LP | 9.90% | 首次 | SCHEDULE 13G | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000090266426004576/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -98,6 +99,7 @@
 
 | 日期 | 公司 | 文件 | 申报人 | 持股比例 | 类型 | 来源 |
 |---|---|---|---|---:|---|---|
+| 2026-12-08 | CBIO | SCHEDULE 13D/A | Fairmount Funds Management LLC | 14.71% | potential-control-or-active | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000110465926135621/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-12-07 | JANX | SCHEDULE 13G | Federated Hermes, Inc. | 5.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1817713/000162363226001801/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-12-01 | IBIO | SCHEDULE 13G/A | Coastlands Capital LP | 9.99% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000110465926133006/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-30 | CRBP | SCHEDULE 13G | TANG CAPITAL MANAGEMENT, LLC | 7.20% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000121465926014882/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -331,7 +333,6 @@
 | 2026-05-15 | ODTX | SCHEDULE 13D | Jeito II S.L.P. | 7.80% | potential-control-or-active | [SEC](https://www.sec.gov/Archives/edgar/data/1882782/000095010326007273/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-05-15 | IMTX | SCHEDULE 13G/A | Vestal Point Capital, LP | 4.60% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000090266426002549/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | IMTX | SCHEDULE 13G | The Toronto-Dominion Bank | 5.50% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000094726326000045/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-05-15 | CBIO | SCHEDULE 13G/A | TANG CAPITAL MANAGEMENT, LLC | 4.21% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000121465926006496/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | JANX | SCHEDULE 13G/A | JANUS HENDERSON GROUP PLC | 6.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1817713/000127417326000148/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | CGEM | SCHEDULE 13G/A | BIOTECHNOLOGY VALUE FUND L P | 9.99% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1789972/000092189526001387/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | KROS | SCHEDULE 13G | Nantahala Capital Management, LLC | 6.90% | passive-or-qualified-institution | [SEC](https://www.sec.gov/Archives/edgar/data/1664710/000110465926062702/xslSCHEDULE_13G_X02/primary_doc.xml) |
