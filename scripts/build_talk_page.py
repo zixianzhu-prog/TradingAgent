@@ -149,7 +149,7 @@ def build() -> str:
             h = re.search(r'<h2 id="([^"]+)">(.*?)</h2>', s, re.S)
             if h:
                 items += f'<li><a href="#{h.group(1)}">{re.sub(r"<[^>]+>", "", h.group(2)).strip()}</a></li>'
-        nav += f'<li class="grp"><a href="#{gid}">{html.escape(label)}</a><ol>{items}</ol></li>'
+        nav += f'<li class="grp"><a href="#{gid}">{html.escape(label)}</a></li>'   # group titles only, no sub-sections
         body += f'<h2 class="group-h" id="{gid}">{html.escape(label)}</h2>' + "".join(s for _, s in parts)
     for a, b in NEUTRAL:
         body = body.replace(a, b)
