@@ -1,0 +1,43 @@
+{
+  "_note": "People a human has confirmed to be the same individual across sources. Read by scripts/new_company_funding.py; a confirmed match is shown without the 'needs confirmation' caveat.",
+  "confirmations": [
+    {
+      "company": "Pathos AI, Inc.",
+      "person": "Eric Lefkofsky",
+      "ticker": "TEM",
+      "trackedName": "Eric P Lefkofsky",
+      "confirmedBy": "user",
+      "date": "2026-12-09",
+      "note": "Pathos AI director Eric Lefkofsky is Tempus AI's founder, CEO and chairman.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1724979/000199937123001230/pathos_sctot-122723.htm",
+          "quote": "Ryan Fukushima and Eric Lefkofsky are the directors of Merger Sub."
+        }
+      ]
+    },
+    {
+      "company": "Pathos AI, Inc.",
+      "person": "Ryan Fukushima",
+      "ticker": "TEM",
+      "trackedName": "Ryan Fukushima",
+      "confirmedBy": "user, checked against SEC filings",
+      "date": "2026-12-09",
+      "note": "Pathos AI co-founder and CEO; Tempus AI chief operating officer since September 2015; his Tempus base salary is prorated 75% for the time he spends on Pathos AI.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1724979/000199937123001230/pathos_sctot-122723.htm",
+          "quote": "The executive officers of Parent are Ryan Fukushima, its Co-founder and Chief Executive Officer"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312525034442/d870966ds1.htm",
+          "quote": "Ryan Fukushima has served as our Chief Operating Officer since September 2015."
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1717115/000119312525034442/d870966ds1.htm",
+          "quote": "Fukushima’s base salary represents a 75% proration based on the amount of time he devotes to outside activities with respect to Pathos AI, Inc."
+        }
+      ]
+    }
+  ]
+}

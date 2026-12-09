@@ -124,8 +124,8 @@
 
 已售 $237,523,833；融资总额 $299,999,913；首次出售 2026-08-21；[Form D](https://www.sec.gov/Archives/edgar/data/1967854/000196785426000002/primary_doc.xml)。
 
-- 核心人物（全名一致，需人工确认是同一人）：Eric Lefkofsky（本公司 Director）= 我们追踪的 TEM Eric P Lefkofsky（CEO and Chairman，创始人）。
-- 核心人物（全名一致，需人工确认是同一人）：Ryan Fukushima（本公司 Director）= 我们追踪的 TEM Ryan Fukushima（CEO, Data）。
+- 核心人物（已人工确认是同一人）：Eric Lefkofsky（本公司 Director）= 我们追踪的 TEM Eric P Lefkofsky（CEO and Chairman，创始人）。
+- 核心人物（已人工确认是同一人）：Ryan Fukushima（本公司 Director）= 我们追踪的 TEM Ryan Fukushima（CEO, Data）。
 - 公司名 AI 关键词：AI；原文：Pathos AI, Inc.（未据此推断具体论文）。
 
 ## Endogenex, Inc.

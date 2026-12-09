@@ -187,11 +187,12 @@ def newco_rows(limit: int = 6) -> str:
         clues = []
         for m in c.get("matches", []):
             if m.get("type") == "tracked_person":
-                clues.append(f"我们追踪的 {m['ticker']} {m['trackedName']}（{m.get('title') or '职务未列明'}）任本公司{'、'.join(m.get('relationships') or []) or '关联人'}")
+                clues.append(f"我们追踪的 {m['ticker']} {m['trackedName']}（{m.get('title') or '职务未列明'}）任本公司{'、'.join(m.get('relationships') or []) or '关联人'}"
+                             + ("（已人工确认是同一人）" if m.get("confirmed") else "（需人工确认是同一人）"))
             elif m.get("type") == "scientist" and m.get("strong"):
                 # Unique-name matches stay in outputs/new-company-funding.md: too often a different person to show Peter.
                 kind = "作者机构含公司名"
-                clues.append(f"{m['person']}：OpenAlex {kind}，近 5 年论文 {m.get('recentWorksCount')} 篇（{'、'.join((m.get('topics') or [])[:2]) or '主题未列明'}）")
+                clues.append(f"{m['person']}：OpenAlex {kind}，近 5 年论文 {m.get('recentWorksCount')} 篇（{'、'.join((m.get('topics') or [])[:2]) or '主题未列明'}）（需人工确认是同一人）")
         if c.get("ipo"):
             clues.insert(0, f"已递交上市申请：{c['ipo']['form']}（{c['ipo']['date']}）")
         if clues:
@@ -202,7 +203,7 @@ def newco_rows(limit: int = 6) -> str:
     out = []
     for sold, name, url, clues in rows[:limit]:
         out.append(f'<tr><td><a href="{esc(url)}" rel="noopener" target="_blank">{esc(name)}</a></td><td>${sold / 1e6:,.1f}M</td>'
-                   f'<td>{"<br>".join(esc(x) for x in clues[:3])}（需人工确认是同一人）</td></tr>')
+                   f'<td>{"<br>".join(esc(x) for x in clues[:3])}</td></tr>')
     return "".join(out)
 
 

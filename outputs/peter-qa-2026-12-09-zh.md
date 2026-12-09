@@ -47,7 +47,7 @@ Serenity 备忘录给的是试探档，起点就是 1%；Caris 过去 6 个月�
 ## 四、Peter 的各项要求
 
 **Q13：新领域、新公司、融到钱，你们怎么找？**
-三条线：每天读 SEC 的 Form D 私募申报（近 90 天医疗 551 份），把高管董事和我们追踪的核心人物、论文作者对上，例如 Pathos AI 已售 2.38 亿美元，董事里有 Tempus 创始人 Lefkofsky；NIH 的 SBIR 政府资助，小公司常在私募之前先拿到，近三个财年 217 家 AI 医疗小公司、107 家拿到二期；还有反向读 FDA 的 1614 个 AI 器械授权，找出候选池之外的上市公司，新找到 18 家。
+三条线：每天读 SEC 的 Form D 私募申报（近 90 天医疗 551 份），把高管董事和我们追踪的核心人物、论文作者对上，例如 Pathos AI 已售 2.38 亿美元，董事里有 Tempus 创始人 Lefkofsky，联合创始人兼 CEO Ryan Fukushima 从 2015 年起就是 Tempus 的首席运营官，Tempus 的 S-1 写明他的工资按 75% 折算，因为要分时间给 Pathos（都对过 SEC 原文）；NIH 的 SBIR 政府资助，小公司常在私募之前先拿到，近三个财年 217 家 AI 医疗小公司、107 家拿到二期；还有反向读 FDA 的 1614 个 AI 器械授权，找出候选池之外的上市公司，新找到 18 家。
 
 **Q14：10 亿美元以下的公司有什么？**
 FDA 器械名单里新找到 5 家 10 亿以下的上市公司：ClearPoint Neuro、Orthofix、3D Systems、QT Imaging、Renalytix，正在走 Serenity 审查。现在能给试探仓的只有 SOPHiA。

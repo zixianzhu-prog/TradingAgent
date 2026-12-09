@@ -145,6 +145,18 @@ def scientist_matches(filing, cache):
     return matches
 
 
+def _confirmed() -> set:
+    """Identity matches a person has confirmed (trend-agent/identity-confirmations.json)."""
+    try:
+        data = json.loads((ROOT / 'trend-agent/identity-confirmations.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return set()
+    return {(c['company'], c['person'], c['ticker']) for c in data.get('confirmations', [])}
+
+
+CONFIRMED = _confirmed()
+
+
 def build(radar, frontier, key_people=None, person_cache=None):
     works = frontier.get('works', [])
     tracked = people_index(key_people)
@@ -176,6 +188,8 @@ def build(radar, frontier, key_people=None, person_cache=None):
                 matches.append({'type': 'tracked_person', 'person': person['name'], 'relationships': person.get('relationships', []),
                                 'ticker': hit['ticker'], 'listedCompany': hit['company'], 'title': hit['title'],
                                 'founder': hit['founder'], 'trackedName': hit['name'], 'candidate': True})
+                if (filing.get('company'), person['name'], hit['ticker']) in CONFIRMED:
+                    matches[-1].update(candidate=False, confirmed=True)
         matches.extend(scientist_matches(filing, person_cache or {}))
         ai = AI.search(filing.get('company') or '')
         if ai:
@@ -258,7 +272,8 @@ def render(data):
                 lines.append(f"- 同名候选（需人工确认）：关联人 {m['person']}（{', '.join(m['relationships']) or '关系未列明'}），作者 {m['author']}；[{m['paperTitle']}]({m['paperUrl']})。")
             elif m['type'] == 'tracked_person':
                 role = '、'.join(m['relationships']) or '关系未列明'
-                lines.append(f"- 核心人物（全名一致，需人工确认是同一人）：{m['person']}（本公司 {role}）= 我们追踪的 {m['ticker']} {m['trackedName']}（{m['title'] or '职务未列明'}{'，创始人' if m['founder'] else ''}）。")
+                tag = '已人工确认是同一人' if m.get('confirmed') else '全名一致，需人工确认是同一人'
+                lines.append(f"- 核心人物（{tag}）：{m['person']}（本公司 {role}）= 我们追踪的 {m['ticker']} {m['trackedName']}（{m['title'] or '职务未列明'}{'，创始人' if m['founder'] else ''}）。")
             elif m['type'] == 'technology':
                 lines.append(f"- 技术词组：{m['phrase']}；公司原文：{m['sourceText']}；[{m['paperTitle']}]({m['paperUrl']})。")
             elif m['type'] == 'company_ai':
