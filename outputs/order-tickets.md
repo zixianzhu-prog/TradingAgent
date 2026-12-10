@@ -1,10 +1,10 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-09T14:58；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-10T02:04；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
-合计目标仓位 5.0%，现在可买 5.0%；模拟买入 1，模拟试探仓 5，等待 17，回避 1。
+合计目标仓位 5.0%，现在可买 5.0%；模拟买入 1，模拟试探仓 5，等待 20，回避 1。
 
 | 动作 | 股票 | 价格 | 限价 | 安全底线 | 仓位（现在） | 理由 |
 |---|---|---:|---:|---:|---:|---|
@@ -13,7 +13,7 @@
 | **模拟试探仓** | SDGR | $24.41 | $29.26 | $25.24 | 1.0%（1.0%） | Price $24.41 is below the safety floor $25.24: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | SOPH | $6.81 | $9.25 | $7.11 | 0.5%（0.5%） | Price $6.81 is below the safety floor $7.11: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | CERT | $11.06 | $14.49 | $12.51 | 1.0%（1.0%） | Price $11.06 is below the safety floor $12.51: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | HNGE | $123.26 | $149.39 | $88.21 | 1.0%（1.0%） | Price $123.26 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
+| **模拟试探仓** | HNGE | $122.65 | $149.39 | $88.21 | 1.0%（1.0%） | Price $122.65 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the  |
 | **等待** | HTFL | $45.36 | $37.25 | $23.46 | — | Price $45.36 is 22% above $37.25; it implies 24% growth a year against 19% in the base case |
 | **等待** | CBLL | $29.44 | $26.35 | $17.05 | — | Price $29.44 is 12% above $26.35; it implies 19% growth a year against 16% in the base case |
 | **等待** | ISRG | $424.28 | $315.84 | $188.47 | — | Price $424.28 is 34% above $315.84; it implies 20% growth a year against 12% in the base case |
@@ -23,15 +23,18 @@
 | **等待** | RDNT | $72.55 | $45.21 | $26.69 | — | Price $72.55 is 60% above $45.21; it implies 18% growth a year against 9% in the base case |
 | **等待** | GH | $168.80 | $85.62 | $53.27 | — | Evidence incomplete: primary-source completeness 48 is below the bar |
 | **等待** | ABCL | $11.23 | $2.44 | $1.43 | — | Price $11.23 is 360% above net cash $2.44 a share: the market pays $2,849M for the pipeline and platform (17.5 years of burn) |
-| **等待** | IRD | $4.82 | $2.42 | $0.68 | — | Price $4.82 is 99% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
-| **等待** | GLUE | $9.44 | $6.76 | $2.94 | — | Price $9.44 is 40% above net cash $6.76 a share: the market pays $229M for the pipeline and platform (1.4 years of burn) |
-| **等待** | IAM | $17.25 | $3.33 | $2.62 | — | Price $17.25 is 418% above the rNPV base value $3.33; it implies $7,277M peak sales for the lead asset |
-| **等待** | ODTX | $20.04 | $6.78 | $0.29 | — | Price $20.04 is 196% above net cash $6.78 a share: the market pays $638M for the pipeline and platform (4.1 years of burn) |
-| **等待** | CARL | $25.38 | $16.64 | $13.46 | — | Price $25.38 is 52% above $16.64; it implies 32% growth a year against 29% in the base case |
-| **等待** | GRAL | $111.97 | $21.15 | $21.15 | — | Price $111.97 is 429% above $21.15; it implies 53% growth a year against 4% in the base case |
-| **等待** | OABI | $4.98 | $0.34 | $0.34 | — | Price $4.98 is 1365% above $0.34; it implies 36% growth a year against -29% in the base case |
-| **等待** | FRNM | $8.70 | $1.62 | $0.21 | — | Price $8.7 is 437% above net cash $1.62 a share: the market pays $789M for the business (10.1 years of burn) |
-| **回避** | IQV | $264.12 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
+| **等待** | IRD | $4.83 | $2.42 | $0.68 | — | Price $4.83 is 100% above the rNPV base value $2.42; it implies $2,377M peak sales for the lead asset |
+| **等待** | GLUE | $9.38 | $6.76 | $2.94 | — | Price $9.38 is 39% above net cash $6.76 a share: the market pays $224M for the pipeline and platform (1.4 years of burn) |
+| **等待** | IAM | $17.27 | $3.33 | $2.62 | — | Price $17.27 is 419% above the rNPV base value $3.33; it implies $7,277M peak sales for the lead asset |
+| **等待** | ODTX | $19.06 | $6.78 | $0.29 | — | Price $19.06 is 181% above net cash $6.78 a share: the market pays $591M for the pipeline and platform (3.8 years of burn) |
+| **等待** | CARL | $25.66 | $16.64 | $13.46 | — | Price $25.66 is 54% above $16.64; it implies 32% growth a year against 29% in the base case |
+| **等待** | GRAL | $111.44 | $21.15 | $21.15 | — | Price $111.44 is 427% above $21.15; it implies 53% growth a year against 4% in the base case |
+| **等待** | OABI | $4.90 | $0.34 | $0.34 | — | Price $4.9 is 1341% above $0.34; it implies 36% growth a year against -29% in the base case |
+| **等待** | FRNM | $8.58 | $1.62 | $0.21 | — | Price $8.58 is 430% above net cash $1.62 a share: the market pays $776M for the business (9.9 years of burn) |
+| **等待** | BFLY | $6.11 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
+| **等待** | XRAY | $8.24 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
+| **等待** | BRKR | $57.95 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
+| **回避** | IQV | $266.06 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 
 ## TEM · 模拟买入 1.0%（$1,000）
 
@@ -45,7 +48,7 @@
 
 - 理由：Price $18.65 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-23.7%、XBI +3.4%、同行中位数-5.7%（个股单独下跌）；60交易日：个股-34.6%、XBI +4.1%、同行中位数-1.9%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Caris Life Sciences Reports Third Quarter 2026 Financial Results and Increases 2026 Revenue Guidance Revenue growth of 27% driven by strong performance in molecular profiling services, including approximately 61,500 clinical cases, consisting of over 358,000 total oncology tests Raises 2026 revenue guidance to $1.04 to $1.05 billion, representing growth of 28% to 29% IRVING, Texas, November 04, 20）。
+- 跌破底线背景：20交易日：个股-28.7%、XBI +0.4%、同行中位数-8.1%（个股单独下跌）；60交易日：个股-30.1%、XBI -0.0%、同行中位数+0.1%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Caris Life Sciences Reports Third Quarter 2026 Financial Results and Increases 2026 Revenue Guidance Revenue growth of 27% driven by strong performance in molecular profiling services, including approximately 61,500 clinical cases, consisting of over 358,000 total oncology tests Raises 2026 revenue guidance to $1.04 to $1.05 billion, representing growth of 28% to 29% IRVING, Texas, November 04, 20）。
   - 2026-11-04 [8-K (2.02,9.01)](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000067/cai-20261104.htm)
 - 仓位调整：worst day in 6 months -22%: halved for the drawdown budget
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
@@ -56,7 +59,7 @@
 
 - 理由：Price $24.41 is below the safety floor $25.24: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-24.7%、XBI +3.4%、同行中位数-5.7%（个股单独下跌）；60交易日：个股+5.0%、XBI +4.1%、同行中位数-2.9%（无法判断下跌归因）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Schrödinger Reports Third Quarter 2026 Financial Results Third Quarter ACV of $45 Million, Representing 17% Growth Increases Full-Year 2026 ACV and Drug Discovery Revenue Guidance New York, November 4, 2026 – Schrödinger, Inc. (Nasdaq: SDGR) today announced financial results for the quarter ended September 30, 2026.）。
+- 跌破底线背景：20交易日：个股-27.0%、XBI +0.4%、同行中位数-8.1%（个股单独下跌）；60交易日：个股+17.5%、XBI -0.0%、同行中位数-0.1%（无法判断下跌归因）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Schrödinger Reports Third Quarter 2026 Financial Results Third Quarter ACV of $45 Million, Representing 17% Growth Increases Full-Year 2026 ACV and Drug Discovery Revenue Guidance New York, November 4, 2026 – Schrödinger, Inc. (Nasdaq: SDGR) today announced financial results for the quarter ended September 30, 2026.）。
   - 2026-11-04 [8-K (2.02,7.01,9.01)](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000075/sdgr-20261104.htm)
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $64.41, where even the bull case earns less than 12% a year
@@ -66,7 +69,7 @@
 
 - 理由：Price $6.81 is below the safety floor $7.11: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-13.4%、XBI +3.4%、同行中位数-5.7%（个股单独下跌）；60交易日：个股-14.4%、XBI +4.1%、同行中位数-1.9%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-03 季报预计达到指引上沿（原文：The company now expects full-year 2026 revenue to be at the upper end of its previously issued guidance range of $94 million to $96 million, reflecting strong business performance partially offset by the impact of foreign exchange rate movements at the end of the third quarter, which, if sustained would be a headwind to fourth-quarter revenue.）。
+- 跌破底线背景：20交易日：个股-8.0%、XBI +0.4%、同行中位数-8.3%（个股单独下跌）；60交易日：个股-12.3%、XBI -0.0%、同行中位数+0.1%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-03 季报预计达到指引上沿（原文：The company now expects full-year 2026 revenue to be at the upper end of its previously issued guidance range of $94 million to $96 million, reflecting strong business performance partially offset by the impact of foreign exchange rate movements at the end of the third quarter, which, if sustained would be a headwind to fourth-quarter revenue.）。
   - 2026-11-03 [6-K (Item 未提供)](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/q32026sophiageneticssa6-k.htm)
 - 仓位调整：market value $451M, under $1B: smaller cap
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
@@ -77,7 +80,7 @@
 
 - 理由：Price $11.06 is below the safety floor $12.51: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：watch，分档 starter
-- 跌破底线背景：20交易日：个股-8.8%、XBI +3.4%、同行中位数-5.7%（个股单独下跌）；60交易日：个股+31.7%、XBI +4.1%、同行中位数-2.9%（无法判断下跌归因）；近45天：8-K 1条，新闻 0条；2026-11-05 季报收窄全年指引（原文：With nine months of results reported, we are narrowing our 2026 full year revenue growth range to 2% to 3%.” Third Quarter 2026 and Recent Corporate Updates）。
+- 跌破底线背景：20交易日：个股-9.2%、XBI +0.4%、同行中位数-8.1%（个股单独下跌）；60交易日：个股+38.8%、XBI -0.0%、同行中位数-0.1%（无法判断下跌归因）；近45天：8-K 1条，新闻 0条；2026-11-05 季报收窄全年指引（原文：With nine months of results reported, we are narrowing our 2026 full year revenue growth range to 2% to 3%.” Third Quarter 2026 and Recent Corporate Updates）。
   - 2026-11-05 [8-K (2.02,9.01)](https://www.sec.gov/Archives/edgar/data/1827090/000182709026000034/certara-20261105.htm)
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $34.76, where even the bull case earns less than 12% a year
@@ -85,7 +88,7 @@
 
 ## HNGE · 模拟试探仓 1.0%（$1,000）
 
-- 理由：Price $123.26 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
+- 理由：Price $122.65 is inside the order range (consider at or below $149.39)；Serenity verdict is watch (gates still open): starter only until the upgrade condition in the memo is met
 - Serenity：watch，分档 starter
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $363.02, where even the bull case earns less than 12% a year

@@ -816,6 +816,89 @@ CEO Eric Easom为联合创始人，领导连续性有保障。2026年8月任命C
 - 证伪条件：关键高管（CEO/CFO）突然离职
 - 证伪条件：SEC对内部控制缺陷发起调查
 
+## ATEC · complete
+
+审查记录：`state/serenity-reviews/ATEC-claudecli-a4cdee15a6a903dbae4c.json`
+
+### supply_chain_map: unknown
+
+证据中仅有一条 FDA 器械授权记录（产品名称）和一条 2018 年营收数据，均未描述上游原材料投入、生产节点或下游用户关系，无法绘制供应链图谱。
+
+- 支持 [ev_507c6e886952fef8](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K252842) (fda-ai-device-list): Device: SafeOp 3: Neural Informatix System. Final decision date: 01/11/2026.
+- 缺口：上游关键原材料及供应商信息
+- 缺口：生产制造节点描述
+- 缺口：下游客户（医院、外科医生）采购关系
+- 证伪条件：若有供应商公告或采购协议披露，可建立部分图谱
+
+### chokepoint_evidence: unknown
+
+FDA 授权记录仅证明产品已获清关，明确声明不能用于建立竞争护城河。证据中无任何供应集中度数据或替代壁垒描述。
+
+- 缺口：全球同类产品供应商数量及市场份额
+- 缺口：客户再资质认证周期或切换成本数据
+- 缺口：技术专利或独占许可证据
+- 证伪条件：若竞争对手拥有同等 FDA 清关的同类神经监测设备，则不构成瓶颈节点
+
+### customer_dependency: unknown
+
+证据包中无任何客户采购披露、设计胜出通知或合作协议，无法评估下游客户依赖关系。
+
+- 缺口：医院或医疗系统客户名称及合同披露
+- 缺口：客户集中度（前五大客户占比）
+- 缺口：重复采购或订阅合同证据
+- 证伪条件：若主要医院系统取消采购或转向竞品，可构成失败条件
+
+### pure_play: partial
+
+FDA 记录显示制造主体为 Alphatec Spine, Inc.，暗示脊柱外科为核心业务方向；但证据包中无分部营收数据，无法量化主题收入敞口比例。
+
+- 支持 [ev_507c6e886952fef8](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K252842) (fda-ai-device-list): Manufacturer: Alphatec Spine, Inc.
+- 缺口：业务分部营收拆分（脊柱 vs. 其他）
+- 缺口：非脊柱业务规模或剥离计划
+- 证伪条件：若控股层面含有实质性非脊柱业务且收入占比显著，则降级为多元化控股公司
+
+### multi_node_control: unknown
+
+证据中仅有单一产品 FDA 授权记录，无法判断公司是否控制供应链中两个及以上相互关联的节点。
+
+- 缺口：公司在原材料、组件、系统等多节点的控制证据
+- 缺口：垂直整合并购或自建产能披露
+- 证伪条件：若公司仅为最终器械组装商，上游完全外采，则无多节点控制
+
+### earnings_validation: partial
+
+证据包含 2018 年实际财务数据（营收约 2300 万美元/季度，净亏损 935 万美元），为真实报告数字，但距今已逾八年，远早于 2026 年 FDA AI 器械清关事件，无法验证当前 AI 器械论点的财务影响。
+
+- 支持 [ev_2d049e022d5c61ac](https://data.sec.gov/api/xbrl/companyfacts/CIK0001350653.json) (sec-companyfacts): Revenue (Revenues): 23,002,000 for 2018-07-01 to 2018-09-30
+- 支持 [ev_2d049e022d5c61ac](https://data.sec.gov/api/xbrl/companyfacts/CIK0001350653.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -9,355,000 for 2018-07-01 to 2018-09-30
+- 反证 [ev_2d049e022d5c61ac](https://data.sec.gov/api/xbrl/companyfacts/CIK0001350653.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -16,520,000 for 2018-01-01 to 2018-09-30
+- 缺口：2024–2026 年最新财务报告
+- 缺口：AI 器械上市后的营收贡献或毛利率变化
+- 缺口：2026 年现金余额及运营烧钱速度
+- 证伪条件：若最新报告期营收持续下滑或现金不足以覆盖 12 个月运营，则论点难以验证
+
+### counter_thesis: partial
+
+可识别的反论风险包括：2018 年营收同比持平（-0.4%）、持续净亏损、仅单一产品 FDA 记录支撑论点；但证据不足以全面压力测试供需、地缘政治及估值维度，缺乏近期数据。
+
+- 支持 [ev_2d049e022d5c61ac](https://data.sec.gov/api/xbrl/companyfacts/CIK0001350653.json) (sec-companyfacts): Same quarter a year earlier (2017-07-01 to 2017-09-30): 23,099,000, a change of -0.4%.
+- 反证 [ev_507c6e886952fef8](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K252842) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
+- 缺口：竞争对手具体产品及市场份额数据
+- 缺口：近期（2024–2026）财务趋势以评估增长轨迹
+- 缺口：供应链地缘政治敞口（原材料来源地）
+- 缺口：估值倍数与行业同类比较
+- 证伪条件：若主要竞争对手（如 Medtronic、NuVasive）推出同等 AI 神经监测系统并取得市场份额，则需降低定价权预期
+- 证伪条件：若公司现金储备不足或再融资风险高，则是重要压力路径
+
+### management_governance: unknown
+
+证据包中无任何高管团队、董事会构成、薪酬结构或治理事项的披露，无法评估领导力连续性和公司治理质量。
+
+- 缺口：CEO/CFO 任期及背景
+- 缺口：董事会独立性及审计委员会信息
+- 缺口：近期管理层变动或调查披露
+- 证伪条件：若存在未解决的 SEC 调查、重大诉讼或关键高管离职，则降级为 pending
+
 ## ATRC · complete
 
 审查记录：`state/serenity-reviews/ATRC-claudecli-3ff486379e02b2ad4238.json`
@@ -1116,6 +1199,234 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 - 证伪条件：发现重大内部控制缺陷或财务重述
 - 证伪条件：关键高管突然离职
 - 证伪条件：SEC调查或审计师出具保留意见
+
+## BFLY · complete
+
+审查记录：`state/serenity-reviews/BFLY-claude-3d7897413b05f7cb87f5.json`
+
+### supply_chain_map: pass
+
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。BFLY的供应链上游为TSMC（定制芯片，单一来源）和Benchmark Electronics（整机制造，单一代工），Stanford大学提供技术许可，Cardinal Health 105为分销渠道；下游客户涵盖Butterfly Embedded™合作伙伴（Midjourney等）、医院企业客户、医学院和个人订阅用户。多期财务数据与AI产品采用推动收入增长的论点一致——FY2023至2026年前三季度总收入持续两位数增长，软件及Embedded合作伙伴收入在2026年前三季度同比增长120%，但个人订阅续约下滑（FY2024）提示消费端存在矛盾信号，且文件未单独拆分Compass AI™的收入贡献。
+
+- 支持 [ev_a9ab434b9e148755](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Foundry Service Agreement, dated as of March 31, 2019, by and between BFLY Operations, Inc. (formerly Butterfly Network, Inc.) and Taiwan Semiconductor Manufacturing Company Limited.
+- 支持 [ev_92660dfac71b14db](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): we currently rely on TSMC to supply our custom components and on Benchmark to manufacture our finished products
+- 支持 [ev_2084f684be992991](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Manufacture and Supply Agreement, dated as of October 7, 2015, by and between BFLY Operations, Inc. (formerly Butterfly Network, Inc.) and Benchmark Electronics, Inc.
+- 支持 [ev_2ddf1f3b5d13912b](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): We rely on a single contract manufacturer, Benchmark, to test, assemble, and supply our finished products.
+- 支持 [ev_3eeaa544790b5ade](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): dated as of June 28, 2013, by and between BFLY Operations, Inc. (formerly Butterfly Network, Inc.) and the Board of Trustees of the Leland Stanford Junior University.
+- 支持 [ev_a1afbc4c32a6980d](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): The Company is an innovative digital health business transforming care through a unique combination of portable, semiconductor-based ultrasound technology, intuitive software, services, and educational offerings
+- 支持 [ev_11a052f196f9195d](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): the higher selling price of our iQ3 probe, which launched in the US during the first quarter of 2024 and internationally during the third quarter of 2024
+- 支持 [ev_d81fa379ae13c1e3](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): increases in licensing revenue from our Butterfly Embedded™ partnerships
+- 支持 [ev_087c797e8ca44f64](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): By business line: Core business $ 21,510 $ 20,488 $ 64,157 $ 60,791 Embedded 11,088 1,001 27,584 5,305
+- 支持 [ev_eff0fcfdeec0c1a4](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): software and other services revenue generated from our various Embedded partnerships, including our co-development partnership with Midjourney, Inc.
+- 支持 [ev_d05b2a4a9dfe2486](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Distribution Agreement, dated as of July 11, 2018, by and between BFLY Operations, Inc. (formerly Butterfly Network, Inc.) and Cardinal Health 105, Inc.
+
+### chokepoint_evidence: partial
+
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子壁垒方面：BFLY 自有约 665 项专利及专有半导体技术（company_controls），但在美国销售上依赖卡地纳健康作为独家分销商（company_depends），并依赖斯坦福大学授权和第三方软件（company_depends），文中未点名任何竞争对手或替代品。自控环节方面：设计（Ultrasound-on-Chip™ 自研）、核心软件与 SaaS 服务自营，但制造依赖第三方制造服务，销售同时走直销和外部分销商两条线。
+
+- 支持 [ev_4ef0c9edb0c2ba28](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): we owned approximately 665 issued patents and pending patent applications in the United States and foreign jurisdictions, including the European Union and the United Kingdom
+- 支持 [ev_bf4273e005f5660d](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): powered by our proprietary semiconductor technology instead of piezoelectric crystals
+- 反证 [ev_10e512cd0d851754](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Cardinal Health acts as the distribution agent and authorized distributor of record of our products to our customers, including, but not limited to, wholesalers, specialty distributors, physicians, clinics, hospitals, pharmacies and other healthcare providers, in the United States
+- 反证 [ev_aefe37be2fcda743](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Stanford granted us a co-exclusive, worldwide license to make
+- 反证 [ev_7f2112e9a0c9d12e](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): We use software licensed from third parties in our products.
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+
+### customer_dependency: pass
+
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了多项已实现的客户采用证据：设备在100余国使用、Q3 2026单季交付量环比增长5.4%、年度/季度实际收入数字、合同剩余履约义务8420万美元；2025年度及2026年Q3均有单一客户贡献超10%收入（Embedded合作方，含Midjourney）。合作公告方面，Gates Foundation为非商业NGO合作，Midjourney为联合开发的Embedded合作伙伴，其产生的收入已在财报中确认。另有客户集中度、合同终止和续约风险需人工关注。
+
+- 支持 [ev_a578199c669777a1](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Butterfly is being used in over 100 countries
+- 支持 [ev_3e8b0569e7537a21](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Units fulfilled increased by 264 units, or 5.4%, for the three months ended September 30, 2026 compared to the three months ended September 30, 2025. This increase was largely driven by higher probe sales volume in the U.S. through direct sales to health systems
+- 支持 [ev_8046b7b39ef8c7ce](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Total revenue $ 32,598 $ 21,489 $ 91,741 $ 66,096
+- 支持 [ev_15b131c45f3b51ce](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): the Company had $ 84.2 million and $ 99.6 million, respectively, of remaining performance obligations
+- 支持 [ev_40705b5576f4b69c](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): For the years ended December 31, 2025, 2024, and 2023, one customer, no customers, and no customers accounted for more than 10 % of the Company’s total revenue, respectively.
+- 支持 [ev_95435b934f4750d3](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): For the three months ended September 30, 2026, two customers each accounted for more than 10% of our total revenue.
+- 支持 [ev_dcc758279d87d22a](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): collaborations with non-governmental organizations (“NGOs”) like the Gates Foundation to deliver our technology
+- 支持 [ev_eff0fcfdeec0c1a4](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): software and other services revenue generated from our various Embedded partnerships, including our co-development partnership with Midjourney, Inc.
+
+### pure_play: pass
+
+公司仅有一个可报告业务板块，全部营收来自超声波成像设备（产品约65%）和软件及其他服务（约35%），无多元化业务分散主题敞口。
+
+- 支持 [ev_42e7854565e392ea](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): one reportable segment, which includes all activities related to the development, manufacture, and sale of the Company's products
+- 支持 [ev_c7d35c932ccea1f3](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Product $ 63,443 65.0 % $ 54,200 66.1 % $ 40,036 60.8 %
+- 证伪条件：证据显示公司存在与超声波业务无关的重要收入来源
+
+### multi_node_control: partial
+
+按 Serenity 规则：自己控制的环节（model_software、design、sales、service）不足两个或互不相连。卡脖子壁垒方面：BFLY 自有约 665 项专利及专有半导体技术（company_controls），但在美国销售上依赖卡地纳健康作为独家分销商（company_depends），并依赖斯坦福大学授权和第三方软件（company_depends），文中未点名任何竞争对手或替代品。自控环节方面：设计（Ultrasound-on-Chip™ 自研）、核心软件与 SaaS 服务自营，但制造依赖第三方制造服务，销售同时走直销和外部分销商两条线。
+
+- 支持 [ev_52dfdf89dcbeee52](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): The patents owned and in-licensed by us are generally directed to the architecture of our ultrasonic imaging devices, our microfabricated ultrasonic transducers and machine learning for ultrasound applications.
+- 支持 [ev_144f07819ccb98cc](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): our software is intended to make the product easy to use, fully integrated with the clinical workflow, and accessible on a user’s smartphone, tablet, and almost any hospital computer system connected to the Internet
+- 支持 [ev_3aec985e96b7edab](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): We market and sell the Butterfly system, which includes probes, related accessories, and software subscriptions, to healthcare systems, physicians, and healthcare providers through a direct sales force, distributors, and our eCommerce channel.
+- 支持 [ev_0ccbb7c8aca7d370](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Our software and other services revenue consists of revenue from the sale of SaaS subscriptions, extended warranties, services related to our Embedded partnerships, implementation and integration services
+- 缺口：按 Serenity 规则：自己控制的环节（model_software、design、sales、service）不足两个或互不相连
+
+### earnings_validation: pass
+
+按 Serenity 规则：有标明日期的实际财务结果支持论点（另有 1 条反向结果，记为反证）。BFLY的供应链上游为TSMC（定制芯片，单一来源）和Benchmark Electronics（整机制造，单一代工），Stanford大学提供技术许可，Cardinal Health 105为分销渠道；下游客户涵盖Butterfly Embedded™合作伙伴（Midjourney等）、医院企业客户、医学院和个人订阅用户。多期财务数据与AI产品采用推动收入增长的论点一致——FY2023至2026年前三季度总收入持续两位数增长，软件及Embedded合作伙伴收入在2026年前三季度同比增长120%，但个人订阅续约下滑（FY2024）提示消费端存在矛盾信号，且文件未单独拆分Compass AI™的收入贡献。
+
+- 支持 [ev_42e7a66e5349465c](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Product $ 63,443 $ 54,200 $ 9,243 17.1 % Software and other services 34,167 27,856 6,311 22.7 $ 97,610 $ 82,056 $ 15,554 19.0 %
+- 支持 [ev_e15f4a666426ab86](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Software and other services revenue increased by $6.3 million, or 22.7%, for the year ended December 31, 2025 compared to the year ended December 31, 2024. This increase was primarily driven by increases in licensing revenue from our Butterfly Embedded™ partnerships.
+- 支持 [ev_3960cdb401ed5e5e](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Product $ 54,200 $ 40,036 $ 14,164 35.4 % Software and other services 27,856 25,864 1,992 7.7 $ 82,056 $ 65,900 $ 16,156 24.5 %
+- 支持 [ev_24be703274bbfb6c](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Enterprise as a percentage of software revenue increased by approximately 5 percentage points year-over-year.
+- 支持 [ev_5f2871aab43f7ba2](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): $ 32,598 $ 21,489 $ 11,109 51.7 %
+- 支持 [ev_be7e8f4b505b6a07](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Software and other services revenue increased by $10.0 million, or 144.8%, for the three months ended September 30, 2026 compared to the three months ended September 30, 2025. This increase was primarily driven by software and other services revenue generated from our various Embedded partnerships, including our co-development partnership with Midjourney, Inc.
+- 支持 [ev_ebb08c599a7ff949](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Software and other services revenue increased by $25.0 million, or 120.4%, for the nine months ended September 30, 2026 compared to the nine months ended September 30, 2025.
+- 支持 [ev_f4df2d5e2001d1ba](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Product $ 46,001 $ 45,341 $ 660 1.5 % Software and other services 45,740 20,755 24,985 120.4 $ 91,741 $ 66,096 $ 25,645 38.8 %
+- 反证 [ev_b8f579adddadba4a](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): lower renewals of individual subscriptions
+
+### counter_thesis: partial
+
+按 Serenity 规则：以下方面尚未检验：valuation。供应链反案例已审查：单一供应商加无长期合同加2025年1760万美元库存减值是可量化供应风险；需求侧已审查：硬件出货增长仅5.4%，软件占比提升由非医疗Embedded合作驱动，医疗本业需求扩张证据薄弱。
+
+- 反证 [ev_5720de74d64f2110](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): We rely on limited or sole suppliers for certain materials and components
+- 反证 [ev_bdfe54b38b88fe0b](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): we do not have long-term contracts with some of these suppliers
+- 反证 [ev_61e31bb79e895b95](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): we typically carry significant inventory of critical components
+- 反证 [ev_93222b5dfb323a77](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): net realizable value inventory adjustments and excess and obsolete inventory charges were $ 17.6 million, not significant, and $ 21.1 million, respectively
+- 反证 [ev_3b218d043bf2cbb2](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): $ 9.6 million related to prepaid inventory that the Company will receive in the future, resulting in a write-down of the
+- 反证 [ev_d1a51a6ec36572ce](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Units fulfilled increased by 264 units, or 5.4%, for the three months ended September 30, 2026
+- 反证 [ev_b90b22783ba5b5a8](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Software and other services mix increased by 19.8 percentage points, to 52.1%, for the three months ended September 30, 2026 compared to the three months ended September 30, 2025. This increase was primarily driven by software and other services revenue generated from our various Embedded partnerships
+- 反证 [ev_51ee0f0ce43bcd43](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): co-development partnership with Midjourney, Inc.
+- 反证 [ev_52f49bd71f9251c5](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Services related to our Embedded partnerships include out-licensing arrangements and related research and development services.
+- 反证 [ev_6f66b41ad57a17d8](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): Butterfly developed ultrasound devices that can perform whole-body imaging in a single handheld probe because they are powered by our proprietary semiconductor technology instead of piezoelectric crystals.
+- 反证 [ev_4baa723d5bec6740](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): country:US 2026-07-01 2026-09-30 0001804176 country:US 2025-07-01 2025-09-30
+- 反证 [ev_39e0e5487b0131b4](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): higher probe sales volume in the U.S. through direct sales to health systems, sales to our distribution partners, and sales through our eCommerce channel
+- 缺口：按 Serenity 规则：以下方面尚未检验：valuation
+- 证伪条件：核心业务出货量连续两个或以上季度同比下滑（需求萎缩）
+- 证伪条件：Embedded合作方（如Midjourney）不续约或提前终止，导致软件收入占比骤降
+- 证伪条件：关键零部件单一供应商发生断供且公司现有备货库存不足以覆盖替换周期
+- 证伪条件：库存减值在2026年再度大幅出现（超过2025年的1760万美元）
+- 证伪条件：竞争对手推出价格更低或功能相当的半导体超声芯片产品，侵蚀BFLY定价权
+- 证伪条件：美国以外市场因监管或出口管制导致国际收入实质性萎缩
+
+### management_governance: partial
+
+内部控制经管理层评估有效（截至2025年12月31日），CEO Joseph DeVivo和CFO John Doherty均已具名披露。然而CEO在2025年12月制定计划出售最多100万股（2026年3月起执行），CFO于2026年8月制定计划出售最多20万股，两位核心高管同期大额减持值得关注，但属合规披露，无未解决调查或继任危机。
+
+- 支持 [ev_360a5d0ba27a6e7a](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): our Chief Executive Officer and Chief Financial Officer concluded that our disclosure controls and procedures were effective as of December 31, 2025
+- 支持 [ev_b9fc3ee73e7dd6d0](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): management concluded that our internal control over financial reporting was effective as of December 31, 2025
+- 反证 [ev_f2962f8587e8fc0f](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000009/bfly-20251231.htm) (primary-document): Mr. DeVivo has authorized the sale of up to 1,000,000 shares of our Class A common stock during a period beginning on March 13, 2026, and ending on March 31, 2027
+- 反证 [ev_cd8c08664b43103c](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/bfly-20260930.htm) (primary-document): John Doherty , our Executive Vice President, Chief Financial Officer , adopted a "Rule 10b5-1 trading arrangement"
+- 缺口：董事会独立性及薪酬委员会构成
+- 缺口：创始人/控制股东持股结构（A/B双类股）及投票权集中情况
+- 证伪条件：披露存在SEC调查或重大内控缺陷认定
+
+## BRKR · complete
+
+审查记录：`state/serenity-reviews/BRKR-claude-3aa6a2ebd50d62409529.json`
+
+### supply_chain_map: pass
+
+按 Serenity 规则：上游投入、公司产品、下游用户均有具体关系的一手证据。文件勾勒出 Bruker 的供应链地图：上游依赖有限供应商提供探测器、电源及铜、铌钛等原材料，以及合同制造商；下游客户覆盖医院/临床、工业/半导体、学术/政府、制药/生物技术四类市场。各期整体收入均温和增长（FY2025 +2.1%、2026 年前三季度 +3.1%），方向与"AI 产品带动增长"论点一致；但文件中未出现专属于论点所述 FAIR 数据 AI 软件产品的收入或客户拆分数据，无法直接证实该产品的采用是增长来源。
+
+- 支持 [ev_b8ade76732f83f2c](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): BSI CALID purchases detectors and power supplies from sole or limited source suppliers
+- 支持 [ev_805e066804d7800d](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): our superconducting magnets or our electronics are partially dependent on cooperation from larger manufacturers like Electronic Manufacturing Services or High Temperature Superconductors suppliers
+- 支持 [ev_9766c871a76af6eb](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Bruker manufactures innovative scientific instruments and diagnostic solutions
+- 支持 [ev_8b1d17973f20a787](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Many of our contracts include multiple performance obligations, such as systems, installation, accessories, parts, and services
+- 支持 [ev_83912c0e933d07b3](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): higher demand in the industrial and semiconductor markets
+- 支持 [ev_738b297214d4690d](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): higher demand from the pharmaceutical and biotechnology market and the hospital and clinical market
+
+### chokepoint_evidence: partial
+
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。卡脖子屏障方面，公司自有和许可专利组合及商业秘密构成对市场的保护（company_controls）；但公司在供应端严重依赖少数独家供应商（BSI CALID 的探测器和电源）、大型合同制造商（超导磁体和电子器件）、液氦及铜/铌钛等原材料，均属 company_depends，支持的是反证方向，不能通过卡脖子门槛。多环节控制方面，BSI BIOS、BSI BMID、BSI NANO 三个分部均自行承担设计、制造和销售环节，BSI BIOS 还自行提供软件解决方案；但部分制造外包给合同制造商、部分产品通过第三方经销商销售，制造和销售节点存在外部依赖。
+
+- 支持 [ev_d283e2aee247499f](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): We believe our owned and licensed patent portfolio provides us with a competitive advantage. This portfolio permits us to maintain access to a number of key technologies.
+- 支持 [ev_3fe93bc5f6a9846f](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): We also rely upon trade secrets, know-how, trademarks, copyright protection, and licensing to develop and maintain our competitive position.
+- 反证 [ev_b5cac9d3a1ffcfd0](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): BSI CALID purchases detectors and power supplies from sole or limited source suppliers.
+- 反证 [ev_805e066804d7800d](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): our superconducting magnets or our electronics are partially dependent on cooperation from larger manufacturers like Electronic Manufacturing Services or High Temperature Superconductors suppliers
+- 反证 [ev_381ed1212b69ae68](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): rely on the availability of copper, and other metallic raw materials as well as niobium titanium for the production of traditional low-temperature superconducting magnets
+- 反证 [ev_8719e5f62029a927](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): we and our customers rely on liquid helium. Helium is subject to price and availability volatility, and shortages of liquid helium associated with federal price controls or depleted natural reserves could drive increases in helium pricing
+- 反证 [ev_de716650c88791f0](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): We may rely on one or a few key distributors for a product or market, and the loss of these distributors could reduce our revenue and net earnings.
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+
+### customer_dependency: pass
+
+按 Serenity 规则：一手文件披露了客户采用或使用。文件披露了大量已确认的客户付费采购证据：2025 年全年产品收入 27.664 亿美元、2026 年前三季度总收入 25.359 亿美元，以及截至 2026 年 9 月 30 日高达 27.762 亿美元的剩余履约义务（来自客户不可撤销订单）和多年试剂协议的承诺最低购买量；文件中未出现合作公告类条目。
+
+- 支持 [ev_f29e6acf8fd0514c](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): The Company’s consolidated product revenue for the year ended December 31, 2025 was $2,766.4 million
+- 支持 [ev_52750b79d641adcf](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Total revenue $ 874.0 $ 860.5 $ 2,535.9 $ 2,459.3
+- 支持 [ev_5a2a9523e6b31f5b](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Remaining performance obligations (b) $ 2,776.2 $ 2,569.4
+- 支持 [ev_30d36beddc97ae94](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Approximately $ 362.5 million of the contract liability balance on December 31, 2025, was recognized as revenue during the nine months ended September 30, 2026.
+- 支持 [ev_015983668212b6c6](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Revenues from instrument rental and reagent agreements provide customers with the right to use the Company’s instruments upon entering into multi-year agreements to purchase annual minimum amounts of reagents.
+
+### pure_play: partial
+
+公司设有四个独立业务段（BioSpin、CALID、NANO、BEST），均属科学仪器领域，尚不构成跨行业多元化，但并非针对任何AI/光子学/超导等单一主题的纯粹敞口。各段收入规模相近，主题集中度有限。
+
+- 支持 [ev_fb78b89e03830763](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): BSI BioSpin $ 878.8 $ 905.7 $ (26.9 ) (3.0 )%
+- 支持 [ev_f0e62c38d22a94a8](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Total revenue 3,436.5 3,366.4 70.1 2.1 %
+- 反证 [ev_37b6428450c6b47b](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): NANO 1,084.3 1,098.3 (14.0 ) (1.3 )% BEST 270.9 283.0 (12.1 ) (4.3 )%
+- 缺口：明确的投资主题定义
+- 缺口：与AI/超导/光子学等主题直接相关的收入占比
+- 证伪条件：任何单一主题业务收入占比超过70%的披露
+
+### multi_node_control: pass
+
+按 Serenity 规则：同一处原文确认公司自己控制至少两个相连环节（model_software、design、manufacturing、sales）。卡脖子屏障方面，公司自有和许可专利组合及商业秘密构成对市场的保护（company_controls）；但公司在供应端严重依赖少数独家供应商（BSI CALID 的探测器和电源）、大型合同制造商（超导磁体和电子器件）、液氦及铜/铌钛等原材料，均属 company_depends，支持的是反证方向，不能通过卡脖子门槛。多环节控制方面，BSI BIOS、BSI BMID、BSI NANO 三个分部均自行承担设计、制造和销售环节，BSI BIOS 还自行提供软件解决方案；但部分制造外包给合同制造商、部分产品通过第三方经销商销售，制造和销售节点存在外部依赖。
+
+- 支持 [ev_e63815001c385917](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BIOS designs, manufactures, and distributes life science and analytical instrumentation based on magnetic resonance, mass spectrometry, molecular spectroscopy, and preclinical imaging technologies.
+- 支持 [ev_e63815001c385917](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BIOS designs, manufactures, and distributes life science and analytical instrumentation based on magnetic resonance, mass spectrometry, molecular spectroscopy, and preclinical imaging technologies.
+- 支持 [ev_e63815001c385917](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BIOS designs, manufactures, and distributes life science and analytical instrumentation based on magnetic resonance, mass spectrometry, molecular spectroscopy, and preclinical imaging technologies.
+- 支持 [ev_f8c735c89b72d27c](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BIOS provides laboratory automation and scientific software solutions that support research, development, and quality control workflows across life science, pharmaceutical, biotechnology, clinical, industrial, and other analytical applications.
+- 支持 [ev_2e50eae30e5ecce1](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BMID develops, manufactures, and distributes innovative solutions for microbial identification, molecular diagnostics, and biomedical laboratory applications.
+- 支持 [ev_2e50eae30e5ecce1](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BMID develops, manufactures, and distributes innovative solutions for microbial identification, molecular diagnostics, and biomedical laboratory applications.
+- 支持 [ev_2e50eae30e5ecce1](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI BMID develops, manufactures, and distributes innovative solutions for microbial identification, molecular diagnostics, and biomedical laboratory applications.
+- 支持 [ev_30d70d222ced37a0](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI NANO designs, manufactures, and distributes advanced X-ray instruments, atomic force microscopy instrume
+- 支持 [ev_30d70d222ced37a0](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI NANO designs, manufactures, and distributes advanced X-ray instruments, atomic force microscopy instrume
+- 支持 [ev_30d70d222ced37a0](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI NANO designs, manufactures, and distributes advanced X-ray instruments, atomic force microscopy instrume
+
+### earnings_validation: pass
+
+按 Serenity 规则：有标明日期的实际财务结果支持论点。文件勾勒出 Bruker 的供应链地图：上游依赖有限供应商提供探测器、电源及铜、铌钛等原材料，以及合同制造商；下游客户覆盖医院/临床、工业/半导体、学术/政府、制药/生物技术四类市场。各期整体收入均温和增长（FY2025 +2.1%、2026 年前三季度 +3.1%），方向与"AI 产品带动增长"论点一致；但文件中未出现专属于论点所述 FAIR 数据 AI 软件产品的收入或客户拆分数据，无法直接证实该产品的采用是增长来源。
+
+- 支持 [ev_f0e62c38d22a94a8](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Total revenue 3,436.5 3,366.4 70.1 2.1 %
+- 支持 [ev_d6b5b0aa267cc18a](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Service and other revenue 670.1 607.2 62.9 10.4 %
+- 支持 [ev_71f90f308c2e94a5](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Total revenue $ 874.0 $ 860.5 $ 13.5 1.6 % $ 2,535.9 $ 2,459.3 $ 76.6 3.1 %
+
+### counter_thesis: partial
+
+按 Serenity 规则：以下方面尚未检验：valuation。原文对四个维度均有实质性反方论据：供应端有稀缺原材料和潜在单一供应商风险，需求端学术/政府市场已出现实际收入下滑，替代端竞争对手拥有更多资源且存在全新技术路线颠覆可能，地缘政治端74%境外营收叠加美中贸易高度不确定性且关税已实际增加成本——反方案例已审查，风险并未消失。
+
+- 反证 [ev_1a1a29153f5dc5a5](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Because of the scarcity of some components and raw material, we may be unable to obtain an adequate supply of components
+- 反证 [ev_672721b654037ffb](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): we rely on the availability of copper, and other metallic raw materials as well as niobium titanium for the production of traditional low-temperature superconducting magnets
+- 反证 [ev_9b0276350d66dde9](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): consolidation among our suppliers could result in other sole source suppliers for us in the future
+- 反证 [ev_4b779ef199f907f7](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): the worldwide shortage of semiconductor chips, components, and raw materials, such as copper
+- 反证 [ev_97f1c48e34b50714](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): lower revenue from the academic and government research market, primarily in the United States and China
+- 反证 [ev_d5217adae8a4b4a8](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): government’s stimulus spending continues to be delayed or recurs, our sales into China may continue to be negatively affected
+- 反证 [ev_adc8517a5ba334f3](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): could reduce the purchasing power of our customers by increasing costs in their operations, which in turn may lead to decreased demand for our products or services
+- 反证 [ev_c3ba438fb46f67b2](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): BSI NANO (151.0 ) (57.4 )% (72.2 ) (27.1 )% (193.7 ) (25.1 )% (92.6 ) (11.9 )%
+- 反证 [ev_89252f0aa4c18764](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): These tariff measures and the related uncertainty in global trade markets have contributed to lower‑than‑anticipated bookings, revenues, and profitability
+- 反证 [ev_755f29400cd7fd9d](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Our technologies and products may be rendered obsolete or uneconomical by technological advances or by entirely different approaches developed by one or more of our competitors
+- 反证 [ev_fa755e213a655da7](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): some of our competitors have substantially greater financial, technical, and marketing resources than we do
+- 反证 [ev_8fe43effea96fec6](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Our competitors may succeed in developing and offering products that could render our products or those of our strategic partners obsolete or noncompetitive
+- 反证 [ev_fc5e29f41e3e1c1f](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): We also compete with companies that provide analytical, or automation tools based on technologies other than those we offer
+- 反证 [ev_2f1e5c1ac6e54c5a](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Our revenue from non-U.S. operations represented approximately 74% and 72%, of our total consolidated revenue for fiscal 2025 and 2024
+- 反证 [ev_39a1776778d32d8d](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): we are subject to significant risks associated with the trading relationship between the U.S. and China, which is currently characterized by significant uncertainty
+- 反证 [ev_437c1a5f9675f788](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): the war between Russia and Ukraine, uncertainties regarding international trade policies, including the potential for a trade war, and other geopolitical tensions
+- 反证 [ev_d827ec3b1cdd6b9b](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): our results of operations were adversely impacted by an increase in cost of goods sold as a result of increased tariffs
+- 缺口：按 Serenity 规则：以下方面尚未检验：valuation
+- 证伪条件：学术和政府研究预算连续两个财年恢复增长，且增速超过工业/临床细分市场的抵消效果
+- 证伪条件：中国政府刺激资金实际到位，Bruker 中国区收入（当前约14%）重返正增长
+- 证伪条件：竞争对手推出可替代 NMR 或质谱核心功能的新技术，并在同行评审文献中被验证为可比解析精度
+- 证伪条件：铌钛或铜出现多季度持续性短缺，导致公司超导磁体生产停线或交货期大幅延误
+- 证伪条件：美中贸易管制升级至直接限制 Bruker 向中国出口关键仪器，导致中国收入单年下降超过30%
+- 证伪条件：供应商整合后 Bruker 确认出现新的单一来源零部件，并在季报中披露供应中断事件
+
+### management_governance: partial
+
+CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见审计。已披露专利诉讼和解（AbCellera及10x合计约1.04亿美元），无未决重大调查。但商誉减值（9650万美元）提示预测失准，2026年前三季度资产减值3.685亿美元规模较大，治理健全度存疑。证据中无董事会构成、独立性、高管薪酬或继任计划信息。
+
+- 支持 [ev_b15b397732e81b9e](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): our Chief Executive Officer and Chief Financial Officer concluded that our disclosure controls and procedures were effective at a reasonable assurance level as of December 31, 2025
+- 支持 [ev_c56b0352c4e17457](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): management concluded that our internal control over financial reporting was effective as of December 31, 2025
+- 反证 [ev_fae0cea4868ef96f](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/brkr-20260930.htm) (primary-document): Asset impairments 368.5 147.5
+- 反证 [ev_ae6726c1384e7fad](https://www.sec.gov/Archives/edgar/data/1109354/000119312526082523/brkr-20251231.htm) (primary-document): Goodwill impairment charge 96.5 — 96.5 100.0 %
+- 缺口：董事会独立性及构成
+- 缺口：高管薪酬结构与激励对齐情况
+- 缺口：创始人/控股股东持股及潜在利益冲突
+- 缺口：CEO继任计划
+- 证伪条件：SEC或司法机关对高管发起正式调查的披露
+- 证伪条件：审计委员会或外部审计师出具保留意见
 
 ## CAI · complete
 
@@ -1747,98 +2058,350 @@ CEO Nadim Ahmed在8-K中发表声明显示在任。内部控制截至2025年12�
 - 证伪条件：内部控制重大缺陷披露
 - 证伪条件：监管调查或公司治理诉讼
 
-## DROR · complete
+## CLPT · complete
 
-审查记录：`state/serenity-reviews/DROR-claudecli-b102da33f7ae11a8c2da.json`
+审查记录：`state/serenity-reviews/CLPT-claudecli-4e23a81e2f724de71f58.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据仅描述了公司产品（AI正畸平台）及笼统提及供应商和合同制造商，但未披露具体的上游原材料投入、关键供应商名称或下游客户关系，供应链图谱不完整。
+FDA获批记录确认公司生产ClearPoint神经外科导航系统及Maestro脑模型，提供了产品层面的证据；季度收入数据确认商业化状态。但证据中不包含上游原材料/零部件供应商，也未披露下游具体客户或医疗机构关系，供应链图谱仅有产品节点，首尾两端均缺失。
 
-- 支持 [ev_880602f9df53b06e](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our potential customers, suppliers, contract manufacturers, distributors, and other business partners
-- 缺口：具体上游原材料和部件清单
-- 缺口：合同制造商名称及地理分布
-- 缺口：下游客户（牙医/诊所）的具体关系披露
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：披露具体供应商名称及采购条款将支持此门
-- 证伪条件：披露已签约分销商或医疗机构合作关系将支持此门
+- 支持 [ev_0cf8a6be61fe54b6](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K243657) (fda-ai-device-list): Device: ClearPoint System (Software Version 3.0). Final decision date: 01/24/2025.
+- 支持 [ev_493d92a5cb1f3238](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K213645) (fda-ai-device-list): Device: ClearPoint Maestro Brain Model. Final decision date: 08/08/2022.
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 12,075,000 for 2026-07-01 to 2026-09-30
+- 缺口：上游原材料及零部件供应商名称与集中度
+- 缺口：下游客户（医院/手术中心）名单及关系深度
+- 缺口：分销渠道结构
+- 证伪条件：证据显示公司从第三方采购关键部件且有多个可替代供应商
+- 证伪条件：证据显示下游客户高度分散且无长期合同
 
 ### chokepoint_evidence: unknown
 
-证据中未发现任何供应集中度数据、替代壁垒或市场份额信息。专利组合相关段落讨论的是IP保护策略，属于法律风险披露，不构成卡点证据。AI相关性本身不足以证明卡点。
+三份FDA记录仅证明产品已通过监管批准，明确声明不能用于建立竞争护城河的结论。证据中完全没有市场份额数据、全球竞争系统数量、或客户再认证所需时间等信息，无法评估是否存在实质性卡喉点。
 
-- 缺口：全球供应商数量及市占率数据
-- 缺口：替代产品的技术壁垒或认证周期证据
-- 缺口：公司在特定原材料或部件节点的控制证明
-- 证伪条件：若有多家供应商可提供同类AI正畸平台技术组件，则卡点不成立
-- 证伪条件：竞争对手已量产类似产品将否定卡点假设
+- 缺口：全球神经外科导航市场竞争者数量及份额
+- 缺口：竞争产品替代所需再认证周期
+- 缺口：关键技术或原料的供给集中度数据
+- 证伪条件：证据显示多家竞争厂商已获同类FDA许可且装机基数相当
+- 证伪条件：证据显示医院可在数月内切换至替代平台
 
 ### customer_dependency: unknown
 
-公司处于开发阶段，无收入，证据中无任何客户名称、采购协议、设计赢单或合作公告披露，无法评估客户依赖度。
+全部四份证据均未披露任何客户名称、医院合同、装机台数或采用数据。FDA记录明确声明不能用于建立客户依赖关系的结论。营收数字仅说明存在商业交易，但无法识别具体购买方或依赖程度。
 
-- 反证 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company is in the development stage, is not generating revenues and has no operating history in the manufacturing and distribution of orthodontic medical devices or platforms for consumer use
-- 缺口：任何已签约或试用客户（牙医/诊所）的披露
-- 缺口：合作伙伴协议或分销协议
-- 缺口：任何形式的用户采用数据
-- 证伪条件：若披露具体医疗机构客户采购合同，则此门可晋升为partial或pass
+- 缺口：已披露客户或合作医院名单
+- 缺口：装机台数与复购/耗材收入比例
+- 缺口：单一客户营收集中度披露
+- 证伪条件：证据显示某主要客户终止合同或转向竞争平台
 
 ### pure_play: unknown
 
-证据确认公司仅有一个可报告部门（平台部门），专注于AI正畸平台研发，结构上属于纯标的。但公司目前无收入，无法通过实际收入比例来验证主题敞口，故评为partial。
+三项FDA获批设备均属神经外科导航领域，结合正增长的季度营收，提示公司业务聚焦于该细分市场；但证据中无任何业务分部拆分，无法量化主题收入占比，也无法排除其他非相关业务的贡献。
 
-- 支持 [ev_ac2a5a72e5d00d73](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): the Company has determined that it operates in a single reportable segment
-- 缺口：实际主题收入数据（当前为零）
-- 缺口：产品上市后收入来源的分部披露
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 12,075,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_0cf8a6be61fe54b6](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K243657) (fda-ai-device-list): Manufacturer: ClearPoint Neuro, Inc.. Device: ClearPoint System (Software Version 3.0).
+- 缺口：按业务分部拆分的营收结构
+- 缺口：非神经外科业务（如有）的收入占比
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若公司向非正畸业务转型并产生多元收入，则纯标的属性减弱
+- 证伪条件：证据显示公司有占营收重大比例的非神经外科业务分部
 
 ### multi_node_control: unknown
 
-证据中无任何关于公司控制多个供应链节点的信息。公司仅开发单一平台产品，且尚未商业化，无垂直整合证据。
+证据仅显示公司持有多项已获批的AI医疗设备，但这些设备均属同一产品平台（ClearPoint系统软件迭代版本）加一个脑模型，未提供任何关于公司是否控制供应链多个独立节点（如原材料、制造、服务）的信息。
 
-- 缺口：公司在供应链中控制两个或以上相连节点的证明
-- 缺口：垂直整合（如原材料采购+制造+分销）的披露
-- 证伪条件：若公司仅为纯软件/平台层，不控制任何制造节点，则此门不适用
+- 缺口：公司是否自制关键零部件或控制原材料供应的证据
+- 缺口：服务/耗材节点是否由公司独立控制
+- 证伪条件：证据显示公司完全依赖外部供应商完成生产，自身仅控制软件节点
 
-### earnings_validation: unknown
+### earnings_validation: partial
 
-证据中最近的财务数据来自2021年第三季度（XBRL），显示现金余额229,022美元、季度收入913美元，距今已逾四年，无法验证当前论点。10-K（2026-02-27）的证据段落均为风险因素和内控披露，不含2025年度收入、现金或烧损数据。
+Q3 2026实际营收$12.075M，同比增长36.3%，提供了商业化进展的有时间戳的正面证据。但单季净亏损$746万、经营现金流出$2010万，当前现金$4618万仅够约2个季度的经营消耗，财务状况对命题构成实质性压力，尚不能将营收增长与可持续盈利路径挂钩。
 
-- 支持 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Revenue (Revenues): 913 for 2021-07-01 to 2021-09-30
-- 反证 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company is in the development stage, is not generating revenues and has no operating history in the manufacturing and distribution of orthodontic medical devices or platforms for consumer use
-- 缺口：2025财年收入、毛利率及运营现金流数据
-- 缺口：当前现金余额及烧损率
-- 缺口：里程碑资金充足性的量化披露
-- 证伪条件：若2025年10-K显示现金不足12个月烧损，则融资风险成立
-- 证伪条件：若平台获FDA清关并产生可验证收入，则论点得到正向验证
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 12,075,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 8,861,000, a change of +36.3%.
+- 反证 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -7,460,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -20,100,000 for 2026-07-01 to 2026-09-30
+- 缺口：毛利率及其趋势
+- 缺口：盈利路径与时间表披露
+- 缺口：经营现金流出的季度趋势（是否为一次性偏高）
+- 证伪条件：证据显示营收环比下降或毛利率持续恶化
 
 ### counter_thesis: partial
 
-证据中涉及竞争（大型成熟正畸公司）、地缘政治（以色列员工军事征召）及融资摊薄（1:550反向拆股）等风险角度，但缺乏对需求端、替代路径和估值的系统性压力测试，counter-thesis尚未被全面检验。需特别注意：S-1/A注册声明显示公司正在融资，存在严重摊薄风险。
+经营现金流出$2010万对比现金余额$4618万，隐含约2季度左右的现金跑道，融资压力是可识别的反命题路径（稀释性融资风险）。但证据中不包含竞争对手夺取市场份额、客户流失、替代技术出现或地缘政治风险的具体事实，需求侧和替代路径的压力测试无法完成。
+
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 46,184,000 for as of 2026-09-30
+- 支持 [ev_21184933340c1670](https://data.sec.gov/api/xbrl/companyfacts/CIK0001285550.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -20,100,000 for 2026-07-01 to 2026-09-30
+- 缺口：竞争对手产品获批及市场份额数据
+- 缺口：客户流失或合同不续签证据
+- 缺口：替代技术（如机器人手术）的渗透率数据
+- 缺口：地缘政治暴露（供应链或客户地域）
+- 证伪条件：证据显示某竞争系统在主要市场已取得主导地位
+- 证伪条件：证据显示主要客户转向替代平台
+
+### management_governance: unknown
+
+全部四份证据均未包含任何关于管理层构成、董事会独立性、高管更迭、股权激励结构或未决调查的信息，无法对治理状况作出任何评估。
+
+- 缺口：管理层及董事会成员披露
+- 缺口：CEO/CFO任期及历史
+- 缺口：是否存在未决监管调查或诉讼
+- 证伪条件：证据显示存在未解决的SEC调查或高层意外离职
+
+## CV · complete
+
+审查记录：`state/serenity-reviews/CV-claudecli-0d68c8db1007f99637ea.json`
+
+### supply_chain_map: unknown
+
+证据中无任何上游原材料/供应商或下游客户关系的具体描述。SEC XBRL 仅提供财务数字，FDA 记录仅证明产品已获批，均未涉及供应链结构。
+
+- 缺口：上游物料/制造供应商披露
+- 缺口：下游医院/诊所客户关系
+- 缺口：供应链节点示意图或合同描述
+- 证伪条件：任何披露具体上游供应商或下游客户关系的文件
+
+### chokepoint_evidence: unknown
+
+FDA 授权记录本身明确声明不建立竞争护城河。证据中无供应集中度数据、替代壁垒或稀缺性论据。
+
+- 反证 [ev_b37befc04534730c](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254230) (fda-ai-device-list): it does not establish revenue contribution, customer dependence, competitive moat, or investment returns
+- 缺口：全球市场份额数据
+- 缺口：替代产品替代周期
+- 缺口：专利或技术壁垒披露
+- 证伪条件：竞争对手获得相同 FDA 批准并占据更大市场份额的文件
+
+### customer_dependency: unknown
+
+证据中无任何具体客户名称、使用情况或采购合同披露。FDA 记录仅证明产品存在，不证明客户关系。
+
+- 缺口：具名客户或医疗机构合同
+- 缺口：客户集中度披露
+- 缺口：设计采用/使用量数据
+- 证伪条件：披露客户流失或主要合同终止的文件
+
+### pure_play: partial
+
+FDA 记录显示公司有两款 AI 医疗设备产品（CapsoView 和 CapsoCloud），SEC 数据显示存在实际收入，表明以医疗器械为主业。但证据中无业务分部收入明细，无法确认主题敞口比例。
+
+- 支持 [ev_b37befc04534730c](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254230) (fda-ai-device-list): Device: CapsoView (CVV); CapsoCloud (CLD)
+- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 3,568,000 for 2026-07-01 to 2026-09-30
+- 缺口：分部收入明细
+- 缺口：非医疗器械业务收入占比
+- 证伪条件：披露重大非医疗器械业务收入的分部报告
+
+### multi_node_control: unknown
+
+证据中无控制多个供应链节点的相关信息。FDA 记录仅证明两款产品获批，不能推断供应链节点控制。
+
+- 缺口：控制上游材料或制造节点的证据
+- 缺口：垂直整合描述
+- 证伪条件：无
+
+### earnings_validation: partial
+
+存在有日期的实际财务数据：Q3 2026 收入 356.8 万美元，净亏损 733.9 万美元，前三季度经营性现金净流出 2151.1 万美元，同期 R&D 支出 480.3 万美元。收入同比微增 +0.8%，但亏损远超收入规模。现金余额未披露，无法判断持续经营能力。论文主题的供应链价值主张未从盈利数据中得到验证。
+
+- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -7,339,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -21,511,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 3,538,000, a change of +0.8%
+- 反证 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Not reported for the quarter ended 2026-09-30: Cash and equivalents
+- 缺口：现金及等价物余额
+- 缺口：盈利路径或管理层指引
+- 缺口：毛利率及毛利趋势
+- 证伪条件：现金余额低于年化经营性现金消耗且无已披露融资安排
+
+### counter_thesis: partial
+
+证据中无正式反论分析。财务数据揭示一定压力：前三季度经营性现金流出超 2100 万美元，季度收入仅约 357 万美元，现金余额未披露，存在潜在融资风险。但供需、替代、地缘政治及估值维度均未被检验。arXiv 论文（ev_a02f7735dcd5213e）与公司无关，不构成反论证据。
+
+- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -21,511,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 缺口：竞争替代产品/技术风险分析
+- 缺口：地缘政治敞口
+- 缺口：估值对比
+- 缺口：需求侧风险（医疗报销、采购预算）
+- 证伪条件：具名竞争产品已占据更大市场份额或获得关键客户
+
+### management_governance: unknown
+
+证据中无任何管理层、董事会构成、治理安排或领导层连续性的相关信息。
+
+- 缺口：管理层背景与稳定性
+- 缺口：董事会构成
+- 缺口：股权结构与激励安排
+- 证伪条件：未披露的调查、诉讼或关键高管离职公告
+
+## DDD · complete
+
+审查记录：`state/serenity-reviews/DDD-claudecli-11f2f33dff8277d6d4c1.json`
+
+### supply_chain_map: unknown
+
+证据中仅有财务数字，未披露上游原材料投入、公司具体产品线或下游客户关系，无法绘制供应链图谱。
+
+- 缺口：上游原材料或耗材供应商描述
+- 缺口：具体产品类别及技术规格
+- 缺口：下游客户群体或终端市场说明
+- 证伪条件：若证据显示公司仅为系统集成商且无专有原材料节点，则供应链地位大幅下降
+
+### chokepoint_evidence: unknown
+
+无任何关于供应集中度、替代壁垒或市场份额的具体证据；FDA 器械登记仅证明产品已获清关，不能作为卡脖子节点依据。
+
+- 缺口：全球市场份额数据
+- 缺口：替代供应商名单及替换周期
+- 缺口：关键投入品的集中度信息
+- 证伪条件：若市场上存在多家具有同等能力的 3D 打印系统供应商，则不存在卡脖子节点
+
+### customer_dependency: unknown
+
+证据未披露任何具名客户、设计定点或采购协议，无法判断超大规模云厂商或其他核心客户的依赖程度。
+
+- 缺口：具名客户或行业客户群披露
+- 缺口：设计定点/框架协议公告
+- 缺口：客户集中度（前五大客户收入占比）
+- 证伪条件：若客户名单高度分散且无任何单一客户超过 10%，则下游依赖论据减弱
+
+### pure_play: unknown
+
+证据仅包含合并口径财务数据，未披露业务板块细分或主题收入占比，无法评估增材制造主题的纯粹性。
+
+- 缺口：业务分部收入拆分
+- 缺口：非核心业务或服务收入占比
+- 缺口：战略重心声明
+- 证伪条件：若超过 50% 收入来自与增材制造无关的服务或其他硬件，则纯粹度大幅折扣
+
+### multi_node_control: unknown
+
+证据中无任何关于公司控制多个供应链节点的描述，无法验证垂直整合程度。
+
+- 缺口：公司在供应链中控制的具体节点列表
+- 缺口：上下游整合并购记录
+- 缺口：材料-设备-软件垂直整合说明
+- 证伪条件：若公司外购全部核心耗材且无上游产能，则多节点控制不成立
+
+### earnings_validation: partial
+
+存在有日期的实际财务数据：季度收入 9930 万美元且同比增长 8.8%，显示商业化营收真实存在；但净亏损 3354 万美元、经营活动现金流年初至今为 -1750 万美元，说明盈利能力尚未建立，论点未获充分验证。
+
+- 支持 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 99,304,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 91,249,000, a change of +8.8%
+- 支持 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 91,339,000 for as of 2026-09-30
+- 反证 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -33,535,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -17,502,000 for 2026-01-01 to 2026-09-30
+- 缺口：毛利率及分部利润率趋势
+- 缺口：管理层对盈亏平衡时间表的指引
+- 缺口：经营现金流转正路径
+- 证伪条件：若未来季度收入增速逆转或现金消耗加速，则论点失效
+
+### counter_thesis: partial
+
+持续净亏损与负经营现金流是已有证据中可量化的反向风险；但供应端竞争者、需求侧替代路径、地缘政治敞口及估值分析均无任何证据覆盖，反论检验极不完整。
+
+- 支持 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -33,535,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_692a6ffe50e90fb5](https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -17,502,000 for 2026-01-01 to 2026-09-30
+- 缺口：具名竞争对手及其市场份额动态
+- 缺口：替代技术（传统制造、其他增材技术）的威胁
+- 缺口：地缘政治敞口（供应链/客户地域）
+- 缺口：当前估值倍数与历史或同类公司对比
+- 证伪条件：若出现具名竞争对手抢占份额的披露，或客户流失证据，则反论成立
+
+### management_governance: unknown
+
+证据中无任何关于管理层构成、董事会独立性、高管更迭、调查或继任计划的信息。
+
+- 缺口：CEO/CFO 任期及背景
+- 缺口：董事会独立董事占比
+- 缺口：是否存在未决调查或重大诉讼
+- 缺口：激励薪酬结构
+- 证伪条件：若存在未披露的 SEC 调查或重大高管离职，则治理评级降为 pending/fail
+
+## DROR · complete
+
+审查记录：`state/serenity-reviews/DROR-claudecli-a3a42148dd323a665f38.json`
+
+### supply_chain_map: unknown
+
+证据仅描述了公司产品类型（AI正畸平台）和目标消费市场，未披露任何上游原材料供应商、组件采购或下游具名客户关系，供应链图谱无法完整构建。
+
+- 支持 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): manufacturing and distribution of orthodontic medical devices or platforms for consumer use
+- 缺口：Upstream material and component suppliers
+- 缺口：Named downstream customers or distribution partners
+- 缺口：Bill of materials or procurement disclosures
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：A disclosed fact showing no supply sourcing agreements exist or that the company lacks manufacturing capability
+
+### chokepoint_evidence: unknown
+
+证据中完全不存在供应集中度、替代壁垒或关键节点控制的相关信息；公司属于消费者正畸设备领域，与半导体/光子学供应链瓶颈无关，AI平台标签本身不足以支撑此门槛。
+
+- 缺口：Supply concentration data for any critical orthodontic input
+- 缺口：Substitution barriers or switching cost evidence
+- 缺口：Market share data showing monopoly or duopoly control of a physical input
+- 证伪条件：A disclosed fact showing a named competitor controls the critical supply node the company depends on
+
+### customer_dependency: unknown
+
+公司处于开发阶段，2021年三季度实际收入仅913美元，无任何具名客户、采购协议或设计锁定的披露；无法确认存在实质性客户依存关系。
+
+- 反证 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Revenue (Revenues): 913 for 2021-07-01 to 2021-09-30
+- 缺口：Named customers or end-users
+- 缺口：Adoption agreements or design wins
+- 缺口：Customer concentration disclosures
+- 证伪条件：A disclosed contract cancellation or named customer loss
+
+### pure_play: unknown
+
+公司业务表现为单一AI正畸平台，无多元化收入来源的迹象，风险因素明确指出净收入主要依赖该平台；但由于处于开发阶段且无实质性收入，无法通过分部数据量化主题敞口比例。
+
+- 支持 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our net revenues will depend primarily on our Platform
+- 缺口：Segment revenue breakdown confirming theme concentration
+- 缺口：Any non-orthodontic revenue lines or business units
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：Evidence of significant non-orthodontic revenue that dilutes theme exposure
+
+### multi_node_control: unknown
+
+证据中无任何关于公司控制供应链中两个或以上相连节点的信息；仅提及平台产品，未涉及垂直整合、原材料掌控或多节点所有权。
+
+- 缺口：Evidence of vertical integration across supply chain nodes
+- 缺口：Ownership or control of manufacturing, materials sourcing, or distribution nodes
+- 证伪条件：A disclosed fact showing all production is outsourced with no proprietary supply control at any node
+
+### earnings_validation: partial
+
+证据包含2021年Q3的真实财务数据（收入913美元，净亏损27,211美元，现金229,022美元），但该数据距当前超过四年且数额极小，无法验证AI正畸平台的商业论点；2026年进行新股发行（S-1/A）表明公司仍需外部融资，近期财务报表未包含在证据中。
+
+- 支持 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Revenue (Revenues): 913 for 2021-07-01 to 2021-09-30; form 10-Q filed 2022-11-14
+- 支持 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 229,022 for as of 2021-09-30
+- 反证 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -27,211 for 2021-07-01 to 2021-09-30
+- 反证 [ev_9631369cadb37f00](https://data.sec.gov/api/xbrl/companyfacts/CIK0001282980.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -93,010 for 2021-01-01 to 2021-09-30
+- 缺口：Recent (2024–2026) financial statements from the S-1/A filing
+- 缺口：Revenue trajectory or customer-driven revenue growth data
+- 证伪条件：A dated disclosure showing cash balance below 12 months of operating burn with no committed financing
+
+### counter_thesis: partial
+
+风险因素部分提及来自大型知名矫正公司的竞争威胁，S-1/A披露了极度股权稀释（9.76亿流通股另加17.4亿认股权证）及1:550反向拆股计划，以及纳斯达克上市不确定性；但证据中没有对供应端、地缘政治和估值的系统性反论检验，仅凭风险因素语言不构成完整反论审查。
 
 - 支持 [ev_8f7fc839663c3e04](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): our company will face competition from large internationally established aligner companies whose products have been widely accepted
-- 支持 [ev_880602f9df53b06e](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our employees in Israel could be obligated to perform annual reserve duty in the Israeli military and be called for additional active duty under emergency circumstances
-- 支持 [ev_fa5ddca60b028f38](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): 1-for-550 reverse stock split prior to or upon effectiveness of this registration statement
-- 缺口：对Invisalign/爱齐等具体竞争对手市场份额的量化分析
-- 缺口：替代技术路径（传统牙套、其他AI平台）的评估
-- 缺口：估值相对于同类公司的合理性分析
-- 缺口：FDA清关失败情景下的退出路径
-- 证伪条件：若爱齐或其他竞争对手已占据目标市场80%以上份额，则竞争壁垒不存在
-- 证伪条件：若S-1融资失败导致Nasdaq上市申请被拒，则公司资金链断裂
-- 证伪条件：若1:550反向拆股后股价仍不满足Nasdaq最低要求，则上市受阻
+- 反证 [ev_dccb6ff8d5912b02](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): excluding an aggregate of 1,744,346,896 shares issuable upon the exercise of warrants
+- 反证 [ev_fa5ddca60b028f38](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): The Company expects to effect a 1-for-550 reverse stock split prior to or upon effectiveness of this registration statement
+- 缺口：Systematic stress-test across supply, demand, substitution, geopolitics, and valuation
+- 缺口：Named competitive threats with market share data
+- 缺口：Valuation analysis or comparable company analysis
+- 证伪条件：Evidence that a named incumbent (e.g., Align Technology/Invisalign) has already captured the target customer segment with disclosed share data
 
 ### management_governance: partial
 
-10-K（截至2025年12月31日）明确披露内部控制重大缺陷（material weakness）及披露控制无效，根据公司规模和人力资源不足导致职责分离缺失。这是具体的未解决治理问题，故评为partial而非pass。无证据显示CEO/CFO继任风险或正在进行的调查。
+风险因素披露管理团队缺乏美国上市公司经验，且公司曾更名（原Novint Technologies, Inc.），表明存在历史沿革不连续；但证据中无具名高管信息、董事会构成、持股结构或未决调查的详细披露，治理质量无法充分评估。
 
-- 反证 [ev_b74e644d6aa91730](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our internal control over financial reporting was not effective as of December 31, 2025, due to the size of the Company and available resources, there are limited personnel to assist with the accounting and financial reporting function, which results in a lack of segregation of duties
-- 反证 [ev_e5de41be94a3e401](https://www.sec.gov/Archives/edgar/data/1282980/000121390026021201/ea0278430-10k_drorortho.htm) (primary-document): our disclosure controls and procedures were not effective to ensure that information required to be disclosed by us in the reports that we file or submit under the Exchange Act
-- 缺口：管理层修复重大缺陷的具体计划和时间表
-- 缺口：独立审计委员会成员背景及独立性披露
-- 缺口：关键高管（CEO/CFO）任职稳定性信息
-- 证伪条件：若重大缺陷在下一份10-K中得到修复并出具无保留意见，则治理评分可晋升
-- 证伪条件：若存在SEC或审计师发起的正式调查，则应降为pending
+- 反证 [ev_3071681ac5adcb7c](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): the relative lack of U.S. public company experience of our management team may put us at a competitive disadvantage
+- 反证 [ev_3c554b755ad8152c](https://www.sec.gov/Archives/edgar/data/1282980/000121390026100567/ea0305492-s1a4_drorortho.htm) (primary-document): Dror Ortho-Design, Inc. (f/k/a Novint Technologies, Inc.) after the consummation of the Share Exchange
+- 缺口：Named executives and their backgrounds
+- 缺口：Board composition and independence disclosures
+- 缺口：Insider ownership structure
+- 证伪条件：A disclosed regulatory investigation or unresolved leadership succession conflict
 
 ## ELDN · complete
 
@@ -3888,6 +4451,100 @@ Viatris是RYZUMVI的独家商业化合作伙伴，产生版税收入，但Proces
 - 缺口：CFO（或同等职务）的姓名及在任状态在所有段落中均未出现
 - 缺口：董事长身份未披露
 
+## IRTC · complete
+
+审查记录：`state/serenity-reviews/IRTC-claudecli-b39ed71e4b518ded2230.json`
+
+### supply_chain_map: partial
+
+证据显示iRhythm生产多款FDA批准的ZEUS/Zio心脏监测设备，并有商业收入；但证据包中无任何上游原材料/供应商信息，也无下游客户（医院、诊所等）的具体关系披露，供应链图谱仅有产品节点。
+
+- 支持 [ev_716f9bbe815d0330](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K252859) (fda-ai-device-list): Manufacturer: iRhythm Technologies, Inc.. Device: ZEUS Platform (FG0501US). Final decision date: 05/29/2026
+- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 221,592,000 for 2026-07-01 to 2026-09-30
+- 缺口：上游物料/传感器供应商身份及集中度
+- 缺口：下游付款方（保险公司、医院、直接患者）的具体关系
+- 缺口：从原材料到成品的完整物理流程描述
+- 证伪条件：披露上游供应商严重依赖单一来源且无替代
+- 证伪条件：主要销售渠道（如大型医院系统）已终止合同
+
+### chokepoint_evidence: unknown
+
+证据包中无任何关于市场份额集中度、全球供应商数量或替代壁垒的信息。FDA批准记录明确声明不证明竞争护城河。
+
+- 缺口：全球同类心脏监测设备市场份额数据
+- 缺口：替代产品的上市时间和监管壁垒分析
+- 缺口：制造工艺或专有算法的排他性证据
+- 证伪条件：竞争对手已获得同等FDA批准且客户已切换
+- 证伪条件：通用/仿制类长程心电监测设备已大规模入市
+
+### customer_dependency: unknown
+
+证据包中无客户名称、合同披露或设计获胜信息。FDA记录仅证明产品已获批准，不证明客户采用情况。
+
+- 缺口：具体客户（医院系统、保险公司）的名称或集中度披露
+- 缺口：10-K中的客户收入集中度信息
+- 缺口：主要合同续签或流失情况
+- 证伪条件：主要付款方（如Medicare/Medicaid）已削减报销率导致客户流失
+- 证伪条件：10-Q中披露前五大客户收入占比下滑
+
+### pure_play: partial
+
+全部四张FDA批准记录均属ZEUS/Zio心脏节律监测产品系列，收入数据也仅显示单一收入行项目，整体指向单一业务线；但无分部报告明确确认无其他业务。
+
+- 支持 [ev_a1a183e5acec38b0](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K222389) (fda-ai-device-list): Device: ZEUS System. Final decision date: 02/15/2023
+- 支持 [ev_fc53f64ee93cfb08](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K213409) (fda-ai-device-list): Manufacturer: iRhythm Technologies, Inc.. Device: ZEUS System (Zio Watch)
+- 支持 [ev_ad8e312ef9f1350b](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K202527) (fda-ai-device-list): Device: Zio ECG Utilization Software (ZEUS) System. Final decision date: 05/21/2021
+- 缺口：10-K分部财务信息确认无其他收入来源
+- 缺口：产品组合说明（硬件传感器 vs 软件分析 vs 服务的收入拆分）
+- 证伪条件：10-K中披露有独立非心脏监测业务分部贡献重大收入
+
+### multi_node_control: unknown
+
+无任何证据显示公司控制供应链中两个或以上相连节点（如同时控制传感器制造与AI分析平台节点并对下游具有排他性）。FDA批准不足以判断节点控制。
+
+- 缺口：公司是否同时控制硬件制造、AI诊断算法和数据服务等多个供应链节点的披露
+- 缺口：纵向整合程度的业务描述
+- 证伪条件：AI算法外包给第三方供应商，硬件委托代工生产，公司仅做品牌销售
+
+### earnings_validation: unknown
+
+有具体的季度收入（$2.216亿，同比+14.9%）和YTD经营现金流正值（$2935万）及充裕现金（$3.947亿），财务数据真实；但净亏损持续（$2985万），且无毛利率、定价能力或关键节点论点相关指标，无法完整验证关键节点投资论点。
+
+- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 221,592,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 29,345,000 for 2026-01-01 to 2026-09-30
+- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 394,718,000 for as of 2026-09-30
+- 反证 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -29,851,000 for 2026-07-01 to 2026-09-30
+- 缺口：毛利率及毛利率变化趋势
+- 缺口：定价能力或单位经济效益数据
+- 缺口：研发费用（证据中未披露）
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：收入增速持续低于运营费用增速导致亏损扩大
+- 证伪条件：主要报销政策变化导致收入预期被下调
+
+### counter_thesis: partial
+
+证据包中无任何具名竞争对手抢占市场份额、报销削减或技术替代的具体事实；净亏损是已知财务风险。反向论点核心要素（竞争威胁、替代路径、估值压力）均缺乏来源支持，无法完整完成压力测试。
+
+- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -29,851,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 394,718,000 for as of 2026-09-30
+- 缺口：具名竞争对手及其市场份额趋势
+- 缺口：Medicare/Medicaid报销政策变动风险的量化
+- 缺口：苹果Watch或其他消费级心脏监测设备的替代威胁
+- 缺口：估值倍数与同业比较
+- 证伪条件：竞争对手已披露从iRhythm客户赢得合同的具体案例
+- 证伪条件：CMS已公告大幅削减长程心电监测报销码价格
+
+### management_governance: unknown
+
+证据包中无任何管理层、董事会构成、高管薪酬、内部人持股或公司治理相关信息，无法评级。
+
+- 缺口：CEO/CFO任期及近期变动情况
+- 缺口：董事会独立性和审计委员会信息
+- 缺口：内部人持股比例
+- 缺口：是否存在未解决的监管调查或法律诉讼
+- 证伪条件：SEC披露存在未解决的高管不当行为调查
+- 证伪条件：关键高管在无继任计划的情况下离职
+
 ## ISRG · complete
 
 审查记录：`state/serenity-reviews/ISRG-claude-ad99cc599918e5e21bfb.json`
@@ -4056,92 +4713,97 @@ XBRL标签表明公司为单一报告分部，暗示业务聚焦，但缺乏叙�
 
 ## KARD · complete
 
-审查记录：`state/serenity-reviews/KARD-claudecli-a59786df8904e9540d38.json`
+审查记录：`state/serenity-reviews/KARD-claudecli-d42e0ae2926ab0144b6c.json`
 
 ### supply_chain_map: unknown
 
-招募说明书描述了公司作为心血管精准治疗药物开发商的角色，并提及使用第三方可穿戴传感器作为上游输入，三个在研药物作为产品，心血管病患者作为下游用户。但缺乏具体命名的原料药供应商、CDMO/CRO合作方，以及与医院或支付方的具体合同关系。
+上游节点（依赖第三方CRO/CMO执行临床试验及提供前期数据）、自身产品（Danicamtiv、Ataciguat、Tonlamarsen三个药物候选及Prolaio平台）和下游用户（遗传性扩张型心肌病、钙化性主动脉瓣狭窄、急性严重高血压患者群体）均有描述，但具体上游供应商名称、生产合同均未披露，链条不完整。
 
-- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Kardigan is a clinical-stage precision therapeutics company developing medicines that target the root cause of specific cardiovascular diseases where no approved treatments exist
-- 缺口：命名的原料药/活性药物成分上游供应商
-- 缺口：具体CDMO或CRO合作方名称及协议
-- 缺口：与医疗机构或支付方的具体下游商业关系
+- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Kardigan is a clinical-stage precision therapeutics company developing medicines that target the root cause of specific cardiovascular diseases where no approved treatments exist.
+- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We are dependent on third parties having accurately generated, collected, interpreted and reported data from certain preclinical studies and clinical trials
+- 缺口：具名的原料药/化学合成上游供应商
+- 缺口：CDMO/CRO合同伙伴名称
+- 缺口：商业化分销渠道或付款方关系
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有证据显示关键供应商不可替代或已终止合作
+- 证伪条件：披露关键原料药供应商集中风险或已替代供应商的文件
 
-### chokepoint_evidence: partial
+### chokepoint_evidence: unknown
 
-证据显示公司专注于目前无获批治疗方案的适应症，这代表一定的治疗卡口地位，但这属于临床未满足需求，而非供应链集中度或实质性替代壁垒。没有证据显示公司控制关键物理/化学输入节点，或在供应端构成卡口。
+Kardigan是临床阶段心血管药物开发商，非半导体/光子学供应链节点。Prolaio平台拥有FDA已批准的510(k)算法，但这是内部临床试验工具，并非任何物理供应瓶颈。证据中不存在全球市场份额集中、替代壁垒或关键投入品垄断的具体数据。
 
-- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): advancing three late-stage cardiovascular therapies in indications for which no approved therapies currently exist
-- 缺口：具体供应集中度数据（如全球市场份额占比）
-- 缺口：关键输入节点的替代周期和壁垒
-- 缺口：竞争性在研药物数量及各自进展
-- 证伪条件：若有证据显示同适应症已有多家公司处于同等或更晚期研发阶段
-- 证伪条件：若有证据显示关键专利或平台技术存在替代路径
+- 缺口：全球市场份额数据
+- 缺口：替代供应商数量及切换周期
+- 缺口：下游超大规模企业对本公司产品的不可替代依赖证据
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：证明存在多个等效竞争药物候选或获批替代疗法的具体事实
 
 ### customer_dependency: unknown
 
-公司为临床阶段，尚无获批产品，证据中未披露任何商业客户、合作伙伴采购协议或医院/支付方采用记录。临床试验受试者不构成商业客户。
+公司处于临床阶段，尚无获批产品，无商业客户。证据仅描述患者目标人群（DCM、CAVS、ASH患者）和临床试验设计，不存在任何付款客户、采购合同或设计获胜披露。
 
-- 缺口：任何已披露的商业客户或战略合作采购协议
-- 缺口：支付方覆盖意向或医院系统采用声明
-- 证伪条件：若有证据显示潜在采购方已明确拒绝或转向竞争产品
+- 反证 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We are a clinical-stage biopharmaceutical company with a limited operating history
+- 缺口：任何已签署的商业供货协议或医院/支付方采购合同
+- 缺口：与大型制药公司的许可/合作协议
+- 缺口：超大规模企业或医疗机构的设计获胜证明
+- 证伪条件：披露已有付款客户或产品授权协议的文件
 
 ### pure_play: unknown
 
-全部三条管线药物及Prolaio平台均聚焦于心血管疾病领域，业务完全集中于心血管精准医疗主题。但公司尚无商业收入，无法评估主题收入敞口，故仅能评为partial而非pass。
+全部三个临床项目（Danicamtiv、Ataciguat、Tonlamarsen）均针对心血管疾病，Prolaio平台亦服务于心血管临床试验。证据中无任何非心血管业务段描述，主题敞口高度集中。
 
-- 缺口：分部收入数据以量化主题收入比例
-- 缺口：Prolaio平台是否向外部授权产生独立收入
+- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We are advancing three late-stage cardiovascular therapies in indications for which no approved therapies currently exist
+- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We have concentrated our research and development efforts on the treatment of cardiovascular diseases
 - 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有证据显示公司从事心血管以外的重大业务
+- 证伪条件：任何非心血管业务段收入或管线项目的披露
 
 ### multi_node_control: unknown
 
-公司同时拥有三条在研药物（治疗节点）和具有FDA Class I/II清关算法的Prolaio数据分析平台（数字健康节点），两者通过临床试验流程相连。但Prolaio目前仅用于支持内部临床试验，尚不构成独立商业化节点，因此供应链多节点控制证据不充分。
+公司同时拥有药物开发管线（三个临床候选药物）和Prolaio数字平台（FDA监管器械+AI分析），但这两项资产是内部研发工具组合，并非同一外部供应链上相互连接的两个受控节点。Serenity方法要求的是对至少两个连接供应链节点的控制，现有证据不满足这一门槛。
 
-- 缺口：Prolaio平台向第三方商业授权或独立销售的证据
-- 缺口：两个节点在供应链上形成协同控制的具体描述
+- 支持 [ev_f1b8617a6cd9ed2f](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We are advancing three late-stage cardiovascular therapies in indications for which no approved therapies currently exist
+- 缺口：证明公司控制同一外部供应链上至少两个相互连接节点的具体证据
+- 缺口：垂直整合生产或分销节点的合同披露
 - 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有证据显示Prolaio平台仅为内部工具且无商业化计划
+- 证伪条件：证明公司在上游原料或下游分销环节拥有排他性控制的合同或产权文件
 
 ### earnings_validation: partial
 
-公司为临床阶段，无获批产品，无商业收入，自成立以来持续亏损。IPO募得约3.72亿美元净收益，但证据中未披露具体现金余额、季度烧钱速率或跑道月数，无法核实是否足以支撑三条2b/3期管线的下一个里程碑节点。
+公司为临床阶段，尚无产品获批，无收入，持续亏损。IPO募集净额约3.72亿美元，非主要来源的新闻标题提及IPO后持有现金5.914亿美元及2027年三项试验读数，表明近期里程碑资金或充足，但一手证据中无详细财务报表或烧钱率数据，无法从主要证据中完整验证现金够用至2027年。临床阶段公司亏损本身不构成失败理由。
 
 - 支持 [ev_4f4e5da0332f8e87](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Proceeds, before expenses, to Kardigan, Inc. $ 14.88 $ 372,000,000
-- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): We have incurred significant financial losses since our inception and anticipate that we will continue to incur significant financial losses for the foreseeable future
-- 缺口：明确的现金余额和季度烧钱速率数字
-- 缺口：各管线试验预计完成时间及对应资本需求
-- 缺口：12个月以上跑道的具体财务测算
-- 证伪条件：若有证据显示IPO后现金低于一年烧钱量且无已披露的融资计划
+- 支持 [ev_e27180b0dea50b6d](https://news.google.com/rss/articles/CBMi0wFBVV95cUxQa2hYZUVTS1QyVUZ4RkZYVWo1dmNDYkJDbDhzckdXM2RhS3lILTgxTWtLYThxUi1VRGh3RDNCbzRHSld2QzBEWWwteEJybFhHNXJqVTdpWDNRMzB6bHdoTFhUZ29ZWDFGTmRFWVUtRFpGU2d0SDVwTGEtaUxMeXZvSzZHdlh6UlZ1WkkwWXNOQU5pY0lWYU1sTjhOYkZObHlPY1NUbGZrdFk1dktxZFA2OHFRTlkzTEllYzZEclpRZjEtRWM2dlQzaFZJaFkzLUdidGI0?oc=5) (news-feed): Three 2027 Trial Readouts and $591.4 Million in Cash
+- 反证 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): we will require additional funding in order to finance our operations. If we are unable to raise capital when needed, or on acceptable terms, we could be forced to delay, reduce or eliminate our product development programs
+- 缺口：一手财务报表（资产负债表、现金消耗速率）
+- 缺口：到下一关键里程碑的现金跑道月数明确披露
+- 缺口：各项目研发支出分解
+- 证伪条件：披露现金低于12个月烧钱率且无已落实融资安排的财务数据
 
-### counter_thesis: unknown
+### counter_thesis: partial
 
-招募说明书列出了多项风险因素，包括临床试验失败风险、监管审批不确定性、市场规模可能低于预期及额外融资需求。这些风险在文件中有所探讨，但均为通用风险因素语言，缺乏具体命名竞争对手、替代疗法或已失败试验等具体反面事实。IPO刚完成，后续融资摊薄是值得关注的现实路径。
+招股书风险因素章节披露了多项具体反面压力：融资依赖（IPO后仍需追加融资）、目标患者人群规模不确定、临床试验结果可能无法复制早期阳性结果、Prolaio平台监管接受度未知。这些均为特定于公司的风险，但均属前瞻性披露而非已发生的具体负面事实。股价IPO后已出现8%跌幅，显示市场已在价格上反映部分悲观预期。对供应/需求/替代/地缘政治/估值的全面压力测试证据不完整。
 
-- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Even if this offering is successful, we will require additional funding in order to finance our operations. If we are unable to raise capital when needed, or on acceptable terms, we could be forced to delay, reduce or eliminate our product development programs
-- 缺口：具体命名的同适应症竞争药物及其临床进展
-- 缺口：地缘政治风险分析
-- 缺口：估值对比分析
-- 缺口：已有疗法替代风险的量化评估
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若有竞争对手在同一适应症取得更早期阳性数据
-- 证伪条件：若募资后现金跑道不足12个月则融资摊薄风险需明确纳入反面分析
+- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): The number of patients with certain cardiovascular diseases for which we are developing our product candidates has not been established with precision.
+- 支持 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): If our clinical trials fail to replicate positive results from earlier preclinical studies or clinical trials conducted by us or third parties, we may be unable to successfully develop
+- 支持 [ev_e27180b0dea50b6d](https://news.google.com/rss/articles/CBMi0wFBVV95cUxQa2hYZUVTS1QyVUZ4RkZYVWo1dmNDYkJDbDhzckdXM2RhS3lILTgxTWtLYThxUi1VRGh3RDNCbzRHSld2QzBEWWwteEJybFhHNXJqVTdpWDNRMzB6bHdoTFhUZ29ZWDFGTmRFWVUtRFpGU2d0SDVwTGEtaUxMeXZvSzZHdlh6UlZ1WkkwWXNOQU5pY0lWYU1sTjhOYkZObHlPY1NUbGZrdFk1dktxZFA2OHFRTlkzTEllYzZEclpRZjEtRWM2dlQzaFZJaFkzLUdidGI0?oc=5) (news-feed): What Is Behind Kardigan (NASDAQ:KARD) Dropping 8% Today?
+- 反证 [ev_a4b4570d3666ca50](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): we will require additional funding in order to finance our operations
+- 缺口：竞争药物候选或已获批替代疗法的具体对比分析
+- 缺口：地缘政治风险的量化敞口评估
+- 缺口：估值相对同类临床阶段公司的系统对比
+- 缺口：对三个项目各自临床失败场景的独立压力测试
+- 证伪条件：任一主要项目（Danicamtiv/Ataciguat/Tonlamarsen）临床试验失败或FDA拒绝申请
+- 证伪条件：主要融资失败导致项目被迫缩减
+- 证伪条件：竞争对手在DCM/CAVS/ASH适应症中获得优先批准
 
 ### management_governance: partial
 
-证据中明确披露了CEO和CMO的姓名、具体履历及在MyoKardia的成功先例（mavacamten获批），以及知名机构投资者背书，无未解决的监管调查或继任危机迹象，治理信息披露充分。
+CEO Tassos Gianakakos拥有超过20年生物制药领导经验，曾任MyoKardia CEO并共同创立Prolaio；CMO Jay Edelberg为临床心脏病学专家，曾任职MyoKardia、Sanofi、BMS、GSK。团队背景与心血管药物开发高度匹配，主要机构投资者包括ARCH Venture Partners、T. Rowe Price、Fidelity等。证据中无未解决的监管调查、继任危机或治理争议披露。
 
-- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Tassos Gianakakos, Co-Founder, President and Chief Executive Officer. Over 20 years of biopharma leadership, former CEO of MyoKardia, and co-founder of Prolaio, Inc.
-- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): supported by leading life sciences investors including ARCH Venture Partners, HRTG Partners, Perceptive Advisors, T. Rowe Price, and Fidelity Management & Research
-- 缺口：董事会独立性构成及关键委员会信息
-- 缺口：创始人持股比例及潜在控制权集中问题
+- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): Tassos Gianakakos, Co-Founder, President and Chief Executive Officer. Over 20 years of biopharma leadership, former CEO of MyoKardia
+- 支持 [ev_a5db0bbc47d673e3](https://www.sec.gov/Archives/edgar/data/2123613/000119312526276096/d107928d424b4.htm) (primary-document): supported by leading life sciences investors including ARCH Venture Partners, HRTG Partners, Perceptive Advisors, T. Rowe Price, and Fidelity Management & Research.
+- 缺口：董事会独立性及委员会构成细节
+- 缺口：内部人持股比例锁定期安排
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：若有证据显示存在未披露的监管调查或关键管理层离职
+- 证伪条件：披露SEC或DOJ调查、关键管理人员离职或继任空缺的公告
 
 ## MDT · complete
 
@@ -4805,6 +5467,103 @@ Jensen Huang于2026年11月12日辞职，11月23日恢复职位，但董事会�
 
 - 支持 [ev_32af3d86cd51550c](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): By: /s/ Gary D. Glick Gary D. Glick, Ph.D. President and Chief Executive Officer Date: November 4, 2026
 - 支持 [ev_02f8366b59cf1607](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) (primary-document): By: /s/ Jason Haas Jason Haas Chief Financial Officer
+
+## OFIX · complete
+
+审查记录：`state/serenity-reviews/OFIX-claudecli-9e314969eecf7b245e1b.json`
+
+### supply_chain_map: partial
+
+证据仅确认 Orthofix 旗下两款已获 FDA 清关的 AI 医疗设备（OrthoNext Platform System 与 OFIX MIS App），以及约 2.08 亿美元季度营收。但证据包中不存在上游原材料/零部件投入描述，亦无下游客户（医院、外科医生群体）的具体关系披露，供应链图谱无法完整构建。
+
+- 支持 [ev_6d2b1b398a688abf](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242270) (fda-ai-device-list): Manufacturer: Orthofix Srl. Device: OrthoNext Platform System. Final decision date: 12/19/2024.
+- 支持 [ev_2091315d2382d0d5](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230252) (fda-ai-device-list): Manufacturer: Orthofix US LLC. Device: OFIX MIS App. Final decision date: 09/26/2023.
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 207,862,000 for 2026-07-01 to 2026-09-30
+- 缺口：上游原材料/零部件供应商信息
+- 缺口：下游客户（医院系统、外科医生）及其采购关系披露
+- 缺口：分部收入拆分或产品线描述
+- 证伪条件：若上游存在单一供应商集中度风险且公司已披露替代困难，可升级为 pass
+- 证伪条件：若下游客户高度分散且无锁定机制，supply_chain_map 仍为 partial
+
+### chokepoint_evidence: unknown
+
+证据包中无任何关于供应集中度或替代壁垒的具体描述。FDA 清关记录本身明确声明不能作为竞争护城河的依据。无法判断 OFIX 是否处于供应链瓶颈节点。
+
+- 反证 [ev_6d2b1b398a688abf](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242270) (fda-ai-device-list): it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
+- 反证 [ev_2091315d2382d0d5](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230252) (fda-ai-device-list): it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
+- 缺口：全球市场份额数据（如公司在骨科器械细分领域的份额）
+- 缺口：替代产品的技术壁垒或认证周期证据
+- 缺口：竞争对手数量及集中度信息
+- 证伪条件：若存在同类 AI 骨科导航竞品已被主要客户采用的披露，则 fail
+- 证伪条件：若公司仅两款 FDA 清关设备且市场上存在多个同等替代品，则 chokepoint 论点不成立
+
+### customer_dependency: unknown
+
+证据包中不含任何客户采用情况的披露，无具体客户名称、采购合同或设计获胜信息。FDA 清关记录仅证明产品已获监管许可，不能推断客户依赖关系。
+
+- 反证 [ev_6d2b1b398a688abf](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242270) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
+- 缺口：具名客户的采购或合作披露
+- 缺口：医院系统或外科医生网络的使用数据
+- 缺口：客户集中度及最大客户占收入比例
+- 证伪条件：若出现具名大客户流失或采购缩减的披露，则 fail
+
+### pure_play: partial
+
+FDA 记录确认公司至少拥有两款已清关的 AI 医疗设备，表明存在 AI 医疗器械业务。但证据包中无分部收入拆分，无法评估 AI 相关主题的收入敞口占比，亦不清楚公司是否还有其他非 AI 骨科业务线。
+
+- 支持 [ev_6d2b1b398a688abf](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242270) (fda-ai-device-list): FDA AI-enabled medical-device authorization record. Manufacturer: Orthofix Srl. Device: OrthoNext Platform System.
+- 支持 [ev_2091315d2382d0d5](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230252) (fda-ai-device-list): FDA AI-enabled medical-device authorization record. Manufacturer: Orthofix US LLC. Device: OFIX MIS App.
+- 缺口：分部收入拆分（AI 器械 vs. 传统骨科产品）
+- 缺口：公司主营业务描述（是否含非医疗器械业务）
+- 缺口：AI 器械收入占总收入比例
+- 证伪条件：若 AI 器械收入占比极低（如低于 10%），则 pure_play 应降为 fail
+
+### multi_node_control: unknown
+
+证据包中无任何关于公司在供应链多个节点拥有控制权的信息。两款 FDA 清关设备均属终端医疗器械，无法推断其同时控制上游材料或中间制造节点。
+
+- 缺口：公司是否同时控制原材料、零部件制造及成品设备多个环节的证据
+- 缺口：垂直整合程度的业务描述
+- 证伪条件：若证据显示公司仅为单一终端设备制造商，不控制任何上游节点，则 fail
+
+### earnings_validation: partial
+
+SEC XBRL 数据提供了有日期的实际财务结果：2026 年 Q3 营收约 2.08 亿美元，同比增长仅 1.1%；净亏损 607 万美元；年初至今经营性现金流为 -2347 万美元；期末现金 8632 万美元。存在实际财务数据，但营收增长极为平缓，持续亏损且经营现金流为负，尚无证据显示供应链瓶颈主题对收益有正向驱动。
+
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 207,862,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-09
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 205,634,000, a change of +1.1%.
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 86,322,000 for as of 2026-09-30
+- 反证 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -6,074,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -23,471,000 for 2026-01-01 to 2026-09-30
+- 缺口：AI 器械相关收入的单独披露
+- 缺口：毛利率或产品线利润率数据
+- 缺口：管理层对增长驱动因素的说明
+- 证伪条件：若 AI 器械收入为零或可忽略不计，则无法支持 AI 主题论点
+- 证伪条件：若现金消耗速度加快且无融资安排，则需关注持续经营风险
+
+### counter_thesis: partial
+
+可从现有财务数据中提取若干反向论点：营收几乎停滞（同比 +1.1%），持续净亏损，年初至今经营现金流为 -2347 万美元，期末现金 8632 万美元。若全年经营现金流消耗维持同等节奏（约 -3100 万美元/年），则现有现金可支撑约 2.8 年，但无证据显示将实现盈利拐点。然而，证据包中不存在具名竞争对手抢占份额、客户流失或监管受阻等具体反向事实，整体反向论点检验不充分。
+
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 205,634,000, a change of +1.1%.
+- 支持 [ev_5660970784e6ca08](https://data.sec.gov/api/xbrl/companyfacts/CIK0000884624.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -23,471,000 for 2026-01-01 to 2026-09-30
+- 缺口：具名竞争对手及其市场份额动态
+- 缺口：主要客户流失或合同到期的披露
+- 缺口：替代技术（如机器人手术系统）对 OFIX 产品的冲击分析
+- 缺口：地缘政治/供应链风险（如器械原材料来源地）
+- 缺口：估值分析（EV/Sales 或 EV/EBITDA 与同行比较）
+- 证伪条件：若存在具名竞争对手已签约 OFIX 现有大客户，则 counter_thesis 应升级为更明确的失败信号
+- 证伪条件：若现金消耗速度显著加快且无融资计划披露，则持续经营风险应被明确标注
+
+### management_governance: unknown
+
+证据包中不含任何管理层构成、任期稳定性、薪酬结构或公司治理信息。无法评估领导层连续性或是否存在未解决的调查/接班人问题。
+
+- 缺口：管理层（CEO/CFO）任期及背景信息
+- 缺口：董事会独立性和构成
+- 缺口：是否存在监管调查、股东诉讼或治理争议的披露
+- 缺口：高管薪酬与股东利益对齐情况
+- 证伪条件：若存在未解决的 SEC 调查或高管突然离职披露，则应标记为 pending 或 fail
 
 ## OM · complete
 
@@ -7056,6 +7815,106 @@ SEC一手材料提供了带日期的实际公司级收入、利润、现金或�
 - 缺口：未决调查、诉讼和继任计划
 - 证伪条件：关键高管突然离任且无明确继任安排
 - 证伪条件：出现重大内控缺陷、监管调查或利益冲突
+
+## XRAY · complete
+
+审查记录：`state/serenity-reviews/XRAY-claude-fcbb9293e6e169201f0c.json`
+
+### supply_chain_map: partial
+
+按 Serenity 规则：缺少上游的具体关系证据。供应链图谱：XRAY从有限数量（含单一来源）的供应商采购原材料，在自有（内部唯一来源）工厂制造牙科设备与DS Core云端平台，通过Patterson Dental Holdings、Henry Schein等分销商销售给牙科专业人士。论点结果：文件中未出现DS Core Diagnose的独立收入、客户数或合作方计数；所有可量化结果均为收入下滑——2025全年净销售额下降3.0%，2026年前三季度同比再降3.9%（含DS Core所在的CTS分部），与"AI产品驱动收入或客户增长"的论点不符，无一条数据支持该论点。
+
+- 支持 [ev_5d56204d7d7c4524](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): Dental CAD/CAM technologies are products designed for dental professionals to support numerous digital workflows for procedures such as dental restorations through integrations with DS Core, our cloud-based platform.
+- 支持 [ev_022a1eceb7421dc8](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): technologically advanced dental equipment supported by cloud-enabled software solutions as well as dental products and healthcare consumable products in urology and enterology under a strong portfolio of world-class brands.
+- 支持 [ev_8f0edbc77439366f](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): application of our digital services and technology, including those provided by DS Core, our cloud-based platform.
+- 支持 [ev_6876cdc53d68d363](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): the Company entered into new non-exclusive distribution agreements with Patterson Dental Holdings
+- 支持 [ev_e85702f2ae6c65da](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Henry Schein, Inc. 13 % Less than 10% Patterson Companies, Inc. Less than 10% 11 %
+- 缺口：按 Serenity 规则：缺少上游的具体关系证据
+
+### chokepoint_evidence: partial
+
+按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒。原文段落绝大多数为 XBRL 对冲会计标签，仅一处（cc_884e78977c9c3e58）提及专利和商业秘密保护，另一处（cc_97b6270738eb7c42）列出各国制造与分销设施；无供应集中度、市场份额、唯一供应商或替换壁垒的具体引文，无法支持卡脖子或多环节控制门槛。公司在设计（夏洛特创新中心）、制造（德国、以色列、意大利、瑞典等多处自有或租赁设施）和销售/服务（哥斯达黎加服务中心及全球销售办公室）环节均自行运营。
+
+- 支持 [ev_93ddf6d149522250](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): we rely on a combination of patent and trademark law, trade secret protection, confidentiality agreements and contractual arrangements with our employees, strategic partners, and others
+- 缺口：按 Serenity 规则：只有专利或不具体的壁垒，缺少具体的供应集中或替代壁垒
+
+### customer_dependency: pass
+
+按 Serenity 规则：一手文件披露了客户采用或使用。原文披露了两名具名付费客户（Henry Schein 占 2025 年净销售额 13%，Patterson 占应收账款 11%），以及 2025 年全年总净销售额 36.80 亿美元，显示产品已被广泛采购使用；原文未出现任何合作/伙伴关系公告。
+
+- 支持 [ev_e85702f2ae6c65da](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Henry Schein, Inc. 13 % Less than 10% Patterson Companies, Inc. Less than 10% 11 %
+- 支持 [ev_e85702f2ae6c65da](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Henry Schein, Inc. 13 % Less than 10% Patterson Companies, Inc. Less than 10% 11 %
+- 支持 [ev_1f6e353f941c406c](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Total net sales $ 3,680 $ 3,793 $ 3,965
+
+### pure_play: partial
+
+公司约四个报告业务板块中三个聚焦牙科（Connected Technology Solutions、Essential Dental Solutions、Orthodontic and Implant Solutions），第四板块Wellspect Healthcare涉及泌尿及肠道医疗耗材，属非牙科业务；但证据未提供各板块收入占比，无法量化牙科主题敞口比例。
+
+- 支持 [ev_8c990fdd0a400606](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): The Company has four operating segments, organized primarily by product, which are also the Company’s reportable segments.
+- 反证 [ev_3c635680777be946](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): the Company manufactures and sells healthcare consumable products for urological and enterological applications
+- 缺口：各细分板块的具体收入金额或百分比
+- 缺口：Wellspect Healthcare在总收入中的占比
+- 证伪条件：若非牙科业务收入占比超过20%，则纯粹牙科主题敞口下降
+
+### multi_node_control: partial
+
+按 Serenity 规则：自己控制的环节（design、manufacturing、sales、service）不足两个或互不相连。原文段落绝大多数为 XBRL 对冲会计标签，仅一处（cc_884e78977c9c3e58）提及专利和商业秘密保护，另一处（cc_97b6270738eb7c42）列出各国制造与分销设施；无供应集中度、市场份额、唯一供应商或替换壁垒的具体引文，无法支持卡脖子或多环节控制门槛。公司在设计（夏洛特创新中心）、制造（德国、以色列、意大利、瑞典等多处自有或租赁设施）和销售/服务（哥斯达黎加服务中心及全球销售办公室）环节均自行运营。
+
+- 支持 [ev_10eca70d7fb07c12](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Manufacture and distribution of dental consumable products
+- 支持 [ev_2c8d899782258ac3](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Manufacture and distribution of dental equipment
+- 支持 [ev_321120058f7b59bf](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Manufacture and distribution of dental implant products
+- 支持 [ev_56ae813edfd6e416](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Manufacture of orthodontic products
+- 支持 [ev_4214849a7743abdd](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Service provider of orthodontic products
+- 支持 [ev_d4fb44487de0f6d7](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Distribution of dental consumable products
+- 支持 [ev_26ab45a8e485499e](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): sales and distribution offices at certain of our foreign and domestic manufacturing facilities
+- 支持 [ev_f7fe459f24af26ec](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): We conduct research and development across various locations around the world, including at our leased Innovation Center located in Charlotte, North Carolina
+- 缺口：按 Serenity 规则：自己控制的环节（design、manufacturing、sales、service）不足两个或互不相连
+
+### earnings_validation: partial
+
+按 Serenity 规则：标明日期的实际结果不支持论点。供应链图谱：XRAY从有限数量（含单一来源）的供应商采购原材料，在自有（内部唯一来源）工厂制造牙科设备与DS Core云端平台，通过Patterson Dental Holdings、Henry Schein等分销商销售给牙科专业人士。论点结果：文件中未出现DS Core Diagnose的独立收入、客户数或合作方计数；所有可量化结果均为收入下滑——2025全年净销售额下降3.0%，2026年前三季度同比再降3.9%（含DS Core所在的CTS分部），与"AI产品驱动收入或客户增长"的论点不符，无一条数据支持该论点。
+
+- 反证 [ev_8bf13ce4b154a7c5](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Net sales decreased 3.0% compared to the prior year. On a constant currency basis (a Non-GAAP measure as defined under the heading “Key Performance Measurements” below), net sales decreased 4.3% for the year ended December 31, 2025 compared to the prior year.
+- 反证 [ev_1f6e353f941c406c](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Total net sales $ 3,680 $ 3,793 $ 3,965
+- 反证 [ev_9e166e05ff576fae](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): Connected Technology Solutions 230 259 $ 715 $ 737
+- 反证 [ev_2bd20f5602679683](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): Total net sales $ 836 $ 904 $ 2,614 $ 2,719
+- 反证 [ev_dd4fee2db711954d](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): The net sales decrease on a constant currency basis for the nine months ended September 30, 2026 was driven by lower volumes of EDS and OIS products, the absence of the Byte business, and lower volumes of CTS products in the Americas and EMEA.
+- 缺口：按 Serenity 规则：标明日期的实际结果不支持论点
+
+### counter_thesis: partial
+
+按 Serenity 规则：以下方面尚未检验：substitution、valuation。XRAY（登士柏希罗纳）是跨国牙科器械制造商，收入地理分散（美洲、EMEA、亚太三区），主要业务板块已连续多季度在恒定汇率口径下下滑；有实质性文本的段落集中在供应链风险、关税/地缘政治敞口和分部收入数据，替代威胁在提供的段落中没有涉及。
+
+- 反证 [ev_f3ee3288a39feda2](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): certain raw materials are purchased from a limited number of suppliers, including in certain cases single source suppliers pursuant to agreements that are subject to periodic renewal, some of which may also compete with us.
+- 反证 [ev_962f8ade39051818](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): us are manufactured in facilities that are the sole source of such products. As there are a limited number of alternative third-party suppliers for these products, any disruption at a particular Company manufacturing facility could lead to delays and increased expenses
+- 反证 [ev_e25c8eec3aca70a4](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): these suppliers could discontinue the manufacture or supply of these products to us or supply products to competitors. We may not be able to identify and integrate alternative sources of supply in a timely fashion, or at all.
+- 反证 [ev_1ad8e5308d537cc3](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): Total $ 836 $ 904 (7.6)% (7.0)%
+- 反证 [ev_de1d4f4a1e2742cc](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Connected Technology Solutions $ 1,036 $ 1,062 (2.5)% (3.8)%
+- 反证 [ev_acec6510a0f79721](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Orthodontic and Implant Solutions 850 973 (12.6)% (13.4)%
+- 反证 [ev_2822d177b9ed3ecc](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Total $ 3,680 $ 3,793 (3.0)% (4.3)%
+- 反证 [ev_695a3b83534400c6](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): sales in China represent less than 5% of our global sales on an annual basis.
+- 反证 [ev_eebd183d63667d7b](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): a significant share of the dental equipment that we sell in the United States is manufactured in Europe.
+- 反证 [ev_37f3114746a7badb](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): a significant number of dental technology and equipment products that we sell in the United States are manufactured in Europe.
+- 反证 [ev_43edf782501ae4b4](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/xray-20260930.htm) (primary-document): The Company received approximately $44 million of refunds in the second quarter of 2026 and approximately $3 million of refunds in the third quarter of 2026 for its prior payment of U.S. tariffs imposed under the International Emergency Economic Powers Act
+- 反证 [ev_91c89451dd3e0f23](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): tariffs enacted or proposed by the Trump Administration and retaliatory tariffs by other countries could make it significantly more difficult or costly for the Company to import certain products or materials to the United States, or export products or materials from the United States to other countries.
+- 缺口：按 Serenity 规则：以下方面尚未检验：substitution、valuation
+- 证伪条件：单一来源供应商停止供货或公司某核心自有制造工厂停产，导致产品交货延迟或订单大规模取消
+- 证伪条件：正畸与种植板块在恒定汇率口径下连续四个季度降幅超过15%，确认结构性需求萎缩而非周期性回调
+- 证伪条件：美国对欧洲进口牙科设备的关税大幅提升且关税退款渠道关闭，导致美国市场销售成本率明显上升、毛利率持续压缩
+- 证伪条件：中东冲突升级致以色列两处种植体工厂关闭超过一个季度，种植体产品出现实质性供货缺口
+- 证伪条件：竞争对手（包括中国低价厂商）推出价格显著更低的数字化牙科解决方案并迅速获得市场份额，致使互联技术及正畸板块加速萎缩
+
+### management_governance: partial
+
+Deloitte出具无保留意见审计报告，内部控制有效；但首席执行官同时兼任主要财务官（principal financial officer），属非常规治理安排，可能暗示CFO岗位空缺或过渡期；ERP系统多年期实施项目持续推进中亦带来内控变更风险。整体治理结构合规但存在关键职务兼任问题，不能评为通过。
+
+- 支持 [ev_8d61caac5823b0b2](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): In our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of December 31, 2025
+- 支持 [ev_d72e0c3bfe88a7e6](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): Based on that evaluation, the Chief Executive Officer concluded that the Company’s disclosure controls and procedures as of December 31, 2025, the end of the period covered by this report, were effective
+- 反证 [ev_a88a287bae252a3c](https://www.sec.gov/Archives/edgar/data/818479/000081847926000075/xray-20251231.htm) (primary-document): the Company’s Chief Executive Officer, who is also serving as the Company’s principal financial officer
+- 缺口：CFO职位是否空缺及继任计划
+- 缺口：董事会独立性和薪酬委员会构成
+- 缺口：ERP实施进度及内控变更的具体影响
+- 证伪条件：若CEO兼任CFO系临时安排且已有继任者宣布，则治理风险降低
 
 ## YARW · complete
 

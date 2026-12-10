@@ -78,13 +78,13 @@
 
 ## HNGE：需人工
 
-- 安全底线｜未触发：价格 123.26（2026-12-09），安全底线 88.21；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 122.65（2026-12-08），安全底线 88.21；价格取自单子，需核对时效
 - 全年指引｜未触发：2026-11-02 raised: 2026 revenue guidance midpoint raised to $880 million, reflecting 50% year-over-year growth（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-q32026112xex991.htm)）
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
 - 单子原文｜需人工：open counter-point: Partner concentration unchecked: 82% of revenue flows through non-exclusive partner channels; loss of any top-three payer is material with no structural lock-in shown
 - 单子原文｜需人工：open counter-point: No chokepoint: AI MSK care platforms face low barriers to replication; no supply concentration or switching-cost evidence in the record
 - 单子原文｜需人工：base-case growth can fall 8.8 points a year (from 22.8% to 14.0%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 17% before the price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 18% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
 - 高管离任背景｜未触发：2026-11-02 像有序交接；风险信号：特别声明没有分歧（多见于突然辞职）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1）；缓和信号：提前 63 天宣布（-1）、已有继任安排（-1）（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm)）
