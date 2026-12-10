@@ -20,6 +20,10 @@ OUTPUT = ROOT / "trend-agent/own-peer-multiples.json"
 # ticker -> (comparable tickers, why these are the comparables)
 GROUPS = {
     "CARL": (["GMED", "SIBN", "SYK", "ZBH", "ATEC"], "spine and orthopedic implant makers"),
+    # iRhythm (Zio patch, ambulatory ECG monitoring billed per study): wearable monitoring and cardiac device makers.
+    # Boston Scientific owns Preventice, a direct competitor in ambulatory cardiac monitoring. Added 2026-12-10 when IRTC
+    # entered its order range.
+    "IRTC": (["DXCM", "PODD", "TNDM", "MASI", "BSX"], "wearable monitoring and cardiac device makers"),
 }
 
 

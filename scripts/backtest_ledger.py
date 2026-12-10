@@ -114,10 +114,18 @@ def tests() -> list[dict]:
         out.append(row_test("FDA 拒批信要求新试验（heavy）vs 较轻（light）", "近 12 个月有 heavy 拒批信先等待", heavy, light, "heavy", "light", "12 个月"))
     gate = load("state/gate-backtest-results.json", {}).get("horizons", {})
     for years, groups in gate.items():
-        rr = [r["excess"] for r in groups.get("research-ready", {}).get("rows", []) if r.get("excess") is not None]
-        wt = [r["excess"] for r in groups.get("watch", {}).get("rows", []) if r.get("excess") is not None]
+        # One value per company (its median over the dates it was in the group): rows from the same company are not
+        # independent, and a row-level test would overstate the evidence.
+        def company_medians(rows):
+            m = {}
+            for r in rows:
+                if r.get("excess") is not None:
+                    m.setdefault(r["ticker"], []).append(r["excess"])
+            return [statistics.median(v) for v in m.values()]
+        rr = company_medians(groups.get("research-ready", {}).get("rows", []))
+        wt = company_medians(groups.get("watch", {}).get("rows", []))
         if rr and wt:
-            out.append(row_test(f"Serenity 门槛：research-ready vs watch（{years} 年）", "门槛只作研究排序", rr, wt, "research-ready", "watch", f"{years} 年"))
+            out.append(row_test(f"Serenity 门槛：research-ready vs watch（{years} 年，每家公司一个值）", "门槛只作研究排序", rr, wt, "research-ready", "watch", f"{years} 年"))
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})

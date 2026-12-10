@@ -53,5 +53,9 @@ def test_robustness_date_and_ai_groups_and_bootstrap():
     assert result["byDate"]["2021-06-30"]["1"]["watch"]["n"] == 1
     assert result["byAi"]["core"]["1"]["watch"]["n"] == 1
     assert result["byAi"]["feature"]["1"]["watch"]["n"] == 1
-    assert r.bootstrap_difference(list(range(10)), list(range(10))) == r.bootstrap_difference(list(range(10)), list(range(10)))
-    assert r.bootstrap_difference(list(range(9)), list(range(10)))["interval90"] is None
+    rows = lambda n, reps=1: [{"ticker": f"T{i}", "excess": i / 10} for i in range(n) for _ in range(reps)]
+    assert r.bootstrap_difference(rows(10), rows(10)) == r.bootstrap_difference(rows(10), rows(10))
+    # Ten companies are needed for an interval; 30 rows from 3 companies are still 3 companies.
+    assert r.bootstrap_difference(rows(9), rows(10))["interval90"] is None
+    assert r.bootstrap_difference(rows(3, reps=10), rows(10))["interval90"] is None
+    assert r.bootstrap_difference(rows(10), rows(10))["companies"] == [10, 10]

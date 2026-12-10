@@ -27,6 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
+import claude_cli
 import serenity_evidence_review as ser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,7 +101,7 @@ def review_one(item: dict, skills: list[dict], model: str | None, timeout: int) 
         cmd += ["--model", model]
     envelope, answer = {}, None
     for attempt in range(3):
-        proc = subprocess.run(cmd, input=prompt(packet, skills), capture_output=True, text=True, timeout=timeout, cwd=RUNS)
+        proc = claude_cli.run(cmd, prompt(packet, skills), timeout, cwd=RUNS)  # EXTRACT_BACKEND=codex sends it to Codex
         try:
             envelope = json.loads(proc.stdout)
         except json.JSONDecodeError:

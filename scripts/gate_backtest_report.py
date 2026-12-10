@@ -62,17 +62,26 @@ def excess(series: dict, xbi: dict, start: str, years: int, today: str) -> tuple
     return "ended", series[last] / series[s_base] - xbi[target] / xbi[base]
 
 
-def bootstrap_difference(ready: list[float], watch: list[float]) -> dict:
+def bootstrap_difference(ready: list[dict], watch: list[dict]) -> dict:
+    """Median gap with a 90% interval. The same company shows up at several dates, so whole companies are
+    resampled (a row-level bootstrap treats 83 rows from 28 companies as 83 independent bets)."""
+    def by_company(rows):
+        out = {}
+        for r in rows:
+            out.setdefault(r["ticker"], []).append(r["excess"])
+        return out
     if not ready or not watch:
         return {"difference": None, "interval90": None}
-    difference = statistics.median(ready) - statistics.median(watch)
+    difference = statistics.median(r["excess"] for r in ready) - statistics.median(r["excess"] for r in watch)
+    rc, wc = by_company(ready), by_company(watch)
     interval = None
-    if len(ready) >= 10 and len(watch) >= 10:
+    if len(rc) >= 10 and len(wc) >= 10:
         rng = random.Random(17)
-        draws = sorted(statistics.median(rng.choices(ready, k=len(ready))) -
-                       statistics.median(rng.choices(watch, k=len(watch))) for _ in range(2000))
+        rk, wk = list(rc), list(wc)
+        draws = sorted(statistics.median([x for k in rng.choices(rk, k=len(rk)) for x in rc[k]]) -
+                       statistics.median([x for k in rng.choices(wk, k=len(wk)) for x in wc[k]]) for _ in range(2000))
         interval = [round(draws[99], 4), round(draws[1899], 4)]
-    return {"difference": round(difference, 4), "interval90": interval}
+    return {"difference": round(difference, 4), "interval90": interval, "companies": [len(rc), len(wc)]}
 
 
 def evaluate(snapshots: list[dict], prices: dict, today: str, delisted: dict | None = None) -> dict:
@@ -130,8 +139,7 @@ def robustness(snapshots: list[dict], prices: dict, today: str, delisted: dict |
                   ((c.get("gates") or {}).get("ai") or {}).get("verdict") == label]} for s in snapshots]
         by_ai[label] = evaluate(subset, prices, today, delisted)
     pooled = evaluate(snapshots, prices, today, delisted)
-    intervals = {y: bootstrap_difference([r["excess"] for r in groups["research-ready"]["rows"]],
-                                         [r["excess"] for r in groups["watch"]["rows"]])
+    intervals = {y: bootstrap_difference(groups["research-ready"]["rows"], groups["watch"]["rows"])
                  for y, groups in pooled.items()}
     return {"byDate": by_date, "byAi": by_ai, "bootstrap": intervals}
 
@@ -164,6 +172,7 @@ def render(payload: dict) -> str:
     if missing:
         lines += ["", "缺行情（多为后来退市或被收购，雅虎不保留其历史价格；没有算进收益）：" + "、".join(missing)]
     lines += ["", "基准是 XBI（每个数都是相对 XBI 的超额）。平均数会被个别大涨股拉高，先看中位数。",
+              "", "同一家公司会在多个时点出现，所以区间按公司整体重抽样，不把同一家公司的多行当作独立样本。",
               "", "说明：样本少于 30 的组只能看方向，不能下结论。治理门槛没有按历史判分；反方门槛没有当时的估值模型，估值一项按已检验处理。"]
     comparisons = robust.get("bootstrap", {})
     conclusions = []
@@ -175,7 +184,7 @@ def render(payload: dict) -> str:
             conclusions.append(f"{years} 年 research-ready 中位数比 watch 高 {diff * 100:+.1f} 个百分点，样本不足 10，不给区间")
         else:
             crosses = "跨 0" if interval[0] <= 0 <= interval[1] else "不跨 0"
-            conclusions.append(f"{years} 年 research-ready 中位数比 watch 高 {diff * 100:+.1f} 个百分点，90% 区间 [{interval[0]*100:.1f}, {interval[1]*100:.1f}]，{crosses}")
+            conclusions.append(f"{years} 年 research-ready 中位数比 watch 高 {diff * 100:+.1f} 个百分点，90% 区间 [{interval[0]*100:.1f}, {interval[1]*100:.1f}]（按公司重抽样），{crosses}")
     if conclusions:
         lines.insert(2, "；".join(conclusions) + "。")
     return "\n".join(lines) + "\n"
