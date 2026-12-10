@@ -25,7 +25,7 @@
 | CERT | watch | 80/100 | 63/100 | 73/100 | 无 | 无 | 是 |
 | CGEM | watch | 24/100 | 54/100 | 36/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | CLPT | watch | 21/100 | 48/100 | 32/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| CV | watch | 19/100 | 42/100 | 28/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| CV | watch | 48/100 | 72/100 | 58/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | DDD | watch | 14/100 | 34/100 | 22/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | DROR | watch | 19/100 | 56/100 | 34/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | ELDN | watch | 29/100 | 70/100 | 45/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
@@ -48,7 +48,7 @@
 | IMTX | watch | 5/100 | 42/100 | 20/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | IQV | reject | 56/100 | 79/100 | 65/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | IRD | watch | 43/100 | 64/100 | 51/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| IRTC | watch | 19/100 | 51/100 | 32/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| IRTC | watch | 48/100 | 76/100 | 59/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | ISRG | watch | 69/100 | 67/100 | 68/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | KALA | watch | 19/100 | 40/100 | 27/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | KARD | watch | 19/100 | 65/100 | 37/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
@@ -56,7 +56,7 @@
 | MRNA | reject | 26/100 | 69/100 | 43/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NAUT | watch | 12/100 | 59/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NTRA | watch | 72/100 | 71/100 | 72/100 | customer_dependency | 无 | 是 |
-| NVDA | revalidate | 0/100 | 74/100 | 30/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
+| NVDA | revalidate | 7/100 | 64/100 | 30/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
 | OABI | watch | 87/100 | 66/100 | 79/100 | 无 | 无 | 是 |
 | ODTX | watch | 77/100 | 64/100 | 72/100 | customer_dependency | 无 | 是 |
 | OFIX | watch | 26/100 | 53/100 | 37/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

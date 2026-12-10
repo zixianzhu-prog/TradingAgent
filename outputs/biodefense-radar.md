@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-09。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-10。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 22 笔（≥500 万美元），合计 $844M，其中 8 家上市公司；近 60 天 WHO 疫情通报 13 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 21 笔（≥500 万美元），合计 $839M，其中 7 家上市公司；近 60 天 WHO 疫情通报 12 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -29,7 +29,6 @@
 | 2026-09-30 | THE STRONGHOLD GROUP LLC | 非上市/未匹配 | $6.7M | — | [BULK PHARMACEUTICAL BUY FOR SNS WAREHOUSES (THE STRONGHOLD GROUP LLC)](https://www.usaspending.gov/award/CONT_AWD_75A50326C00011_7505_-NONE-_-NONE-) |
 | 2026-09-30 | SOUTHERNBELLE ROOM, LLC | 非上市/未匹配 | $6.2M | — | [BULK PHRAMA REPLENISHMENT 2](https://www.usaspending.gov/award/CONT_AWD_75A50326C00014_7505_-NONE-_-NONE-) |
 | 2026-09-21 | SANOFI VACCINES US INC. | SNY (Sanofi) | $6.0M | influenza | [MANUFACTURE AND STABILITY STUDIES OF THIMEROSAL-FREE PANDEMIC INFLUENZ](https://www.usaspending.gov/award/CONT_AWD_75A50126F61014_7505_75A50122D00003_7505) |
-| 2026-09-10 | CEPHEID | DHR (Danaher) | $5.2M | — | [OTA - PANDEMIC PREPAREDNESS AND RESPONSE: ESTABLISHING A PLATFORM FOR ](https://www.usaspending.gov/award/CONT_AWD_75A50121C00024_7505_-NONE-_-NONE-) |
 | 2026-09-30 | SPN SOLUTIONS INC | 非上市/未匹配 | $5.2M | — | [INFORMATION SYSTEMS OPERATIONS AND MAINTENANCE, SAMS DATA QUALITY AND ](https://www.usaspending.gov/award/CONT_AWD_75A50326F80019_7505_GS35F483DA_4732) |
 
 ## WHO 疫情通报
@@ -48,7 +47,6 @@
 | 2026-11-02 | [Shamonda virus in human - France](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON623) | — |
 | 2026-10-23 | [Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON622) | REGN |
 | 2026-10-15 | [Middle East respiratory syndrome coronavirus - Kingdom of Saudi Arabia](https://www.who.int/emergencies/disease-outbreak-news/item/middle-east-respiratory-syndrome-coronavirus---kingdom-of-saudi-arabia) | — |
-| 2026-10-10 | [Pneumonia of undetermined etiology - the Russian Federation](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON620) | — |
 
 ## CDC 健康警报（HAN，近 365 天）
 

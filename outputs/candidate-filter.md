@@ -16,13 +16,13 @@
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 87 |
 | TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
-| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | FDA-cleared AI device | 85 |
+| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug developer | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
 | HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $940M a year | 77 |
 | BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $124M a year | 77 |
-| CV · CapsoVision, Inc | ai | Clinical data & software | AI is feature (clinical_workflow) | FDA-cleared AI device | 19 |
-| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $892M a year | 19 |
+| CV · CapsoVision, Inc | ai | Clinical data & software | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $14M a year | 48 |
+| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $892M a year | 48 |
 
 通过但不在队列（大公司作对标，或完整度排在后面）：BRKR, ODTX, GEHC, GENB, ISRG, PBLS, XRAY, PRCT, IRD, RMD, MRNA, CGEM, TECX, SGMT, MDT, PHG, ALEC
 

@@ -2150,86 +2150,100 @@ Q3 2026实际营收$12.075M，同比增长36.3%，提供了商业化进展的有
 
 ## CV · complete
 
-审查记录：`state/serenity-reviews/CV-claudecli-0d68c8db1007f99637ea.json`
+审查记录：`state/serenity-reviews/CV-claude-6cd6ec0f536481e7ab0c.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据中无任何上游原材料/供应商或下游客户关系的具体描述。SEC XBRL 仅提供财务数字，FDA 记录仅证明产品已获批，均未涉及供应链结构。
+已披露上游关键组件、胶囊组装及公司完成制造后向分销网络交付的关系，也说明视频供临床医生审阅。
 
-- 缺口：上游物料/制造供应商披露
-- 缺口：下游医院/诊所客户关系
-- 缺口：供应链节点示意图或合同描述
-- 证伪条件：任何披露具体上游供应商或下游客户关系的文件
+- 支持 [ev_fa2ffaccbd5669f9](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): Critical components found in our CapsoCam capsules include lens modules from Largan, complementary metal oxide semiconductor (“CMOS”) image sensors from Toshiba Corporation (“Toshiba”), and application-specific integrated circuits (“ASICs”) from Moai Electronics Corporation (“Moai”) / Speedbridge Technology Co. (“Speedbridge”).
+- 支持 [ev_6b31f55b137e1000](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): Currently, assembled CapsoCam capsules are shipped by Largan from Taiwan to our U.S. facility where we complete the manufacturing process before distributing the capsules to our distribution network.
+- 支持 [ev_646de23322307ecc](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): streaming the capsule videos (via CapsoCloud) for clinician review
+- 缺口：终端客户及分销渠道的具体构成
+- 缺口：各上游组件的替代供应商及切换时间
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：关键组件供应中断且无法及时替代，导致胶囊交付受阻
 
-### chokepoint_evidence: unknown
+### chokepoint_evidence: partial
 
-FDA 授权记录本身明确声明不建立竞争护城河。证据中无供应集中度数据、替代壁垒或稀缺性论据。
+公司披露相关专利，但没有证据证明其控制的产品具有高度集中的供应份额或难以替代的地位；单一来源组件说明的是公司对上游的依赖。
 
-- 反证 [ev_b37befc04534730c](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254230) (fda-ai-device-list): it does not establish revenue contribution, customer dependence, competitive moat, or investment returns
-- 缺口：全球市场份额数据
-- 缺口：替代产品替代周期
-- 缺口：专利或技术壁垒披露
-- 证伪条件：竞争对手获得相同 FDA 批准并占据更大市场份额的文件
+- 支持 [ev_9fc363f496b09eb1](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): These patents protect our inventions relating to camera, image sensor, display and imaging system, capsule detection, power source control, and other key and ancillary components of our products.
+- 缺口：胶囊内镜市场份额和供应商数量
+- 缺口：专利覆盖范围及竞争产品替代时间
+- 缺口：客户切换成本的独立证据
+- 证伪条件：竞争产品可在较短时间内替代且客户大量转用
+- 证伪条件：关键专利失效或被绕过，同时竞争者取得显著份额
 
-### customer_dependency: unknown
+### customer_dependency: partial
 
-证据中无任何具体客户名称、使用情况或采购合同披露。FDA 记录仅证明产品存在，不证明客户关系。
+实际客户收入和临床医生审阅用途表明产品已被采用，但客户未具名，也未证明客户对该公司产品不可替代的依赖。
 
-- 缺口：具名客户或医疗机构合同
-- 缺口：客户集中度披露
-- 缺口：设计采用/使用量数据
-- 证伪条件：披露客户流失或主要合同终止的文件
+- 支持 [ev_506b727a4e070642](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): With respect to customers, for the year ended December 31, 2025, the same customer represented 9 % of our revenue and 22 % of our accounts receivable as of December 31, 2025.
+- 支持 [ev_646de23322307ecc](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): streaming the capsule videos (via CapsoCloud) for clinician review
+- 缺口：客户身份和使用规模
+- 缺口：续购率、切换成本及替代方案
+- 缺口：客户对产品不可替代性的证据
+- 证伪条件：主要客户停止采购或转向竞争产品
+- 证伪条件：复购率或使用量持续下降
 
 ### pure_play: partial
 
-FDA 记录显示公司有两款 AI 医疗设备产品（CapsoView 和 CapsoCloud），SEC 数据显示存在实际收入，表明以医疗器械为主业。但证据中无业务分部收入明细，无法确认主题敞口比例。
+公司披露除少量视频阅读服务收入外，收入均来自胶囊及相关视频交付选项，业务集中于胶囊内镜体系。
 
-- 支持 [ev_b37befc04534730c](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K254230) (fda-ai-device-list): Device: CapsoView (CVV); CapsoCloud (CLD)
-- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 3,568,000 for 2026-07-01 to 2026-09-30
-- 缺口：分部收入明细
-- 缺口：非医疗器械业务收入占比
-- 证伪条件：披露重大非医疗器械业务收入的分部报告
+- 支持 [ev_cca838a787e7340f](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): To date, with limited exception for capsule video reading service revenues, all our revenue is generated from the sale of our CapsoCam Plus capsules to our customers (classified as product revenue) and the use of CapsoCloud or CapsoAccess (together with CapsoView) as the customer selected capsule video delivery option for (i) streaming the capsule videos (via CapsoCloud) for clinician review (classified as service revenue) or (ii) downloading the capsule videos (via CapsoAccess and CapsoView) for clinician review (classified as product revenue).
+- 缺口：各产品及服务的具体收入占比
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：非胶囊内镜业务收入占比显著上升
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-证据中无控制多个供应链节点的相关信息。FDA 记录仅证明两款产品获批，不能推断供应链节点控制。
+公司完成胶囊制造并运营视频上传和云平台，涉及相连环节；但关键组件和组装依赖外部供应商，尚不足以证明控制至少两个供应链节点。
 
-- 缺口：控制上游材料或制造节点的证据
-- 缺口：垂直整合描述
-- 证伪条件：无
+- 支持 [ev_6b31f55b137e1000](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): Currently, assembled CapsoCam capsules are shipped by Largan from Taiwan to our U.S. facility where we complete the manufacturing process before distributing the capsules to our distribution network.
+- 支持 [ev_fa5a40ea8b135552](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): a software-as-a-service offering which involves the customer mailing capsule devices to an off-site Company-operated facility which processes uploads of video content to a cloud platform
+- 缺口：制造及云平台各环节的所有权、独占性和控制程度
+- 缺口：至少两个相连节点的市场地位及替代壁垒
+- 证伪条件：公司不能控制关键制造或视频处理环节
+- 证伪条件：客户能够轻易绕过公司平台使用替代服务
 
 ### earnings_validation: partial
 
-存在有日期的实际财务数据：Q3 2026 收入 356.8 万美元，净亏损 733.9 万美元，前三季度经营性现金净流出 2151.1 万美元，同期 R&D 支出 480.3 万美元。收入同比微增 +0.8%，但亏损远超收入规模。现金余额未披露，无法判断持续经营能力。论文主题的供应链价值主张未从盈利数据中得到验证。
+2025年披露了实际研发费用和客户收入占比，但没有可用的总收入、毛利、现金流等业绩数字来验证商业增长或瓶颈论点。
 
-- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -7,339,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -21,511,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
-- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 3,538,000, a change of +0.8%
-- 反证 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Not reported for the quarter ended 2026-09-30: Cash and equivalents
-- 缺口：现金及等价物余额
-- 缺口：盈利路径或管理层指引
-- 缺口：毛利率及毛利趋势
-- 证伪条件：现金余额低于年化经营性现金消耗且无已披露融资安排
+- 支持 [ev_d16734559dd0a607](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): We incurred approximately $18.3 million and $15.1 million in research and development expenses for the years ended December 31, 2025 and 2024, respectively.
+- 支持 [ev_506b727a4e070642](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): With respect to customers, for the year ended December 31, 2025, the same customer represented 9 % of our revenue and 22 % of our accounts receivable as of December 31, 2025.
+- 缺口：同期总收入及增长率
+- 缺口：毛利率、经营现金流和现金余额
+- 缺口：销量、价格及客户采用趋势
+- 证伪条件：收入和销量持续下滑
+- 证伪条件：毛利率持续恶化且缺乏改善证据
+- 证伪条件：现金消耗迫使公司削减商业化投入
 
 ### counter_thesis: partial
 
-证据中无正式反论分析。财务数据揭示一定压力：前三季度经营性现金流出超 2100 万美元，季度收入仅约 357 万美元，现金余额未披露，存在潜在融资风险。但供需、替代、地缘政治及估值维度均未被检验。arXiv 论文（ev_a02f7735dcd5213e）与公司无关，不构成反论证据。
+已有公司特定的上游单一来源和亚洲集中事实，可构成供应及地缘政治反论点；但需求、替代和估值尚未获得充分证据，不能视为完整压力测试。
 
-- 支持 [ev_37d0fae207895f67](https://data.sec.gov/api/xbrl/companyfacts/CIK0001378325.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -21,511,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
-- 缺口：竞争替代产品/技术风险分析
-- 缺口：地缘政治敞口
-- 缺口：估值对比
-- 缺口：需求侧风险（医疗报销、采购预算）
-- 证伪条件：具名竞争产品已占据更大市场份额或获得关键客户
+- 支持 [ev_e76ec619c99e994a](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): For example, the single source suppliers of our lens modules and ASICs are located in Taiwan and the single source supplier of our CMOS image sensors is located in Japan.
+- 缺口：竞争产品的实际替代情况和客户需求趋势
+- 缺口：台湾及日本供应中断的备用方案
+- 缺口：估值、预期增长和融资条件
+- 证伪条件：上游供应中断导致无法履约
+- 证伪条件：竞争方案取得客户并压低价格
+- 证伪条件：需求增长低于估值隐含预期
 
-### management_governance: unknown
+### management_governance: partial
 
-证据中无任何管理层、董事会构成、治理安排或领导层连续性的相关信息。
+财报内控存在尚未完成整改的重大缺陷，且董事会采用分届制；缺少管理层连续性证据，不能评为通过。
 
-- 缺口：管理层背景与稳定性
-- 缺口：董事会构成
-- 缺口：股权结构与激励安排
-- 证伪条件：未披露的调查、诉讼或关键高管离职公告
+- 支持 [ev_0dd777e06e43bf60](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): in addition to hiring a Corporate Controller in the three months ended March 31, 2025, we are also evaluating the current and future accounting and financial reporting personnel to ensure proper segregation of duties.
+- 反证 [ev_5dbbd6706a5bf65f](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): Although we have begun the implementation of these remediation efforts, the material weaknesses will not be considered fully remediated until the applicable remedial controls operate for a sufficient period of time and management has concluded, through testing, that these controls are operating effectively.
+- 反证 [ev_08046fb7fa41357b](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000010/cv-20251231.htm) (primary-document): A classified board of directors with three-year staggered terms, which may delay the ability of stockholders to change the membership of a majority of our board of directors
+- 缺口：管理层及董事会任期与继任情况
+- 缺口：内控整改完成及有效性测试结果
+- 缺口：独立董事与薪酬安排
+- 证伪条件：重大内控缺陷持续未获整改或导致财务重述
+- 证伪条件：关键管理人员流失且继任安排不明确
 
 ## DDD · complete
 
@@ -4453,97 +4467,102 @@ Viatris是RYZUMVI的独家商业化合作伙伴，产生版税收入，但Proces
 
 ## IRTC · complete
 
-审查记录：`state/serenity-reviews/IRTC-claudecli-b39ed71e4b518ded2230.json`
+审查记录：`state/serenity-reviews/IRTC-claude-94b616e6e45a18ad624c.json`
 
 ### supply_chain_map: partial
 
-证据显示iRhythm生产多款FDA批准的ZEUS/Zio心脏监测设备，并有商业收入；但证据包中无任何上游原材料/供应商信息，也无下游客户（医院、诊所等）的具体关系披露，供应链图谱仅有产品节点。
+披露已连接贴片原材料、监测系统、临床中心及医疗服务提供者，足以形成基本供应链；但供应商名称和各环节规模仍不清楚。
 
-- 支持 [ev_716f9bbe815d0330](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K252859) (fda-ai-device-list): Manufacturer: iRhythm Technologies, Inc.. Device: ZEUS Platform (FG0501US). Final decision date: 05/29/2026
-- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 221,592,000 for 2026-07-01 to 2026-09-30
-- 缺口：上游物料/传感器供应商身份及集中度
-- 缺口：下游付款方（保险公司、医院、直接患者）的具体关系
-- 缺口：从原材料到成品的完整物理流程描述
-- 证伪条件：披露上游供应商严重依赖单一来源且无替代
-- 证伪条件：主要销售渠道（如大型医院系统）已终止合同
+- 支持 [ev_80af37a3ddaebf82](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Further, we rely on single suppliers for the supply of components related to our adhesive sub-assembly, disposable plastic housings, instruments, and other materials that we use to manufacture and label our Zio patches.
+- 支持 [ev_d8199e8afacb57a0](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): For long-term continuous monitoring utilizing our Zio XT System, for example, requires the physical return of the Zio XT to one of our clinical centers and we predominantly rely on the U.S. Postal Service (“USPS”) to perform this delivery service.
+- 支持 [ev_7f9e371390f7ac0f](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): Such advance payments are recognized as deferred revenue and are recorded as revenue when Zio reports are delivered to the healthcare provider.
+- 缺口：具体供应商身份、供应份额及终端用户规模
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：关键贴片材料供应中断且替代供应商无法及时完成资质认证
 
-### chokepoint_evidence: unknown
+### chokepoint_evidence: partial
 
-证据包中无任何关于市场份额集中度、全球供应商数量或替代壁垒的信息。FDA批准记录明确声明不证明竞争护城河。
+公司持有监测技术相关专利，但未证明其控制的产品节点具有高度供给集中或难以替代的客户依赖。单一来源主要说明公司上游供应风险，不能证明公司自身是瓶颈。
 
-- 缺口：全球同类心脏监测设备市场份额数据
-- 缺口：替代产品的上市时间和监管壁垒分析
-- 缺口：制造工艺或专有算法的排他性证据
-- 证伪条件：竞争对手已获得同等FDA批准且客户已切换
-- 证伪条件：通用/仿制类长程心电监测设备已大规模入市
+- 支持 [ev_d716887713bc2a85](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Our patents and patent applications seek to protect aspects of our core technologies and our product concepts for ambulatory cardiac monitoring.
+- 支持 [ev_949923fc946e79c6](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): As of December 31, 2025, we owned, or retained an exclusive license to, 59 issued patents from the U.S. Patent Office (“USPTO”)
+- 缺口：相关市场供应商数量和公司份额
+- 缺口：替代产品的临床、监管及转换时间证据
+- 缺口：专利对竞争产品实际形成排他性的证据
+- 证伪条件：主要客户可快速转向经验证的替代监测服务
+- 证伪条件：关键专利被判无效或不覆盖竞争产品
 
-### customer_dependency: unknown
+### customer_dependency: partial
 
-证据包中无客户名称、合同披露或设计获胜信息。FDA记录仅证明产品已获批准，不证明客户采用情况。
+收入、直接付款及向医疗服务提供者交付报告证明商业采用，但未显示具名客户对该服务不可替代的依赖或转换成本。
 
-- 缺口：具体客户（医院系统、保险公司）的名称或集中度披露
-- 缺口：10-K中的客户收入集中度信息
-- 缺口：主要合同续签或流失情况
-- 证伪条件：主要付款方（如Medicare/Medicaid）已削减报销率导致客户流失
-- 证伪条件：10-Q中披露前五大客户收入占比下滑
+- 支持 [ev_9725ea5abb483f52](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): Certain of the Company’s customers pay the Company directly for the Zio LTCM Service upon patient registration or shipment of devices.
+- 支持 [ev_0791cb0bca373d98](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Healthcare institutions 125,613 17 % 95,115 16 % 71,001 14 %
+- 缺口：具名医疗机构的使用规模、续约和留存
+- 缺口：客户转换成本及竞争服务可替代性
+- 证伪条件：重要医疗机构停止使用或大幅缩减采购
+- 证伪条件：客户能够低成本快速切换至替代服务
 
 ### pure_play: partial
 
-全部四张FDA批准记录均属ZEUS/Zio心脏节律监测产品系列，收入数据也仅显示单一收入行项目，整体指向单一业务线；但无分部报告明确确认无其他业务。
+材料展示心脏监测服务业务及按支付方划分的收入，但没有按产品或业务线完整拆分收入，无法确定该主题占总收入的比例。
 
-- 支持 [ev_a1a183e5acec38b0](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K222389) (fda-ai-device-list): Device: ZEUS System. Final decision date: 02/15/2023
-- 支持 [ev_fc53f64ee93cfb08](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K213409) (fda-ai-device-list): Manufacturer: iRhythm Technologies, Inc.. Device: ZEUS System (Zio Watch)
-- 支持 [ev_ad8e312ef9f1350b](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K202527) (fda-ai-device-list): Device: Zio ECG Utilization Software (ZEUS) System. Final decision date: 05/21/2021
-- 缺口：10-K分部财务信息确认无其他收入来源
-- 缺口：产品组合说明（硬件传感器 vs 软件分析 vs 服务的收入拆分）
-- 证伪条件：10-K中披露有独立非心脏监测业务分部贡献重大收入
+- 支持 [ev_9725ea5abb483f52](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): Certain of the Company’s customers pay the Company directly for the Zio LTCM Service upon patient registration or shipment of devices.
+- 支持 [ev_0cc0fb1ae107e139](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): The Company disaggregates revenue from contracts with customers by payor type.
+- 缺口：心脏监测服务占总收入比例
+- 缺口：其他产品、服务及业务线收入拆分
+- 证伪条件：披露显示心脏监测业务仅占收入较小比例
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-无任何证据显示公司控制供应链中两个或以上相连节点（如同时控制传感器制造与AI分析平台节点并对下游具有排他性）。FDA批准不足以判断节点控制。
+公司参与贴片制造及记录分析，但材料未明确证明其控制这两个相连节点的具体运营、资产或排他能力。
 
-- 缺口：公司是否同时控制硬件制造、AI诊断算法和数据服务等多个供应链节点的披露
-- 缺口：纵向整合程度的业务描述
-- 证伪条件：AI算法外包给第三方供应商，硬件委托代工生产，公司仅做品牌销售
+- 支持 [ev_a3ea055867ae2504](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): We also rely on certain third-party vendors in connection with the analysis we perform to create diagnostic reports for our iRhythm Services, which is dependent upon a recording made by each iRhythm ACM System.
+- 支持 [ev_80af37a3ddaebf82](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Further, we rely on single suppliers for the supply of components related to our adhesive sub-assembly, disposable plastic housings, instruments, and other materials that we use to manufacture and label our Zio patches.
+- 缺口：贴片制造与报告分析各环节的自有资产和控制范围
+- 缺口：两个节点的独立壁垒及第三方依赖程度
+- 证伪条件：核心制造和分析均由第三方控制且可被替代
 
-### earnings_validation: unknown
+### earnings_validation: partial
 
-有具体的季度收入（$2.216亿，同比+14.9%）和YTD经营现金流正值（$2935万）及充裕现金（$3.947亿），财务数据真实；但净亏损持续（$2985万），且无毛利率、定价能力或关键节点论点相关指标，无法完整验证关键节点投资论点。
+2025年实际收入同比增长，2026年前九个月经营现金流为正，说明商业业务取得进展；但尚无足够数据证明供应瓶颈、定价权或客户锁定的投资论点。
 
-- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 221,592,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 29,345,000 for 2026-01-01 to 2026-09-30
-- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 394,718,000 for as of 2026-09-30
-- 反证 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -29,851,000 for 2026-07-01 to 2026-09-30
-- 缺口：毛利率及毛利率变化趋势
-- 缺口：定价能力或单位经济效益数据
-- 缺口：研发费用（证据中未披露）
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：收入增速持续低于运营费用增速导致亏损扩大
-- 证伪条件：主要报销政策变化导致收入预期被下调
+- 支持 [ev_54a92f10937b3642](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Total $ 747,138 $ 591,839 $ 492,681
+- 支持 [ev_5570ce30f3cbf130](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): Net cash provided by operating activities 29,345 54,651
+- 反证 [ev_c718455305241cb1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): Net loss $ ( 29,851 ) $ ( 5,212 ) $ ( 44,165 ) $ ( 50,130 )
+- 缺口：2026年收入、监测量及毛利率的完整同比数据
+- 缺口：价格、客户留存和市场份额对瓶颈论点的验证
+- 证伪条件：监测量或收入持续下降
+- 证伪条件：毛利率和经营现金流持续恶化且无法由一次性因素解释
 
 ### counter_thesis: partial
 
-证据包中无任何具名竞争对手抢占市场份额、报销削减或技术替代的具体事实；净亏损是已知财务风险。反向论点核心要素（竞争威胁、替代路径、估值压力）均缺乏来源支持，无法完整完成压力测试。
+材料提供了供应集中、开发合作终止及专利诉讼等具体反面路径，但需求、替代、地缘政治和估值尚未充分量化；专利诉讼仍在进行，结果未定。
 
-- 支持 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -29,851,000 for 2026-07-01 to 2026-09-30
-- 反证 [ev_db88991f61f4d2a7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001388658.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 394,718,000 for as of 2026-09-30
-- 缺口：具名竞争对手及其市场份额趋势
-- 缺口：Medicare/Medicaid报销政策变动风险的量化
-- 缺口：苹果Watch或其他消费级心脏监测设备的替代威胁
-- 缺口：估值倍数与同业比较
-- 证伪条件：竞争对手已披露从iRhythm客户赢得合同的具体案例
-- 证伪条件：CMS已公告大幅削减长程心电监测报销码价格
+- 支持 [ev_93ac06288c3a2247](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/irtc-20260930.htm) (primary-document): The Company relies on single-source vendors to supply some of its disposable housings, instruments and other materials used to manufacture the Zio patches and the adhesive that binds the Zio patch to a patient’s body.
+- 反证 [ev_f1965827a587649e](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): During the year ended December 31, 2025, we formally terminated the Development Collaboration Agreement with Verily, including our obligation to make further milestone payments.
+- 反证 [ev_2568e4210e383051](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): In the second quarter of 2025, we recorded an impairment charge of $2.5 million associated with capitalized internal-use software in development relating to the Zio Watch with our clinically integrated ZEUS system.
+- 反证 [ev_9fc7b82cd0194435](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): On June 11, 2025, BardyDx filed a second amended complaint alleging that its Zio monitor infringes four of BardyDx’s patents.
+- 缺口：竞争产品替代率及转换成本
+- 缺口：需求、报销变化及地缘风险的量化影响
+- 缺口：估值及市场预期
+- 缺口：诉讼进展与潜在财务影响
+- 证伪条件：单一来源材料中断并造成交付或收入下降
+- 证伪条件：竞争产品获得主要客户并侵蚀份额
+- 证伪条件：不利的最终诉讼结果限制产品销售
+- 证伪条件：增长低于当前估值所隐含的预期
 
-### management_governance: unknown
+### management_governance: partial
 
-证据包中无任何管理层、董事会构成、高管薪酬、内部人持股或公司治理相关信息，无法评级。
+独立审计师认为2025年底财务报告内部控制有效，但材料缺少管理层连续性、董事会监督及重大调查的信息，无法完成治理评估。
 
-- 缺口：CEO/CFO任期及近期变动情况
-- 缺口：董事会独立性和审计委员会信息
-- 缺口：内部人持股比例
-- 缺口：是否存在未解决的监管调查或法律诉讼
-- 证伪条件：SEC披露存在未解决的高管不当行为调查
-- 证伪条件：关键高管在无继任计划的情况下离职
+- 支持 [ev_17400f6f64d0994d](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) (primary-document): Also in our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of December 31, 2025, based on criteria established in Internal Control - Integrated Framework (2013) issued by the COSO.
+- 缺口：管理层任期、继任安排与近期变动
+- 缺口：董事会独立性及薪酬激励
+- 缺口：重大调查或治理争议的状态
+- 证伪条件：披露重大内控缺陷或财务重述
+- 证伪条件：关键管理人员无明确继任安排而离职
+- 证伪条件：重大治理调查出现不利结论
 
 ## ISRG · complete
 
@@ -5175,97 +5194,94 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-373b4aea40476a7e2328.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-39522aa6256f5f0d93c1.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据明确列出了上游制造合作伙伴（Amkor、IBIDEN、Samsung Electro-Mechanics等）、核心产品（Vera Rubin NVL72 GPU、Vera CPU、Spectrum-X网络、BlueField DPU）以及下游具名客户（CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、Meta、Anthropic）。供应链三层结构有据可查。
+证据明确识别了上游制造合作伙伴（Amkor、IBIDEN、Samsung Electro-Mechanics等封装/基板厂商）、NVDA自身（GPU/加速计算平台设计方）以及下游客户（CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud、Meta、Anthropic等超大规模云服务商），供应链三层结构完整。
 
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius
-- 缺口：上游原材料（HBM内存、先进封装基板）的供应商集中度数据
-- 缺口：晶圆代工节点依赖的披露
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：若某关键上游供应商公开披露减少对NVIDIA的供货份额
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI
+- 缺口：上游原材料（HBM、CoWoS基板晶圆）供应商集中度数据
+- 缺口：各封装合作伙伴占NVDA采购份额的量化披露
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若上游关键封装商（如CoWoS）供应中断导致出货延迟，可削弱供应链图谱的稳健性证据
 
 ### chokepoint_evidence: unknown
 
-CUDA开发者生态（1100万+开发者）和MLPerf全项目基准测试拿冠形成较强的技术转换成本壁垒，但证据未量化NVIDIA在AI训练/推理市场的份额集中度，也未披露替代产品的切换周期或设计胜出锁定期，无法满足Serenity要求的具体供应集中度或替代壁垒的完整标准。
+CUDA生态系统（超过1100万开发者）和MLPerf全项目基准测试第一提供了替代壁垒的间接证据，但缺乏NVDA占AI训练/推理硬件市场份额的直接量化数据。AI相关性本身不足以满足卡口条件，仍缺少具体的供应集中度或多年替代周期披露。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
-- 缺口：AI训练市场份额量化数据
-- 缺口：重新认证竞争GPU所需的设计周期/锁定期披露
-- 缺口：AMD/Google TPU/Trainium替代路径的具体讨论
+- 缺口：NVDA在AI加速芯片市场的全球份额数据（如%）
+- 缺口：竞争对手（AMD、定制ASIC）替代所需的再认证周期披露
+- 缺口：CUDA锁定导致客户转换成本的量化估算
 - 缺口：引用不存在或原文无法匹配
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：超大规模云厂商公开披露将AI训练工作负载批量迁移至非NVIDIA硬件
-- 证伪条件：CUDA市场份额被第三方数据显示显著下降
+- 证伪条件：若超大规模云厂商披露自研ASIC（如Google TPU、Amazon Trainium）正在系统性替代NVDA GPU并提供具体工作负载份额数据，可降级为fail
 
 ### customer_dependency: unknown
 
-证据中明确点名了多个超大规模客户正在部署Vera Rubin NVL72，包括CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud Infrastructure、Nebius、Meta、Anthropic及AWS，均为具体披露而非仅合作公告。
+证据中有多家具名超大规模云厂商（CoreWeave、Google Cloud、Microsoft Azure、Oracle Cloud、Meta、Anthropic、OpenAI等）在当季已部署或扩容Vera Rubin系统的明确披露，客户采用情况充分。
 
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): leading AI natives, cloud providers and neoclouds, including CoreWeave, Meta, Nebius, Nscale, OpenAI and Verda, are building with NVIDIA Vera CPUs
-- 缺口：客户收入集中度（前五大客户占比）
-- 缺口：合同期限或最低购买承诺披露
+- 缺口：前五大客户收入集中度（如单一客户占收入比例）的正式披露
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：任何具名大客户公开宣布大幅削减NVIDIA采购订单
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若某主要客户（如Google或Meta）披露大幅削减NVDA采购订单或转向自研芯片，可支持客户依赖度恶化
 
 ### pure_play: unknown
 
-数据中心营收1076亿美元占总营收1158亿美元约93%，Edge Computing（88亿）亦为AI推理/自动驾驶场景，整体业务高度集中于AI加速计算主题，分散化风险极低。
+数据中心业务收入1076亿美元，占季度总收入1158亿美元约93%，是高度纯粹的AI加速计算敞口；边缘计算约7%为次要业务。多元化程度极低，不影响主题判断。
 
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago
-- 缺口：Gaming细分收入明细（本季度财报未在证据中单独列示）
+- 缺口：数据中心细分中训练vs推理vs网络的收入分拆
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：非AI业务收入占比超过30%的分部披露
+- 证伪条件：若边缘计算或其他业务增长导致数据中心占比降至70%以下且主题相关性稀释，可考虑降级
 
 ### multi_node_control: unknown
 
-证据显示NVIDIA同时控制AI计算供应链中的多个相连节点：GPU架构（Vera Rubin）、自研CPU（Vera CPU）、网络互联（Spectrum-X、BlueField-4 DPU）以及软件开发平台（CUDA，1100万+开发者）。这四个节点在AI工厂堆栈中串联，构成多节点整合。
+NVDA同时控制GPU计算节点（Vera Rubin）、CPU节点（Vera CPU）、网络节点（Spectrum-X、BlueField DPU）以及软件平台节点（CUDA），多个相互关联的供应链节点均有具名产品和客户部署的证据，满足两个以上连接节点的条件。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): more than 11 million developers build on CUDA across the computing stack
+- 缺口：各节点（网络、CPU、DPU）对总收入贡献的分拆披露
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：任一核心节点（网络或CPU）被证明市占率低于有意义的门槛，说明控制是名义上的
+- 证伪条件：若网络或CPU业务在财务上可忽略不计（例如合计占收入<2%），可质疑多节点控制的实质性
 
-### earnings_validation: pass
+### earnings_validation: unknown
 
-Q3 FY2027（截至2026年10月25日）实际财务结果已于2026年11月17日披露：营收1158亿美元同比+103%，净利润653亿美元同比+105%，数据中心营收1076亿美元同比+110%。财务数据充分验证AI算力卡口地位。
+10-Q及新闻稿提供了2026年10月25日季末的实际财务数据：营收1158亿美元（同比+103%）、净利润653亿美元、毛利率74.8%，九个月累计收入2937亿美元，均为已披露实际数字，充分验证论点。
 
-- 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $ 115,844 $ 57,006 $ 293,681 $ 147,811 Cost of revenue 29,168 15,157 73,705 45,441 Gross profit 86,676 41,849 219,976 102,370
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_328262b3ee5fcca9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Net income $ 65,287 $ 31,910 $ 183,297 $ 77,107
-- 证伪条件：下季度实际营收低于指引1300亿美元且伴随数据中心需求下滑说明
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): GAAP and non-GAAP gross margins were 74.8% and 74.9%, respectively
+- 缺口：自由现金流分拆（资本支出vs运营现金流对比历史基准）
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若下季实际收入显著低于1300亿美元指引（且非中国出口管制原因），可触发论点重审
 
 ### counter_thesis: unknown
 
-证据记录了两条主要反论路径：一是中国市场出口管制导致NVIDIA主动将中国数据中心算力营收排除在Q4指引之外；二是Jensen Huang因外国情报事件引发董事会独立调查（尚未结案），叠加短暂的CEO继任风险。然而证据中缺乏对AMD/谷歌TPU/AWS Trainium替代路径、估值压缩风险和超大规模云厂商自研芯片侵蚀份额的系统性压力测试。
+证据中有两项具名、可量化的反论：（1）中国数据中心计算收入被完全排除在Q4指引之外（出口管制风险已实质化）；（2）Jensen Huang被外国情报机构针对的调查虽已得出复职结论，但独立调查仍在进行中。然而，证据中不含竞争替代（AMD MI系列、Google TPU、Amazon Trainium定制ASIC）的具体份额数据，也无估值压力测试，压力覆盖不完整。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook
-- 支持 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
-- 缺口：AMD MI系列或谷歌TPU/AWS Trainium实际侵蚀NVIDIA份额的证据
-- 缺口：估值倍数压缩场景分析
-- 缺口：美国政府进一步出口管制升级的情景
-- 缺口：超大规模客户自研ASIC占比趋势数据
+- 缺口：AMD/Google TPU/Amazon Trainium在AI训练市场的具体份额或增长数据
+- 缺口：NVDA估值倍数的历史区间及下行情景分析
+- 缺口：CoWoS/HBM供应瓶颈对交付的量化影响
 - 缺口：引用不存在或原文无法匹配
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：任何具名超大规模客户公开披露将大比例AI训练工作负载切换至非NVIDIA硬件
-- 证伪条件：国家安全调查结论导致新的出口限制或高管处置
+- 证伪条件：超大规模云厂商披露将10%以上训练工作负载迁移至非NVDA硬件；中国出口禁令扩大至其他主要市场
 
 ### management_governance: unknown
 
-Jensen Huang于2026年11月12日辞职，11月23日恢复职位，但董事会明确声明独立调查将进行至结束，外国情报事件调查尚未结案。存在未解决的正式调查（聘请Wachtell Lipton独立律师）以及新设国家安全与出口管制监督委员会。按规则，开放调查不能评Pass。
+Jensen Huang已于2026年11月23日恢复担任总裁兼CEO，但两项公开程序仍未结案：（1）针对其被外国情报机构渗透的独立董事会调查明确披露将继续进行至结论；（2）政府调查及问询仍在进行中。按规则，未结调查不能评为通过，维持partial。
 
-- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board
-- 支持 [ev_2c208231382245a5](https://nvidianews.nvidia.com/news/statement-from-the-independent-members-of-the-nvidia-board) (primary-document): The independent members of the NVIDIA Board have retained former acting U.S. Attorney of the Southern District of New York Joon H. Kim and his firm Wachtell, Lipton, Rosen & Katz to conduct a thorough and independent investigation
-- 反证 [ev_05d4ecc300e80577](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) (primary-document): Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately
-- 缺口：独立调查的最终结论
-- 缺口：首席合规官（新职位）的任命进展
-- 缺口：调查对出口许可或政府合同的潜在影响披露
+- 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board. The Board of Directors voted unanimously to reinstate Mr. Huang
+- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries
+- 缺口：独立调查的预计完成时间表
+- 缺口：首席合规官（新职位）的招聘进展
+- 缺口：调查结论对Jensen任期或公司战略的潜在影响范围披露
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：调查结论披露CEO存在违规行为或导致新的制裁/出口限制
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若独立调查发现实质性违规并导致Jensen再次离职或触发监管处罚
 
 ## OABI · complete
 
@@ -7113,7 +7129,7 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ## SOPH · complete
 
-审查记录：`state/serenity-reviews/SOPH-claude-e4eb971494b598eb0a0c.json`
+审查记录：`state/serenity-reviews/SOPH-claude-a13575d6218be0e410ea.json`
 
 ### supply_chain_map: pass
 
@@ -7215,10 +7231,10 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Q3 2026 6-K 两份文件确认 Ross Muken 现任 CEO（2026年1月宣布、7月生效，具名接替 Camblong，交接已完成无悬空缺位）；CFO George Cardoza 见于年报花名册（以2026年2月15日为准），通道内无任何离职或变更记录，作为外国私人发行人以年报为准；无调查披露；首席法务官 Van Well Daan 按 10b5-1 预定计划在11月连续三次出售少量普通股，属例行交易。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Q3 2026 6-K 确认 Ross Muken 已于2026年7月接任 CEO（具名交接，无悬空缺位）；CFO George Cardoza 见于2026年2月15日年报花名册，作为外国私人发行人以年报为准，通道内无任何离职记录。两笔内部人出售均属10b5-1预定计划，无调查披露。
 
 - 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
-- 支持 [ev_c20ab345508aca56](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
+- 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
 - 支持 [ev_37e44de940fc1a2a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): George Cardoza Chief Financial Officer 64
 - 支持 [ev_a9bc5210ea5a74e1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Ages are as of February 15, 2026.
 - 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.

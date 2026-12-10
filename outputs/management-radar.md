@@ -1,19 +1,19 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-09；覆盖 16 家公司、39 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-10；覆盖 16 家公司、42 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
-| 紧急重审 | NVDA | 2 | 3 | 0 | 1 | counter_thesis, earnings_validation, management_governance, reputation_risk |
+| 紧急重审 | NVDA | 3 | 4 | 0 | 2 | counter_thesis, earnings_validation, management_governance, reputation_risk |
 | 监控 | ISRG | 1 | 6 | 0 | 6 | — |
 | 监控 | HTFL | 3 | 5 | 0 | 5 | — |
 | 监控 | CBLL | 2 | 4 | 0 | 4 | — |
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
 | 监控 | GH | 3 | 3 | 0 | 3 | — |
-| 监控 | SOPH | 1 | 3 | 0 | 3 | — |
 | 监控 | SDGR | 3 | 2 | 0 | 2 | — |
+| 监控 | SOPH | 3 | 2 | 0 | 2 | — |
 | 监控 | TEM | 3 | 2 | 0 | 2 | — |
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
@@ -25,6 +25,8 @@
 
 ## NVDA · 紧急重审
 
+- 2026-12-07 · **Dabiri John open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml)
+  - 439 shares; value $56,947; code S
 - 2026-11-19 · **Teter Timothy S. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml)
   - 1,434 shares; value $209,407; code S
 - 2026-11-12 · **CEO transition and permanent successor search** · revalidate · event watchlist
@@ -89,21 +91,19 @@
 - 2026-11-19 · **POTTER MYRTLE S open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000121413026000006/xslF345X06/wk-form4_1795474050.xml)
   - 9,400 shares; value $1,364,316; code S
 
-## SOPH · 监控
-
-- 2026-11-30 · **Van Well Daan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000368/xslF345X06/wk-form4_1796158945.xml)
-  - 1,621 shares; value $10,678; code S
-- 2026-11-23 · **Van Well Daan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000366/xslF345X06/wk-form4_1795554087.xml)
-  - 1,623 shares; value $10,655; code S
-- 2026-11-16 · **Van Well Daan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000364/xslF345X06/wk-form4_1794949249.xml)
-  - 1,224 shares; value $9,462; code S
-
 ## SDGR · 监控
 
 - 2026-12-01 · **Lorton Kenneth Patrick open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml)
   - 9,000 shares; value $240,003; code S
 - 2026-11-11 · **Abel Robert Lorne open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179817926000007/xslF345X06/wk-form4_1794520216.xml)
   - 21,927 shares; value $745,518; code S
+
+## SOPH · 监控
+
+- 2026-12-08 · **HIBBS KATHY L open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000377/xslF345X06/wk-form4_1796850149.xml)
+  - 6,250 shares; value $42,494; code S
+- 2026-12-07 · **Van Well Daan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000378/xslF345X06/wk-form4_1796850155.xml)
+  - 1,558 shares; value $10,313; code S
 
 ## TEM · 监控
 

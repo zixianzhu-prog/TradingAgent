@@ -1,6 +1,6 @@
 # 行业会议信号（公司 8-K 新闻稿）
 
-生成：2026-12-09T14:57:19+00:00；近 90 天。
+生成：2026-12-10T18:00:14+00:00；近 90 天。
 
 15 家公司、17 条会议记录（学术会议 16，投资者会议 1）；其中点名到核心人物 6 人次。来自 SEC 8-K 11 条，来自新闻通稿 6 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
 
@@ -21,5 +21,5 @@
 | 2026-11-04 | NVCT | ESMO Congress | 学术 | Ron Bentsur（Chairman & CEO） | 8-K | [· In October, expanded NXP200 Phase 1b data in patients with recurrent or progressive BRAF V600-mutated gliomas were pre](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) |
 | 2026-11-04 | CGEM | ASH Annual Meeting | 学术 | — | 8-K | [X-99.1 2 cgem-ex99_1.htm EX-99.1 EX-99.1 Exhibit 99.1 Cullinan Therapeutics Announces Presentations for CLN-049, a FLT3 ](https://www.sec.gov/Archives/edgar/data/1789972/000119312526446348/cgem-ex99_1.htm) |
 | 2026-11-03 | DTIL | ASCO Annual Meeting | 学术 | Michael Amoroso（President and CEO）；Naresh Haresh Tanna（Chief Financial Officer） | 8-K | [Azer-cel data presented at the 2026 American Society of Clinical Oncology Annual Meeting in May 2026 demonstrated that a](https://www.sec.gov/Archives/edgar/data/1357874/000162828026069115/q32026earningsrelease_final.htm) |
+| 2026-10-27 | IMTX | ESMO Congress | 学术 | — | 新闻通稿（未核实） | [Immatics shows off its PRAME bispecific data at ESMO 2026](https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMkhLRXl5Z2hjRHZwZEVXZnhSbVh4MThscDV1VEhWVEpmdDJ1ekxCWHg3QkdmcE9ORmtDVmlnR3Z3dVdYdGxIYVFCSEtzb0d4UnhEZXpHaENBUGZNU2kzdk1wU3NBd2UtQ2pWbGIwWGQxUHJHQnhuQTkzUEFTQThtM3U1Q25zNGpjbk9wN2lLekxtdGRZU2ItUk1mek5sU19Gc1Vfb0xFS0s?oc=5) |
 | 2026-10-26 | AVBP | ESMO Congress | 学术 | — | 8-K | [X-99.1 2 tm2628237d1_ex99-1.htm EXHIBIT 99.1 Exhibit 99.1 ArriVent Announces Initial Phase 1 Data for CDH17-targeted ADC](https://www.sec.gov/Archives/edgar/data/1868279/000110465926118550/tm2628237d1_ex99-1.htm) |
-| 2026-10-23 | IMTX | ESMO Congress | 学术 | — | 新闻通稿（未核实） | [Immatics Presents Clinical Activity of IMA402 PRAME Bispecific and IMA203CD8 PRAME Cell Therapy across Advanced Solid Tu](https://news.google.com/rss/articles/CBMipgFBVV95cUxNd3UxbWYzN05QN19EX0YtQWxDOTU4RXpLT2d1WEdQZ01rTS01MGJnaU54VGE3Q0ZEMnVId3ZELXNRTTM2eThJeUp5VV9Sa3c5a21tUUQ5SnVqRzZpOHRrUFpZdFJqbE9ZS3BxTWJqMklMeE1sTGNuSW9UNUFqanQ3cVQ4S0phWWNpd2RMN0pHM1pMS05wNGFydTM1TjI4OUNOOXp2bWZR?oc=5) |

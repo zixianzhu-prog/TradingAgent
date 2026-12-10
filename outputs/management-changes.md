@@ -1,6 +1,6 @@
 # 管理层变化
 
-检查时间：2026-12-09T14:51:12+00:00。关注 23 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-10T17:49:08+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | 2026-11-02 | HNGE | 模拟试探仓 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Appointment of Daniel Perez as President In connection with Mr. |
 | 2026-11-03 | GH | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
 | 2026-11-05 | GEHC | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000063/gehc-20261104.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
+| 2026-10-15 | BFLY | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1804176/000206483226000332/xslF345X06/form3.xml) | NOONEN MICHAEL, Director (Form 3: first insider filing) |
 | 2026-10-28 | GEHC | 等待 | 低 | 离任 | 像有序交接：已有继任安排（-1） | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000058/gehc-20261022.htm) | On October 22, 2026, Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions. |
 | 2026-11-02 | RXRX | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000144/rxrx-20261031.htm) | On October 31, 2026, the Board of Directors (the “Board”) of the Company, upon the recommendation from its Nominating and Corporate Governance Committee (the “Nominating Committee”), increased the number of members of the Board from 9 to 10 and appointed Fred Hassan as Chair of the Board, effective immediately. |
 | 2026-11-03 | GH | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1576280/000119312526445514/d173393d8k.htm) | Appointment of Director On November 2, 2026, the Board of Directors (the “Board”) of Guardant Health, Inc. (the “Company”) increased the number of directors on the Board to 11 and appointed Kevin R. |
@@ -17,7 +18,9 @@
 | 2026-11-12 | SDGR | 模拟试探仓 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1490978/000215963826000002/xslF345X06/wk-form3_1794519913.xml) | Davie Paul Jonathan, See Remarks (Form 3: first insider filing) |
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000128685826000002/xslF345X06/wk-form3_1794524847.xml) | SAYER KEVIN R, Director (Form 3: first insider filing) |
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000170766226000006/xslF345X06/wk-form3_1794521168.xml) | PARKS ROBERT, Chief Accounting Officer (Form 3: first insider filing) |
+| 2026-11-13 | IRTC | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000096/irtc-20261111.htm) | Under the Plan, each eligible employee, which includes the Company’s named executive officers, is permitted to elect to defer receipt of up to 80% of such employee’s base salary and up to 100% of such employee’s annual bonus, and each eligible non-employee director is permitted to elect to defer receipt of up to 100% o |
 | 2026-11-18 | GEHC | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000003/xslF345X06/wk-form3_1795042904.xml) | Sandy Neal Joseph, CEO, Patient Care Solutions (Form 3: first insider filing) |
+| 2026-12-03 | BFLY | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000046/bfly-20261130.htm) | On November 30, 2026, the Board of Directors (the “Board”) of Butterfly Network, Inc. (the “Company”) appointed Patricia Carrolo to the Board, effective on December 11, 2026 (the “Effective Date”). |
 | 2026-12-07 | SOPH | 模拟试探仓 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000370/xslF345X06/wk-form3_1796678634.xml) | Truesdell John, Chief Growth Officer (Form 3: first insider filing) |
 
 ## 离任背景核查（按 Peter 的清单）

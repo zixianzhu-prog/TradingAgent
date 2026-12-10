@@ -1,6 +1,6 @@
 # 科研到商业化证据链
 
-> 已连接 80 家公司；合作或公司收入信号 18 家；研究者/公司关系 35 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
+> 已连接 80 家公司；合作或公司收入信号 17 家；研究者/公司关系 36 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
@@ -18,19 +18,19 @@
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
+| CBIO | 0 | 3 | 0 | 3 | 8 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 11 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CRBP | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 10 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | KROS | 1 | 1 | 2 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | OCGN | 1 | 1 | 3 | 1 | 6 | 0 | 0 | 0 | science-linked |
 | SRZN | 0 | 1 | 2 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | STRO | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | TEM | 1 | 2 | 0 | 1 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
-| CBIO | 0 | 0 | 0 | 3 | 8 | 0 | 0 | 0 | evidence-fragment |
 | DTIL | 1 | 1 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | MGTX | 0 | 0 | 2 | 1 | 7 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | ZNTL | 1 | 1 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
@@ -55,7 +55,7 @@
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
-| NVDA | 1 | 1 | 0 | 0 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NVDA | 2 | 1 | 0 | 0 | 5 | 0 | 0 | 0 | science-linked |
 | AGMB | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
 | RDNT | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AKBA | 1 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | science-linked |
@@ -317,6 +317,26 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
+## CBIO · CRESCENT BIOPHARMA, INC.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺公司专利、专利受让或大学技术许可的明确证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Rashika Sood is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
+- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Felix Meier is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
+- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Ian Paulsen is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
+- [SEC Form D](https://www.sec.gov/Archives/edgar/data/1173313/000121390026118072/primary_doc.xml) · form_d_financing：ABVC BIOPHARMA, INC.  (ABVC, ECOC) reported $3,387,500 sold in this offering
+- [SEC Form D](https://www.sec.gov/Archives/edgar/data/1526054/000152605426000004/primary_doc.xml) · form_d_financing：Mosaic Biosciences, Inc. reported $3,000,000 sold in this offering
+- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073389/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2025-01-01 to 2025-12-31: $178.9M (10-K); 2026-01-01 to 2026-09-30: $11.1M (10-Q)
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000110465926135621/xslSCHEDULE_13D_X02/primary_doc.xml) · schedule_13d：Fairmount Funds Management LLC reported beneficial ownership of 14.71% on SCHEDULE 13D/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000173804826000090/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Venrock Healthcare Capital Partners III, L.P. reported beneficial ownership of 5.9% on SCHEDULE 13G/A.
+
 ## SDGR · Schrodinger
 
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
@@ -355,26 +375,6 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126005290/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 4.88% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
-
-## ANTX · AN2 Therapeutics, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺论文作者/创始人与公司的原始关系证据
-- 缺融资投资人身份及资金进入的原始证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · license：In October 2023, we announced an exclusive license agreement with the University of Georgia Research Foundation to advance the development of AN2-502998, originally discovered by researchers at Anacor, in close collaboration with the University of Georgia.
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · exclusive_license：We have sublicensed certain patents from Anacor that are owned, maintained and prosecuted by GlaxoSmithKline plc (“GSK”).
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71941/309) · uspto_assignment：USPTO recorded assignment 071941/0309 from AUBREY, MARISSA CAROLINE; NIEMAN, JAMES A. to AN2 THERAPEUTICS, INC. on 2025-08-05
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000048/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000207367926000066/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Almitas Capital LLC reported beneficial ownership of 4.1% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000014/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G.
 
 ## 如何补齐
 

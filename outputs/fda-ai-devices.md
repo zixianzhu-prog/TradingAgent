@@ -4,7 +4,7 @@
 
 - FDA 清单设备数：**1709**
 - 最新决定日期：**09/30/2026**
-- 较上次新增/移除：**+95 / -0**
+- 较上次新增/移除：**+0 / -0**
 - [FDA 官方清单](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
 
 ## 候选公司映射

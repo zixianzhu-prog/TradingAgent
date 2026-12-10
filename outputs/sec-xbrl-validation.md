@@ -16,7 +16,7 @@
 | RDNT | verified | 3 | 0 | 1 |
 | ISRG | verified | 3 | 0 | 1 |
 | IQV | verified | 3 | 0 | 1 |
-| NVDA | verified | 3 | 0 | 1 |
+| NVDA | review | 1 | 2 | 1 |
 
 ## TEM · verified
 
@@ -150,13 +150,13 @@
 | 现金及短期投资 | 2249.0 | — | — | unavailable | — |
 | 流通股份 | 167000000.0 | 164800000.0 | 2200000.0 | pass | dei:EntityCommonStockSharesOutstanding |
 
-## NVDA · verified
+## NVDA · review
 
 [SEC Company Facts 原始 JSON](https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json)
 
 | 指标 | 本地值 | SEC值 | 差异 | 结果 | XBRL标签 |
 | --- | ---: | ---: | ---: | --- | --- |
-| 季度收入 | 96221.0 | 96221.0 | 0.0 | pass | us-gaap:Revenues |
-| 季度净利润/亏损 | 59688.0 | 59688.0 | 0.0 | pass | us-gaap:NetIncomeLoss |
+| 季度收入 | 96221.0 | 115844.0 | -19623.0 | review | us-gaap:Revenues |
+| 季度净利润/亏损 | 59688.0 | 65287.0 | -5599.0 | review | us-gaap:NetIncomeLoss |
 | 现金及短期投资 | 99369.0 | — | — | unavailable | — |
-| 流通股份 | 24285000000.0 | 24100000000.0 | 185000000.0 | pass | dei:EntityCommonStockSharesOutstanding |
+| 流通股份 | 24285000000.0 | 24000000000.0 | 285000000.0 | pass | dei:EntityCommonStockSharesOutstanding |
