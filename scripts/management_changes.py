@@ -329,8 +329,8 @@ def assess(event: dict, ctx: dict, roster: list[dict], prior_leaves: int) -> dic
     elif succ:
         add(-1, succ)
     if w.get("disagreement"):
-        # Backtest: the "no disagreement" sentence goes with sudden resignations (6-month median -33% vs -13%), not calm ones.
-        add(1, "特别声明没有分歧（多见于突然辞职）")
+        # Backtest: departures with the "no disagreement" sentence did worse (6-month median -27.5% vs -17.0%, 103 vs 621); it follows resignations, not dismissals, and comes with twice the share of nearby delisting notices (17% vs 9%).
+        add(1, "特别声明没有分歧（回测中更差）")
     for what in sorted({e["what"] for e in ctx.get("nearby", []) if e["bad"]}):
         add(NEARBY_POINTS.get(what, 1), f"前后 30 天有{what}")
     plain = [e for e in ctx.get("nearby", []) if not e["bad"]]

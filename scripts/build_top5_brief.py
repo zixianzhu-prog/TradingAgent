@@ -1018,7 +1018,7 @@ MGMT_FLAG_EN = [("需重点复核", "close review"), ("像有序交接", "looks 
                 ("被解职", "dismissed"), ("退休", "retirement"), ("辞职", "resignation"), ("立即生效", "effective immediately"),
                 ("两周内生效", "effective within two weeks"), ("临时接任", "interim replacement"), ("正在寻找继任者", "searching for a successor"),
                 ("已有继任安排", "successor named"), ("公司称没有分歧", "no disagreement stated"), ("离任者是创始人", "a founder is leaving"),
-                ("离任者是核心科学家", "a key scientist is leaving"), ("特别声明没有分歧（多见于突然辞职）", "a 'no disagreement' statement (common in sudden exits)"),
+                ("离任者是核心科学家", "a key scientist is leaving"), ("特别声明没有分歧（回测中更差）", "a 'no disagreement' statement (worse in the backtest)"),
                 ("低风险", "low risk"), ("中风险", "medium risk"), ("高风险", "high risk")]
 
 
