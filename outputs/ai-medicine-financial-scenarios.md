@@ -25,6 +25,10 @@
 | HNGE | 2026-11-25 | $8.60B | 未核验 | latest quarter annualized (not TTM) | $939.9M | 9.1x | 缺少可比数据 | 4.0% | low |
 | OABI | 2026-11-25 | $0.69B | 未核验 | latest quarter annualized (not TTM) | $42.4M | 16.3x | 缺少可比数据 | 1.6% | low |
 | GENB | 2026-11-25 | $1.46B | 未核验 | latest quarter annualized (not TTM) | $16.9M | 86.5x | 缺少可比数据 | 负值，不适用 | high |
+| BFLY | 2026-12-10 | $1.55B | 未核验 | full-year guidance | $124.5M | 12.5x | 缺少可比数据 | 未核验 | medium |
+| XRAY | 2026-12-10 | $1.61B | 未核验 | full-year guidance | $3500.0M | 0.5x | 缺少可比数据 | 未核验 | high |
+| BRKR | 2026-12-10 | $8.47B | 未核验 | latest quarter annualized (not TTM) | $3496.0M | 2.4x | 缺少可比数据 | 未核验 | high |
+| IRTC | 2026-12-10 | $3.55B | 未核验 | full-year guidance | $892.5M | 4.0x | 缺少可比数据 | 未核验 | high |
 
 ## TEM
 
@@ -610,3 +614,135 @@
 - 数据状态：current_q3_2026
 - 计算口径：Price date: 2026-11-25. P/S denominator is latest quarter annualized (not TTM) (16.9M). Annualizing one quarter can distort seasonal businesses. Runway is a simple cash/burn proxy, not company guidance. EV/EBITDA and OCF yield appear only when meaningful inputs exist. Metrics are not directly comparable across business models.
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/)
+
+## BFLY
+
+- 估值判断：premium; execution-sensitive
+- 乐观情景：Handheld ultrasound with AI guidance and interpretation scales across hospitals, enterprise software and new markets; revenue keeps growing above 30%.
+- 中性情景：Revenue grows with full-year 2026 guidance of $123-126M and losses narrow gradually.
+- 悲观情景：Growth fades as the hardware cycle matures, losses persist and new share sales dilute holders.
+- 下一验证事件：Q4/FY 2026 earnings and 2027 guidance
+- 主要竞争对手：待补充
+- 价格日期：2026-12-10；财务期：Q3 2026（截至 2026-09-30）
+- 数据状态：current
+- 计算口径：Price date: 2026-12-10. P/S denominator is full-year guidance (124.5M). Annualizing one quarter can distort seasonal businesses. Runway is a simple cash/burn proxy, not company guidance. EV/EBITDA and OCF yield appear only when meaningful inputs exist. Metrics are not directly comparable across business models.
+- 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000038/bfly-20261029xexx991.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/)
+
+### BFLY 五年数值情景（sales终值法）
+终值倍数来源：bear = Damodaran industry P/S; base = median of AI-medicine peers; bull = top quartile of peers（行业：Healthcare Products）。
+
+增速来源：起点 18.9%（fiscal 2025 over 2024），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
+
+稀释率依据：base: company post-listing CAGR; bear: max of base and same industry peers 75th percentile (peers capped at 15%); bull: min of base and same industry peers 25th percentile (peers capped at 15%)
+
+
+| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bear | 35% | 8.4% | 7.3% | n/a | 4.4x | $186.3M | -15.8% |
+| base | 45% | 11.8% | 7.3% | n/a | 8.6x | $217.9M | -2.0% |
+| bull | 20% | 18.6% | 0.0% | n/a | 14.8x | $292.1M | 23.4% |
+
+**默认期望财富口径：2.4%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-1.8%。
+
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $2.97（相对当前 -48.7%）；悲观达到门槛所需价格 $4.15（相对当前 -28.4%）。
+
+权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): cash and cash equivalents $122.3M; no debt tagged, so net cash. Shares: Yahoo Finance (Class A and B; the 10-Q XBRL has no cover share count). Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
+
+## XRAY
+
+- 估值判断：not obviously premium on sales; inspect quality and dilution
+- 乐观情景：Dental imaging and AI-assisted workflow stabilize sales and margins recover.
+- 中性情景：Sales stay near full-year guidance of about $3.5B with slow recovery.
+- 悲观情景：Sales keep declining, debt limits flexibility and AI remains a small part of revenue.
+- 下一验证事件：Q4/FY 2026 earnings and 2027 outlook
+- 主要竞争对手：待补充
+- 价格日期：2026-12-10；财务期：Q3 2026（截至 2026-09-30）
+- 数据状态：current
+- 计算口径：Price date: 2026-12-10. P/S denominator is full-year guidance (3500.0M). Annualizing one quarter can distort seasonal businesses. Runway is a simple cash/burn proxy, not company guidance. EV/EBITDA and OCF yield appear only when meaningful inputs exist. Metrics are not directly comparable across business models.
+- 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/818479/000081847926000285/dentsply8kq32026ex991.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/)
+
+### XRAY 五年数值情景（sales终值法）
+终值倍数来源：bear = Damodaran industry P/S; base = median of AI-medicine peers; bull = top quartile of peers（行业：Healthcare Products）。
+
+增速来源：起点 -7.6%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
+
+稀释率依据：base: company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0; 剔除 2016 年换股收购; bear: max of base and same industry peers 75th percentile (peers capped at 15%); bull: min of base and same industry peers 25th percentile (peers capped at 15%)
+
+
+| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bear | 35% | -7.6% | 5.1% | n/a | 0.4x | $2357.4M | -100.0% |
+| base | 45% | -7.6% | 0.0% | n/a | 0.5x | $2357.4M | -100.0% |
+| bull | 20% | 7.8% | 0.0% | n/a | 0.8x | $5083.4M | 2.3% |
+
+**默认期望财富口径：-25.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-79.5%。
+
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $0.00（相对当前 -100.0%）；悲观达到门槛所需价格 $0.00（相对当前 -100.0%）。
+
+权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): current debt $215M plus long-term debt $1,985M, less cash $195M. Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
+
+## BRKR
+
+- 估值判断：not obviously premium on sales; inspect quality and dilution
+- 乐观情景：Research instruments demand recovers and AI-enabled analysis software lifts margins.
+- 中性情景：Revenue grows low single digits as academic and biopharma budgets stay tight.
+- 悲观情景：Instrument demand stays weak, restructuring costs continue and margins decline.
+- 下一验证事件：Q4/FY 2026 earnings and 2027 guidance
+- 主要竞争对手：待补充
+- 价格日期：2026-12-10；财务期：Q3 2026（截至 2026-09-30）
+- 数据状态：current
+- 计算口径：Price date: 2026-12-10. P/S denominator is latest quarter annualized (not TTM) (3496.0M). Annualizing one quarter can distort seasonal businesses. Runway is a simple cash/burn proxy, not company guidance. EV/EBITDA and OCF yield appear only when meaningful inputs exist. Metrics are not directly comparable across business models.
+- 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1109354/000119312526446176/brkr-ex99_1.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/)
+
+### BRKR 五年数值情景（sales终值法）
+终值倍数来源：bear = Damodaran industry P/S; base = median of AI-medicine peers; bull = top quartile of peers（行业：Healthcare Products）。
+
+增速来源：起点 1.6%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
+
+稀释率依据：base: company post-listing CAGR; bear: max of base and same industry peers 75th percentile (peers capped at 15%); bull: min of base and same industry peers 25th percentile (peers capped at 15%)
+
+
+| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bear | 35% | 1.6% | 5.1% | n/a | 1.8x | $3784.8M | -13.7% |
+| base | 45% | 1.6% | 0.8% | n/a | 2.4x | $3784.8M | -3.2% |
+| bull | 20% | 11.6% | 0.0% | n/a | 3.6x | $6046.5M | 18.9% |
+
+**默认期望财富口径：0.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-2.4%。
+
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $26.74（相对当前 -51.8%）；悲观达到门槛所需价格 $45.09（相对当前 -18.7%）。
+
+权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): long-term debt $1,713.4M (including $10.4M current) less cash $119.7M. Shares: common shares outstanding 2026-09-30. Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
+
+## IRTC
+
+- 估值判断：not obviously premium on sales; inspect quality and dilution
+- 乐观情景：AI-read ambulatory cardiac monitoring keeps gaining share, new indications and international markets add growth, margins expand.
+- 中性情景：Revenue grows in line with full-year guidance of $890-895M and the company stays near break-even cash flow.
+- 悲观情景：Reimbursement pressure or competition slows growth and the convertible debt weighs on equity holders.
+- 下一验证事件：Q4/FY 2026 earnings and 2027 guidance
+- 主要竞争对手：待补充
+- 价格日期：2026-12-10；财务期：Q3 2026（截至 2026-09-30）
+- 数据状态：current
+- 计算口径：Price date: 2026-12-10. P/S denominator is full-year guidance (892.5M). Annualizing one quarter can distort seasonal businesses. Runway is a simple cash/burn proxy, not company guidance. EV/EBITDA and OCF yield appear only when meaningful inputs exist. Metrics are not directly comparable across business models.
+- 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/)
+
+### IRTC 五年数值情景（sales终值法）
+终值倍数来源：bear = Damodaran industry P/S; base = median of AI-medicine peers; bull = top quartile of peers（行业：Healthcare Products）。
+
+增速来源：起点 14.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
+
+稀释率依据：base: company post-listing CAGR; bear: max of base and same industry peers 75th percentile (peers capped at 15%); bull: min of base and same industry peers 25th percentile (peers capped at 15%)
+
+
+| 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bear | 35% | 8.0% | 5.1% | n/a | 4.4x | $1311.4M | 4.4% |
+| base | 45% | 10.3% | 3.1% | n/a | 8.6x | $1456.4M | 24.7% |
+| bull | 20% | 17.0% | 0.0% | n/a | 14.8x | $1956.8M | 52.1% |
+
+**默认期望财富口径：27.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：23.1%。
+
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $180.34（相对当前 71.0%）；悲观达到门槛所需价格 $221.55（相对当前 110.1%）。
+
+权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): convertible notes $651.9M less cash $394.7M, restricted cash $18.4M and available-for-sale debt securities $166.0M. Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.

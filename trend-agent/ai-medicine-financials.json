@@ -1052,6 +1052,230 @@
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/2100782/000119312526456890/"
       ]
+    },
+    {
+      "ticker": "BFLY",
+      "financial_period": "Q3 2026",
+      "financial_date": "2026-09-30",
+      "price_date": "2026-12-10",
+      "price": 5.8,
+      "shares": 267461933,
+      "quarterly_revenue_m": 32.6,
+      "revenue_growth_pct": 52.0,
+      "cash_and_securities_m": 122.3,
+      "quarterly_net_income_m": -12.8,
+      "nine_month_operating_cash_flow_m": -32.4,
+      "adjusted_ebitda_m": null,
+      "full_year_revenue_guide_m": 124.5,
+      "dilution_flag": "medium",
+      "data_freshness": "current",
+      "next_validation_event": "Q4/FY 2026 earnings and 2027 guidance",
+      "bull_case": "Handheld ultrasound with AI guidance and interpretation scales across hospitals, enterprise software and new markets; revenue keeps growing above 30%.",
+      "base_case": "Revenue grows with full-year 2026 guidance of $123-126M and losses narrow gradually.",
+      "bear_case": "Growth fades as the hardware cycle matures, losses persist and new share sales dilute holders.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1804176/000180417626000038/bfly-20261029xexx991.htm",
+        "https://www.sec.gov/Archives/edgar/data/1804176/000180417626000040/"
+      ],
+      "scenario_inputs": {
+        "horizon_years": 5,
+        "metric": "sales",
+        "inputs_verified": false,
+        "net_debt_assumption_m": -122.3,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (XBRL): cash and cash equivalents $122.3M; no debt tagged, so net cash. Shares: Yahoo Finance (Class A and B; the 10-Q XBRL has no cover share count). Added by Claude 2026-12-10.",
+        "probability_basis": "Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration.",
+        "cases": {
+          "bear": {
+            "probability": 0.35,
+            "revenue_cagr": 0.03,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 2.0
+          },
+          "base": {
+            "probability": 0.45,
+            "revenue_cagr": 0.06,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 3.0
+          },
+          "bull": {
+            "probability": 0.2,
+            "revenue_cagr": 0.1,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 4.0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "XRAY",
+      "financial_period": "Q3 2026",
+      "financial_date": "2026-09-30",
+      "price_date": "2026-12-10",
+      "price": 8.14,
+      "shares": 198153678,
+      "quarterly_revenue_m": 836.0,
+      "revenue_growth_pct": -7.6,
+      "cash_and_securities_m": 195.0,
+      "quarterly_net_income_m": -2.0,
+      "nine_month_operating_cash_flow_m": 171.0,
+      "adjusted_ebitda_m": null,
+      "full_year_revenue_guide_m": 3500.0,
+      "dilution_flag": "low",
+      "data_freshness": "current",
+      "next_validation_event": "Q4/FY 2026 earnings and 2027 outlook",
+      "bull_case": "Dental imaging and AI-assisted workflow stabilize sales and margins recover.",
+      "base_case": "Sales stay near full-year guidance of about $3.5B with slow recovery.",
+      "bear_case": "Sales keep declining, debt limits flexibility and AI remains a small part of revenue.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/818479/000081847926000285/dentsply8kq32026ex991.htm",
+        "https://www.sec.gov/Archives/edgar/data/818479/000081847926000287/"
+      ],
+      "scenario_inputs": {
+        "horizon_years": 5,
+        "metric": "sales",
+        "inputs_verified": false,
+        "net_debt_assumption_m": 2005.0,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (XBRL): current debt $215M plus long-term debt $1,985M, less cash $195M. Added by Claude 2026-12-10.",
+        "probability_basis": "Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration.",
+        "cases": {
+          "bear": {
+            "probability": 0.35,
+            "revenue_cagr": 0.03,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 2.0
+          },
+          "base": {
+            "probability": 0.45,
+            "revenue_cagr": 0.06,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 3.0
+          },
+          "bull": {
+            "probability": 0.2,
+            "revenue_cagr": 0.1,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 4.0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "BRKR",
+      "financial_period": "Q3 2026",
+      "financial_date": "2026-09-30",
+      "price_date": "2026-12-10",
+      "price": 55.47,
+      "shares": 152722385,
+      "quarterly_revenue_m": 874.0,
+      "revenue_growth_pct": 1.6,
+      "cash_and_securities_m": 119.7,
+      "quarterly_net_income_m": -111.8,
+      "nine_month_operating_cash_flow_m": 112.0,
+      "adjusted_ebitda_m": null,
+      "full_year_revenue_guide_m": null,
+      "dilution_flag": "low",
+      "data_freshness": "current",
+      "next_validation_event": "Q4/FY 2026 earnings and 2027 guidance",
+      "bull_case": "Research instruments demand recovers and AI-enabled analysis software lifts margins.",
+      "base_case": "Revenue grows low single digits as academic and biopharma budgets stay tight.",
+      "bear_case": "Instrument demand stays weak, restructuring costs continue and margins decline.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1109354/000119312526446176/brkr-ex99_1.htm",
+        "https://www.sec.gov/Archives/edgar/data/1109354/000119312526449731/"
+      ],
+      "scenario_inputs": {
+        "horizon_years": 5,
+        "metric": "sales",
+        "inputs_verified": false,
+        "net_debt_assumption_m": 1593.7,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (XBRL): long-term debt $1,713.4M (including $10.4M current) less cash $119.7M. Shares: common shares outstanding 2026-09-30. Added by Claude 2026-12-10.",
+        "probability_basis": "Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration.",
+        "cases": {
+          "bear": {
+            "probability": 0.35,
+            "revenue_cagr": 0.03,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 2.0
+          },
+          "base": {
+            "probability": 0.45,
+            "revenue_cagr": 0.06,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 3.0
+          },
+          "bull": {
+            "probability": 0.2,
+            "revenue_cagr": 0.1,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 4.0
+          }
+        }
+      }
+    },
+    {
+      "ticker": "IRTC",
+      "financial_period": "Q3 2026",
+      "financial_date": "2026-09-30",
+      "price_date": "2026-12-10",
+      "price": 105.47,
+      "shares": 33618146,
+      "quarterly_revenue_m": 221.6,
+      "revenue_growth_pct": 14.9,
+      "cash_and_securities_m": 579.1,
+      "quarterly_net_income_m": -29.9,
+      "nine_month_operating_cash_flow_m": 29.3,
+      "adjusted_ebitda_m": null,
+      "full_year_revenue_guide_m": 892.5,
+      "dilution_flag": "medium",
+      "data_freshness": "current",
+      "next_validation_event": "Q4/FY 2026 earnings and 2027 guidance",
+      "bull_case": "AI-read ambulatory cardiac monitoring keeps gaining share, new indications and international markets add growth, margins expand.",
+      "base_case": "Revenue grows in line with full-year guidance of $890-895M and the company stays near break-even cash flow.",
+      "bear_case": "Reimbursement pressure or competition slows growth and the convertible debt weighs on equity holders.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm",
+        "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/"
+      ],
+      "scenario_inputs": {
+        "horizon_years": 5,
+        "metric": "sales",
+        "inputs_verified": false,
+        "net_debt_assumption_m": 72.8,
+        "net_debt_assumption_note": "SEC 10-Q 2026-09-30 (XBRL): convertible notes $651.9M less cash $394.7M, restricted cash $18.4M and available-for-sale debt securities $166.0M. Added by Claude 2026-12-10.",
+        "probability_basis": "Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration.",
+        "cases": {
+          "bear": {
+            "probability": 0.35,
+            "revenue_cagr": 0.03,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 2.0
+          },
+          "base": {
+            "probability": 0.45,
+            "revenue_cagr": 0.06,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 3.0
+          },
+          "bull": {
+            "probability": 0.2,
+            "revenue_cagr": 0.1,
+            "annual_share_dilution": 0.0,
+            "terminal_margin": null,
+            "terminal_multiple": 4.0
+          }
+        }
+      }
     }
   ]
 }

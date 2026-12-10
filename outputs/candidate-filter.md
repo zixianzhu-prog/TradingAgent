@@ -8,23 +8,23 @@
 |---|---|---|---|---|---:|
 | CAI · Caris Life Sciences, Inc. | ai | Diagnostics | AI is core (medical_decision) | revenue $1,102M a year | 95 |
 | CARL · CARLSMED, INC. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $86M a year | 95 |
+| SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
 | CBLL · Ceribell, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $117M a year | 90 |
 | GLUE · Monte Rosa Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $218M a year; registered clinical trial | 90 |
 | GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $150M a year | 90 |
 | HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $292M a year | 90 |
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
-| SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $19M a year | 87 |
+| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
 | FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | FDA-cleared AI device | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug developer | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
-| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
-| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $98M a year | 77 |
-| BRKR · BRUKER CORP | ai | Drug discovery | AI is feature (research_development) | FDA-cleared AI device; revenue $3,436M a year | 77 |
+| HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $940M a year | 77 |
+| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $124M a year | 77 |
 | CV · CapsoVision, Inc | ai | Clinical data & software | AI is feature (clinical_workflow) | FDA-cleared AI device | 19 |
-| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $747M a year | 19 |
+| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $892M a year | 19 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：HNGE, ODTX, GEHC, GENB, ISRG, PBLS, XRAY, PRCT, IRD, RMD, MRNA, CGEM, TECX, SGMT, MDT, PHG, ALEC
+通过但不在队列（大公司作对标，或完整度排在后面）：BRKR, ODTX, GEHC, GENB, ISRG, PBLS, XRAY, PRCT, IRD, RMD, MRNA, CGEM, TECX, SGMT, MDT, PHG, ALEC
 
 ## 未通过
 

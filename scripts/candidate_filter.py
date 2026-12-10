@@ -333,7 +333,17 @@ def main() -> None:
         if not c.get("segment") and (c["aiProduct"] or {}).get("use") in use_segment:
             c["segment"] = use_segment[c["aiProduct"]["use"]]   # a new listing has no screen segment; its AI use says where it sits
         c.update(check(c))
-    passed = sorted((c for c in companies.values() if c["pass"]), key=lambda c: -(c.get("completeness") or 0))
+    # Ties at the queue cut-off: names holding a paper position (buy or starter, today or in the last earlier run's
+    # snapshot) first, then names already in the queue, so a new name with the same completeness cannot push out a held
+    # position (12-10: HNGE fell out of a four-way tie at 77).
+    from datetime import date as _date
+    held = {t["ticker"] for t in load(ROOT / "state/order-tickets.json", {}).get("tickets", []) if t.get("action") in ("buy", "starter")}
+    snaps = sorted(p for p in (ROOT / "state/daily-snapshots").glob("*.json") if p.stem < _date.today().isoformat())
+    if snaps:
+        held |= {t for t, x in load(snaps[-1], {}).get("tickets", {}).items() if (x or {}).get("action") in ("buy", "starter")}
+    in_queue = set(load(ROOT / "state/candidate-filter.json", {}).get("deepReview", []))
+    passed = sorted((c for c in companies.values() if c["pass"]),
+                    key=lambda c: (-(c.get("completeness") or 0), c["ticker"] not in held, c["ticker"] not in in_queue, c["ticker"]))
     regraded = {t for t, r in load(ROOT / "state/serenity-claude-citations.json", {}).get("companies", {}).items() if r.get("customerReviewAt")}
     queue = deep_review_queue(passed, regraded)
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),

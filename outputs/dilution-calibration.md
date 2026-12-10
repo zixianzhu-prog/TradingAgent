@@ -25,3 +25,7 @@
 | HNGE | 1.0% / 1.0% / 0.0% | 1.6% / 1.1% / 0.5% | +0.1%；每股价值下降 | same industry peers median; company history unavailable or less than 2 years after listing | — |
 | OABI | 3.0% / 2.0% / 1.0% | 7.9% / 7.9% / 0.0% | +5.9%；每股价值下降 | company post-listing CAGR | — |
 | GENB | 缺失 / 缺失 / 缺失 | 5.8% / 2.2% / 0.0% | 缺失 | AI-medicine peers median; company history unavailable or less than 2 years after listing | — |
+| BFLY | 0.0% / 0.0% / 0.0% | 7.3% / 7.3% / 0.0% | +7.3%；每股价值下降 | company post-listing CAGR | — |
+| XRAY | 0.0% / 0.0% / 0.0% | 5.1% / 0.0% / 0.0% | +0.0%；每股价值不变 | company post-listing CAGR; negative share growth (buybacks or other causes) floored to 0; 剔除 2016 年换股收购 | — |
+| BRKR | 0.0% / 0.0% / 0.0% | 5.1% / 0.8% / 0.0% | +0.8%；每股价值下降 | company post-listing CAGR | — |
+| IRTC | 0.0% / 0.0% / 0.0% | 5.1% / 3.1% / 0.0% | +3.1%；每股价值下降 | company post-listing CAGR | — |

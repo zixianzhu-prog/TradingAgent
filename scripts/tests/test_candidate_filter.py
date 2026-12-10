@@ -83,3 +83,12 @@ def test_micro_tradability_requires_source_and_20_day_volume():
     assert not check(base(marketCapM=100, microCapEligible=True, adv20UsdM=0.499))["pass"]
     assert not check(base(marketCapM=100, microCapEligible=False))["pass"]
     assert not check(base(marketCapM=49, microCapEligible=True, adv20UsdM=1))["pass"]
+
+
+def test_ties_at_the_cut_off_go_to_incumbents():
+    import candidate_filter as cf
+    passed = [{"ticker": f"T{i:02d}", "track": "ai", "marketCapM": 500, "completeness": 90} for i in range(14)]
+    tied = [{"ticker": t, "track": "ai", "marketCapM": 500, "completeness": 77} for t in ("BFLY", "HNGE")]
+    incumbents = {"HNGE"}
+    ordered = passed + sorted(tied, key=lambda c: (-c["completeness"], c["ticker"] not in incumbents, c["ticker"]))
+    assert cf.deep_review_queue(ordered)[-1] == "HNGE"

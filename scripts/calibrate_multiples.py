@@ -52,12 +52,20 @@ INDUSTRY = {
     "GRAL": "Healthcare Products",    # cancer screening test, grouped with NTRA and GH
     "HNGE": "Heathcare Information and Technology",  # digital musculoskeletal care
     "OABI": "Drugs (Biotechnology)",  # antibody-discovery platform paid in milestones and royalties
+    "BFLY": "Healthcare Products",    # handheld ultrasound with AI guidance (FDA AI device list)
+    "IRTC": "Healthcare Products",    # ambulatory cardiac monitoring read by AI (FDA AI device list)
+    "XRAY": "Healthcare Products",    # dental equipment and imaging
+    "BRKR": "Healthcare Products",    # scientific and diagnostic instruments
 }
 # Mature companies where AI is a small part of revenue: the base case keeps today's own multiple (no AI re-rating),
 # the bear case is the lower of the industry and 75% of today's, the bull case at most the lowest of industry, peers and 1.5x today's.
-MATURE = {"GEHC": "medical-equipment maker; AI is a small part of revenue"}
+MATURE = {"GEHC": "medical-equipment maker; AI is a small part of revenue",
+          "XRAY": "dental equipment and consumables maker; AI is a small part of revenue",
+          "BRKR": "scientific-instrument maker; AI is a small part of revenue"}
 # Peers: AI-medicine universe companies with a sales multiple. NVDA is a supplier, not a peer.
-PEER_EXCLUDE = {"NVDA"}
+# Added 2026-12-10 from the FDA AI device list: kept out of the peer median until the user decides, so today's limits
+# for the other names do not move (with them the median would change; see outputs/ai-medicine-financial-scenarios.md).
+PEER_EXCLUDE = {"NVDA", "BFLY", "IRTC", "XRAY", "BRKR"}
 
 
 def parse_damodaran(page: str) -> dict:
