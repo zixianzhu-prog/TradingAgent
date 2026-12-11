@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "dashboard/dist/top5.zh.html"
 OUTPUT = ROOT / "dashboard/dist/talk.html"
 GROUPS = (
-    ("一、新领域、新公司、融资", ("early", "commercial-chain", "lab", "ipo")),
+    ("一、新领域、新公司、融资", ("early", "commercial-chain")),  # "lab" and "ipo" stay on the full page only (2026-12-11)
     ("二、大药厂在用、动物实验到临床", ("deals", "smallcaps")),
     ("三、资金和内部人", ("funds",)),
     ("四、人的信号", ("people", "management-changes")),
@@ -163,6 +163,7 @@ def build() -> str:
     toc = (f'<nav class="toc" aria-label="目录"><h2>目录</h2><input type="search" placeholder="搜索，例如：离任、FDA" aria-label="搜索小节">'
            f'<ol>{nav}</ol><a class="top" href="#">回到顶部</a></nav><button class="toc-btn" type="button">目录</button>')
     extra = ("<style>.toc li.grp>a{color:var(--ink);font-weight:700;margin-top:6px}.toc li.grp ol{margin:0 0 4px 10px}"
+             "#commercial-chain td:last-child,#commercial-chain th:last-child{min-width:340px}"
              "h2.group-h{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:48px 0 6px;padding-top:14px;border-top:3px solid var(--green)}</style>")
     return prefix + tp.TOC_CSS + extra + toc + '<main class="page">' + intro + body + "</main>" + suffix + tp.TOC_JS
 
