@@ -1,12 +1,12 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-10；覆盖 16 家公司、42 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-11；覆盖 16 家公司、42 名已读取申报人、32 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
-| 紧急重审 | NVDA | 3 | 4 | 0 | 2 | counter_thesis, earnings_validation, management_governance, reputation_risk |
+| 紧急重审 | NVDA | 3 | 2 | 0 | 0 | counter_thesis, earnings_validation, management_governance, reputation_risk |
 | 监控 | ISRG | 1 | 6 | 0 | 6 | — |
 | 监控 | HTFL | 3 | 5 | 0 | 5 | — |
 | 监控 | CBLL | 2 | 4 | 0 | 4 | — |
@@ -25,10 +25,6 @@
 
 ## NVDA · 紧急重审
 
-- 2026-12-07 · **Dabiri John open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml)
-  - 439 shares; value $56,947; code S
-- 2026-11-19 · **Teter Timothy S. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml)
-  - 1,434 shares; value $209,407; code S
 - 2026-11-12 · **CEO transition and permanent successor search** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
 - 2026-11-10 · **Independent board investigation** · revalidate · event watchlist

@@ -1,6 +1,6 @@
 # Blind test scoreboard
 
-Generated 2026-12-10T18:06:10+00:00. Weeks frozen: 1.
+Generated 2026-12-11T14:50:20+00:00. Weeks frozen: 1.
 
 **Verdict:** 1 of 26 weeks frozen: too early to compare. Citation accuracy is the only early read.
 

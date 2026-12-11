@@ -1,6 +1,6 @@
-Weekly research update - 2026-12-10
+Weekly research update - 2026-12-11
 
-Paper portfolio: 12 of 60 trading days, -0.04% vs XBI +0.16%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 13 of 60 trading days, -0.20% vs XBI +0.13%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -19,14 +19,13 @@ What changed this week
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $56.05, limit $68.83
-- CAI: paper starter 0.5%, price $16.54, limit $33.12; below the safety floor $23.38 (20-day -32% vs XBI +1%); last report raised full-year guidance
-- SDGR: paper starter 1.0%, price $23.41, limit $29.26; below the safety floor $25.24 (20-day -26% vs XBI +1%); last report raised full-year guidance
-- SOPH: paper starter 0.5%, price $6.47, limit $9.25; below the safety floor $7.11 (20-day -13% vs XBI +1%); last report expects the upper end of guidance
-- CERT: paper starter 1.0%, price $10.26, limit $14.49; below the safety floor $12.51 (20-day -12% vs XBI +1%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $118.56, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +30% vs XBI in 20 trading days. Warning only: do not chase.
-- IRTC (wait): raised guidance on 2026-11-05, then +17% vs XBI in 20 trading days. Warning only: do not chase.
+- TEM: paper buy 1.0%, price $53.22, limit $68.83
+- CAI: paper starter 0.5%, price $16.28, limit $33.12; below the safety floor $23.38 (20-day -32% vs XBI +4%); last report raised full-year guidance
+- SDGR: paper starter 1.0%, price $22.30, limit $29.26; below the safety floor $25.24 (20-day -28% vs XBI +4%); last report raised full-year guidance
+- SOPH: paper starter 0.5%, price $6.30, limit $9.25; below the safety floor $7.11 (20-day -20% vs XBI +4%); last report expects the upper end of guidance
+- CERT: paper starter 1.0%, price $10.08, limit $14.49; below the safety floor $12.51 (20-day -15% vs XBI +4%); last report narrowed guidance
+- HNGE: paper starter 1.0%, price $116.32, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +34% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -57,6 +56,9 @@ Next two weeks
 New private companies (Form D)
 
 - Pathos AI, Inc.: $237.5M sold; board/officers include Eric Lefkofsky (TEM), Ryan Fukushima (TEM)
+- Gliknik Inc: $15.0M sold; board/officers include David S. Block (OpenAlex, institution match)
+- MediBeacon Inc.: $13.3M sold; board/officers include Richard Dorshow (OpenAlex, institution match), Richard Dorshow (OpenAlex, institution match)
+- Lungpacer Medical, Inc.: $12.0M sold; board/officers include Viral Thakkar (OpenAlex, institution match), Viral Thakkar (OpenAlex, institution match)
 
 Needs your input
 

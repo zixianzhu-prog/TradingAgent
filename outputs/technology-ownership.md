@@ -1,6 +1,6 @@
 # 研究者、创始人与技术归属证据
 
-> 读取 737 家公司的最新证据包；创始人/公司关系 3 条；公司披露的专利或许可 34 条。
+> 读取 747 家公司的最新证据包；创始人/公司关系 3 条；公司披露的专利或许可 35 条。
 
 > 只有明确的 SEC 原句才会进入本表。公司披露的专利/许可仍需 USPTO 专利受让记录或大学技术转移材料做独立复核。
 
@@ -25,6 +25,7 @@
 | HTFL | patent_portfolio | company-disclosed | [We own all of our issued patents except for 7 issued U.S. patents and 8 issued foreign patents, for which we have exclusive licenses.](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm) |
 | HURA | university_license | company-disclosed | [In particular, TuHURA is a party to a March 2019 Exclusive License Agreement with Moffitt Cancer Center under which, as amended, we license patent rights co- owned by Moffitt and University of South Florida relating to ADCs for immunotherapy and Delta receptor targeted agents for molecular imaging and immunotherapy of lung cancer.](https://www.sec.gov/Archives/edgar/data/1498382/000119312526134950/hura-20251231.htm) |
 | IRD | patent_portfolio | company-disclosed | [Form 10-K For our MERTK therapeutic program, we own one patent family directed to compositions of matter and therapeutic methods using such compositions of matter.](https://www.sec.gov/Archives/edgar/data/1228627/000114036126009247/ef20060643_10k.htm) |
+| IRTC | patent_portfolio | company-disclosed | [We hold patents and pending patent applications in the United States and other parts of the world which, in aggregate, we believe to be of importance in the operation of our business.](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000011/irtc-20251231.htm) |
 | OABI | exclusive_license | company-disclosed | [Our partners who use the OmniAb patented technology to generate novel antibodies may be entitled to separate, additional patent protection on such antibodies. 17 Table of Contents Antigen Design Through the Ab Initio acquisition in 2019, we obtained an exclusive license from Stanford University directed to screening methods using transmembrane and cell-surface proteins and related compositions and kits.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | OABI | patent_portfolio | company-disclosed | [We own patents directed to OmniAb animals and related inventions, including 29 issued patents in the United States, eight issued patents in Europe, seven issued patents in Japan, five issued patents in China, and counterpart patents granted in other countries.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |
 | OABI | patent_portfolio | company-disclosed | [Through this acquisition, we own issued patents and pending patent applications relating to screening methods and antibody engineering.](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/ck0001846253-20251231.htm) |

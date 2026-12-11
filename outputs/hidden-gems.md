@@ -6,11 +6,11 @@
 
 | 股票 | 主题 | 市值 | 60日平均成交额 | 7日文章 | Serenity角色 | 融资风险 | 分数 | 状态 |
 |---|---|---:|---:|---:|---|---|---:|---|
-| CERT | AI 医疗与智能药物研发 | $1.82B | $27.81M | 0 | model-informed drug-development infrastructure challenger | low | 88 | deep-research |
-| RXRX | AI 医疗与智能药物研发 | $2.00B | $96.39M | 0 | AI-native discovery platform with asymmetric clinical upside | medium | 88 | deep-research |
-| SDGR | AI 医疗与智能药物研发 | $2.19B | $61.24M | 0 | drug-discovery software infrastructure | medium | 83 | deep-research |
-| SOPH | AI 医疗与智能药物研发 | $0.66B | $4.57M | 0 | decentralized clinical-data platform challenger | high | 78 | watch |
-| ABCL | AI 医疗与智能药物研发 | $3.64B | $47.70M | 0 | antibody discovery platform watchlist | medium | 65 | watch |
+| CERT | AI 医疗与智能药物研发 | $1.82B | $27.69M | 0 | model-informed drug-development infrastructure challenger | low | 88 | deep-research |
+| RXRX | AI 医疗与智能药物研发 | $2.00B | $95.20M | 0 | AI-native discovery platform with asymmetric clinical upside | medium | 88 | deep-research |
+| SDGR | AI 医疗与智能药物研发 | $2.19B | $56.94M | 0 | drug-discovery software infrastructure | medium | 83 | deep-research |
+| SOPH | AI 医疗与智能药物研发 | $0.66B | $4.45M | 0 | decentralized clinical-data platform challenger | high | 78 | watch |
+| ABCL | AI 医疗与智能药物研发 | $3.64B | $46.21M | 0 | antibody discovery platform watchlist | medium | 65 | watch |
 
 ## 必须继续验证
 

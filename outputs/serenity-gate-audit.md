@@ -56,7 +56,7 @@
 | MRNA | reject | 26/100 | 69/100 | 43/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NAUT | watch | 12/100 | 59/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NTRA | watch | 72/100 | 71/100 | 72/100 | customer_dependency | 无 | 是 |
-| NVDA | revalidate | 7/100 | 64/100 | 30/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
+| NVDA | revalidate | 17/100 | 70/100 | 38/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
 | OABI | watch | 87/100 | 66/100 | 79/100 | 无 | 无 | 是 |
 | ODTX | watch | 77/100 | 64/100 | 72/100 | customer_dependency | 无 | 是 |
 | OFIX | watch | 26/100 | 53/100 | 37/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

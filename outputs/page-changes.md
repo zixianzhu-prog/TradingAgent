@@ -54,9 +54,7 @@
 
 ## IAM · pipeline
 
-[https://www.iambic.ai/pipeline](https://www.iambic.ai/pipeline) · error · 建议复核：counter_thesis, earnings_validation
-
-抓取失败：<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1006)>（连续 1 天）
+[https://www.iambic.ai/pipeline](https://www.iambic.ai/pipeline) · unchanged · 建议复核：counter_thesis, earnings_validation
 
 
 ## RDNT · leadership
@@ -68,7 +66,7 @@
 
 [https://www.tempus.com/about-us/our-team/](https://www.tempus.com/about-us/our-team/) · error · 建议复核：management_governance
 
-抓取失败：HTTP Error 429: Too Many Requests（连续 4 天）；需换页面
+抓取失败：HTTP Error 429: Too Many Requests（连续 5 天）；需换页面
 
 
 ## HNGE · leadership

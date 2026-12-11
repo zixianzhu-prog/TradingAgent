@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 47 份；本次新增 4 份；已确认公开市场交易 56 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 0 份；已确认公开市场交易 43 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -10,7 +10,6 @@
 |---|---|---|---|---:|---:|---:|---|
 | 2026-12-07 | SOPH | Van Well Daan | S 公开市场卖出 | 1,558 | $6.62 | $10,313 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000378/xslF345X06/wk-form4_1796850155.xml) |
 | 2026-12-08 | SOPH | HIBBS KATHY L | S 公开市场卖出 | 6,250 | $6.80 | $42,494 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000377/xslF345X06/wk-form4_1796850149.xml) |
-| 2026-12-07 | NVDA | Dabiri John | S 公开市场卖出 | 439 | $129.72 | $56,947 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml) |
 | 2026-12-07 | ISRG | Brosius Mark | S 公开市场卖出 | 40 | $422.29 | $16,892 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml) |
 | 2026-12-07 | RXRX | Khan Najat | S 公开市场卖出 | 17,623 | $3.10 | $54,684 | [SEC](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000159/xslF345X06/wk-form4_1796772505.xml) |
 | 2026-12-04 | CBLL | Woo Raymond | S 公开市场卖出 | 5,205 | $30.06 | $156,462 | [SEC](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491069/xslF345X06/ownership.xml) |
@@ -28,18 +27,6 @@
 | 2026-12-01 | GH | Eltoukhy Helmy | S 公开市场卖出 | 22,142 | $162.44 | $3,596,722 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) |
 | 2026-12-01 | GH | Eltoukhy Helmy | S 公开市场卖出 | 5,400 | $163.23 | $881,432 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) |
 | 2026-12-01 | GH | Eltoukhy Helmy | S 公开市场卖出 | 1,100 | $164.77 | $181,248 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 1,434 | $146.03 | $209,407 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 4,217 | $147.24 | $620,917 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 4,860 | $148.48 | $721,615 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 2,760 | $149.35 | $412,197 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 1,160 | $150.41 | $174,476 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 930 | $151.75 | $141,128 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 4,104 | $152.70 | $626,671 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 2,971 | $153.37 | $455,649 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 1,459 | $154.60 | $225,559 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 2,312 | $155.56 | $359,656 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 2,383 | $156.71 | $373,440 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
-| 2026-11-19 | NVDA | Teter Timothy S. | S 公开市场卖出 | 1,410 | $157.49 | $222,068 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X06/wk-form4_1795470863.xml) |
 | 2026-11-19 | GH | POTTER MYRTLE S | S 公开市场卖出 | 9,400 | $145.14 | $1,364,316 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000121413026000006/xslF345X06/wk-form4_1795474050.xml) |
 | 2026-11-19 | ISRG | Brosius Mark | S 公开市场卖出 | 46 | $420.95 | $19,364 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) |
 | 2026-11-20 | ISRG | Brosius Mark | S 公开市场卖出 | 46 | $407.24 | $18,733 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) |
@@ -67,10 +54,12 @@
 
 ## 最近申报（含非市场交易）
 
-- 2026-12-09 · SOPH · Van Well Daan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000378/xslF345X06/wk-form4_1796850155.xml) **NEW**
-- 2026-12-09 · SOPH · HIBBS KATHY L · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000377/xslF345X06/wk-form4_1796850149.xml) **NEW**
-- 2026-12-09 · SOPH · Truesdell John · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000376/xslF345X06/wk-form4_1796850143.xml) **NEW**
-- 2026-12-09 · NVDA · Dabiri John · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000181822426000008/xslF345X06/wk-form4_1796852890.xml) **NEW**
+- 2026-12-10 · NVDA · Teter Timothy S. · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000018/xslF345X06/wk-form4_1796940679.xml)
+- 2026-12-10 · NVDA · Shoquist Debora · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000128385426000012/xslF345X06/wk-form4_1796940636.xml)
+- 2026-12-10 · NVDA · GAWEL SCOTT · A 授予/奖励, A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000124382126000009/xslF345X06/wk-form4_1796940724.xml)
+- 2026-12-09 · SOPH · Van Well Daan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000378/xslF345X06/wk-form4_1796850155.xml)
+- 2026-12-09 · SOPH · HIBBS KATHY L · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000377/xslF345X06/wk-form4_1796850149.xml)
+- 2026-12-09 · SOPH · Truesdell John · A 授予/奖励 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000376/xslF345X06/wk-form4_1796850143.xml)
 - 2026-12-08 · ISRG · Brosius Mark · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml)
 - 2026-12-08 · RDNT · STOLPER MARK · M 期权行权或转换, F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009367/xslF345X06/ownership.xml)
 - 2026-12-08 · RDNT · Forthuber Stephen M · M 期权行权或转换, F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009357/xslF345X06/ownership.xml)
@@ -78,7 +67,6 @@
 - 2026-12-08 · CBLL · Woo Raymond · M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491069/xslF345X06/ownership.xml)
 - 2026-12-08 · CBLL · Chao Xingjuan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml)
 - 2026-12-04 · RDNT · Levitt Lawrence L · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009321/xslF345X06/ownership.xml)
-- 2026-12-04 · NVDA · COXE TENCH · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000119764726000015/xslF345X06/wk-form4_1796419973.xml)
 - 2026-12-04 · CBLL · Woo Raymond · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487973/xslF345X06/ownership.xml)
 - 2026-12-03 · GEHC · Sandy Neal Joseph · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000007/xslF345X06/wk-form4_1796332730.xml)
 - 2026-12-03 · GEHC · Estrampes Catherine · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000213138326000008/xslF345X06/wk-form4_1796332773.xml)
@@ -86,7 +74,6 @@
 - 2026-12-03 · GEHC · Newcomb George A. · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000195215826000010/xslF345X06/wk-form4_1796332812.xml)
 - 2026-12-03 · TEM · Doudna Jennifer A · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000173909026000014/xslF345X06/form4-12032026_041213.xml)
 - 2026-12-03 · GH · Saia John G. · M 期权行权或转换, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000173784026000024/xslF345X06/wk-form4_1796342530.xml)
-- 2026-12-03 · TEM · Epstein David R · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000144582626000022/xslF345X06/form4-12032026_041216.xml)
 
 ## 解释规则
 

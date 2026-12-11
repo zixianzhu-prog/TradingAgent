@@ -1,10 +1,10 @@
 # 管理层变化
 
-检查时间：2026-12-10T17:49:08+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-11T14:39:33+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
-| 2026-11-02 | HNGE | 模拟试探仓 | 高 | 离任 | 像有序交接：特别声明没有分歧（多见于突然辞职）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1） | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of his intention to resign as President of the Company, effective January 1, 2027 (the “Resignation Date”). |
+| 2026-11-02 | HNGE | 模拟试探仓 | 高 | 离任 | 像有序交接：特别声明没有分歧（回测中更差）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1） | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of his intention to resign as President of the Company, effective January 1, 2027 (the “Resignation Date”). |
 | 2026-10-21 | IRD | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1228627/000114036126040377/ef20084050_8k.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
 | 2026-11-02 | ISRG | 等待 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1035267/000103526726000074/isrg-20261029.htm) | Intuitive Appoints Aaron Martin to its Board of Directors SUNNYVALE, Calif., Nov. 02, 2026 (GLOBE NEWSWIRE) – Intuitive (NASDAQ: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced the appointment of Aaron Martin, President of Insurance at Humana, to |
 | 2026-11-02 | HNGE | 模拟试探仓 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Appointment of Daniel Perez as President In connection with Mr. |
@@ -28,7 +28,7 @@
 离任不等于公司变差。每条离任都按同一张清单检查：退休还是辞职或解职；立即生效还是提前宣布；有没有继任者；公司是否说明没有分歧；前后 30 天有没有季报、融资、重组、退市通知等事件；近 180 天是否多人离任；离任者是不是创始人或核心科学家；前后 30 天内部人有没有公开市场买卖（只算 Form 4 的 P/S，不算授予、行权和代扣税）。结论只是复核优先级，不是对公司的判断。
 
 - **HNGE 2026-11-02（像有序交接）**：Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of his intention to resign as President of the Company, effective
-  - 风险信号：特别声明没有分歧（多见于突然辞职）（+1）；前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1）
+  - 风险信号：特别声明没有分歧（回测中更差）（+1）；前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1）
   - 缓和信号：提前 63 天宣布（-1）；已有继任安排（-1）
   - 其他：辞职；前后 30 天有季报；前后 30 天按 10b5-1 预设计划或为缴税卖出 25 笔
 - **GEHC 2026-10-28（像有序交接）**：On October 22, 2026, Jeannette Bankes notified GE HealthCare that she will resign as President and CEO, Patient Care Solutions.

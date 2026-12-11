@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-10T17:56:45.063542+00:00
+生成时间：2026-12-11T14:42:14.193597+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$126.54；技术方向：hold；Kronos 五日预测：+10.09%
+- NVDA 最新本地市场快照：$124.66；技术方向：hold；Kronos 五日预测：+8.11%
 - Serenity 事件重审任务：17 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -43,8 +43,7 @@
 
 ## 自动发现的相关报道
 
-- [NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’](https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/) — NVIDIA News · Thu, 03 Dec 2026 23:53:06 GMT
-- [Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid](https://blogs.nvidia.com/blog/grid-data-centers/) — NVIDIA News · Thu, 03 Dec 2026 23:41:53 GMT
+- [Nvidia CEO Huang lays out sweeping export controls in statement to House Intelligence Committee - Yahoo Finance](https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbEJoS0hrODZ3WVg2YW15bVBJZmpCTmEyeUdLMFJFdDBXQTc3RUtqcExHQTRSb2lyNkZJajZwdmROdnUxYVNwSmpOazE0QU8zenVXMDV1dGJjNmo0X0lrOU1MX3lpWFU3TXlsaDNXR193RHNuTGVCZEFJZS1PdVE0OF9WRHNYOFJJYkVTOFRUazVsNloxdk1pTGJnNVc4LVFIMGVocnB1RmZDUF9lQzlzUWxtM1hudXdYM2F2QUJOTG41WWp2ZklTTWh0VmJnRUdQcDFIRFo0dERuU3R1Q21uXzNyVU8ycU5qbVE4?oc=5) — Yahoo Finance · Fri, 11 Dec 2026 09:50:21 GMT
 - [Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/) — NVIDIA News · Tue, 08 Dec 2026 16:12:03 GMT
 - [American Manufacturing Needs You, NVIDIA’s Suppliers Say](https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/) — NVIDIA News · Mon, 07 Dec 2026 23:05:46 GMT
 - [NVIDIA Open Models Invite Researchers to Break Ground Across Fields](https://blogs.nvidia.com/blog/neurips-open-models-research/) — NVIDIA News · Mon, 07 Dec 2026 22:09:17 GMT
@@ -52,6 +51,7 @@
 - [Nvidia Board Asked Top Lawyer If He Would Resign Over Jensen Huang’s Reinstatement - Forbes](https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSnRIVWFDMjQzU2JTS2lxd2N2d05oV1EwVkx4RURYemZfWTJxbU5XcUVHbWsxWkNTZ2RHamliQ3N0c3p2MWFPRUk5Nnplc1JhMndjOVZaSUtvU0tmYlJUUEQtZndzanVpWWNQbks1VHpTdXRTX19lRHhTbGdoNGpRX2wzRENNVEU1MmVnT0Jqdk5OOVZjOExfbXhxN1p4R243SjNDRzRYakMtLXZBZUItdzRKSG9SWVYzaWNueE1DaDAtX3FVWUFiQ1dsMDY2WlRJ?oc=5) — Forbes · Tue, 08 Dec 2026 09:30:44 GMT
 - [How Nvidia CEO Jensen Huang got entangled in China chip and spy scandal - Reuters](https://news.google.com/rss/articles/CBMisgFBVV95cUxOS0tMNzRJdnBvRVRwS3o3NUFFRTNLRnFSLUhrell2dV83Q1ROdG5pUm96QnpnZWZ2ZlduZVVJOWs0WVh3cUdTY0xIN21mRG41SUlyNUtybzBpb2lKTjRoRGM1VHdqSVdGeXE1NUtKSGp5UUpGbUlyandhNTFvWVhQQl82WDNrOWpxRlBlMUpRUjY5WDYtOEtTTnU1SnVnSy1McDQ5UjJ5ZjQ1T1J2WlpwSVlR?oc=5) — Reuters · Tue, 08 Dec 2026 08:00:00 GMT
 - [Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’ - Yahoo Finance](https://news.google.com/rss/articles/CBMimgFBVV95cUxQSDFhOGNPcVJEcnF6d2tFWGJHMG1LMDBBVWYzSG94dzV4MUxjOU52bnd2aV9rWEVybk1BTTA0aUNQbmlzS1VGU0kzelBpZllOSHlPZm4xWVdsZzZzQmVmTFZWaXZiTDlpNFRZSER1SWhic0p2V2kwQU1WZGp6NTZUNXg3YmJ6aU9iLVlPenRCWkF4WFFmM0dZUlZ3?oc=5) — Yahoo Finance · Tue, 08 Dec 2026 04:51:00 GMT
-- [Trump backs congressional investigation into Nvidia CEO Jensen Huang - TechCrunch](https://news.google.com/rss/articles/CBMipgFBVV95cUxOSXFZZ3BwUVRJQ0FycDYxM3JERmliaWFkUHJiTmhreTMwUmFHV1JDWDBCOVBtbGk5ZHpqUHpnZEpxeUJMS0Z2NVdxdDBfamZNdjBVamlGeEF1aFRHLUs0M1lsU3ljOFdxdWtsU0l0NWZCVloyT09mTTQ1Y2pLZVFIXzBiV0VNWC1yNldUZE9PWVBTZmE1LUJtSC1lSktJaTVpbXhXWkdn?oc=5) — TechCrunch · Thu, 03 Dec 2026 22:46:02 GMT
+- [Nvidia CEO Jensen Huang apologizes for affair, says chips diverted to China in House Intel briefing - Fox Business](https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQk1OVEFtSzRRM3I4Z2xyRzZTb0VOQlZaQWdiSGtseDAzSThzX1p0ZjVfbl9DV0FpNmFHSXVEZDlkT1lYaG5vcDFkZnBiMU1hYUNoc1VjM0V4TGRxMENMbUdtd0pCRTdscERyd1dUSHlVczVzUEdvbF9ENUNwcDNsQWVSX1ZUOGdUTHlKUDl0YW9wSG91NHZvUXA4bktaSFlUNzI0eVhaVG41SzlMYS14cEpiMl9xT3k2OUQ3R1VvSEJhVjQ?oc=5) — Fox Business · Thu, 10 Dec 2026 23:45:00 GMT
+- [Lawmakers call Nvidia scandal 'a counterintelligence catastrophe' after hearing - NPR](https://news.google.com/rss/articles/CBMilgFBVV95cUxNWU1WYVZOaENsbTJEN1FkMy1fbjNXVk9JY2hnUmkyaGc4UTB4OWF3MnVMeXI0RnBEU0JET0w5dExOM2QzNHo0UWoyRlV2UXFxdUlrSFhkVFpFRU9iS3JTTmcwSDFOOGkxNVMzbHZNREtaRTA1NnNvZE1hcWVpYVlVQWJQc2hoQXliX1ZRSjRPbUN0RHFUTnc?oc=5) — NPR · Thu, 10 Dec 2026 20:19:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261210-125642.json`
+市场快照文件：`outputs/nvidia-market/run-20261211-094210.json`

@@ -4,42 +4,42 @@
 
 | 代码 | 项目 | 来源 A | 来源 B | 差异 | 结果 |
 |---|---|---|---|---|---|
-| TEM | 收盘价 | yfinance 未复权收盘价: 62.25 (2026-12-09) | Nasdaq 收盘价: 62.25 (2026-12-09) | 0.00% | 通过 |
+| TEM | 收盘价 | yfinance 未复权收盘价: 54.54999923706055 (2026-12-10) | Nasdaq 收盘价: 54.55 (2026-12-10) | 0.00% | 通过 |
 | TEM | 流通股数 | SEC us-gaap:WeightedAverageNumberOfSharesOutstandingBasic: 181311 | yfinance sharesOutstanding: 194917240 | — | 无法核对 两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对 |
 | TEM | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 599.989 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 854.4 (2026-09-30) | 42.40% | **不通过 🔴** |
 | TEM | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1509.35 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1602.5 (日期未知) | 6.17% | 通过 |
 | TEM | 限价 | 单子 limitPrice: 68.83 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 68.83 (日期未知) | 0.00% | 通过 |
-| CAI | 收盘价 | yfinance 未复权收盘价: 18.079999923706055 (2026-12-09) | Nasdaq 收盘价: 18.08 (2026-12-09) | 0.00% | 通过 |
+| CAI | 收盘价 | yfinance 未复权收盘价: 16.799999237060547 (2026-12-10) | Nasdaq 收盘价: 16.8 (2026-12-10) | 0.00% | 通过 |
 | CAI | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 286784504 (2026-11-02) | yfinance sharesOutstanding: 286784504 (日期未知) | 0.00% | 通过 |
 | CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 825.705 | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
 | CAI | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1048.129 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1101.6 (日期未知) | 5.10% | 通过 |
 | CAI | 限价 | 单子 limitPrice: 33.12 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 33.12 (日期未知) | 0.00% | 通过 |
-| SDGR | 收盘价 | yfinance 未复权收盘价: 23.65999984741211 (2026-12-09) | Nasdaq 收盘价: 23.66 (2026-12-09) | 0.00% | 通过 |
+| SDGR | 收盘价 | yfinance 未复权收盘价: 23.0 (2026-12-10) | Nasdaq 收盘价: 23.0 (2026-12-10) | 0.00% | 通过 |
 | SDGR | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 62977316 | yfinance sharesOutstanding: 65913601 | — | 无法核对 SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SDGR | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 373.37800000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 373.0 (2026-09-30) | 0.10% | 通过 |
 | SDGR | 过去12个月收入 | SEC XBRL TTM（百万美元）: 269.202 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 258.0 (日期未知) | 4.16% | 通过 |
 | SDGR | 限价 | 单子 limitPrice: 29.26 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 29.26 (日期未知) | 0.00% | 通过 |
-| SOPH | 收盘价 | yfinance 未复权收盘价: 6.679999828338623 (2026-12-09) | Nasdaq 收盘价: 6.68 (2026-12-09) | 0.00% | 通过 |
+| SOPH | 收盘价 | yfinance 未复权收盘价: 6.5 (2026-12-10) | Nasdaq 收盘价: 6.5 (2026-12-10) | 0.00% | 通过 |
 | SOPH | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 68486338 | yfinance sharesOutstanding: 85658321 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SOPH | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: None | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 93.7 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
 | SOPH | 过去12个月收入 | SEC XBRL TTM（百万美元）: 77.271 | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 95.0 | — | 无法核对 SEC 收入数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SOPH | 限价 | 单子 limitPrice: 9.25 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 9.25 (日期未知) | 0.00% | 通过 |
-| CERT | 收盘价 | yfinance 未复权收盘价: 10.869999885559082 (2026-12-09) | Nasdaq 收盘价: 10.87 (2026-12-09) | 0.00% | 通过 |
+| CERT | 收盘价 | yfinance 未复权收盘价: 10.270000457763672 (2026-12-10) | Nasdaq 收盘价: 10.27 (2026-12-10) | 0.00% | 通过 |
 | CERT | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 152543402 (2026-11-01) | yfinance sharesOutstanding: 152543402 (日期未知) | 0.00% | 通过 |
 | CERT | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 214.932 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 214.9 (2026-09-30) | 0.01% | 通过 |
 | CERT | 过去12个月收入 | SEC XBRL TTM（百万美元）: 425.76 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 379.6 (日期未知) | 10.84% | 通过 |
 | CERT | 限价 | 单子 limitPrice: 14.49 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 14.49 (日期未知) | 0.00% | 通过 |
-| HNGE | 收盘价 | yfinance 未复权收盘价: 120.3499984741211 (2026-12-09) | Nasdaq 收盘价: 120.35 (2026-12-09) | 0.00% | 通过 |
+| HNGE | 收盘价 | yfinance 未复权收盘价: 118.5199966430664 (2026-12-10) | Nasdaq 收盘价: 118.52 (2026-12-10) | 0.00% | 通过 |
 | HNGE | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 0 | yfinance sharesOutstanding: 68485043 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | HNGE | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 358.47900000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 354.197 (2026-09-30) | 1.19% | 通过 |
 | HNGE | 过去12个月收入 | SEC XBRL TTM（百万美元）: 800.82 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 939.9 (日期未知) | 17.37% | 通过 |
 | HNGE | 限价 | 单子 limitPrice: 149.39 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 149.39 (日期未知) | 0.00% | 通过 |
-| HTFL | 收盘价 | yfinance 未复权收盘价: 44.5 (2026-12-09) | Nasdaq 收盘价: 44.5 (2026-12-09) | 0.00% | 通过 |
+| HTFL | 收盘价 | yfinance 未复权收盘价: 41.32500076293945 (2026-12-10) | Nasdaq 收盘价: 41.325 (2026-12-10) | 0.00% | 通过 |
 | HTFL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 87887561 (2026-10-31) | yfinance sharesOutstanding: 87887561 (日期未知) | 0.00% | 通过 |
 | HTFL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 177.141 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 167.7 (2026-09-30) | 5.33% | **不通过 🔴** |
 | HTFL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 238.656 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 291.6 (日期未知) | 22.18% | 通过 |
 | HTFL | 限价 | 单子 limitPrice: 37.25 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 37.25 (日期未知) | 0.00% | 通过 |
-| CBLL | 收盘价 | yfinance 未复权收盘价: 29.420000076293945 (2026-12-09) | Nasdaq 收盘价: 29.42 (2026-12-09) | 0.00% | 通过 |
+| CBLL | 收盘价 | yfinance 未复权收盘价: 28.670000076293945 (2026-12-10) | Nasdaq 收盘价: 28.67 (2026-12-10) | 0.00% | 通过 |
 | CBLL | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 38835010 (2026-10-30) | yfinance sharesOutstanding: 38835010 (日期未知) | 0.00% | 通过 |
 | CBLL | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 117.46699999999998 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 117.5 (2026-09-30) | 0.03% | 通过 |
 | CBLL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 108.717 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 117.2 (日期未知) | 7.80% | 通过 |
