@@ -33,6 +33,15 @@ GROUPS = (
 NEUTRAL = (("这是 Peter 要求的第一优先链条：", "这是第一优先的链条："), ("Peter 要的这条链：", "这条链："))
 
 
+def trim(sid: str, s: str) -> str:
+    """The talk page keeps only what is spoken: the Form D block's insider and departure tables repeat groups 3 and 4."""
+    if sid == "early":
+        cut = s.find('<h3 class="bucket-h">内部人在做什么</h3>')
+        if cut > 0:
+            s = s[:cut] + "</section>"
+    return s
+
+
 def section(page: str, sid: str) -> str:
     """The whole <section id=sid> element, nested sections included."""
     start = page.find(f'<section class="section" id="{sid}"')
@@ -139,7 +148,7 @@ def build() -> str:
     asof = re.match(r"(20\d\d-\d\d-\d\d)", day or "")
     body, nav = "", ""
     for g, (label, ids) in enumerate(GROUPS, 1):
-        parts = [(sid, basis_section() if sid == "basis" else section(page, sid)) for sid in ids]
+        parts = [(sid, basis_section() if sid == "basis" else trim(sid, section(page, sid))) for sid in ids]
         parts = [(sid, s) for sid, s in parts if s]
         if not parts:
             continue
@@ -163,7 +172,9 @@ def build() -> str:
     toc = (f'<nav class="toc" aria-label="目录"><h2>目录</h2><input type="search" placeholder="搜索，例如：离任、FDA" aria-label="搜索小节">'
            f'<ol>{nav}</ol><a class="top" href="#">回到顶部</a></nav><button class="toc-btn" type="button">目录</button>')
     extra = ("<style>.toc li.grp>a{color:var(--ink);font-weight:700;margin-top:6px}.toc li.grp ol{margin:0 0 4px 10px}"
-             "#commercial-chain td:last-child,#commercial-chain th:last-child{min-width:340px}"
+             "#commercial-chain td{white-space:normal}#commercial-chain td.tk,#commercial-chain td.n{white-space:nowrap}#commercial-chain table{width:100%;table-layout:auto}#commercial-chain th{white-space:normal;vertical-align:bottom}"
+             "#commercial-chain td.n,#commercial-chain th.n{padding-left:4px;padding-right:4px;text-align:center}"
+             "#commercial-chain td:last-child,#commercial-chain th:last-child{min-width:300px;white-space:normal}"
              "h2.group-h{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:48px 0 6px;padding-top:14px;border-top:3px solid var(--green)}</style>")
     return prefix + tp.TOC_CSS + extra + toc + '<main class="page">' + intro + body + "</main>" + suffix + tp.TOC_JS
 
