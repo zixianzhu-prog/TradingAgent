@@ -306,7 +306,7 @@ SEC_USER_AGENT='SerenityResearch your-email@example.com' \
 - [`outputs/institutional-ownership.md`](outputs/institutional-ownership.md)：13D/13G 重要股东、持股比例及主动/被动申报类别。
 - [`outputs/opinion-benchmark.md`](outputs/opinion-benchmark.md)：Brad Loncar、Adam Feuerstein、Peter Kolchinsky/RA Capital 的个股公开观点，以及 Baker Bros、RA Capital、Perceptive、RTW、Cormorant 的 SEC 持仓行为；观点从首次发现日起向前冻结，对比 XBI 和同日 Serenity 判断，不事后回填。
 - [`outputs/daily-data-inventory.md`](outputs/daily-data-inventory.md)：新闻、冻结预测、主题队列、回填样本和原始运行文件台账。
-- 历史盲测材料保留在 [`docs/blind-research-benchmark.md`](docs/blind-research-benchmark.md)，仅供审计；自 2026-12-14 起不再新增盲测样本。正式验证统一比较 XBI、随机/动量基准和预注册专业生命科学基金 benchmark。
+- 正式验证统一比较 XBI、随机/动量基准和预注册专业生命科学基金 benchmark（盲测已于 2026-12-15 删除）。
 
 ### 运行 TradingAgents 完整多智能体审查
 

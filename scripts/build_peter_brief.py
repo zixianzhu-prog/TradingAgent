@@ -64,14 +64,6 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
                           f"{cp.get('independentTickerTheses', 0)} 个独立公司论点；"
                           f"{cp.get('mature120', 0)} 个已满120日，{cp.get('waiting120', 0)} 个等待，"
                           "目前仍不够正式合格。")
-    paired = expert.get("pairedBlindTest", {})
-    agent_only = (((paired.get("agentOrigin") or {}).get("cohorts") or {}).get("agentOnly") or {})
-    paired_text = ""
-    if paired:
-        paired_text = (f" Agent-only 事前组已登记 {agent_only.get('frozenEpisodes', 0)} 个独立论点"
-                       f"（{('、'.join(agent_only.get('tickers', [])) or '暂无')}）；"
-                       f"市值/阶段/动量匹配对照已冻结 {(paired.get('matchedControls') or {}).get('frozenPairs', 0)} 对，"
-                       "旧判断不使用后来数据倒填。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "
@@ -82,7 +74,7 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
     headline = (f"{summary.get('rankedResearchReady', 0)} 家已排名的 research-ready 候选中，"
                 f"{summary.get('withAnySpecialist', 0)} 家与专业生命科学基金重合，"
                 f"其中 {summary.get('withPriorityFund', 0)} 家与预先选定的顶级基金重合。"
-                "基金重合不参与 Serenity 排名，也不会自动触发买入。" + composite_text + paired_text + control_text)
+                "基金重合不参与 Serenity 排名，也不会自动触发买入。" + composite_text + control_text)
     labels = {"qualified-benchmark-overlap": "正式合格 benchmark",
               "historical-candidate-overlap": "历史候选，待留出期",
               "priority-fund-overlap": "顶级基金独立印证，业绩待验证",

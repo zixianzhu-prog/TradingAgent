@@ -861,8 +861,6 @@
   "Stale data.": "数据过期。",
   "Treat the affected calls as out of date until the next run refreshes them.": "在下次运行刷新前，受影响的判断应视为过时。",
   "Behind schedule, not affecting the calls: ": "未按时更新、但不影响判断：",
-  "A backtest cannot be blind for a language model, which has read what happened next, so this test only runs forward. Every week three groups give calls on the same deep-review list, frozen in an append-only file before prices move: this agent's order tickets; Claude Sonnet with web search and one standard prompt, without this project's data or rules; and a mechanical rule that buys the three cheapest names by price/sales. Each risk quote is opened at its source and searched for word for word; a quote that is reworded but whose figures all appear on the page counts as \"figures only\".": "对语言模型来说回测不可能是盲的，因为它已经读过后来发生的事，所以这个测试只往后做。每周三组对同一份深审名单给出判断，在价格变动前写入只追加的文件：本 agent 的下单单；只开联网搜索、用一段标准提示、看不到本项目数据和规则的 Claude Sonnet；以及一条买入市销率最低三家的机械规则。每条风险引用都会打开原网页逐字查找；措辞改了但数字都能在页面上找到的，记为“仅数字吻合”。",
-  "Blind test: this agent against asking a model directly": "盲测：本 agent 对比直接问大模型",
   "Public biotech views vs Serenity": "公开生物科技观点与 Serenity 对标",
   "Brad Loncar is the industry radar, Adam Feuerstein the clinical skeptic, and Peter Kolchinsky/RA Capital the science, economics and policy view. A view enters the test only with a ticker, direction, original timestamp, exact quote and falsifier. Its return starts when this project first freezes it—not from an old article date. Baker Bros, RA Capital, Perceptive, RTW and Cormorant filings are shown separately as capital context, never as automatic recommendations.": "Brad Loncar 作为行业雷达，Adam Feuerstein 作为临床反方，Peter Kolchinsky/RA Capital 提供科学、经济和政策视角。只有带股票代码、方向、原始时间、逐字引用和证伪条件的观点才能进入测试；收益从本项目首次冻结之日开始，而不是从旧文章发布日期回填。Baker Bros、RA Capital、Perceptive、RTW 和 Cormorant 的申报单独作为资金背景展示，永远不会自动变成推荐。",
   "Freeze date": "冻结日期",
@@ -1454,7 +1452,6 @@
   "Hit rate: {n}%; mean signed excess versus XBI: -{n}%. Status: insufficient-sample.": "命中率：{n:1}%；相对 XBI 的平均方向调整后超额收益：-{n:2}%。状态：样本不足。",
   "The composite uses the same fixed {n}-sample qualification threshold as an individual fund. Pooling accelerates observation; it does not lower the bar.": "组合 benchmark 与单个基金使用相同的固定 {n} 个样本资格门槛。合并统计只是加快积累观察，不会降低标准。",
   "insufficient-sample": "样本不足",
-  "Forward-only agent vs fund cohorts": "Agent 与基金的事前分组盲测",
   "Only Serenity judgments already frozen on or before the fund disclosure date enter this test. A later review is never backfilled as agreement.": "只有在基金披露日当天或之前已经冻结的 Serenity 判断才进入测试；之后完成的审查绝不会倒填成双方当时一致。",
   "Cohort": "分组",
   "Frozen events": "冻结事件",
@@ -1479,8 +1476,6 @@
   "no fund overlap yet": "暂未发现基金重合",
   "No ranked research-ready choice yet.": "目前还没有已排名的 research-ready 候选。",
   "This is independent convergence, not copy-trading: SEC filings are delayed, and the fund may own a company for reasons different from the agent’s thesis.": "这是独立研究结果的收敛，不是跟单：SEC 申报存在延迟，基金持有该公司的理由也可能与 Agent 的论点不同。",
-  "none": "无",
   "Agent-origin audit:": "从 Agent 判断日出发的审计：",
-  "{n} Agent-only theses (CAI, SDGR, SOPH, TEM), {n} with a same-direction priority-fund disclosure already visible, and {n} conflicts.": "共冻结 {n:1} 个仅由 Agent 率先提出的论点（CAI、SDGR、SOPH、TEM）；其中 {n:2} 个在当时已有同方向的优先基金披露，{n:3} 个与基金方向冲突。",
-  "{n} market-cap/stage/momentum matched controls are frozen so far. Old calls are never matched with company profiles created later. Outcomes remain unproven until the {n}/{n}/{n}-session samples mature.": "目前已冻结 {n:1} 个按市值、阶段和动量匹配的对照样本。旧判断不会使用后来生成的公司特征进行倒填匹配；在 {n:2}/{n:3}/{n:4} 个交易日样本成熟前，结果仍未得到证明。"
+  "{n} Agent-only theses (CAI, SDGR, SOPH, TEM), {n} with a same-direction priority-fund disclosure already visible, and {n} conflicts.": "共冻结 {n:1} 个仅由 Agent 率先提出的论点（CAI、SDGR、SOPH、TEM）；其中 {n:2} 个在当时已有同方向的优先基金披露，{n:3} 个与基金方向冲突。"
 }

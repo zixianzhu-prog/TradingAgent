@@ -26,9 +26,6 @@ FUND_COMPARISON = ROOT / "state/fund-vs-serenity.json"
 TICKETS = ROOT / "state/order-tickets.json"
 LEADERS = ROOT / "trend-agent/opinion-leaders.json"
 FUND_HISTORY = ROOT / "state/fund-stake-study.json"
-BLIND_LEDGER = ROOT / "outputs/blind-test-ledger.jsonl"
-BLIND_RESULTS = ROOT / "state/blind-test.json"
-MATCHED_CONTROL_LEDGER = ROOT / "outputs/agent-matched-control-ledger.jsonl"
 STATE = ROOT / "state/expert-investor-benchmark.json"
 REPORT = ROOT / "outputs/expert-investor-benchmark.md"
 HORIZONS = (20, 60, 120)
@@ -474,135 +471,8 @@ def historical_comparisons(comparison: dict) -> dict:
             "retrospectiveCoverageMisses": retrospective_misses}
 
 
-def agent_origin_cohorts(comparison: dict, blind_ledger: list[dict], leaders: dict,
-                         blind_results: dict | None = None) -> dict:
-    """Classify frozen Agent calls without using disclosures filed later.
-
-    This is deliberately based on the weekly blind-test ledger rather than the
-    current ticket table.  A positive call is classified from priority-fund
-    disclosures that were already public at ``frozenAt``.  Absence therefore
-    means "no qualifying disclosure in our captured point-in-time ledger", not
-    proof that no investor held the company.
-    """
-    priority = priority_fund_names(leaders)
-    scored = {(str(row.get("week") or ""), str(row.get("ticker") or "").upper(), str(row.get("action") or "")): row
-              for row in (blind_results or {}).get("callOutcomes", [])}
-    fund_rows = [row for row in comparison.get("observations", [])
-                 if canonical_fund(str(row.get("fund") or ""), leaders) in priority
-                 and row.get("direction") in {"bullish", "bearish"}]
-    episodes: dict[tuple[str, str], dict] = {}
-    for row in sorted((item for item in blind_ledger if item.get("system") == "serenity-agent"),
-                      key=lambda item: (str(item.get("frozenAt") or item.get("week") or ""), str(item.get("week") or ""))):
-        frozen = str(row.get("frozenAt") or row.get("week") or "")[:10]
-        for call in row.get("calls", []):
-            if call.get("action") not in POSITIVE_ACTIONS:
-                continue
-            ticker = str(call.get("ticker") or "").upper()
-            key = (ticker, str(call.get("action")))
-            # Repeated weekly calls with the same action are one continuing thesis.
-            if key in episodes:
-                continue
-            visible = [item for item in fund_rows if str(item.get("ticker") or "").upper() == ticker
-                       and str(item.get("visibleDate") or "") <= frozen]
-            latest_by_fund = {}
-            for item in sorted(visible, key=lambda value: str(value.get("visibleDate") or "")):
-                latest_by_fund[canonical_fund(str(item.get("fund") or ""), leaders)] = item
-            directions = {item.get("direction") for item in latest_by_fund.values()}
-            if directions == {"bullish"}:
-                cohort = "bothBullish"
-            elif "bearish" in directions:
-                cohort = "directionConflict"
-            else:
-                cohort = "agentOnly"
-            episodes[key] = {
-                "ticker": ticker,
-                "action": call.get("action"),
-                "frozenAt": frozen,
-                "cohort": cohort,
-                "visiblePriorityFunds": sorted(latest_by_fund),
-                "horizons": (scored.get((str(row.get("week") or ""), ticker, str(call.get("action") or ""))) or {}).get("horizons", {}),
-            }
-
-    cohorts = {}
-    for name in ("agentOnly", "bothBullish", "directionConflict"):
-        rows = [row for row in episodes.values() if row["cohort"] == name]
-        horizon_metrics = {}
-        for horizon in HORIZONS:
-            outcomes = []
-            for row in rows:
-                outcome = row.get("horizons", {}).get(str(horizon))
-                if outcome:
-                    outcomes.append({**outcome, "ticker": row["ticker"]})
-            horizon_metrics[str(horizon)] = metrics(outcomes)
-        cohorts[name] = {"frozenEpisodes": len(rows), "horizons": horizon_metrics,
-                         "tickers": sorted(row["ticker"] for row in rows)}
-    return {
-        "method": "weekly Serenity blind ledger; only priority-fund disclosures visible on or before each freeze date",
-        "limits": [
-            "No captured filing is not proof that no fund owned the company.",
-            "Repeated weekly same-action calls are collapsed into one continuing thesis episode.",
-            "Outcomes remain empty until the frozen blind-test scorer reaches each horizon.",
-        ],
-        "cohorts": cohorts,
-    }
-
-
-def paired_blind_test(comparison: dict, blind_ledger: list[dict] | None = None,
-                      leaders: dict | None = None, matched_controls: list[dict] | None = None,
-                      blind_results: dict | None = None) -> dict:
-    """Forward-only cohorts for fund/agent agreement at the disclosure date.
-
-    Fund-origin and Agent-origin samples remain separate so a later filing can
-    never be used to re-label an earlier Agent call.
-    """
-    episodes, _ = independent_fund_episodes(comparison)
-    cohorts = {"bothBullish": [], "fundOnly": [], "directionConflict": []}
-    for row in episodes:
-        if row.get("pairingType") != "prior" or row.get("direction") == "neutral":
-            continue
-        agent_direction = row.get("serenityDirection") or "neutral"
-        if row.get("direction") == "bullish" and agent_direction == "bullish":
-            cohort = "bothBullish"
-        elif agent_direction == "neutral":
-            cohort = "fundOnly"
-        elif agent_direction != row.get("direction"):
-            cohort = "directionConflict"
-        else:
-            # Same-direction bearish observations do not answer the stock-pick
-            # convergence question and remain outside these three cohorts.
-            continue
-        cohorts[cohort].append(row)
-
-    results = {}
-    for name, rows in cohorts.items():
-        by_horizon = {}
-        for horizon in HORIZONS:
-            outcomes = []
-            for row in rows:
-                result = (row.get("horizons", {}).get(str(horizon)) or {}).get("fund")
-                if result:
-                    outcomes.append({**result, "ticker": row.get("ticker")})
-            by_horizon[str(horizon)] = metrics(outcomes)
-        results[name] = {"frozenEpisodes": len(rows), "horizons": by_horizon}
-    agent_origin = agent_origin_cohorts(comparison, blind_ledger or [], leaders or {}, blind_results)
-    controls = matched_controls or []
-    return {
-        "method": "fund disclosure visible date plus a Serenity verdict already frozen on or before that date",
-        "cohorts": results,
-        "agentOrigin": agent_origin,
-        "agentOnly": agent_origin["cohorts"]["agentOnly"],
-        "matchedControls": {
-            "frozenPairs": len(controls),
-            "pairs": controls,
-            "status": "collecting" if controls else "waiting-for-next-forward-freeze",
-        },
-        "minimumForComparison": MIN_MATURE,
-    }
-
-
 def build(opinions: dict, comparison: dict, tickets: dict, leaders: dict, now: datetime,
-          fund_history: dict | None = None, blind_ledger: list[dict] | None = None,
-          matched_controls: list[dict] | None = None, blind_results: dict | None = None) -> dict:
+          fund_history: dict | None = None) -> dict:
     records = public_records(opinions, leaders) + fund_records(comparison)
     composite = priority_fund_composite(comparison, leaders)
     historical = historical_fund_records(fund_history or {}, leaders)
@@ -760,8 +630,7 @@ def render(payload: dict) -> str:
 def main() -> None:
     now = datetime.now(timezone.utc)
     payload = build(load(OPINIONS, {}), load(FUND_COMPARISON, {}), load(TICKETS, {}), load(LEADERS, {}), now,
-                    load(FUND_HISTORY, {}), load_jsonl(BLIND_LEDGER), load_jsonl(MATCHED_CONTROL_LEDGER),
-                    load(BLIND_RESULTS, {}))
+                    load(FUND_HISTORY, {}))
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps(payload["summary"], ensure_ascii=False))

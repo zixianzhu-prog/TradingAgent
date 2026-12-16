@@ -149,49 +149,6 @@ def test_top_fund_composite_uses_same_fixed_qualification_threshold():
     assert composite["horizons"]["120"]["samples"] == eb.MIN_MATURE
 
 
-def test_paired_blind_test_never_backfills_post_event_agent_reviews():
-    both = fund_observation(ticker="BOTH")
-    fund_only = fund_observation(ticker="FUND", decision="watch")
-    conflict = fund_observation(ticker="CONFLICT")
-    conflict["serenityDirection"] = "bearish"
-    post = fund_observation(ticker="POST", pairing="subsequent")
-    result = eb.paired_blind_test({"observations": [both, fund_only, conflict, post]})
-    cohorts = result["cohorts"]
-    assert cohorts["bothBullish"]["frozenEpisodes"] == 1
-    assert cohorts["fundOnly"]["frozenEpisodes"] == 1
-    assert cohorts["directionConflict"]["frozenEpisodes"] == 1
-    assert all(row["horizons"]["120"]["samples"] == 1 for row in cohorts.values())
-    assert result["agentOnly"]["frozenEpisodes"] == 0
-
-
-def test_agent_origin_cohort_uses_only_fund_disclosures_visible_at_freeze():
-    ledger = [{"week": "2026-01-05", "frozenAt": "2026-01-06T12:00:00+00:00",
-               "system": "serenity-agent", "calls": [
-                   {"ticker": "ONLY", "action": "buy"},
-                   {"ticker": "BOTH", "action": "starter"},
-                   {"ticker": "LATER", "action": "buy"},
-               ]}]
-    observations = [
-        fund_observation(fund="RA Capital", ticker="BOTH"),
-        {**fund_observation(fund="RA Capital", ticker="LATER"), "visibleDate": "2026-02-01"},
-    ]
-    leaders = {"capitalBehavior": [{"name": "RA Capital", "aliases": []}]}
-    result = eb.agent_origin_cohorts({"observations": observations}, ledger, leaders)
-    assert result["cohorts"]["agentOnly"]["tickers"] == ["LATER", "ONLY"]
-    assert result["cohorts"]["bothBullish"]["tickers"] == ["BOTH"]
-
-
-def test_repeated_agent_weekly_call_is_one_continuing_episode():
-    ledger = [
-        {"week": "2026-01-05", "frozenAt": "2026-01-06T12:00:00+00:00",
-         "system": "serenity-agent", "calls": [{"ticker": "AAA", "action": "buy"}]},
-        {"week": "2026-01-12", "frozenAt": "2026-01-13T12:00:00+00:00",
-         "system": "serenity-agent", "calls": [{"ticker": "AAA", "action": "buy"}]},
-    ]
-    result = eb.agent_origin_cohorts({"observations": []}, ledger, {})
-    assert result["cohorts"]["agentOnly"]["frozenEpisodes"] == 1
-
-
 def test_convergence_has_ranked_negative_control():
     selections = {
         "AAA": [{"expertType": "specialist-fund", "expert": "RA Capital", "ticker": "AAA"}],
