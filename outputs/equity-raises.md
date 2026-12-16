@@ -1,7 +1,7 @@
 # 上市公司股权融资（SEC XBRL）
 
-> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-11-30。
-> 39 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
+> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-12-15。
+> 38 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
 
 | 公司 | 近 24 个月融资 | 期间 | 来源 |
 |---|---:|---|---|
@@ -21,7 +21,6 @@
 | ABCL · AbCellera Biologics | $188.8M | 2026-01-01→2026-09-30 $188.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000059/) |
 | TECX · Tectonic Therapeutic, Inc. | $186.2M | 2025-01-01→2025-12-31 $173.1M (10-K); 2026-01-01→2026-06-30 $13.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1681087/000119312526338062/) |
 | STRO · SUTRO BIOPHARMA, INC. | $174.6M | 2024-01-01→2024-12-31 $71.5M (10-K); 2026-01-01→2026-03-31 $103.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1382101/000119312526224170/) |
-| YARW · Yarrow Bioscience, Inc. | $162.1M | 2026-01-01→2026-09-30 $162.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1566044/000156604426000019/) |
 | OM · Outset Medical, Inc. | $161.5M | 2025-01-01→2025-12-31 $161.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1484612/000119312526051278/) |
 | OMDA · Omada Health, Inc. | $160.5M | 2025-01-01→2025-12-31 $160.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1611115/000162828026015637/) |
 | CARL · CARLSMED, INC. | $145.8M | 2024-01-01→2024-12-31 $52.3M (10-K); 2025-01-01→2025-12-31 $93.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/) |
@@ -35,6 +34,7 @@
 | AGPU · Axe Compute Inc. | $71.8M | 2024-01-01→2024-12-31 $5.0M (10-K); 2025-01-01→2025-12-31 $56.0M (10-K); 2026-01-01→2026-06-30 $10.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/) |
 | EQ · Equillium, Inc. | $62.8M | 2025-01-01→2025-12-31 $27.9M (10-K); 2026-01-01→2026-03-31 $34.9M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1746466/000119312526221625/) |
 | ELOX · Eloxx Pharmaceuticals, Inc. | $60.3M | 2026-01-01→2026-06-30 $60.3M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1035354/000119312526344964/) |
+| CV · CapsoVision, Inc | $55.6M | 2024-01-01→2024-12-31 $15.0M (10-K); 2025-01-01→2025-12-31 $26.6M (10-K); 2026-01-01→2026-09-30 $14.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000056/) |
 | PRME · Prime Medicine, Inc. | $40.9M | 2024-01-01→2024-12-31 $38.1M (10-K); 2026-01-01→2026-09-30 $2.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1894562/000162828026073392/) |
 | OABI · OmniAb, Inc. | $39.6M | 2024-01-01→2024-12-31 $11.4M (10-K); 2025-01-01→2025-12-31 $28.2M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/) |
 | IRD · Opus Genetics, Inc. | $35.3M | 2024-01-01→2024-12-31 $4.5M (10-K); 2025-01-01→2025-12-31 $5.8M (10-K); 2026-01-01→2026-09-30 $25.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1228627/000162828026072697/) |
@@ -43,8 +43,6 @@
 | NVCT · Nuvectis Pharma, Inc. | $12.0M | 2024-01-01→2024-12-31 $12.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1875558/000155837025001496/) |
 | SDGR · Schrodinger | $8.9M | 2024-01-01→2024-12-31 $8.9M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000149097825000014/) |
 | DCTH · DELCATH SYSTEMS, INC. | $8.0M | 2024-01-01→2024-12-31 $6.8M (10-K); 2025-01-01→2025-12-31 $0.5M (10-K); 2026-01-01→2026-09-30 $0.7M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/872912/000162828026071915/) |
-| IBIO · iBio, Inc. | $7.0M | 2024-07-01→2025-06-30 $3.5M (10-K); 2025-07-01→2026-06-30 $3.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1420720/000142072026000020/) |
-| BMEA · Biomea Fusion, Inc. | $4.9M | 2025-01-01→2025-12-31 $4.9M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1840439/000119312526121825/) |
 | CYDY · CytoDyn Inc. | $0.9M | 2025-06-01→2026-05-31 $0.9M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1175680/000117568026000014/) |
 | ANTX · AN2 Therapeutics, Inc. | $0.2M | 2024-01-01→2024-12-31 $0.1M (10-K); 2025-01-01→2025-12-31 $0.1M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/) |
 | KROS · Keros Therapeutics, Inc. | $0.1M | 2025-01-01→2025-09-30 $0.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1664710/000166471026000066/) |

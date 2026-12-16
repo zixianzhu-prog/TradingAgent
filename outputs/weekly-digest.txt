@@ -1,31 +1,23 @@
-Weekly research update - 2026-12-11
+Weekly research update - 2026-12-15
 
-Paper portfolio: 13 of 60 trading days, -0.20% vs XBI +0.13%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 15 of 60 trading days, -0.14% vs XBI +0.08%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
 - BFLY: new ticket, wait
-- CERT: limit $13.79 -> $14.49
 - CV: new ticket, wait
-- GH: limit $92.78 -> $85.62
-- GRAL: limit $24.23 -> $21.15
-- HTFL: limit $33.91 -> $37.25
 - IRTC: new ticket, wait
-- NTRA: limit $212.17 -> $171.20
-- OABI: limit $0.46 -> $0.34
-- RDNT: limit $58.63 -> $45.21
-- SDGR: paper buy -> paper starter
-- SOPH: paper buy -> paper starter
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $53.22, limit $68.83
-- CAI: paper starter 0.5%, price $16.28, limit $33.12; below the safety floor $23.38 (20-day -32% vs XBI +4%); last report raised full-year guidance
-- SDGR: paper starter 1.0%, price $22.30, limit $29.26; below the safety floor $25.24 (20-day -28% vs XBI +4%); last report raised full-year guidance
-- SOPH: paper starter 0.5%, price $6.30, limit $9.25; below the safety floor $7.11 (20-day -20% vs XBI +4%); last report expects the upper end of guidance
-- CERT: paper starter 1.0%, price $10.08, limit $14.49; below the safety floor $12.51 (20-day -15% vs XBI +4%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $116.32, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +34% vs XBI in 20 trading days. Warning only: do not chase.
+- TEM: paper buy 1.0%, price $54.91, limit $68.25
+- CAI: paper starter 0.5%, price $15.80, limit $33.12; below the safety floor $23.38 (20-day -25% vs XBI +6%); last report raised full-year guidance
+- SDGR: paper starter 1.0%, price $22.67, limit $29.26; below the safety floor $25.24 (20-day -17% vs XBI +6%); last report raised full-year guidance
+- SOPH: paper starter 0.5%, price $6.38, limit $9.25; below the safety floor $7.11 (20-day -14% vs XBI +6%); last report expects the upper end of guidance
+- CERT: paper starter 1.0%, price $9.91, limit $14.49; below the safety floor $12.51 (20-day -13% vs XBI +6%); last report narrowed guidance
+- HNGE: paper starter 1.0%, price $119.69, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +41% vs XBI in 20 trading days. Warning only: do not chase.
+- IRTC (wait): raised guidance on 2026-11-05, then +19% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -42,23 +34,27 @@ New SEC filings (held or ticketed names)
 
 - 2026-12-10 FRNM 424B3 (to read): https://www.sec.gov/Archives/edgar/data/2017526/000114036126047624/ef20087491_424b3.htm
 - 2026-12-10 FRNM 8-K (to read): https://www.sec.gov/Archives/edgar/data/2017526/000114036126047622/ef20087489_8k.htm
+- 2026-12-11 RDNT 8-K (to read): https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm
+- 2026-12-15 GRAL 8-K (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026079335/gral-20261215.htm
 
 Research notes
 
 - Backtest ledger: 22 hypotheses tested; 6 nominally significant, 5 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
-- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 14 drug valuations (mostly oncology) and raise 16; reference only until you confirm this is the MIT paper you meant.
-- Monte Carlo around the drug rNPV (39 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, BMEA, KROS; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
+- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 13 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
+- Monte Carlo around the drug rNPV (36 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, SPRO, JANX, ZNTL, KROS; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
 Next two weeks
 
-- No dated events in the next 14 days.
+- 2026-12-28 GLUE - trial primary completion (estimated): Study of Oral MRT-2359 in Selected Cancer Patients
+- 2026-12-28 ODTX - trial primary completion (estimated): The Mass Balance Recovery, Metabolite Profile and Metabolite Identification of [14C]OD-001
 
 New private companies (Form D)
 
 - Pathos AI, Inc.: $237.5M sold; board/officers include Eric Lefkofsky (TEM), Ryan Fukushima (TEM)
 - Gliknik Inc: $15.0M sold; board/officers include David S. Block (OpenAlex, institution match)
+- REVBIO, INC.: $15.0M sold; board/officers include BRIAN HESS (OpenAlex, institution match), Brian Hess (OpenAlex, institution match)
 - MediBeacon Inc.: $13.3M sold; board/officers include Richard Dorshow (OpenAlex, institution match), Richard Dorshow (OpenAlex, institution match)
-- Lungpacer Medical, Inc.: $12.0M sold; board/officers include Viral Thakkar (OpenAlex, institution match), Viral Thakkar (OpenAlex, institution match)
+- Adela, Inc.: $12.0M sold; board/officers include Daniel Diniz De Carvalho (OpenAlex, institution match)
 
 Needs your input
 

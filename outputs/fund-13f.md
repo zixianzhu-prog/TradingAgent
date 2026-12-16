@@ -1,8 +1,8 @@
 # 专业生物医药基金 13F 持仓
 
-生成：2026-11-30T19:17:31+00:00
+生成：2026-12-15T22:37:58+00:00
 
-25 家基金、56 家覆盖公司；最新一季新建仓 29 次、清仓 21 次。
+25 家基金、63 家覆盖公司；最新一季新建仓 36 次、清仓 25 次。
 
 > Limits: 13F is filed up to 45 days after quarter end, so it shows what a fund held, not what it holds now; it lists
 long US-listed equity and options only; issuer matching is by name (CUSIP-to-ticker maps are not free).
@@ -40,6 +40,8 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | BIOA | Octagon Capital | 2026-09-30 | 减仓 | 1,300,000 | 1,748,000 | $9.2M |
 | BIOA | OrbiMed Advisors | 2026-09-30 | 持有 | 711,811 | 752,153 | $5.0M |
 | BIOA | RA Capital Management | 2026-09-30 | 清仓 | 0 | 1,671,648 | $0.0M |
+| BRKR | OrbiMed Advisors | 2026-09-30 | 新建仓 | 48,400 | 0 | $3.1M |
+| BRKR | Viking Global Investors | 2026-09-30 | 清仓 | 0 | 893,491 | $0.0M |
 | CAI | OrbiMed Advisors | 2026-09-30 | 减仓 | 2,192,911 | 2,806,811 | $67.2M |
 | CAI | Rock Springs Capital | 2026-09-30 | 减仓 | 438,500 | 487,500 | $13.4M |
 | CBIO | Adage Capital | 2026-09-30 | 新建仓 | 500,000 | 0 | $7.3M |
@@ -105,6 +107,9 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | IRD | Great Point Partners | 2026-09-30 | 减仓 | 776,881 | 1,970,187 | $3.8M |
 | IRD | Logos Global Management | 2026-09-30 | 新建仓 | 1,000,000 | 0 | $4.8M |
 | IRD | Perceptive Advisors | 2026-09-30 | 新建仓 | 9,000,000 | 0 | $43.6M |
+| IRTC | Perceptive Advisors | 2026-09-30 | 减仓 | 113,766 | 223,766 | $12.9M |
+| IRTC | RTW Investments | 2026-09-30 | 加仓 | 3,118,913 | 2,182,631 | $354.5M |
+| IRTC | Rock Springs Capital | 2026-09-30 | 持有 | 273,950 | 269,650 | $31.1M |
 | ISRG | Adage Capital | 2026-09-30 | 持有 | 307,383 | 327,683 | $125.0M |
 | ISRG | OrbiMed Advisors | 2026-09-30 | 减仓 | 96,800 | 157,900 | $39.4M |
 | ISRG | Perceptive Advisors | 2026-09-30 | 清仓 | 0 | 51,884 | $0.0M |
@@ -113,6 +118,8 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | JANX | RA Capital Management | 2026-09-30 | 持有 | 11,189,693 | 11,189,693 | $193.4M |
 | JANX | Rock Springs Capital | 2026-09-30 | 持有 | 367,009 | 367,009 | $6.3M |
 | JANX | TCG Crossover Management | 2026-09-30 | 持有 | 1,789,617 | 1,789,617 | $30.9M |
+| KARD | Casdin Capital | 2026-09-30 | 持有 | 50,000 | 50,000 | $0.7M |
+| KARD | Perceptive Advisors | 2026-09-30 | 持有 | 8,200,662 | 8,200,662 | $121.0M |
 | KROS | OrbiMed Advisors | 2026-09-30 | 持有 | 759,155 | 759,155 | $8.7M |
 | MDT | Adage Capital | 2026-09-30 | 加仓 | 1,879,756 | 530,568 | $162.2M |
 | MDT | Rock Springs Capital | 2026-09-30 | 清仓 | 0 | 30,900 | $0.0M |
@@ -145,12 +152,33 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | PALI | Perceptive Advisors | 2026-09-30 | 持有 | 8,425,065 | 8,425,065 | $11.4M |
 | PALI | RA Capital Management | 2026-09-30 | 持有 | 7,124,116 | 7,124,116 | $9.6M |
 | PALI | Vestal Point Capital | 2026-09-30 | 持有 | 2,500,000 | 2,500,000 | $3.4M |
+| PBLS | Baker Bros. Advisors | 2026-09-30 | 持有 | 500,000 | 500,000 | $16.1M |
+| PBLS | Casdin Capital | 2026-09-30 | 持有 | 645,690 | 645,690 | $20.8M |
+| PBLS | Cormorant Asset Management | 2026-09-30 | 持有 | 4,615,612 | 4,615,612 | $149.0M |
+| PBLS | Deerfield Management | 2026-09-30 | 持有 | 1,880,704 | 1,880,704 | $60.7M |
+| PBLS | Logos Global Management | 2026-09-30 | 加仓 | 750,000 | 525,000 | $24.2M |
+| PBLS | RA Capital Management | 2026-09-30 | 持有 | 29,177,964 | 28,933,371 | $942.2M |
+| PBLS | Rock Springs Capital | 2026-09-30 | 持有 | 577,281 | 578,028 | $18.6M |
+| PBLS | Samsara BioCapital | 2026-09-30 | 持有 | 556,044 | 556,044 | $18.0M |
 | PRME | Adage Capital | 2026-09-30 | 新建仓 | 271,361 | 0 | $0.8M |
 | PRME | Casdin Capital | 2026-09-30 | 持有 | 3,167,175 | 3,167,175 | $9.7M |
 | PRME | Redmile Group | 2026-09-30 | 减仓 | 1,146,860 | 1,389,632 | $3.5M |
 | RMD | Adage Capital | 2026-09-30 | 清仓 | 0 | 6,803 | $0.0M |
 | RNA | Adage Capital | 2026-09-30 | 持有 | 100,000 | 100,000 | $0.8M |
 | RXRX | Casdin Capital | 2026-09-30 | 持有 | 165,323 | 165,323 | $0.7M |
+| RYTM | Adage Capital | 2026-09-30 | 减仓 | 274,000 | 397,000 | $26.1M |
+| RYTM | Baker Bros. Advisors | 2026-09-30 | 持有 | 5,604,483 | 5,604,483 | $533.6M |
+| RYTM | Logos Global Management | 2026-09-30 | 清仓 | 0 | 125,000 | $0.0M |
+| RYTM | OrbiMed Advisors | 2026-09-30 | 加仓 | 408,000 | 322,900 | $38.8M |
+| RYTM | Perceptive Advisors | 2026-09-30 | 持有 | 2,532,556 | 2,586,295 | $241.1M |
+| RYTM | RA Capital Management | 2026-09-30 | 持有 | 6,666,837 | 6,666,837 | $634.8M |
+| RYTM | Rock Springs Capital | 2026-09-30 | 持有 | 692,598 | 692,598 | $65.9M |
+| SCTX | Adage Capital | 2026-09-30 | 新建仓 | 380,000 | 0 | $7.0M |
+| SCTX | Avoro Capital | 2026-09-30 | 新建仓 | 2,598,973 | 0 | $47.8M |
+| SCTX | Baker Bros. Advisors | 2026-09-30 | 新建仓 | 688,691 | 0 | $12.7M |
+| SCTX | OrbiMed Advisors | 2026-09-30 | 新建仓 | 1,348,825 | 0 | $24.8M |
+| SCTX | Perceptive Advisors | 2026-09-30 | 新建仓 | 920,341 | 0 | $16.9M |
+| SCTX | RA Capital Management | 2026-09-30 | 新建仓 | 1,802,178 | 0 | $33.2M |
 | SGMT | Adage Capital | 2026-09-30 | 新建仓 | 1,111,200 | 0 | $11.0M |
 | SGMT | Baker Bros. Advisors | 2026-09-30 | 清仓 | 0 | 952,996 | $0.0M |
 | SGMT | Commodore Capital | 2026-09-30 | 新建仓 | 2,757,742 | 0 | $27.2M |
@@ -170,6 +198,9 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | TEM | Casdin Capital | 2026-09-30 | 新建仓 | 423,597 | 0 | $34.7M |
 | TEM | Deerfield Management | 2026-09-30 | 新建仓 | 70,000,000 | 0 | $88.2M |
 | WGS | Casdin Capital | 2026-09-30 | 持有 | 3,707,164 | 3,707,164 | $268.0M |
+| WVE | Baker Bros. Advisors | 2026-09-30 | 清仓 | 0 | 822,638 | $0.0M |
+| WVE | RA Capital Management | 2026-09-30 | 持有 | 26,975,505 | 26,975,505 | $99.8M |
+| WVE | RTW Investments | 2026-09-30 | 清仓 | 0 | 1,350,000 | $0.0M |
 | YARW | Logos Global Management | 2026-09-30 | 新建仓 | 1,026,258 | 0 | $23.1M |
 | YARW | OrbiMed Advisors | 2026-09-30 | 新建仓 | 266,306 | 0 | $6.0M |
 | YARW | Perceptive Advisors | 2026-09-30 | 新建仓 | 813,098 | 0 | $18.3M |

@@ -53,13 +53,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 7.0% | 2.5% | n/a | 4.7x | $2250.7M | -7.0% |
-| base | 45% | 12.3% | 1.7% | n/a | 8.6x | $2859.6M | 11.8% |
-| bull | 20% | 18.5% | 0.8% | n/a | 14.8x | $3747.6M | 32.9% |
+| bear | 35% | 7.0% | 2.7% | n/a | 4.7x | $2250.7M | -7.2% |
+| base | 45% | 12.3% | 1.8% | n/a | 8.6x | $2859.6M | 11.6% |
+| bull | 20% | 18.5% | 0.9% | n/a | 14.8x | $3747.6M | 32.8% |
 
-**默认期望财富口径：13.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：9.4%。
+**默认期望财富口径：13.0%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：9.2%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $68.83（相对当前 -1.1%）；悲观达到门槛所需价格 $82.15（相对当前 18.1%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $68.25（相对当前 -1.9%）；悲观达到门槛所需价格 $81.11（相对当前 16.6%）。
 
 权重依据：Analyst-set conservative priors reflecting premium valuation and unresolved debt/dilution evidence; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (tem-20260930.htm): convertible senior notes, net $1,174.9M less cash and cash equivalents $590.5M and restricted cash $4.8M. Marketable equity securities ($259.2M) are not counted as cash because their price moves. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -398,13 +398,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 8.6% | 1.6% | n/a | 4.7x | $439.9M | -13.5% |
-| base | 45% | 18.8% | 1.1% | n/a | 8.6x | $688.6M | 6.3% |
-| bull | 20% | 25.1% | 0.5% | n/a | 14.8x | $893.8M | 25.1% |
+| bear | 35% | 8.6% | 1.7% | n/a | 4.7x | $439.9M | -13.6% |
+| base | 45% | 18.8% | 1.2% | n/a | 8.6x | $688.6M | 6.2% |
+| bull | 20% | 25.1% | 0.6% | n/a | 14.8x | $893.8M | 25.0% |
 
-**默认期望财富口径：6.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：3.1%。
+**默认期望财富口径：6.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：3.0%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $37.25（相对当前 -23.1%）；悲观达到门槛所需价格 $39.72（相对当前 -18.0%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $37.11（相对当前 -23.4%）；悲观达到门槛所需价格 $39.51（相对当前 -18.5%）。
 
 权重依据：Analyst-set priors reflecting a ~15x sales valuation; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (htfl-20260930x10q.htm): no borrowings or notes on the balance sheet (only operating leases); cash and short-term investments are net cash. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -431,13 +431,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 40% | 9.4% | 6.8% | n/a | 4.4x | $183.9M | -8.2% |
-| base | 45% | 16.2% | 4.5% | n/a | 8.6x | $248.0M | 12.2% |
-| bull | 15% | 23.0% | 2.3% | n/a | 14.8x | $330.0M | 34.5% |
+| bear | 40% | 9.4% | 6.5% | n/a | 4.4x | $183.9M | -8.0% |
+| base | 45% | 16.2% | 4.3% | n/a | 8.6x | $248.0M | 12.4% |
+| bull | 15% | 23.0% | 2.2% | n/a | 14.8x | $330.0M | 34.6% |
 
-**默认期望财富口径：11.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.4%。
+**默认期望财富口径：11.7%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.6%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $26.35（相对当前 0.8%）；悲观达到门槛所需价格 $28.87（相对当前 10.4%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $26.59（相对当前 1.7%）；悲观达到门槛所需价格 $29.25（相对当前 11.9%）。
 
 权重依据：Analyst-set downside-skewed priors reflecting widening losses and funding needs; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (cbll-20260930.htm): no borrowings or notes on the balance sheet (only operating leases); cash and marketable securities are net cash. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -486,7 +486,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.1x, SIBN 4.9x, SYK 4.3x, ZBH 2.3x, ATEC 1.2x; 2026-12-11): 3.1x; bull = top quartile of the same comparables (4.3x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.3x, SIBN 4.9x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2026-12-15): 3.3x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -495,13 +495,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 12.5% | 8.0% | n/a | 3.1x | $155.2M | -6.3% |
-| base | 45% | 29.3% | 5.3% | n/a | 3.1x | $311.3M | 9.5% |
-| bull | 20% | 36.4% | 2.7% | n/a | 4.3x | $406.6M | 26.0% |
+| bear | 35% | 12.5% | 6.2% | n/a | 3.3x | $155.2M | -3.6% |
+| base | 45% | 29.3% | 4.1% | n/a | 3.3x | $311.3M | 12.0% |
+| bull | 20% | 36.4% | 2.1% | n/a | 4.2x | $406.6M | 26.1% |
 
-**默认期望财富口径：9.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：7.3%。
+**默认期望财富口径：11.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：9.4%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $16.14（相对当前 -10.8%）；悲观达到门槛所需价格 $22.14（相对当前 22.4%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $18.12（相对当前 0.2%）；悲观达到门槛所需价格 $25.46（相对当前 40.8%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: long-term debt $15.4M less cash $35.9M and short-term investments $24.0M. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -528,13 +528,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 3.7% | 10.3% | n/a | 4.4x | $180.0M | -27.1% |
-| base | 45% | 3.7% | 6.9% | n/a | 8.6x | $180.0M | -18.6% |
-| bull | 20% | 12.4% | 3.4% | n/a | 14.8x | $270.0M | -2.9% |
+| bear | 35% | 3.7% | 12.5% | n/a | 4.4x | $180.0M | -28.5% |
+| base | 45% | 3.7% | 8.4% | n/a | 8.6x | $180.0M | -19.7% |
+| bull | 20% | 12.4% | 4.2% | n/a | 14.8x | $270.0M | -3.6% |
 
-**默认期望财富口径：-16.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-18.4%。
+**默认期望财富口径：-17.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-19.6%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $21.15（相对当前 -79.7%）；悲观达到门槛所需价格 $36.27（相对当前 -65.1%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $19.74（相对当前 -81.0%）；悲观达到门槛所需价格 $32.82（相对当前 -68.4%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: cash, cash equivalents and short-term investments $787.6M (the filing's own total); no debt tagged. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -728,7 +728,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/)
 
 ### IRTC 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 5.6x, PODD 3.0x, TNDM 1.0x, BSX 3.0x; 2026-12-11): 3x; bull = top quartile of the same comparables (3.7x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 5.6x, PODD 3.1x, TNDM 1.0x, BSX 3.1x; 2026-12-15): 3.1x; bull = top quartile of the same comparables (3.8x)（行业：Healthcare Products）。
 
 增速来源：起点 14.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -737,12 +737,12 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 8.0% | 5.1% | n/a | 3.0x | $1311.4M | -3.2% |
-| base | 45% | 10.3% | 3.1% | n/a | 3.0x | $1456.4M | 0.8% |
-| bull | 20% | 17.0% | 0.0% | n/a | 3.7x | $1956.8M | 15.1% |
+| bear | 35% | 8.0% | 5.1% | n/a | 3.1x | $1311.4M | -2.6% |
+| base | 45% | 10.3% | 3.1% | n/a | 3.1x | $1456.4M | 1.5% |
+| bull | 20% | 17.0% | 0.0% | n/a | 3.8x | $1956.8M | 15.7% |
 
-**默认期望财富口径：3.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.2%。
+**默认期望财富口径：3.8%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.9%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $62.22（相对当前 -41.0%）；悲观达到门槛所需价格 $151.55（相对当前 43.7%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $64.33（相对当前 -39.0%）；悲观达到门槛所需价格 $156.70（相对当前 48.6%）。
 
 权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): convertible notes $651.9M less cash $394.7M, restricted cash $18.4M and available-for-sale debt securities $166.0M. Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.

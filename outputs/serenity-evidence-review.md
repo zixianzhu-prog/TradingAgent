@@ -1648,7 +1648,7 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-8a14b969e8ef95c4273e.json`
+审查记录：`state/serenity-reviews/CBLL-claude-753d8bb605a1b5765004.json`
 
 ### supply_chain_map: pass
 
@@ -1744,11 +1744,9 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Chao（President &amp; CEO）和 CFO Blumberg 均在 2026-11-03 的 10-Q 认证页以现任头衔签名，并在 12 月 Form 4 中以相同头衔出现，领导层连续在任；Robertson 仍任董事会主席；Iancovici 离任的是普通董事席位，不涉及主席或高管，且段落中未披露任何公开调查或未定继任。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月的签名页显示 Chao 和 Blumberg 分别担任 CEO 和 CFO；所给段落未披露未结调查或未定继任。Robertson 被列为董事会主席，Iancovici 辞去的是董事职务；Form 4 交易记录本身不能证明此后无人离任。
 
 - 支持 [ev_7b3c6d20cfd02542](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By: /s/ Xingjuan (Jane) Chao, Ph.D. Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_4eb50f27ebba8bd6](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) President and CEO
-- 支持 [ev_b425e38e53f786fd](https://www.sec.gov/Archives/edgar/data/1861107/000119312526487966/xslF345X06/ownership.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
 - 支持 [ev_2799d972a0b0fd63](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board.
 - 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
 
@@ -2914,7 +2912,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GH · complete
 
-审查记录：`state/serenity-reviews/GH-claude-214394e67ee57b5727ff.json`
+审查记录：`state/serenity-reviews/GH-claude-0e61c9ad061f85a8d5b0.json`
 
 ### supply_chain_map: partial
 
@@ -3001,14 +2999,11 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。两位联合CEO（Helmy Eltoukhy 和 AmirAli Talasaz）均经通道材料点名在任：Eltoukhy 的 Form 4（2026-12-01）明确标注职务"Co-Chief Executive Officer"，8-K（2026-11-02）同时点名 Talasaz 并确认两人继续领导公司；无调查披露，无继任空缺；但 CFO 在全部通道材料中均未点名，属证据空白，连续性无法完整成立。
+按 Serenity 规则：一手材料尚未证明领导层连续。材料显示两位联合CEO在任，但未点名CFO，因此无法确认CEO和CFO的完整连续性。所给材料未披露未结调查或未解决的继任事项；这不代表此类事项不存在。
 
-- 支持 [ev_420e013ac83bb4cb](https://www.sec.gov/Archives/edgar/data/1576280/000175296826000020/xslF345X06/wk-form4_1796254175.xml) (primary-document): Co-Chief Executive Officer
 - 支持 [ev_d0959b6c731bc6ae](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz (the “Co-CEOs”)
-- 支持 [ev_4b4ed30898c40e0e](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): Under the leadership of Drs. Eltoukhy and Talasaz, the Company delivered exceptional returns to stockholders
-- 支持 [ev_45dbf24cc3fe02e2](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): The Board believes that the Co-CEOs’ continued leadership is critical as the Company advances its growth strategy
-- 支持 [ev_e8f503acf842d366](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): subject to the Co-CEO’s continued service through that date
-- 缺口：CFO（或等效财务主管）在任证明：现有通道材料未出现任何 CFO 姓名或职务确认
+- 缺口：CFO或同等职务的现任人员及在任状态证据
+- 缺口：足以确认调查和继任情况的完整材料
 
 ## GLUE · complete
 
@@ -3640,7 +3635,7 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HTFL · complete
 
-审查记录：`state/serenity-reviews/HTFL-claude-e12115c27e1fab3cabc6.json`
+审查记录：`state/serenity-reviews/HTFL-claude-03d32afad074bca61e4f.json`
 
 ### supply_chain_map: pass
 
@@ -3737,14 +3732,11 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。通道文件（10-Q签名页，2026-11-12）及Form 4均确认Farquhar以CEO身份、Verghese以CFO身份在任；Weldon任董事会主席，任期至2028年；未发现任何公开调查或职位空缺/继任未定的披露。主要治理风险为薪酬委员会成员Lightcap与Tansey分别控制公司主要股东实体，且含CFO在内的多名高管/董事参与了IPO前关联方融资。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月12日的10-Q签名页列示Farquhar为CEO、Verghese为CFO；所给段落未披露未结调查或未定继任，但Form 4未提及离任不能证明此后没有变动。现有段落也未提供可引用的关联交易或其他治理风险证据。
 
 - 支持 [ev_8414a1aa13cf63aa](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): By: /s/ John C.M. Farquhar John C.M. Farquhar President and Chief Executive Officer (Principal Executive Officer) Date: November 12, 2026 By: /s/ Vikram Verghese Vikram Verghese Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_0f2a3aece7a9c478](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000168/xslF345X06/form4.xml) (primary-document): Officer (give title below) Other (specify below) Chief Executive Officer
-- 支持 [ev_65ddc8fb3a55e593](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000166/xslF345X06/form4.xml) (primary-document): Officer (give title below) Other (specify below) Chief Financial Officer
 - 支持 [ev_ad9ad13f15139569](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): with Mr. Weldon serving as our Chair and Mr. Farquhar serving as our Chief Executive Officer, provides effective independent oversight of management
 - 支持 [ev_86966a66402453f5](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class III directors consist of William C. Weldon and Wayne J. Riley, M.D., whose terms expire at the 2028 annual meeting of stockholders
-- 支持 [ev_97ed63f06188c9b7](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class I directors consist of John C.M. Farquhar and Julie A. Cullivan, whose terms expire at the Annual Meeting
 
 ## HURA · complete
 
@@ -5194,104 +5186,102 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-96fab0a92d6efa05ce59.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-708a3de47b85716c5fe8.json`
 
 ### supply_chain_map: partial
 
-材料说明了制造合作伙伴、Vera Rubin 系统及其云端使用者，但未具体列出上游物料、各供应商对应的工序或完整物流关系。
+材料说明了制造合作伙伴、Vera Rubin 产品及云端部署，但未明确具体上游材料、各供应商所供节点或完整物理链条。
 
 - 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
-- 缺口：关键芯片、封装、基板和光学部件的具体供应关系
-- 缺口：供应商集中度及替代周期
-- 证伪条件：关键制造伙伴无法按计划交付，导致系统出货受阻
-- 证伪条件：主要云客户停止部署或显著削减订单
+- 缺口：具体材料、晶圆制造、封装和互连环节及供应商关系
+- 缺口：各环节的供应集中度与替换周期
+- 证伪条件：关键上游供应中断且无法及时替代
+- 证伪条件：主要云客户停止部署或转向其他平台
 
 ### chokepoint_evidence: partial
 
-CUDA 的开发者规模表明生态可能构成迁移障碍，但材料没有量化迁移成本、替代周期或特定节点的供应集中度，不能据此确认不可绕过的瓶颈。
+CUDA 的开发者规模表明生态系统可能形成转换障碍，但材料没有量化供应份额、替代成本或客户迁移所需时间，尚不能证明不可绕过的瓶颈。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): Today, more than 11 million developers build on CUDA across the computing stack.
-- 缺口：可比平台迁移成本和重新认证时间
-- 缺口：特定硬件或软件节点的市场份额与供应集中度
-- 缺口：独立客户对替代障碍的验证
-- 证伪条件：主要客户以较低成本、较短时间将关键工作负载迁移至替代平台
-- 证伪条件：独立数据表明竞争平台可以大规模替代且无显著性能或软件成本
+- 缺口：具体市场份额与可替代供应商数量
+- 缺口：客户迁移成本、兼容性限制和替换周期
+- 证伪条件：主要客户以低成本迁移至替代计算平台
+- 证伪条件：开放软件工具显著降低 CUDA 工作负载迁移成本
 
 ### customer_dependency: partial
 
-公司披露 Vera Rubin 机架已在多家云服务商运行，并列出云实例的一般可用性，支持实际采用；但未证明这些客户无法切换供应商。
+公司披露 Vera Rubin 机架已在多家具体云服务商运行，构成实际采用证据；但客户是否不可替代及其采购占比仍未披露。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
-- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure , general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure.
-- 缺口：客户采购金额、合同期限和集中度
-- 缺口：客户迁移成本与替代产品的认证周期
+- 缺口：客户采购额、合同期限及客户集中度
+- 缺口：客户替换平台的成本与周期
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：主要云客户披露停止使用或显著缩减 NVIDIA 部署
-- 证伪条件：客户以替代加速器大规模取代现有工作负载
+- 证伪条件：已披露的主要云客户大幅削减部署或转向竞争平台
+- 证伪条件：数据中心收入下降且公司披露主要客户采购收缩
 
 ### pure_play: partial
 
-本季度数据中心收入占总收入约93%，显示业务高度集中于数据中心计算主题；这一比例不等于纯 AI 收入占比。
+财报显示数据中心收入为 1076 亿美元，占总收入 1158 亿美元的约 93%，对数据中心计算主题的收入敞口高度集中；这不等同于全部收入都来自 AI。
 
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
 - 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Edge Computing Third-quarter Edge Computing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago.
-- 缺口：数据中心收入中 AI 工作负载及各产品类别的精确占比
+- 缺口：数据中心收入中 AI 与其他用途的细分
+- 缺口：具体产品及软件收入占比
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：后续披露显示 AI 相关收入占比远低于数据中心收入所暗示的水平
-- 证伪条件：非主题业务增长使相关收入占比持续大幅下降
+- 证伪条件：数据中心业务占比持续大幅下降
+- 证伪条件：细分披露显示 AI 相关收入只占较小比例
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-材料显示公司提供相连的 GPU、CPU、DPU 和软件平台，但仅凭产品组合不能证明公司控制供应链中至少两个独立节点或相关制造能力。
+材料显示公司提供相互连接的 GPU、CPU、DPU 和软件架构，但仅凭多项产品不能证明其控制至少两个相连的供应链节点或这些节点的瓶颈地位。
 
-- 缺口：各连接节点的所有权、制造控制权与供应集中度
-- 缺口：芯片、封装及系统节点之间的具体控制关系
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：披露显示关键相连节点由独立供应商控制，公司无法约束其产能或供给
-- 证伪条件：证据显示各产品属于同一节点，未覆盖两个独立供应链节点
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture , combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enforce security policies in silicon.
+- 缺口：各节点的所有权、制造控制权及供应集中度
+- 缺口：节点间依赖和客户替换能力
+- 证伪条件：客户可将主要节点分别替换且不产生显著成本
+- 证伪条件：关键节点由其他供应商控制，公司仅提供可替代产品
 
 ### earnings_validation: partial
 
-截至2026年10月25日的季度实际结果显示收入和净利润同比大幅增长，数据中心收入亦增长，支持当前业务需求得到财务验证；这本身不证明瓶颈或估值合理。
+截至 2026 年 10 月 25 日的实际季度业绩显示收入同比增长 103%、数据中心收入同比增长 110%，支持当前需求；业绩本身不能证明长期瓶颈。
 
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue $115.8 $96.2 $57.0 20 % 103 %
-- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Net income $65.3 $59.7 $31.9 9 % 105 %
+- 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA (NASDAQ: NVDA) today reported revenue for the third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago.
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.
-- 缺口：按客户和产品拆分的实际需求与利润率
-- 缺口：后续季度订单、交付和现金回收情况
+- 缺口：产品级收入、客户集中度和订单持续性
+- 缺口：后续季度的实际收入与利润率
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：后续数据中心收入连续下降或主要客户削减实际采购
-- 证伪条件：毛利率持续明显下降，且无法由产品组合或一次性因素解释
+- 证伪条件：后续数据中心收入连续下降并伴随主要客户削减采购
+- 证伪条件：毛利率持续下滑且公司归因于竞争定价或产能闲置
 
 ### counter_thesis: partial
 
-材料提供了中国数据中心计算收入预期缺失、供应链扩产依赖及未结调查的具体反面路径，但没有充分证据评估竞争替代、需求可持续性和估值，尚不能视为完整压力测试。
+材料提供了中国数据中心计算收入预期为零的具体地缘政治反例，也显示产能扩张依赖合作伙伴；但需求、替代和估值反方尚缺足够证据，不能视为完整压力测试。
 
 - 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
 - 反证 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook.
-- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries.
-- 缺口：可比替代平台的实际采用及迁移经济性
-- 缺口：客户资本开支和终端需求的独立验证
-- 缺口：当前估值及隐含增长预期
-- 缺口：关键制造产能、地理集中度及中断影响
-- 证伪条件：主要客户将新增算力采购大规模转向替代平台
-- 证伪条件：供应链扩产延误导致交付或收入出现可量化缺口
-- 证伪条件：出口限制扩大并造成公司披露的收入损失
-- 证伪条件：增长和利润率低于当前估值所隐含的预期
+- 缺口：供应商产能、交付周期与地理集中度
+- 缺口：竞争平台迁移成本和主要客户自研替代情况
+- 缺口：估值、市场预期与需求敏感性
+- 证伪条件：出口限制扩大并导致已披露市场收入下降
+- 证伪条件：关键制造伙伴产能不足导致交付延迟
+- 证伪条件：主要客户转向替代平台并削减 NVIDIA 采购
+- 证伪条件：收入增速和利润率低于当前估值隐含预期
 
 ### management_governance: pending
 
-创始人已恢复 CEO 职务，董事会也设立监督机制；但独立调查及政府调查仍在进行，治理评价须待结果披露。
+黄仁勋已获董事会复职，继任问题不再悬而未决；但独立董事调查仍在进行，公司也在配合政府调查，因此治理评估必须保持待定。
 
 - 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA (NASDAQ: NVDA) today announced that effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board.
 - 支持 [ev_c0998c3cc38bb1c6](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee) (primary-document): NVIDIA (NASDAQ: NVDA) today announced that the Board of Directors has established the National Security and Export Control Oversight Committee, a new standing committee responsible for board-level oversight of the company’s national security policies, export control compliance and global trade risk management.
 - 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): The Board reiterated that the committee’s investigation will proceed to conclusion.
 - 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries.
-- 缺口：独立调查和政府调查的结论及任何整改措施
-- 缺口：新设首席合规官的任命和监督机制执行情况
-- 证伪条件：调查发现重大未披露的合规或治理问题
-- 证伪条件：公司无法落实独立监督或再次发生未解决的领导层中断
+- 缺口：独立调查结论及相关整改
+- 缺口：政府调查和问询的最终结果
+- 缺口：首席合规官任命及监督机制执行情况
+- 证伪条件：调查发现重大违规或公司机密泄露
+- 证伪条件：监管行动导致重大限制、处罚或领导层再次变动
+- 证伪条件：董事会未落实已承诺的合规监督措施
 
 ## OABI · complete
 
@@ -6831,100 +6821,102 @@ SEC一手材料提供了带日期的实际公司级收入、利润、现金或�
 
 ## SCTX · complete
 
-审查记录：`state/serenity-reviews/SCTX-claudecli-67f5fa129b5f34a4f51c.json`
+审查记录：`state/serenity-reviews/SCTX-claudecli-92358a89b0d2574a1502.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据部分描绘供应链：公司以自有CRISPR酶基础为上游技术，开发STX-1150等基因药物为产品，与Sanofi和Lilly建立合作为下游商业出口，目标患者为ASCVD患者群体。但缺乏具体上游原材料或制造合作伙伴，以及商业销售渠道的信息。
+已识别自研技术、候选疗法及目标患者，但缺少关键原料、递送和生产供应商，无法画出完整供应链。
 
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We are a clinical-stage biotechnology company engineering purpose-built in vivo CRISPR technologies designed to extend healthy lifespan
-- 缺口：具体上游生物原材料和递送技术供应商
-- 缺口：制造合作伙伴（CDMO等）
-- 缺口：商业销售渠道或市场准入合作方
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：关键上游供应商中断或替代困难的披露
-- 证伪条件：制造合作协议终止的披露
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our lead product candidate, STX-1150, utilizes ELXR, our highly engineered epigenetic silencing technology, and is designed to deliver persistent and potent LDL-C reductions without permanent genetic changes.
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We have secured regulatory clearance from the Australian Therapeutic Goods Administration, or TGA, for and initiated a first-in-human clinical trial of STX-1150 in Australia in up to 64 adults with elevated LDL-C and increased risk of ASCVD.
+- 缺口：递送载体、原料及生产商
+- 缺口：生产与患者之间的具体供应关系
+- 证伪条件：关键原料或生产服务无法按临床计划供应
+- 证伪条件：递送技术无法在人体实现所需效果
 
-### chokepoint_evidence: partial
+### chokepoint_evidence: unknown
 
-公司声称拥有从独特CRISPR酶基础衍生出的两种不同、新颖技术（ELXR和XE），具有一定技术壁垒。但证据未提供市场份额数据或供应集中度数据以证明真正的瓶颈地位。LDL-C市场已存在小分子、抗体、siRNA等成熟疗法，代表实质性替代路径。
+公司声称拥有两种技术，但材料没有证明供应集中度、不可替代性或替换所需时间。
 
-- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): one of the only companies that has created two distinct, novel and therapeutically relevant CRISPR technologies derived from a unique CRISPR enzyme foundation
-- 反证 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): small-molecule, antibody, and siRNA therapies by eliminating the need for years to decades of chronic medication
-- 缺口：CRISPR技术市场份额数据
-- 缺口：与CRISPR Therapeutics、Intellia、Beam等竞争者的具体比较
-- 缺口：IP保护范围和专利壁垒详情
-- 证伪条件：其他公司宣布针对相同PCSK9靶点的CRISPR项目取得相似或更优数据
-- 证伪条件：关键专利被无效或绕过的披露
+- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We believe our engineering-first philosophy has enabled us to become one of the only companies that has created two distinct, novel and therapeutically relevant CRISPR technologies derived from a unique CRISPR enzyme foundation.
+- 缺口：同类技术供应商数量及份额
+- 缺口：专利覆盖范围和实际替代壁垒
+- 缺口：替代技术的成本与时间
+- 证伪条件：其他技术以相近效果和成本替代其平台
+- 证伪条件：关键知识产权被无效或绕开
 
 ### customer_dependency: partial
 
-Sanofi作为战略合作伙伴已明确披露（同步私募购买50万股并签署购股协议），Lilly合作亦有提及。但营收同比暴跌91.9%（从2013万美元降至163万美元）表明合作付款具有高度非经常性特征。公司无商业客户，依赖度论证不完整。
+披露了与药企的战略合作，但未证明具体客户使用程度、收入贡献或不可替代依赖；临床试验也不等同于商业采用。
 
-- 支持 [ev_1a884faa56411474](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Aventis, Inc., a Sanofi company, together with Genzyme Corporation, Sanofi, has agreed to purchase 500,000 shares of our common stock in a concurrent private placement
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Since our founding in 2017, we have raised approximately $150.0 million in equity financing, with only one dilutive financing in the past four years
-- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
-- 缺口：各合作协议的未来里程碑付款时间表和金额
-- 缺口：新合作管线或潜在客户信息
-- 证伪条件：Sanofi或Lilly正式终止合作协议的披露
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our strategic collaborations – including with Sanofi in rare genetic diseases, such as sickle cell disease, and Lilly in neurological and neuromuscular disorders – leverage the commercial and delivery expertise of leading biopharmaceutical companies while demonstrating the versatility of our technologies.
+- 缺口：合作项目实际使用和进展
+- 缺口：客户收入及合同条款
+- 缺口：客户替换平台的难度
+- 证伪条件：主要合作方终止合作或转用其他平台
+- 证伪条件：合作收入持续下降且无替代客户
 
-### pure_play: unknown
+### pure_play: partial
 
-公司100%专注于CRISPR基因药物研发，自有管线聚焦心血管代谢疾病，整体属基因药物纯正标的。但合作收入跨越多个疾病领域（Sanofi罕见病、Lilly神经系统），主题纯度不完全；且整体营收极低，无法从收入结构角度充分验证主题暴露度。
+业务聚焦基因药物平台和候选疗法，但合作覆盖多个疾病领域，缺少按项目或业务划分的收入，不能量化目标主题敞口。
 
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our focus is on cardiovascular and metabolic diseases with initial programs to address the key drivers of atherosclerotic cardiovascular disease
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our disciplined operating model, complemented by upfront and milestone payments from our strategic collaborations and grants, has allowed us to operate with a high degree of capital efficiency
-- 缺口：各合作项目和自有管线的收入明细分拆
-- 缺口：心血管业务收入占总收入的比例
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：非ASCVD合作收入占总收入主要部分的披露
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our focus is on cardiovascular and metabolic diseases with initial programs to address the key drivers of atherosclerotic cardiovascular disease, or ASCVD.
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our strategic collaborations – including with Sanofi in rare genetic diseases, such as sickle cell disease, and Lilly in neurological and neuromuscular disorders – leverage the commercial and delivery expertise of leading biopharmaceutical companies while demonstrating the versatility of our technologies.
+- 缺口：收入和研发支出按项目及疾病领域的拆分
+- 缺口：商业化后目标疗法的潜在收入占比
+- 证伪条件：披露显示目标疗法相关收入和支出仅占业务很小比例
 
 ### multi_node_control: unknown
 
-证据提及两种技术平台（ELXR表观遗传沉默和XE基因编辑）及三条管线，但这些属技术产品多样性，非供应链节点控制的证据。无任何证据显示该公司控制了基因药物供应链中两个相连的独立节点（如原材料加递送系统）。
+披露自研技术和候选药物，但没有充分证据证明公司控制同一供应链中至少两个相连节点。
 
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We believe our CRISPR by Design approach enables us to advance target concepts to development candidates quickly
-- 缺口：控制递送技术（LNP等）供应链节点的证据
-- 缺口：控制关键生物制造原材料节点的证据
-- 缺口：垂直整合供应链多个环节的具体描述
-- 证伪条件：关键递送技术或原材料依赖单一外部供应商的披露
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our lead product candidate, STX-1150, utilizes ELXR, our highly engineered epigenetic silencing technology, and is designed to deliver persistent and potent LDL-C reductions without permanent genetic changes.
+- 缺口：递送、生产及关键投入环节的所有权或控制权
+- 缺口：各节点之间的实际生产关系
+- 证伪条件：关键技术与生产节点均由第三方独立控制
+- 证伪条件：公司对上下游环节缺乏排他权或运营控制
 
 ### earnings_validation: partial
 
-临床阶段公司，亏损属预期。现金1.7205亿美元，年初至今运营现金流-2414万美元（9个月），年化约3219万美元，对应约5.4年资金储备，足以支撑2027年H1 STX-1150首个人体数据读出。但营收同比下降91.9%，合作付款波动极大，论点不完整。
+截至2026年9月底的现金相对前九个月经营现金流消耗较充足，按当期平均速度静态推算约可覆盖64个月，表面上足以覆盖预计2027年上半年的初步数据；但后续试验支出、现金流变动及管理层里程碑资金计划未披露，无法确认。收入同比下降也尚无构成解释。
 
-- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): CashAndCashEquivalentsAtCarryingValue): 172,050,000 for as of 2026-09-30; form 10-Q filed 2026-11-12
-- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -24,143,000 for 2026-01-01 to 2026-09-30
-- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
-- 缺口：Q3 2025高收入的具体来源（哪笔里程碑付款）
-- 缺口：未来预期里程碑付款时间表
-- 证伪条件：现金余额降至低于12个月燃烧率且无新融资披露的XBRL数据
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -24,143,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported); form 10-Q filed 2026-11-12.
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 172,050,000 for as of 2026-09-30; form 10-Q filed 2026-11-12.
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We anticipate reporting initial data from this trial, including safety, tolerability, and LDL-C-lowering activity, in the first half of 2027.
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%.
+- 缺口：预计临床及生产支出
+- 缺口：管理层现金续航和里程碑资金指引
+- 缺口：收入下降的构成及原因
+- 证伪条件：现金消耗加速至现有资金不足以覆盖下一临床里程碑
+- 证伪条件：试验成本显著超出计划且无可用融资
 
 ### counter_thesis: partial
 
-证据揭示部分反向风险：LDL-C市场存在成熟替代疗法（小分子、抗体、siRNA），合作营收大幅波动，STX-1150目前仅有NHP数据和澳大利亚I期试验（人体数据预计2027年H1读出）。PCSK9市场规模超50亿美元但竞争激烈。证据未涵盖地缘政治风险、估值压力测试或系统性竞争格局分析，反向论证不完整。
+已识别替代治疗、临床转化和收入波动等反面路径，但缺少供应、地缘政治和估值证据，尚不能完成全面压力测试。动物实验结果不能证明人体疗效。
 
-- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): small-molecule, antibody, and siRNA therapies by eliminating the need for years to decades of chronic medication
-- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 1,636,000 for 2026-07-01 to 2026-09-30
-- 反证 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): the growing market for PCSK9-based LDL-C–lowering medicines, which currently exceeds $5 billion annually yet remains significantly underpenetrated
-- 缺口：竞争性CRISPR基因编辑PCSK9项目的具体对比
-- 缺口：临床失败概率和监管路径风险
-- 缺口：估值压力测试
-- 缺口：地缘政治或监管政策风险分析
-- 证伪条件：竞争对手CRISPR项目在PCSK9靶点取得更优安全性或有效性数据
-- 证伪条件：STX-1150一期试验出现安全信号导致试验暂停
+- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): In a study conducted with non-human primates, or NHPs, a single dose of a prototype STX-1150 was generally well-tolerated and produced therapeutically meaningful, durable LDL-C reduction of greater than 50% sustained for two years.
+- 反证 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): When LDL-C goals are not met, clinicians may layer on additional therapies, with combination regimens capable of reducing LDL-C by 80% to 90%.
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%.
+- 缺口：人体安全性、疗效和持久性数据
+- 缺口：竞争疗法比较及可及性
+- 缺口：供应链和地缘政治风险
+- 缺口：估值及市场预期
+- 缺口：收入下降的原因
+- 证伪条件：初步人体数据出现严重安全问题或降脂效果不足
+- 证伪条件：现有或新疗法以更好的安全性、成本或便利性获得采用
+- 证伪条件：关键供应中断或试验资金不足
+- 证伪条件：临床进展无法支持当前估值预期
 
 ### management_governance: unknown
 
-证据仅提及联合创始人、诺贝尔奖得主Jennifer Doudna，无CEO姓名、董事会构成、高管薪酬结构、内部人持股比例或任何治理安排的具体信息。无法对管理连续性或治理质量进行有效评估。
+材料提及联合创始人，但没有足够证据评估现任管理层、董事会独立性、激励及领导层连续性。
 
-- 缺口：CEO及核心高管团队详情
-- 缺口：董事会独立性和构成
-- 缺口：内部人持股比例和锁定期安排
-- 缺口：薪酬结构和激励机制
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：关键管理人员离职或监管调查的披露
-- 证伪条件：创始人与管理团队之间治理纠纷的披露
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Since the groundbreaking discovery of CRISPR-based genome editing by our co-founder, Nobel Laureate Dr. Jennifer Doudna, the extraordinary potential for genetic medicine has become increasingly clear.
+- 缺口：现任高管与董事名单及任期
+- 缺口：董事会独立性和股权激励
+- 缺口：关联交易、调查及继任安排
+- 证伪条件：关键管理人员连续离职且无明确继任
+- 证伪条件：发现重大未解决治理调查或损害股东的关联交易
 
 ## SDGR · complete
 
@@ -7139,7 +7131,7 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ## SOPH · complete
 
-审查记录：`state/serenity-reviews/SOPH-claude-a13575d6218be0e410ea.json`
+审查记录：`state/serenity-reviews/SOPH-claude-396c7ab460d0394bc427.json`
 
 ### supply_chain_map: pass
 
@@ -7241,14 +7233,14 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。Q3 2026 6-K 确认 Ross Muken 已于2026年7月接任 CEO（具名交接，无悬空缺位）；CFO George Cardoza 见于2026年2月15日年报花名册，作为外国私人发行人以年报为准，通道内无任何离职记录。两笔内部人出售均属10b5-1预定计划，无调查披露。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。摘录显示 Ross Muken 担任 CEO，年报花名册列示 George Cardoza 担任 CFO；摘录未披露未结调查或未定继任事项。未披露不等于证明相关事项不存在，Form 4 也不能证明没有发生离职。
 
 - 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
-- 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
 - 支持 [ev_37e44de940fc1a2a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): George Cardoza Chief Financial Officer 64
 - 支持 [ev_a9bc5210ea5a74e1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Ages are as of February 15, 2026.
 - 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
-- 支持 [ev_958f6b320d7dc73c](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Jurgi Camblong Chief Executive Officer and Director 47 Ross Muken President 46 George Cardoza Chief Financial Officer 64
+- 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
+- 支持 [ev_e11e51665b9ec034](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Executive Chairman
 
 ## TECX · complete
 

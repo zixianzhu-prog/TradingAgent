@@ -1,6 +1,6 @@
 # 核心人物跟踪
 
-> 62 家公司、224 位核心人物（其中科研岗位 52 位，48 位近 3 年有以该公司署名的论文）；近期离职 0 起。
+> 61 家公司、222 位核心人物（其中科研岗位 52 位，48 位近 3 年有以该公司署名的论文）；近期离职 0 起。
 
 > 来源：SEC Form 3/4/5 申报人职务（近四个季度）+ 10-K 中的创始人；论文来自 PubMed（作者名与公司署名同时匹配）。LinkedIn 不允许自动抓取，下表每人附 LinkedIn 搜索链接，供人工关注。
 
@@ -66,7 +66,7 @@
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
 | Zhengbin Yao | President and CEO | 2026-02-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Zhengbin+Yao+ArriVent) |
-| Stuart Lutzker | President of R&D | 2026-02-04 | 1 | [Firmonertinib in advanced non-small cell lung cancer with ep](https://pubmed.ncbi.nlm.nih.gov/42887497/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Stuart+Lutzker+ArriVent) |
+| Stuart Lutzker | President of R&D（创始人） | 2026-02-04 | 1 | [Firmonertinib in advanced non-small cell lung cancer with ep](https://pubmed.ncbi.nlm.nih.gov/42887497/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Stuart+Lutzker+ArriVent) |
 | Robin Lachapelle | Chief Operating Officer | 2026-02-04 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robin+Lachapelle+ArriVent) |
 | Winston Kung | Chief Financial Officer | 2026-02-04 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Winston+Kung+ArriVent) |
 
@@ -96,16 +96,10 @@
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Kristen Fortney | Chief Executive Officer | 2026-02-19 | 12 | [Target identification and assessment in the era of AI.](https://pubmed.ncbi.nlm.nih.gov/42009769/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kristen+Fortney+BioAge) |
+| Kristen Fortney | Chief Executive Officer（创始人） | 2026-02-19 | 12 | [Target identification and assessment in the era of AI.](https://pubmed.ncbi.nlm.nih.gov/42009769/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kristen+Fortney+BioAge) |
 | Paul D Rubin | Chief Medical Officer | 2026-04-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Paul+D+Rubin+BioAge) |
 | Dov A Goldstein | Chief Financial Officer | 2026-04-24 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Dov+A+Goldstein+BioAge) |
-| Eric Morgen | Chief Operating Officer | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Eric+Morgen+BioAge) |
-
-## BMEA · Biomea Fusion, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Michael J.M. Hitchcock | Interim CEO | 2026-04-03 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+J.M.+Hitchcock+Biomea) |
+| Eric Morgen | Chief Operating Officer（创始人） | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Eric+Morgen+BioAge) |
 
 ## CARL · CARLSMED, INC.
 
@@ -185,6 +179,15 @@
 | Sandra Pennell | Chief Financial Officer | 2026-03-06 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sandra+Pennell+DELCATH) |
 | Martha S. Rook | CHIEF OPERATING OFFICER | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Martha+S.+Rook+DELCATH) |
 
+## DDD · 3D SYSTEMS CORP
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Jeffrey A Graves | President and CEO | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+A+Graves+3D+SYSTEMS) |
+| Charles W Hull | EVP & Chief Technology Officer | 2026-09-10 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Charles+W+Hull+3D+SYSTEMS) |
+| Phyllis B Nordstrom | EVP, CFO and CAO | 2026-09-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Phyllis+B+Nordstrom+3D+SYSTEMS) |
+| Jeffrey D Creech | former EVP & CFO | 2026-03-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+D+Creech+3D+SYSTEMS) |
+
 ## DTIL · PRECISION BIOSCIENCES INC
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -260,7 +263,7 @@
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 30 | [Biallelic RDH11 variants cause syndromic retinitis pigmentos](https://pubmed.ncbi.nlm.nih.gov/42749779/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
+| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 31 | [Opsin-Miner: Disentangling Pathogenic Variation in the Red-G](https://pubmed.ncbi.nlm.nih.gov/43121560/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
 | Benjamin Albert | CEO | 2026-09-11 | 29 | [Human milk oligosaccharide supplementation for metabolic hea](https://pubmed.ncbi.nlm.nih.gov/41874892/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Benjamin+Albert+Health) |
 | Daniel D. Burton | Chief Executive Officer | 2025-12-03 | 1 | [Small intestinal bacterial overgrowth in diabetic gastroente](https://pubmed.ncbi.nlm.nih.gov/38651669/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Daniel+D.+Burton+Health) |
 | Jason Alger | Chief Financial Officer | 2026-09-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jason+Alger+Health) |
@@ -280,13 +283,6 @@
 | Thomas Teisseyre | Chief Operating Officer | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Thomas+Teisseyre+Hyperfine) |
 | Brett Hale | CFO and CAO | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Brett+Hale+Hyperfine) |
 
-## IBIO · iBio, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Molly Carr | Chief Medical Officer | 2026-08-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Molly+Carr+iBio) |
-| Felipe Duran | Chief Financial Officer | 2026-03-23 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Felipe+Duran+iBio) |
-
 ## IMTX · Immatics N.V.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -303,7 +299,7 @@
 |---|---|---|---:|---|---|
 | George Magrath | Chief Executive Officer | 2026-09-11 | 1 | [Use of a Convolutional Neural Network to Predict the Respons](https://pubmed.ncbi.nlm.nih.gov/39986639/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=George+Magrath+Opus+Genetics) |
 | Benjamin R Yerxa | President | 2026-07-27 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Benjamin+R+Yerxa+Opus+Genetics) |
-| Ashwath Jayagopal | Chief Scientific & Dev. Ofc. | 2026-04-27 | 5 | [Evaluation of the Toxicity and Efficacy of an Adeno-Associat](https://pubmed.ncbi.nlm.nih.gov/42411064/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ashwath+Jayagopal+Opus+Genetics) |
+| Ashwath Jayagopal | Chief Scientific & Dev. Ofc. | 2026-04-27 | 6 | [Toxicity and Efficacy of Subretinal Injection of an Adeno-As](https://pubmed.ncbi.nlm.nih.gov/43188847/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ashwath+Jayagopal+Opus+Genetics) |
 | Robert E. Gagnon | Chief Financial Officer | 2026-09-08 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Robert+E.+Gagnon+Opus+Genetics) |
 | Joseph K Schachle | Chief Operating Officer | 2026-07-27 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Joseph+K+Schachle+Opus+Genetics) |
 
@@ -364,7 +360,7 @@
 |---|---|---|---:|---|---|
 | Steven Leonard Chapman | CEO AND PRESIDENT | 2026-09-03 | 2 | [Genetic Testing in the Management of Adult CKD.](https://pubmed.ncbi.nlm.nih.gov/41563380/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+Leonard+Chapman+Natera) |
 | Solomon Moshkevich | PRESIDENT, CLINICALDIAGNOSTICS | 2026-09-18 | 2 | [Correlation between variant allele frequency and mean tumor ](https://pubmed.ncbi.nlm.nih.gov/38037739/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Solomon+Moshkevich+Natera) |
-| Matthew Rabinowitz | EXECUTIVE CHAIRMAN（创始人） | 2026-09-16 | 23 | [Results from the VANISH study: A prospective multicenter stu](https://pubmed.ncbi.nlm.nih.gov/42909945/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+Rabinowitz+Natera) |
+| Matthew Rabinowitz | EXECUTIVE CHAIRMAN（创始人） | 2026-09-16 | 23 | [Post-operative ctDNA dynamics and eligibility for treat-on-m](https://pubmed.ncbi.nlm.nih.gov/42843562/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+Rabinowitz+Natera) |
 | John Fesko | PRESIDENT, CHIEF BUS. OFFICER | 2026-08-28 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=John+Fesko+Natera) |
 | Jonathan Sheena | Founder (10-K) | — | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jonathan+Sheena+Natera) |
 | Michael Burkes Brophy | CHIEF FINANCIAL OFFICER | 2026-08-05 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+Burkes+Brophy+Natera) |
@@ -484,12 +480,20 @@
 | Abhimanyu Verma | Chief Technology Officer | 2026-08-26 | 1 | [Antimicrobial Prophylaxis in Solid Organ and Hematopoietic S](https://pubmed.ncbi.nlm.nih.gov/42363442/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Abhimanyu+Verma+SOPHiA) |
 | George Cardoza | Chief Financial Officer | 2026-09-22 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=George+Cardoza+SOPHiA) |
 
+## SPRO · Spero Therapeutics, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Debra Zack | Chief Medical Officer | 2026-08-06 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Debra+Zack+Spero) |
+| Timothy Keutzer | Chief Operating Officer | 2026-02-09 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Timothy+Keutzer+Spero) |
+
 ## SRZN · Surrozen, Inc./DE
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
 | Craig C Parker | Chief Executive Officer | 2026-06-16 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Craig+C+Parker+Surrozen) |
-| Yang Li | Exec. Vice President, Research | 2026-06-16 | 9 | [A Targeted R-Spondin Mimetic Induces Hepatocyte-Specific Act](https://pubmed.ncbi.nlm.nih.gov/42662416/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yang+Li+Surrozen) |
+| Yang Li | Exec. Vice President, Research | 2026-06-16 | 10 | [A targeted bispecific TGFBR2 antagonist antibody demonstrate](https://pubmed.ncbi.nlm.nih.gov/43130003/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yang+Li+Surrozen) |
+| Christopher Garcia | Founder (10-K) | — | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Christopher+Garcia+Surrozen) |
 | Andrew Pedrum Maleki | Chief Financial Officer | 2026-06-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Andrew+Pedrum+Maleki+Surrozen) |
 | Charles O Williams | Chief Operating Officer | 2026-06-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Charles+O+Williams+Surrozen) |
 
@@ -519,17 +523,6 @@
 | Eric P Lefkofsky | CEO and Chairman（创始人） | 2026-09-24 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Eric+P+Lefkofsky+Tempus) |
 | Ryan Fukushima | CEO, Data | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ryan+Fukushima+Tempus) |
 | James William Rogers | Chief Financial Officer | 2026-08-20 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=James+William+Rogers+Tempus) |
-
-## YARW · Yarrow Bioscience, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Rebecca Frey | Chief Executive Officer | 2026-07-29 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Rebecca+Frey+Yarrow) |
-| David Domzalski | PRESIDENT AND CEO | 2026-07-24 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=David+Domzalski+Yarrow) |
-| Steven Ryder | Chief Medical Officer | 2026-07-29 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+Ryder+Yarrow) |
-| Iain Stuart | CHIEF SCIENTIFIC OFFICER | 2026-07-24 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Iain+Stuart+Yarrow) |
-| Tyler Zeronda | CHIEF FINANCIAL OFFICER | 2026-07-29 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Tyler+Zeronda+Yarrow) |
-| Rachael Alford | Chief Operating Officer | 2026-07-29 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Rachael+Alford+Yarrow) |
 
 ## ZNTL · Zentalis Pharmaceuticals, Inc.
 

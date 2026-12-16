@@ -1,9 +1,31 @@
 # SEC 新文件提醒
 
-检查时间：2026-12-11T14:49:34+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
+检查时间：2026-12-16T00:58:42+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
 
 | 日期 | 公司 | 关注原因 | 级别 | 文件 | 内容 |
 |---|---|---|---|---|---|
+| 2026-12-15 | GRAL | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/1699031/000162828026079335/gral-20261215.htm) | 公开披露（Reg FD）、其他事项 |
+| 2026-12-15 | CBLL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1861107/000195917326008843/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-15 | CBLL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1861107/000195917326008842/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-15 | GH | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000034/xslF345X06/wk-form4_1797374996.xml) | 内部人交易申报 |
+| 2026-12-15 | GH | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1576280/000159085126000006/xslF345X06/wk-form4_1797374976.xml) | 内部人交易申报 |
+| 2026-12-15 | HNGE | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1673743/000206323626000016/xslF345X06/form4-12152026_041201.xml) | 内部人交易申报 |
+| 2026-12-15 | ISRG | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1035267/000195004726012315/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-14 | CBLL | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526496235/xslF345X06/ownership.xml) | 内部人交易申报 |
+| 2026-12-14 | CBLL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1861107/000195917326008788/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-14 | GH | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1576280/000140225626000016/xslF345X06/wk-form4_1797287289.xml) | 内部人交易申报 |
+| 2026-12-14 | GH | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1576280/000192109426001328/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-14 | HNGE | 模拟试探仓 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1673743/000195004726012230/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-14 | HNGE | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1673743/000133817626000044/xslF345X06/form4-12142026_041205.xml) | 内部人交易申报 |
+| 2026-12-14 | NTRA | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1604821/000195004726012210/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-11 | RDNT | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm) | 其他事项 |
+| 2026-12-11 | HNGE | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1673743/000119312526494429/xslF345X06/ownership.xml) | 内部人交易申报 |
+| 2026-12-11 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml) | 内部人交易申报 |
+| 2026-12-11 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000383/xslF345X06/wk-form4_1797022858.xml) | 内部人交易申报 |
+| 2026-12-11 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000382/xslF345X06/wk-form4_1797022852.xml) | 内部人交易申报 |
+| 2026-12-11 | BFLY | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1804176/000206483226000375/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-11 | CARL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1794546/000195917326008761/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-11 | HTFL | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml) | 内部人交易申报 |
 | 2026-12-10 | FRNM | 等待 | 看 | [424B3](https://www.sec.gov/Archives/edgar/data/2017526/000114036126047624/ef20087491_424b3.htm) | 发行说明书（增发或出售） |
 | 2026-12-10 | FRNM | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/2017526/000114036126047622/ef20087489_8k.htm) | 公开披露（Reg FD）、其他事项 |
 | 2026-12-10 | HTFL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1464521/000195917326008727/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |

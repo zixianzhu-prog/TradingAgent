@@ -1,6 +1,6 @@
 # NIH SBIR/STTR：AI 医疗的小公司拿到的政府资助
 
-生成：2026-12-11T14:39:35+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 217 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
+生成：2026-12-16T00:46:18+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 217 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
 
 | 公司 | 所在地 | 二期/一期 | 资助合计（美元） | 首次财年 | NIH 机构 | 负责人 | 对接 | 金额最大的项目 |
 |---|---|---:|---:|---:|---|---|---|---|
@@ -44,7 +44,7 @@
 | CELLCHORUS INC. | Houston TX | 2/1 | 1,861,279 | 2025 | NCI、NIGMS | Berdeaux, Rebecca L、Cooper, Laurence J.N. | — | [Dynamic single-cell analysis instrument commercial readiness (CRP)](https://reporter.nih.gov/project-details/11316644) |
 | EQUA HEALTH, INC. | PITTSBURGH PA | 2/0 | 1,825,542 | 2025 | NIMH | Creswell, John David | — | [Mindfulness Meditation and Respiration Biosignal Feedback](https://reporter.nih.gov/project-details/11393482) |
 | HEALTHY DESIGN, LTD. CO. | RUTLAND VT | 2/0 | 1,772,420 | 2025 | NIA | Pavini, Marie T | — | [Novel Continuous Predictive Wearable Agitation Monitor and Alert Using](https://reporter.nih.gov/project-details/11530759) |
-| QUIVER BIOSCIENCE INC. | CAMBRIDGE MA | 2/0 | 1,748,462 | 2025 | NINDS | Simao, Fabricio | — | [Safe-OPTION: Optical Physiology To Interrogate Oligonucleotide Neuroto](https://reporter.nih.gov/project-details/11332274) |
+| QUIVER BIOSCIENCE INC. | Cambridge MA | 2/0 | 1,748,462 | 2025 | NINDS | Simao, Fabricio | — | [Safe-OPTION: Optical Physiology To Interrogate Oligonucleotide Neuroto](https://reporter.nih.gov/project-details/11332274) |
 | SOTERYA, INC. | CAMBRIDGE MA | 2/0 | 1,744,147 | 2025 | NINDS | Bansal, Pranav | Form D 已融资 $0.8M | [A Device to Prevent Sudden Unexpected Death in Epilepsy (SUDEP)](https://reporter.nih.gov/project-details/11180278) |
 | HEADWATERS INNOVATION, INC. | Inver Grove Heights MN | 2/0 | 1,684,166 | 2025 | NIA | Bischoff, Brian John | — | [Early detection and monitoring of Alzheimers Disease and Related Demen](https://reporter.nih.gov/project-details/11181842) |
 | TF HEALTH CORPORATION | FOUNTAIN HILLS AZ | 2/0 | 1,649,352 | 2025 | NIA | Tsow, Francis | — | [Smart driving technology for non-invasive detection of age-related cog](https://reporter.nih.gov/project-details/11185442) |

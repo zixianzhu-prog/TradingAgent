@@ -1,37 +1,24 @@
 # 公司和核心人物的公开活动（近 60 天）
 
-生成：2026-11-30T19:20:15+00:00
+生成：2026-12-15T22:38:35+00:00
 
-15 家公司；公司层面活动 10 条，核心人物活动 0 条。只是曝光，不是价值证据；用于决定接下来读什么、听什么。
+17 家公司；公司层面活动 6 条，核心人物活动 0 条。只是曝光，不是价值证据；用于决定接下来读什么、听什么。
 
 ## CAI · Caris Life Sciences, Inc.
 
+- 2026-12-04 [Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)
 - 2026-11-16 [Caris Life Sciences Presented Research Demonstrating the Value of Whole Transcriptome Sequencing in Precision Oncology at the Association of Molecular Pathology 2026 Annual Meeting](https://news.google.com/rss/articles/CBMioAFBVV95cUxNYnJoUVRvVUNSbFdJZ1ZaXzVQZ0JNelZDQl9OLWhxdjI4clZkWVB6NGdxcUlpaEVsZDNpVDJyOWVDVlFtRmgwd05PM0xNeUpvSFFUWFowdHpTRFhXT215dkZ6WjQ1ekdxVWgyN1ZzLXo0ZS1oVHdUX3NSOTFsZGQ3c21CTnUyeHFQd1lMTFhXcjJpWWprU1RyTWFHOFN3WGxw?oc=5)
-- 2026-11-16 [Caris Life Sciences Presents Research Demonstrating the Value of Whole Transcriptome Sequencing in Precision Oncology At the Association of Molecular Pathology 2026 Annual Meeting](https://news.google.com/rss/articles/CBMi6AFBVV95cUxOSmVnS2I0aUtPajF2bHc5NXFFWWN3UDE2Z2ZzZkhHMUhfUDhuTUdFUFVHWUdYOFEwWm5pc1JMYWx1QnNXMzExSTREcUYyeGluS1NsdmxJc2xIT2E3SWxiX1M4S2dHd05PWFlYTnIzTGNoUl81NEhmbTExZmhpMl94b09LRUp2eGptXzRlVEtVZTBDOVR5aktJVFM2aFNSeVdfcmNncnlIMzdIMGR3QWNVbzZvenlNZ0RwZW9tTXlDT0szRkljMTZFR0pGWWxzMjdITXRmOFhRaHg4d0pyLWhUNG5KX1lkdWJy?oc=5)
-- 2026-10-14 [Caris Life Sciences to Present Eight Studies Highlighting the Power of AI, Multi-Omics and Precision Medicine at ESMO 2026](https://news.google.com/rss/articles/CBMijwJBVV95cUxQTHJaVDI2Skt4Xy13bG5OaVlsNC1xM3piNjBOU1NrVkpMZE02RXlGNmdMaHBWbTlaMUh2cjc5b2Y5SVdPUW53M1Q0aXBhNkJpSjMzY2dOY2Yxdnh6T0I0TGFHbFJtbHJmdDdLalJ5SFlKU29GdmdKSGp0bUZoTXNkOGhNZU1WZHBOdXdmOUpnU2NsQXhUVWNXOC1Xb0dqR3hRZGRtQTEydU41SE5NemRCSnZaVlVkRWVGbU1WdmlaU09OUlZyd3BvTUh2czc2X0U4UHVKaVpkOGotQlZjSk9HQi0wTzEyckNxcFFQV3lxSEowQ203aVROVFJzMWhoRTZyRzFJYVREQUlSdFpXSng4?oc=5)
-
-## GLUE · Monte Rosa Therapeutics, Inc.
-
-- 2026-11-06 [Monte Rosa Therapeutics to present preclinical data on MRT-8102 inflammation therapy at ACR26](https://news.google.com/rss/articles/CBMihwFBVV95cUxPbkZ5S3NwQlI4NDJBSkNCd0pnTjdPOENkTTEzQUlQMjJtTVFfdkt6ejZFYUlXdHVWZG1uNzVRaXc3QlBsLWd4TmM2aW0zOGtRaDBGLUFTbVZKN25xZThVSWl5RkR1WEJGdE9CLTdQZUxUTUxyb1ZWUS15TnBEa2tJbUhyMVBvVzg?oc=5)
 
 ## HTFL · Heartflow, Inc.
 
 - 2026-11-02 [Heartflow to Present Clinical Data Findings at TCT |](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYkE0M01pSjFnYUVwaktoZ1RRdmxxZ0pBbXgxVkMzX3o4TkYxby1oRFRwRnAzZ0IzU0RqdGJrTGxwOFNsOGJhNlFTbkIxMlNJOFpBTmV6d1FIUzZSTkRpUDBMZDZmU0lLVlZMZmc2VzU4d0l5Uk5HbmhwM1hHZUNoeXQ3eDRveWhL?oc=5)
 
-## RXRX · RECURSION PHARMACEUTICALS, INC.
+## IAM · Iambic Therapeutics, Inc.
 
-- 2026-11-11 [Recursion to Participate in Upcoming Investor Conferences](https://news.google.com/rss/articles/CBMirwFBVV95cUxNWDFYQjA1cjN3a1Q2dlFpaXl6T2hKTGFvZmtiR3hBY0k0bUVsM3ZfbHhpcndZdWN2MFFESFo3TXNtblZJODdsdjdIRkdzRnkyZFhrbEpHMkYyOHowckhGanA4ODAxa1JNdjRnOVBDZXlWbzl1WE5kbEJJRDJJTDNGVm9ZUm9OZ2tXOEFzVEJMVm5sVjBJWF9jT25SM1dza1FVYjNrdTNhNVIydThER0FZ?oc=5)
+- 2026-10-26 [Iambic Presents Updated IAM1363 Clinical Data at ESMO 2026, Showing Durable Responses with a Favorable Tolerability Profile in Heavily Pretreated Participants with HER2-Driven Cancers](https://news.google.com/rss/articles/CBMi2wJBVV95cUxOU0ZrYkVFUDRuQmYwOUo4VVFqWm8tTnBFOXJWdWdqbG9xUG4tbmk4c1g3ckl0SHc0bGVSSUdVMGlob3d1bFRHZ2dKNDAwZmlUeHlKNlducm83ajY1Zk5TS21ucTc0ZjR6REtYMkxyY3Nyb1k2WFg4VUJEOXhqUE42cUtvcVFnZnloalNnb3JIcGNPZ2ZFV1hCZm1UencxOUhDb1ZnXzlpRXNVLTZ1ekRsbjBEY01lOWJXOV9vNUpYaUw5X0VfQ09XQVVGa0lzNUdwaFQ1ek1pUm1JMDdGcVN3eHpTYUxwRjI0ZmgwM053dTNfLUZNb19YSHp6Yk5aekc0REpOTHc2RTRKVkJ2dHcwX0lHeVBBd0h3c1A1UzBuaFFJZ0p4ZTg5eXlvZVJaU0tFR2p6bWowNDQwZWlwV3hzRl9CXzNVSGlTaUQ4OHZTa09kREt2TnE4cndhUQ?oc=5)
 
-## ODTX · Odyssey Therapeutics, Inc.
+## BFLY · Butterfly Network, Inc.
 
-- 2026-10-12 [Odyssey Therapeutics to Present Design of Phase 2a Study](https://news.google.com/rss/articles/CBMimgJBVV95cUxOdEp3RVhhM21NSTI2Z1htTDRvOGQ2Q2tjUkNXbGVsaEcyZVg0dWpLdEg1YTJxYjFNbUVERTAyeFpQeGhLajZGMHBldDZ0ZjNqRm1qT1pTclBDUngtNzRYd3E3OURaSmZyNlpuaW9XM3ZDZzFmOU4tS2k2dzZ5M3ZrMFBLbF9xamZHX0VsZGhWTmdYdmk2QVdzQ2JzaDI1Q3VXRFU0NFFoLU9XeVFtR2lyWkVIbENQN1RwTVg3dzZhZ3hvd0l5blJhYjJjUFgzMGJqa1pOMVE2ODVCdkxITXlBeXJuMHFjcXBoa0VHampaaUlsOFoxY3ExTzZzYXlERmlDNGNhUXhvNUtsbzdocFFGZGUwaDRfYzVxeVE?oc=5)
-
-## GRAL · GRAIL, Inc.
-
-- 2026-11-24 [GRAIL to Present at the Piper Sandler 38th Annual Healthcare Conference](https://news.google.com/rss/articles/CBMixgFBVV95cUxQVXFzbk9yVWhsSC02LWhMV0VuckRHa050LUtUS2VLS2Qwa2tNdURUQWEyOGtoT1ctWVNaLXZ5akpMR3lYcm4yS0pveHE4WklQakZ2cl80Z1NMRDdmeFBMR2xKdjJ4NHBPT3phekhnZTRSVTBTQmF2Y1ZhZFJVZXVyUXROa3R6SEVzTEpocThwNm5UX21VR0JyZU9LQUYtaWlJT2VtbEo5SjVUYjVBZDd6STVMdlRJdW9rVlBWLS1fbm50eklHSFE?oc=5)
-- 2026-10-05 [GRAIL to Present New Data From NHS-Galleri and PATHFINDER 2 at EDCC and ESMO Congress 2026](https://news.google.com/rss/articles/CBMi3wFBVV95cUxNeWxaRlNhNUdqbFlVNVU3MTYxTDNERVU1OUk2dWpydklTZ3dIdlNMYmJ3RHJyaUl2VXNPWmhUUFVEUVl2LURYdDFxZWNNVjB3TExMNlNtdjhwNHUxTEpUMERIeG1vYmlISFU0ZWVjaFBqMk9JdUFnUzVmWjNPMkYzM1dyQWxCcnFEODV3dngxMDBtaGp2cHh1UDZVcHR0OWtLczhUQ0tzLXFZWkp3UXlmVmEzdGNSMU1rajR2M0NLYWRxbFMwaVdvRGtMbXNSZ3AyM09NbUxmSnRJTjU5SUk0?oc=5)
-
-## PRCT · PROCEPT BioRobotics Corp
-
-- 2026-11-18 [PROCEPT BioRobotics® to Participate in the Piper Sandler 38th Annual Healthcare Conference on December 2, 2026](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTVVfc3E0M2RDczByN2RlLXJlbVFual9ZdjVQLUQwSnp3YWtKTWFkcDM1cENOajVEMVJTN29IZWxFMUZNMjJWR21BMHFNc3RsU3V5S0FETC0yQzRxUV9Oa2lnQm5adk1IWXdUdU1vRGFub2ptaWNGQlRjNUZaZ3E4YUdGakJoU2o3QWEtR1lXYjZ5bDJuNVpPOENsV0FNYmZac3VOblg3cWQyZw?oc=5)
+- 2026-11-17 [Butterfly Network to Present at 9th Annual Evercore Healthcare Conference on December 1, 2026](https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdVZudmxNRHRoXzhWbEtjejBmYWVaUFdoZTFrbVNhZTJuUDkxRHpzMlpMSGJxajZWc0l4LVJNNDFSZWtsTVNmVHhNRlRzZkN4WVZiQWlNWHZQTWdIaEFmU2Uxc0pKVHhSZlQyRzNmbEhUM0FrR3pLX1lURkUwVXVpMndySmJuak90dEJUWE1McHlReWE4cldPdDNDZ3Z5QzhQWjQtTFZ0eFJybi0yR3Y2RmNRc3dUTnFYbzRQUGpBY3U4SmNKWDBhV2hoSlBYeUJyVGZxMzNJODRjeU9FUUhMVFNLWQ?oc=5)
+- 2026-10-27 [Butterfly Network to Present at UBS Global Healthcare Conference on November 10, 2026](https://news.google.com/rss/articles/CBMingFBVV95cUxQckxlTzQ2aDhBMzNqWkt3VURKbzhVWVlmRUdtVWtyVTFXeXl0cWkxUDlQT2tUTGdjQWlLNzVlajlWbGpLVWc4S0RfUGRXcjY1ZjV6eHlYUnVUVXVDaFVFWTUtNnE5VlF4MExLVnhjel9OX1lFQ3JTNFZEUW13Q0EwcFBhdHJ6dS0wZy05RzU0V1NYMlVIVi1KY2UwcEItdw?oc=5)
 

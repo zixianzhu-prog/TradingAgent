@@ -1,6 +1,6 @@
 # 科研到商业化证据链
 
-> 已连接 80 家公司；合作或公司收入信号 17 家；研究者/公司关系 36 家；公司披露技术归属 28 家；USPTO 独立核验 10 家；13D/13G 重要股东 62 家；完整链路 0 家。
+> 已连接 79 家公司；合作或公司收入信号 16 家；研究者/公司关系 39 家；公司披露技术归属 27 家；USPTO 独立核验 10 家；13D/13G 重要股东 61 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
@@ -18,11 +18,11 @@
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 11 | 0 | 3 | 0 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
+| ANTX | 0 | 0 | 4 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | CBIO | 0 | 3 | 0 | 2 | 8 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 11 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
-| ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CRBP | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
@@ -42,13 +42,11 @@
 | NAUT | 0 | 2 | 0 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | PALI | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | SGMT | 1 | 1 | 0 | 1 | 7 | 0 | 0 | 0 | science-linked |
-| YARW | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | ANIK | 1 | 1 | 0 | 0 | 6 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | CERT | 1 | 1 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ELDN | 0 | 0 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | EQ | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | GLUE | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
-| IBIO | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | OM | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | OMDA | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | RNA | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -59,33 +57,34 @@
 | AGMB | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
 | RDNT | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AKBA | 1 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | science-linked |
+| CV | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 0 | evidence-fragment |
 | NVCT | 0 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | BDTX | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 0 | evidence-fragment |
+| DDD | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | evidence-fragment |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
-| BMEA | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | evidence-fragment |
 | CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | DMAC | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | IQV | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | ISRG | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| SOPH | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
+| SPRO | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | ZYME | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | commercial-signal-with-ownership-gap |
-| ACET | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
+| ACET | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | AGPU | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | evidence-fragment |
 | CYDY | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | IAM | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | PCSA | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | clinical-signal-with-ownership-gap |
-| SOPH | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | evidence-fragment |
-| XBIO | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | evidence-fragment |
 | BHVN | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | HALO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | IMNM | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | INBX | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | KTTA | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
-| MDCX | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| LSTA | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | MGX | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
-| SPRO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | VIR | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
+| XBIO | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | evidence-fragment |
 
 ## NTRA · Natera
 
@@ -99,7 +98,7 @@
 - 公司总收入已核验，但尚不能证明收入来自相关 AI/科研技术
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：391 papers since 2023-12-01 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
+- [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：666 papers since 2023-12-16 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
 - [OpenAlex author affiliation](https://doi.org/10.26434/chemrxiv.15013306/v1) · researcher_company_affiliation：Soumyajit Mandal is affiliated with Central University of Rajasthan on UniPPI-OWL: A Client-Side Multi-Modal Resource for Confidence-Weighted Biophysical Auditing of AlphaFold 3, Boltz-1, and Experimental Complexes
 - [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Aryan Rana is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
 - [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Pankaj Kumar is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
@@ -117,7 +116,7 @@
 - 公司总收入已核验，但尚不能证明收入来自相关 AI/科研技术
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1101/2025.06.14.659707) · company_authored_research：75 papers since 2023-12-01 list Recursion (United States) as an author institution; most cited: Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction
+- [OpenAlex company institution](https://doi.org/10.1101/2025.06.14.659707) · company_authored_research：92 papers since 2023-12-16 list Recursion (United States) as an author institution; most cited: Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000065/rxrx-20260430.htm) · founder_company：COMMITTEE MEMBERSHIP Research and Development Technology Corporate Social Responsibility DIRECTOR SINCE 2013 AGE 43 Christopher Gibson, Ph.D. , is our co-founder and Chair of the Board, as of January 1, 2026.
 - [OpenAlex author affiliation](https://doi.org/10.1101/2025.06.14.659707) · researcher_company_affiliation：Stephan Thaler, Julien Roy, Dominique Beaini affiliated with Recursion (United States) on Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/rxrx-20251231.htm) · license：10-K 001-40323 10.21 February 29, 2024 10.26#^ Amended and Restated License Agreement between the Registrant and University of Utah Research Foundation, dated February 9, 2016.
@@ -135,7 +134,7 @@
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：41 papers since 2023-12-01 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
+- [OpenAlex company institution](https://doi.org/10.1186/s13195-024-01599-1) · company_authored_research：37 papers since 2023-12-16 list Alector (United States) as an author institution; most cited: Preclinical and first-in-human evaluation of AL002, a novel TREM2 agonistic antibody for Alzheimer’s disease
 - [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Antonella Bacchiocchi is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
 - [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Ruth Halaban is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
 - [OpenAlex author affiliation](https://doi.org/10.1158/1078-0432.ccr-26-2295) · researcher_company_affiliation：Marcus Bosenberg is affiliated with Yale Cancer Center on Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma
@@ -173,7 +172,7 @@
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1038/s41586-024-07318-y) · company_authored_research：13 papers since 2023-12-01 list Odyssey Therapeutics (United States) as an author institution; most cited: Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
+- [OpenAlex company institution](https://doi.org/10.1038/s41586-024-07318-y) · company_authored_research：13 papers since 2023-12-16 list Odyssey Therapeutics (United States) as an author institution; most cited: Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
 - [OpenAlex author affiliation](https://doi.org/10.1038/s41586-024-07318-y) · researcher_company_affiliation：Robert T. Abraham affiliated with Odyssey Therapeutics (United States) on Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) · patent_portfolio：We own an issued patent in the United States that claims the composition of matter of OD-001.
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74543/524) · uspto_assignment：USPTO recorded assignment 074543/0524 from AVERSA, ROBERT; KOELMEL, DOMINIK K.; PAN, SHIFENG; VANHUIS, CHAD; WLODARSKA, MARTA; TAYLOR, CLARKE to ODYSSEY THERAPEUTICS, INC. on 2026-05-01
@@ -231,7 +230,7 @@
 - 公司总收入已核验，但尚不能证明收入来自相关 AI/科研技术
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1080/19420862.2024.2394229) · company_authored_research：19 papers since 2023-12-01 list AbCellera (Canada) as an author institution; most cited: Developability considerations for bispecific and multispecific antibodies
+- [OpenAlex company institution](https://doi.org/10.1080/19420862.2024.2394229) · company_authored_research：19 papers since 2023-12-16 list AbCellera (Canada) as an author institution; most cited: Developability considerations for bispecific and multispecific antibodies
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · founder：We believe Dr. Hansen is qualified to serve on our Board of Directors because of the perspective and experience he brings as a co-founder and our Chief Executive Officer.
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · founder：Hansen is our co-founder and has served as our Chief Executive Officer, President and as the Chairman of our Board of Directors since our inception in November 2012.
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · founder：Lecault is a co-founder and has served in various positions with us since November 2012.
@@ -270,7 +269,7 @@
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.2215/cjn.0000000000000458) · company_authored_research：6 papers since 2023-12-01 list Eloxx Pharmaceuticals (United States) as an author institution; most cited: A Randomized Controlled Clinical Trial Testing Effects of Lademirsen on Kidney Function Decline in Adults with Alport Syndrome
+- [OpenAlex company institution](https://doi.org/10.2215/cjn.0000000000000458) · company_authored_research：6 papers since 2023-12-16 list Eloxx Pharmaceuticals (United States) as an author institution; most cited: A Randomized Controlled Clinical Trial Testing Effects of Lademirsen on Kidney Function Decline in Adults with Alport Syndrome
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-20251231.htm) · sponsored_research：In addition to the license agreement, the Company also reimburses Harvard for certain costs related to the maintenance and further development of patents developed through the founding stockholder's research.
 - [OpenAlex author affiliation](https://doi.org/10.2215/cjn.0000000000000458) · researcher_company_affiliation：Ali Hariri affiliated with Eloxx Pharmaceuticals (United States) on A Randomized Controlled Clinical Trial Testing Effects of Lademirsen on Kidney Function Decline in Adults with Alport Syndrome
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-20251231.htm) · license：With regard to exaluren, our primary composition of matter coverage derives from a patent family that we exclusively in-licensed under the Research and License Agreement (the "Technion Agreement") with Technion Institute for Research and Development Ltd.
@@ -288,7 +287,7 @@
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1038/s41590-025-02377-3) · company_authored_research：4 papers since 2023-12-01 list TuHURA Biosciences (Canada) as an author institution; most cited: SIRT2-mediated deacetylation of LCK governs the magnitude of T cell receptor signaling
+- [OpenAlex company institution](https://doi.org/10.1038/s41590-025-02377-3) · company_authored_research：4 papers since 2023-12-16 list TuHURA Biosciences (Canada) as an author institution; most cited: SIRT2-mediated deacetylation of LCK governs the magnitude of T cell receptor signaling
 - [OpenAlex author affiliation](https://doi.org/10.1038/s41590-025-02377-3) · researcher_company_affiliation：Pingyan Cheng affiliated with TuHURA Biosciences (Canada) on SIRT2-mediated deacetylation of LCK governs the magnitude of T cell receptor signaling
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1498382/000119312526134950/hura-20251231.htm) · license：In particular, TuHURA is a party to a March 2019 Exclusive License Agreement with Moffitt Cancer Center under which, as amended, we license patent rights co- owned by Moffitt and University of South Florida relating to ADCs for immunotherapy and Delta receptor targeted agents for molecular imaging and immunotherapy of lung cancer.
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1498382/000119312526134950/hura-20251231.htm) · license：License Agreement with West Virginia University Research Corporation In January 2023 but with an effective date of September 2022, TuHURA Biopharma, as predecessor in interest of us, entered into a Restated and Amended Exclusive License Agreement with WVURC (the "WVU Agreement"), which terminated and replaced the prior agreement between WVURC and TuHURA Biopharma.
@@ -317,6 +316,27 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
+## IONS · IONIS PHARMACEUTICALS INC
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺公司专利、专利受让或大学技术许可的明确证据
+- 缺 13D/13G 重要股东证据；这与公司融资是两个不同信号
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex author affiliation](https://doi.org/10.3390/app162412184) · researcher_company_affiliation：Ahmed Abdulhasan Al-Fatlawi is affiliated with University of Information Technology and Communications on Hierarchical Communication-Efficient Federated Learning for Multimodal Medical Report Generation with Missing Modalities
+- [OpenAlex author affiliation](https://doi.org/10.1007/s11547-026-02321-x) · researcher_company_affiliation：Tadashi Watabe is affiliated with Institute for Radiation Sciences, The University of Osaka on Delayed phase imaging in abdominal CT: current clinical impact and future directions from dual-energy to photon-counting technologies
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefaan S. P. Hessmann is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Khaled Kahouli is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefan Gugler is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Michael Plainer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Klaus Robert Müller is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Niklas W. A. Gebauer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+
 ## SDGR · Schrodinger
 
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
@@ -327,7 +347,7 @@
 - 公司总收入已核验，但尚不能证明收入来自相关 AI/科研技术
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1038/s41596-024-01011-0) · company_authored_research：196 papers since 2023-12-01 list Schrodinger (United States) as an author institution; most cited: The HADDOCK2.4 web server for integrative modeling of biomolecular complexes
+- [OpenAlex company institution](https://doi.org/10.1038/s41596-024-01011-0) · company_authored_research：195 papers since 2023-12-16 list Schrodinger (United States) as an author institution; most cited: The HADDOCK2.4 web server for integrative modeling of biomolecular complexes
 - [OpenAlex author affiliation](https://doi.org/10.1038/s41596-024-01011-0) · researcher_company_affiliation：João Rodrigues, Gydo C. P. van Zundert affiliated with Schrodinger (United States) on The HADDOCK2.4 web server for integrative modeling of biomolecular complexes
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) · license：The Prior Columbia License Agreements provided for our rights and obligations with respect to certain patents, software code, technology and improvements that it licenses from Columbia University and that are used in, and integrated into, our software solutions and computational platform.
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000010/sdgr-20251231.htm) · license：The 2003 Columbia Agreement grants us a worldwide, exclusive license to the protein local optimization program software code, or the PLOP Code, developed at Columbia University and the University of California and all software code comprising improvements to the PLOP Code that are developed by Columbia University or the University of California, or the PLOP Improvements, in each case, to reproduce, use, execute, copy, compile, operate, sublicense, and distribute in connection with the marketing and sale of our products and services, to develop improvements thereto, and to conduct research and backup disaster recovery.
@@ -336,45 +356,25 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000110465926062525/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Rubric Capital Management LP reported beneficial ownership of 9.28% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000121465926005311/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Sumitomo Mitsui Trust Group, Inc. reported beneficial ownership of 4.9% on SCHEDULE 13G/A.
 
-## BIOA · BioAge Labs, Inc.
+## ANTX · AN2 Therapeutics, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
 
 **尚缺证据**
-- 缺公司专利、专利受让或大学技术许可的明确证据
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺融资投资人身份及资金进入的原始证据
 - 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1016/j.jpowsour.2025.238059) · company_authored_research：3 papers since 2023-12-01 list BioAge (Italy) as an author institution; most cited: Proof of concept of flexible supercapacitors fabricated with carbon gels and MnO2 printed on carbon cloth
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm) · founder：Kristen Fortney, Ph.D., our Chief Executive Officer and co-founder.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm) · founder：Eric Morgen, M.D., our Chief Operating Officer and co-founder.
-- [OpenAlex author affiliation](https://doi.org/10.1016/j.jpowsour.2025.238059) · researcher_company_affiliation：Stefano Sinopoli, Umberto Emanuele affiliated with BioAge (Italy) on Proof of concept of flexible supercapacitors fabricated with carbon gels and MnO2 printed on carbon cloth
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $211.8M (10-K); 2025-01-01 to 2025-12-31: $17.2M (10-K)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126005290/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 4.88% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
-
-## CBIO · CRESCENT BIOPHARMA, INC.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺公司专利、专利受让或大学技术许可的明确证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Rashika Sood is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Felix Meier is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Ian Paulsen is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [SEC Form D](https://www.sec.gov/Archives/edgar/data/1526054/000152605426000004/primary_doc.xml) · form_d_financing：Mosaic Biosciences, Inc. reported $3,000,000 sold in this offering
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073389/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2025-01-01 to 2025-12-31: $178.9M (10-K); 2026-01-01 to 2026-09-30: $11.1M (10-Q)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000110465926135621/xslSCHEDULE_13D_X02/primary_doc.xml) · schedule_13d：Fairmount Funds Management LLC reported beneficial ownership of 14.71% on SCHEDULE 13D/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000173804826000090/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Venrock Healthcare Capital Partners III, L.P. reported beneficial ownership of 5.9% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000090266426004580/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Vestal Point Capital, LP reported beneficial ownership of 8.1% on SCHEDULE 13G/A.
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · license：In October 2023, we announced an exclusive license agreement with the University of Georgia Research Foundation to advance the development of AN2-502998, originally discovered by researchers at Anacor, in close collaboration with the University of Georgia.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · exclusive_license：We have sublicensed certain patents from Anacor that are owned, maintained and prosecuted by GlaxoSmithKline plc (“GSK”).
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76430/11) · uspto_assignment：USPTO recorded assignment 076430/0011 from PHARMARON, INC. to AN2 THERAPEUTICS, INC. on 2026-10-19
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71941/309) · uspto_assignment：USPTO recorded assignment 071941/0309 from AUBREY, MARISSA CAROLINE; NIEMAN, JAMES A. to AN2 THERAPEUTICS, INC. on 2025-08-05
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000048/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000207367926000066/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Almitas Capital LLC reported beneficial ownership of 4.1% on SCHEDULE 13G/A.
 
 ## 如何补齐
 
