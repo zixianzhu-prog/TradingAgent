@@ -126,6 +126,13 @@ def tests() -> list[dict]:
         wt = company_medians(groups.get("watch", {}).get("rows", []))
         if rr and wt:
             out.append(row_test(f"Serenity 门槛：research-ready vs watch（{years} 年，每家公司一个值）", "门槛只作研究排序", rr, wt, "research-ready", "watch", f"{years} 年"))
+    # 13F stronger signals, pre-registered 2026-12-15 before the results: each against the other new positions.
+    cohorts = load("state/fund-13f-history.json", {}).get("cohorts", {})
+    for key, label in (("heavy", "13F 重仓新建（占组合至少 3%）vs 其余新建仓"), ("top5", "13F 五家顶级基金新建仓 vs 其他基金"),
+                       ("consensus", "13F 多家基金同季新建仓 vs 其余新建仓")):
+        g = cohorts.get(key) or {}
+        if g.get("values120") and g.get("restValues120"):
+            out.append(row_test(label, "基金对标的强信号（只作印证）", g["values120"], g["restValues120"], "信号组", "其余", "120 个交易日"))
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})

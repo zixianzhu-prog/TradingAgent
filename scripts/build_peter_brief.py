@@ -74,6 +74,10 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
                         + (f"按事先定的门槛，规则期和检验期都通过的基金有 {len(passed)} 家（{'、'.join(passed)}）。" if passed
                            else "按事先定的门槛，没有一家基金在规则期（2018–2022）和检验期（2023 起）都通过，"
                                 "所以基金持有我们的公司目前只算印证，不能当作业绩证明。"))
+        cons = (history.get("cohorts") or {}).get("consensus") or {}
+        if cons.get("events"):
+            history_text += (f"多家基金同季新建同一只股票（{cons['events']} 次）之后 120 个交易日中位数 "
+                             f"{(cons.get('all', {}).get('120') or {}).get('median', 0):+.1%}，比单家新建仓更差，主要是挤进同一次 IPO 或增发的新上市公司。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "

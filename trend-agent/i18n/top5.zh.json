@@ -681,7 +681,7 @@
   "today's price implies {n}% of {n} patients at ${n} once (one-time therapy) (patients quoted from its {n}-K)": "现价相当于治疗 {n}%（共 {n} 名患者），一次性疗法每人 ${n}（患者数引自其 {n}-K）",
   "Above range (wait)": "高于区间（等待）",
   "Beat XBI": "跑赢 XBI",
-  "Group": "组别",
+  "Group": "分组",
   "Held": "持有",
   "In range (old rule buys)": "在区间内（旧规则会下单）",
   "In range, growth not slowing (new rule buys)": "在区间内且增速未放缓（新规则下单）",
@@ -1502,5 +1502,16 @@
   "Our research-ready names in the latest {n}F filings": "我们的 research-ready 公司在最新 {n}F 里被谁持有",
   "Funds holding it (share of the fund's {n}F book; that fund's record)": "持有的基金（占该基金 {n}F 组合比例；该基金的历史结论）",
   "not in the latest {n}F": "最新 {n}F 里没有",
-  "Survivorship: issuers are matched to today's SEC ticker list, so companies that later delisted or were acquired mostly drop out ({n}% of reported value is unmatched), which flatters these results. A fund owning our company is corroboration, not a buy signal.": "幸存者偏差：发行人是按今天的 SEC 股票代码表对上的，后来退市或被收购的公司大多对不上而被漏掉（{n}% 的持仓市值没对上），会让结果偏好看。基金持有我们的公司只算印证，不是买入信号。"
+  "Survivorship: issuers are matched to today's SEC ticker list, so companies that later delisted or were acquired mostly drop out ({n}% of reported value is unmatched), which flatters these results. A fund owning our company is corroboration, not a buy signal.": "幸存者偏差：发行人是按今天的 SEC 股票代码表对上的，后来退市或被收购的公司大多对不上而被漏掉（{n}% 的持仓市值没对上），会让结果偏好看。基金持有我们的公司只算印证，不是买入信号。",
+  "Stronger signals, fixed before the results ({n}-{n}-{n})": "更强的信号（{n}-{n}-{n} 看结果之前定好）",
+  "New positions": "新建仓次数",
+  "{n}–{n} median ({n} days)": "{n}–{n} 年中位数（{n} 个交易日）",
+  "{n}+ median ({n} days)": "{n} 年起中位数（{n} 个交易日）",
+  "Beat XBI (all)": "跑赢 XBI（全部）",
+  "All new positions": "全部新建仓",
+  "Large new positions (at least {n}% of the book)": "重仓新建（至少占组合 {n}%）",
+  "New positions by the five top funds": "五家顶级基金的新建仓",
+  "Two or more funds opening the same stock in one quarter": "同一季度至少 2 家基金新建同一只股票",
+  "Several funds opening the same stock in the same quarter did worse, not better, in both periods, and it survives the multiple-testing correction. Most of it is new listings: such names are often bought by several funds in the same IPO or follow-on offering, and newly listed stocks did badly in every group. Crowding into one financing is not independent agreement.": "多家基金在同一季度新建同一只股票，两段时期里都不是更好，而是更差，而且多重检验校正后仍站得住。主要原因是新上市公司：这类股票常常是几家基金在同一次 IPO 或增发里一起买入的，而新上市股票在各组里都表现很差。挤进同一次融资不等于各自独立看好。",
+  "Survivorship: {n}% of new positions have no price history, mostly companies that later delisted or were acquired, so they drop out and flatter these results. A fund owning our company is corroboration, not a buy signal.": "幸存者偏差：{n}% 的新建仓查不到股价，多是后来退市或被收购的公司，被漏掉后结果会偏好看。基金持有我们的公司只算印证，不是买入信号。"
 }

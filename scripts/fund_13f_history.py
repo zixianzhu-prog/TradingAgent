@@ -96,25 +96,23 @@ def match(issuer: str, full: dict[str, str], short: dict[str, tuple[str, str]]) 
     return hit[0] if hit and words_agree(key, hit[1]) else None
 
 
-def book(rows: list[dict], full: dict, short: dict) -> tuple[dict[str, float], float, float]:
-    """({ticker: value}, total long-equity value, unmatched value) for one information table, options excluded."""
-    out: dict[str, float] = {}
-    total = unmatched = 0.0
+def book(rows: list[dict]) -> tuple[dict[str, dict], float]:
+    """({issuer CUSIP (first 6 characters): {value, issuer, cusip}}, total long-equity value), options excluded.
+    The 6-character issuer code survives renames and reverse splits, so a renamed holding is not read as new."""
+    out: dict[str, dict] = {}
+    total = 0.0
     for r in rows:
         if r.get("putCall"):
             continue
         total += r["value"]
-        t = match(r["issuer"], full, short)
-        if t:
-            out[t] = out.get(t, 0.0) + r["value"]
-        else:
-            unmatched += r["value"]
-    return out, total, unmatched
+        key = (r.get("cusip") or "").strip().upper()[:6] or "NAME:" + f13.norm(r["issuer"])
+        p = out.setdefault(key, {"value": 0.0, "issuer": r["issuer"], "cusip": (r.get("cusip") or "").strip().upper()})
+        p["value"] += r["value"]
+    return out, total
 
 
 def collect(agent: str) -> dict:
     """Every fund's quarterly books since START (cached by accession through fund_13f.get_text)."""
-    full, short = ticker_index(agent)
     stored = f13.load(HOLDINGS, {"funds": {}})
     for search, must in f13.FUNDS.items():
         try:
@@ -135,13 +133,76 @@ def collect(agent: str) -> dict:
             except Exception as exc:
                 print(f"  {search} {period}: {str(exc)[:60]}")
                 continue
-            positions, total, unmatched = book(rows, full, short)
-            quarters[period] = {"filed": filed, "accession": acc, "total": total, "unmatched": unmatched,
-                                "positions": positions}
+            positions, total = book(rows)
+            quarters[period] = {"filed": filed, "accession": acc, "total": total, "positions": positions}
         stored["funds"][search] = {"filer": name, "cik": cik, "quarters": dict(sorted(quarters.items()))}
         print(f"  {search}: {len(quarters)} quarters")
         HOLDINGS.write_text(json.dumps(stored), encoding="utf-8")
     return stored
+
+
+FIGI = ROOT / "state/fund-13f-cusip-map.json"
+WEB_AGENT = "Mozilla/5.0 (compatible; research-script)"  # not SEC: no contact details are sent
+
+
+def figi(cusips: list[str]) -> dict[str, str | None]:
+    """CUSIP -> US equity ticker from OpenFIGI (free tier: 10 per request, 25 requests a minute), cached."""
+    import ssl
+    import time
+    import urllib.error
+    import urllib.request
+
+    cache = f13.load(FIGI, {})
+    todo = [c for c in dict.fromkeys(cusips) if c and len(c) == 9 and c not in cache]
+    cafile = "/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None
+    context = ssl.create_default_context(cafile=cafile)
+    for i in range(0, len(todo), 10):
+        chunk = todo[i:i + 10]
+        body = json.dumps([{"idType": "ID_CUSIP", "idValue": c} for c in chunk]).encode()
+        req = urllib.request.Request("https://api.openfigi.com/v3/mapping", data=body, method="POST",
+                                     headers={"Content-Type": "application/json", "User-Agent": WEB_AGENT})
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=30, context=context) as resp:
+                    answers = json.loads(resp.read().decode())
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429:
+                    time.sleep(60)
+                    continue
+                answers = [{}] * len(chunk)
+                break
+            except Exception:
+                time.sleep(5)
+                answers = [{}] * len(chunk)
+        for c, ans in zip(chunk, answers):
+            rows = ans.get("data") or []
+            pick = next((r for r in rows if r.get("exchCode") == "US" and r.get("marketSector") == "Equity"), None) \
+                or next((r for r in rows if r.get("ticker")), None)
+            cache[c] = (pick or {}).get("ticker")
+        time.sleep(2.6)
+        if i % 200 == 0:
+            FIGI.write_text(json.dumps(cache), encoding="utf-8")
+    FIGI.write_text(json.dumps(cache), encoding="utf-8")
+    return cache
+
+
+def resolve(stored: dict, agent: str, keys_needed: set[str]) -> dict[str, str | None]:
+    """{issuer key: ticker}: name match against today's SEC list first, then OpenFIGI by full CUSIP for the rest."""
+    full, short = ticker_index(agent)
+    sample: dict[str, dict] = {}
+    for data in stored["funds"].values():
+        for q in data["quarters"].values():
+            for k, pos in q["positions"].items():
+                sample.setdefault(k, pos)
+    out = {k: match(pos["issuer"], full, short) for k, pos in sample.items()}
+    missing = [sample[k]["cusip"] for k in keys_needed if not out.get(k) and k in sample]
+    mapped = figi(missing)
+    for k in keys_needed:
+        if not out.get(k) and k in sample:
+            t = mapped.get(sample[k]["cusip"])
+            out[k] = t.replace("/", "-") if t else None
+    return out
 
 
 def initiations(stored: dict) -> list[dict]:
@@ -152,11 +213,33 @@ def initiations(stored: dict) -> list[dict]:
             # Consecutive filings only: a gap of more than about one quarter makes "new" unreliable.
             if (date.fromisoformat(p1) - date.fromisoformat(p0)).days > 120 or not q1["total"]:
                 continue
-            for t, value in q1["positions"].items():
-                weight = value / q1["total"]
-                if t not in q0["positions"] and weight >= MIN_WEIGHT:
-                    out.append({"fund": fund, "ticker": t, "period": p1, "visible": q1["filed"], "weight": round(weight, 4),
+            for k, pos in q1["positions"].items():
+                weight = pos["value"] / q1["total"]
+                if k not in q0["positions"] and weight >= MIN_WEIGHT:
+                    out.append({"fund": fund, "key": k, "issuer": pos["issuer"], "period": p1, "visible": q1["filed"],
+                                "weight": round(weight, 4),
                                 "url": f"https://www.sec.gov/Archives/edgar/data/{int(data['cik'])}/{q1['accession'].replace('-', '')}/"})
+    return out
+
+
+TOP5 = {"RA Capital Management", "Baker Bros. Advisors", "Perceptive Advisors", "RTW Investments", "Cormorant Asset Management"}
+HEAVY = 0.03
+
+
+def consensus(events: list[dict]) -> list[dict]:
+    """One event per stock and report quarter where at least two funds opened a position; it becomes knowable when the
+    second fund's 13F is public."""
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for e in events:
+        groups.setdefault((e["key"], e["period"]), []).append(e)
+    out = []
+    for (key, period), rows in groups.items():
+        funds = sorted({r["fund"] for r in rows})
+        if len(funds) < 2:
+            continue
+        first_by_fund = sorted(min(r["visible"] for r in rows if r["fund"] == f) for f in funds)
+        out.append({"fund": "+".join(funds), "key": key, "ticker": rows[0].get("ticker"), "issuer": rows[0]["issuer"],
+                    "period": period, "visible": first_by_fund[1], "funds": len(funds), "url": rows[0]["url"]})
     return out
 
 
@@ -210,11 +293,38 @@ def qualifies(s: dict) -> bool:
     return s["n"] >= MIN_MATURE and (s["mean"] or 0) > 0 and (s["hit"] or 0) >= 0.5
 
 
-def evaluate(events: list[dict], px: dict) -> dict:
+def score(events: list[dict], px: dict) -> None:
     xbi = px.get("XBI", {})
     for e in events:
-        series = px.get(e["ticker"]) or {}
+        series = px.get(e.get("ticker") or "") or {}
         e["outcomes"] = {str(h): outcome(series, xbi, e["visible"], h) if series else {"missing": True} for h in HORIZONS}
+
+
+def values(rows: list[dict], horizon: int = 120) -> list[float]:
+    return [e["outcomes"][str(horizon)]["excess"] for e in rows if (e["outcomes"][str(horizon)] or {}).get("excess") is not None]
+
+
+PARTS = (("train", lambda e: e["visible"] < SPLIT), ("holdout", lambda e: e["visible"] >= SPLIT), ("all", lambda e: True))
+
+
+def cohorts(events: list[dict], cons: list[dict]) -> dict:
+    """The pre-registered stronger signals against all new positions (2026-12-15, written before the results)."""
+    groups = {"all": events, "heavy": [e for e in events if e["weight"] >= HEAVY],
+              "top5": [e for e in events if e["fund"] in TOP5], "consensus": cons}
+    rest = {"heavy": [e for e in events if e["weight"] < HEAVY], "top5": [e for e in events if e["fund"] not in TOP5],
+            "consensus": [e for e in events if (e["key"], e["period"]) not in {(c["key"], c["period"]) for c in cons}]}
+    out = {}
+    for name, rows in groups.items():
+        out[name] = {part: {str(h): stats(values([e for e in rows if keep(e)], h)) for h in HORIZONS} for part, keep in PARTS}
+        out[name]["events"] = len(rows)
+        out[name]["missingPrice"] = sum(1 for e in rows if (e["outcomes"]["120"] or {}).get("missing"))
+        out[name]["values120"] = values(rows)
+        if name in rest:
+            out[name]["restValues120"] = values(rest[name])
+    return out
+
+
+def evaluate(events: list[dict], px: dict) -> dict:
     funds = {}
     for fund in sorted({e["fund"] for e in events}):
         rows = [e for e in events if e["fund"] == fund]
@@ -242,7 +352,7 @@ def evaluate(events: list[dict], px: dict) -> dict:
     return {"funds": funds, "pooled": pooled}
 
 
-def latest_books(stored: dict) -> dict[str, dict]:
+def latest_books(stored: dict, tickers: dict[str, str | None]) -> dict[str, list]:
     """{ticker: [{fund, period, filed, weight}]} from each fund's latest filing, for matching our top choices."""
     newest = max((max(d["quarters"]) for d in stored["funds"].values() if d["quarters"]), default="")
     out: dict[str, list] = {}
@@ -253,9 +363,11 @@ def latest_books(stored: dict) -> dict[str, dict]:
         if (date.fromisoformat(newest) - date.fromisoformat(period)).days > 200:  # stopped filing; its book is not current
             continue
         q = d["quarters"][period]
-        for t, v in q["positions"].items():
-            out.setdefault(t, []).append({"fund": fund, "period": period, "filed": q["filed"],
-                                          "weight": round(v / q["total"], 4) if q["total"] else None})
+        for k, pos in q["positions"].items():
+            t = tickers.get(k)
+            if t:
+                out.setdefault(t, []).append({"fund": fund, "period": period, "filed": q["filed"],
+                                              "weight": round(pos["value"] / q["total"], 4) if q["total"] else None})
     return out
 
 
@@ -272,13 +384,27 @@ def render(payload: dict) -> str:
              "规则在看结果之前定好：从 13F 公开那天之后的第一个收盘价开始算，比较之后 120 个交易日和 1 年相对 XBI 的表现。"
              f"基金要在 {SPLIT[:4]} 年以前的样本里达到正式门槛（至少 {MIN_MATURE} 个成熟样本、平均跑赢 XBI、至少一半跑赢），"
              f"再在 {SPLIT[:4]} 年以后的样本里重复通过，才算历史上站得住。", "",
-             f"> 幸存者偏差：发行人按名称对到今天的 SEC 股票代码表，后来退市或被收购的公司大多对不上，会被漏掉，结果偏好。"
-             f"新建仓里有 {s['unmatchedShare']:.0%} 的持仓市值对不上代码。", "",
+             f"> 代码覆盖：持仓按 CUSIP 前 6 位认同一发行人。{s['events']} 次新建仓里，按名称对上今天的 SEC 代码表 {s['mappedByName']} 次，"
+             f"再用 OpenFIGI 按 CUSIP 补到 {s['mapped']} 次；有股价可算的 {s['priced']} 次，"
+             f"其余 {s['unmatchedShare']:.0%} 多是后来退市或被收购的公司，查不到股价而被漏掉（幸存者偏差，结果偏好看）。", "",
              "## 所有基金合计", "", "| 样本 | 期限 | 样本数 | 平均超额 XBI | 中位数 | 跑赢 XBI |", "|---|---|---:|---:|---:|---:|"]
     for part, label in (("train", f"规则期（{SPLIT[:4]} 年以前）"), ("holdout", f"检验期（{SPLIT[:4]} 年起）"), ("all", "全部")):
         for h in HORIZONS:
             m = payload["pooled"][part][str(h)]
             lines.append(f"| {label} | {h} 个交易日 | {m['n']} | {pct(m['mean'])} | {pct(m['median'])} | {hit(m['hit'])} |")
+    names = {"all": "全部新建仓", "heavy": f"重仓新建（占组合至少 {HEAVY:.0%}）", "top5": "五家顶级基金的新建仓",
+             "consensus": "多家共识（同季至少 2 家新建，从第二家公开起算）"}
+    lines += ["", "## 强信号分组（2026-12-15 看结果之前定好）", "",
+              "| 分组 | 次数 | 规则期 120 日中位数 | 规则期跑赢 | 检验期 120 日中位数 | 检验期跑赢 | 全部 120 日平均 | 全部 1 年中位数 |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for key, label in names.items():
+        g = payload.get("cohorts", {}).get(key)
+        if not g:
+            continue
+        lines.append(f"| {label} | {g['events']} | {pct(g['train']['120']['median'])} | {hit(g['train']['120']['hit'])} | "
+                     f"{pct(g['holdout']['120']['median'])} | {hit(g['holdout']['120']['hit'])} | {pct(g['all']['120']['mean'])} | "
+                     f"{pct(g['all']['252']['median'])} |")
+    lines += ["", "三个强信号分组和其余新建仓的比较（置换检验、多重检验校正）见 outputs/backtest-ledger.md。"]
     lines += ["", "## 每家基金（120 个交易日）", "",
               "| 基金 | 规则期样本 | 规则期平均超额 | 规则期跑赢 | 检验期样本 | 检验期平均超额 | 检验期跑赢 | 1 年平均超额（全部） | 结论 |",
               "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
@@ -303,22 +429,35 @@ def main() -> None:
         sys.exit("Set SEC_USER_AGENT with your contact email (SEC fair-access policy).")
     stored = collect(agent)
     events = initiations(stored)
-    px = prices(sorted({e["ticker"] for e in events}))
+    latest = {k for d in stored["funds"].values() if d["quarters"] for k in d["quarters"][max(d["quarters"])]["positions"]}
+    full, short = ticker_index(agent)
+    by_name = sum(1 for e in events if match(e["issuer"], full, short))
+    tickers = resolve(stored, agent, {e["key"] for e in events} | latest)
+    for e in events:
+        e["ticker"] = tickers.get(e["key"])
+    cons = consensus(events)
+    px = prices(sorted({e["ticker"] for e in events if e["ticker"]}))
+    score(events, px)
+    score(cons, px)
     result = evaluate(events, px)
+    groups = cohorts(events, cons)
     tickets = f13.load(ROOT / "state/order-tickets.json", {}).get("tickets", [])
     ready = sorted({t["ticker"] for t in tickets if t.get("serenityDecision") == "research-ready"})
-    books = latest_books(stored)
+    books = latest_books(stored, tickers)
     top = {t: sorted(({**r, "status": result["funds"].get(r["fund"], {}).get("status")} for r in books.get(t, [])),
                      key=lambda r: -(r["weight"] or 0)) for t in ready}
     quarters = [q for d in stored["funds"].values() for q in d["quarters"].values()]
-    total = sum(q["total"] for q in quarters) or 1
+    mapped = sum(1 for e in events if e["ticker"])
+    priced = sum(1 for e in events if not (e["outcomes"]["120"] or {}).get("missing"))
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "start": START, "split": SPLIT,
                "minWeight": MIN_WEIGHT, "method": __doc__.split("\n\n")[2].strip(),
                "summary": {"funds": len(stored["funds"]), "quarters": len(quarters), "events": len(events),
-                           "unmatchedShare": round(sum(q["unmatched"] for q in quarters) / total, 3),
+                           "mappedByName": by_name, "mapped": mapped, "priced": priced,
+                           "unmatchedShare": round(1 - priced / len(events), 3) if events else None,
                            "holdoutPassed": sorted(f for f, r in result["funds"].items() if r["status"] == "holdout-passed")},
-               "funds": result["funds"], "pooled": result["pooled"], "topChoices": top,
-               "events": [{k: e[k] for k in ("fund", "ticker", "period", "visible", "weight", "url", "outcomes")} for e in events]}
+               "funds": result["funds"], "pooled": result["pooled"], "cohorts": groups, "topChoices": top,
+               "consensusEvents": [{k: c.get(k) for k in ("fund", "ticker", "issuer", "period", "visible", "funds", "outcomes")} for c in cons],
+               "events": [{k: e.get(k) for k in ("fund", "ticker", "issuer", "period", "visible", "weight", "url", "outcomes")} for e in events]}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps(payload["summary"], ensure_ascii=False))

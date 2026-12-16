@@ -1391,15 +1391,26 @@ def opinion_benchmark_section(root: Path) -> str:
             f'<tr><td class="tk">{esc(t)}</td><td>'
             + ("<br>".join(f'{esc(h["fund"])} <span class="why">{h["weight"]:.1%}</span> · <span>{esc(status_en.get(h.get("status"), "no record"))}</span>' for h in rows) or "not in the latest 13F")
             + "</td></tr>" for t, rows in history.get("topChoices", {}).items())
+        cohort_names = (("all", "All new positions"), ("heavy", "Large new positions (at least 3% of the book)"),
+                        ("top5", "New positions by the five top funds"),
+                        ("consensus", "Two or more funds opening the same stock in one quarter"))
+        cg = history.get("cohorts", {})
+        cohort_rows = "".join(
+            f'<tr><td>{label}</td><td class="n">{cg[k]["events"]}</td><td class="n">{pct(cg[k]["train"]["120"]["median"])}</td>'
+            f'<td class="n">{pct(cg[k]["holdout"]["120"]["median"])}</td><td class="n">{rate(cg[k]["all"]["120"]["hit"])}</td></tr>'
+            for k, label in cohort_names if k in cg)
         history_block = f"""
   <h3 class="bucket-h">13F track records: do top funds' new positions beat XBI?</h3>
   <p>Every quarter-end 13F since 2018 from {hs.get('funds', 0)} specialist funds ({hs.get('quarters', 0)} filings). A new position is a stock the fund did not hold the quarter before, at least 0.5% of its 13F book: {hs.get('events', 0)} of them. Returns start at the first close after the 13F became public, so the 45-day reporting lag is not a free look. The rule was fixed before reading results; a fund must pass it on 2018–2022 filings and again on 2023 onward.</p>
   <p class="status-banner"><strong>{len(hs.get('holdoutPassed', []))} funds pass both periods.</strong> Taken together, new positions trail XBI at the median, and fewer than half beat it; the mean is pulled up by a few large winners.</p>
   <div class="table-wrap"><table><thead><tr><th>All funds</th><th class="n">Trading days</th><th class="n">Positions</th><th class="n">Mean excess vs XBI</th><th class="n">Median</th><th class="n">Beat XBI</th></tr></thead><tbody>{pooled_rows}</tbody></table></div>
   <div class="table-wrap"><table><thead><tr><th>Fund</th><th class="n">2018–22 positions</th><th class="n">Mean excess</th><th class="n">Beat XBI</th><th class="n">2023+ positions</th><th class="n">Mean excess</th><th class="n">Beat XBI</th><th>Result (120 trading days)</th></tr></thead><tbody>{hist_rows}</tbody></table></div>
+  <h4>Stronger signals, fixed before the results (2026-12-15)</h4>
+  <div class="table-wrap"><table><thead><tr><th>Group</th><th class="n">New positions</th><th class="n">2018–22 median (120 days)</th><th class="n">2023+ median (120 days)</th><th class="n">Beat XBI (all)</th></tr></thead><tbody>{cohort_rows}</tbody></table></div>
+  <p class="note">Several funds opening the same stock in the same quarter did worse, not better, in both periods, and it survives the multiple-testing correction. Most of it is new listings: such names are often bought by several funds in the same IPO or follow-on offering, and newly listed stocks did badly in every group. Crowding into one financing is not independent agreement.</p>
   <h4>Our research-ready names in the latest 13F filings</h4>
   <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Funds holding it (share of the fund's 13F book; that fund's record)</th></tr></thead><tbody>{holder_rows}</tbody></table></div>
-  <p class="note">Survivorship: issuers are matched to today's SEC ticker list, so companies that later delisted or were acquired mostly drop out ({hs.get('unmatchedShare', 0):.0%} of reported value is unmatched), which flatters these results. A fund owning our company is corroboration, not a buy signal.</p>"""
+  <p class="note">Survivorship: {hs.get('unmatchedShare', 0):.0%} of new positions have no price history, mostly companies that later delisted or were acquired, so they drop out and flatter these results. A fund owning our company is corroboration, not a buy signal.</p>"""
     expert_block = f"""
   <h3 class="bucket-h">Does matching an expert validate the agent?</h3>
   <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
