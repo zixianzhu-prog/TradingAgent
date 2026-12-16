@@ -133,6 +133,11 @@ def tests() -> list[dict]:
         g = cohorts.get(key) or {}
         if g.get("values120") and g.get("restValues120"):
             out.append(row_test(label, "基金对标的强信号（只作印证）", g["values120"], g["restValues120"], "信号组", "其余", "120 个交易日"))
+    # Agent vs specialist funds, pre-registered 2026-12-16: research-ready picks vs fund new positions public within 91 days.
+    avf = load("state/agent-vs-funds.json", {}).get("test", {})
+    if avf.get("agent") and avf.get("funds"):
+        out.append(row_test("Agent research-ready vs 同期专业基金新建仓", "Agent 和基金同场比较（只作描述）", avf["agent"], avf["funds"],
+                            "Agent", "基金", "120 个交易日"))
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})

@@ -1411,12 +1411,42 @@ def opinion_benchmark_section(root: Path) -> str:
   <h4>Our research-ready names in the latest 13F filings</h4>
   <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Funds holding it (share of the fund's 13F book; that fund's record)</th></tr></thead><tbody>{holder_rows}</tbody></table></div>
   <p class="note">Survivorship: {hs.get('unmatchedShare', 0):.0%} of new positions have no price history, mostly companies that later delisted or were acquired, so they drop out and flatter these results. A fund owning our company is corroboration, not a buy signal.</p>"""
+    avf = load(root / "state/agent-vs-funds.json", {})
+    versus_block = ""
+    if avf.get("league"):
+        agent_en = {"Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
+                    "Agent 筛到的全部公司": "Agent: every company screened",
+                    "价格规则买入信号（事后补充）": "Agent: price-rule buy signals (added afterwards)"}
+        league_rows = "".join(
+            (f'<tr><td class="n">{r.get("rank", "—")}</td><td><strong>{esc(agent_en.get(r["name"], r["name"]))}</strong></td>'
+             if r["kind"] == "agent" else f'<tr><td class="n">{r.get("rank", "—")}</td><td>{esc(r["name"])}</td>')
+            + f'<td class="n">{r["n"]}</td><td class="n">{pct(r["median"])}</td><td class="n">{pct(r["mean"])}</td>'
+              f'<td class="n">{rate(r["hit"])}</td><td class="n">{pct(r["drawdown"])}</td></tr>'
+            for r in avf["league"] if r.get("rank"))
+        year_en = {"Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
+                   "价格规则买入信号（事后补充）": "Agent: price-rule buy signals (added afterwards)",
+                   "同期基金新建仓": "Fund new positions in the same windows", "全部基金新建仓": "All fund new positions"}
+        year_rows = "".join(f'<tr><td>{esc(year_en.get(k, k))}</td><td class="n">{v["n"]}</td><td class="n">{pct(v["median"])}</td>'
+                            f'<td class="n">{pct(v["mean"])}</td><td class="n">{rate(v["hit"])}</td></tr>' for k, v in avf.get("year", {}).items())
+        ag, sw, iv = avf["groups"]["research-ready"], avf["sameWindow"], avf.get("interval") or [None, None]
+        fm = avf.get("firstMover", [])
+        first = {v: sum(1 for r in fm if r["verdict"] == v) for v in ("agent-first", "fund-first", "no-fund")}
+        p_value = (avf.get("test") or {}).get("p")
+        versus_block = f"""
+  <h3 class="bucket-h">The agent on the funds' scorecard</h3>
+  <p>The agent's historical picks go through the same arithmetic as the funds' new positions: the research-ready companies of the Serenity gate backtest (10 dates, 2019–2025, graded only on filings available on each date), measured from the first close after each date; the funds from the first close after each 13F went public. Excess return vs XBI over 120 trading days, share beating XBI, and the median of the largest fall from a running peak while held. The comparison was fixed before the results were read.</p>
+  <p class="status-banner"><strong>The agent is not ahead of the funds yet.</strong> Research-ready picks: median {pct(ag["median"])} vs XBI over 120 trading days ({ag["n"]} picks, {ag["companies"]} companies; 90% interval {pct(iv[0])} to {pct(iv[1])}), {rate(ag["hit"])} beat XBI, median drawdown {pct(ag["drawdown"])}. Fund new positions in the same windows: median {pct(sw["median"])}, {rate(sw["hit"])} beat XBI, median drawdown {pct(sw["drawdown"])}. The difference is not significant (p = {'—' if p_value is None else format(p_value, '.2f')}). Rank {avf.get("agentRank") or '—'} of {avf.get("ranked", 0)}.</p>
+  <div class="table-wrap"><table><thead><tr><th class="n">Rank</th><th>Who</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th></tr></thead><tbody>{league_rows}</tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>One year (252 trading days)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th></tr></thead><tbody>{year_rows}</tbody></table></div>
+  <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
+  <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
     expert_block = f"""
   <h3 class="bucket-h">Does matching an expert validate the agent?</h3>
   <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
   <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
   {convergence_block}
   {history_block}
+  {versus_block}
   <p class="note">Fund sample pipeline: {expert_summary.get('rawDirectionalFundDisclosures', expert_summary.get('directionalFundSignals', 0))} raw directional disclosures; {expert_summary.get('directionalFundSignals', 0)} independent thesis episodes after collapsing {expert_summary.get('collapsedDuplicateDisclosures', 0)} repeated filings; {expert_summary.get('matureFund120', 0)} mature at 120 sessions; {expert_summary.get('waitingFund120', 0)} waiting to mature.</p>
   <div class="table-wrap"><table><thead><tr><th>Investor / fund</th><th>Type</th><th class="n">Waiting 120 days</th><th class="n">Mature 120-day calls</th><th class="n">Hit rate</th><th class="n">Signed excess vs XBI</th><th>Status</th></tr></thead><tbody>{track_rows or '<tr><td colspan="7">No measurable track record yet.</td></tr>'}</tbody></table></div>
   <p class="note">A same-stock match is never presented as proof. Retrospective matches and misses remain separate from decisions that were actually frozen at the time.</p>""" if expert else ""

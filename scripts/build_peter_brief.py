@@ -78,6 +78,12 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         if cons.get("events"):
             history_text += (f"多家基金同季新建同一只股票（{cons['events']} 次）之后 120 个交易日中位数 "
                              f"{(cons.get('all', {}).get('120') or {}).get('median', 0):+.1%}，比单家新建仓更差，主要是挤进同一次 IPO 或增发的新上市公司。")
+    avf = load("state/agent-vs-funds.json", {})
+    if avf.get("groups"):
+        ag, sw = avf["groups"]["research-ready"], avf.get("sameWindow", {})
+        history_text += (f" 把 Agent 放进同一张成绩单：门槛回测的 research-ready 选股之后 120 个交易日中位数相对 XBI {ag['median']:+.1%}，"
+                         f"同期基金新建仓 {sw.get('median', 0):+.1%}，差别不显著（p={(avf.get('test') or {}).get('p', 0):.2f}），"
+                         f"在 {avf.get('ranked', 0)} 个组里排第 {avf.get('agentRank') or '—'}；Agent 目前没有跑赢基金。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "
