@@ -48,3 +48,14 @@ def test_league_ranks_only_large_enough_groups():
     table = avf.league(funds, agent)
     assert [r["name"] for r in table if r.get("rank")] == ["Big", "Agent research-ready"]
     assert next(r for r in table if r["name"] == "Small").get("rank") is None
+
+
+def test_live_record_counts_first_buy_or_starter_only(tmp_path):
+    import json
+    (tmp_path / "2026-11-30.json").write_text(json.dumps({"date": "2026-11-30", "tickets": {"AAA": {"action": "wait"}, "BBB": {"action": "buy", "limit": 5}}}))
+    (tmp_path / "2026-12-01.json").write_text(json.dumps({"date": "2026-12-01", "tickets": {"AAA": {"action": "starter", "limit": 2}, "BBB": {"action": "buy"}}}))
+    ds = days(10, "2026-11-28")
+    px = {"XBI": {d: 100.0 for d in ds}, "AAA": {d: 10.0 + i for i, d in enumerate(ds)}, "BBB": {d: 10.0 for d in ds}}
+    out = avf.live_record(tmp_path, [], px)
+    assert [(r["ticker"], r["visible"]) for r in out["tickets"]] == [("BBB", "2026-11-30"), ("AAA", "2026-12-01")]
+    assert out["tickets"][0]["excess"] == 0.0

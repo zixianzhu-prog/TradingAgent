@@ -56,3 +56,11 @@ def test_cheapest_third_per_date():
     rows.append({"visible": "2020-06-30", "method": "net cash", "revenueBasis": 1, "marketCap": 1, "ticker": "CASH"})
     picked = gp.cheapest_third(rows)
     assert sorted((r["visible"], r["marketCap"]) for r in picked) == [("2020-06-30", 100), ("2020-06-30", 200), ("2021-06-30", 100), ("2021-06-30", 200)]
+
+
+def test_peer_multiple_uses_only_values_known_on_the_date():
+    m = {"2019": {"median": 4.1}, "2020": {"median": 8.4}}
+    assert gp.peer_multiple(m, "2020-03-31") == 4.1   # June 2020 not yet known
+    assert gp.peer_multiple(m, "2020-06-30") == 8.4
+    assert gp.peer_multiple(m, "2019-03-31") == 4.1   # no earlier year: the earliest
+    assert gp.peer_multiple(m, "2025-12-31") == 8.4

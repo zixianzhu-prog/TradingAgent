@@ -46,6 +46,7 @@ EXTRA = ROOT / "state/gate-backtest/xbrl"
 FUNDAMENTAL, HISTORICAL, BEAR_PS = 0.0532, 0.1557, 4.7
 POLICY, BEAR_FLOOR, YEARS = 0.12, -0.10, 5
 MIN_REVENUE = 20e6
+DECIDED = ("research-ready", "watch", "reject", "not-ai-medicine")   # "incomplete" is still being graded
 CASH = ("CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash")
 SHORT_TERM = ("ShortTermInvestments", "MarketableSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
               "HeldToMaturitySecuritiesCurrent")
@@ -260,6 +261,44 @@ def cheapest_third(rows: list[dict]) -> list[dict]:
     return out
 
 
+def cases(picks: list[dict], snaps: list[dict], k: int = 3) -> list[dict]:
+    """The k best and k worst research-ready picks within the limit by 120-day excess, one per company (no hand-picking)."""
+    gates = {(s["as_of"], c["ticker"]): c.get("gates") or {} for s in snaps for c in s["companies"]}
+    rows = [r for r in picks if r["group"] == "research-ready" and r.get("status") == "ok" and r.get("inRange")
+            and ((r.get("outcomes") or {}).get("120") or {}).get("excess") is not None]
+    rows.sort(key=lambda r: -r["outcomes"]["120"]["excess"])
+    def first(seq):
+        seen, out = set(), []
+        for r in seq:
+            if r["ticker"] not in seen:
+                seen.add(r["ticker"]); out.append(r)
+        return out[:k]
+    out = []
+    for side, seq in (("best", rows), ("worst", rows[::-1])):
+        for r in first(seq):
+            g = gates.get((r["visible"], r["ticker"]), {})
+            m = lambda v: "—" if v is None else f"{v / 1e6:,.0f} 百万美元"
+            limit = (f"净现金法：净现金 {m(r.get('upperEquity'))}，市值 {m(r.get('marketCap'))}" if r.get("method") == "net cash" else
+                     f"年化收入 {m(r.get('revenueBasis'))}（{r.get('basisKind')}，{r.get('basisPeriod')}），起始增速 {pct(r.get('start'))}，"
+                     f"基准倍数 {r.get('basePs')} 倍，稀释 {pct(r.get('dilution'))}/年，净负债 {m(r.get('netDebt'))}；"
+                     f"限价对应市值 {m(r.get('upperEquity'))}，当时市值 {m(r.get('marketCap'))}（低于限价 {pct(r.get('gap'))}）")
+            out.append({"side": side, "ticker": r["ticker"], "visible": r["visible"], "aiQuote": ((g.get("ai") or {}).get("quote") or "")[:300],
+                        "gates": "；".join(f"{k}={v.get('status')}" for k, v in (g.get("gates") or {}).items()),
+                        "limitText": limit, "excess": r["outcomes"]["120"]["excess"],
+                        "excess252": ((r["outcomes"].get("252") or {}) or {}).get("excess"), "drawdown": r.get("drawdown")})
+    return out
+
+
+def peer_multiple(multiples: dict, as_of: str) -> float:
+    """Peer median P/S known on the date: that year's June 30 value from June 30 on, else the year before (2026-12-16)."""
+    year = int(as_of[:4]) if as_of[5:] >= "06-30" else int(as_of[:4]) - 1
+    known = sorted(int(y) for y in multiples if (multiples[y] or {}).get("median"))
+    if not known:
+        return 8.6
+    pick = max((y for y in known if y <= year), default=known[0])
+    return multiples[str(pick)]["median"]
+
+
 def pct(x):
     return "—" if x is None else f"{x:+.1%}"
 
@@ -299,6 +338,14 @@ def render(p: dict) -> str:
     for k, v in p.get("periods", {}).items():
         a, b = v["2019-2022"], v["2023-2025"]
         lines.append(f"| {names.get(k, k)} | {a['n']} | {pct(a['median'])} | {rate(a['hit'])} | {b['n']} | {pct(b['median'])} | {rate(b['hit'])} |")
+    lines += ["", "## 案例：最好和最差各 3 家（规则选出，不挑）", "",
+              "research-ready 且在限价以内的公司，按 120 个交易日超额排序，每家公司只取一次，取最好 3 家和最差 3 家。", ""]
+    for c in p.get("cases", []):
+        lines += [f"### {c['ticker']}（{c['visible']}，{'最好' if c['side'] == 'best' else '最差'}）", "",
+                  f"- 当时的 AI 原文：{c.get('aiQuote') or '—'}",
+                  f"- 门槛：{c.get('gates') or '—'}",
+                  f"- 限价：{c.get('limitText')}",
+                  f"- 之后 120 个交易日相对 XBI {pct(c.get('excess'))}，持有期最大回撤 {pct(c.get('drawdown'))}；1 年 {pct(c.get('excess252'))}。", ""]
     lines += ["", "## 每一次（research-ready）", "",
               "| 时点 | 公司 | 方法 | 年化收入（百万） | 起始增速 | 基准倍数 | 稀释 | 市值（百万） | 限价对应市值（百万） | 离限价 | 在区间 | 120 日超额 |",
               "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|"]
@@ -317,7 +364,7 @@ def main() -> None:
 
     agent = os.getenv("SEC_USER_AGENT", "")
     snaps = [gb.load_snapshot(d) for d in gb.DATES if gb.snapshot_path(d).exists()]
-    picks_in = [(s["as_of"], c) for s in snaps for c in s["companies"] if (c.get("gates") or {}).get("decision")]
+    picks_in = [(s["as_of"], c) for s in snaps for c in s["companies"] if (c.get("gates") or {}).get("decision") in DECIDED]
     tickers = sorted({c["ticker"] for _, c in picks_in})
     px = closes_with_splits(tickers)
     multiples = json.loads((ROOT / "state/exit-multiple-history.json").read_text(encoding="utf-8"))["years"]
@@ -326,7 +373,7 @@ def main() -> None:
     for as_of, c in picks_in:
         if c["ticker"] not in facts:
             facts[c["ticker"]] = facts_for(c["ticker"], c.get("cik"), agent) if agent or (CACHE / f"companyfacts-{c['ticker']}.json").exists() else {}
-        base_ps = (multiples.get(as_of[:4]) or {}).get("median") or 8.6
+        base_ps = peer_multiple(multiples, as_of)
         picks.append(evaluate_pick(c, as_of, facts[c["ticker"]], px.get(c["ticker"]), base_ps))
     prices = fh.prices(sorted(set(tickers)))
     avf.score(picks, prices)
@@ -354,7 +401,7 @@ def main() -> None:
                "sameWindow": avf.summary(window), "sameWindowYear": avf.summary(window, 252),
                "coverage": {"picks": len(picks), "noData": sum(1 for r in picks if r.get("status") != "ok")},
                "ablation": {k: avf.summary(v) for k, v in ablation.items()}, "ablationYear": {k: avf.summary(v, 252) for k, v in ablation.items()},
-               "periods": periods,
+               "periods": periods, "cases": cases(picks, snaps),
                "tests": {"increment": {"p": None if p3 is None else round(p3, 4), "gated": a, "others": d},
                          "primary": {"p": None if p1 is None else round(p1, 4), "agent": a, "funds": b},
                          "secondary": {"p": None if p2 is None else round(p2, 4), "inRange": a, "aboveRange": c}},

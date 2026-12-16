@@ -11,7 +11,10 @@ import beneficiary_mapper as mapper
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'state' / 'gate-backtest'
-DATES = ('2019-06-30', '2020-06-30', '2021-06-30', '2021-12-31', '2022-06-30', '2022-12-31', '2023-06-30', '2023-12-31', '2024-06-30', '2025-06-30')
+FIRST_DATES = ('2019-06-30', '2020-06-30', '2021-06-30', '2021-12-31', '2022-06-30', '2022-12-31', '2023-06-30', '2023-12-31', '2024-06-30', '2025-06-30')
+# Quarterly from 2019 to 2025 (added 2026-12-16, graded after the rules were frozen): a fresh test of the same rules.
+DATES = tuple(sorted({f"{y}-{md}" for y in range(2019, 2026) for md in ("03-31", "06-30", "09-30", "12-31")}))
+NEW_DATES = tuple(d for d in DATES if d not in FIRST_DATES)
 
 
 def agent():

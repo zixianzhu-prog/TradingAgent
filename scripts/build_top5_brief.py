@@ -1479,6 +1479,15 @@ def opinion_benchmark_section(root: Path) -> str:
   <div class="table-wrap"><table><thead><tr><th>Same limit price, other selections</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th><th class="n">One-year median</th></tr></thead><tbody>{ab_rows}</tbody></table></div>
   <div class="table-wrap"><table><thead><tr><th>Two periods (120 trading days)</th><th class="n">2019–2022 picks</th><th class="n">Median</th><th class="n">2023–2025 picks</th><th class="n">Median</th></tr></thead><tbody>{per_rows}</tbody></table></div>
   <p class="note">{gp_verdict} None of these differences is significant yet (research-ready vs other companies within the limit: p = {'—' if p3 is None else format(p3, '.2f')}), so the gates' contribution is a consistent direction, not proof.</p>"""
+        lv = avf.get("live") or {}
+        live_block = ""
+        if lv.get("tickets"):
+            live_rows = "".join(f'<tr><td>{esc(r["visible"])}</td><td class="tk">{esc(r["ticker"])}</td><td>{esc(ACTION_SHORT.get(r["action"], r["action"]))}</td>'
+                                f'<td class="n">{r.get("sessions", "—")}</td><td class="n">{pct(r.get("excess"))}</td></tr>' for r in lv["tickets"])
+            live_block = f"""
+  <h4>Live record since the tickets were frozen (not mature)</h4>
+  <p>Every buy or starter ticket is measured from the next close after it first appeared in the frozen daily snapshots (since {esc(lv.get("since") or "—")}); the funds from their 13F new positions made public since November 2026. Tickets past 20 / 60 / 120 trading days: {lv["matured"]["20"] if "20" in lv["matured"] else lv["matured"].get(20, 0)} / {lv["matured"]["60"] if "60" in lv["matured"] else lv["matured"].get(60, 0)} / {lv["matured"]["120"] if "120" in lv["matured"] else lv["matured"].get(120, 0)}. To date vs XBI: agent median {pct(lv["agentToDate"]["median"])} ({lv["agentToDate"]["n"]} tickets), fund new positions {pct(lv["fundsToDate"]["median"])} ({lv["fundsToDate"]["n"]}). A few weeks of prices say nothing yet; this is the record that will matter, built forward without hindsight.</p>
+  <div class="table-wrap"><table><thead><tr><th>First appeared</th><th>Ticker</th><th>Action</th><th class="n">Trading days so far</th><th class="n">To date vs XBI</th></tr></thead><tbody>{live_rows}</tbody></table></div>"""
         versus_block = f"""
   <h3 class="bucket-h">The agent on the funds' scorecard</h3>
   <p>The agent's historical picks go through the same arithmetic as the funds' new positions: the research-ready companies of the Serenity gate backtest (10 dates, 2019–2025, graded only on filings available on each date), measured from the first close after each date; the funds from the first close after each 13F went public. Excess return vs XBI over 120 trading days, share beating XBI, and the median of the largest fall from a running peak while held. The comparison was fixed before the results were read.</p>
@@ -1486,6 +1495,7 @@ def opinion_benchmark_section(root: Path) -> str:
   <div class="table-wrap"><table><thead><tr><th class="n">Rank</th><th>Who</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th></tr></thead><tbody>{league_rows}</tbody></table></div>
   <div class="table-wrap"><table><thead><tr><th>One year (252 trading days)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th></tr></thead><tbody>{year_rows}</tbody></table></div>
   {gp_block}
+  {live_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
     expert_block = f"""

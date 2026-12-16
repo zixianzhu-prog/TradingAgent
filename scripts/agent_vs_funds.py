@@ -67,7 +67,7 @@ def agent_picks(snaps: list[dict]) -> list[dict]:
     for s in snaps:
         for c in s["companies"]:
             g = (c.get("gates") or {}).get("decision")
-            if g:
+            if g in ("research-ready", "watch", "reject", "not-ai-medicine"):   # "incomplete" is still being graded
                 rows.append({"ticker": c["ticker"], "visible": s["as_of"], "group": g, "company": c.get("company")})
     return rows
 
@@ -134,6 +134,42 @@ def first_mover(ready: list[dict], funds: list[dict], days: int = LEAD) -> list[
     return out
 
 
+def live_record(snap_dir: Path, funds: list[dict], px: dict, start: str = "2026-11-01") -> dict:
+    """The agent's live tickets since the daily snapshots began: each buy/starter from the first day it appeared, from the
+    next close. Funds: 13F new positions public since `start`. Nothing is mature yet; to-date figures are interim only."""
+    xbi = px.get("XBI", {})
+    first = {}
+    for path in sorted(snap_dir.glob("*.json")):
+        try:
+            snap = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for t, x in (snap.get("tickets") or {}).items():
+            if x.get("action") in ("buy", "starter") and t not in first:
+                first[t] = {"ticker": t, "visible": snap.get("date") or path.stem, "action": x["action"], "limit": x.get("limit")}
+    def to_date(r):
+        series = px.get(r.get("ticker") or "") or {}
+        days = sorted(d for d in xbi if d > r["visible"])
+        if not series or not days:
+            return None
+        entry = next((d for d in sorted(series) if d >= days[0]), None)
+        if not entry:
+            return None
+        last, xl = max(series), max(xbi)
+        return {"sessions": len([d for d in days if d <= xl]), "excess": round(series[last] / series[entry] - 1 - (xbi[xl] / xbi[days[0]] - 1), 4)}
+    rows = []
+    for r in sorted(first.values(), key=lambda r: (r["visible"], r["ticker"])):
+        rows.append({**r, **(to_date(r) or {})})
+    recent = [e for e in funds if e["visible"] >= start and e.get("ticker")]
+    fund_rows = [x for x in (to_date(e) for e in recent) if x]
+    vals = [r["excess"] for r in rows if r.get("excess") is not None]
+    fvals = [r["excess"] for r in fund_rows]
+    matured = {h: sum(1 for r in rows if (r.get("sessions") or 0) >= h) for h in (20, 60, 120)}
+    return {"since": min((r["visible"] for r in rows), default=None), "tickets": rows, "matured": matured,
+            "agentToDate": {"n": len(vals), "median": round(statistics.median(vals), 4) if vals else None},
+            "fundsToDate": {"n": len(fvals), "median": round(statistics.median(fvals), 4) if fvals else None}}
+
+
 def league(funds: list[dict], agent: dict) -> list[dict]:
     rows = []
     for name in sorted({e["fund"] for e in funds}):
@@ -177,6 +213,15 @@ def render(p: dict) -> str:
         name = f"**{r['name']}**" if r["kind"] == "agent" else r["name"]
         lines.append(f"| {r.get('rank', '—')} | {name} | {r['n']} | {r['companies']} | {pct(r['median'])} | {pct(r['mean'])} | "
                      f"{hit(r['hit'])} | {pct(r['drawdown'])} | {r['missing']} |")
+    lv = p.get("live") or {}
+    if lv.get("tickets"):
+        lines += ["", "## 上线以来的真实记录（未成熟，只是中期数字）", "",
+                  f"每日快照从 {lv['since']} 起冻结每张单子。买入或试探仓第一次出现后，从下一个收盘价起算；基金用 2026-11 起公开的 13F 新建仓。"
+                  f"满 20/60/120 个交易日的单子：{lv['matured'][20]}/{lv['matured'][60]}/{lv['matured'][120]} 张。", "",
+                  f"至今相对 XBI：Agent {lv['agentToDate']['n']} 张中位数 {pct(lv['agentToDate']['median'])}；基金新建仓 {lv['fundsToDate']['n']} 次中位数 {pct(lv['fundsToDate']['median'])}。", "",
+                  "| 首次出现 | 公司 | 动作 | 限价 | 已过交易日 | 至今相对 XBI |", "|---|---|---|---:|---:|---:|"]
+        for r in lv["tickets"]:
+            lines.append(f"| {r['visible']} | {r['ticker']} | {r['action']} | {r.get('limit') or '—'} | {r.get('sessions', '—')} | {pct(r.get('excess'))} |")
     lines += ["", "## 1 年（252 个交易日）", "", "| 组 | 样本 | 中位数 | 平均 | 跑赢 |", "|---|---:|---:|---:|---:|"]
     for k, s in p["year"].items():
         lines.append(f"| {k} | {s['n']} | {pct(s['median'])} | {pct(s['mean'])} | {hit(s['hit'])} |")
@@ -234,7 +279,7 @@ def main() -> None:
                "agentRank": next((r.get("rank") for r in table if r["name"] == "Agent research-ready"), None),
                "year": {"Agent 门槛 + 价格区间": summary(gated, 252), "Agent research-ready": summary(ready, 252), "Agent watch": summary([r for r in picks if r["group"] == "watch"], 252),
                         "价格规则买入信号（事后补充）": summary(rule, 252), "同期基金新建仓": summary(window, 252), "全部基金新建仓": summary(funds, 252)},
-               "firstMover": first_mover(ready, funds),
+               "firstMover": first_mover(ready, funds), "live": live_record(ROOT / "state/daily-snapshots", funds, px),
                "picks": [{k: r.get(k) for k in ("ticker", "visible", "group", "outcomes", "drawdown")} for r in ready]}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")

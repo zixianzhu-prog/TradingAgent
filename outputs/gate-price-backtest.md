@@ -1,6 +1,6 @@
 # 门槛 + 价格区间回测
 
-生成时间：2026-12-16T15:35:57+00:00
+生成时间：2026-12-16T15:40:40+00:00
 
 Method (pre-registered 2026-12-16, before reading the results; see docs/agent-memory.md):
 - Only SEC XBRL facts filed on or before the date. Revenue basis: the latest quarter x 4 (Q4 = fiscal year less the
@@ -21,7 +21,7 @@ Method (pre-registered 2026-12-16, before reading the results; see docs/agent-me
 - research-ready 但高于限价（Agent 会等待的）：49 次，中位数 -17.1%，跑赢 31%。
 - 同期基金新建仓：1454 次，中位数 -7.4%，跑赢 42%。
 - 主检验（在区间内 vs 同期基金）p = 0.4331；次要（在区间内 vs 高于限价）p = 0.0645。
-- 算不出限价的：78 次（缺股价、缺股数、缺增速、外币申报，或市值和股数对不上）。
+- 算不出限价的：77 次（缺股价、缺股数、缺增速、外币申报，或市值和股数对不上）。
 
 - 第一次运行后补了两条数据检查（不改规则）：多类股公司没有封面总股数时改用当季加权平均股数；市值低于 500 万美元或市销率不在 0.05–200 倍之间的视为股价和股数对不上，剔除（BBLNF、IBIO）。
 
@@ -59,6 +59,53 @@ research-ready 在区间内 vs 其他在区间内的公司：p = 0.2299。
 | 筛到的全部公司高于限价 | 47 | -16.4% | 34% | 69 | -19.2% | 33% |
 | 最简单的基准：每个时点市销率最便宜的三分之一 | 18 | -7.3% | 39% | 19 | -12.9% | 32% |
 | same-window fund new positions | 744 | -9.5% | 42% | 710 | -5.9% | 43% |
+
+## 案例：最好和最差各 3 家（规则选出，不挑）
+
+research-ready 且在限价以内的公司，按 120 个交易日超额排序，每家公司只取一次，取最好 3 家和最差 3 家。
+
+### GLUE（2025-06-30，最好）
+
+- 当时的 AI 原文：We combine our artificial intelligence or “AI” / machine learning or “ML” engines with multiple proprietary experimental tools to identify therapeutically relevant target proteins amenable to degradation by our MGDs.
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=unknown；multi_node_control=partial；counter_thesis=pass
+- 限价：年化收入 340 百万美元（quarter x 4，2025-03-31），起始增速 +150.0%，基准倍数 7.96 倍，稀释 +11.6%/年，净负债 -83 百万美元；限价对应市值 3,490 百万美元，当时市值 277 百万美元（低于限价 -92.1%）
+- 之后 120 个交易日相对 XBI +188.5%，持有期最大回撤 -29.7%；1 年 +331.1%。
+
+### LNTH（2022-12-31，最好）
+
+- 当时的 AI 原文：PYLARIFY AI is artificial intelligence medical device software developed to assist with the reading and quantification of PYLARIFY scans.
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=pass；multi_node_control=pass；counter_thesis=pass
+- 限价：年化收入 957 百万美元（quarter x 4，2022-09-30），起始增速 +25.3%，基准倍数 7.81 倍，稀释 +1.6%/年，净负债 -91 百万美元；限价对应市值 7,308 百万美元，当时市值 3,508 百万美元（低于限价 -52.0%）
+- 之后 120 个交易日相对 XBI +64.9%，持有期最大回撤 -15.7%；1 年 +17.2%。
+
+### RDNT（2023-12-31，最好）
+
+- 当时的 AI 原文：We have also established an Artificial Intelligence (AI) division, that develops and deploys AI suites to enhance radiologist interpretations of breast, lung and prostate images.
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=partial；multi_node_control=partial；counter_thesis=pass
+- 限价：年化收入 1,608 百万美元（quarter x 4，2023-09-30），起始增速 +8.7%，基准倍数 8.45 倍，稀释 +11.8%/年，净负债 522 百万美元；限价对应市值 5,924 百万美元，当时市值 2,361 百万美元（低于限价 -60.2%）
+- 之后 120 个交易日相对 XBI +63.6%，持有期最大回撤 -9.6%；1 年 +101.4%。
+
+### DRIO（2025-06-30，最差）
+
+- 当时的 AI 原文：AI and Data-Driven Personalization Our proprietary AI and machine learning algorithms deliver highly personalized health insights and interventions, ensuring relevance and efficacy for each user.
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=partial；multi_node_control=partial；counter_thesis=pass
+- 限价：年化收入 27 百万美元（quarter x 4，2025-03-31），起始增速 +17.3%，基准倍数 7.96 倍，稀释 +25.0%/年，净负债 -9 百万美元；限价对应市值 66 百万美元，当时市值 29 百万美元（低于限价 -55.5%）
+- 之后 120 个交易日相对 XBI -67.3%，持有期最大回撤 -57.1%；1 年 -142.8%。
+
+### LNTH（2025-06-30，最差）
+
+- 当时的 AI 原文：• aPROMISE, or PYLARIFY AI, is artificial intelligence medical device software that is designed to allow HCPs and researchers to perform standardized quantitative assessment of PSMA PET/CT images in prostate cancer, including those images obtained by using PYLARIFY.
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=pass；multi_node_control=partial；counter_thesis=pass
+- 限价：年化收入 1,491 百万美元（quarter x 4，2025-03-31），起始增速 +0.8%，基准倍数 7.96 倍，稀释 +0.7%/年，净负债 -374 百万美元；限价对应市值 6,966 百万美元，当时市值 5,664 百万美元（低于限价 -18.7%）
+- 之后 120 个交易日相对 XBI -65.6%，持有期最大回撤 -40.2%；1 年 -55.7%。
+
+### CLOV（2022-06-30，最差）
+
+- 当时的 AI 原文：The Clover Assistant platform synthesizes comprehensive, longitudinal sets of data directly available to us as a health plan, generates clinically-focused machine learning, artificial intelligence, and rules-based insights, and drives action by surfacing the most relevant, personalized information t
+- 门槛：customer_dependency=pass；supply_chain_map=pass；earnings_validation=pass；chokepoint_evidence=partial；multi_node_control=partial；counter_thesis=pass
+- 限价：年化收入 3,498 百万美元（quarter x 4，2022-03-31），起始增速 +118.8%，基准倍数 7.81 倍，稀释 +3.0%/年，净负债 -331 百万美元；限价对应市值 48,365 百万美元，当时市值 1,012 百万美元（低于限价 -97.9%）
+- 之后 120 个交易日相对 XBI -64.6%，持有期最大回撤 -71.7%；1 年 -70.5%。
+
 
 ## 每一次（research-ready）
 

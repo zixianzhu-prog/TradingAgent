@@ -1,6 +1,6 @@
 # Agent 和专业基金同场比较
 
-生成时间：2026-12-16T15:36:44+00:00
+生成时间：2026-12-16T15:42:33+00:00
 
 Method (pre-registered 2026-12-16, before reading the results; see docs/agent-memory.md):
 - Agent picks: the research-ready companies of the Serenity gate backtest at its 10 dates (2019-2025), graded only on
@@ -55,7 +55,7 @@ Method (pre-registered 2026-12-16, before reading the results; see docs/agent-me
 | 21 | Cormorant Asset Management | 118 | 101 | -13.8% | +0.5% | 41% | -43.8% | 91 |
 | 22 | **Agent research-ready** | 83 | 28 | -14.9% | -6.1% | 37% | -43.2% | 18 |
 | 23 | RA Capital Management | 119 | 108 | -15.0% | -4.7% | 36% | -44.1% | 66 |
-| 24 | **Agent 筛到的全部公司** | 191 | 60 | -16.4% | -6.1% | 35% | -45.1% | 64 |
+| 24 | **Agent 筛到的全部公司** | 190 | 60 | -16.3% | -5.8% | 35% | -45.1% | 64 |
 | 25 | EcoR1 Capital | 122 | 96 | -17.2% | -11.3% | 34% | -41.2% | 71 |
 | 26 | Ally Bridge Group | 110 | 90 | -19.3% | -13.1% | 31% | -44.0% | 65 |
 | 27 | Fairmount Funds Management | 34 | 31 | -19.4% | -4.3% | 29% | -38.5% | 21 |
@@ -63,6 +63,21 @@ Method (pre-registered 2026-12-16, before reading the results; see docs/agent-me
 | 29 | **Agent watch** | 68 | 37 | -22.6% | -11.8% | 31% | -48.3% | 40 |
 | — | Baker Bros. Advisors | 8 | 8 | +6.3% | +21.1% | 50% | -40.6% | 2 |
 | — | Adage Capital | 5 | 5 | -39.1% | -24.7% | 40% | -15.3% | 2 |
+
+## 上线以来的真实记录（未成熟，只是中期数字）
+
+每日快照从 2026-11-30 起冻结每张单子。买入或试探仓第一次出现后，从下一个收盘价起算；基金用 2026-11 起公开的 13F 新建仓。满 20/60/120 个交易日的单子：0/0/0 张。
+
+至今相对 XBI：Agent 6 张中位数 -7.3%；基金新建仓 115 次中位数 -1.0%。
+
+| 首次出现 | 公司 | 动作 | 限价 | 已过交易日 | 至今相对 XBI |
+|---|---|---|---:|---:|---:|
+| 2026-11-30 | CAI | starter | 33.12 | 10 | -8.2% |
+| 2026-11-30 | CERT | starter | 13.79 | 10 | -6.4% |
+| 2026-11-30 | HNGE | starter | 149.39 | 10 | +11.2% |
+| 2026-11-30 | SDGR | buy | 27.93 | 10 | -14.3% |
+| 2026-11-30 | SOPH | buy | 8.32 | 10 | +0.0% |
+| 2026-11-30 | TEM | buy | 65.99 | 10 | -8.6% |
 
 ## 1 年（252 个交易日）
 
