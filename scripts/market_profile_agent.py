@@ -13,6 +13,7 @@ def calculate_profile(closes: list[float], volumes: list[float], market_cap: flo
     dollar_volumes = [close * volume for close, volume in pairs[-60:]]
     returns = [pairs[i][0] / pairs[i - 1][0] - 1 for i in range(1, len(pairs)) if pairs[i - 1][0] > 0]
     average_dollar_volume = mean(dollar_volumes) if dollar_volumes else None
+    momentum_60d = pairs[-1][0] / pairs[-60][0] - 1 if len(pairs) >= 60 and pairs[-60][0] > 0 else None
     if average_dollar_volume is None:
         liquidity = "unknown"
     elif average_dollar_volume >= 2_000_000:
@@ -27,6 +28,7 @@ def calculate_profile(closes: list[float], volumes: list[float], market_cap: flo
         "averageDollarVolume60d": round(average_dollar_volume, 2) if average_dollar_volume is not None else None,
         "medianDollarVolume60d": round(median(dollar_volumes), 2) if dollar_volumes else None,
         "annualizedVolatility": round(stdev(returns) * math.sqrt(252), 6) if len(returns) > 1 else None,
+        "momentum60d": round(momentum_60d, 6) if momentum_60d is not None else None,
         "observations": len(pairs),
         "liquidityStatus": liquidity,
     }
@@ -90,7 +92,7 @@ def main() -> None:
     profiles, errors = fetch_profiles(tickers, financial_caps, previous)
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "method": "60-session adjusted-close dollar volume and volatility; market cap uses filing-derived financial scenarios when available, otherwise public market metadata.",
+        "method": "60-session adjusted-close dollar volume, momentum and volatility; market cap uses filing-derived financial scenarios when available, otherwise public market metadata.",
         "companies": profiles,
         "errors": errors,
         "summary": {
@@ -101,12 +103,13 @@ def main() -> None:
             "errors": len(errors),
         },
     }
-    lines = ["# Market Profile and Liquidity Audit", "", "> Hidden Gems 的市值、平均成交额和波动核验。市场数据失败时明确显示 cached/unavailable，不会把缺失值当作通过。", "", "| 股票 | 市值 | 60日平均成交额 | 流动性 | 年化波动 | 状态 |", "|---|---:|---:|---|---:|---|"]
+    lines = ["# Market Profile and Liquidity Audit", "", "> Hidden Gems 的市值、平均成交额、过去60日动量和波动核验。市场数据失败时明确显示 cached/unavailable，不会把缺失值当作通过。", "", "| 股票 | 市值 | 60日平均成交额 | 流动性 | 60日动量 | 年化波动 | 状态 |", "|---|---:|---:|---|---:|---:|---|"]
     for row in sorted(profiles, key=lambda item: item["ticker"]):
         cap = f"${row['marketCapM']/1000:.2f}B" if row.get("marketCapM") is not None else "—"
         volume = f"${row['averageDollarVolume60d']/1_000_000:.2f}M" if row.get("averageDollarVolume60d") is not None else "—"
+        momentum = f"{row['momentum60d']:+.1%}" if row.get("momentum60d") is not None else "—"
         vol = f"{row['annualizedVolatility']:.1%}" if row.get("annualizedVolatility") is not None else "—"
-        lines.append(f"| {row['ticker']} | {cap} | {volume} | {row['liquidityStatus']} | {vol} | {row['dataStatus']} |")
+        lines.append(f"| {row['ticker']} | {cap} | {volume} | {row['liquidityStatus']} | {momentum} | {vol} | {row['dataStatus']} |")
     state_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1354,6 +1354,76 @@ def opinion_benchmark_section(root: Path) -> str:
         f'<tr><td>{esc(r.get("filed") or "")}</td><td>{esc(r["fund"])}</td><td class="tk">{esc(r.get("ticker") or "")}</td>'
         f'<td>{esc(r.get("form") or "")}</td><td class="n">{"—" if r.get("percent") is None else format(r["percent"] / 100, ".1%")}</td>'
         f'<td>{"initial" if r.get("initial") else "amendment"}</td></tr>' for r in funds[:20])
+    expert = load(root / "state/expert-investor-benchmark.json", {})
+    expert_summary = expert.get("summary", {})
+    overlap = expert.get("overlap", {})
+    labels = {"qualified": "qualified", "measured-not-qualified": "measured, did not qualify",
+              "insufficient-sample": "insufficient sample"}
+    track_rows = "".join(
+        f'<tr><td>{esc(r.get("name") or r.get("id") or "")}</td><td>{esc(r.get("type") or "")}</td>'
+        f'<td class="n">{(r.get("pipeline") or {}).get("waiting120", 0)}</td>'
+        f'<td class="n">{(r.get("horizons", {}).get("120") or {}).get("samples", 0)}</td>'
+        f'<td class="n">{"—" if (r.get("horizons", {}).get("120") or {}).get("hitRate") is None else format((r.get("horizons", {}).get("120") or {})["hitRate"], ".0%")}</td>'
+        f'<td class="n">{"—" if (r.get("horizons", {}).get("120") or {}).get("meanSignedExcessXbi") is None else format((r.get("horizons", {}).get("120") or {})["meanSignedExcessXbi"], "+.1%")}</td>'
+        f'<td>{esc(labels.get(r.get("status"), r.get("status") or ""))}</td></tr>'
+        for r in expert.get("trackRecords", []))
+    overlap_names = ", ".join(overlap.get("observedResearchOverlap", [])) or "none"
+    qualified_names = ", ".join(overlap.get("qualifiedResearchOverlap", [])) or "none"
+    provisional_names = ", ".join(overlap.get("provisionalResearchOverlap", [])) or "none"
+    convergence = expert.get("topChoiceConvergence", {})
+    convergence_summary = convergence.get("summary", {})
+    convergence_labels = {
+        "qualified-benchmark-overlap": "qualified benchmark overlap",
+        "historical-candidate-overlap": "historical candidate; holdout pending",
+        "priority-fund-overlap": "priority-fund corroboration; performance unvalidated",
+        "specialist-fund-overlap": "specialist-fund corroboration; performance unvalidated",
+        "independent-agent-only": "no fund overlap yet",
+    }
+    def fund_links(matches: list[dict], priority: bool) -> str:
+        rows = [r for r in matches if bool(r.get("priorityFund")) is priority]
+        parts = []
+        for row in rows:
+            name, url = esc(row.get("expert") or ""), str(row.get("sourceUrl") or "")
+            parts.append(f'<a href="{esc(url)}">{name}</a>' if url.startswith(("http://", "https://")) else name)
+        return ", ".join(parts) or "—"
+    convergence_rows = "".join(
+        f'<tr><td class="n">{row["rank"]}</td><td class="tk">{esc(row["ticker"])}</td>'
+        f'<td>{esc(row.get("action") or "")}</td><td>{fund_links(row.get("fundMatches", []), True)}</td>'
+        f'<td>{fund_links(row.get("fundMatches", []), False)}</td>'
+        f'<td>{esc(convergence_labels.get(row.get("convergenceLevel"), row.get("convergenceLevel") or ""))}</td></tr>'
+        for row in convergence.get("choices", []))
+    negative_control = convergence.get("negativeControl", {})
+    ready_rate = negative_control.get("researchReadyRate")
+    other_rate = negative_control.get("otherRankedRate")
+    p_value = negative_control.get("oneSidedHypergeometricP")
+    negative_control_block = f"""
+  <h4>Negative control: is the overlap enriched?</h4>
+  <p>{negative_control.get('researchReadyPriorityMatches', 0)} of {negative_control.get('researchReady', 0)} research-ready names overlap a top fund ({'—' if ready_rate is None else format(ready_rate, '.1%')}), versus {negative_control.get('otherRankedPriorityMatches', 0)} of {negative_control.get('otherRanked', 0)} other ranked candidates ({'—' if other_rate is None else format(other_rate, '.1%')}). One-sided hypergeometric p = {'—' if p_value is None else format(p_value, '.3f')}.</p>
+  <p class="note">{'There is no evidence of overlap enrichment yet; matching names remain corroboration only.' if negative_control.get('interpretation') == 'not-enriched' else 'The enrichment is exploratory and still requires an independent holdout sample.'}</p>""" if negative_control else ""
+    composite = expert.get("topFundComposite", {})
+    composite_pipeline = composite.get("pipeline", {})
+    composite_primary = (composite.get("horizons") or {}).get("120", {})
+    composite_block = f"""
+  <h4>Pre-registered top-fund composite</h4>
+  <p>The five top funds are pooled without multiplying the same company thesis: {composite_pipeline.get('fundEpisodes', 0)} fund-level episodes become {composite_pipeline.get('independentTickerTheses', 0)} independent ticker theses after collapsing {composite_pipeline.get('collapsedCrossFundDuplicates', 0)} cross-fund duplicates. {composite_pipeline.get('multiFundConsensus', 0)} theses have at least two top funds.</p>
+  <p><strong>{composite_pipeline.get('mature120', 0)} mature 120-session outcomes; {composite_pipeline.get('waiting120', 0)} waiting.</strong> Hit rate: {'—' if composite_primary.get('hitRate') is None else format(composite_primary['hitRate'], '.0%')}; mean signed excess versus XBI: {'—' if composite_primary.get('meanSignedExcessXbi') is None else format(composite_primary['meanSignedExcessXbi'], '+.1%')}. Status: {esc(composite.get('status') or '—')}.</p>
+  <p class="note">The composite uses the same fixed 20-sample qualification threshold as an individual fund. Pooling accelerates observation; it does not lower the bar.</p>""" if composite else ""
+    convergence_block = f"""
+  <h3 class="bucket-h">Our top choices × top specialist funds</h3>
+  <p>The agent ranks companies first from Serenity evidence and valuation, then checks fund disclosures afterward. A match never raises the Serenity score and never triggers an order. “Top funds” here means the five preselected specialist funds—Baker Brothers, RA Capital, Perceptive, RTW and Cormorant—while other curated life-science investors are shown separately.</p>
+  <p class="status-banner"><strong>{convergence_summary.get('withAnySpecialist', 0)} of {convergence_summary.get('rankedResearchReady', 0)} ranked research-ready choices overlap a specialist fund.</strong> {convergence_summary.get('withPriorityFund', 0)} overlap a preselected top fund; {convergence_summary.get('withQualifiedBenchmark', 0)} are backed by a formally qualified benchmark.</p>
+  {composite_block}
+  {negative_control_block}
+  <div class="table-wrap"><table><thead><tr><th class="n">Agent rank</th><th>Ticker</th><th>Action</th><th>Top-fund match</th><th>Other specialist match</th><th>Evidence level</th></tr></thead><tbody>{convergence_rows or '<tr><td colspan="6">No ranked research-ready choice yet.</td></tr>'}</tbody></table></div>
+  <p class="note">This is independent convergence, not copy-trading: SEC filings are delayed, and the fund may own a company for reasons different from the agent’s thesis.</p>""" if convergence else ""
+    expert_block = f"""
+  <h3 class="bucket-h">Does matching an expert validate the agent?</h3>
+  <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
+  <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
+  {convergence_block}
+  <p class="note">Fund sample pipeline: {expert_summary.get('rawDirectionalFundDisclosures', expert_summary.get('directionalFundSignals', 0))} raw directional disclosures; {expert_summary.get('directionalFundSignals', 0)} independent thesis episodes after collapsing {expert_summary.get('collapsedDuplicateDisclosures', 0)} repeated filings; {expert_summary.get('matureFund120', 0)} mature at 120 sessions; {expert_summary.get('waitingFund120', 0)} waiting to mature.</p>
+  <div class="table-wrap"><table><thead><tr><th>Investor / fund</th><th>Type</th><th class="n">Waiting 120 days</th><th class="n">Mature 120-day calls</th><th class="n">Hit rate</th><th class="n">Signed excess vs XBI</th><th>Status</th></tr></thead><tbody>{track_rows or '<tr><td colspan="7">No measurable track record yet.</td></tr>'}</tbody></table></div>
+  <p class="note">A same-stock match is never presented as proof. Retrospective matches and misses remain separate from decisions that were actually frozen at the time.</p>""" if expert else ""
     return f"""<section class="section" id="opinion-benchmark" aria-labelledby="opinion-h">
   <h2 id="opinion-h">Public biotech views vs Serenity</h2>
   <p>Brad Loncar is the industry radar, Adam Feuerstein the clinical skeptic, and Peter Kolchinsky/RA Capital the science, economics and policy view. A view enters the test only with a ticker, direction, original timestamp, exact quote and falsifier. Its return starts when this project first freezes it—not from an old article date. Baker Bros, RA Capital, Perceptive, RTW and Cormorant filings are shown separately as capital context, never as automatic recommendations.</p>
@@ -1361,6 +1431,7 @@ def opinion_benchmark_section(root: Path) -> str:
   <h3 class="bucket-h">Selected specialist-fund ownership (Schedule 13D/13G)</h3>
   <div class="table-wrap"><table><thead><tr><th>Date</th><th>Fund</th><th>Ticker</th><th>Filing</th><th class="n">Stake</th><th>Type</th></tr></thead><tbody>{fund_rows or '<tr><td colspan="6">No matching filings.</td></tr>'}</tbody></table></div>
   <p class="note">Current sample: {len(calls)} frozen public calls and {len(funds)} matching fund filings. Performance appears only after 20/60/120/250 trading sessions; until then no source is described as more accurate.</p>
+  {expert_block}
 </section>"""
 
 
@@ -2549,7 +2620,6 @@ def render_html(payload: dict, root: Path = ROOT) -> str:
 {departure_section(root)}
 {management_radar_section(root)}
 {candidate_filter_section(root)}
-{blind_test_section(root)}
 {opinion_benchmark_section(root)}
 {small_caps_section(root)}
 {deals_section(root)}

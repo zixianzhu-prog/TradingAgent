@@ -48,6 +48,60 @@ def rank_note(ranking: list[dict], tickets: dict) -> str:
     return f"{top} 排名第一，当前动作是{ACTION_ZH.get(tk.get('action'), '等待')}。"
 
 
+def fund_convergence_block(expert: dict) -> tuple[str, str]:
+    """Compact Peter-facing table: rank first, specialist-fund overlap second."""
+    block = expert.get("topChoiceConvergence", {})
+    summary = block.get("summary", {})
+    control = block.get("negativeControl", {})
+    ready_rate = control.get("researchReadyRate")
+    other_rate = control.get("otherRankedRate")
+    p_value = control.get("oneSidedHypergeometricP")
+    composite = expert.get("topFundComposite", {})
+    cp = composite.get("pipeline", {})
+    composite_text = ""
+    if composite:
+        composite_text = (f" 预注册顶级基金组合把同一股票的跨基金重复披露合并后，有 "
+                          f"{cp.get('independentTickerTheses', 0)} 个独立公司论点；"
+                          f"{cp.get('mature120', 0)} 个已满120日，{cp.get('waiting120', 0)} 个等待，"
+                          "目前仍不够正式合格。")
+    paired = expert.get("pairedBlindTest", {})
+    agent_only = (((paired.get("agentOrigin") or {}).get("cohorts") or {}).get("agentOnly") or {})
+    paired_text = ""
+    if paired:
+        paired_text = (f" Agent-only 事前组已登记 {agent_only.get('frozenEpisodes', 0)} 个独立论点"
+                       f"（{('、'.join(agent_only.get('tickers', [])) or '暂无')}）；"
+                       f"市值/阶段/动量匹配对照已冻结 {(paired.get('matchedControls') or {}).get('frozenPairs', 0)} 对，"
+                       "旧判断不使用后来数据倒填。")
+    control_text = ""
+    if control:
+        control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "
+                        f"{'—' if ready_rate is None else format(ready_rate, '.1%')}，其他已排名候选为 "
+                        f"{'—' if other_rate is None else format(other_rate, '.1%')}"
+                        f"（p={'—' if p_value is None else format(p_value, '.3f')}）；"
+                        f"{'目前还没有富集证据。' if control.get('interpretation') == 'not-enriched' else '目前仅为探索性富集。'}")
+    headline = (f"{summary.get('rankedResearchReady', 0)} 家已排名的 research-ready 候选中，"
+                f"{summary.get('withAnySpecialist', 0)} 家与专业生命科学基金重合，"
+                f"其中 {summary.get('withPriorityFund', 0)} 家与预先选定的顶级基金重合。"
+                "基金重合不参与 Serenity 排名，也不会自动触发买入。" + composite_text + paired_text + control_text)
+    labels = {"qualified-benchmark-overlap": "正式合格 benchmark",
+              "historical-candidate-overlap": "历史候选，待留出期",
+              "priority-fund-overlap": "顶级基金独立印证，业绩待验证",
+              "specialist-fund-overlap": "专业基金独立印证，业绩待验证",
+              "independent-agent-only": "暂无基金重合"}
+    rows = []
+    for row in block.get("choices", []):
+        matches = []
+        for match in row.get("fundMatches", []):
+            name, url = esc(match.get("expert") or ""), str(match.get("sourceUrl") or "")
+            matches.append(f'<a href="{esc(url)}" rel="noopener" target="_blank">{name}</a>'
+                           if url.startswith(("http://", "https://")) else name)
+        rows.append(f'<tr><td>{row["rank"]}</td><td><b>{esc(row["ticker"])}</b></td>'
+                    f'<td>{esc(ACTION_ZH.get(row.get("action"), row.get("action") or "—"))}</td>'
+                    f'<td>{"、".join(matches) or "—"}</td>'
+                    f'<td>{esc(labels.get(row.get("convergenceLevel"), "—"))}</td></tr>')
+    return headline, "".join(rows) or '<tr><td colspan="5">目前没有已排名的 research-ready 候选。</td></tr>'
+
+
 ITEM_ZH = {"2.02": "季报", "5.02": "高管变动", "1.01": "重大协议", "8.01": "其他事项"}
 
 
@@ -415,6 +469,8 @@ def build() -> str:
         "WEIGHT": f"{(payload.get('totals') or {}).get('positionPct', 0) * 100:g}%",
         "MATURED": matured,
         "RANK_NOTE": rank_note(ranking, tickets),
+        "FUND_SUMMARY": fund_convergence_block(load("state/expert-investor-benchmark.json", {}))[0],
+        "FUND_ROWS": fund_convergence_block(load("state/expert-investor-benchmark.json", {}))[1],
         "PRICE_DATE": max((x.get("priceDate") or "" for x in tickets.values()), default=""),
         "REPLAY_TEXT": (f"回放 {len(replay)} 次疫情：{'、'.join(hits) or '无'} 提前检出，{'、'.join(misses) or '无'} 漏检" if replay else "尚未回放"),
         "REPLAY_SCORE": f"{len(hits)} / {len(replay)}" if replay else "—",
@@ -440,7 +496,7 @@ def build() -> str:
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
-        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR", "XCHECK", "DEP_EVIDENCE", "DEP_LIVE") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
+        safe = value if key in ("UNDER1B", "ROWS", "READINESS", "NEWCO", "EVENTS", "SBIR", "XCHECK", "DEP_EVIDENCE", "DEP_LIVE", "FUND_ROWS") else esc(value)   # UNDER1B is built from escaped parts; ROWS is JSON
         text = text.replace("{{" + key + "}}", str(safe))
     leftover = re.findall(r"\{\{\w+\}\}", text)
     if leftover:

@@ -321,8 +321,6 @@ if [ ! -f "$SCREEN_STATE" ] || [ -n "$(find "$SCREEN_STATE" -mtime +6 2>/dev/nul
     fi
     # Diagnostics unit economics quoted from 10-K/10-Q (tests, revenue per test, margin, payers).
     PYTHONPATH=scripts python3 scripts/diagnostics_economics.py || note_fail "Diagnostics economics failed; keeping the last result"
-    # Blind test: freeze this week's calls from the agent, a plain web-search model and a mechanical rule (once a week).
-    PYTHONPATH=scripts python3 scripts/blind_test.py --freeze || note_fail "Blind-test freeze failed; it retries on the next deep run"
     fi
   fi
   # Upstream bottleneck map and Serenity evidence packets for newly shortlisted names.
@@ -411,6 +409,11 @@ trend-agent/.venv/bin/python scripts/event_outcome_evaluator.py \
   --markdown-output outputs/event-prediction-validation.md
 # Specialist funds' 13D/13G/13F moves against the Serenity grade frozen on the same day, both scored against XBI.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/fund_vs_serenity.py || note_fail "Fund-vs-Serenity comparison failed; keeping the last result"
+# Pre-registered expert benchmark: first test whether an investor has enough
+# forward observations to qualify, then report independent stock overlap.
+# Same-ticker overlap alone is never described as proof of forecasting skill.
+PYTHONPATH=scripts python3 scripts/expert_investor_benchmark.py \
+  || note_fail "Expert-investor benchmark failed; keeping the last result"
 # Who presents at which medical or investor meeting, from the companies' own 8-K releases; key people matched by name.
 PYTHONPATH=scripts python3 scripts/conference_signals.py || note_fail "Conference signals failed; keeping the last result"
 # Freeze Serenity research tiers (weekly or on change) in the same ledger, score them
@@ -452,9 +455,8 @@ if [ "$AGENT_MODE" = "deep" ]; then
 else
   PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --no-model || note_fail "Candidate filter failed; keeping the last result"
 fi
-# Forward record: freeze today's tickets (append-only, committed) and score earlier calls against XBI.
+# Forward record: freeze today's tickets (append-only) for benchmark comparison against XBI.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_ledger.py || note_fail "ticket ledger skipped"
-PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/blind_test.py --score || note_fail "blind-test scoring skipped"
 write_status "finishing"  # the final page build shows any soft failures recorded so far
 # Is every source on schedule? A stale price, ticket, gate or news feed puts a red alert at the top of the page.
 # New names reach the hard filter only after a Serenity review. Each deep run reviews up to SERENITY_NEW_MAX (default 3)

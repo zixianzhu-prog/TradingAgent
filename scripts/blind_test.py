@@ -341,6 +341,21 @@ def score(ledger: list[dict], closes: dict[str, dict[str, float]], cache: dict, 
             if raw <= CRASH:
                 g["crashes"] += 1
                 g["crashesHeld"] += actions.get(t) in HOLD
+    call_outcomes = []
+    for row in ledger:
+        if row.get("system") != "serenity-agent":
+            continue
+        for call in row.get("calls", []):
+            if call.get("action") not in HOLD:
+                continue
+            horizons = {}
+            for horizon in HORIZONS:
+                excess = forward(closes.get(call.get("ticker"), {}), bench, row["week"], horizon)
+                if excess is not None:
+                    horizons[str(horizon)] = {"excessXbi": excess, "signedExcessXbi": excess,
+                                              "directionHit": excess > 0, "maxDrawdown": None}
+            call_outcomes.append({"week": row["week"], "ticker": call.get("ticker"),
+                                  "action": call.get("action"), "horizons": horizons})
     out = {}
     for name, g in sorted(groups.items()):
         checked = g["citations"]["verified"] + g["citations"]["numbers_only"] + g["citations"]["not_found"]
@@ -353,6 +368,7 @@ def score(ledger: list[dict], closes: dict[str, dict[str, float]], cache: dict, 
                      "ic": {str(h): v for h, v in ic.items()}, "crashes": g["crashes"], "crashesHeld": g["crashesHeld"],
                      "randomPercentile20d": round(mean(g["randomPercentile"]), 1) if g["randomPercentile"] else None}
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "weeks": weeks, "groups": out,
+            "callOutcomes": call_outcomes,
             "verdict": verdict(len(weeks), out)}
 
 

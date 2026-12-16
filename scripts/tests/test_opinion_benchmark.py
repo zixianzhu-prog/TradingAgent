@@ -54,6 +54,12 @@ def test_negative_call_scores_falling_stock_as_correct():
     scored = ob.score_calls(calls, {"XBI": series(100, 0), "TEM": series(10, -0.01)})
     row = next(item for item in scored if item["horizon"] == 20)
     assert row["directionCorrect"] is True and row["signedExcess"] > 0
+    assert row["maxDrawdown"] < 0
+
+
+def test_max_drawdown_uses_peak_inside_holding_window():
+    prices = {"2026-01-01": 100, "2026-01-02": 120, "2026-01-03": 90, "2026-01-04": 95}
+    assert ob.max_drawdown(prices, "2026-01-01", "2026-01-04") == -0.25
 
 
 def test_selected_funds_are_context_not_generic_owners():
@@ -67,6 +73,16 @@ def test_selected_funds_are_context_not_generic_owners():
     assert len(rows) == 1 and rows[0]["fund"] == "RA Capital"
 
 
+def test_explicit_specialist_label_is_not_limited_to_demo_five():
+    ownership = {"filings": [{
+        "reportingPerson": "EcoR1 Capital LLC", "specialistFund": "EcoR1 Capital", "ticker": "AAA",
+        "filed": "2026-11-16", "form": "SC 13G", "percent": 8.1, "initial": True,
+        "intentClass": "passive", "url": "https://sec.gov/e"
+    }]}
+    rows = ob.specialist_signals(ownership, CONFIG)
+    assert len(rows) == 1 and rows[0]["fund"] == "EcoR1 Capital"
+
+
 def test_selected_fund_13f_changes_are_joined_but_kept_separate():
     holdings = {"companies": {"IRD": [
         {"fund": "RA Capital Management", "filer": "RA CAPITAL MANAGEMENT LP", "period": "2026-09-30",
@@ -78,3 +94,13 @@ def test_selected_fund_13f_changes_are_joined_but_kept_separate():
     rows = ob.specialist_13f_signals(holdings, CONFIG)
     assert len(rows) == 1
     assert rows[0]["fund"] == "RA Capital" and rows[0]["change"] == "new"
+
+
+def test_curated_13f_universe_is_not_limited_to_demo_five():
+    holdings = {"companies": {"AAA": [{
+        "fund": "EcoR1 Capital", "filer": "ECOR1 CAPITAL LLC", "period": "2026-09-30",
+        "filed": "2026-11-16", "change": "new", "shares": 10, "sharesBefore": 0,
+        "valueUsd": 1000, "url": "https://sec.gov/e"
+    }]}}
+    rows = ob.specialist_13f_signals(holdings, CONFIG)
+    assert len(rows) == 1 and rows[0]["fund"] == "EcoR1 Capital"

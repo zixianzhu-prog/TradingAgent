@@ -39,6 +39,7 @@ run_step event_calendar env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scri
 run_step candidate_filter env PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --no-model
 run_step daily_changes python3 scripts/daily_changes.py
 run_step data_freshness python3 scripts/data_freshness.py
+run_step expert_investor_benchmark env PYTHONPATH=scripts python3 scripts/expert_investor_benchmark.py
 run_step build_top5_brief trend-agent/.venv/bin/python scripts/build_top5_brief.py
 run_step translate_page python3 scripts/translate_page.py
 run_step build_peter_brief python3 scripts/build_peter_brief.py

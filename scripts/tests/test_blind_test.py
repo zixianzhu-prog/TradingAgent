@@ -53,11 +53,16 @@ def test_score_counts_crash_held_and_basket():
     calls = [{"ticker": "UP", "action": "buy", "confidence": 90, "risks": []},
              {"ticker": "CRASH", "action": "starter", "confidence": 10, "risks": []},
              {"ticker": "FLAT", "action": "wait", "confidence": 50, "risks": []}]
-    ledger = [{"week": "2026-11-09", "group": "A", "system": "a", "universe": ["UP", "CRASH", "FLAT"], "calls": calls}]
+    ledger = [{"week": "2026-11-09", "group": "A", "system": "serenity-agent",
+               "universe": ["UP", "CRASH", "FLAT"], "calls": calls}]
     out = bt.score(ledger, closes, {}, fetch=lambda u: None)
     a = out["groups"]["A"]
     assert a["crashes"] == 1 and a["crashesHeld"] == 1
     assert a["basketExcess"]["20"]["weeks"] == 1
+    outcomes = {row["ticker"]: row for row in out["callOutcomes"]}
+    assert outcomes["UP"]["horizons"]["20"]["directionHit"] is True
+    assert outcomes["CRASH"]["horizons"]["20"]["directionHit"] is False
+    assert "FLAT" not in outcomes
     assert "too early" in out["verdict"]
 
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from datetime import date, datetime, timezone
 from pathlib import Path
 from statistics import mean
@@ -25,6 +26,39 @@ FUND_13F = ROOT / "state/fund-13f.json"
 TICKETS = ROOT / "outputs/order-ticket-ledger.jsonl"
 HORIZONS = (20, 60, 120, 250)
 STANCES = {"positive", "negative", "neutral"}
+
+
+def fund_id(name: str) -> str:
+    """Stable local identifier for a curated specialist fund."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def curated_fund(name: str, config: dict, *, allow_specialist_label: str = "") -> dict | None:
+    """Resolve a fund against either the display config or the 13F specialist universe.
+
+    ``state/fund-13f.json`` is already restricted to the manually curated
+    specialist universe in ``fund_13f.FUNDS``.  13D/G rows carry an explicit
+    ``specialistFund`` label from the ownership parser.  We use those two
+    provenance signals instead of limiting the benchmark to the five funds
+    listed for the original demo.
+    """
+    low = (name or "").lower()
+    for row in config.get("capitalBehavior", []):
+        aliases = [row.get("name", ""), *row.get("aliases", [])]
+        if any(alias and alias.lower() in low for alias in aliases):
+            return row
+    try:
+        from fund_13f import FUNDS
+    except ImportError:
+        FUNDS = {}
+    candidate = f"{name} {allow_specialist_label}".lower()
+    for display, search in FUNDS.items():
+        if display.lower() in candidate or search.lower() in candidate:
+            return {"id": fund_id(display), "name": display}
+    if allow_specialist_label:
+        label = allow_specialist_label.strip()
+        return {"id": fund_id(label), "name": label}
+    return None
 
 
 def load(path: Path, default):
@@ -114,6 +148,17 @@ def close_on_or_before(series: dict[str, float], day: str) -> tuple[str, float] 
     return (max(days), series[max(days)]) if days else None
 
 
+def max_drawdown(series: dict[str, float], start: str, end: str) -> float | None:
+    values = [price for day, price in sorted(series.items()) if start <= day <= end]
+    if not values:
+        return None
+    peak, worst = values[0], 0.0
+    for value in values:
+        peak = max(peak, value)
+        worst = min(worst, value / peak - 1)
+    return worst
+
+
 def forward(series: dict[str, float], benchmark: dict[str, float], start: str, sessions: int) -> dict | None:
     base = close_on_or_before(benchmark, start)
     if not base:
@@ -129,7 +174,9 @@ def forward(series: dict[str, float], benchmark: dict[str, float], start: str, s
     stock_return = stock1[1] / stock0[1] - 1
     benchmark_return = benchmark[end] / base[1] - 1
     return {"startDate": base[0], "endDate": end, "return": stock_return,
-            "benchmarkReturn": benchmark_return, "excess": stock_return - benchmark_return}
+            "benchmarkReturn": benchmark_return, "excess": stock_return - benchmark_return,
+            "maxDrawdown": max_drawdown(series, base[0], end),
+            "benchmarkMaxDrawdown": max_drawdown(benchmark, base[0], end)}
 
 
 def score_calls(ledger: list[dict], closes: dict[str, dict[str, float]]) -> list[dict]:
@@ -158,15 +205,18 @@ def summarize_scores(rows: list[dict]) -> dict[str, dict]:
         groups.setdefault(row["leaderId"], []).append(row)
     return {leader: {"observations": len(items),
                      "meanSignedExcess": round(mean(row["signedExcess"] for row in items), 4),
-                     "directionAccuracy": round(mean(row["directionCorrect"] for row in items), 3)}
+                     "directionAccuracy": round(mean(row["directionCorrect"] for row in items), 3),
+                     "meanMaxDrawdown": round(mean(row["maxDrawdown"] for row in items
+                                                   if row.get("maxDrawdown") is not None), 4)
+                     if any(row.get("maxDrawdown") is not None for row in items) else None}
             for leader, items in groups.items()}
 
 
 def specialist_signals(ownership: dict, config: dict) -> list[dict]:
-    funds, out = config.get("capitalBehavior", []), []
+    out = []
     for filing in ownership.get("filings", []):
         name = " ".join(str(filing.get(key) or "") for key in ("reportingPerson", "specialistFund"))
-        fund = next((row for row in funds if any(alias.lower() in name.lower() for alias in row.get("aliases", []))), None)
+        fund = curated_fund(name, config, allow_specialist_label=str(filing.get("specialistFund") or ""))
         if fund:
             out.append({"fundId": fund["id"], "fund": fund["name"], "ticker": filing.get("ticker"),
                         "filed": filing.get("filed"), "form": filing.get("form"), "percent": filing.get("percent"),
@@ -176,12 +226,12 @@ def specialist_signals(ownership: dict, config: dict) -> list[dict]:
 
 
 def specialist_13f_signals(holdings: dict, config: dict) -> list[dict]:
-    """Selected funds' quarterly changes, kept separate from 13D/13G."""
-    funds, out = config.get("capitalBehavior", []), []
+    """Curated specialist funds' quarterly changes, separate from 13D/13G."""
+    out = []
     for ticker, rows in holdings.get("companies", {}).items():
         for row in rows:
             name = " ".join(str(row.get(key) or "") for key in ("fund", "filer"))
-            fund = next((item for item in funds if any(alias.lower() in name.lower() for alias in item.get("aliases", []))), None)
+            fund = curated_fund(name, config)
             if fund:
                 out.append({"fundId": fund["id"], "fund": fund["name"], "ticker": ticker,
                             "period": row.get("period"), "filed": row.get("filed"), "change": row.get("change"),

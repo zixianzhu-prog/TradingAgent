@@ -17,3 +17,16 @@ def test_chart_rows_order_and_skip_names_without_a_range():
     companies = {"A": {"serenity": "research-ready", "company": "Aco"}, "C": {"serenity": "research-ready"}}
     rows = bpb.chart_rows(tickets, companies)
     assert [r["t"] for r in rows] == ["B", "A"] and rows[0]["w"] == "1%"
+
+
+def test_fund_convergence_block_keeps_overlap_separate_from_ranking():
+    data = {"topChoiceConvergence": {"summary": {"rankedResearchReady": 2, "withAnySpecialist": 1,
+                                                   "withPriorityFund": 1},
+            "choices": [{"rank": 1, "ticker": "AAA", "action": "buy",
+                         "convergenceLevel": "priority-fund-overlap",
+                         "fundMatches": [{"expert": "RA Capital", "sourceUrl": "https://sec.gov/a"}]},
+                        {"rank": 2, "ticker": "BBB", "action": "wait",
+                         "convergenceLevel": "independent-agent-only", "fundMatches": []}]}}
+    summary, rows = bpb.fund_convergence_block(data)
+    assert "2 家" in summary and "1 家与预先选定" in summary
+    assert "RA Capital" in rows and "顶级基金独立印证" in rows and "暂无基金重合" in rows

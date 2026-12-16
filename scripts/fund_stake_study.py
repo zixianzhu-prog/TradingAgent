@@ -74,6 +74,24 @@ def events(rows: list[dict]) -> list[dict]:
     return out
 
 
+def events_by_fund(rows: list[dict]) -> list[dict]:
+    """One initial filing per company and named specialist within 30 days.
+
+    The aggregate study deliberately collapses simultaneous specialist filings
+    into one company-level event.  Individual track records must not do that:
+    RA Capital and Perceptive are separate observations even when they disclose
+    the same company in the same month.
+    """
+    out, last = [], {}
+    for row in sorted((r for r in rows if r.get("specialist")), key=lambda x: (x["cik"], x["specialist"], x["filed"])):
+        key = (row["cik"], row["specialist"])
+        if key in last and (date.fromisoformat(row["filed"]) - date.fromisoformat(last[key])).days <= ibs.WINDOW_DAYS:
+            continue
+        last[key] = row["filed"]
+        out.append({**row, "group": "specialist fund", "kind": "13D" if "13D" in row["form"] else "13G"})
+    return out
+
+
 def study(evts: list[dict], prices: dict, tickers: dict[str, str], first: str, last: str) -> dict:
     bench = dict(prices.get("XBI", []))
     groups: dict[str, dict[str, list[float]]] = {}
@@ -109,6 +127,30 @@ def study(evts: list[dict], prices: dict, tickers: dict[str, str], first: str, l
     return out
 
 
+def study_by_fund(evts: list[dict], prices: dict, tickers: dict[str, str]) -> tuple[dict, list[dict]]:
+    """Per-fund outcomes using the same entry date and horizons as the aggregate study."""
+    bench = dict(prices.get("XBI", []))
+    grouped: dict[str, dict[str, list[float]]] = {}
+    details = []
+    for event in evts:
+        ticker = tickers.get(event["cik"])
+        if not ticker or ticker not in prices:
+            continue
+        outcomes = {}
+        for horizon, sessions in ibs.HORIZONS.items():
+            value = ibs.forward(prices[ticker], bench, event["filed"], sessions)
+            if value is None:
+                continue
+            grouped.setdefault(event["specialist"], {}).setdefault(horizon, []).append(value)
+            outcomes[horizon] = value
+        if outcomes:
+            details.append({"fund": event["specialist"], "ticker": ticker, "cik": event["cik"],
+                            "filed": event["filed"], "kind": event["kind"],
+                            "accession": event["accession"], "outcomes": outcomes})
+    return ({fund: {horizon: ibs.stats(values) for horizon, values in horizons.items()}
+             for fund, horizons in grouped.items()}, details)
+
+
 def render(p: dict) -> str:
     lines = ["# 专业生物医药基金新建 5% 仓位能预测回报吗（13D/13G 事件研究）", "",
              f"> 样本：{p['companies']} 家上市医疗公司，{p['span'][0]} 至 {p['span'][1]} 的首次 13D/13G 申报（不含修订）。"
@@ -131,6 +173,13 @@ def render(p: dict) -> str:
             d = s["median"] - c["median"]
             lines.append(f"- {g}：12 个月中位数超额比对照组{'高' if d > 0 else '低'} {abs(d):.1%}（{s['n']} 次）；跑赢 XBI {s['beatXbi']:.0%}，对照组 {c['beatXbi']:.0%}（z = {s.get('zBeat', 0):+.1f}）。")
     lines.append("- |z| < 2 视为可能是运气；同一公司的事件持有期会重叠，z 值偏乐观。")
+    lines += ["", "## 逐基金历史候选", "",
+              "> 这里只用于筛选可能的 benchmark。由于历史价格只覆盖今天仍上市的公司，存在幸存者偏差，不能直接称为正式前瞻验证。", "",
+              "| 基金 | 12个月样本 | 截尾平均超额 XBI | 中位数超额 XBI | 跑赢 XBI |", "|---|---:|---:|---:|---:|"]
+    for fund, horizons in sorted(p.get("funds", {}).items(), key=lambda item: -item[1].get("12m", {}).get("n", 0)):
+        row = horizons.get("12m", {})
+        if row.get("n"):
+            lines.append(f"| {fund} | {row['n']} | {row['mean']:+.1%} | {row['median']:+.1%} | {row['beatXbi']:.0%} |")
     return "\n".join(lines) + "\n"
 
 
@@ -154,13 +203,16 @@ def main() -> None:
         rows += got
         print(f"  {y}q{q}: {len(got)} filings, {sum(bool(r['specialist']) for r in got)} by specialists")
     evts = events(rows)
+    individual_evts = events_by_fund(rows)
     current = {str(r["cik_str"]): r["ticker"] for r in mapper.http_json("https://www.sec.gov/files/company_tickers.json", agent).values()}
     tickers = {c: current[c] for c in ciks if c in current}
     prices = ibs.fetch_prices(list(set(tickers.values())))
     span = ("2018-01-01", "2025-06-30")
     groups = study(evts, prices, tickers, *span)
+    funds, fund_events = study_by_fund(individual_evts, prices, tickers)
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "span": span,
-               "companies": len([t for t in set(tickers.values()) if t in prices]), "events": len(evts), "groups": groups}
+               "companies": len([t for t in set(tickers.values()) if t in prices]), "events": len(evts), "groups": groups,
+               "individualFundEvents": len(individual_evts), "funds": funds, "fundEvents": fund_events}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps({"events": len(evts), "12m": {g: v.get("12m") for g, v in groups.items()}}, ensure_ascii=False))

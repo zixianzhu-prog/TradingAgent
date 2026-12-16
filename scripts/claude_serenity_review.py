@@ -172,6 +172,12 @@ def main() -> None:
                                     "reviews": reviews}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"reviewed": len(reviews), "failed": len(results) - len(reviews), "response": str(args.response),
                       "next": f"./scripts/finalize_codex_serenity.sh {args.response}"}))
+    # Do not report success when every queued review failed.  The daily shell
+    # workflow interprets success as permission to import this file; importing
+    # an empty response aborts the entire pipeline and prevents reports/pages
+    # from being rebuilt.  Partial success remains importable and auditable.
+    if results and not reviews:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

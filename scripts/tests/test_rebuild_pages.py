@@ -17,7 +17,7 @@ def test_interpreters_match_daily_script():
                 'build_top5_brief.py', 'order_tickets.py', 'portfolio_risk.py',
                 'paper_portfolio.py', 'ticket_verification.py', 'invalidation_monitor.py', 'order_sheet.py', 'event_calendar.py',
                 'candidate_filter.py', 'daily_changes.py',
-                'data_freshness.py', 'build_top5_brief.py', 'translate_page.py',
+                    'data_freshness.py', 'expert_investor_benchmark.py', 'build_top5_brief.py', 'translate_page.py',
                 'build_peter_brief.py']
     assert [script for _, script in rebuild] == expected
     for interpreter, script in rebuild:

@@ -76,6 +76,17 @@ a{color:inherit}
 
 <section class="band">
   <div class="inner">
+    <h2>我们的高优先候选，哪些也被顶级专业基金选中</h2>
+    <p class="sub">{{FUND_SUMMARY}} 先由 Agent 独立完成证据和估值判断，再核对 SEC 13F/13D/13G；不是跟单，也不把基金持仓当成公司获得融资。</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Agent 排名</th><th>公司</th><th>当前动作</th><th>匹配的专业基金（SEC 原文）</th><th>证据等级</th></tr></thead>
+      <tbody>{{FUND_ROWS}}</tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner">
     <h2>排名不等于买入顺序：看现价落在估值区间的哪里</h2>
     <p class="sub">横轴是现价除以限价。浅色带是从安全底线到限价的区间，竖线是限价（1.0）；点落在带里就是可以买的价格。{{RANK_NOTE}}</p>
     <div class="chart" id="chart"></div>
