@@ -1366,11 +1366,46 @@ def opinion_benchmark_section(root: Path) -> str:
   {negative_control_block}
   <div class="table-wrap"><table><thead><tr><th class="n">Agent rank</th><th>Ticker</th><th>Action</th><th>Top-fund match</th><th>Other specialist match</th><th>Evidence level</th></tr></thead><tbody>{convergence_rows or '<tr><td colspan="6">No ranked research-ready choice yet.</td></tr>'}</tbody></table></div>
   <p class="note">This is independent convergence, not copy-trading: SEC filings are delayed, and the fund may own a company for reasons different from the agent’s thesis.</p>""" if convergence else ""
+    history = load(root / "state/fund-13f-history.json", {})
+    status_en = {"holdout-passed": "passed 2018–22 and 2023+", "holdout-failed": "passed 2018–22, failed 2023+",
+                 "train-qualified-holdout-small": "passed 2018–22, 2023+ too small", "train-not-qualified": "did not pass 2018–22",
+                 "insufficient-sample": "insufficient sample"}
+    pct = lambda v: "—" if v is None else format(v, "+.1%")
+    rate = lambda v: "—" if v is None else format(v, ".0%")
+    history_block = ""
+    if history.get("funds"):
+        hs = history.get("summary", {})
+        pooled = history.get("pooled", {})
+        pooled_rows = "".join(
+            f'<tr><td>{label}</td><td class="n">{h}</td><td class="n">{pooled[part][h]["n"]}</td><td class="n">{pct(pooled[part][h]["mean"])}</td>'
+            f'<td class="n">{pct(pooled[part][h]["median"])}</td><td class="n">{rate(pooled[part][h]["hit"])}</td></tr>'
+            for part, label in (("train", "2018–2022 (rule set)"), ("holdout", "2023 onward (holdout)")) for h in ("120", "252"))
+        order = {"holdout-passed": 0, "train-qualified-holdout-small": 1, "holdout-failed": 2, "train-not-qualified": 3, "insufficient-sample": 4}
+        fund_items = sorted(history["funds"].items(), key=lambda kv: (order.get(kv[1]["status"], 9), -kv[1]["all"]["120"]["n"]))
+        hist_rows = "".join(
+            f'<tr><td>{esc(name)}</td><td class="n">{r["train"]["120"]["n"]}</td><td class="n">{pct(r["train"]["120"]["mean"])}</td>'
+            f'<td class="n">{rate(r["train"]["120"]["hit"])}</td><td class="n">{r["holdout"]["120"]["n"]}</td>'
+            f'<td class="n">{pct(r["holdout"]["120"]["mean"])}</td><td class="n">{rate(r["holdout"]["120"]["hit"])}</td>'
+            f'<td>{esc(status_en.get(r["status"], r["status"]))}</td></tr>' for name, r in fund_items)
+        holder_rows = "".join(
+            f'<tr><td class="tk">{esc(t)}</td><td>'
+            + ("<br>".join(f'{esc(h["fund"])} <span class="why">{h["weight"]:.1%}</span> · <span>{esc(status_en.get(h.get("status"), "no record"))}</span>' for h in rows) or "not in the latest 13F")
+            + "</td></tr>" for t, rows in history.get("topChoices", {}).items())
+        history_block = f"""
+  <h3 class="bucket-h">13F track records: do top funds' new positions beat XBI?</h3>
+  <p>Every quarter-end 13F since 2018 from {hs.get('funds', 0)} specialist funds ({hs.get('quarters', 0)} filings). A new position is a stock the fund did not hold the quarter before, at least 0.5% of its 13F book: {hs.get('events', 0)} of them. Returns start at the first close after the 13F became public, so the 45-day reporting lag is not a free look. The rule was fixed before reading results; a fund must pass it on 2018–2022 filings and again on 2023 onward.</p>
+  <p class="status-banner"><strong>{len(hs.get('holdoutPassed', []))} funds pass both periods.</strong> Taken together, new positions trail XBI at the median, and fewer than half beat it; the mean is pulled up by a few large winners.</p>
+  <div class="table-wrap"><table><thead><tr><th>All funds</th><th class="n">Trading days</th><th class="n">Positions</th><th class="n">Mean excess vs XBI</th><th class="n">Median</th><th class="n">Beat XBI</th></tr></thead><tbody>{pooled_rows}</tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Fund</th><th class="n">2018–22 positions</th><th class="n">Mean excess</th><th class="n">Beat XBI</th><th class="n">2023+ positions</th><th class="n">Mean excess</th><th class="n">Beat XBI</th><th>Result (120 trading days)</th></tr></thead><tbody>{hist_rows}</tbody></table></div>
+  <h4>Our research-ready names in the latest 13F filings</h4>
+  <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Funds holding it (share of the fund's 13F book; that fund's record)</th></tr></thead><tbody>{holder_rows}</tbody></table></div>
+  <p class="note">Survivorship: issuers are matched to today's SEC ticker list, so companies that later delisted or were acquired mostly drop out ({hs.get('unmatchedShare', 0):.0%} of reported value is unmatched), which flatters these results. A fund owning our company is corroboration, not a buy signal.</p>"""
     expert_block = f"""
   <h3 class="bucket-h">Does matching an expert validate the agent?</h3>
   <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
   <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
   {convergence_block}
+  {history_block}
   <p class="note">Fund sample pipeline: {expert_summary.get('rawDirectionalFundDisclosures', expert_summary.get('directionalFundSignals', 0))} raw directional disclosures; {expert_summary.get('directionalFundSignals', 0)} independent thesis episodes after collapsing {expert_summary.get('collapsedDuplicateDisclosures', 0)} repeated filings; {expert_summary.get('matureFund120', 0)} mature at 120 sessions; {expert_summary.get('waitingFund120', 0)} waiting to mature.</p>
   <div class="table-wrap"><table><thead><tr><th>Investor / fund</th><th>Type</th><th class="n">Waiting 120 days</th><th class="n">Mature 120-day calls</th><th class="n">Hit rate</th><th class="n">Signed excess vs XBI</th><th>Status</th></tr></thead><tbody>{track_rows or '<tr><td colspan="7">No measurable track record yet.</td></tr>'}</tbody></table></div>
   <p class="note">A same-stock match is never presented as proof. Retrospective matches and misses remain separate from decisions that were actually frozen at the time.</p>""" if expert else ""

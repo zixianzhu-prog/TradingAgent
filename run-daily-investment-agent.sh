@@ -409,6 +409,10 @@ trend-agent/.venv/bin/python scripts/event_outcome_evaluator.py \
   --markdown-output outputs/event-prediction-validation.md
 # Specialist funds' 13D/13G/13F moves against the Serenity grade frozen on the same day, both scored against XBI.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/fund_vs_serenity.py || note_fail "Fund-vs-Serenity comparison failed; keeping the last result"
+# 13F track records of the specialist funds (every new position since 2018 against XBI), refreshed weekly.
+if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.json -mtime +6 2>/dev/null)" ]; then
+  ai-fund-lab/.venv/bin/python -I scripts/fund_13f_history.py || note_fail "13F track records failed; keeping the last result"
+fi
 # Pre-registered expert benchmark: first test whether an investor has enough
 # forward observations to qualify, then report independent stock overlap.
 # Same-ticker overlap alone is never described as proof of forecasting skill.

@@ -64,6 +64,16 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
                           f"{cp.get('independentTickerTheses', 0)} 个独立公司论点；"
                           f"{cp.get('mature120', 0)} 个已满120日，{cp.get('waiting120', 0)} 个等待，"
                           "目前仍不够正式合格。")
+    history = load("state/fund-13f-history.json", {})
+    history_text = ""
+    if history.get("funds"):
+        hs, pooled = history.get("summary", {}), (history.get("pooled", {}).get("all") or {}).get("120", {})
+        passed = hs.get("holdoutPassed", [])
+        history_text = (f" 13F 历史成绩单：{hs.get('funds', 0)} 家专业基金 2018 年以来新建仓 {hs.get('events', 0)} 次，"
+                        f"之后 120 个交易日中位数相对 XBI {pooled.get('median', 0):+.1%}，跑赢的占 {pooled.get('hit', 0):.0%}；"
+                        + (f"按事先定的门槛，规则期和检验期都通过的基金有 {len(passed)} 家（{'、'.join(passed)}）。" if passed
+                           else "按事先定的门槛，没有一家基金在规则期（2018–2022）和检验期（2023 起）都通过，"
+                                "所以基金持有我们的公司目前只算印证，不能当作业绩证明。"))
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "
@@ -74,7 +84,7 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
     headline = (f"{summary.get('rankedResearchReady', 0)} 家已排名的 research-ready 候选中，"
                 f"{summary.get('withAnySpecialist', 0)} 家与专业生命科学基金重合，"
                 f"其中 {summary.get('withPriorityFund', 0)} 家与预先选定的顶级基金重合。"
-                "基金重合不参与 Serenity 排名，也不会自动触发买入。" + composite_text + control_text)
+                "基金重合不参与 Serenity 排名，也不会自动触发买入。" + composite_text + history_text + control_text)
     labels = {"qualified-benchmark-overlap": "正式合格 benchmark",
               "historical-candidate-overlap": "历史候选，待留出期",
               "priority-fund-overlap": "顶级基金独立印证，业绩待验证",

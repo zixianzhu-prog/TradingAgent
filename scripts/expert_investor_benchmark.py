@@ -543,6 +543,7 @@ def render(payload: dict) -> str:
              f"> 生成：{payload['generatedAt']}。追踪 {summary['expertsTracked']} 个投资人或基金；"
              f"正式合格 benchmark {summary['qualified']} 个；样本不足 {summary['insufficient-sample']} 个。", "",
              "同股重合只说明两套独立研究过程关注了同一家公司。它不能证明 Agent 正确，也不能替代收益、时机和回撤检验。", "",
+             "各基金 2018 年以来每次 13F 新建仓的历史表现（规则期 2018–2022、检验期 2023 起）见 outputs/fund-13f-history.md。", "",
              "## Benchmark 资格", "",
              f"预先固定的门槛：120 个交易日结果至少 {MIN_MATURE} 个，方向调整后平均超额 XBI 为正，方向命中率至少 50%。", "",
              f"基金样本管线：原始有方向披露 {summary.get('rawDirectionalFundDisclosures', 0)} 条；"
