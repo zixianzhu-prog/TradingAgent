@@ -103,11 +103,6 @@
   - 唯一同名作者，需人工确认：Alison Burklund / [Alison Burklund](https://openalex.org/A5079548121)；近 5 年论文 2 篇；主题：Computational biology, Molecular diagnostics, Biology, Genetics, Chemistry；匹配机构：无；引用最多的近 5 年论文：[(Invited, Digital Presentation) Rational Design of Nanoplasmonic Array Geometries for Biosensing](https://doi.org/10.1149/ma2022-02612235mtgabs)。
 - Allyx Therapeutics, Inc.：已售 $27,927,729；[Form D](https://www.sec.gov/Archives/edgar/data/1865257/000186525726000005/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Stephen Strittmatter / [Stephen M. Strittmatter](https://openalex.org/A5026147594)；近 5 年论文 68 篇；主题：Alzheimer's disease research and treatments, Genetic Associations and Epidemiology, Biology, Disease, Alzheimer's disease, Genetics；匹配机构：无；引用最多的近 5 年论文：[New insights into the genetic etiology of Alzheimer’s disease and related dementias](https://doi.org/10.1038/s41588-022-01024-z)。
-- XRHealth, Inc.：已售 $22,849,963；[Form D](https://www.sec.gov/Archives/edgar/data/1892473/000189247326000008/primary_doc.xml)。
-  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
-  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
-  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
-  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
 - ExtRNA, Inc.：已售 $19,012,451；[Form D](https://www.sec.gov/Archives/edgar/data/2168463/000216846326000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Erkin Kuru / [Erkin Kuru](https://openalex.org/A5077491347)；近 5 年论文 9 篇；主题：DNA and Nucleic Acid Chemistry, Combinatorial chemistry, Chemistry, Computational biology, Biochemistry, Biology；匹配机构：无；引用最多的近 5 年论文：[Template-independent enzymatic synthesis of RNA oligonucleotides](https://doi.org/10.1038/s41587-024-02244-w)。
 - Magnus Medical, Inc.：已售 $18,999,988；[Form D](https://www.sec.gov/Archives/edgar/data/2057312/000205731226000003/primary_doc.xml)。
@@ -133,6 +128,9 @@
 - AngioInsight, Inc.：已售 $16,314,000；[Form D](https://www.sec.gov/Archives/edgar/data/2164579/000216457926000001/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：Scott Burger / [Scott R. Burger](https://openalex.org/A5034324636)；近 5 年论文 5 篇；主题：Medicine, Transfusion medicine, Family medicine, Intensive care medicine, Clinical Laboratory Practices and Quality Control, Chemistry；匹配机构：无；引用最多的近 5 年论文：[National Blood Foundation 2021 Research and Development summit: Discovery, innovation, and challenges in advancing blood and biotherapies](https://doi.org/10.1111/trf.17092)。
   - 同名 2 人之一，需人工确认：Scott Burger / [Scott P. Burger](https://openalex.org/A5090258947)；近 5 年论文 3 篇；主题：Panacea (medicine), Alternative medicine, Physical chemistry, Chemistry, Medicine, Chemical Looping and Thermochemical Processes；匹配机构：无；引用最多的近 5 年论文：[Energy storage solutions to decarbonize electricity through enhanced capacity expansion modelling](https://doi.org/10.1038/s41560-023-01340-6)。
+- XRHealth, Inc.：已售 $16,253,029；[Form D](https://www.sec.gov/Archives/edgar/data/1892473/000189247326000009/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
+  - 唯一同名作者，需人工确认：Eran Orr / [Eran Orr](https://openalex.org/A5040127336)；近 5 年论文 5 篇；主题：Telemedicine and Telehealth Implementation, Medicine, Physical medicine and rehabilitation, Alternative medicine, Internal medicine, Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Virtual reality in the management of patients with low back and neck pain: a retrospective analysis of 82 people treated solely in the metaverse](https://doi.org/10.1186/s40945-023-00163-8)。
 - Anuncia Medical, Inc.：已售 $16,213,083；[Form D](https://www.sec.gov/Archives/edgar/data/1889938/000188993826000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Stanton Rowe / [Stanton J. Rowe](https://openalex.org/A5015649765)；近 5 年论文 2 篇；主题：Healthcare Regulation, Biomedical Ethics and Regulation, Medicine, Health care, Food and drug administration, Drug development；匹配机构：无；引用最多的近 5 年论文：[The medical device development ecosystem: Current regulatory state and challenges for future development: A review](https://doi.org/10.1016/j.carrev.2023.09.005)。
   - 唯一同名作者，需人工确认：Ghassan Kassab / [Ghassan S. Kassab](https://openalex.org/A5081782138)；近 5 年论文 76 篇；主题：Sulfur Compounds in Biology, Genomics, phytochemicals, and oxidative stress, Redox biology and oxidative stress, Medicine, Chemistry, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Glutathione: A Samsonian life-sustaining small molecule that protects against oxidative stress, ageing and damaging inflammation](https://doi.org/10.3389/fnut.2022.1007816)。
@@ -516,11 +514,6 @@
 已售 $27,927,729；融资总额 $29,999,999；首次出售 2026-05-04；[Form D](https://www.sec.gov/Archives/edgar/data/1865257/000186525726000005/primary_doc.xml)。
 
 
-## XRHealth, Inc.
-
-已售 $22,849,963；融资总额 $22,849,963；首次出售 2025-02-18；[Form D](https://www.sec.gov/Archives/edgar/data/1892473/000189247326000008/primary_doc.xml)。
-
-
 ## ExtRNA, Inc.
 
 已售 $19,012,451；融资总额 $20,499,998；首次出售 2026-11-25；[Form D](https://www.sec.gov/Archives/edgar/data/2168463/000216846326000001/primary_doc.xml)。
@@ -559,6 +552,11 @@
 ## AngioInsight, Inc.
 
 已售 $16,314,000；融资总额 $20,000,000；首次出售 2025-10-09；[Form D](https://www.sec.gov/Archives/edgar/data/2164579/000216457926000001/primary_doc.xml)。
+
+
+## XRHealth, Inc.
+
+已售 $16,253,029；融资总额 $16,253,029；首次出售 2026-10-22；[Form D](https://www.sec.gov/Archives/edgar/data/1892473/000189247326000009/primary_doc.xml)。
 
 
 ## Anuncia Medical, Inc.

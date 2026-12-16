@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-12-15
+生成日期：2026-12-16
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -142,11 +142,11 @@
 
 ### NVDA · 60/100
 - [Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)（媒体报道，无对应公司发布）
-- 同一事件的报道：1 篇
+- 同一事件的报道：2 篇；[Fortune](https://news.google.com/rss/articles/CBMinAFBVV95cUxOdG90MEVqZmRNY1ZWSnQ1d2dXckRURzd2SXVpSnZKeGNYQkxxYlEtU2hhdHphOEQ5UHYteUdaeVh1dlBKOFdOZGl4azhzOWVON0wweG1aMUJhSm9EVFN0dVhCcDgycThZcllFNV9ZdGtpcnNPUk9DeHEyelpmUDRRc2d1d3A1elFaLTJaeFltbzRNZTctVFl6amM5T0E?oc=5)
 - 事件类型：leadership, reputational
 - 信息可用：2026-12-14T18:56:37.127328+00:00；最早进入研究：2026-12-15
 - 日期校验：verified-ordering
-- 重新检查：counter_thesis, earnings_validation, management_governance, reputation_risk
+- 重新检查：counter_thesis, earnings_validation, falsifiers, management_governance, regulatory_path, reputation_risk
 - 触发原因：公司名称直接匹配；重大事件关键词：leadership, reputational
 
 ### NVDA · 60/100
@@ -206,5 +206,4 @@
 
 ## 日期异常隔离
 
-- NVDA · [Nvidia board reportedly preparing to oust CEO Jensen Huang after alleged affairs - ABC News - Breaking News, Latest News and Videos](https://news.google.com/rss/articles/CBMingFBVV95cUxNMGsxN3hIdFQ2cDJMTGlJeG1XbU1wUm1LUEpvNi1YYXJoODU4OFIyekdFR0FEUE5iSVlXRjlrSVFrMVRzUk1wb21MOEsxZHRRYlZabHJ5a01RY0FzYzQ1X2FBeWV2ZDFsQXM2MmE0MzkwOENSbjJlSHItNS15Z0ZETWFzZUxkNjZELVBNaUh1Xy1la0tQSU1PTUpyUHgwUdIBowFBVV95cUxNVjRDYWZfVjJTLWNEVXFXbkhLR3ZTYkNONFpZOGhULWY2MlJYeHdqdHpWRFJOQXZ2RzlWR1ZiRGR4X1pZUjMwNjhmaWJGbVhXYjl1ZFdwQno2ZmRlTVR1bFJVaHMtRVNyUHM4aEtMaG1nX2JaWjRZMXRpeTVKWFVEb0VYMHFFMGoxRUkzMURIaDdReXItaWpQdUY0amdLcjdhNV9B?oc=5) · discovered-after-as-of
-- NVDA · [Jensen Huang Has Now Lost $100 Billion In Nvidia’s 50% Plummet From Pre-Scandal High - Forbes](https://news.google.com/rss/articles/CBMizwFBVV95cUxQdk1MQUlWWm1yU1RDZWttS3NodUg0YzBaRVdEbWFadS1QeU9od2hhamdXOTVibkhvN1QxQXZWZjhHYkpHVkdIUGlXMXVROTZKU0JRcGtHVUsyLW95Q2t5REtwWVBPdjlzQm4zSGtiTkdGMFZ3cUpFVWRiQk9KaUk1cjJIZllZZ0lmY3pfMllNSEllbVdnNVIzTzhRZjUzWDlCOWkzbVdkWE9wR1dPRXUyaVVuaF83ME1zdFM3RlM2QlQweklKVkFpOVprTmI4Rmc?oc=5) · discovered-after-as-of
+当前没有日期异常事件。

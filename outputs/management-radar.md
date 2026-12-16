@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-15；覆盖 16 家公司、41 名已读取申报人、29 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-16；覆盖 16 家公司、41 名已读取申报人、30 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -17,10 +17,10 @@
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
 | 监控 | GH | 3 | 1 | 0 | 1 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
+| 监控 | NTRA | 3 | 1 | 0 | 1 | — |
 | 监控 | RXRX | 3 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
 | 监控 | GEHC | 3 | 0 | 0 | 0 | — |
-| 监控 | NTRA | 3 | 0 | 0 | 0 | — |
 | 监控 | RDNT | 3 | 0 | 0 | 0 | — |
 
 ## NVDA · 紧急重审
@@ -111,6 +111,11 @@
 
 - 2026-11-09 · **Sherbet Eric open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml)
   - 4,446 shares; value $1,239,678; code S
+
+## NTRA · 监控
+
+- 2026-12-14 · **Chapman Rowan E open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000178624026000009/xslF345X06/form4-12152026_081202.xml)
+  - 345 shares; value $99,740; code S
 
 ## RXRX · 监控
 

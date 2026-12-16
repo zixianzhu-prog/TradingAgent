@@ -5120,7 +5120,7 @@ NAUT仅有一个报告分部（ReportableSegment），前瞻性声明明确围�
 
 ## NTRA · complete
 
-审查记录：`state/serenity-reviews/NTRA-claude-cf2f1b7716378cec9cbf.json`
+审查记录：`state/serenity-reviews/NTRA-claude-5f9eb1df1d51755d6038.json`
 
 ### supply_chain_map: pass
 
@@ -5176,13 +5176,11 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ### management_governance: partial
 
-内控有效；联合创始人兼董事 Sheena Jonathan 的三笔卖出均依据 10b5-1 计划执行，属董事级别（非 CEO/CFO），且规模相对持仓极小，不构成治理负面信号；但 1,000 万美元关联方投资仍存在，治理门维持 partial。
+按 Serenity 规则：一手材料尚未证明领导层连续。所给摘录未列明现任 CEO 和 CFO，也未披露未结调查或未解决的继任事项；缺少相关披露不等于证明这些事项不存在。另有一项关联方投资披露。
 
-- 支持 [ev_bacf046749658560](https://www.sec.gov/Archives/edgar/data/1604821/000110465926020881/ntra-20251231x10k.htm) (primary-document): we determined that our internal controls over financial reporting were effective as of December 31, 2025
-- 支持 [ev_3868aff26caa5ae9](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000045/xslF345X06/form4-11132026_091101.xml) (primary-document): The sale of shares was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on June 11, 2026.
-- 支持 [ev_7b06502178433b63](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000044/xslF345X06/form4-11102026_091101.xml) (primary-document): The sale of shares was effected pursuant to a Rule 10b5-1 trading plan adopted by the Reporting Person on December 12, 2025.
-- 支持 [ev_d8a41d16d8a3e7c9](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000043/xslF345X06/form4-11042026_091115.xml) (primary-document): The sale of shares was effected in order to satisfy tax withholding and remittance obligations in connection with the vesting of RSUs and was made pursuant to a written instruction that is intended to satisfy the affirmative defense conditions of Rule 10b5-1(c) under the Exchange Act
-- 反证 [ev_a2f5fe2a1a923286](https://www.sec.gov/Archives/edgar/data/1604821/000162828026071145/ntra-20260930.htm) (primary-document): Investment in related party ( 10,000 )
+- 缺口：现任 CEO 和 CFO 的在职证据。
+- 缺口：足以确认是否存在未结调查的证据。
+- 缺口：足以确认 CEO、CFO 或董事长职位及继任状态的证据。
 
 ## NVDA · complete
 

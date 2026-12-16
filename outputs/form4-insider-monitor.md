@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 47 份；本次新增 2 份；已确认公开市场交易 40 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 1 份；已确认公开市场交易 41 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -10,6 +10,7 @@
 |---|---|---|---|---:|---:|---:|---|
 | 2026-12-14 | GH | Hidalgo Medina Manuel | S 公开市场卖出 | 780 | $162.59 | $126,824 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000034/xslF345X06/wk-form4_1797374996.xml) |
 | 2026-12-14 | GH | Hidalgo Medina Manuel | S 公开市场卖出 | 625 | $162.90 | $101,812 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000034/xslF345X06/wk-form4_1797374996.xml) |
+| 2026-12-14 | NTRA | Chapman Rowan E | S 公开市场卖出 | 345 | $289.10 | $99,740 | [SEC](https://www.sec.gov/Archives/edgar/data/1604821/000178624026000009/xslF345X06/form4-12152026_081202.xml) |
 | 2026-12-10 | SOPH | Camblong Jurgi | S 公开市场卖出 | 8,500 | $6.50 | $55,237 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml) |
 | 2026-12-10 | SOPH | Xu Zhenyu | S 公开市场卖出 | 4,000 | $6.50 | $26,006 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000382/xslF345X06/wk-form4_1797022852.xml) |
 | 2026-12-10 | NVDA | Kress Colette | S 公开市场卖出 | 861 | $130.84 | $112,656 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml) |
@@ -51,8 +52,9 @@
 
 ## 最近申报（含非市场交易）
 
-- 2026-12-15 · GH · Hidalgo Medina Manuel · M 期权行权或转换, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000034/xslF345X06/wk-form4_1797374996.xml) **NEW**
-- 2026-12-15 · GH · Gadde Vijaya · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000159085126000006/xslF345X06/wk-form4_1797374976.xml) **NEW**
+- 2026-12-15 · GH · Hidalgo Medina Manuel · M 期权行权或转换, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000034/xslF345X06/wk-form4_1797374996.xml)
+- 2026-12-15 · NTRA · Chapman Rowan E · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000178624026000009/xslF345X06/form4-12152026_081202.xml) **NEW**
+- 2026-12-15 · GH · Gadde Vijaya · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000159085126000006/xslF345X06/wk-form4_1797374976.xml)
 - 2026-12-14 · GH · Azar Alex M II · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000140225626000016/xslF345X06/wk-form4_1797287289.xml)
 - 2026-12-14 · CBLL · Chao Xingjuan · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526496235/xslF345X06/ownership.xml)
 - 2026-12-11 · NVDA · Parker Nicholas P. · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000215218826000012/xslF345X06/wk-form4_1797026626.xml)
@@ -70,7 +72,6 @@
 - 2026-12-08 · CBLL · Chao Xingjuan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml)
 - 2026-12-04 · RDNT · Levitt Lawrence L · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009321/xslF345X06/ownership.xml)
 - 2026-12-03 · GEHC · Sandy Neal Joseph · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000007/xslF345X06/wk-form4_1796332730.xml)
-- 2026-12-03 · GEHC · Estrampes Catherine · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1932393/000213138326000008/xslF345X06/wk-form4_1796332773.xml)
 
 ## 解释规则
 

@@ -82,7 +82,7 @@
 | RDNT | 影像中心运营商 + AI期权（非纯AI） | 84.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | IQV | 临床数据/CRO平台，AI为效率层 | 82.0 | 56/100 | 79/100 | 产业链:partial；客户依赖:partial；瓶颈:fail；多节点控制:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | HTFL | news-triggered, Serenity-reviewed | 82.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
-| NTRA | scaled diagnostic-data compounder | 81.0 | 72/100 | 71/100 | 客户依赖:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| NTRA | scaled diagnostic-data compounder | 81.0 | 72/100 | 62/100 | 客户依赖:partial；瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | CAI | news-triggered, Serenity-reviewed | 80.0 | 95/100 | 66/100 | 瓶颈:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | RXRX | high-upside watchlist | 79.0 | 90/100 | 67/100 | 瓶颈:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | CBLL | news-triggered, Serenity-reviewed | 78.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
@@ -279,7 +279,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 - **Serenity 作用：** The defensible node is not AI alone but the combination of validated assays, longitudinal testing data, reimbursement, clinician adoption and laboratory execution.
 - **关键风险：** Premium valuation, reimbursement and regulatory changes, litigation, laboratory concentration, supplier dependencies, competition and the possibility that growth normalizes before margins justify the price.
 - **未来验证：** Track oncology and MRD volumes, reimbursement, gross margin, cash flow, clinical publications, payer coverage and valuation relative to durable growth.
-- **Serenity 结论：** supply_chain_map: 依赖少数供应商（含单一来源），与医疗机构和合作实验室协作；收入集中于 Signatera、Panorama、Horizon 三类检测。；chokepoint_evidence: Signatera 获 CMS 的 ADLT 资格，形成报销与证据壁垒；但肿瘤检测领域竞争者众多。；customer_dependency: 商业保险覆盖政策提供需求支撑，但缺少客户或付款方集中度数据。；pure_play: AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，不是核心业务。；multi_node_control: 自建实验室并扩张产能，但证据包未显示对上游或数据节点的控制。；earnings_validation: 2026 年前三季度经营活动现金流为正，约 1.389 亿美元。；counter_thesis: 持续亏损、股权稀释与 FDA 监管 LDT 的风险已用原文检验。；management_governance: 内控有效；联合创始人兼董事 Sheena Jonathan 的三笔卖出均依据 10b5-1 计划执行，属董事级别（非 CEO/CFO），且规模相对持仓极小，不构成治理负面信号；但 1,000 万美元关联方投资仍存在，治理门维持 partial。
+- **Serenity 结论：** supply_chain_map: 依赖少数供应商（含单一来源），与医疗机构和合作实验室协作；收入集中于 Signatera、Panorama、Horizon 三类检测。；chokepoint_evidence: Signatera 获 CMS 的 ADLT 资格，形成报销与证据壁垒；但肿瘤检测领域竞争者众多。；customer_dependency: 商业保险覆盖政策提供需求支撑，但缺少客户或付款方集中度数据。；pure_play: AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，不是核心业务。；multi_node_control: 自建实验室并扩张产能，但证据包未显示对上游或数据节点的控制。；earnings_validation: 2026 年前三季度经营活动现金流为正，约 1.389 亿美元。；counter_thesis: 持续亏损、股权稀释与 FDA 监管 LDT 的风险已用原文检验。；management_governance: 按 Serenity 规则：一手材料尚未证明领导层连续。所给摘录未列明现任 CEO 和 CFO，也未披露未结调查或未解决的继任事项；缺少相关披露不等于证明这些事项不存在。另有一项关联方投资披露。
 - **证据完整度：** 72/100；当前门槛为 watch。
 - **官方来源：** [来源 1](https://investor.natera.com/overview/) · [来源 2](https://investor.natera.com/news/news-details/2026/Natera-Reports-Third-Quarter-2026-Financial-Results/default.aspx)
 

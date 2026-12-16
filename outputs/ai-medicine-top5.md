@@ -1,6 +1,6 @@
 # AI Medicine: 5–10 Year Leaders
 
-> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-15.
+> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-16.
 
 | # | Ticker | Company | Potential | Evidence | Flag |
 | ---: | --- | --- | ---: | ---: | --- |
@@ -12,7 +12,7 @@
 | 6 | SOPH | SOPHiA GENETICS | 78.7 | 80 |  |
 | 7 | GEHC | GE HealthCare Technologies | 76.3 | 64 |  |
 | 8 | RXRX | Recursion Pharmaceuticals | 75.3 | 81 |  |
-| 9 | NTRA | Natera | 75.0 | 72 |  |
+| 9 | NTRA | Natera | 75.0 | 68 |  |
 | 10 | TEM | Tempus AI | 73.7 | 73 |  |
 | 11 | RDNT | RadNet / DeepHealth | 73.7 | 73 |  |
 | 12 | IQV | IQVIA | 70.3 | 65 |  |

@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-15。OpenAlex 论文 518 篇，PubMed 独立记录 40 条；目标研究机构相关 23 篇，直接公司提及 2 篇。
+> 截至 2026-12-16。OpenAlex 论文 518 篇，PubMed 独立记录 40 条；目标研究机构相关 23 篇，直接公司提及 2 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -36,6 +36,15 @@
 | 2026-12-04 | Protein and antibody design | [Hit identification and optimization in the era of AI/ML-powered drug discovery](https://doi.org/10.1080/17460441.2026.2769815) | Sanofi (France), Vernalis (R&D) Limited (United Kingdom), AstraZeneca (United Kingdom) | — | 40 |
 | 2026-12-04 | Novel therapeutic platforms | [Biomolecular Liquid–Liquid Phase Separation as a Programmable Platform for Adaptive Biomedical Materials](https://doi.org/10.3390/gels12121109) | Suzhou University of Technology, Ningxia University, Collaborative Innovation Center of Advanced Microstructures | — | 40 |
 | 2026-12-10 | Precision oncology and clinical genomics | [Tissue-based multimodal pathomics for precision oncology in hepatocellular carcinoma](https://doi.org/10.5582/bst.2026.01249) | Fujian Medical University, Eastern Hepatobiliary Surgery Hospital, Fujian Provincial Cancer Hospital | — | 40 |
+
+## 数据源警告
+
+- OpenAlex / ai_drug_discovery：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / protein_design：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / precision_oncology：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / novel_therapeutic_platforms：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / biosecurity：HTTPError: HTTP Error 429: Too Many Requests
 
 ## 下一验证步骤
 

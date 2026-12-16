@@ -1,6 +1,6 @@
 # 公开观点人工核验队列
 
-> 生成：2026-12-16T00:53:13+00:00。扫描 32 条；可映射候选 0 条；新增 0 条；待核验 0 条。
+> 生成：2026-12-16T14:55:45+00:00。扫描 33 条；可映射候选 0 条；新增 0 条；待核验 0 条。
 
 > 这里只负责发现，不判断观点方向，也不自动形成买卖信号。必须打开原始来源，确认确切原文、发布时间、股票、方向和证伪条件后，才能写入 opinion-calls.json 并开始前瞻计分。
 
@@ -14,7 +14,7 @@
 |---|---:|
 | brad-loncar | 4 |
 | adam-feuerstein | 20 |
-| peter-kolchinsky | 8 |
+| peter-kolchinsky | 9 |
 
 以下内容被发现，但未提到当前深审公司，因此不能冒充可计分的个股观点：
 
@@ -24,8 +24,8 @@
 - 2026-12-10 · Brad Loncar · [NewYorkBIO Unites Life Sciences + Capital Markets at Summit: NYSE Content Update](https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY0JWdEdpYXFVdnpzZWdXUWlobTVrNS14YW93WHhsSE55enlyTHBCeTNLckE1bG1ncFlGd1B6V0YxT3ZleHVNa1pQdFFNTXhSelQzRmU4d041bExYOEpLNkZoaXd4UVpNS1FtUzZHRHpEdWFuNDhPRmFER1ZNMWExRENZOS1vV2pTeGxSbTZDeFZRWXNqUEU4SUtiUlNMYlROc28wOXpkZWl1eHdFNXo0ZHdMbUtmUUdYQkhTOUgtY3BIUFJWeGlOcQ?oc=5)
 - 2026-12-10 · Adam Feuerstein · [A nontraditional outlook for biotech in 2027](https://news.google.com/rss/articles/CBMiigFBVV95cUxQWUE3YVprQmFtRWpHWGVCSUNScnF5RU5sQkdGYjVvVXoxZ1k3bkVjOWpraG91aURCczRzRUFzTjJCREl0clluWGdfVnk2dzBJTlBMMDFOdUxGc3o2c1RSc21wUnJBSHJXVjM4S3lvSW5vUDUxcXUxeTVHeU13cjZWWWpqNUt6RURlNnc?oc=5)
 - 2026-11-12 · Adam Feuerstein · [Alnylam, once in the hunt to be a $100 billion biotech, needs to solve its heart drug problem](https://news.google.com/rss/articles/CBMie0FVX3lxTFBoMGV2OEJUU0hiQ1lGRTRMbGRLWTdkaU1vTEIzZ1cwQmZOcEh1SjcxRm5tRU5MbGdsbXFBWWxIZXA0THdackY0VU5ETWh4MGRQMW9jcTN6YjlDM202MHhLRW1WMFhyNjd3by1MdEE2aHhzQU5ETzhPWVFJWQ?oc=5)
+- 2026-12-16 · Adam Feuerstein · [Best Biopharma CEO of 2026? It’s no contest](https://news.google.com/rss/articles/CBMihAFBVV95cUxOTW8wSy12M2Z3bllvT3gxR3hxRXdqd3FhQXA3RGJZbnFVVXRxLWZHV0dJeFRQaEZVU3c5aHFoWFEzNW8wMXNyWkxGdFp3QjI0YzlOQWZZRFduUDJVT0ZtR2ZUWjdlYnFWQTZ3bEtpVVA1R0kxazRCWnpfRGZzd0x1Vl9mMms?oc=5)
 - 2026-11-20 · Adam Feuerstein · [FDA rejects Capricor Therapeutics' Duchenne therapy, a decision that was a long time coming](https://news.google.com/rss/articles/CBMif0FVX3lxTE9Nakdta19TM0VQMjFkMU5pcHJVajVsY2hsRDdlb3RkbEFSYm1TaERxR0RMSHdjbXhvNF9SUDhwZUxGM2VPdGxKSnZ3VjhKa29Hc3dEenZPSF8tU0RBZzBnaW1KWU5SR1R0Z3BJZ0luaEFGV3dMUi1KanpUcVkxbEE?oc=5)
-- 2026-11-17 · Adam Feuerstein · [Sellas’ experimental blood cancer immunotherapy reduced risk of death in clinical trial](https://news.google.com/rss/articles/CBMimgFBVV95cUxPeS0wYzFpWVF6bzNsZzRnWGlNYnFfWnQ0LWdXVi1lZGFUQlBhN2ZrNi0yMzZVQWY1Z2lzRnU3SHFveFh4ZVctVE83MkIwVFJJUFQtSGpRMTZvaWF0SnV1eDVadExIVHpmM1NiTDdkR1FodU9yQ3RWbmZyVlIteWpHX2daRTdFSGFnMHhJVE04d1ZnTjJqbDhGV0ln?oc=5)
 
 ## 人工核验后需要记录
 
