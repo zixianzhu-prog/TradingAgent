@@ -418,6 +418,8 @@ if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.j
   # Historical limit prices at the gate-backtest dates: the gate + price-range rule replayed.
   ai-fund-lab/.venv/bin/python -I scripts/gate_price_backtest.py || note_fail "Gate + price backtest failed; keeping the last result"
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_clone.py || note_fail "13F clone portfolios failed; keeping the last result"
+  # Match cards: our research-ready companies next to the funds that hold them, and the top funds' largest positions.
+  ai-fund-lab/.venv/bin/python -I scripts/fund_match_cards.py || note_fail "Match cards failed; keeping the last result"
   # The agent's gate-backtest picks on the same scorecard as the funds' new positions.
   ai-fund-lab/.venv/bin/python -I scripts/agent_vs_funds.py || note_fail "Agent-vs-funds comparison failed; keeping the last result"
 fi

@@ -84,6 +84,11 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         history_text += (f" 按实际持有期跟踪：基金新建仓的持有季度中位数 {ha['medianQuarters']}，赚钱的只有 {ha['madeMoney']:.0%}，"
                          f"相对 XBI 中位数 {ha['medianExcess']:+.1%}；按金额合计 {ha['pnlUsd'] / 1e9:+.1f} 十亿美元，主要来自少数大赢家；"
                          f"13F 公开后跟着买卖，中位数 {ha['followerMedianExcess']:+.1%}。")
+    mc = load("state/fund-match-cards.json", {})
+    if mc.get("summary"):
+        ms = mc["summary"]
+        history_text += (f" 对照卡：{ms['choices']} 家 research-ready 公司里 {ms['withFund']} 家有专业基金持有，{ms['withTop5']} 家有五家顶级基金之一；"
+                         f"能确定建仓时间的 {ms['fundFirst'] + ms['agentFirst']} 次都是基金先进场；顶级基金最大的 {ms['reversePositions']} 个持仓里 Agent 看到过 {ms['reverseSeen']} 个。")
     clone = load("state/fund-13f-clone.json", {})
     if clone.get("table"):
         am = next((r for r in clone["table"] if r["kind"] == "agent"), {})

@@ -1498,6 +1498,33 @@ def opinion_benchmark_section(root: Path) -> str:
   {live_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
+    mc = load(root / "state/fund-match-cards.json", {})
+    match_block = ""
+    if mc.get("cards"):
+        route_en = {"IPO": "IPO", "registered offering": "registered offering", "private placement (8-K 3.02)": "private placement (8-K 3.02)",
+                    "open market (inferred)": "open market (inferred)", "unknown": "unknown"}
+        card_rows = ""
+        for c in mc["cards"]:
+            for r in c["funds"] or [None]:
+                if r is None:
+                    card_rows += (f'<tr><td class="tk">{esc(c["ticker"])}</td><td>{esc(ACTION_SHORT.get(c["action"], c["action"]))}</td>'
+                                  f'<td class="n">{c.get("limit") or "—"}</td><td colspan="7">No specialist fund in the latest 13F</td></tr>')
+                    continue
+                card_rows += (f'<tr><td class="tk">{esc(c["ticker"])}</td><td>{esc(ACTION_SHORT.get(c["action"], c["action"]))}</td><td class="n">{c.get("limit") or "—"}</td>'
+                              f'<td>{esc(r["fund"])}{" ★" if r["top5"] else ""}</td><td>{esc(r["entryPeriod"] or "before 2018 or a small start")}</td>'
+                              f'<td>{esc(", ".join(route_en.get(x, x) for x in r["route"]))}</td><td class="n">{r.get("entryPrice") or "—"}</td>'
+                              f'<td class="n">{pct(r.get("sinceEntryVsXbi"))}</td><td class="n">{pct(r.get("fundCloneCagr"))}</td>'
+                              f'<td>{"—" if r["first"] is None else ("Agent" if r["first"] == "agent" else "Fund")}</td></tr>')
+        seen_rows = "".join(f'<tr><td>{esc(r["fund"])}</td><td class="tk">{esc(r.get("ticker") or r["issuer"])}</td><td class="n">{r["weight"]:.1%}</td><td>{esc(r["agent"])}</td></tr>'
+                            for r in mc["reverse"] if r["agent"] != "not in the agent's screen")
+        ms = mc["summary"]
+        match_block = f"""
+  <h4>Match cards: our top choices and the funds that hold them</h4>
+  <p>{ms["withFund"]} of our {ms["choices"]} research-ready companies are held by specialist funds in their latest 13F, {ms["withTop5"]} by one of the five top funds. Where the fund's entry can be dated, the fund came first in {ms["fundFirst"]} of {ms["fundFirst"] + ms["agentFirst"]}; the agent's frozen record only starts in November 2026. How the fund got in is inferred from the company's own filings in the entry quarter: IPO, registered offering, private placement, or none of these (open market). ★ marks the five top funds.</p>
+  <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Agent action</th><th class="n">Our limit</th><th>Fund</th><th>Entry quarter</th><th>How it got in</th><th class="n">Quarter-end price</th><th class="n">Since entry vs XBI</th><th class="n">Fund clone a year</th><th>First</th></tr></thead><tbody>{card_rows}</tbody></table></div>
+  <h4>The other way round: the top funds' largest positions that the agent has seen</h4>
+  <p>Of the {ms["reversePositions"]} largest positions of the five top funds and the best specialist clones, the agent's screen saw {ms["reverseSeen"]} and rates {ms["reverseResearchReady"]} research-ready; the rest are mostly drug developers outside AI medicine. Generalist funds are left out of this table.</p>
+  <div class="table-wrap"><table><thead><tr><th>Fund</th><th>Ticker</th><th class="n">Share of 13F</th><th>Agent</th></tr></thead><tbody>{seen_rows}</tbody></table></div>"""
     clone = load(root / "state/fund-13f-clone.json", {})
     clone_block = ""
     if clone.get("table"):
@@ -1553,6 +1580,7 @@ def opinion_benchmark_section(root: Path) -> str:
   <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
   <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
   {convergence_block}
+  {match_block}
   {history_block}
   {holding_block}
   {clone_block}
