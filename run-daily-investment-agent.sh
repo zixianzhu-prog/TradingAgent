@@ -414,8 +414,10 @@ if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.j
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_history.py || note_fail "13F track records failed; keeping the last result"
   # Holding periods of those new positions: how long funds hold and whether they made money.
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_holding.py || note_fail "13F holding periods failed; keeping the last result"
+  # Portfolio against portfolio: 13F clones of each fund vs the agent's gate + price portfolio (after the gate backtest below).
   # Historical limit prices at the gate-backtest dates: the gate + price-range rule replayed.
   ai-fund-lab/.venv/bin/python -I scripts/gate_price_backtest.py || note_fail "Gate + price backtest failed; keeping the last result"
+  ai-fund-lab/.venv/bin/python -I scripts/fund_13f_clone.py || note_fail "13F clone portfolios failed; keeping the last result"
   # The agent's gate-backtest picks on the same scorecard as the funds' new positions.
   ai-fund-lab/.venv/bin/python -I scripts/agent_vs_funds.py || note_fail "Agent-vs-funds comparison failed; keeping the last result"
 fi

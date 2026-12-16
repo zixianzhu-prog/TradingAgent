@@ -1498,6 +1498,27 @@ def opinion_benchmark_section(root: Path) -> str:
   {live_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
+    clone = load(root / "state/fund-13f-clone.json", {})
+    clone_block = ""
+    if clone.get("table"):
+        cname = {"26 家专业基金等权": "All 26 specialist funds, equal weight", "五家顶级基金等权": "Five top funds, equal weight",
+                 "Agent 门槛 + 价格区间组合": "Agent: gate + price range portfolio"}
+        clone_rows = "".join(
+            (f'<tr><td><strong>{esc(cname.get(r["name"], r["name"]))}</strong></td>' if r["kind"] != "fund" else f'<tr><td>{esc(r["name"])}</td>')
+            + f'<td class="n">{pct(r.get("cagr"))}</td><td class="n">{pct(r.get("excessCagr"))}</td><td class="n">{pct(r.get("maxDrawdown"))}</td>'
+              f'<td class="n">{"—" if r.get("topShare") is None else format(r["topShare"], ".0%")}</td></tr>' for r in clone["table"])
+        am = next((r for r in clone["table"] if r["kind"] == "agent"), {})
+        wo = clone.get("agentWithoutBest") or {}
+        comp = {r["name"]: r for r in clone["table"] if r["kind"] == "composite"}
+        ahead = all((am.get("cagr") or -9) > (r.get("cagr") or -9) for r in comp.values())
+        vs_funds = (f'ahead of copying all 26 funds ({pct((comp.get("26 家专业基金等权") or {}).get("cagr"))}) or the five top funds ({pct((comp.get("五家顶级基金等权") or {}).get("cagr"))})'
+                    if ahead else f'behind copying all 26 funds ({pct((comp.get("26 家专业基金等权") or {}).get("cagr"))}) or the five top funds ({pct((comp.get("五家顶级基金等权") or {}).get("cagr"))}) at least once')
+        clone_block = f"""
+  <h4>Portfolio against portfolio: copying each fund's 13F vs the agent</h4>
+  <p>Each fund's 13F copied as a portfolio an outsider could run: rebalanced to the 13F's value weights at the first close after it is public, held to the next one. The agent: equal weights in the research-ready companies within the limit at each gate-backtest date, XBI when there are none. From {esc(clone.get("from") or "—")} to {esc(clone.get("to") or "—")}; XBI returned {pct(clone.get("xbiCagr"))} a year.</p>
+  <p class="status-banner"><strong>The agent portfolio ranks {clone.get("agentRank")} of {len(clone["table"])} by annual return ({pct(am.get("cagr"))} a year, {pct(am.get("excessCagr"))} vs XBI, worst drawdown {pct(am.get("maxDrawdown"))}), {vs_funds}.</strong> Its biggest contributor is one stock, {esc(wo.get("removed") or "—")}. Without that stock: {pct(wo.get("cagr"))} a year, {pct(wo.get("excessCagr"))} vs XBI. Early gate dates had zero or one qualifying company, so the portfolio was a single bet; the quarterly dates now being graded will spread it.</p>
+  <div class="table-wrap"><table><thead><tr><th>Portfolio</th><th class="n">Annual return</th><th class="n">Vs XBI a year</th><th class="n">Worst drawdown</th><th class="n">Profit from top 10% of stocks</th></tr></thead><tbody>{clone_rows}</tbody></table></div>
+  <p class="note">Most fund portfolios made most of their profit from a tenth of their stocks, as biotech does. Copying the funds as a group trailed XBI. 13F clones miss private placements, options, shorts and stocks with no price history; the gate backtest behind the agent row carries look-ahead risk.</p>"""
     hold = load(root / "state/fund-13f-holding.json", {})
     holding_block = ""
     if hold.get("pooled"):
@@ -1534,6 +1555,7 @@ def opinion_benchmark_section(root: Path) -> str:
   {convergence_block}
   {history_block}
   {holding_block}
+  {clone_block}
   {versus_block}
   <p class="note">Fund sample pipeline: {expert_summary.get('rawDirectionalFundDisclosures', expert_summary.get('directionalFundSignals', 0))} raw directional disclosures; {expert_summary.get('directionalFundSignals', 0)} independent thesis episodes after collapsing {expert_summary.get('collapsedDuplicateDisclosures', 0)} repeated filings; {expert_summary.get('matureFund120', 0)} mature at 120 sessions; {expert_summary.get('waitingFund120', 0)} waiting to mature.</p>
   <div class="table-wrap"><table><thead><tr><th>Investor / fund</th><th>Type</th><th class="n">Waiting 120 days</th><th class="n">Mature 120-day calls</th><th class="n">Hit rate</th><th class="n">Signed excess vs XBI</th><th>Status</th></tr></thead><tbody>{track_rows or '<tr><td colspan="7">No measurable track record yet.</td></tr>'}</tbody></table></div>

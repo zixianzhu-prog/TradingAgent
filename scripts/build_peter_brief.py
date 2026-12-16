@@ -84,6 +84,15 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         history_text += (f" 按实际持有期跟踪：基金新建仓的持有季度中位数 {ha['medianQuarters']}，赚钱的只有 {ha['madeMoney']:.0%}，"
                          f"相对 XBI 中位数 {ha['medianExcess']:+.1%}；按金额合计 {ha['pnlUsd'] / 1e9:+.1f} 十亿美元，主要来自少数大赢家；"
                          f"13F 公开后跟着买卖，中位数 {ha['followerMedianExcess']:+.1%}。")
+    clone = load("state/fund-13f-clone.json", {})
+    if clone.get("table"):
+        am = next((r for r in clone["table"] if r["kind"] == "agent"), {})
+        comp = {r["name"]: r for r in clone["table"] if r["kind"] == "composite"}
+        wo = clone.get("agentWithoutBest") or {}
+        history_text += (f" 组合对组合：照抄 26 家基金 13F 的组合年化 {(comp.get('26 家专业基金等权') or {}).get('cagr', 0):+.1%}，"
+                         f"照抄五家顶级基金 {(comp.get('五家顶级基金等权') or {}).get('cagr', 0):+.1%}，XBI {clone.get('xbiCagr', 0):+.1%}；"
+                         f"Agent 门槛 + 价格区间组合 {am.get('cagr', 0):+.1%}，排第 {clone.get('agentRank')}，"
+                         f"但主要靠 {wo.get('removed')} 一只，去掉后 {wo.get('cagr', 0):+.1%}。")
     avf = load("state/agent-vs-funds.json", {})
     if avf.get("groups"):
         ag, sw = avf["groups"]["research-ready"], avf.get("sameWindow", {})

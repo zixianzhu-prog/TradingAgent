@@ -432,7 +432,9 @@ def main() -> None:
     latest = {k for d in stored["funds"].values() if d["quarters"] for k in d["quarters"][max(d["quarters"])]["positions"]}
     full, short = ticker_index(agent)
     by_name = sum(1 for e in events if match(e["issuer"], full, short))
-    tickers = resolve(stored, agent, {e["key"] for e in events} | latest)
+    # Every issuer held since START (not only new positions), so the 13F clone portfolios can price whole books.
+    held = {k for d in stored["funds"].values() for p, q in d["quarters"].items() if p >= START for k in q["positions"]}
+    tickers = resolve(stored, agent, {e["key"] for e in events} | latest | held)
     for e in events:
         e["ticker"] = tickers.get(e["key"])
     cons = consensus(events)
