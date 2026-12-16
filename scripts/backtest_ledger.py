@@ -138,6 +138,14 @@ def tests() -> list[dict]:
     if avf.get("agent") and avf.get("funds"):
         out.append(row_test("Agent research-ready vs 同期专业基金新建仓", "Agent 和基金同场比较（只作描述）", avf["agent"], avf["funds"],
                             "Agent", "基金", "120 个交易日"))
+    # Gate + price range, pre-registered 2026-12-16: in range vs same-window fund entries, and in range vs above range.
+    gp = load("state/gate-price-backtest.json", {}).get("tests", {})
+    if (gp.get("primary") or {}).get("agent") and gp["primary"].get("funds"):
+        out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 同期基金新建仓", "Agent 和基金同场比较（只作描述）",
+                            gp["primary"]["agent"], gp["primary"]["funds"], "在区间内", "基金", "120 个交易日"))
+    if (gp.get("secondary") or {}).get("inRange") and gp["secondary"].get("aboveRange"):
+        out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 高于限价", "买入以价格区间为准",
+                            gp["secondary"]["inRange"], gp["secondary"]["aboveRange"], "在区间内", "高于限价", "120 个交易日"))
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})

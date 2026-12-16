@@ -83,7 +83,12 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         ag, sw = avf["groups"]["research-ready"], avf.get("sameWindow", {})
         history_text += (f" 把 Agent 放进同一张成绩单：门槛回测的 research-ready 选股之后 120 个交易日中位数相对 XBI {ag['median']:+.1%}，"
                          f"同期基金新建仓 {sw.get('median', 0):+.1%}，差别不显著（p={(avf.get('test') or {}).get('p', 0):.2f}），"
-                         f"在 {avf.get('ranked', 0)} 个组里排第 {avf.get('agentRank') or '—'}；Agent 目前没有跑赢基金。")
+                         f"在 {avf.get('ranked', 0)} 个组里排第 {avf.get('agentRank') or '—'}；只看门槛，Agent 没有跑赢基金。")
+        gp = avf["groups"].get("gatePrice") or {}
+        if gp.get("n"):
+            rank = next((r.get("rank") for r in avf.get("league", []) if r["name"] == "Agent 门槛 + 价格区间"), None)
+            history_text += (f"按真实下单规则（门槛 + 价格区间，各时点补算历史限价）：{gp['n']} 次中位数 {gp['median']:+.1%}，"
+                             f"跑赢 {gp['hit']:.0%}，排第 {rank or '—'}；比同期基金好，但样本小、不显著，价格区间起主要作用。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "

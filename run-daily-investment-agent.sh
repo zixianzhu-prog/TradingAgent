@@ -412,6 +412,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/fund_vs_serenity.py || n
 # 13F track records of the specialist funds (every new position since 2018 against XBI), refreshed weekly.
 if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.json -mtime +6 2>/dev/null)" ]; then
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_history.py || note_fail "13F track records failed; keeping the last result"
+  # Historical limit prices at the gate-backtest dates: the gate + price-range rule replayed.
+  ai-fund-lab/.venv/bin/python -I scripts/gate_price_backtest.py || note_fail "Gate + price backtest failed; keeping the last result"
   # The agent's gate-backtest picks on the same scorecard as the funds' new positions.
   ai-fund-lab/.venv/bin/python -I scripts/agent_vs_funds.py || note_fail "Agent-vs-funds comparison failed; keeping the last result"
 fi

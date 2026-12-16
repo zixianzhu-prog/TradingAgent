@@ -1414,7 +1414,7 @@ def opinion_benchmark_section(root: Path) -> str:
     avf = load(root / "state/agent-vs-funds.json", {})
     versus_block = ""
     if avf.get("league"):
-        agent_en = {"Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
+        agent_en = {"Agent 门槛 + 价格区间": "Agent: gate + price range", "Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
                     "Agent 筛到的全部公司": "Agent: every company screened",
                     "价格规则买入信号（事后补充）": "Agent: price-rule buy signals (added afterwards)"}
         league_rows = "".join(
@@ -1423,7 +1423,7 @@ def opinion_benchmark_section(root: Path) -> str:
             + f'<td class="n">{r["n"]}</td><td class="n">{pct(r["median"])}</td><td class="n">{pct(r["mean"])}</td>'
               f'<td class="n">{rate(r["hit"])}</td><td class="n">{pct(r["drawdown"])}</td></tr>'
             for r in avf["league"] if r.get("rank"))
-        year_en = {"Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
+        year_en = {"Agent 门槛 + 价格区间": "Agent: gate + price range", "Agent research-ready": "Agent: research-ready", "Agent watch": "Agent: watch",
                    "价格规则买入信号（事后补充）": "Agent: price-rule buy signals (added afterwards)",
                    "同期基金新建仓": "Fund new positions in the same windows", "全部基金新建仓": "All fund new positions"}
         year_rows = "".join(f'<tr><td>{esc(year_en.get(k, k))}</td><td class="n">{v["n"]}</td><td class="n">{pct(v["median"])}</td>'
@@ -1432,12 +1432,33 @@ def opinion_benchmark_section(root: Path) -> str:
         fm = avf.get("firstMover", [])
         first = {v: sum(1 for r in fm if r["verdict"] == v) for v in ("agent-first", "fund-first", "no-fund")}
         p_value = (avf.get("test") or {}).get("p")
+        gpb = load(root / "state/gate-price-backtest.json", {})
+        gp_block = ""
+        if gpb.get("groups"):
+            gp_names = (("research-ready / in range", "Research-ready, price within the limit (the agent buys)"),
+                        ("research-ready / above range", "Research-ready, price above the limit (the agent waits)"),
+                        ("watch / in range", "Watch, price within the limit"), ("watch / above range", "Watch, price above the limit"))
+            gp_rows = "".join(
+                f'<tr><td>{label}</td><td class="n">{gpb["groups"][k]["n"]}</td><td class="n">{pct(gpb["groups"][k]["median"])}</td>'
+                f'<td class="n">{rate(gpb["groups"][k]["hit"])}</td><td class="n">{pct(gpb["groups"][k]["drawdown"])}</td>'
+                f'<td class="n">{pct(gpb["year"][k]["median"])}</td></tr>' for k, label in gp_names if k in gpb["groups"])
+            sw2, t2 = gpb.get("sameWindow", {}), gpb.get("tests", {})
+            gp_rows += (f'<tr><td>Fund new positions in the same windows</td><td class="n">{sw2.get("n", 0)}</td><td class="n">{pct(sw2.get("median"))}</td>'
+                        f'<td class="n">{rate(sw2.get("hit"))}</td><td class="n">{pct(sw2.get("drawdown"))}</td>'
+                        f'<td class="n">{pct((gpb.get("sameWindowYear") or {}).get("median"))}</td></tr>')
+            p1, p2 = (t2.get("primary") or {}).get("p"), (t2.get("secondary") or {}).get("p")
+            gp_block = f"""
+  <h4>Gate plus price range: the agent's real buy rule, replayed</h4>
+  <p>A ticket buys only when the company passes the gates and the price is within the limit from the 5-year scenarios. The limit price was rebuilt at each of the 10 gate dates with today's formula, from SEC filings filed on or before that date: revenue run rate, growth fading to the industry's, the AI-medicine peer median P/S of that year, dilution and net debt. Revenue under $20M uses net cash. Fixed before the results were read.</p>
+  <div class="table-wrap"><table><thead><tr><th>Group (120 trading days unless noted)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th><th class="n">One-year median</th></tr></thead><tbody>{gp_rows}</tbody></table></div>
+  <p class="note">The price range does the work: within the limit beat above the limit for research-ready and watch companies alike, and over one year as well (p = {'—' if p2 is None else format(p2, '.2f')}, not significant after correction). Against the funds' new positions in the same windows the difference is not significant (p = {'—' if p1 is None else format(p1, '.2f')}). Small sample ({gpb["groups"]["research-ready / in range"]["n"]} picks, {gpb["groups"]["research-ready / in range"]["companies"]} companies); two data checks were added after the first run and moved the median from about +9% to about 0%, so read the direction, not the level. The formula applies the AI-peer multiple to every company, including an insurer (CLOV) and device makers.</p>"""
         versus_block = f"""
   <h3 class="bucket-h">The agent on the funds' scorecard</h3>
   <p>The agent's historical picks go through the same arithmetic as the funds' new positions: the research-ready companies of the Serenity gate backtest (10 dates, 2019–2025, graded only on filings available on each date), measured from the first close after each date; the funds from the first close after each 13F went public. Excess return vs XBI over 120 trading days, share beating XBI, and the median of the largest fall from a running peak while held. The comparison was fixed before the results were read.</p>
-  <p class="status-banner"><strong>The agent is not ahead of the funds yet.</strong> Research-ready picks: median {pct(ag["median"])} vs XBI over 120 trading days ({ag["n"]} picks, {ag["companies"]} companies; 90% interval {pct(iv[0])} to {pct(iv[1])}), {rate(ag["hit"])} beat XBI, median drawdown {pct(ag["drawdown"])}. Fund new positions in the same windows: median {pct(sw["median"])}, {rate(sw["hit"])} beat XBI, median drawdown {pct(sw["drawdown"])}. The difference is not significant (p = {'—' if p_value is None else format(p_value, '.2f')}). Rank {avf.get("agentRank") or '—'} of {avf.get("ranked", 0)}.</p>
+  <p class="status-banner"><strong>The gates alone are not ahead of the funds; gates plus the price range are level with the best of them, on a small sample.</strong> Research-ready picks: median {pct(ag["median"])} vs XBI over 120 trading days ({ag["n"]} picks, {ag["companies"]} companies; 90% interval {pct(iv[0])} to {pct(iv[1])}), {rate(ag["hit"])} beat XBI, median drawdown {pct(ag["drawdown"])}. Fund new positions in the same windows: median {pct(sw["median"])}, {rate(sw["hit"])} beat XBI, median drawdown {pct(sw["drawdown"])}. The difference is not significant (p = {'—' if p_value is None else format(p_value, '.2f')}). Rank {avf.get("agentRank") or '—'} of {avf.get("ranked", 0)}.</p>
   <div class="table-wrap"><table><thead><tr><th class="n">Rank</th><th>Who</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th></tr></thead><tbody>{league_rows}</tbody></table></div>
   <div class="table-wrap"><table><thead><tr><th>One year (252 trading days)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th></tr></thead><tbody>{year_rows}</tbody></table></div>
+  {gp_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
     expert_block = f"""

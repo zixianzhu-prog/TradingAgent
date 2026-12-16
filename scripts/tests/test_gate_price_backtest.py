@@ -1,0 +1,50 @@
+import gate_price_backtest as gp
+
+
+def fact(start, end, val, filed, form="10-Q"):
+    return {"start": start, "end": end, "val": val, "filed": filed, "form": form, "accn": filed}
+
+
+def facts(revenue, shares=None, weighted=None, cash=None, debt=None):
+    g = {"Revenues": {"units": {"USD": revenue}}}
+    if weighted:
+        g["WeightedAverageNumberOfSharesOutstandingBasic"] = {"units": {"shares": weighted}}
+    if cash:
+        g["CashAndCashEquivalentsAtCarryingValue"] = {"units": {"USD": cash}}
+    if debt:
+        g["LongTermDebt"] = {"units": {"USD": debt}}
+    out = {"facts": {"us-gaap": g}}
+    if shares:
+        out["facts"]["dei"] = {"EntityCommonStockSharesOutstanding": {"units": {"shares": shares}}}
+    return out
+
+
+def test_q4_is_year_less_nine_months_and_later_filings_are_ignored():
+    rev = [fact("2021-01-01", "2021-12-31", 400, "2022-02-20", "10-K"), fact("2022-01-01", "2022-12-31", 500, "2023-02-20", "10-K"),
+           fact("2022-01-01", "2022-09-30", 360, "2022-11-05"), fact("2021-10-01", "2021-12-31", 100, "2022-02-20", "10-K"),
+           fact("2023-01-01", "2023-03-31", 999, "2023-07-15")]
+    b = gp.revenue_basis(facts(rev), "2023-06-30")
+    assert b["basisPeriod"] == "2022-12-31" and b["basis"] == 140 * 4
+    assert round(b["quarterYoy"], 2) == 0.40 and round(b["fiscalYoy"], 2) == 0.25 and b["start"] == b["fiscalYoy"]
+
+
+def test_weighted_shares_when_no_cover_total():
+    w = [fact("2022-01-01", "2022-03-31", 10, "2022-05-01"), fact("2022-04-01", "2022-06-30", 12, "2022-08-01")]
+    assert gp.cover_shares(facts([], weighted=w), "2022-07-01") == [("2022-05-01", 10)]
+
+
+def test_dilution_adjusts_old_shares_for_splits():
+    shares = [("2020-01-01", 100.0), ("2022-01-01", 60.0)]
+    rate, _ = gp.dilution(shares, {"2021-06-01": 0.5})  # 1-for-2 reverse split: 100 -> 50, then 50 -> 60 in two years
+    assert 0.09 < rate < 0.10
+    assert gp.dilution([("2020-01-01", 100.0), ("2022-01-01", 400.0)], {})[0] == 0.25  # capped
+    assert gp.dilution([("2022-01-01", 50.0)], {})[0] == 0.03
+
+
+def test_limit_check_net_cash_and_scenario():
+    assert gp.limit_check({"basis": 5e6, "start": 0.1}, {"netDebt": -100e6}, 80e6, 8, 0.03)["inRange"] is True
+    assert gp.limit_check(None, {"netDebt": -100e6}, 120e6, 8, 0.03)["inRange"] is False
+    cheap = gp.limit_check({"basis": 100e6, "start": 0.2}, {"netDebt": 0}, 200e6, 8, 0.0)
+    rich = gp.limit_check({"basis": 100e6, "start": 0.2}, {"netDebt": 0}, 5e9, 8, 0.0)
+    assert cheap["inRange"] is True and rich["inRange"] is False and cheap["upperEquity"] == rich["upperEquity"]
+    assert gp.limit_check({"basis": 100e6, "start": None}, None, 1e9, 8, 0.0)["status"] == "no-growth"

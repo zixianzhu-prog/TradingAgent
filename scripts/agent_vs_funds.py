@@ -165,6 +165,9 @@ def render(p: dict) -> str:
              f"回撤中位数 {pct(w['drawdown'])}。置换检验 p = {p['test']['p']}（进回测总账）。",
              f"- 全部基金新建仓：{f['n']} 次，中位数 {pct(f['median'])}，跑赢 {f['hit']:.0%}。",
              f"- 排行榜（样本至少 {MIN_LEAGUE}）：Agent research-ready 排第 {p['agentRank'] or '—'} / {p['ranked']}。",
+             f"- Agent 门槛 + 价格区间（research-ready 且当时价格在限价以内，见 outputs/gate-price-backtest.md）："
+             f"{p['groups']['gatePrice']['n']} 次，中位数 {pct(p['groups']['gatePrice']['median'])}，跑赢 {hit(p['groups']['gatePrice']['hit'])}，"
+             f"排第 {next((r.get('rank') for r in p['league'] if r['name'] == 'Agent 门槛 + 价格区间'), '—')}。",
              f"- 价格规则买入信号（看到上面结果后才加，事后补充、只作描述，用的是今天覆盖的公司，幸存者偏差大）："
              f"{p['groups']['orderRule']['n']} 次，中位数 {pct(p['groups']['orderRule']['median'])}，跑赢 {hit(p['groups']['orderRule']['hit'])}。",
              "- 前视偏差：门槛回测的模型可能知道后来的结果，Agent 这一行偏乐观；两边都缺退市公司。",
@@ -210,10 +213,16 @@ def main() -> None:
             json.loads((ROOT / "state/order-rule-backtest.json").read_text(encoding="utf-8")).get("rows", [])
             if r.get("filtered") and r.get("date", "") >= fh.START]
     score(rule, px)
+    # The agent's real buy rule (gate + price range at each gate date), from scripts/gate_price_backtest.py.
+    gp_path = ROOT / "state/gate-price-backtest.json"
+    gated = [{"ticker": r["ticker"], "visible": r["visible"], "group": "gate+price"}
+             for r in (json.loads(gp_path.read_text(encoding="utf-8")).get("picks", []) if gp_path.exists() else [])
+             if r["group"] == "research-ready" and r.get("status") == "ok" and r.get("inRange")]
+    score(gated, px)
     window = same_window(ready, funds)
     groups = {"research-ready": summary(ready), "watch": summary([r for r in picks if r["group"] == "watch"]),
-              "screened": summary(picks), "funds": summary(funds), "orderRule": summary(rule)}
-    agent_rows = {"Agent research-ready": groups["research-ready"], "Agent watch": groups["watch"],
+              "screened": summary(picks), "funds": summary(funds), "orderRule": summary(rule), "gatePrice": summary(gated)}
+    agent_rows = {"Agent 门槛 + 价格区间": groups["gatePrice"], "Agent research-ready": groups["research-ready"], "Agent watch": groups["watch"],
                   "Agent 筛到的全部公司": groups["screened"], "价格规则买入信号（事后补充）": groups["orderRule"]}
     table = league(funds, agent_rows)
     a_vals, w_vals = fh.values(ready), fh.values(window)
@@ -223,7 +232,7 @@ def main() -> None:
                "test": {"p": None if p_value is None else round(p_value, 4), "agent": a_vals, "funds": w_vals},
                "league": table, "ranked": sum(1 for r in table if r.get("rank")),
                "agentRank": next((r.get("rank") for r in table if r["name"] == "Agent research-ready"), None),
-               "year": {"Agent research-ready": summary(ready, 252), "Agent watch": summary([r for r in picks if r["group"] == "watch"], 252),
+               "year": {"Agent 门槛 + 价格区间": summary(gated, 252), "Agent research-ready": summary(ready, 252), "Agent watch": summary([r for r in picks if r["group"] == "watch"], 252),
                         "价格规则买入信号（事后补充）": summary(rule, 252), "同期基金新建仓": summary(window, 252), "全部基金新建仓": summary(funds, 252)},
                "firstMover": first_mover(ready, funds),
                "picks": [{k: r.get(k) for k in ("ticker", "visible", "group", "outcomes", "drawdown")} for r in ready]}
