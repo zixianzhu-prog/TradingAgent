@@ -1498,12 +1498,42 @@ def opinion_benchmark_section(root: Path) -> str:
   {live_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
+    hold = load(root / "state/fund-13f-holding.json", {})
+    holding_block = ""
+    if hold.get("pooled"):
+        ha, ev = hold["pooled"]["all"], hold.get("excludingViking") or {}
+        musd = lambda v: "—" if v is None else f"{v / 1e9:+,.1f}B"
+        len_names = (("1 quarter", "1 quarter"), ("2-3 quarters", "2–3 quarters"), ("4-7 quarters", "4–7 quarters"), ("8+ quarters", "8 quarters or more"))
+        len_rows = "".join(f'<tr><td>{label}</td><td class="n">{hold["byLength"][k]["holdings"]}</td><td class="n">{rate(hold["byLength"][k]["madeMoney"])}</td>'
+                           f'<td class="n">{rate(hold["byLength"][k]["beatXbi"])}</td><td class="n">{pct(hold["byLength"][k]["medianExcess"])}</td></tr>'
+                           for k, label in len_names if k in hold.get("byLength", {}))
+        fund_hold_rows = "".join(
+            f'<tr><td>{esc(f)}</td><td class="n">{v["holdings"]}</td><td class="n">{v["medianQuarters"]}</td><td class="n">{rate(v["madeMoney"])}</td>'
+            f'<td class="n">{pct(v["medianExcess"])}</td><td class="n">{pct(v["followerMedianExcess"])}</td><td class="n">{musd(v["pnlUsd"])}</td></tr>'
+            for f, v in sorted(hold["funds"].items(), key=lambda kv: -(kv[1]["pnlUsd"] or 0)))
+        our_rows = "".join(f'<tr><td class="tk">{esc(r["ticker"])}</td><td>{esc(r["fund"])}</td><td>{esc(r["entryPeriod"])}</td><td class="n">{r["quarters"]}</td>'
+                           f'<td class="n">{pct(r.get("fundReturn"))}</td><td class="n">{pct(r.get("fundExcess"))}</td></tr>' for r in hold.get("ourNames", []))
+        bl_ = hold.get("byLength", {})
+        s1, s8 = (bl_.get("1 quarter") or {}).get("medianExcess"), (bl_.get("8+ quarters") or {}).get("medianExcess")
+        length_note = ("Longer holdings did worse at the median, not better." if s1 is not None and s8 is not None and s8 < s1
+                       else "Longer holdings did better at the median, partly because winners are the positions that get kept.")
+        viking_share = (ha["pnlUsd"] - (ev.get("pnlUsd") or 0)) / ha["pnlUsd"] if ha.get("pnlUsd") else 0
+        viking_note = "almost all of it is Viking" if ha.get("pnlUsd", 0) > 0 and viking_share > 0.8 else "Viking is the largest contributor"
+        holding_block = f"""
+  <h4>After they buy: how long funds hold, and whether they made money</h4>
+  <p>Each new position followed to the quarter it leaves the fund's 13F: {ha["holdings"]} holdings ({ha["closed"]} closed, {ha["open"]} still held), held a median of {ha["medianQuarters"]} quarters. Priced at quarter ends, {rate(ha["madeMoney"])} made money and {rate(ha["beatXbi"])} beat XBI; the median holding returned {pct(ha["medianReturn"])}, {pct(ha["medianExcess"])} against XBI. In dollars (13F value at entry times the return) the funds still came out {musd(ha["pnlUsd"])}: a few large winners outweigh many losers, and {viking_note}; without Viking, {musd(ev.get("pnlUsd"))}. Copying them after each 13F becomes public, buying after the entry filing and selling after the exit filing: median {pct(ha["followerMedianExcess"])} against XBI.</p>
+  <div class="table-wrap"><table><thead><tr><th>Held (closed holdings)</th><th class="n">Holdings</th><th class="n">Made money</th><th class="n">Beat XBI</th><th class="n">Median excess vs XBI</th></tr></thead><tbody>{len_rows}</tbody></table></div>
+  <p class="note">{length_note} How long a position will be held is only known afterwards, so it cannot be used to pick stocks.</p>
+  <div class="table-wrap"><table><thead><tr><th>Fund</th><th class="n">Holdings</th><th class="n">Median quarters held</th><th class="n">Made money</th><th class="n">Median excess vs XBI</th><th class="n">Follower median excess</th><th class="n">Estimated gain or loss</th></tr></thead><tbody>{fund_hold_rows}</tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Our research-ready name</th><th>Fund holding since a new position</th><th>Entry quarter</th><th class="n">Quarters held</th><th class="n">Since entry</th><th class="n">Vs XBI</th></tr></thead><tbody>{our_rows or '<tr><td colspan="6">None.</td></tr>'}</tbody></table></div>
+  <p class="note">13F shows quarter-end holdings only: trades inside a quarter, adds and trims are invisible, and companies that later delisted mostly have no price (survivorship). One change from the pre-registered method: a sale is priced at the end of the quarter it happened in, because pricing it at the last quarter held made every one-quarter holding exactly zero.</p>"""
     expert_block = f"""
   <h3 class="bucket-h">Does matching an expert validate the agent?</h3>
   <p>Only partly. Independent overlap is corroboration; forecasting evidence still requires forward returns, timing and drawdown. An investor qualifies as a formal benchmark only after at least 20 mature 120-session calls, positive direction-adjusted excess return versus XBI and a hit rate of at least 50%. These rules are fixed before results are read.</p>
   <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
   {convergence_block}
   {history_block}
+  {holding_block}
   {versus_block}
   <p class="note">Fund sample pipeline: {expert_summary.get('rawDirectionalFundDisclosures', expert_summary.get('directionalFundSignals', 0))} raw directional disclosures; {expert_summary.get('directionalFundSignals', 0)} independent thesis episodes after collapsing {expert_summary.get('collapsedDuplicateDisclosures', 0)} repeated filings; {expert_summary.get('matureFund120', 0)} mature at 120 sessions; {expert_summary.get('waitingFund120', 0)} waiting to mature.</p>
   <div class="table-wrap"><table><thead><tr><th>Investor / fund</th><th>Type</th><th class="n">Waiting 120 days</th><th class="n">Mature 120-day calls</th><th class="n">Hit rate</th><th class="n">Signed excess vs XBI</th><th>Status</th></tr></thead><tbody>{track_rows or '<tr><td colspan="7">No measurable track record yet.</td></tr>'}</tbody></table></div>

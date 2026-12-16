@@ -78,6 +78,12 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         if cons.get("events"):
             history_text += (f"多家基金同季新建同一只股票（{cons['events']} 次）之后 120 个交易日中位数 "
                              f"{(cons.get('all', {}).get('120') or {}).get('median', 0):+.1%}，比单家新建仓更差，主要是挤进同一次 IPO 或增发的新上市公司。")
+    hold = load("state/fund-13f-holding.json", {})
+    if (hold.get("pooled") or {}).get("all"):
+        ha = hold["pooled"]["all"]
+        history_text += (f" 按实际持有期跟踪：基金新建仓的持有季度中位数 {ha['medianQuarters']}，赚钱的只有 {ha['madeMoney']:.0%}，"
+                         f"相对 XBI 中位数 {ha['medianExcess']:+.1%}；按金额合计 {ha['pnlUsd'] / 1e9:+.1f} 十亿美元，主要来自少数大赢家；"
+                         f"13F 公开后跟着买卖，中位数 {ha['followerMedianExcess']:+.1%}。")
     avf = load("state/agent-vs-funds.json", {})
     if avf.get("groups"):
         ag, sw = avf["groups"]["research-ready"], avf.get("sameWindow", {})

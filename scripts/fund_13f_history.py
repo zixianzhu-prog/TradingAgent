@@ -456,6 +456,7 @@ def main() -> None:
                            "unmatchedShare": round(1 - priced / len(events), 3) if events else None,
                            "holdoutPassed": sorted(f for f, r in result["funds"].items() if r["status"] == "holdout-passed")},
                "funds": result["funds"], "pooled": result["pooled"], "cohorts": groups, "topChoices": top,
+               "tickerMap": {k: v for k, v in sorted(tickers.items()) if v},
                "consensusEvents": [{k: c.get(k) for k in ("fund", "ticker", "issuer", "period", "visible", "funds", "outcomes")} for c in cons],
                "events": [{k: e.get(k) for k in ("fund", "ticker", "issuer", "period", "visible", "weight", "url", "outcomes")} for e in events]}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
