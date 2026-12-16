@@ -246,6 +246,20 @@ def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: fl
             "dilutionBasis": dil_basis, **check}
 
 
+SPLIT = "2023-01-01"
+PARTS = (("2019-2022", lambda r: r["visible"] < SPLIT), ("2023-2025", lambda r: r["visible"] >= SPLIT))
+
+
+def cheapest_third(rows: list[dict]) -> list[dict]:
+    """At each date, the third of companies with a revenue basis that trade at the lowest price/sales."""
+    out = []
+    for day in sorted({r["visible"] for r in rows}):
+        ranked = sorted((r for r in rows if r["visible"] == day and r.get("method") == "scenario" and r.get("revenueBasis")),
+                        key=lambda r: r["marketCap"] / r["revenueBasis"])
+        out += ranked[:len(ranked) // 3]
+    return out
+
+
 def pct(x):
     return "—" if x is None else f"{x:+.1%}"
 
@@ -272,6 +286,19 @@ def render(p: dict) -> str:
         lines.append(f"| {k} | {v['n']} | {v['companies']} | {pct(v['median'])} | {rate(v['hit'])} | {pct(v['drawdown'])} | {pct(y['median'])} | {rate(y['hit'])} |")
     lines.append(f"| 同期基金新建仓 | {sw['n']} | {sw['companies']} | {pct(sw['median'])} | {rate(sw['hit'])} | {pct(sw['drawdown'])} | "
                  f"{pct(p['sameWindowYear']['median'])} | {rate(p['sameWindowYear']['hit'])} |")
+    ab = p.get("ablation", {})
+    names = {"others / in range": "其他公司（watch、reject、非 AI 医疗）在区间内", "all / in range": "只用价格区间：筛到的全部公司在区间内",
+             "all / above range": "筛到的全部公司高于限价", "cheapest third by P/S": "最简单的基准：每个时点市销率最便宜的三分之一"}
+    lines += ["", "## 门槛有没有增量", "", f"research-ready 在区间内 vs 其他在区间内的公司：p = {p['tests']['increment']['p']}。", "",
+              "| 组 | 样本 | 公司数 | 120 日中位数 | 跑赢 | 回撤中位数 | 1 年中位数 |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for k, v in ab.items():
+        y = p["ablationYear"][k]
+        lines.append(f"| {names[k]} | {v['n']} | {v['companies']} | {pct(v['median'])} | {rate(v['hit'])} | {pct(v['drawdown'])} | {pct(y['median'])} |")
+    lines += ["", "## 两段时期（120 个交易日）", "", "| 组 | 2019–2022 样本 | 中位数 | 跑赢 | 2023–2025 样本 | 中位数 | 跑赢 |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+    for k, v in p.get("periods", {}).items():
+        a, b = v["2019-2022"], v["2023-2025"]
+        lines.append(f"| {names.get(k, k)} | {a['n']} | {pct(a['median'])} | {rate(a['hit'])} | {b['n']} | {pct(b['median'])} | {rate(b['hit'])} |")
     lines += ["", "## 每一次（research-ready）", "",
               "| 时点 | 公司 | 方法 | 年化收入（百万） | 起始增速 | 基准倍数 | 稀释 | 市值（百万） | 限价对应市值（百万） | 离限价 | 在区间 | 120 日超额 |",
               "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|"]
@@ -290,7 +317,7 @@ def main() -> None:
 
     agent = os.getenv("SEC_USER_AGENT", "")
     snaps = [gb.load_snapshot(d) for d in gb.DATES if gb.snapshot_path(d).exists()]
-    picks_in = [(s["as_of"], c) for s in snaps for c in s["companies"] if (c.get("gates") or {}).get("decision") in ("research-ready", "watch")]
+    picks_in = [(s["as_of"], c) for s in snaps for c in s["companies"] if (c.get("gates") or {}).get("decision")]
     tickers = sorted({c["ticker"] for _, c in picks_in})
     px = closes_with_splits(tickers)
     multiples = json.loads((ROOT / "state/exit-multiple-history.json").read_text(encoding="utf-8"))["years"]
@@ -313,17 +340,29 @@ def main() -> None:
     window = avf.same_window([r for r in picks if r["group"] == "research-ready"], funds)
     a, b, c = fh.values(sets["research-ready / in range"]), fh.values(window), fh.values(sets["research-ready / above range"])
     p1, p2 = bl.permutation_p(a, b), bl.permutation_p(a, c)
+    # Pre-registered 2026-12-16 (second set): what the gates add over the price range alone, and a plain cheap-on-sales screen.
+    ok = [r for r in picks if r.get("status") == "ok"]
+    ablation = {"others / in range": [r for r in ok if r["inRange"] and r["group"] != "research-ready"],
+                "all / in range": [r for r in ok if r["inRange"]], "all / above range": [r for r in ok if not r["inRange"]],
+                "cheapest third by P/S": cheapest_third(ok)}
+    d = fh.values(ablation["others / in range"])
+    p3 = bl.permutation_p(a, d)
+    periods = {name: {part: avf.summary([r for r in rows if keep(r)]) for part, keep in PARTS}
+               for name, rows in {**sets, **ablation, "same-window fund new positions": window}.items()}
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[2].strip(),
                "groups": {k: avf.summary(v) for k, v in sets.items()}, "year": {k: avf.summary(v, 252) for k, v in sets.items()},
                "sameWindow": avf.summary(window), "sameWindowYear": avf.summary(window, 252),
                "coverage": {"picks": len(picks), "noData": sum(1 for r in picks if r.get("status") != "ok")},
-               "tests": {"primary": {"p": None if p1 is None else round(p1, 4), "agent": a, "funds": b},
+               "ablation": {k: avf.summary(v) for k, v in ablation.items()}, "ablationYear": {k: avf.summary(v, 252) for k, v in ablation.items()},
+               "periods": periods,
+               "tests": {"increment": {"p": None if p3 is None else round(p3, 4), "gated": a, "others": d},
+                         "primary": {"p": None if p1 is None else round(p1, 4), "agent": a, "funds": b},
                          "secondary": {"p": None if p2 is None else round(p2, 4), "inRange": a, "aboveRange": c}},
                "picks": picks}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps({k: {x: v[x] for x in ("n", "companies", "median", "hit")} for k, v in payload["groups"].items()}
-                     | {"sameWindow": payload["sameWindow"]["median"], "p": [p1, p2], "coverage": payload["coverage"]}, ensure_ascii=False))
+                     | {"sameWindow": payload["sameWindow"]["median"], "p": [p1, p2, p3], "coverage": payload["coverage"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

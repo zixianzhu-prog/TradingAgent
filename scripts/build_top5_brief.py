@@ -1446,12 +1446,39 @@ def opinion_benchmark_section(root: Path) -> str:
             gp_rows += (f'<tr><td>Fund new positions in the same windows</td><td class="n">{sw2.get("n", 0)}</td><td class="n">{pct(sw2.get("median"))}</td>'
                         f'<td class="n">{rate(sw2.get("hit"))}</td><td class="n">{pct(sw2.get("drawdown"))}</td>'
                         f'<td class="n">{pct((gpb.get("sameWindowYear") or {}).get("median"))}</td></tr>')
+            ab_names = (("others / in range", "Other screened companies within the limit (watch, reject, not AI medicine)"),
+                        ("all / in range", "Price range alone: every screened company within the limit"),
+                        ("cheapest third by P/S", "Plain baseline: cheapest third on price/sales at each date"))
+            ab_rows = "".join(
+                f'<tr><td>{label}</td><td class="n">{gpb["ablation"][k]["n"]}</td><td class="n">{pct(gpb["ablation"][k]["median"])}</td>'
+                f'<td class="n">{rate(gpb["ablation"][k]["hit"])}</td><td class="n">{pct(gpb["ablation"][k]["drawdown"])}</td>'
+                f'<td class="n">{pct(gpb["ablationYear"][k]["median"])}</td></tr>' for k, label in ab_names if k in gpb.get("ablation", {}))
+            per = gpb.get("periods", {})
+            per_names = (("research-ready / in range", "Research-ready, within the limit"), ("research-ready / above range", "Research-ready, above the limit"),
+                         ("others / in range", "Other companies, within the limit"), ("cheapest third by P/S", "Cheapest third on price/sales"),
+                         ("same-window fund new positions", "Fund new positions in the same windows"))
+            per_rows = "".join(
+                f'<tr><td>{label}</td><td class="n">{per[k]["2019-2022"]["n"]}</td><td class="n">{pct(per[k]["2019-2022"]["median"])}</td>'
+                f'<td class="n">{per[k]["2023-2025"]["n"]}</td><td class="n">{pct(per[k]["2023-2025"]["median"])}</td></tr>'
+                for k, label in per_names if k in per)
+            p3 = (t2.get("increment") or {}).get("p")
+            med = lambda k, part: ((per.get(k) or {}).get(part) or {}).get("median")
+            consistent = all(med("research-ready / in range", part) is not None and
+                             all((med(k, part) is not None and med("research-ready / in range", part) > med(k, part))
+                                 for k in ("research-ready / above range", "others / in range", "cheapest third by P/S", "same-window fund new positions"))
+                             for part in ("2019-2022", "2023-2025"))
+            gp_verdict = ("Same direction in both periods: research-ready names within the limit did better than those above it, better than other companies within the same limit, better than the cheapest third on sales, and better than the funds' new positions."
+                          if consistent else "The direction is not the same in both periods, so the gates' contribution is not established.")
             p1, p2 = (t2.get("primary") or {}).get("p"), (t2.get("secondary") or {}).get("p")
             gp_block = f"""
   <h4>Gate plus price range: the agent's real buy rule, replayed</h4>
   <p>A ticket buys only when the company passes the gates and the price is within the limit from the 5-year scenarios. The limit price was rebuilt at each of the 10 gate dates with today's formula, from SEC filings filed on or before that date: revenue run rate, growth fading to the industry's, the AI-medicine peer median P/S of that year, dilution and net debt. Revenue under $20M uses net cash. Fixed before the results were read.</p>
   <div class="table-wrap"><table><thead><tr><th>Group (120 trading days unless noted)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th><th class="n">One-year median</th></tr></thead><tbody>{gp_rows}</tbody></table></div>
-  <p class="note">The price range does the work: within the limit beat above the limit for research-ready and watch companies alike, and over one year as well (p = {'—' if p2 is None else format(p2, '.2f')}, not significant after correction). Against the funds' new positions in the same windows the difference is not significant (p = {'—' if p1 is None else format(p1, '.2f')}). Small sample ({gpb["groups"]["research-ready / in range"]["n"]} picks, {gpb["groups"]["research-ready / in range"]["companies"]} companies); two data checks were added after the first run and moved the median from about +9% to about 0%, so read the direction, not the level. The formula applies the AI-peer multiple to every company, including an insurer (CLOV) and device makers.</p>"""
+  <p class="note">The price range does the work: within the limit beat above the limit for research-ready and watch companies alike, and over one year as well (p = {'—' if p2 is None else format(p2, '.2f')}, not significant after correction). Against the funds' new positions in the same windows the difference is not significant (p = {'—' if p1 is None else format(p1, '.2f')}). Small sample ({gpb["groups"]["research-ready / in range"]["n"]} picks, {gpb["groups"]["research-ready / in range"]["companies"]} companies); two data checks were added after the first run and moved the median from about +9% to about 0%, so read the direction, not the level. The formula applies the AI-peer multiple to every company, including an insurer (CLOV) and device makers.</p>
+  <h4>Do the gates add anything over the price range alone?</h4>
+  <div class="table-wrap"><table><thead><tr><th>Same limit price, other selections</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th><th class="n">One-year median</th></tr></thead><tbody>{ab_rows}</tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Two periods (120 trading days)</th><th class="n">2019–2022 picks</th><th class="n">Median</th><th class="n">2023–2025 picks</th><th class="n">Median</th></tr></thead><tbody>{per_rows}</tbody></table></div>
+  <p class="note">{gp_verdict} None of these differences is significant yet (research-ready vs other companies within the limit: p = {'—' if p3 is None else format(p3, '.2f')}), so the gates' contribution is a consistent direction, not proof.</p>"""
         versus_block = f"""
   <h3 class="bucket-h">The agent on the funds' scorecard</h3>
   <p>The agent's historical picks go through the same arithmetic as the funds' new positions: the research-ready companies of the Serenity gate backtest (10 dates, 2019–2025, graded only on filings available on each date), measured from the first close after each date; the funds from the first close after each 13F went public. Excess return vs XBI over 120 trading days, share beating XBI, and the median of the largest fall from a running peak while held. The comparison was fixed before the results were read.</p>

@@ -48,3 +48,11 @@ def test_limit_check_net_cash_and_scenario():
     rich = gp.limit_check({"basis": 100e6, "start": 0.2}, {"netDebt": 0}, 5e9, 8, 0.0)
     assert cheap["inRange"] is True and rich["inRange"] is False and cheap["upperEquity"] == rich["upperEquity"]
     assert gp.limit_check({"basis": 100e6, "start": None}, None, 1e9, 8, 0.0)["status"] == "no-growth"
+
+
+def test_cheapest_third_per_date():
+    rows = [{"visible": d, "method": "scenario", "revenueBasis": 100, "marketCap": cap, "ticker": f"{d}{cap}"}
+            for d in ("2020-06-30", "2021-06-30") for cap in (100, 200, 300, 400, 500, 600)]
+    rows.append({"visible": "2020-06-30", "method": "net cash", "revenueBasis": 1, "marketCap": 1, "ticker": "CASH"})
+    picked = gp.cheapest_third(rows)
+    assert sorted((r["visible"], r["marketCap"]) for r in picked) == [("2020-06-30", 100), ("2020-06-30", 200), ("2021-06-30", 100), ("2021-06-30", 200)]

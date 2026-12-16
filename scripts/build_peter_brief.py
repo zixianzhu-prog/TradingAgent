@@ -89,6 +89,13 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
             rank = next((r.get("rank") for r in avf.get("league", []) if r["name"] == "Agent 门槛 + 价格区间"), None)
             history_text += (f"按真实下单规则（门槛 + 价格区间，各时点补算历史限价）：{gp['n']} 次中位数 {gp['median']:+.1%}，"
                              f"跑赢 {gp['hit']:.0%}，排第 {rank or '—'}；比同期基金好，但样本小、不显著，价格区间起主要作用。")
+            gpb = load("state/gate-price-backtest.json", {})
+            per, ab = gpb.get("periods", {}), gpb.get("ablation", {})
+            if per.get("research-ready / in range") and ab.get("others / in range"):
+                rr = per["research-ready / in range"]
+                history_text += (f"分两段看方向一致（2019–2022 {rr['2019-2022']['median']:+.1%}，2023–2025 {rr['2023-2025']['median']:+.1%}）；"
+                                 f"同样在限价以内、但没通过门槛的公司 {ab['others / in range']['median']:+.1%}，"
+                                 f"门槛有增量但不显著（p={(gpb.get('tests', {}).get('increment') or {}).get('p', 0):.2f}）。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "

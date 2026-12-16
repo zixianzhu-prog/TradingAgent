@@ -1,6 +1,6 @@
 # Agent 和专业基金同场比较
 
-生成时间：2026-12-16T15:24:03+00:00
+生成时间：2026-12-16T15:36:44+00:00
 
 Method (pre-registered 2026-12-16, before reading the results; see docs/agent-memory.md):
 - Agent picks: the research-ready companies of the Serenity gate backtest at its 10 dates (2019-2025), graded only on

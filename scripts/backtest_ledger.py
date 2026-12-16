@@ -143,6 +143,9 @@ def tests() -> list[dict]:
     if (gp.get("primary") or {}).get("agent") and gp["primary"].get("funds"):
         out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 同期基金新建仓", "Agent 和基金同场比较（只作描述）",
                             gp["primary"]["agent"], gp["primary"]["funds"], "在区间内", "基金", "120 个交易日"))
+    if (gp.get("increment") or {}).get("gated") and gp["increment"].get("others"):
+        out.append(row_test("门槛的增量：research-ready 在区间内 vs 其他在区间内的公司", "门槛只作研究排序",
+                            gp["increment"]["gated"], gp["increment"]["others"], "research-ready", "其他", "120 个交易日"))
     if (gp.get("secondary") or {}).get("inRange") and gp["secondary"].get("aboveRange"):
         out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 高于限价", "买入以价格区间为准",
                             gp["secondary"]["inRange"], gp["secondary"]["aboveRange"], "在区间内", "高于限价", "120 个交易日"))
