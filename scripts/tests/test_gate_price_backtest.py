@@ -64,3 +64,22 @@ def test_peer_multiple_uses_only_values_known_on_the_date():
     assert gp.peer_multiple(m, "2020-06-30") == 8.4
     assert gp.peer_multiple(m, "2019-03-31") == 4.1   # no earlier year: the earliest
     assert gp.peer_multiple(m, "2025-12-31") == 8.4
+
+
+def test_v2_industry_and_one_off_quarter():
+    assert gp.industry_v2(6324) == "Healthcare Support Services"
+    assert gp.industry_v2(8071) == "Healthcare Products" and gp.industry_v2(8062) == "Hospitals/Healthcare Facilities"
+    assert gp.industry_v2(2836) == "Drugs (Biotechnology)" and gp.industry_v2(7372) == "Heathcare Information and Technology"
+    basis = {"basis": 400, "ttm": 160, "spike": True, "fiscalYoy": 0.1, "start": 1.5}
+    b2, base, bear, ind = gp.v2_inputs(basis, 6324, 8.0)
+    assert b2["basis"] == 160 and b2["start"] == 0.1 and ind == "Healthcare Support Services"
+    assert base == 0.37 and abs(bear - 0.2775) < 1e-9
+    b2, base, bear, _ = gp.v2_inputs({**basis, "spike": False}, 7372, 8.0)
+    assert b2["basis"] == 400 and base == 8.0 and bear == 4.7
+
+
+def test_spike_flag_on_one_off_quarter():
+    q = [("2022-01-01", "2022-03-31", 10), ("2022-04-01", "2022-06-30", 11), ("2022-07-01", "2022-09-30", 12), ("2022-10-01", "2022-12-31", 90)]
+    rev = [fact(s, e, v, "2023-02-10") for s, e, v in q]
+    b = gp.revenue_basis(facts(rev), "2023-03-01")
+    assert b["spike"] is True and b["ttm"] == 123 and b["basis"] == 360

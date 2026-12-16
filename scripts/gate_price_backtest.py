@@ -115,8 +115,12 @@ def revenue_basis(facts: dict, as_of: str) -> dict | None:
             prior = [v for e, v in quarters.items() if 350 <= _days(e, end) <= 380]
             q_growth = quarters[end] / prior[0] - 1 if prior and prior[0] > 0 else None
             growths = [g for g in (q_growth, fy_growth) if g is not None]
+            recent = sorted(e for e in quarters if 0 <= _days(e, end) <= 370)[-4:]
+            ttm = sum(quarters[e] for e in recent) if len(recent) == 4 and _days(recent[0], end) >= 250 else None
+            before = [quarters[e] for e in recent[:-1]]
+            spike = len(before) == 3 and statistics.median(before) > 0 and quarters[end] > 2 * statistics.median(before)
             return {"basis": quarters[end] * 4, "basisPeriod": end, "basisKind": "quarter x 4", "quarterYoy": q_growth,
-                    "fiscalYoy": fy_growth, "start": min(growths) if growths else None}
+                    "fiscalYoy": fy_growth, "start": min(growths) if growths else None, "ttm": ttm, "spike": spike}
     if fy and _days(fy[-1][0][1], as_of) <= 450:
         return {"basis": fy[-1][1], "basisPeriod": fy[-1][0][1], "basisKind": "fiscal year", "quarterYoy": None,
                 "fiscalYoy": fy_growth, "start": fy_growth}
@@ -183,7 +187,7 @@ def dilution(shares: list[tuple[str, float]], splits: dict[str, float]) -> tuple
     return max(0.0, min(0.25, rate)), f"cover shares {d0} to {last_day}"
 
 
-def limit_check(basis: dict | None, nd: dict | None, cap: float, base_ps: float, dil: float) -> dict:
+def limit_check(basis: dict | None, nd: dict | None, cap: float, base_ps: float, dil: float, bear_ps: float = BEAR_PS) -> dict:
     """Today's limit formula on the date's numbers; returns in-range and the gap to the limit."""
     net = (nd or {}).get("netDebt")
     if basis is None or basis["basis"] < MIN_REVENUE:
@@ -199,7 +203,7 @@ def limit_check(basis: dict | None, nd: dict | None, cap: float, base_ps: float,
     debt = net or 0.0
     factor = (1 + dil) ** YEARS
     base_eq = max(0.0, basis["basis"] * (1 + paths["base"]) ** YEARS * base_ps - debt) / factor / (1 + POLICY) ** YEARS
-    bear_eq = max(0.0, basis["basis"] * (1 + paths["bear"]) ** YEARS * BEAR_PS - debt) / factor / (1 + BEAR_FLOOR) ** YEARS
+    bear_eq = max(0.0, basis["basis"] * (1 + paths["bear"]) ** YEARS * bear_ps - debt) / factor / (1 + BEAR_FLOOR) ** YEARS
     upper = min(base_eq, bear_eq)
     return {"method": "scenario", "start": round(start, 4), "baseCagr": paths["base"], "bearCagr": paths["bear"],
             "basePs": round(base_ps, 2), "dilution": round(dil, 4), "upperEquity": round(upper),
@@ -223,7 +227,7 @@ def closes_with_splits(tickers: list[str]):
     return out
 
 
-def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: float) -> dict:
+def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: float, sic: int | None = None) -> dict:
     row = {"ticker": c["ticker"], "visible": as_of, "group": c["gates"]["decision"]}
     if not px:
         return {**row, "status": "no-price"}
@@ -241,6 +245,10 @@ def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: fl
     ps = cap / basis["basis"] if basis and basis["basis"] > 0 else None
     if cap < 5e6 or (check.get("method") == "scenario" and ps is not None and not 0.05 <= ps <= 200):
         check = {**check, "status": "implausible", "inRange": None}
+    b2, base2, bear2, ind = v2_inputs(basis, sic, base_ps)
+    c2 = limit_check(b2, nd, cap, base2, dil, bear2) if check.get("status") == "ok" else {"status": check.get("status")}
+    check = {**check, "industryV2": ind, "basisKindV2": (b2 or {}).get("basisKind"),
+             "inRangeV2": c2.get("inRange") if c2.get("status") == "ok" else None, "gapV2": c2.get("gap")}
     return {**row, "priceDate": day, "marketCap": round(cap), "sharesDate": s_day,
             "revenueBasis": None if not basis else round(basis["basis"]), "basisKind": (basis or {}).get("basisKind"),
             "basisPeriod": (basis or {}).get("basisPeriod"), "netDebt": None if not nd else round(nd["netDebt"]),
@@ -259,6 +267,50 @@ def cheapest_third(rows: list[dict]) -> list[dict]:
                         key=lambda r: r["marketCap"] / r["revenueBasis"])
         out += ranked[:len(ranked) // 3]
     return out
+
+
+INDUSTRY_PS = {"Drugs (Biotechnology)": 7.31, "Healthcare Products": 4.36, "Hospitals/Healthcare Facilities": 1.08,
+               "Healthcare Support Services": 0.37, "Heathcare Information and Technology": 4.7}   # Damodaran, January 2026
+NO_AI_PREMIUM = ("Hospitals/Healthcare Facilities", "Healthcare Support Services")
+
+
+def industry_v2(sic: int | None) -> str:
+    """v2 (pre-registered 2026-12-16): industry from the SEC SIC code."""
+    if sic is None:
+        return "Heathcare Information and Technology"
+    if 2833 <= sic <= 2836 or sic == 8731:
+        return "Drugs (Biotechnology)"
+    if sic in (3826, 3851, 8071) or 3841 <= sic <= 3845:
+        return "Healthcare Products"
+    if 8000 <= sic <= 8099:
+        return "Hospitals/Healthcare Facilities"
+    if 6300 <= sic <= 6411:
+        return "Healthcare Support Services"
+    return "Heathcare Information and Technology"
+
+
+def v2_inputs(basis: dict | None, sic: int | None, base_ps: float) -> tuple[dict | None, float, float, str]:
+    """v2 basis and multiples: one-off revenue guard and industry multiples without an AI premium where none applies."""
+    ind = industry_v2(sic)
+    ind_ps = INDUSTRY_PS[ind]
+    base, bear = (ind_ps, 0.75 * ind_ps) if ind in NO_AI_PREMIUM else (base_ps, ind_ps)
+    if basis and basis.get("spike") and basis.get("ttm"):
+        basis = {**basis, "basis": basis["ttm"], "basisKind": "TTM (one-off quarter)", "start": basis.get("fiscalYoy")}
+    return basis, base, bear, ind
+
+
+def sic_codes(ciks: list[str], agent: str) -> dict[str, int | None]:
+    path = ROOT / "state/gate-backtest/sic.json"
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    import fund_13f as f13
+    for cik in ciks:
+        if cik and cik not in known and agent:
+            try:
+                known[cik] = int(f13.get_json(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", agent).get("sic") or 0) or None
+            except Exception:
+                continue
+    path.write_text(json.dumps(known, indent=0), encoding="utf-8")
+    return known
 
 
 def cases(picks: list[dict], snaps: list[dict], k: int = 3) -> list[dict]:
@@ -338,6 +390,15 @@ def render(p: dict) -> str:
     for k, v in p.get("periods", {}).items():
         a, b = v["2019-2022"], v["2023-2025"]
         lines.append(f"| {names.get(k, k)} | {a['n']} | {pct(a['median'])} | {rate(a['hit'])} | {b['n']} | {pct(b['median'])} | {rate(b['hit'])} |")
+    fr = p.get("fresh") or {}
+    if fr:
+        lines += ["", "## 新增时点（规则冻结后打分的全新检验）", "", f"已打分的新时点：{len(p.get('freshDates', []))} 个（{'、'.join(p.get('freshDates', [])) or '无'}）。", "",
+                  "| 公式 | 在区间内 | 中位数 | 跑赢 | 高于限价 | 中位数 | 同期基金 | 中位数 | p（对基金） | p（对高于限价） |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for v, f in fr.items():
+            fmt = lambda x: "—" if x is None else f"{x:.3f}"
+            lines.append(f"| {v} | {f['in']['n']} | {pct(f['in']['median'])} | {rate(f['in']['hit'])} | {f['above']['n']} | {pct(f['above']['median'])} | "
+                         f"{f['funds']['n']} | {pct(f['funds']['median'])} | {fmt(f['pFunds'])} | {fmt(f['pAbove'])} |")
     lines += ["", "## 案例：最好和最差各 3 家（规则选出，不挑）", "",
               "research-ready 且在限价以内的公司，按 120 个交易日超额排序，每家公司只取一次，取最好 3 家和最差 3 家。", ""]
     for c in p.get("cases", []):
@@ -368,13 +429,14 @@ def main() -> None:
     tickers = sorted({c["ticker"] for _, c in picks_in})
     px = closes_with_splits(tickers)
     multiples = json.loads((ROOT / "state/exit-multiple-history.json").read_text(encoding="utf-8"))["years"]
+    sics = sic_codes(sorted({str(c.get("cik")) for _, c in picks_in if c.get("cik")}), agent)
     facts = {}
     picks = []
     for as_of, c in picks_in:
         if c["ticker"] not in facts:
             facts[c["ticker"]] = facts_for(c["ticker"], c.get("cik"), agent) if agent or (CACHE / f"companyfacts-{c['ticker']}.json").exists() else {}
         base_ps = peer_multiple(multiples, as_of)
-        picks.append(evaluate_pick(c, as_of, facts[c["ticker"]], px.get(c["ticker"]), base_ps))
+        picks.append(evaluate_pick(c, as_of, facts[c["ticker"]], px.get(c["ticker"]), base_ps, sics.get(str(c.get("cik")))))
     prices = fh.prices(sorted(set(tickers)))
     avf.score(picks, prices)
     funds = json.loads(fh.STATE.read_text(encoding="utf-8"))["events"]
@@ -396,12 +458,23 @@ def main() -> None:
     p3 = bl.permutation_p(a, d)
     periods = {name: {part: avf.summary([r for r in rows if keep(r)]) for part, keep in PARTS}
                for name, rows in {**sets, **ablation, "same-window fund new positions": window}.items()}
+    # The 18 quarterly dates graded after the rules were frozen: v1 (frozen) and v2 (pre-registered) side by side.
+    new = [r for r in ok if r["visible"] in gb.NEW_DATES]
+    fresh = {}
+    for v, key in (("v1", "inRange"), ("v2", "inRangeV2")):
+        rr_in = [r for r in new if r["group"] == "research-ready" and r.get(key)]
+        rr_out = [r for r in new if r["group"] == "research-ready" and r.get(key) is False]
+        win = avf.same_window([r for r in new if r["group"] == "research-ready"], funds)
+        fresh[v] = {"in": avf.summary(rr_in), "above": avf.summary(rr_out), "funds": avf.summary(win),
+                    "pFunds": bl.permutation_p(fh.values(rr_in), fh.values(win)), "pAbove": bl.permutation_p(fh.values(rr_in), fh.values(rr_out)),
+                    "values": {"in": fh.values(rr_in), "above": fh.values(rr_out), "funds": fh.values(win)}}
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[2].strip(),
                "groups": {k: avf.summary(v) for k, v in sets.items()}, "year": {k: avf.summary(v, 252) for k, v in sets.items()},
                "sameWindow": avf.summary(window), "sameWindowYear": avf.summary(window, 252),
                "coverage": {"picks": len(picks), "noData": sum(1 for r in picks if r.get("status") != "ok")},
                "ablation": {k: avf.summary(v) for k, v in ablation.items()}, "ablationYear": {k: avf.summary(v, 252) for k, v in ablation.items()},
-               "periods": periods, "cases": cases(picks, snaps),
+               "periods": periods, "cases": cases(picks, snaps), "fresh": fresh,
+               "freshDates": sorted({r["visible"] for r in new}),
                "tests": {"increment": {"p": None if p3 is None else round(p3, 4), "gated": a, "others": d},
                          "primary": {"p": None if p1 is None else round(p1, 4), "agent": a, "funds": b},
                          "secondary": {"p": None if p2 is None else round(p2, 4), "inRange": a, "aboveRange": c}},
