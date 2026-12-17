@@ -1,16 +1,16 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-16；覆盖 16 家公司、41 名已读取申报人、30 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-17；覆盖 16 家公司、42 名已读取申报人、29 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
-| 紧急重审 | NVDA | 3 | 3 | 0 | 1 | counter_thesis, earnings_validation, management_governance, reputation_risk |
-| 监控 | ISRG | 1 | 6 | 0 | 6 | — |
+| 紧急重审 | NVDA | 3 | 4 | 0 | 2 | counter_thesis, earnings_validation, management_governance, reputation_risk |
 | 监控 | HTFL | 2 | 5 | 0 | 5 | — |
+| 监控 | ISRG | 2 | 4 | 0 | 4 | — |
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
-| 监控 | CBLL | 2 | 2 | 0 | 2 | — |
+| 监控 | CBLL | 3 | 2 | 0 | 2 | — |
 | 监控 | SDGR | 3 | 2 | 0 | 2 | — |
 | 监控 | SOPH | 3 | 2 | 0 | 2 | — |
 | 监控 | TEM | 3 | 2 | 0 | 2 | — |
@@ -18,34 +18,21 @@
 | 监控 | GH | 3 | 1 | 0 | 1 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
 | 监控 | NTRA | 3 | 1 | 0 | 1 | — |
-| 监控 | RXRX | 3 | 1 | 0 | 1 | — |
+| 监控 | RXRX | 2 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
 | 监控 | GEHC | 3 | 0 | 0 | 0 | — |
 | 监控 | RDNT | 3 | 0 | 0 | 0 | — |
 
 ## NVDA · 紧急重审
 
+- 2026-12-14 · **Teter Timothy S. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml)
+  - 4,629 shares; value $589,177; code S
 - 2026-12-10 · **Kress Colette open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml)
   - 861 shares; value $112,656; code S
 - 2026-11-12 · **CEO transition and permanent successor search** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
 - 2026-11-10 · **Independent board investigation** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
-
-## ISRG · 监控
-
-- 2026-12-07 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml)
-  - 40 shares; value $16,892; code S
-- 2026-11-20 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
-  - 46 shares; value $18,733; code S
-- 2026-11-19 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
-  - 46 shares; value $19,364; code S
-- 2026-11-18 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml)
-  - 46 shares; value $19,809; code S
-- 2026-11-17 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml)
-  - 46 shares; value $20,117; code S
-- 2026-11-16 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000039/xslF345X06/edgardoc.xml)
-  - 46 shares; value $20,441; code S
 
 ## HTFL · 监控
 
@@ -60,6 +47,17 @@
 - 2026-09-18 · **Rogers Campbell open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml)
   - 5,653 shares; value $283,498; code S
 
+## ISRG · 监控
+
+- 2026-12-15 · **Widman Fredrik open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000189797026000014/xslF345X06/edgardoc.xml)
+  - 5,710 shares; value $2,365,881; code S
+- 2026-12-07 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml)
+  - 40 shares; value $16,892; code S
+- 2026-11-20 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
+  - 46 shares; value $18,733; code S
+- 2026-11-19 · **Brosius Mark open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml)
+  - 46 shares; value $19,364; code S
+
 ## CAI · 监控
 
 - 2026-12-01 · **Spetzler David Baxley open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/2019410/000207195326000009/xslF345X06/wk-form4_1796337751.xml)
@@ -71,10 +69,10 @@
 
 ## CBLL · 监控
 
+- 2026-12-14 · **Parvizi Josef open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526499365/xslF345X06/ownership.xml)
+  - 25,000 shares; value $741,000; code S
 - 2026-12-04 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491069/xslF345X06/ownership.xml)
   - 5,205 shares; value $156,462; code S
-- 2026-12-04 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526491067/xslF345X06/ownership.xml)
-  - 16,655 shares; value $500,649; code S
 
 ## SDGR · 监控
 

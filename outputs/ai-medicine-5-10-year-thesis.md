@@ -78,7 +78,7 @@
 | GEHC | 大型影像设备平台，AI为产品功能层 | 88.0 | 69/100 | 57/100 | 产业链:partial；瓶颈:partial；纯业务暴露:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | SDGR | infrastructure research candidate | 86.0 | 90/100 | 60/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | CERT | validated workflow infrastructure challenger | 86.0 | 80/100 | 63/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
-| ISRG | 高质量手术机器人平台，AI为次要增量 | 86.0 | 69/100 | 67/100 | 产业链:partial；客户依赖:partial；瓶颈:partial；纯业务暴露:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
+| ISRG | 高质量手术机器人平台，AI为次要增量 | 86.0 | 69/100 | 72/100 | 产业链:partial；客户依赖:partial；瓶颈:partial；纯业务暴露:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | RDNT | 影像中心运营商 + AI期权（非纯AI） | 84.0 | 85/100 | 56/100 | 瓶颈:partial；纯业务暴露:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | IQV | 临床数据/CRO平台，AI为效率层 | 82.0 | 56/100 | 79/100 | 产业链:partial；客户依赖:partial；瓶颈:fail；多节点控制:partial；反方论点:partial；治理:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
 | HTFL | news-triggered, Serenity-reviewed | 82.0 | 90/100 | 62/100 | 瓶颈:partial；多节点控制:partial | 待核验 | 不适用 / 待核验 | 待核验 | 待核验/不适用 | 优先深挖 |
@@ -142,7 +142,7 @@ NVDA 并非因为基本面得分低而被清零，而是硬事件政策把相关
 
 ### ISRG — Intuitive Surgical
 
-- **当前行动层级：** 优先深挖；研究优先分 86.0，完整度 69/100，证据质量 67/100，有据分 68/100。
+- **当前行动层级：** 优先深挖；研究优先分 86.0，完整度 69/100，证据质量 72/100，有据分 70/100。
 - **长期逻辑：** Intuitive's installed systems, surgeon workflow, recurring instruments and procedure data form a durable platform. AI can enhance planning and assistance, but the current investment case remains robotic surgery rather than pure AI medicine.
 - **为什么现在关注：** Q3 2026 revenue grew 22%, procedure volume grew about 15%, da Vinci installed base reached 12,094 and instruments/accessories generated $1.80 billion.
 - **Serenity作用：** Strong customer workflow dependence and multiple revenue nodes; the main issue is valuation and whether AI creates incremental economics beyond the existing platform moat.

@@ -1,12 +1,12 @@
 # 科研到商业化证据链
 
-> 已连接 79 家公司；合作或公司收入信号 16 家；研究者/公司关系 39 家；公司披露技术归属 27 家；USPTO 独立核验 10 家；13D/13G 重要股东 61 家；完整链路 0 家。
+> 已连接 79 家公司；合作或公司收入信号 16 家；研究者/公司关系 40 家；公司披露技术归属 27 家；USPTO 独立核验 10 家；13D/13G 重要股东 61 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 77 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 84 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | ALEC | 1 | 5 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -50,6 +50,7 @@
 | OM | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | OMDA | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | RNA | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| ACET | 0 | 6 | 0 | 1 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
@@ -71,7 +72,6 @@
 | SOPH | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | SPRO | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | ZYME | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | commercial-signal-with-ownership-gap |
-| ACET | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | AGPU | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | evidence-fragment |
 | CYDY | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | IAM | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
@@ -99,13 +99,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：666 papers since 2023-12-16 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
-- [OpenAlex author affiliation](https://doi.org/10.26434/chemrxiv.15013306/v1) · researcher_company_affiliation：Soumyajit Mandal is affiliated with Central University of Rajasthan on UniPPI-OWL: A Client-Side Multi-Modal Resource for Confidence-Weighted Biophysical Auditing of AlphaFold 3, Boltz-1, and Experimental Complexes
-- [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Aryan Rana is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
-- [OpenAlex author affiliation](https://doi.org/10.1080/23746149.2026.2760046) · researcher_company_affiliation：Pankaj Kumar is affiliated with Central University of Himachal Pradesh on Quantum encodings for protein folding and protein–drug systems: representations, applications, challenges, and future directions
-- [OpenAlex author affiliation](https://doi.org/10.1002/mco2.71164) · researcher_company_affiliation：Zhiying Jin is affiliated with Lishui Central Hospital on Gastric Cancer: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Progress, and Future Perspective
-- [OpenAlex author affiliation](https://doi.org/10.1002/mco2.71164) · researcher_company_affiliation：Weiwen Li is affiliated with Lishui Central Hospital on Gastric Cancer: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Progress, and Future Perspective
-- [OpenAlex author affiliation](https://doi.org/10.1002/mco2.71164) · researcher_company_affiliation：Yenan Chen is affiliated with Lishui Central Hospital on Gastric Cancer: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Progress, and Future Perspective
-- [OpenAlex author affiliation](https://doi.org/10.1002/mco2.71164) · researcher_company_affiliation：Li Chen is affiliated with Lishui Central Hospital on Gastric Cancer: Epidemiology, Risk Factors, Molecular Pathogenesis, Therapeutic Progress, and Future Perspective
+- [OpenAlex author affiliation](https://doi.org/10.3389/frai.2026.1989919) · researcher_company_affiliation：Hezhou Zhu is affiliated with Qianjiang Central Hospital on Multimodal input-based graph neural networks for high-throughput prediction of drug-induced anemia side effects
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Zhiyan Zou is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Huan Liu is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Xueting Zheng is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Tingting Chen is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Bo Lin is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
+- [OpenAlex author affiliation](https://doi.org/10.3389/fcimb.2026.1988498) · researcher_company_affiliation：Xiaoan Li is affiliated with Mianyang Central Hospital on Gut microbiota–lipid metabolism cross talk in radiation-induced intestinal injury: mechanisms and therapeutic opportunities
 
 ## RXRX · Recursion Pharmaceuticals
 

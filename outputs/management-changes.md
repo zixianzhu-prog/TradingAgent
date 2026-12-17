@@ -1,6 +1,6 @@
 # 管理层变化
 
-检查时间：2026-12-16T14:48:55+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-17T15:36:16+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@
 | 2026-11-18 | GEHC | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000003/xslF345X06/wk-form3_1795042904.xml) | Sandy Neal Joseph, CEO, Patient Care Solutions (Form 3: first insider filing) |
 | 2026-12-03 | BFLY | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000046/bfly-20261130.htm) | On November 30, 2026, the Board of Directors (the “Board”) of Butterfly Network, Inc. (the “Company”) appointed Patricia Carrolo to the Board, effective on December 11, 2026 (the “Effective Date”). |
 | 2026-12-07 | SOPH | 模拟试探仓 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000370/xslF345X06/wk-form3_1796678634.xml) | Truesdell John, Chief Growth Officer (Form 3: first insider filing) |
+| 2026-12-16 | BFLY | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1804176/000206483226000380/xslF345X06/form3.xml) | Carrolo Patricia, Director (Form 3: first insider filing) |
 
 ## 离任背景核查（按 Peter 的清单）
 

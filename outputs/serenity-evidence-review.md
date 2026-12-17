@@ -1648,7 +1648,7 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-753d8bb605a1b5765004.json`
+审查记录：`state/serenity-reviews/CBLL-claude-c346943097bb59d27aed.json`
 
 ### supply_chain_map: pass
 
@@ -1744,11 +1744,13 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月的签名页显示 Chao 和 Blumberg 分别担任 CEO 和 CFO；所给段落未披露未结调查或未定继任。Robertson 被列为董事会主席，Iancovici 辞去的是董事职务；Form 4 交易记录本身不能证明此后无人离任。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月签名页显示 Chao 和 Blumberg 分别担任 CEO 和 CFO；另有段落列明 Robertson 担任董事会主席，Iancovici 辞去的是董事职务。所给段落未披露未结调查或未定继任，但 Form 4 交易记录不能证明此后无人离任。
 
-- 支持 [ev_7b3c6d20cfd02542](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): By: /s/ Xingjuan (Jane) Chao, Ph.D. Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
+- 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026
+- 支持 [ev_b4f5b748b3c95cb9](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Scott Blumberg Chief Financial Officer (Principal Financial Officer)
 - 支持 [ev_2799d972a0b0fd63](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board.
 - 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
+- 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
 
 ## CCLD · complete
 
@@ -4558,7 +4560,7 @@ Viatris是RYZUMVI的独家商业化合作伙伴，产生版税收入，但Proces
 
 ## ISRG · complete
 
-审查记录：`state/serenity-reviews/ISRG-claude-ad99cc599918e5e21bfb.json`
+审查记录：`state/serenity-reviews/ISRG-claude-38b914dcf4712048a70a.json`
 
 ### supply_chain_map: partial
 
@@ -4619,12 +4621,13 @@ Q3 2026 收入增长 22% 至 30.5 亿美元；2025 年收入增长 21% 至 101 �
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。所给段落仅记录高管交易，未确认CEO及CFO目前在任，也未披露正在进行的调查或未解决的继任；缺少披露不能证明这些问题不存在。此前反垄断和解行为禁令义务是否完全解除仍未得到解答，但不能据此认定存在正在进行的调查。
+按 Serenity 规则：一手材料尚未证明领导层连续。所给段落仅显示其他高管的交易及职务，未确认CEO和CFO目前在任，也未披露正在进行的调查或未解决的继任；未披露不代表这些情况不存在。此前反垄断和解行为禁令义务是否完全解除仍未得到解答，不能据此认定存在正在进行的调查。
 
-- 缺口：确认CEO和CFO目前在任的证据
-- 缺口：CEO、CFO及董事长职位和继任安排的证据
-- 缺口：反垄断和解中行为禁令救济义务是否完全解除的证据
-- 缺口：是否存在正在进行的政府、监管或董事会调查的证据
+- 支持 [ev_fd6b1b6b5b349309](https://www.sec.gov/Archives/edgar/data/1035267/000189797026000014/xslF345X06/edgardoc.xml) (primary-document): X Officer (give title below) Other (specify below) VP Corporate Controller
+- 支持 [ev_987a5841b9870688](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml) (primary-document): X Officer (give title below) Other (specify below) EVP & Chief Mfg and Supply Cha
+- 缺口：确认CEO和CFO目前在任的材料
+- 缺口：有关调查和继任情况的相关披露
+- 缺口：此前反垄断和解行为禁令义务是否完全解除的材料
 
 ## KALA · complete
 
@@ -5184,102 +5187,101 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ## NVDA · complete
 
-审查记录：`state/serenity-reviews/NVDA-claudecli-708a3de47b85716c5fe8.json`
+审查记录：`state/serenity-reviews/NVDA-claudecli-e1493c01b0982ac6b9f8.json`
 
 ### supply_chain_map: partial
 
-材料说明了制造合作伙伴、Vera Rubin 产品及云端部署，但未明确具体上游材料、各供应商所供节点或完整物理链条。
+证据连接了制造合作伙伴、Vera Rubin 系统及云服务用户，但没有说明具体材料、供应商各自工序或完整物料流。
 
 - 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
-- 缺口：具体材料、晶圆制造、封装和互连环节及供应商关系
-- 缺口：各环节的供应集中度与替换周期
-- 证伪条件：关键上游供应中断且无法及时替代
-- 证伪条件：主要云客户停止部署或转向其他平台
+- 缺口：关键材料、晶圆制造、封装及各供应商与产品的具体对应关系
+- 证伪条件：关键制造伙伴无法按计划供货，导致系统交付持续延迟
 
 ### chokepoint_evidence: partial
 
-CUDA 的开发者规模表明生态系统可能形成转换障碍，但材料没有量化供应份额、替代成本或客户迁移所需时间，尚不能证明不可绕过的瓶颈。
+CUDA 拥有庞大开发者群体，显示潜在生态转换障碍；证据未量化迁移成本、替代周期或具体节点的供应集中度，不能确认不可绕开的瓶颈。
 
 - 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): Today, more than 11 million developers build on CUDA across the computing stack.
-- 缺口：具体市场份额与可替代供应商数量
-- 缺口：客户迁移成本、兼容性限制和替换周期
-- 证伪条件：主要客户以低成本迁移至替代计算平台
-- 证伪条件：开放软件工具显著降低 CUDA 工作负载迁移成本
+- 缺口：可比市场份额和供应集中度
+- 缺口：客户迁移至替代软硬件的成本与时间
+- 证伪条件：主要客户在较短时间内低成本迁移至替代平台
+- 证伪条件：独立数据表明关键节点供应分散且容易替代
 
 ### customer_dependency: partial
 
-公司披露 Vera Rubin 机架已在多家具体云服务商运行，构成实际采用证据；但客户是否不可替代及其采购占比仍未披露。
+公司披露已出货的系统在多家云服务商运行，并披露具体云实例已正式可用，证明采用，但未量化各客户的依赖程度。
 
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
-- 缺口：客户采购额、合同期限及客户集中度
-- 缺口：客户替换平台的成本与周期
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure , general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure.
+- 缺口：客户采购金额、部署规模及替代难度
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：已披露的主要云客户大幅削减部署或转向竞争平台
-- 证伪条件：数据中心收入下降且公司披露主要客户采购收缩
+- 证伪条件：主要云客户披露停止部署或大规模转向竞争平台
+- 证伪条件：客户采购或使用量持续下降
 
 ### pure_play: partial
 
-财报显示数据中心收入为 1076 亿美元，占总收入 1158 亿美元的约 93%，对数据中心计算主题的收入敞口高度集中；这不等同于全部收入都来自 AI。
+数据中心季度收入占总收入约93%，说明其业务高度集中于数据中心计算主题；这一比例并不单独证明全部收入来自 AI。
 
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Revenue of $115.8 billion, up 103% from a year ago Data Center revenue of $107.6 billion, up 110% from a year ago
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Edge Computing Third-quarter Edge Computing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago.
-- 缺口：数据中心收入中 AI 与其他用途的细分
-- 缺口：具体产品及软件收入占比
+- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Third-quarter Edge Computing revenue was $8.2 billion, up 14% from the previous quarter and up 42% from a year ago.
+- 缺口：数据中心收入中 AI 相关部分的精确占比
+- 缺口：各产品线收入与利润拆分
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：数据中心业务占比持续大幅下降
-- 证伪条件：细分披露显示 AI 相关收入只占较小比例
+- 证伪条件：数据中心计算收入占比持续大幅下降
+- 证伪条件：披露显示 AI 相关收入仅占数据中心收入很小部分
 
 ### multi_node_control: partial
 
-材料显示公司提供相互连接的 GPU、CPU、DPU 和软件架构，但仅凭多项产品不能证明其控制至少两个相连的供应链节点或这些节点的瓶颈地位。
+证据显示公司同时提供计算硬件和 CUDA 软件，但未明确证明其控制同一供应链中至少两个相连节点；多种产品和生态规模本身不足以证明控制。
 
-- 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture , combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enforce security policies in silicon.
-- 缺口：各节点的所有权、制造控制权及供应集中度
-- 缺口：节点间依赖和客户替换能力
-- 证伪条件：客户可将主要节点分别替换且不产生显著成本
-- 证伪条件：关键节点由其他供应商控制，公司仅提供可替代产品
+- 支持 [ev_7a9799f5130ef1e4](https://blogs.nvidia.com/blog/20-years-cuda/) (primary-document): NVIDIA announced CUDA in November 2006 and brought it to the scientific community at SC06, giving scientists and developers a familiar, high-level programming model for using GPUs.
+- 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Introduced NVIDIA Rubin HPC , a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows.
+- 缺口：相连节点的所有权、控制权及供应链位置
+- 缺口：各节点的市场地位及对外部制造商的依赖
+- 证伪条件：关键硬件和软件节点实际上均可被客户独立替换
+- 证伪条件：披露显示所称上游节点由第三方控制
 
 ### earnings_validation: partial
 
-截至 2026 年 10 月 25 日的实际季度业绩显示收入同比增长 103%、数据中心收入同比增长 110%，支持当前需求；业绩本身不能证明长期瓶颈。
+截至2026年10月25日的季度实际收入和数据中心收入均同比大幅增长，支持需求与商业化表现；财报本身不能证明供应链瓶颈或估值合理。
 
 - 支持 [ev_18276e0fe24d4bae](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA (NASDAQ: NVDA) today reported revenue for the third quarter ended October 25, 2026, of $115.8 billion, up 20% from the previous quarter and up 103% from a year ago.
 - 支持 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.
-- 缺口：产品级收入、客户集中度和订单持续性
-- 缺口：后续季度的实际收入与利润率
+- 缺口：按客户和产品划分的收入及利润率
+- 缺口：后续季度持续增长与交付数据
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：后续数据中心收入连续下降并伴随主要客户削减采购
-- 证伪条件：毛利率持续下滑且公司归因于竞争定价或产能闲置
+- 证伪条件：后续数据中心收入持续下滑且客户部署减少
+- 证伪条件：毛利率或经营现金流持续恶化，无法支持增长论点
 
 ### counter_thesis: partial
 
-材料提供了中国数据中心计算收入预期为零的具体地缘政治反例，也显示产能扩张依赖合作伙伴；但需求、替代和估值反方尚缺足够证据，不能视为完整压力测试。
+已识别中国数据中心计算收入预期缺失及未结调查等具体反面路径，但供应、需求、替代和估值均缺少足够证据，尚不能完成全面压力测试。
 
 - 支持 [ev_d31a39a0af8cb7a9](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): Announced plans with global supply chain partners , including Amkor Technology , IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics , Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
 - 反证 [ev_a24bc3ab83af5791](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) (primary-document): NVIDIA is not assuming any Data Center compute revenue from China in its outlook.
-- 缺口：供应商产能、交付周期与地理集中度
-- 缺口：竞争平台迁移成本和主要客户自研替代情况
-- 缺口：估值、市场预期与需求敏感性
-- 证伪条件：出口限制扩大并导致已披露市场收入下降
-- 证伪条件：关键制造伙伴产能不足导致交付延迟
-- 证伪条件：主要客户转向替代平台并削减 NVIDIA 采购
-- 证伪条件：收入增速和利润率低于当前估值隐含预期
+- 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): The Board reiterated that the committee’s investigation will proceed to conclusion.
+- 缺口：供应产能与交付约束的量化证据
+- 缺口：竞争替代方案、迁移成本和客户需求敏感性
+- 缺口：当前估值及其隐含增长预期
+- 缺口：出口限制对实际收入的量化影响
+- 证伪条件：主要客户将大量工作负载迁往替代平台
+- 证伪条件：供应约束造成持续交付短缺
+- 证伪条件：出口限制导致可量化的收入损失扩大
+- 证伪条件：实际增长和利润率长期低于估值隐含预期
 
 ### management_governance: pending
 
-黄仁勋已获董事会复职，继任问题不再悬而未决；但独立董事调查仍在进行，公司也在配合政府调查，因此治理评估必须保持待定。
+黄仁勋已恢复 CEO 职务，董事会亦设立监督机制；但独立调查和政府调查仍在进行，治理结论须待结果。
 
 - 支持 [ev_82a475349174de34](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA (NASDAQ: NVDA) today announced that effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer and as a member of the Board.
-- 支持 [ev_c0998c3cc38bb1c6](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee) (primary-document): NVIDIA (NASDAQ: NVDA) today announced that the Board of Directors has established the National Security and Export Control Oversight Committee, a new standing committee responsible for board-level oversight of the company’s national security policies, export control compliance and global trade risk management.
+- 支持 [ev_c0998c3cc38bb1c6](https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee) (primary-document): The Committee will be chaired by director Suzanne Nora Johnson and will also include directors Stephen C. Neal and John O. Dabiri as members.
 - 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): The Board reiterated that the committee’s investigation will proceed to conclusion.
 - 反证 [ev_7096a0a30c7e47b4](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) (primary-document): NVIDIA will continue to cooperate with ongoing government investigations and inquiries.
-- 缺口：独立调查结论及相关整改
-- 缺口：政府调查和问询的最终结果
-- 缺口：首席合规官任命及监督机制执行情况
-- 证伪条件：调查发现重大违规或公司机密泄露
-- 证伪条件：监管行动导致重大限制、处罚或领导层再次变动
-- 证伪条件：董事会未落实已承诺的合规监督措施
+- 缺口：独立调查及政府调查的最终结果
+- 缺口：首席合规官任命及整改落实情况
+- 证伪条件：调查发现重大违规、信息披露缺陷或治理失效
+- 证伪条件：调查导致关键管理人员再次离任或重大业务限制
 
 ## OABI · complete
 
