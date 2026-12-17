@@ -420,6 +420,8 @@ if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.j
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_clone.py || note_fail "13F clone portfolios failed; keeping the last result"
   # Match cards: our research-ready companies next to the funds that hold them, and the top funds' largest positions.
   ai-fund-lab/.venv/bin/python -I scripts/fund_match_cards.py || note_fail "Match cards failed; keeping the last result"
+  # Why they bought: 13D Item 4 and the company's own financing announcements, quoted.
+  ai-fund-lab/.venv/bin/python -I scripts/fund_why.py || note_fail "Fund reasons failed; keeping the last result"
   # The agent's gate-backtest picks on the same scorecard as the funds' new positions.
   ai-fund-lab/.venv/bin/python -I scripts/agent_vs_funds.py || note_fail "Agent-vs-funds comparison failed; keeping the last result"
 fi

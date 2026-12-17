@@ -1488,6 +1488,22 @@ def opinion_benchmark_section(root: Path) -> str:
   <h4>Live record since the tickets were frozen (not mature)</h4>
   <p>Every buy or starter ticket is measured from the next close after it first appeared in the frozen daily snapshots (since {esc(lv.get("since") or "—")}); the funds from their 13F new positions made public since November 2026. Tickets past 20 / 60 / 120 trading days: {lv["matured"]["20"] if "20" in lv["matured"] else lv["matured"].get(20, 0)} / {lv["matured"]["60"] if "60" in lv["matured"] else lv["matured"].get(60, 0)} / {lv["matured"]["120"] if "120" in lv["matured"] else lv["matured"].get(120, 0)}. To date vs XBI: agent median {pct(lv["agentToDate"]["median"])} ({lv["agentToDate"]["n"]} tickets), fund new positions {pct(lv["fundsToDate"]["median"])} ({lv["fundsToDate"]["n"]}). A few weeks of prices say nothing yet; this is the record that will matter, built forward without hindsight.</p>
   <div class="table-wrap"><table><thead><tr><th>First appeared</th><th>Ticker</th><th>Action</th><th class="n">Trading days so far</th><th class="n">To date vs XBI</th></tr></thead><tbody>{live_rows}</tbody></table></div>"""
+        ovx = avf.get("overlap") or {}
+        ov_names = (("both", "Both: research-ready and a specialist fund opened it within a year"), ("agentOnly", "Agent only"),
+                    ("fundOnly", "Funds only (same windows, not research-ready then)"), ("bothInRange", "Both, and within our price limit"),
+                    ("agentOnlyInRange", "Agent only, within our price limit"))
+        ov_rows = "".join(f'<tr><td>{label}</td><td class="n">{ovx[k]["120"]["n"]}</td><td class="n">{pct(ovx[k]["120"]["median"])}</td>'
+                          f'<td class="n">{rate(ovx[k]["120"]["hit"])}</td><td class="n">{pct(ovx[k]["120"]["drawdown"])}</td><td class="n">{pct(ovx[k]["252"]["median"])}</td></tr>'
+                          for k, label in ov_names if k in ovx)
+        ov_p = (avf.get("overlapTest") or {}).get("p")
+        meds = {k: (ovx.get(k) or {}).get("120", {}).get("median") for k, _ in ov_names}
+        strongest = meds.get("bothInRange") is not None and all(v is None or meds["bothInRange"] >= v for v in meds.values())
+        ov_tail = ("Overlap together with the agent’s price limit is the strongest group, on a small sample." if strongest
+                   else "Adding the agent’s price limit to the overlap does not make it the strongest group.")
+        overlap_block = (f"""
+  <h4>Did the companies picked by both do better?</h4>
+  <div class="table-wrap"><table><thead><tr><th>Group</th><th class="n">Picks</th><th class="n">120-day median vs XBI</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th><th class="n">One-year median</th></tr></thead><tbody>{ov_rows}</tbody></table></div>
+  <p class="note">Overlap alone is not a better signal (both vs agent only, p = {'—' if ov_p is None else format(ov_p, '.2f')}). {ov_tail}</p>""" if ov_rows else "")
         versus_block = f"""
   <h3 class="bucket-h">The agent on the funds' scorecard</h3>
   <p>The agent's historical picks go through the same arithmetic as the funds' new positions: the research-ready companies of the Serenity gate backtest (10 dates, 2019–2025, graded only on filings available on each date), measured from the first close after each date; the funds from the first close after each 13F went public. Excess return vs XBI over 120 trading days, share beating XBI, and the median of the largest fall from a running peak while held. The comparison was fixed before the results were read.</p>
@@ -1495,6 +1511,7 @@ def opinion_benchmark_section(root: Path) -> str:
   <div class="table-wrap"><table><thead><tr><th class="n">Rank</th><th>Who</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th><th class="n">Median max drawdown</th></tr></thead><tbody>{league_rows}</tbody></table></div>
   <div class="table-wrap"><table><thead><tr><th>One year (252 trading days)</th><th class="n">Picks</th><th class="n">Median excess vs XBI</th><th class="n">Mean</th><th class="n">Beat XBI</th></tr></thead><tbody>{year_rows}</tbody></table></div>
   {gp_block}
+  {overlap_block}
   {live_block}
   <p class="note">Who came first: of the companies the agent first marked research-ready, specialist funds opened a position within a year either side in {first["agent-first"] + first["fund-first"]}; the agent was earlier in {first["agent-first"]} and the funds in {first["fund-first"]}. In {first["no-fund"]} no specialist fund opened a position at all: most of the agent's AI-medicine names are outside what biotech funds buy. The gate backtest has only 10 fixed dates, which favours the funds on timing.</p>
   <p class="note">Limits: the gate backtest carries look-ahead risk (the extracting model may know later outcomes), so the agent's row leans optimistic. The price-rule row was added after the first results were seen and uses today's covered companies (strong survivorship); it is shown whatever it says and is not evidence. Both sides miss delisted companies.</p>"""
@@ -1525,6 +1542,23 @@ def opinion_benchmark_section(root: Path) -> str:
   <h4>The other way round: the top funds' largest positions that the agent has seen</h4>
   <p>Of the {ms["reversePositions"]} largest positions of the five top funds and the best specialist clones, the agent's screen saw {ms["reverseSeen"]} and rates {ms["reverseResearchReady"]} research-ready; the rest are mostly drug developers outside AI medicine. Generalist funds are left out of this table.</p>
   <div class="table-wrap"><table><thead><tr><th>Fund</th><th>Ticker</th><th class="n">Share of 13F</th><th>Agent</th></tr></thead><tbody>{seen_rows}</tbody></table></div>"""
+    why = load(root / "state/fund-why.json", {})
+    why_block = ""
+    if why.get("financing"):
+        rel_en = {"fund's own words": "fund's own words", "SPAC sponsor": "SPAC sponsor", "board seat": "board seat", "lender": "lender",
+                  "private placement investor": "private placement investor", "pre-IPO investor": "pre-IPO investor", "IPO interest": "IPO interest"}
+        why_rows = ""
+        for x in why["financing"]:
+            q = (x["quotes"] or [None])[0]
+            why_rows += (f'<tr><td class="tk">{esc(x["ticker"])}</td><td>{esc(x["fund"])}</td>'
+                         f'<td>{", ".join(f"<span>{esc(rel_en.get(r, r))}</span>" for r in x.get("relation", [])) or "not named in the company’s filings"}</td>'
+                         + (f'<td class="why"><a href="{esc(q["url"])}">{esc(q["form"])} {esc(q["filed"])}</a> “{esc(q["quote"][:220])}…”</td>' if q else '<td>—</td>')
+                         + "</tr>")
+        ws = why.get("summary", {})
+        why_block = f"""
+  <h4>Why they bought: the company’s and the fund’s own words</h4>
+  <p>Funds that file only 13F give no reasons. Where the company’s financing announcements or prospectus name the fund, the relationship is quoted: {ws.get("entriesQuoted", 0)} of {ws.get("entries", 0)} dated holdings. Of {ws.get("thirteenD", 0)} Schedule 13D filings the agent tracks, {ws.get("withItem4", 0)} state a purpose (Item 4).</p>
+  <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Fund</th><th>Relationship</th><th>Quote</th></tr></thead><tbody>{why_rows}</tbody></table></div>"""
     clone = load(root / "state/fund-13f-clone.json", {})
     clone_block = ""
     if clone.get("table"):
@@ -1581,6 +1615,7 @@ def opinion_benchmark_section(root: Path) -> str:
   <p class="status-banner"><strong>{expert_summary.get('qualified', 0)} qualified benchmarks today.</strong> <span>Historical benchmark candidates:</span> {expert_summary.get('historicalCandidates', 0)}. <span>Observed research overlap:</span> {esc(overlap_names)}. <span>Overlap backed by a historical candidate:</span> {esc(provisional_names)}. <span>Overlap backed by a qualified benchmark:</span> {esc(qualified_names)}.</p>
   {convergence_block}
   {match_block}
+  {why_block}
   {history_block}
   {holding_block}
   {clone_block}

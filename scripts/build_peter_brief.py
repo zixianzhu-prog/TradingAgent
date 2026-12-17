@@ -89,6 +89,11 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         ms = mc["summary"]
         history_text += (f" 对照卡：{ms['choices']} 家 research-ready 公司里 {ms['withFund']} 家有专业基金持有，{ms['withTop5']} 家有五家顶级基金之一；"
                          f"能确定建仓时间的 {ms['fundFirst'] + ms['agentFirst']} 次都是基金先进场；顶级基金最大的 {ms['reversePositions']} 个持仓里 Agent 看到过 {ms['reverseSeen']} 个。")
+    avo = (load("state/agent-vs-funds.json", {}).get("overlap") or {})
+    if avo.get("bothInRange"):
+        b, a = avo["both"]["120"], avo["bothInRange"]["120"]
+        history_text += (f" 两边都选的公司（Agent research-ready 且一年内有专业基金新建仓）120 日中位数 {b['median']:+.1%}，和只有 Agent 选的差不多；"
+                         f"再加上价格在限价以内，{a['n']} 次中位数 {a['median']:+.1%}，样本小。")
     clone = load("state/fund-13f-clone.json", {})
     if clone.get("table"):
         am = next((r for r in clone["table"] if r["kind"] == "agent"), {})

@@ -138,6 +138,11 @@ def tests() -> list[dict]:
     if avf.get("agent") and avf.get("funds"):
         out.append(row_test("Agent research-ready vs 同期专业基金新建仓", "Agent 和基金同场比较（只作描述）", avf["agent"], avf["funds"],
                             "Agent", "基金", "120 个交易日"))
+    # Overlap, pre-registered 2026-12-17: research-ready picks a specialist fund also opened within a year vs the rest.
+    ovt = load("state/agent-vs-funds.json", {}).get("overlapTest") or {}
+    if ovt.get("both") and ovt.get("agentOnly"):
+        out.append(row_test("重合：两边都选 vs 只有 Agent 选（research-ready）", "基金重合只作印证", ovt["both"], ovt["agentOnly"],
+                            "两边都选", "只有 Agent", "120 个交易日"))
     # Gate + price range, pre-registered 2026-12-16: in range vs same-window fund entries, and in range vs above range.
     gp = load("state/gate-price-backtest.json", {}).get("tests", {})
     if (gp.get("primary") or {}).get("agent") and gp["primary"].get("funds"):

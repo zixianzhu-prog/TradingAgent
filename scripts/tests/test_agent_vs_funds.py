@@ -59,3 +59,11 @@ def test_live_record_counts_first_buy_or_starter_only(tmp_path):
     out = avf.live_record(tmp_path, [], px)
     assert [(r["ticker"], r["visible"]) for r in out["tickets"]] == [("BBB", "2026-11-30"), ("AAA", "2026-12-01")]
     assert out["tickets"][0]["excess"] == 0.0
+
+
+def test_overlap_groups():
+    ready = [{"ticker": "AAA", "visible": "2022-06-30"}, {"ticker": "BBB", "visible": "2022-06-30"}]
+    funds = [{"ticker": "AAA", "visible": "2022-02-14"}, {"ticker": "CCC", "visible": "2022-08-15"}, {"ticker": "BBB", "visible": "2024-01-01"}]
+    g = avf.overlap_groups(ready, funds, {("AAA", "2022-06-30")})
+    assert [r["ticker"] for r in g["both"]] == ["AAA"] and [r["ticker"] for r in g["agentOnly"]] == ["BBB"]
+    assert [e["ticker"] for e in g["fundOnly"]] == ["AAA", "CCC"][1:] and [r["ticker"] for r in g["bothInRange"]] == ["AAA"]

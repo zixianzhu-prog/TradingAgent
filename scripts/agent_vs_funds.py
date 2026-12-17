@@ -170,6 +170,29 @@ def live_record(snap_dir: Path, funds: list[dict], px: dict, start: str = "2026-
             "fundsToDate": {"n": len(fvals), "median": round(statistics.median(fvals), 4) if fvals else None}}
 
 
+def overlap_groups(ready: list[dict], funds: list[dict], gated: set[tuple[str, str]], days: int = LEAD) -> dict:
+    """Pre-registered 2026-12-17: research-ready picks a specialist fund also opened within a year either side (both),
+    those it did not (agent only), and fund new positions in the same windows on companies not research-ready then."""
+    by_ticker = {}
+    for e in funds:
+        if e.get("ticker"):
+            by_ticker.setdefault(e["ticker"], []).append(date.fromisoformat(e["visible"]))
+    both, alone = [], []
+    for r in ready:
+        a = date.fromisoformat(r["visible"])
+        (both if any(abs((v - a).days) <= days for v in by_ticker.get(r["ticker"], [])) else alone).append(r)
+    ready_at = {(r["ticker"], r["visible"]) for r in ready}
+    dates = sorted({r["visible"] for r in ready})
+    fund_only = []
+    for e in same_window(ready, funds):
+        v = date.fromisoformat(e["visible"])
+        near = min(dates, key=lambda d: abs((date.fromisoformat(d) - v).days))
+        if (e.get("ticker"), near) not in ready_at:
+            fund_only.append(e)
+    pick = lambda rows: [r for r in rows if (r["ticker"], r["visible"]) in gated]
+    return {"both": both, "agentOnly": alone, "fundOnly": fund_only, "bothInRange": pick(both), "agentOnlyInRange": pick(alone)}
+
+
 def league(funds: list[dict], agent: dict) -> list[dict]:
     rows = []
     for name in sorted({e["fund"] for e in funds}):
@@ -222,6 +245,16 @@ def render(p: dict) -> str:
                   "| 首次出现 | 公司 | 动作 | 限价 | 已过交易日 | 至今相对 XBI |", "|---|---|---|---:|---:|---:|"]
         for r in lv["tickets"]:
             lines.append(f"| {r['visible']} | {r['ticker']} | {r['action']} | {r.get('limit') or '—'} | {r.get('sessions', '—')} | {pct(r.get('excess'))} |")
+    ov = p.get("overlap") or {}
+    if ov:
+        names = {"both": "两边都选（Agent research-ready，前后一年内有专业基金新建仓）", "agentOnly": "只有 Agent 选",
+                 "fundOnly": "只有基金选（同期新建仓，当时不是 research-ready）", "bothInRange": "两边都选，且在限价以内",
+                 "agentOnlyInRange": "只有 Agent 选，且在限价以内"}
+        lines += ["", "## 重合的公司表现如何", "", f"两边都选 vs 只有 Agent 选：p = {p['overlapTest']['p']}。", "",
+                  "| 组 | 样本 | 公司数 | 120 日中位数 | 跑赢 | 回撤中位数 | 1 年中位数 |", "|---|---:|---:|---:|---:|---:|---:|"]
+        for k, v in ov.items():
+            a, y = v["120"], v["252"]
+            lines.append(f"| {names[k]} | {a['n']} | {a['companies']} | {pct(a['median'])} | {hit(a['hit'])} | {pct(a['drawdown'])} | {pct(y['median'])} |")
     lines += ["", "## 1 年（252 个交易日）", "", "| 组 | 样本 | 中位数 | 平均 | 跑赢 |", "|---|---:|---:|---:|---:|"]
     for k, s in p["year"].items():
         lines.append(f"| {k} | {s['n']} | {pct(s['median'])} | {pct(s['mean'])} | {hit(s['hit'])} |")
@@ -264,6 +297,7 @@ def main() -> None:
              for r in (json.loads(gp_path.read_text(encoding="utf-8")).get("picks", []) if gp_path.exists() else [])
              if r["group"] == "research-ready" and r.get("status") == "ok" and r.get("inRange")]
     score(gated, px)
+    ov = overlap_groups(ready, funds, {(r["ticker"], r["visible"]) for r in gated})
     window = same_window(ready, funds)
     groups = {"research-ready": summary(ready), "watch": summary([r for r in picks if r["group"] == "watch"]),
               "screened": summary(picks), "funds": summary(funds), "orderRule": summary(rule), "gatePrice": summary(gated)}
@@ -279,6 +313,9 @@ def main() -> None:
                "agentRank": next((r.get("rank") for r in table if r["name"] == "Agent research-ready"), None),
                "year": {"Agent 门槛 + 价格区间": summary(gated, 252), "Agent research-ready": summary(ready, 252), "Agent watch": summary([r for r in picks if r["group"] == "watch"], 252),
                         "价格规则买入信号（事后补充）": summary(rule, 252), "同期基金新建仓": summary(window, 252), "全部基金新建仓": summary(funds, 252)},
+               "overlap": {k: {"120": summary(v), "252": summary(v, 252)} for k, v in ov.items()},
+               "overlapTest": {"p": bl.permutation_p(fh.values(ov["both"]), fh.values(ov["agentOnly"])),
+                               "both": fh.values(ov["both"]), "agentOnly": fh.values(ov["agentOnly"])},
                "firstMover": first_mover(ready, funds), "live": live_record(ROOT / "state/daily-snapshots", funds, px),
                "picks": [{k: r.get(k) for k in ("ticker", "visible", "group", "outcomes", "drawdown")} for r in ready]}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
