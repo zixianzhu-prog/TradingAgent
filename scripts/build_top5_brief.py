@@ -1534,11 +1534,14 @@ def opinion_benchmark_section(root: Path) -> str:
                               f'<td>{"—" if r["first"] is None else ("Agent" if r["first"] == "agent" else "Fund")}</td></tr>')
         seen_rows = "".join(f'<tr><td>{esc(r["fund"])}</td><td class="tk">{esc(r.get("ticker") or r["issuer"])}</td><td class="n">{r["weight"]:.1%}</td><td>{esc(r["agent"])}</td></tr>'
                             for r in mc["reverse"] if r["agent"] != "not in the agent's screen")
+        fast_rows = "".join(f'<tr><td>{esc(c["ticker"])}</td><td>{esc(x["filer"])}{" ★" if x["top5"] else ""}</td><td><a href="{esc(x["url"])}">{esc(x["form"])} {esc(x["filed"])}</a></td><td>{"13F not yet shown" if x["notIn13F"] else ""}</td></tr>' for c in mc["cards"] for x in c.get("fastSignals", []))
         ms = mc["summary"]
         match_block = f"""
   <h4>Match cards: our top choices and the funds that hold them</h4>
   <p>{ms["withFund"]} of our {ms["choices"]} research-ready companies are held by specialist funds in their latest 13F, {ms["withTop5"]} by one of the five top funds. Where the fund's entry can be dated, the fund came first in {ms["fundFirst"]} of {ms["fundFirst"] + ms["agentFirst"]}; the agent's frozen record only starts in November 2026. How the fund got in is inferred from the company's own filings in the entry quarter: IPO, registered offering, private placement, or none of these (open market). ★ marks the five top funds.</p>
   <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Agent action</th><th class="n">Our limit</th><th>Fund</th><th>Entry quarter</th><th>How it got in</th><th class="n">Quarter-end price</th><th class="n">Since entry vs XBI</th><th class="n">Fund clone a year</th><th>First</th></tr></thead><tbody>{card_rows}</tbody></table></div>
+  <h4>13D/13G fast signals (last 365 days)</h4>
+  <div class="table-wrap"><table><tbody>{fast_rows}</tbody></table></div>
   <h4>The other way round: the top funds' largest positions that the agent has seen</h4>
   <p>Of the {ms["reversePositions"]} largest positions of the five top funds and the best specialist clones, the agent's screen saw {ms["reverseSeen"]} and rates {ms["reverseResearchReady"]} research-ready; the rest are mostly drug developers outside AI medicine. Generalist funds are left out of this table.</p>
   <div class="table-wrap"><table><thead><tr><th>Fund</th><th>Ticker</th><th class="n">Share of 13F</th><th>Agent</th></tr></thead><tbody>{seen_rows}</tbody></table></div>"""

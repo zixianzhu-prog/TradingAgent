@@ -15,3 +15,12 @@ def test_entry_route_from_filings_in_the_quarter(monkeypatch):
 def test_close_at_requires_recent_price():
     s = {"2025-06-27": 10.0}
     assert mc.close_at(s, "2025-06-30") == 10.0 and mc.close_at(s, "2025-07-30") is None
+
+
+def test_fast_signals_filters_and_identifies_top_fund():
+    from datetime import date
+    from fund_match_cards import fast_signals
+    rows = [{"ticker": "ABC", "form": "SCHEDULE 13G/A", "filed": "2026-12-01", "reportingPerson": "RA Capital Management LLC", "url": "https://sec.gov/a"},
+            {"ticker": "ABC", "form": "SC 13D", "filed": "2025-01-01", "specialistFund": "Other"}]
+    result = fast_signals("ABC", rows, set(), date(2026, 12, 17))
+    assert len(result) == 1 and result[0]["top5"] and result[0]["notIn13F"]

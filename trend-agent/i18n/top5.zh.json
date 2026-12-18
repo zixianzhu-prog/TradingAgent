@@ -1660,5 +1660,7 @@
   "{n}-day median vs XBI": "{n} 日相对 XBI 中位数",
   "Overlap alone is not a better signal (both vs agent only, p = {n}). Overlap together with the agent’s price limit is the strongest group, on a small sample.": "光是重合并不是更好的信号（两边都选 vs 只有 Agent 选，p = {n}）。重合再加上 Agent 的限价，是表现最好的一组，但样本小。",
   "Overlap alone is not a better signal (both vs agent only, p = {n}). Adding the agent’s price limit to the overlap does not make it the strongest group.": "光是重合并不是更好的信号（两边都选 vs 只有 Agent 选，p = {n}）。重合再加上 Agent 的限价，也不是表现最好的一组。",
-  "Research-ready picks: median -{n}% vs XBI over {n} trading days ({n} picks, {n} companies; {n}% interval -{n}% to +{n}%), {n}% beat XBI, median drawdown -{n}%. Fund new positions in the same windows: median -{n}%, {n}% beat XBI, median drawdown -{n}%. The difference is not significant (p = {n}). Rank {n} of {n}.": "research-ready 选股之后 {n:2} 个交易日相对 XBI 中位数 -{n:1}%（{n:3} 次、{n:4} 家公司；{n:5}% 区间 -{n:6}% 至 +{n:7}%），跑赢 {n:8}%，最大回撤中位数 -{n:9}%。同期基金新建仓中位数 -{n:10}%，跑赢 {n:11}%，最大回撤中位数 -{n:12}%。差别不显著（p = {n:13}）。在 {n:15} 个组里排第 {n:14}。"
+  "Research-ready picks: median -{n}% vs XBI over {n} trading days ({n} picks, {n} companies; {n}% interval -{n}% to +{n}%), {n}% beat XBI, median drawdown -{n}%. Fund new positions in the same windows: median -{n}%, {n}% beat XBI, median drawdown -{n}%. The difference is not significant (p = {n}). Rank {n} of {n}.": "research-ready 选股之后 {n:2} 个交易日相对 XBI 中位数 -{n:1}%（{n:3} 次、{n:4} 家公司；{n:5}% 区间 -{n:6}% 至 +{n:7}%），跑赢 {n:8}%，最大回撤中位数 -{n:9}%。同期基金新建仓中位数 -{n:10}%，跑赢 {n:11}%，最大回撤中位数 -{n:12}%。差别不显著（p = {n:13}）。在 {n:15} 个组里排第 {n:14}。",
+  "13D/13G fast signals (last {n} days)": "13D/13G 快信号（近 {n} 天）",
+  "13F not yet shown": "13F 尚未显示"
 }

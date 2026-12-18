@@ -92,6 +92,35 @@ def close_at(series: dict, day: str) -> float | None:
     return series[d] if d and (date.fromisoformat(day) - date.fromisoformat(d)).days <= 7 else None
 
 
+def fund_name(*names):
+    """Match curated fund aliases on word boundaries, including reporting persons."""
+    import re
+    text = " ".join(str(n or "") for n in names).lower()
+    return next((name for name, alias in f13.FUNDS.items()
+                 if re.search(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", text)), None)
+
+
+def fast_signals(ticker, filings, funds, today):
+    found = []
+    for row in filings:
+        form = row.get("form", "").upper()
+        if row.get("ticker", "").upper() != ticker.upper() or not __import__("re").search(r"(?:SC|SCHEDULE)\s+13[DG](?:/A)?$", form):
+            continue
+        try:
+            day = date.fromisoformat(row.get("filed", ""))
+        except ValueError:
+            continue
+        if not today - timedelta(days=365) <= day <= today:
+            continue
+        name = fund_name(row.get("specialistFund"), row.get("reportingPerson"), *(row.get("otherReportingPersons") or []))
+        if not row.get("specialistFund") and not name:
+            continue
+        found.append({"filer": row.get("reportingPerson"), "form": form, "filed": day.isoformat(),
+                      "url": row.get("url"), "top5": name in fh.TOP5,
+                      "notIn13F": not name or name not in funds})
+    return sorted(found, key=lambda r: r["filed"], reverse=True)
+
+
 def main() -> None:
     agent = os.getenv("SEC_USER_AGENT", "")
     tickets = load("state/order-tickets.json", {}).get("tickets", [])
@@ -108,6 +137,7 @@ def main() -> None:
         cik_of = {v["ticker"].upper(): int(v["cik_str"]) for v in tick.values()}
     cache = load("state/fund-entry-routes.json", {})
     cards = []
+    filings = load("state/institutional-ownership.json", {}).get("filings", [])
     for t in sorted(ready, key=lambda x: (x.get("rank") or 99, x["ticker"])):
         tk = t["ticker"]
         rows = []
@@ -137,7 +167,7 @@ def main() -> None:
             # The fund had bought by the end of its entry quarter (the 13F only shows it 45 days later).
             r["first"] = None if not r["entryPeriod"] else ("agent" if first and first < r["entryPeriod"] else "fund")
         cards.append({"ticker": tk, "company": t.get("company"), "rank": t.get("rank"), "action": t.get("action"), "price": t.get("price"),
-                      "limit": t.get("limitPrice"), "agentFirst": first, "funds": sorted(rows, key=lambda r: r["entryPeriod"] or "0")})
+                      "limit": t.get("limitPrice"), "agentFirst": first, "fastSignals": fast_signals(tk, filings, {r["fund"] for r in rows}, date.today()), "funds": sorted(rows, key=lambda r: r["entryPeriod"] or "0")})
     ROUTES.write_text(json.dumps(cache, indent=0), encoding="utf-8")
 
     # Reverse: the largest current positions of the top funds, and what the agent did with each company.

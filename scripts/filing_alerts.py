@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import beneficiary_mapper as mapper  # noqa: E402
 import order_tickets as ot  # noqa: E402
+import fund_match_cards as cards  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "state/filing-alerts.json"
@@ -44,7 +45,7 @@ FORMS = {   # form prefix -> (label, level)
     "10-Q": ("季报", "看"), "10-K": ("年报", "看"), "20-F": ("外国公司年报", "看"), "DEF 14A": ("股东大会委托书", "低"),
     "25": ("申请退市", "高"), "15": ("终止注册", "高"),
 }
-RANK = {"高": 0, "看": 1, "低": 2}
+RANK = {"高": 0, "中": 1, "看": 1, "低": 2}
 
 
 def load(path: Path, default):
@@ -66,6 +67,8 @@ def watched() -> dict[str, str]:
                 out[json.loads(line)["ticker"].upper()] = "真实持仓"
     except (OSError, ValueError, KeyError):
         pass
+    for c in load(ROOT / "state/fund-match-cards.json", {}).get("cards", []):
+        out.setdefault(c["ticker"].upper(), "research-ready")
     return out
 
 
@@ -156,6 +159,28 @@ def scan(names: dict, state: dict, agent: str, today: date, fetch_json=mapper.ht
     return new
 
 
+def scan_fund_filings(names, state, today, filings):
+    seen = state.setdefault("fundSeen", {})
+    cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
+    first = not state.get("fundSeenInitialized", False)
+    seen = {k: v for k, v in seen.items() if v >= cutoff}
+    out = []
+    for row in filings:
+        ticker, day = row.get("ticker", "").upper(), row.get("filed", "")
+        form = row.get("form", "").upper()
+        fund = cards.fund_name(row.get("specialistFund"), row.get("reportingPerson"), *(row.get("otherReportingPersons") or []))
+        key = row.get("accession") or row.get("url")
+        if ticker not in names or fund not in cards.fh.TOP5 or not re.fullmatch(r"(?:SC|SCHEDULE) 13[DG](?:/A)?", form) or not key or not cutoff <= day <= today.isoformat():
+            continue
+        if key not in seen and (not first or day >= (today - timedelta(days=FIRST_RUN_DAYS)).isoformat()):
+            out.append({"ticker": ticker, "why": names[ticker], "form": form, "items": "", "date": day,
+                        "accession": key, "label": "顶级基金持股 5% 申报", "level": "中", "url": row.get("url")})
+        seen[key] = day
+    state["fundSeen"] = seen
+    state["fundSeenInitialized"] = True
+    return out
+
+
 def render(alerts: list[dict], checked: str, names: dict) -> str:
     lines = ["# SEC 新文件提醒", "",
              f"检查时间：{checked}。关注 {len(names)} 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，"
@@ -178,6 +203,9 @@ def main() -> None:
     names = watched()
     state = load(STATE, {})
     new = scan(names, state, agent, today)
+    fund_new = scan_fund_filings(names, state, today, load(ROOT / "state/institutional-ownership.json", {}).get("filings", []))
+    fund_accessions = {a["accession"] for a in fund_new}
+    new = [a for a in new if a["accession"] not in fund_accessions] + fund_new
     cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
     checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
     state["alerts"] = [a for a in state.get("alerts", []) if a["date"] >= cutoff] + new
@@ -190,5 +218,17 @@ def main() -> None:
         print(f"HIGH {a['date']} {a['ticker']} {a['form']} {a['label']} {a['url']}")
 
 
+def _deadline(*_args) -> None:
+    # A stalled SEC connection (bytes trickling under the per-read timeout) once held a run for 90 minutes.
+    # State is written only after the scan, so stopping here keeps the last results.
+    raise SystemExit(f"Stopped after {RUN_LIMIT_S}s without finishing; last alerts kept.")
+
+
+RUN_LIMIT_S = 600
+
 if __name__ == "__main__":
+    import signal
+
+    signal.signal(signal.SIGALRM, _deadline)
+    signal.alarm(RUN_LIMIT_S)
     main()

@@ -36,3 +36,13 @@ def test_guidance_reads_the_6k_body_and_survives_a_bad_exhibit():
         return "The company lowered its full-year revenue guidance to $10 to $12 million."
     g = fa.guidance(1, "0001", "agent", fetch_json, fetch_text, "report.htm")
     assert g["direction"] == "lowered" and g["url"].endswith("report.htm")
+
+
+def test_top_fund_alert_is_medium_and_deduplicated():
+    from datetime import date
+    from filing_alerts import scan_fund_filings
+    row = {"ticker": "ABC", "form": "SC 13D/A", "filed": "2026-12-17", "reportingPerson": "RA Capital Management", "accession": "123", "url": "https://sec.gov/a"}
+    state = {}
+    result = scan_fund_filings({"ABC": "research-ready"}, state, date(2026, 12, 17), [row])
+    assert result[0]["level"] == "中" and result[0]["label"] == "顶级基金持股 5% 申报"
+    assert not scan_fund_filings({"ABC": "research-ready"}, state, date(2026, 12, 17), [row])
