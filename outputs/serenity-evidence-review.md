@@ -1648,7 +1648,7 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ## CBLL · complete
 
-审查记录：`state/serenity-reviews/CBLL-claude-c346943097bb59d27aed.json`
+审查记录：`state/serenity-reviews/CBLL-claude-383a58153b552ae939c8.json`
 
 ### supply_chain_map: pass
 
@@ -1744,13 +1744,11 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月签名页显示 Chao 和 Blumberg 分别担任 CEO 和 CFO；另有段落列明 Robertson 担任董事会主席，Iancovici 辞去的是董事职务。所给段落未披露未结调查或未定继任，但 Form 4 交易记录不能证明此后无人离任。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月的签名页列明 CEO 和 CFO；另有段落列明董事会主席，Iancovici 辞去的是董事职务。所给段落未披露未结调查或未定继任；Form 4 交易记录不能证明其后无人离任。
 
-- 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026
-- 支持 [ev_b4f5b748b3c95cb9](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Scott Blumberg Chief Financial Officer (Principal Financial Officer)
+- 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
 - 支持 [ev_2799d972a0b0fd63](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board.
 - 支持 [ev_1dbf1fc4ec1b8ee8](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Dr. Iancovici resigned from service on the Board on December 31, 2025.
-- 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
 
 ## CCLD · complete
 
@@ -2914,7 +2912,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GH · complete
 
-审查记录：`state/serenity-reviews/GH-claude-0e61c9ad061f85a8d5b0.json`
+审查记录：`state/serenity-reviews/GH-claude-1c204cad8dc2171300a4.json`
 
 ### supply_chain_map: partial
 
@@ -2999,13 +2997,13 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 - 证伪条件：Illumina终止与GH的供应协议
 - 证伪条件：主要商业保险公司拒绝报销GH核心检测产品
 
-### management_governance: partial
+### management_governance: pass
 
-按 Serenity 规则：一手材料尚未证明领导层连续。材料显示两位联合CEO在任，但未点名CFO，因此无法确认CEO和CFO的完整连续性。所给材料未披露未结调查或未解决的继任事项；这不代表此类事项不存在。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。材料显示两位联合CEO及CFO在任。所给段落未披露未结调查或未解决的继任事项，但不能据此证明不存在。
 
 - 支持 [ev_d0959b6c731bc6ae](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz (the “Co-CEOs”)
-- 缺口：CFO或同等职务的现任人员及在任状态证据
-- 缺口：足以确认调查和继任情况的完整材料
+- 支持 [ev_4e4f900f20308ee5](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): Bell Michael Brian (Last) (First) (Middle)
+- 支持 [ev_bafe4e0baa5e6521](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): X Officer (give title below) Other (specify below) Chief Financial Officer
 
 ## GLUE · complete
 
@@ -5179,11 +5177,11 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。所给摘录未列明现任 CEO 和 CFO，也未披露未结调查或未解决的继任事项；缺少相关披露不等于证明这些事项不存在。另有一项关联方投资披露。
+按 Serenity 规则：一手材料尚未证明领导层连续。所给摘录仅为 Form 4 交易记录，未列明现任 CEO 和 CFO，也未披露进行中的调查或未解决的继任事项；这些事项是否存在仍无法确定。现有状态提及关联方投资，但所给摘录没有支持该事项的原文。
 
-- 缺口：现任 CEO 和 CFO 的在职证据。
-- 缺口：足以确认是否存在未结调查的证据。
-- 缺口：足以确认 CEO、CFO 或董事长职位及继任状态的证据。
+- 缺口：现任 CEO 和 CFO 的身份及在任证据
+- 缺口：调查及继任事项的相关披露
+- 缺口：关联方投资的原始披露
 
 ## NVDA · complete
 

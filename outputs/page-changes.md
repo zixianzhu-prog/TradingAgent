@@ -59,14 +59,33 @@
 
 ## RDNT · leadership
 
-[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · unchanged · 建议复核：management_governance
+[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · changed · 建议复核：management_governance
 
+| 页面变化 | 文件核对 |
+| --- | --- |
+| 新增：Cookie preferences | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：We use cookies to give you the best experience on our website. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Please review our to learn more. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Manage your cookie preferences. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Accept All | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Essential Information | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：This collected information is necessary to provide you with the critical features available on our Website. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Because this information is essential to your experience, you are unable to alter these settings and still use the Website. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Non-Essential Information | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：This information is used to enhance your experience on our Website. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：If we are unable to collect this important yet non-essential information, certain functions and items (e.g. chat and location maps) will not be available or work as intended. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Reject Non-Essential | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：CCPA Consumer Rights Request Form | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：The California Consumer Privacy Act of 2018 (CCPA) grants California residents specific rights to control your personal information. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：To exercise these rights, you can complete and submit the form linked below. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：Please note that we may require additional information or documentation to verify your identity before processing your request. | 待核实：仅核对可识别的删除项目名或人名 |
+| 新增：For more information about how we collect, use, handle, and protect your personal information, please refer to our . | 待核实：仅核对可识别的删除项目名或人名 |
 
 ## TEM · leadership
 
 [https://www.tempus.com/about-us/our-team/](https://www.tempus.com/about-us/our-team/) · error · 建议复核：management_governance
 
-抓取失败：HTTP Error 429: Too Many Requests（连续 11 天）；需换页面
+抓取失败：HTTP Error 429: Too Many Requests（连续 12 天）；需换页面
 
 
 ## HNGE · leadership

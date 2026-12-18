@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-17T15:39:29.001239+00:00
+生成时间：2026-12-18T14:43:23.686565+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：60/100；主题传导分：51/100。
-- NVDA 最新本地市场快照：$133.14；技术方向：hold；Kronos 五日预测：+0.62%
+- NVDA 最新本地市场快照：$136.07；技术方向：hold；Kronos 五日预测：-2.12%
 - Serenity 事件重审任务：18 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -44,14 +44,14 @@
 ## 自动发现的相关报道
 
 - [Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5) — Yahoo Finance · Sat, 12 Dec 2026 00:30:00 GMT
+- [New York AG probes Nvidia board on CEO’s affair - Al Jazeera](https://news.google.com/rss/articles/CBMilgFBVV95cUxObGxYR19SWG12bWhRQzJFZTM3alhKS2VXNUZELTc2Z1pDWTlIVkJKelRPRlRFMUU5UjhPOXBQOTN0bV9sWE5XVlFIUzdaVmJVaHVEdGpwWXpFS1IxMHBtYUlTaWtRcmZNZ2lUc3JDcTBOQkZpZVJzZmpDcTh0RFM2WWRGQ1NvQ2pwVGx1ZGI5WEZzUWlrRlHSAZsBQVVfeXFMTkJWUGdmd1I0OG40Xzc1dmZ4S05kdkZFNFdSejVac3AzTktlTHZsY19qdUxhbExZQzBkSURNOWZBR2gxLXB0UmtGTmhWWG9MUzJuT2FQTUcteHpiUktxRmhLXzRRTE9ZS1NYV2xBdmQwSEQ3TjVuT2hzQVF6VXJEYU5WRWxka2VPZzNaeHI4Z0JEZHhxLUJ3VE9HZmc?oc=5) — Al Jazeera · Wed, 16 Dec 2026 19:43:32 GMT
 - [Nvidia board reportedly preparing to oust CEO Jensen Huang after alleged affairs - ABC News - Breaking News, Latest News and Videos](https://news.google.com/rss/articles/CBMingFBVV95cUxNMGsxN3hIdFQ2cDJMTGlJeG1XbU1wUm1LUEpvNi1YYXJoODU4OFIyekdFR0FEUE5iSVlXRjlrSVFrMVRzUk1wb21MOEsxZHRRYlZabHJ5a01RY0FzYzQ1X2FBeWV2ZDFsQXM2MmE0MzkwOENSbjJlSHItNS15Z0ZETWFzZUxkNjZELVBNaUh1Xy1la0tQSU1PTUpyUHgwUdIBowFBVV95cUxNVjRDYWZfVjJTLWNEVXFXbkhLR3ZTYkNONFpZOGhULWY2MlJYeHdqdHpWRFJOQXZ2RzlWR1ZiRGR4X1pZUjMwNjhmaWJGbVhXYjl1ZFdwQno2ZmRlTVR1bFJVaHMtRVNyUHM4aEtMaG1nX2JaWjRZMXRpeTVKWFVEb0VYMHFFMGoxRUkzMURIaDdReXItaWpQdUY0amdLcjdhNV9B?oc=5) — ABC News - Breaking News, Latest News and Videos · Tue, 15 Dec 2026 12:43:51 GMT
 - [Nvidia CEO Jensen Huang Apologizes for Failing to Protect His Personal Devices — Admits ‘Poor Judgment About Security’ Amid Affair Scandal - Yahoo Finance](https://news.google.com/rss/articles/CBMinwFBVV95cUxPZFlWczJTZm1VSlk5Yk1PQWtQTnNxX3NOcWlsdm1KWmVMYXRodDdiMGtaOWhPMGZGYlRUU3ZsaG5CeHFCcTVkb3dRTWgwRjVmSTlpWDVlb09WY1VjQi02c3NFRnZCRGNPeDlyaVRUVjg3UVdDa3gzaHdCOTFZVXo2WXRSandZcUZiLVVFU2V4REV1TlNHOEsxV2tvZS02Sm8?oc=5) — Yahoo Finance · Mon, 14 Dec 2026 12:30:06 GMT
-- [Nvidia CEO Huang lays out sweeping export controls in statement to House Intelligence Committee - Yahoo Finance](https://news.google.com/rss/articles/CBMi6wFBVV95cUxQbEJoS0hrODZ3WVg2YW15bVBJZmpCTmEyeUdLMFJFdDBXQTc3RUtqcExHQTRSb2lyNkZJajZwdmROdnUxYVNwSmpOazE0QU8zenVXMDV1dGJjNmo0X0lrOU1MX3lpWFU3TXlsaDNXR193RHNuTGVCZEFJZS1PdVE0OF9WRHNYOFJJYkVTOFRUazVsNloxdk1pTGJnNVc4LVFIMGVocnB1RmZDUF9lQzlzUWxtM1hudXdYM2F2QUJOTG41WWp2ZklTTWh0VmJnRUdQcDFIRFo0dERuU3R1Q21uXzNyVU8ycU5qbVE4?oc=5) — Yahoo Finance · Fri, 11 Dec 2026 09:50:21 GMT
 - [What Should Companies Invest in When AI Models Keep Getting Better?](https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/) — NVIDIA News · Mon, 14 Dec 2026 17:00:57 GMT
 - [New York AG probes Nvidia board's knowledge of Huang affairs, source says - Reuters](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUUdabUtqMkh2d25Gam02X3oyX2pjaDhBdlNjYkhzM0JuenN6MHRRdXpwdkxUZ2E5alJkbkRzV2lxODNWYkcwOTgwN3lZNnhRRW1zUUFnYXgzaGdfY1k5ekxQaTVHNkRaOE9Mb3pIOEd3bmt5M1BvYVNQNU5TVzA4WU1EUlR0VTFyWkNNdm5PalY2cmpJbVhINElFODlEZE5Na3RJX3NDeHd5bnVRUjVqd0drdE5kYllTdGd5WDhBSm5jcmc?oc=5) — Reuters · Wed, 16 Dec 2026 19:15:51 GMT
 - [Nvidia CEO Huang acknowledged more affairs with foreigners, sources say - Yahoo Finance](https://news.google.com/rss/articles/CBMigwFBVV95cUxNSXpjQndDVFpJa2hHR0FZUmNaNkNoT194U25OUW1RRUlzeUtHQmI5VmppU2p5ODloQWVGMGdVQ1JrMmxEZnQ1b1ZCRTFZTF94WEptZDlwNE54RExOVTc2eFJFZ1lXSHcyamZHblVHZlhUY2VLZFNteC1QcFVjVG4yTXl5OA?oc=5) — Yahoo Finance · Wed, 16 Dec 2026 18:34:03 GMT
 - [Nvidia CEO Huang acknowledged more affairs with foreigners, sources say - Reuters](https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeElQTy1xX1c2RFNwR3JmYVZfZDhWSzI5c09mX0RtanNMUGF6R0d1aG1wdmNORzZRa3ZhdFlYcmF3dXhGQlBERmhmQ2VvWm1lRVpyUm1DYi0yZGVLZjRDNmlnbjhEal96MFQxNHd0bl9WaWxaQWpSNFFwRnZuMDd2V0ltWXZjUWN5UXhEZmw2c21TZHpLcGZwcHh2dWFoVko2a20xSU5vNGFIRG90NHJYcFk5UFB4UzNaSUVfZm1JTTlpZw?oc=5) — Reuters · Wed, 16 Dec 2026 11:38:08 GMT
 - [Nvidia CEO Jensen Huang’s Reported Admission Of More Affairs Triggers Scrutiny Of Congressional Testimony - Forbes](https://news.google.com/rss/articles/CBMi2AFBVV95cUxORzdPeHhfaU5aSUNuVEdwM2VfT0JsdmRWRjM1b3BGY2ZRemxFS0lIRU9YNlNwZWlWbkxPbGw5bHowVEUzQmdlbkdrNGQyVzdKWTgwQklfOVFPVnhnVHA4T2FTWG5faV9Bb1MtdEktb3VneEZNNzUxa25sTmI3Nmh3WDRYUTJTS2RiWGVCZ29rS0JtREw1UExYbmdWbkFmelUtSzRIM1Z6SGs5V1BTS2NMT1BXYVl5cl9CaHgwOXhtTlJDYVB1ZHdNVkZqTHJLbHJEbHBGRE00cG0?oc=5) — Forbes · Wed, 16 Dec 2026 07:21:51 GMT
-- [NVDA Stock Drops To 20-Month Low: CEO Jensen Huang Reportedly Revealed More Affairs Than Previously Disclosed - Yahoo Finance](https://news.google.com/rss/articles/CBMilAFBVV95cUxPMk9CSmJzVWM2X0ZSRHR0b3dPYVUzNV96VXJxWnpFUTNqVnZZdEhWWU93ZXpScko4am8xNlBYOWJ1aDk1T1QwQjN5UVEzVUQ0dnF1aFpIbFcteTltVFRicXFPVlJVaC04QkxQVktTZHdVMHNKVndNY3ZYNVVxOFFrWmtMMlFFZVQzdndleVZaY0xHWXMz?oc=5) — Yahoo Finance · Wed, 16 Dec 2026 02:15:00 GMT
+- [Nvidia CEO Jensen Huang Admits to More Affairs With Foreign Women - Law Commentary](https://news.google.com/rss/articles/CBMihwFBVV95cUxNZFdJSmYwbnRJY0UtR2djeTZTbmRSc3JWTjRJLW5yNWRMRHJkRXhWLWlKOUthMEhoVFRxQVIyUW9OYkpHNkFFVmxJT1BvYnRqUmh4QkdCMFhtWElsaDZQRDJ5NHpEQ0hVVGpRVElibjJyLUlLcTlvb0wwT1k2WFZ5RUd6YUpGNjA?oc=5) — Law Commentary · Wed, 16 Dec 2026 05:28:00 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261217-103926.json`
+市场快照文件：`outputs/nvidia-market/run-20261218-094321.json`

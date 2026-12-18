@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-17。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-18。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 18 笔（≥500 万美元），合计 $733M，其中 7 家上市公司；近 60 天 WHO 疫情通报 12 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 17 笔（≥500 万美元），合计 $723M，其中 7 家上市公司；近 60 天 WHO 疫情通报 12 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -18,7 +18,6 @@
 | 2026-09-30 | D'S VENTURES, LLC | 非上市/未匹配 | $18.6M | — | [BULK PHARMACEUTICAL REPLENISHMENT](https://www.usaspending.gov/award/CONT_AWD_75A50326C00008_7505_-NONE-_-NONE-) |
 | 2026-09-25 | SCYNEXIS INC | SCYX | $18.5M | antifungal, fungal | [ADVANCE THE DEVELOPMENT OF SCY-247, A NOVEL ANTIFUNGAL CURRENTLY IN PH](https://www.usaspending.gov/award/CONT_AWD_75A50126C00007_7505_-NONE-_-NONE-) |
 | 2026-09-25 | GLAXOSMITHKLINE, LLC | GSK | $18.2M | — | [EXERCISE OPTION FOR RELENZA (ZANAMIVIR) ROTADISK, 5MG](https://www.usaspending.gov/award/CONT_AWD_75A50325C00019_7505_-NONE-_-NONE-) |
-| 2026-09-18 | 4J THERAPEUTICS INC | 非上市/未匹配 | $10.6M | — | [THE PURPOSE OF THIS MODIFICATION IS TO UPDATE ARTICLE B.3 ESTIMATED CO](https://www.usaspending.gov/award/CONT_AWD_75A50124C00052_7505_-NONE-_-NONE-) |
 | 2026-09-25 | OXOS MEDICAL INC | 非上市/未匹配 | $9.6M | — | [DEVELOP AND VALIDATE THE OXOS X3, A PORTABLE X-RAY SYSTEM DESIGNED TO ](https://www.usaspending.gov/award/CONT_AWD_75A50126C00011_7505_-NONE-_-NONE-) |
 | 2026-12-15 | INMAR RX SOLUTIONS INC | 非上市/未匹配 | $9.1M | — | [FUNDING ACTION- GLOVES DISPOSAL](https://www.usaspending.gov/award/CONT_AWD_75A50323C00025_7505_-NONE-_-NONE-) |
 | 2026-09-30 | ADVANCED TECHNOLOGY INTERNATIONAL | 非上市/未匹配 | $8.9M | — | [OT TASK ORDER 2](https://www.usaspending.gov/award/CONT_AWD_75A50123F61002_7505_75A50123D00005_7505) |

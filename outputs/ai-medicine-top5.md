@@ -1,6 +1,6 @@
 # AI Medicine: 5–10 Year Leaders
 
-> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-17.
+> Which AI-medicine companies have the highest potential over the next 5-10 years, and why? Research only, not investment advice. Data as of 2026-12-18.
 
 | # | Ticker | Company | Potential | Evidence | Flag |
 | ---: | --- | --- | ---: | ---: | --- |
@@ -17,7 +17,7 @@
 | 11 | RDNT | RadNet / DeepHealth | 73.7 | 73 |  |
 | 12 | IQV | IQVIA | 70.3 | 65 |  |
 | 13 | CERT | Certara | 68.7 | 73 |  |
-| 14 | GH | Guardant Health | 61.3 | 48 | evidence incomplete |
+| 14 | GH | Guardant Health | 61.3 | 52 |  |
 | 15 | ABCL | AbCellera Biologics | 58.0 | 64 |  |
 
 ## 1. CAI — Caris Life Sciences（Asymmetric upside）

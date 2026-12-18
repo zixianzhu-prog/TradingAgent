@@ -1,22 +1,21 @@
-Weekly research update - 2026-12-17
+Weekly research update - 2026-12-18
 
-Paper portfolio: 17 of 60 trading days, +0.33% vs XBI +0.26%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 18 of 60 trading days, +0.45% vs XBI +0.20%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
 - CARL: limit $16.14 -> $18.12
 - GRAL: limit $21.15 -> $19.74
-- IRTC: limit $60.11 -> $64.33
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $64.51, limit $68.25
-- CAI: paper starter 0.5%, price $17.08, limit $33.12; below the safety floor $23.38 (20-day -13% vs XBI +11%); last report raised full-year guidance
-- SDGR: paper starter 1.0%, price $24.62, limit $29.26; below the safety floor $25.24 (20-day -9% vs XBI +11%); last report raised full-year guidance
-- SOPH: paper starter 0.5%, price $6.81, limit $9.25; below the safety floor $7.11 (20-day -9% vs XBI +11%); last report expects the upper end of guidance
-- CERT: paper starter 1.0%, price $10.93, limit $14.49; below the safety floor $12.51 (20-day -2% vs XBI +11%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $125.63, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +41% vs XBI in 20 trading days. Warning only: do not chase.
+- SDGR: paper buy 1.0%, price $25.53, limit $29.26
+- TEM: paper buy 1.0%, price $66.59, limit $68.25
+- CAI: paper starter 0.5%, price $16.87, limit $33.12; below the safety floor $23.38 (20-day -10% vs XBI +10%); last report raised full-year guidance
+- SOPH: paper starter 0.5%, price $7.01, limit $9.25; below the safety floor $7.11 (20-day +5% vs XBI +10%); last report expects the upper end of guidance
+- CERT: paper starter 1.0%, price $10.95, limit $14.49; below the safety floor $12.51 (20-day +3% vs XBI +10%); last report narrowed guidance
+- HNGE: paper starter 1.0%, price $130.47, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +50% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -31,12 +30,11 @@ FDA Class I recalls (last year)
 
 New SEC filings (held or ticketed names)
 
-- 2026-12-10 FRNM 424B3 (to read): https://www.sec.gov/Archives/edgar/data/2017526/000114036126047624/ef20087491_424b3.htm
-- 2026-12-10 FRNM 8-K (to read): https://www.sec.gov/Archives/edgar/data/2017526/000114036126047622/ef20087489_8k.htm
 - 2026-12-11 RDNT 8-K (to read): https://www.sec.gov/Archives/edgar/data/790526/000168316826009451/radnet_8k.htm
 - 2026-12-15 GRAL 8-K (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026079335/gral-20261215.htm
 - 2026-12-16 GRAL 424B5 (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026079715/grailinc-prelim424b5dec2026.htm
 - 2026-12-17 OABI S-3 (to read): https://www.sec.gov/Archives/edgar/data/1846253/000119312526500370/d110657ds3.htm
+- 2026-12-17 GRAL 424B5 (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026080077/grailinc-final424b5dec2026.htm
 
 Research notes
 
@@ -51,16 +49,16 @@ Next two weeks
 - 2026-12-31 CBLL - trial primary completion (estimated): EEG Abnormalities in Adult ICU Patients With High Risk of Delirium
 - 2026-12-31 GH - trial primary completion (estimated): Screening for High Frequency Malignant Disease
 - 2026-12-31 HTFL - trial primary completion (estimated): Using CTA Measures to Define Cardiac Risk In NFL Alumni
-- 2026-12-31 ISRG - trial primary completion (estimated): Use of Force Feedback Instruments With the da Vinci Surgical System, Model IS5000 for Mitr
 - 2026-12-31 ISRG - trial primary completion (estimated): Open Nipple Sparing Mastectomy (NSM)
+- 2026-12-31 ISRG - trial primary completion (estimated): Use of Force Feedback Instruments With the da Vinci Surgical System, Model IS5000 for Mitr
 
 New private companies (Form D)
 
 - Pathos AI, Inc.: $237.5M sold; board/officers include Eric Lefkofsky (TEM), Ryan Fukushima (TEM)
-- Gliknik Inc: $15.0M sold; board/officers include David S. Block (OpenAlex, institution match)
 - REVBIO, INC.: $15.0M sold; board/officers include BRIAN HESS (OpenAlex, institution match), Brian Hess (OpenAlex, institution match)
 - MediBeacon Inc.: $13.3M sold; board/officers include Richard Dorshow (OpenAlex, institution match), Richard Dorshow (OpenAlex, institution match)
 - Adela, Inc.: $12.0M sold; board/officers include Daniel Diniz De Carvalho (OpenAlex, institution match)
+- Lungpacer Medical, Inc.: $12.0M sold; board/officers include Viral Thakkar (OpenAlex, institution match), Viral Thakkar (OpenAlex, institution match)
 
 Needs your input
 

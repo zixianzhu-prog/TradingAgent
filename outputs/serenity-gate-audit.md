@@ -33,7 +33,7 @@
 | FRNM | research-ready | 85/100 | 68/100 | 78/100 | 无 | 无 | 是 |
 | GEHC | watch | 69/100 | 57/100 | 64/100 | supply_chain_map | 无 | 是 |
 | GENB | watch | 69/100 | 54/100 | 63/100 | customer_dependency, earnings_validation | 无 | 是 |
-| GH | watch | 38/100 | 64/100 | 48/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| GH | watch | 43/100 | 66/100 | 52/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | GLUE | research-ready | 90/100 | 64/100 | 80/100 | 无 | 无 | 是 |
 | GRAL | research-ready | 90/100 | 66/100 | 80/100 | 无 | 无 | 是 |
 | GSK | watch | 21/100 | 40/100 | 29/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

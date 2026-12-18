@@ -4,6 +4,11 @@
 
 | 代码 | 项目 | 来源 A | 来源 B | 差异 | 结果 |
 |---|---|---|---|---|---|
+| SDGR | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
+| SDGR | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 62977316 | yfinance sharesOutstanding: 65913601 | — | 无法核对 SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
+| SDGR | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 373.37800000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 373.0 (2026-09-30) | 0.10% | 通过 |
+| SDGR | 过去12个月收入 | SEC XBRL TTM（百万美元）: 269.202 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 258.0 (日期未知) | 4.16% | 通过 |
+| SDGR | 限价 | 单子 limitPrice: 29.26 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 29.26 (日期未知) | 0.00% | 通过 |
 | TEM | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
 | TEM | 流通股数 | SEC us-gaap:WeightedAverageNumberOfSharesOutstandingBasic: 181311 | yfinance sharesOutstanding: 194917240 | — | 无法核对 两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对 |
 | TEM | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 599.989 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 854.4 (2026-09-30) | 42.40% | **不通过 🔴** |
@@ -14,11 +19,6 @@
 | CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 825.705 | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
 | CAI | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1048.129 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1101.6 (日期未知) | 5.10% | 通过 |
 | CAI | 限价 | 单子 limitPrice: 33.12 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 33.12 (日期未知) | 0.00% | 通过 |
-| SDGR | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
-| SDGR | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 62977316 | yfinance sharesOutstanding: 65913601 | — | 无法核对 SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
-| SDGR | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 373.37800000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 373.0 (2026-09-30) | 0.10% | 通过 |
-| SDGR | 过去12个月收入 | SEC XBRL TTM（百万美元）: 269.202 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 258.0 (日期未知) | 4.16% | 通过 |
-| SDGR | 限价 | 单子 limitPrice: 29.26 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 29.26 (日期未知) | 0.00% | 通过 |
 | SOPH | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
 | SOPH | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 68486338 | yfinance sharesOutstanding: 85658321 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | SOPH | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: None | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 93.7 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
@@ -45,6 +45,10 @@
 | CBLL | 过去12个月收入 | SEC XBRL TTM（百万美元）: 108.717 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 117.2 (日期未知) | 7.80% | 通过 |
 | CBLL | 限价 | 单子 limitPrice: 26.59 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 26.59 (日期未知) | 0.00% | 通过 |
 
+- SDGR 收盘价：没有同日收盘价
+- SDGR 流通股数：SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
+- SDGR 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=246.98、RestrictedCashCurrent=7.02、MarketableSecuritiesCurrent=119.38；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
+- SDGR 过去12个月收入：SEC 最近一季 ×4（百万美元）: 258.0（2026-09-30）；模型 = 最近一季 ×4（258.0）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - TEM 收盘价：没有同日收盘价
 - TEM 流通股数：两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对
 - TEM 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=590.48、RestrictedCashAndCashEquivalents=4.75、RestrictedCashNoncurrent=4.75；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
@@ -52,10 +56,6 @@
 - CAI 收盘价：没有同日收盘价
 - CAI 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=819.90、RestrictedCash=3.49、MarketableSecuritiesCurrent=2.31；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1101.6（2026-09-30）；模型 = 最近一季 ×4（1,101.6）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
-- SDGR 收盘价：没有同日收盘价
-- SDGR 流通股数：SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
-- SDGR 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=246.98、RestrictedCashCurrent=7.02、MarketableSecuritiesCurrent=119.38；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- SDGR 过去12个月收入：SEC 最近一季 ×4（百万美元）: 258.0（2026-09-30）；模型 = 最近一季 ×4（258.0）；与 TTM 的差异多来自增长或已剥离业务（终止经营仍在 TTM 里）
 - SOPH 收盘价：没有同日收盘价
 - SOPH 流通股数：SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - SOPH 现金及短期投资：其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
