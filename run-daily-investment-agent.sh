@@ -450,6 +450,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/paper_portfolio.py || no
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_verification.py || note_fail "Ticket verification failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/invalidation_monitor.py || note_fail "Invalidation monitor failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_sheet.py || note_fail "Order sheet failed; keeping the last result"
+# Distress reminder on every ticket (going concern, runway under 12 months, falling revenue): reminder only, logged for a forward test.
+ai-fund-lab/.venv/bin/python -I scripts/distress_watch.py || note_fail "Distress watch failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/event_calendar.py || note_fail "Event calendar failed; keeping the last result"
 python3 -I scripts/filing_alerts.py || note_fail "SEC filing alerts failed; keeping the last result"
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/valuation_crosscheck.py || note_fail "Valuation cross-check failed; keeping the last one"

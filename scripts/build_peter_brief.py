@@ -416,11 +416,18 @@ def readiness_rows() -> str:
     manual = sum(1 for t in mon for c in t.get("checks", []) if c.get("status") == "需人工")
     rows.append(("认错条件每日检查", f"{len(mon)} 张单子；触发：{'、'.join(hit) or '无'}（多为跌破安全底线）；另有 {manual} 条需人工判断",
                  "wip" if hit else "yes", "有触发" if hit else "未触发"))
+    dw = load("state/distress-watch.json", {})
+    if dw.get("rows"):
+        names = {"going concern": "持续经营存疑", "runway < 12 months": "现金跑道不足 12 个月", "revenue falling": "收入下滑"}
+        flagged = [f"{r['ticker']}（{'、'.join(names[f] for f in r['flags'])}）" for r in dw["rows"] if r.get("flags")]
+        live = [r["ticker"] for r in dw["rows"] if r.get("flags") and r.get("action") in ("buy", "starter")]
+        rows.append(("濒危提醒（只提醒，前瞻检验中）", f"{len(dw['rows'])} 家；有提醒：{'、'.join(flagged) or '无'}"
+                     + (f"；其中正在买入或试探仓：{'、'.join(live)}" if live else ""), "wip" if live else "yes", "有提醒" if live else "下单的单子无提醒"))
     fa = load("state/filing-alerts.json", {})
     if fa.get("checkedAt"):
         week = [a for a in fa.get("alerts", []) if a.get("date", "") >= (date.today() - timedelta(days=7)).isoformat()]
         high = sorted({a["ticker"] for a in week if a.get("level") == "高"})
-        rows.append(("持仓新文件提醒", f"单子和持仓公司的 SEC 新文件，每日运行必查，工作日白天另有每小时补查（最近 {fa['checkedAt'][:16].replace('T', ' ')} UTC）；"
+        rows.append(("持仓新文件提醒", f"单子和持仓公司的 SEC 新文件，每日运行必查（最近 {fa['checkedAt'][:16].replace('T', ' ')} UTC）；"
                      f"近 7 天 {len(week)} 份，重要的：{'、'.join(high) or '无'}；季报会读原文判断指引方向",
                      "wip" if high else "yes", "有重要文件" if high else "已运行"))
     rows.append(("券商", "按规则不连接；真实下单由人在券商按订单单子完成；持仓每天给出持有、加仓、减仓或卖出的建议（outputs/real-portfolio.md）", "wip", "人工"))
