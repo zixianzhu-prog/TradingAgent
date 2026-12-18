@@ -55,14 +55,14 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
 
 <main>
   <header>
-    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 16, 2026</div>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 18, 2026</div>
     <h1>Our top choices, side by side with the top biotech funds</h1>
-    <p class="lede">The agent and the leading specialist funds are independently landing on the same companies, and when the agent buys only at its disciplined price, its historical picks ranked second of 29 against the funds’ own new positions.</p>
+    <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. On returns, the agent is not yet ahead: a clean test on dates graded after the rules were frozen did worse than the funds, and we are fixing the price rule before claiming any edge.</p>
     <div class="kpis">
       <div class="kpi"><b>8 of 12</b><span>top choices also held by specialist funds; 6 by a top-five fund</span></div>
-      <div class="kpi"><b>#2 of 29</b><span>agent’s buy rule vs 26 specialist funds on 120-day results</span></div>
-      <div class="kpi"><b>+7 pts</b><span>median edge over the funds’ new positions in the same windows</span></div>
-      <div class="kpi"><b>+8.3%/yr</b><span>agent portfolio, vs +5.0% copying all 26 funds and +1.3% the top five</span></div>
+      <div class="kpi"><b>+14.3%</b><span>median vs XBI when the agent and a fund both picked a company within the agent’s price (15 picks)</span></div>
+      <div class="kpi"><b>#5 of 29</b><span>agent’s buy rule vs 26 specialist funds on 120-day results, all 22 graded dates</span></div>
+      <div class="kpi"><b>−35.6%</b><span>the same rule on the 12 dates graded after the rules were frozen (13 picks)</span></div>
     </div>
   </header>
 
@@ -101,68 +101,68 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
     <div class="eyebrow">1c · Agreement at the right price</div>
     <h2>When the agent and a specialist fund agree, and the price is within the agent’s limit</h2>
     <div class="kpis">
-      <div class="kpi"><b>+14.3%</b><span>median vs XBI over 120 trading days when both picked the company and it was within the agent’s price limit</span></div>
-      <div class="kpi"><b>58%</b><span>of those picks beat XBI</span></div>
-      <div class="kpi"><b>−8.4%</b><span>funds’ other new positions in the same windows</span></div>
+      <div class="kpi"><b>+14.3%</b><span>median vs XBI over 120 trading days, both picked and within the agent’s limit</span></div>
+      <div class="kpi"><b>60%</b><span>of those picks beat XBI</span></div>
+      <div class="kpi"><b>−8.4%</b><span>funds’ new positions in the same windows</span></div>
     </div>
-    <p class="muted">Agreement on its own is no better than the agent alone; agreement plus price discipline is the strongest group. 12 picks across 7 companies so far.</p>
+    <p class="muted">Agreement on its own is no better than the agent alone (p = 0.47). With the price limit added it is the strongest group so far, but only 15 picks across 7 companies.</p>
   </section>
 
   <section>
     <div class="eyebrow">2 · Same scorecard</div>
-    <h2>Scored the same way as the funds, the agent’s buy rule ranks second</h2>
-    <p>Every new fund position since 2018 (3,989 of them, from 13F filings) and every agent pick were measured the same way: return against XBI over the next 120 trading days. The agent buys only when a company passes the research gates and trades within its price limit, rebuilt at each historical date from the filings available then.</p>
+    <h2>Across all graded dates, the agent’s buy rule sits in the upper group of funds</h2>
+    <p>Every new fund position since 2018 (from 13F filings) and every agent pick were measured the same way: return against XBI over the next 120 trading days. The agent buys only when a company passes the research gates and trades within its price limit, rebuilt at each historical date from the filings available then. 22 of 28 quarterly dates are graded so far.</p>
     <div class="bars" role="img" aria-label="Median 120-day excess return vs XBI by group">
       <div class="bar"><span>TCG Crossover</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:65%;width:12.2%"></div></div><span class="v pos">+11.1%</span></div>
-      <div class="bar me"><span>Agent: gates + price</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:65%;width:.6%"></div></div><span class="v">0.0%</span></div>
       <div class="bar"><span>Deerfield</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:63.7%;width:1.3%"></div></div><span class="v neg">−1.2%</span></div>
+      <div class="bar me"><span>Agent: gates + price</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:59.7%;width:5.3%"></div></div><span class="v neg">−4.8%</span></div>
       <div class="bar"><span>RTW</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:58.4%;width:6.6%"></div></div><span class="v neg">−6.0%</span></div>
-      <div class="bar"><span>Funds, same windows</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:56.9%;width:8.1%"></div></div><span class="v neg">−7.4%</span></div>
+      <div class="bar"><span>Funds, same windows</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:55.8%;width:9.2%"></div></div><span class="v neg">−8.4%</span></div>
       <div class="bar"><span>Cormorant</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:49.8%;width:15.2%"></div></div><span class="v neg">−13.8%</span></div>
       <div class="bar"><span>RA Capital</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:48.5%;width:16.5%"></div></div><span class="v neg">−15.0%</span></div>
     </div>
-    <p class="muted">Median excess return vs XBI, 120 trading days. Selected funds shown; the full table of 26 funds is on the main dashboard.</p>
+    <p class="muted">Median excess return vs XBI, 120 trading days. 44 agent picks across 21 companies; vs the funds’ same-window new positions p = 0.61, not significant.</p>
   </section>
 
   <section>
-    <div class="eyebrow">3 · Consistency</div>
-    <h2>The edge holds in both periods and comes from research plus price discipline</h2>
+    <div class="eyebrow">3 · The clean test</div>
+    <h2>On dates graded after the rules were frozen, the result did not hold</h2>
     <div class="wrap"><table>
       <thead><tr><th>Median vs XBI, 120 days</th><th class="n">2019–2022</th><th class="n">2023–2025</th></tr></thead>
       <tbody>
-        <tr class="me"><td>Agent: passes gates, within price limit</td><td class="n pos">+3.5%</td><td class="n">0.0%</td></tr>
-        <tr><td>Same price limit, did not pass the gates</td><td class="n neg">−1.3%</td><td class="n neg">−20.3%</td></tr>
-        <tr><td>Passes gates, price above the limit</td><td class="n neg">−17.0%</td><td class="n neg">−17.6%</td></tr>
-        <tr><td>Cheapest third on price/sales</td><td class="n neg">−7.3%</td><td class="n neg">−12.9%</td></tr>
-        <tr><td>Specialist funds’ new positions</td><td class="n neg">−9.5%</td><td class="n neg">−5.9%</td></tr>
+        <tr class="me"><td>Agent: passes gates, within price limit</td><td class="n pos">+12.2%</td><td class="n neg">−31.2%</td></tr>
+        <tr><td>Same price limit, did not pass the gates</td><td class="n neg">−7.4%</td><td class="n neg">−13.9%</td></tr>
+        <tr><td>Passes gates, price above the limit</td><td class="n neg">−8.0%</td><td class="n neg">−17.6%</td></tr>
+        <tr><td>Cheapest third on price/sales</td><td class="n neg">−7.9%</td><td class="n neg">−1.8%</td></tr>
+        <tr><td>Specialist funds’ new positions</td><td class="n neg">−11.1%</td><td class="n neg">−5.9%</td></tr>
       </tbody>
     </table></div>
-    <p>In both periods the agent’s picks beat every comparison group. The research gates add value on top of a cheap price, and the price limit keeps the agent out of good companies bought too dear.</p>
+    <p>The 12 newly graded dates were scored under rules fixed in advance. There the agent’s within-limit picks returned a median −35.6% (13 picks), worse than its own above-limit picks (−5.4%) and the funds (−8.3%; p = 0.018). The losses came from companies trading far below the limit because they were in distress (Babylon, HTG Molecular, OM, Butterfly in 2023): a low price was a trap, not value. Strong winners such as Lantheus, Veracyte and RadNet were within the limit too.</p>
   </section>
 
   <section>
     <div class="eyebrow">4 · Portfolio level</div>
-    <h2>As a portfolio, the agent kept pace with XBI while copying the funds fell behind</h2>
+    <h2>As a portfolio, the agent trails XBI and most fund clones</h2>
     <div class="wrap"><table>
       <thead><tr><th>Portfolio, Jul 2019 – Dec 2026</th><th class="n">Annual return</th><th class="n">vs XBI</th></tr></thead>
       <tbody>
-        <tr class="me"><td>Agent: gates + price</td><td class="n pos">+8.3%</td><td class="n pos">+0.3%</td></tr>
         <tr><td>XBI</td><td class="n">+8.1%</td><td class="n">—</td></tr>
         <tr><td>Copying all 26 specialist funds’ 13Fs</td><td class="n">+5.0%</td><td class="n neg">−3.2%</td></tr>
         <tr><td>Copying the five top funds</td><td class="n">+1.3%</td><td class="n neg">−6.9%</td></tr>
+        <tr class="me"><td>Agent: gates + price</td><td class="n neg">−3.3%</td><td class="n neg">−11.4%</td></tr>
       </tbody>
     </table></div>
-    <p class="muted">An outsider copying fund 13F filings also struggles at the single-stock level: buying after each filing goes public and selling after the exit filing returned a median −13.6% against XBI. Top funds are a useful cross-check, not a strategy to copy.</p>
+    <p class="muted">Copying funds is hard too: buying after each 13F goes public and selling after the exit filing returned a median −13.6% against XBI. Top funds are a useful cross-check, not a strategy to copy.</p>
   </section>
 
   <section>
     <div class="eyebrow">Next</div>
-    <h2>Building a track record that can stand on its own</h2>
-    <p>The historical sample is being widened from 10 to 28 quarterly dates under rules frozen in advance, which turns the next round into a clean out-of-sample test. Since November every ticket is frozen daily, so a live record against the same funds is accumulating without hindsight.</p>
+    <h2>Fix the price rule, then test it on dates it has never seen</h2>
+    <p>The clear lesson is that “far below the limit” often means distress. The next rule, written down before any new results, will treat a price far below the limit or a short cash runway as a review flag instead of a buy. It will be tested on the six 2024–2025 dates that are not yet graded. Since November every ticket is frozen daily, so a live record against the same funds is accumulating without hindsight.</p>
   </section>
 
   <footer>
-    <p>Early results on a small sample (31 agent buys across 17 companies). The differences point the same way but are not yet statistically significant. The agent portfolio’s return leans on one large winner (CSTL, 2020), and the historical gate grading may carry some look-ahead from the extraction model. 13F data shows quarter-end long positions only. Paper trading only; every order requires human approval.</p>
+    <p>Small samples throughout; only the clean-test difference is statistically significant, and it goes against the agent. The historical gate grading may carry some look-ahead from the extraction model. 13F data shows quarter-end long positions only. Paper trading only; every order requires human approval.</p>
     <p>Sources: SEC 13F, 13D/13G, 10-K/10-Q and 8-K filings; prices from Yahoo Finance; benchmark XBI.</p>
   </footer>
 </main>

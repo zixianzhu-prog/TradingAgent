@@ -102,7 +102,8 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         history_text += (f" 组合对组合：照抄 26 家基金 13F 的组合年化 {(comp.get('26 家专业基金等权') or {}).get('cagr', 0):+.1%}，"
                          f"照抄五家顶级基金 {(comp.get('五家顶级基金等权') or {}).get('cagr', 0):+.1%}，XBI {clone.get('xbiCagr', 0):+.1%}；"
                          f"Agent 门槛 + 价格区间组合 {am.get('cagr', 0):+.1%}，排第 {clone.get('agentRank')}，"
-                         f"但主要靠 {wo.get('removed')} 一只，去掉后 {wo.get('cagr', 0):+.1%}。")
+                         + (f"但主要靠 {wo.get('removed')} 一只，去掉后 {wo.get('cagr', 0):+.1%}。" if am.get('cagr', 0) > clone.get('xbiCagr', 0)
+                            else "跑输 XBI 和多数基金组合。"))
     avf = load("state/agent-vs-funds.json", {})
     if avf.get("groups"):
         ag, sw = avf["groups"]["research-ready"], avf.get("sameWindow", {})
@@ -113,14 +114,21 @@ def fund_convergence_block(expert: dict) -> tuple[str, str]:
         if gp.get("n"):
             rank = next((r.get("rank") for r in avf.get("league", []) if r["name"] == "Agent 门槛 + 价格区间"), None)
             history_text += (f"按真实下单规则（门槛 + 价格区间，各时点补算历史限价）：{gp['n']} 次中位数 {gp['median']:+.1%}，"
-                             f"跑赢 {gp['hit']:.0%}，排第 {rank or '—'}；比同期基金好，但样本小、不显著，价格区间起主要作用。")
+                             f"跑赢 {gp['hit']:.0%}，排第 {rank or '—'}；同期基金 {sw.get('median', 0):+.1%}，差别不显著。")
+            fr = (load("state/gate-price-backtest.json", {}).get("fresh") or {}).get("v1") or {}
+            if (fr.get("in") or {}).get("n"):
+                worse = fr["in"]["median"] < fr["funds"]["median"]
+                history_text += (f"规则冻结后才打分的新时点（{len(load('state/gate-price-backtest.json', {}).get('freshDates') or []) or '已打分的'}个）是干净检验：在限价以内 {fr['in']['n']} 次中位数 {fr['in']['median']:+.1%}，"
+                                 f"高于限价 {fr['above']['median']:+.1%}，同期基金 {fr['funds']['median']:+.1%}（p={fr.get('pFunds', 1):.3f}）；"
+                                 + ("新样本里在限价以内反而更差，之前的好结果没有复现，亏损集中在现价远低于限价的濒危公司。" if worse else "新样本方向和之前一致。"))
             gpb = load("state/gate-price-backtest.json", {})
             per, ab = gpb.get("periods", {}), gpb.get("ablation", {})
             if per.get("research-ready / in range") and ab.get("others / in range"):
                 rr = per["research-ready / in range"]
-                history_text += (f"分两段看方向一致（2019–2022 {rr['2019-2022']['median']:+.1%}，2023–2025 {rr['2023-2025']['median']:+.1%}）；"
+                history_text += (("分两段看方向一致" if rr['2019-2022']['median'] > 0 and rr['2023-2025']['median'] > 0 else "分两段看方向不一致")
+                                 + f"（2019–2022 {rr['2019-2022']['median']:+.1%}，2023–2025 {rr['2023-2025']['median']:+.1%}）；"
                                  f"同样在限价以内、但没通过门槛的公司 {ab['others / in range']['median']:+.1%}，"
-                                 f"门槛有增量但不显著（p={(gpb.get('tests', {}).get('increment') or {}).get('p', 0):.2f}）。")
+                                 f"门槛的增量不显著（p={(gpb.get('tests', {}).get('increment') or {}).get('p', 0):.2f}）。")
     control_text = ""
     if control:
         control_text = (f" 负对照中，research-ready 的顶级基金重合率为 "
