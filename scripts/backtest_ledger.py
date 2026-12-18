@@ -154,6 +154,12 @@ def tests() -> list[dict]:
     if (gp.get("secondary") or {}).get("inRange") and gp["secondary"].get("aboveRange"):
         out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 高于限价", "买入以价格区间为准",
                             gp["secondary"]["inRange"], gp["secondary"]["aboveRange"], "在区间内", "高于限价", "120 个交易日"))
+    # Buy-layer filters, pre-registered 2026-12-18: in range and no distress / falling / departure flag vs same-window funds.
+    pf = load("state/price-filter-backtest.json", {}).get("tests", {})
+    for key, name in (("primary", "买入层过滤：在区间内且无濒危/下跌/离任标记 vs 同期基金（全部时点）"),
+                      ("clean", "买入层过滤：同上，六个未打分时点（干净检验）")):
+        if (pf.get(key) or {}).get("kept") and pf[key].get("funds"):
+            out.append(row_test(name, "未采用：预注册过滤没有改善", pf[key]["kept"], pf[key]["funds"], "过滤后", "基金", "120 个交易日"))
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})
