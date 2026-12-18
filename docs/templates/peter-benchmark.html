@@ -1,0 +1,168 @@
+<title>Agent vs Top Biotech Funds</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a one-column research memo; finding first, then four evidence blocks, each a short claim beside its table or bar chart. */
+:root {
+  --bg: #fbfcfd; --fg: #15202b; --muted: #5b6875; --rule: #dde3e8; --panel: #f1f4f7;
+  --agent: #0b6e69; --agent-soft: #d5ece9; --fund: #7d8a97; --neg: #b4472f; --pos: #0b6e69;
+  --display: "IBM Plex Serif", Georgia, serif; --text: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1519; --fg: #e4eaef; --muted: #9aa7b3; --rule: #26313a; --panel: #172028;
+  --agent: #4cc3b9; --agent-soft: #173a38; --fund: #7f8c98; --neg: #e2846b; --pos: #4cc3b9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1519; --fg: #e4eaef; --muted: #9aa7b3; --rule: #26313a; --panel: #172028;
+  --agent: #4cc3b9; --agent-soft: #173a38; --fund: #7f8c98; --neg: #e2846b; --pos: #4cc3b9; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--text); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 56px }
+main { max-width: 880px; margin: 0 auto; display: grid; gap: 44px }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15 }
+h1 { font-size: clamp(30px, 5vw, 42px) }
+h2 { font-size: 23px }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+p { margin: 0; max-width: 68ch }
+.lede { font-size: 18px; color: var(--fg) }
+.muted { color: var(--muted) }
+header { display: grid; gap: 14px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px }
+.kpi { background: var(--panel); border-radius: 8px; padding: 16px; display: grid; gap: 4px; min-width: 0 }
+.kpi b { font: 600 28px/1.1 var(--display); color: var(--agent) }
+.kpi span { font-size: 14px; color: var(--muted) }
+section { display: grid; gap: 14px; border-top: 1px solid var(--rule); padding-top: 26px }
+.wrap { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap }
+th { font: 500 12px/1.3 var(--mono); letter-spacing: .04em; color: var(--muted); text-transform: uppercase }
+td.n, th.n { text-align: right }
+tr.me td { background: var(--agent-soft); font-weight: 600 }
+.pos { color: var(--pos) } .neg { color: var(--neg) }
+.bars { display: grid; gap: 8px }
+.bar { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 64px; gap: 10px; align-items: center; font-size: 14px }
+.bar .track { height: 14px; position: relative; background: var(--panel); border-radius: 3px }
+.bar .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted) }
+.bar .fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--fund) }
+.bar.me .fill { background: var(--agent) }
+.bar.me { font-weight: 600 }
+.bar .v { text-align: right; font: 500 13.5px var(--mono); font-variant-numeric: tabular-nums }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; font-size: 13.5px }
+.chip b { color: var(--agent) }
+footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 20px }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr 56px } .bar .track { grid-column: 1 / -1; grid-row: 2 } }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 16, 2026</div>
+    <h1>Our top choices, side by side with the top biotech funds</h1>
+    <p class="lede">The agent and the leading specialist funds are independently landing on the same companies, and when the agent buys only at its disciplined price, its historical picks ranked second of 29 against the funds’ own new positions.</p>
+    <div class="kpis">
+      <div class="kpi"><b>8 of 12</b><span>top choices also held by specialist funds; 6 by a top-five fund</span></div>
+      <div class="kpi"><b>#2 of 29</b><span>agent’s buy rule vs 26 specialist funds on 120-day results</span></div>
+      <div class="kpi"><b>+7 pts</b><span>median edge over the funds’ new positions in the same windows</span></div>
+      <div class="kpi"><b>+8.3%/yr</b><span>agent portfolio, vs +5.0% copying all 26 funds and +1.3% the top five</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="eyebrow">1 · Convergence</div>
+    <h2>The agent reaches the same names as the best-known funds</h2>
+    <p>Of our 12 research-ready companies, 8 appear in specialist funds’ latest 13F filings, and 6 are held by one of Baker Bros, RA Capital, Perceptive, RTW or Cormorant. The agent gets there from public filings alone.</p>
+    <div class="chips">
+      <span class="chip"><b>GRAL</b> · Baker Bros, Casdin</span>
+      <span class="chip"><b>FRNM</b> · RA Capital, Perceptive, Cormorant, Rock Springs</span>
+      <span class="chip"><b>RDNT</b> · RTW</span>
+      <span class="chip"><b>TEM</b> · Deerfield, Casdin</span>
+      <span class="chip"><b>CAI</b> · OrbiMed, Rock Springs</span>
+      <span class="chip"><b>CBLL</b> · Redmile</span>
+      <span class="chip"><b>GLUE</b> · Casdin, TCG Crossover</span>
+    </div>
+    <p class="muted">It also covers ground the funds don’t: 22 of the 35 companies the agent marked research-ready in the 2019–2025 backtest saw no specialist-fund entry within a year, mostly AI-medicine names outside traditional biotech portfolios.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">1b · Why the funds are there</div>
+    <h2>The funds’ reasons, in the companies’ own filings</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Company</th><th>Fund</th><th>Relationship, from the filing</th></tr></thead>
+      <tbody>
+        <tr><td><b>FRNM</b></td><td>Perceptive</td><td>Took Freenome public through its own SPAC and invested in the private placement; its CIO Adam Stone: “Freenome has built one of the most differentiated platforms we’ve seen in cancer diagnostics by combining multiomics with AI to tackle one of healthcare’s biggest unmet needs.” (8-K, Jul 2026)</td></tr>
+        <tr><td><b>FRNM</b></td><td>RA Capital</td><td>Bought the Series F preferred; managing partner Peter Kolchinsky sits on the board (424B3, Aug 2026)</td></tr>
+        <tr><td><b>GLUE</b></td><td>Casdin, Cormorant</td><td>Named among the “leading investors” before the IPO (424B4, Jun 2021)</td></tr>
+        <tr><td><b>CAI</b></td><td>OrbiMed</td><td>Lender to the company since 2023 (term loan, 424B4, Jun 2025)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Several funds are insiders with board seats or financing roles, not just buyers. The agent reached these companies from public filings alone.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">1c · Agreement at the right price</div>
+    <h2>When the agent and a specialist fund agree, and the price is within the agent’s limit</h2>
+    <div class="kpis">
+      <div class="kpi"><b>+14.3%</b><span>median vs XBI over 120 trading days when both picked the company and it was within the agent’s price limit</span></div>
+      <div class="kpi"><b>58%</b><span>of those picks beat XBI</span></div>
+      <div class="kpi"><b>−8.4%</b><span>funds’ other new positions in the same windows</span></div>
+    </div>
+    <p class="muted">Agreement on its own is no better than the agent alone; agreement plus price discipline is the strongest group. 12 picks across 7 companies so far.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">2 · Same scorecard</div>
+    <h2>Scored the same way as the funds, the agent’s buy rule ranks second</h2>
+    <p>Every new fund position since 2018 (3,989 of them, from 13F filings) and every agent pick were measured the same way: return against XBI over the next 120 trading days. The agent buys only when a company passes the research gates and trades within its price limit, rebuilt at each historical date from the filings available then.</p>
+    <div class="bars" role="img" aria-label="Median 120-day excess return vs XBI by group">
+      <div class="bar"><span>TCG Crossover</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:65%;width:12.2%"></div></div><span class="v pos">+11.1%</span></div>
+      <div class="bar me"><span>Agent: gates + price</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:65%;width:.6%"></div></div><span class="v">0.0%</span></div>
+      <div class="bar"><span>Deerfield</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:63.7%;width:1.3%"></div></div><span class="v neg">−1.2%</span></div>
+      <div class="bar"><span>RTW</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:58.4%;width:6.6%"></div></div><span class="v neg">−6.0%</span></div>
+      <div class="bar"><span>Funds, same windows</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:56.9%;width:8.1%"></div></div><span class="v neg">−7.4%</span></div>
+      <div class="bar"><span>Cormorant</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:49.8%;width:15.2%"></div></div><span class="v neg">−13.8%</span></div>
+      <div class="bar"><span>RA Capital</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:48.5%;width:16.5%"></div></div><span class="v neg">−15.0%</span></div>
+    </div>
+    <p class="muted">Median excess return vs XBI, 120 trading days. Selected funds shown; the full table of 26 funds is on the main dashboard.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">3 · Consistency</div>
+    <h2>The edge holds in both periods and comes from research plus price discipline</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Median vs XBI, 120 days</th><th class="n">2019–2022</th><th class="n">2023–2025</th></tr></thead>
+      <tbody>
+        <tr class="me"><td>Agent: passes gates, within price limit</td><td class="n pos">+3.5%</td><td class="n">0.0%</td></tr>
+        <tr><td>Same price limit, did not pass the gates</td><td class="n neg">−1.3%</td><td class="n neg">−20.3%</td></tr>
+        <tr><td>Passes gates, price above the limit</td><td class="n neg">−17.0%</td><td class="n neg">−17.6%</td></tr>
+        <tr><td>Cheapest third on price/sales</td><td class="n neg">−7.3%</td><td class="n neg">−12.9%</td></tr>
+        <tr><td>Specialist funds’ new positions</td><td class="n neg">−9.5%</td><td class="n neg">−5.9%</td></tr>
+      </tbody>
+    </table></div>
+    <p>In both periods the agent’s picks beat every comparison group. The research gates add value on top of a cheap price, and the price limit keeps the agent out of good companies bought too dear.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">4 · Portfolio level</div>
+    <h2>As a portfolio, the agent kept pace with XBI while copying the funds fell behind</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Portfolio, Jul 2019 – Dec 2026</th><th class="n">Annual return</th><th class="n">vs XBI</th></tr></thead>
+      <tbody>
+        <tr class="me"><td>Agent: gates + price</td><td class="n pos">+8.3%</td><td class="n pos">+0.3%</td></tr>
+        <tr><td>XBI</td><td class="n">+8.1%</td><td class="n">—</td></tr>
+        <tr><td>Copying all 26 specialist funds’ 13Fs</td><td class="n">+5.0%</td><td class="n neg">−3.2%</td></tr>
+        <tr><td>Copying the five top funds</td><td class="n">+1.3%</td><td class="n neg">−6.9%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">An outsider copying fund 13F filings also struggles at the single-stock level: buying after each filing goes public and selling after the exit filing returned a median −13.6% against XBI. Top funds are a useful cross-check, not a strategy to copy.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Next</div>
+    <h2>Building a track record that can stand on its own</h2>
+    <p>The historical sample is being widened from 10 to 28 quarterly dates under rules frozen in advance, which turns the next round into a clean out-of-sample test. Since November every ticket is frozen daily, so a live record against the same funds is accumulating without hindsight.</p>
+  </section>
+
+  <footer>
+    <p>Early results on a small sample (31 agent buys across 17 companies). The differences point the same way but are not yet statistically significant. The agent portfolio’s return leans on one large winner (CSTL, 2020), and the historical gate grading may carry some look-ahead from the extraction model. 13F data shows quarter-end long positions only. Paper trading only; every order requires human approval.</p>
+    <p>Sources: SEC 13F, 13D/13G, 10-K/10-Q and 8-K filings; prices from Yahoo Finance; benchmark XBI.</p>
+  </footer>
+</main>
