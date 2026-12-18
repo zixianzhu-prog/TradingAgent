@@ -83,3 +83,12 @@ def test_spike_flag_on_one_off_quarter():
     rev = [fact(s, e, v, "2023-02-10") for s, e, v in q]
     b = gp.revenue_basis(facts(rev), "2023-03-01")
     assert b["spike"] is True and b["ttm"] == 123 and b["basis"] == 360
+
+
+def test_net_debt_v3_counts_securities_outside_short_term():
+    import gate_price_backtest as g
+    facts = {"facts": {"us-gaap": {
+        "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [{"end": "2024-12-31", "val": 30e6, "filed": "2025-02-01"}]}},
+        "AvailableForSaleSecuritiesDebtSecurities": {"units": {"USD": [{"end": "2024-12-31", "val": 200e6, "filed": "2025-02-01"}]}}}}}
+    assert g.net_debt(facts, "2025-03-31")["netDebt"] == -30e6
+    assert g.net_debt_v3(facts, "2025-03-31")["netDebt"] == -230e6

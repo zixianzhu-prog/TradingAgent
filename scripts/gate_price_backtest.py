@@ -147,6 +147,18 @@ def net_debt(facts: dict, as_of: str) -> dict | None:
     return {"date": day, "cash": cash[day], "shortTerm": st, "debt": debt, "netDebt": debt - cash[day] - st}
 
 
+LIQUID_V3 = SHORT_TERM + ("DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterest",
+                          "AvailableForSaleSecuritiesDebtSecurities", "MarketableSecurities", "AvailableForSaleSecurities")
+
+
+def net_debt_v3(facts: dict, as_of: str) -> dict | None:
+    nd = net_debt(facts, as_of)
+    if not nd:
+        return None
+    st = max(nd["shortTerm"], _instant(facts, LIQUID_V3, as_of).get(nd["date"], 0.0))
+    return {**nd, "shortTerm": st, "netDebt": nd["debt"] - nd["cash"] - st}
+
+
 def cover_shares(facts: dict, as_of: str) -> list[tuple[str, float]]:
     """[(filing date, shares)] from cover pages known on the date; share classes in one filing are summed."""
     by = {}
@@ -249,6 +261,14 @@ def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: fl
     c2 = limit_check(b2, nd, cap, base2, dil, bear2) if check.get("status") == "ok" else {"status": check.get("status")}
     check = {**check, "industryV2": ind, "basisKindV2": (b2 or {}).get("basisKind"),
              "inRangeV2": c2.get("inRange") if c2.get("status") == "ok" else None, "gapV2": c2.get("gap")}
+    # v3, pre-registered 2026-12-18: trailing four quarters as the revenue basis, and securities tagged outside SHORT_TERM.
+    b3 = {**basis, "basis": basis["ttm"], "basisKind": "ttm"} if basis and basis.get("ttm") else basis
+    nd3 = net_debt_v3(facts, as_of)
+    c3 = limit_check(b3, nd3, cap, base_ps, dil) if check.get("status") == "ok" else {"status": check.get("status")}
+    ps3 = cap / b3["basis"] if b3 and b3["basis"] > 0 else None
+    if c3.get("status") == "ok" and c3.get("method") == "scenario" and ps3 is not None and not 0.05 <= ps3 <= 200:
+        c3 = {"status": "implausible"}
+    check = {**check, "inRangeV3": c3.get("inRange") if c3.get("status") == "ok" else None, "gapV3": c3.get("gap")}
     return {**row, "priceDate": day, "marketCap": round(cap), "sharesDate": s_day,
             "revenueBasis": None if not basis else round(basis["basis"]), "basisKind": (basis or {}).get("basisKind"),
             "basisPeriod": (basis or {}).get("basisPeriod"), "netDebt": None if not nd else round(nd["netDebt"]),
@@ -256,6 +276,7 @@ def evaluate_pick(c: dict, as_of: str, facts: dict, px: dict | None, base_ps: fl
 
 
 SPLIT = "2023-01-01"
+CLEAN6 = ("2024-03-31", "2024-09-30", "2024-12-31", "2025-03-31", "2025-09-30", "2025-12-31")
 PARTS = (("2019-2022", lambda r: r["visible"] < SPLIT), ("2023-2025", lambda r: r["visible"] >= SPLIT))
 
 
@@ -399,6 +420,16 @@ def render(p: dict) -> str:
             fmt = lambda x: "—" if x is None else f"{x:.3f}"
             lines.append(f"| {v} | {f['in']['n']} | {pct(f['in']['median'])} | {rate(f['in']['hit'])} | {f['above']['n']} | {pct(f['above']['median'])} | "
                          f"{f['funds']['n']} | {pct(f['funds']['median'])} | {fmt(f['pFunds'])} | {fmt(f['pAbove'])} |")
+    c6 = p.get("clean6") or {}
+    if c6:
+        fmt = lambda x: "—" if x is None else f"{x:.3f}"
+        lines += ["", "## 干净检验：2024–2025 六个时点（v3 预注册于打分之前）", "",
+                  f"已打分：{'、'.join(p.get('clean6Graded') or []) or '无'}。", "",
+                  "| 公式 | 在区间内 | 中位数 | 跑赢 | 高于限价 | 中位数 | 同期基金 | 中位数 | p（对基金） | p（对高于限价） |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for v, f in c6.items():
+            lines.append(f"| {v} | {f['in']['n']} | {pct(f['in']['median'])} | {rate(f['in']['hit'])} | {f['above']['n']} | {pct(f['above']['median'])} | "
+                         f"{f['funds']['n']} | {pct(f['funds']['median'])} | {fmt(f['pFunds'])} | {fmt(f['pAbove'])} |")
     lines += ["", "## 案例：最好和最差各 3 家（规则选出，不挑）", "",
               "research-ready 且在限价以内的公司，按 120 个交易日超额排序，每家公司只取一次，取最好 3 家和最差 3 家。", ""]
     for c in p.get("cases", []):
@@ -461,14 +492,24 @@ def main() -> None:
     # The 18 quarterly dates graded after the rules were frozen: v1 (frozen) and v2 (pre-registered) side by side.
     new = [r for r in ok if r["visible"] in gb.NEW_DATES]
     fresh = {}
-    for v, key in (("v1", "inRange"), ("v2", "inRangeV2")):
+    for v, key in (("v1", "inRange"), ("v2", "inRangeV2"), ("v3", "inRangeV3")):
         rr_in = [r for r in new if r["group"] == "research-ready" and r.get(key)]
         rr_out = [r for r in new if r["group"] == "research-ready" and r.get(key) is False]
         win = avf.same_window([r for r in new if r["group"] == "research-ready"], funds)
         fresh[v] = {"in": avf.summary(rr_in), "above": avf.summary(rr_out), "funds": avf.summary(win),
                     "pFunds": bl.permutation_p(fh.values(rr_in), fh.values(win)), "pAbove": bl.permutation_p(fh.values(rr_in), fh.values(rr_out)),
                     "values": {"in": fh.values(rr_in), "above": fh.values(rr_out), "funds": fh.values(win)}}
-    payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[2].strip(),
+    clean6 = {}
+    six = [r for r in ok if r["visible"] in CLEAN6]
+    for v, key in (("v1", "inRange"), ("v3", "inRangeV3")):
+        rr_in = [r for r in six if r["group"] == "research-ready" and r.get(key)]
+        rr_out = [r for r in six if r["group"] == "research-ready" and r.get(key) is False]
+        win = avf.same_window([r for r in six if r["group"] == "research-ready"], funds)
+        clean6[v] = {"in": avf.summary(rr_in), "above": avf.summary(rr_out), "funds": avf.summary(win),
+                     "pFunds": bl.permutation_p(fh.values(rr_in), fh.values(win)), "pAbove": bl.permutation_p(fh.values(rr_in), fh.values(rr_out)),
+                     "values": {"in": fh.values(rr_in), "above": fh.values(rr_out), "funds": fh.values(win)}}
+    payload = {"clean6": clean6, "clean6Graded": sorted({r["visible"] for r in six if r["group"] != "incomplete"}),
+               "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[2].strip(),
                "groups": {k: avf.summary(v) for k, v in sets.items()}, "year": {k: avf.summary(v, 252) for k, v in sets.items()},
                "sameWindow": avf.summary(window), "sameWindowYear": avf.summary(window, 252),
                "coverage": {"picks": len(picks), "noData": sum(1 for r in picks if r.get("status") != "ok")},
