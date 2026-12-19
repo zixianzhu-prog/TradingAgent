@@ -2999,7 +2999,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。材料显示两位联合CEO及CFO在任。所给段落未披露未结调查或未解决的继任事项，但不能据此证明不存在。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。所给段落显示两位联合CEO及CFO在任。段落未披露未结调查或未解决的继任事项，但这不证明此类事项不存在。
 
 - 支持 [ev_d0959b6c731bc6ae](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz (the “Co-CEOs”)
 - 支持 [ev_4e4f900f20308ee5](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): Bell Michael Brian (Last) (First) (Middle)
@@ -3635,7 +3635,7 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HTFL · complete
 
-审查记录：`state/serenity-reviews/HTFL-claude-03d32afad074bca61e4f.json`
+审查记录：`state/serenity-reviews/HTFL-claude-3351aea74a22438555a8.json`
 
 ### supply_chain_map: pass
 
@@ -3732,11 +3732,10 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月12日的10-Q签名页列示Farquhar为CEO、Verghese为CFO；所给段落未披露未结调查或未定继任，但Form 4未提及离任不能证明此后没有变动。现有段落也未提供可引用的关联交易或其他治理风险证据。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。11月12日的10-Q签名页列示Farquhar为CEO、Verghese为CFO；之后的Form 4亦将Farquhar列为CEO，但交易记录不能证明此后没有人事变动。所给段落未披露未结调查、未定继任或其他指定治理事项；这不等于证明不存在此类事项。
 
-- 支持 [ev_8414a1aa13cf63aa](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): By: /s/ John C.M. Farquhar John C.M. Farquhar President and Chief Executive Officer (Principal Executive Officer) Date: November 12, 2026 By: /s/ Vikram Verghese Vikram Verghese Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_ad9ad13f15139569](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): with Mr. Weldon serving as our Chair and Mr. Farquhar serving as our Chief Executive Officer, provides effective independent oversight of management
-- 支持 [ev_86966a66402453f5](https://www.sec.gov/Archives/edgar/data/1464521/000119312526189307/d54880ddef14a.htm) (primary-document): Class III directors consist of William C. Weldon and Wayne J. Riley, M.D., whose terms expire at the 2028 annual meeting of stockholders
+- 支持 [ev_554cc6f2519943ef](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): John C.M. Farquhar President and Chief Executive Officer (Principal Executive Officer) Date: November 12, 2026 By: /s/ Vikram Verghese Vikram Verghese Chief Financial Officer (Principal Financial Officer)
+- 支持 [ev_dc8d6fe68f5ba86d](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Chief Executive Officer 2a. Foreign Trading Symbol 3. Date of Earliest Transaction (Month/Day/Year) 12/10/2026
 
 ## HURA · complete
 
@@ -7129,7 +7128,7 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ## SOPH · complete
 
-审查记录：`state/serenity-reviews/SOPH-claude-396c7ab460d0394bc427.json`
+审查记录：`state/serenity-reviews/SOPH-claude-663f00008f5455e9898c.json`
 
 ### supply_chain_map: pass
 
@@ -7231,13 +7230,11 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。摘录显示 Ross Muken 担任 CEO，年报花名册列示 George Cardoza 担任 CFO；摘录未披露未结调查或未定继任事项。未披露不等于证明相关事项不存在，Form 4 也不能证明没有发生离职。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。摘录显示 Ross Muken 担任 CEO，年报花名册列示 George Cardoza 担任 CFO；较晚摘录未报告其离任或变动。摘录未披露未结调查或未定继任，但未披露不等于证明不存在，Form 4 也不能证明没有发生离职。
 
 - 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
 - 支持 [ev_37e44de940fc1a2a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): George Cardoza Chief Financial Officer 64
-- 支持 [ev_a9bc5210ea5a74e1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): Ages are as of February 15, 2026.
 - 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
-- 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
 - 支持 [ev_e11e51665b9ec034](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Executive Chairman
 
 ## TECX · complete
@@ -7344,7 +7341,7 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TEM · complete
 
-审查记录：`state/serenity-reviews/TEM-claude-d03ee5c07a365b0f5984.json`
+审查记录：`state/serenity-reviews/TEM-claude-1ea625b9e91530931fae.json`
 
 ### supply_chain_map: pass
 
@@ -7465,11 +7462,11 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。两份 Form 4 均为董事（Doudna、Epstein）按 10b5-1 计划的例行卖出，均无职位变动信息。10-Q 原文确认 Lefkofsky 仍以"CEO、创始人兼董事长"身份在任，Rogers 仍以"CFO"身份在任；DEF 14A 亦注明 Rogers 自 2021 年 4 月起任职。通道内无开放调查或未定继任披露，结构性风险（CEO/董事长合并）沿用已知记录。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。所给摘录显示 Lefkofsky 担任 CEO 兼董事长，Rogers 担任 CFO。摘录未披露未结调查或未定继任，但未披露不等于证明不存在。
 
 - 支持 [ev_430fce4670be8dee](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): Eric Lefkofsky Chief Executive Officer, Founder and Chairman (Principal Executive Officer)
 - 支持 [ev_ea6e05efc2b4810e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526442624/tem-20260930.htm) (primary-document): James Rogers Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_bd6ff1cb922d867e](https://www.sec.gov/Archives/edgar/data/1717115/000119312526145528/d23945ddef14a.htm) (primary-document): James Rogers has served as our Chief Financial Officer since April 2021.
+- 支持 [ev_f249219d2927fbfc](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) (primary-document): X Officer (give title below) Other (specify below) CEO and Chairman
 
 ## TLX · complete
 

@@ -156,9 +156,38 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
   </section>
 
   <section>
+    <div class="eyebrow">5 · How the test works</div>
+    <h2>The agent is graded on what it could have known at the time</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td><b>Research gates</b></td><td>For each historical date, the agent reads only the 10-K and 10-Q filed on or before that date. A model may only quote sentences; each quote is checked word for word against the filing, and code — not the model — decides pass or fail against the Serenity rubric (supply chain, customers, reported results, counter-case). All four pass = research-ready.</td></tr>
+        <tr><td><b>Price limit</b></td><td>The same five-year scenario formula as today’s tickets, rebuilt from SEC data available on that date: revenue run rate, growth fading to the industry’s, the AI-medicine peer multiple of that year, dilution and net debt. A buy needs research-ready <i>and</i> a price within the limit.</td></tr>
+        <tr><td><b>Same scorecard as the funds</b></td><td>Every specialist-fund new position since 2018 (from 13F, measured from the day the filing went public) and every agent pick: return against XBI over the next 120 trading days, share beating XBI, and drawdown.</td></tr>
+        <tr><td><b>Rules written first</b></td><td>Each hypothesis is written into a dated decision log before its results are computed. Every test ever run sits in one ledger with a multiple-testing correction (32 tests; 5 survive). A rule is not changed on data that has already been seen.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">6 · What we found and what we changed</div>
+    <h2>A promising first result failed its out-of-sample test, and we traced why</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Date</th><th>Finding</th><th>What we did</th></tr></thead>
+      <tbody>
+        <tr><td>Dec 16</td><td>On the first 10 historical dates, the gates alone lagged the funds (−14.9% vs −7.4%), but gates plus the price limit came out near 0%, second of 29.</td><td>Froze every rule and added 18 more quarterly dates, so the result could be tested on data graded after the rules were fixed.</td></tr>
+        <tr><td>Dec 18</td><td>On the first 12 new dates, picks within the limit returned −35.6% (13 picks), worse than the funds (−8.3%, p = 0.018). The earlier result did not hold.</td><td>Read every losing pick. The worst were companies that looked deeply “cheap” because they were failing: Babylon and HTG Molecular went bankrupt within months; Outset Medical, Butterfly and Marpai fell 30–110 points behind XBI.</td></tr>
+        <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
+        <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
+        <tr><td>Dec 18 →</td><td>Two honest ways forward remain.</td><td>(1) A narrow distress reminder (the three checks above) now runs daily on every ticket, reminder only, logged to an append-only record for a forward test. (2) A corrected limit formula (trailing-twelve-month revenue, complete cash) was written down before the last six 2024–2025 dates were graded; those dates are being graded now and will test it once.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
     <div class="eyebrow">Next</div>
-    <h2>Fix the price rule, then test it on dates it has never seen</h2>
-    <p>The clear lesson is that “far below the limit” often means distress. The next rule, written down before any new results, will treat a price far below the limit or a short cash runway as a review flag instead of a buy. It will be tested on the six 2024–2025 dates that are not yet graded. Since November every ticket is frozen daily, so a live record against the same funds is accumulating without hindsight.</p>
+    <h2>One last clean historical test, then the live record decides</h2>
+    <p>The six 2024–2025 dates are the last historical data the agent has not been tested on. When their grading finishes, the original and the corrected limit formulas will each be compared with the funds’ new positions, exactly as written in advance. After that, only the live record counts: since November every ticket is frozen daily, so a record against the same funds is accumulating without hindsight.</p>
   </section>
 
   <footer>

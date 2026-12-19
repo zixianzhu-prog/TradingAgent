@@ -1,9 +1,23 @@
 # SEC 新文件提醒
 
-检查时间：2026-12-18T14:52:36+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
+检查时间：2026-12-19T18:21:33+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
 
 | 日期 | 公司 | 关注原因 | 级别 | 文件 | 内容 |
 |---|---|---|---|---|---|
+| 2026-12-18 | GRAL | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/1699031/000162828026080381/gral-20261216.htm) | 其他事项 |
+| 2026-12-18 | BFLY | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139242/xslF345X06/tm2632294-2_4seq1.xml) | 内部人交易申报 |
+| 2026-12-18 | BFLY | 等待 | 低 | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/xslSCHEDULE_13D_X02/primary_doc.xml) | SCHEDULE 13D/A |
+| 2026-12-18 | BFLY | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000125/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-18 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000114036126048850/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000114036126048849/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000114036126048847/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000114036126048851/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000114036126048848/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | GH | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000036/xslF345X06/wk-form4_1797630983.xml) | 内部人交易申报 |
+| 2026-12-18 | HTFL | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000180/xslF345X06/form4.xml) | 内部人交易申报 |
+| 2026-12-18 | NTRA | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1604821/000194984626000738/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-18 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000386/xslF345X06/wk-form4_1797627904.xml) | 内部人交易申报 |
+| 2026-12-18 | TEM | 模拟买入 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) | 内部人交易申报 |
 | 2026-12-17 | OABI | 等待 | 看 | [S-3](https://www.sec.gov/Archives/edgar/data/1846253/000119312526500370/d110657ds3.htm) | 储架注册（可能增发） |
 | 2026-12-17 | GRAL | 等待 | 看 | [424B5](https://www.sec.gov/Archives/edgar/data/1699031/000162828026080077/grailinc-final424b5dec2026.htm) | 发行说明书（增发或出售） |
 | 2026-12-17 | HNGE | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1673743/000206278126000031/xslF345X06/form4-12172026_041240.xml) | 内部人交易申报 |

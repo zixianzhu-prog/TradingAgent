@@ -1,6 +1,6 @@
 # 管理层变化
 
-检查时间：2026-12-18T14:40:33+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-19T18:07:53+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@
 | 2026-11-02 | RXRX | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000144/rxrx-20261031.htm) | On October 31, 2026, the Board of Directors (the “Board”) of the Company, upon the recommendation from its Nominating and Corporate Governance Committee (the “Nominating Committee”), increased the number of members of the Board from 9 to 10 and appointed Fred Hassan as Chair of the Board, effective immediately. |
 | 2026-11-03 | GH | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1576280/000119312526445514/d173393d8k.htm) | Appointment of Director On November 2, 2026, the Board of Directors (the “Board”) of Guardant Health, Inc. (the “Company”) increased the number of directors on the Board to 11 and appointed Kevin R. |
 | 2026-11-04 | RXRX | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000149/xslF345X06/wk-form3_1793830303.xml) | Hassan Fred, Director (Form 3: first insider filing) |
-| 2026-11-12 | SDGR | 模拟试探仓 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1490978/000215963826000002/xslF345X06/wk-form3_1794519913.xml) | Davie Paul Jonathan, See Remarks (Form 3: first insider filing) |
+| 2026-11-12 | SDGR | 模拟买入 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1490978/000215963826000002/xslF345X06/wk-form3_1794519913.xml) | Davie Paul Jonathan, See Remarks (Form 3: first insider filing) |
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000128685826000002/xslF345X06/wk-form3_1794524847.xml) | SAYER KEVIN R, Director (Form 3: first insider filing) |
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000170766226000006/xslF345X06/wk-form3_1794521168.xml) | PARKS ROBERT, Chief Accounting Officer (Form 3: first insider filing) |
 | 2026-11-13 | IRTC | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000096/irtc-20261111.htm) | Under the Plan, each eligible employee, which includes the Company’s named executive officers, is permitted to elect to defer receipt of up to 80% of such employee’s base salary and up to 100% of such employee’s annual bonus, and each eligible non-employee director is permitted to elect to defer receipt of up to 100% o |
