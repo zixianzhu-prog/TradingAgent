@@ -138,7 +138,7 @@ def live_record(snap_dir: Path, funds: list[dict], px: dict, start: str = "2026-
     """The agent's live tickets since the daily snapshots began: each buy/starter from the first day it appeared, from the
     next close. Funds: 13F new positions public since `start`. Nothing is mature yet; to-date figures are interim only."""
     xbi = px.get("XBI", {})
-    first = {}
+    first, waits = {}, {}
     for path in sorted(snap_dir.glob("*.json")):
         try:
             snap = json.loads(path.read_text(encoding="utf-8"))
@@ -147,6 +147,9 @@ def live_record(snap_dir: Path, funds: list[dict], px: dict, start: str = "2026-
         for t, x in (snap.get("tickets") or {}).items():
             if x.get("action") in ("buy", "starter") and t not in first:
                 first[t] = {"ticker": t, "visible": snap.get("date") or path.stem, "action": x["action"], "limit": x.get("limit")}
+            # Control, pre-registered 2026-12-20: the first day each company appeared as "wait".
+            if x.get("action") == "wait" and t not in waits:
+                waits[t] = {"ticker": t, "visible": snap.get("date") or path.stem, "action": "wait", "limit": x.get("limit")}
     def to_date(r):
         series = px.get(r.get("ticker") or "") or {}
         days = sorted(d for d in xbi if d > r["visible"])
@@ -165,7 +168,11 @@ def live_record(snap_dir: Path, funds: list[dict], px: dict, start: str = "2026-
     vals = [r["excess"] for r in rows if r.get("excess") is not None]
     fvals = [r["excess"] for r in fund_rows]
     matured = {h: sum(1 for r in rows if (r.get("sessions") or 0) >= h) for h in (20, 60, 120)}
+    wait_rows = [{**r, **(to_date(r) or {})} for r in sorted(waits.values(), key=lambda r: (r["visible"], r["ticker"])) if r["ticker"] not in first]
+    wvals = [r["excess"] for r in wait_rows if r.get("excess") is not None]
     return {"since": min((r["visible"] for r in rows), default=None), "tickets": rows, "matured": matured,
+            "waits": wait_rows, "waitsToDate": {"n": len(wvals), "median": round(statistics.median(wvals), 4) if wvals else None,
+                                                 "matured120": sum(1 for r in wait_rows if (r.get("sessions") or 0) >= 120)},
             "agentToDate": {"n": len(vals), "median": round(statistics.median(vals), 4) if vals else None},
             "fundsToDate": {"n": len(fvals), "median": round(statistics.median(fvals), 4) if fvals else None}}
 

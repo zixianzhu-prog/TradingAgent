@@ -160,6 +160,14 @@ def tests() -> list[dict]:
                       ("clean", "买入层过滤：同上，六个未打分时点（干净检验）")):
         if (pf.get(key) or {}).get("kept") and pf[key].get("funds"):
             out.append(row_test(name, "未采用：预注册过滤没有改善", pf[key]["kept"], pf[key]["funds"], "过滤后", "基金", "120 个交易日"))
+    # Sell discipline, pre-registered 2026-12-20: H3 (sell above the limit 5 days, or on a distress filing) vs buy-and-hold.
+    er = load("state/exit-rule-backtest.json", {}).get("test", {})
+    for key, label in (("old", "22 个旧时点"), ("clean", "2024–2025 六个时点")):
+        t = er.get(key) or {}
+        if t.get("p") is not None and (key == "old" or t.get("n", 0) >= 10):
+            out.append({"name": f"卖出纪律：H3 vs 买入持有（{label}，同一次选股配对）", "use": "卖出规则", "horizon": "120 个交易日",
+                        "kind": "配对符号置换（均值）", "n": t["n"], "nControl": t["n"], "effect": (t["H3"] or 0) - (t["hold"] or 0),
+                        "detail": f"H3 中位 {t['H3']:+.1%} vs 买入持有 {t['hold']:+.1%}（{t['n']} 次）", "p": t["p"]})
     for study, label, use in (("state/insider-buy-study.json", "内部人买入", "只当背景"), ("state/fund-stake-study.json", "基金首次过 5%", "只当背景")):
         groups = load(study, {}).get("groups", {})
         control = (groups.get("control: any month") or {}).get("12m", {})

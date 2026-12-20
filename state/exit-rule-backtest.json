@@ -1,0 +1,1486 @@
+{
+ "generatedAt": "2026-12-20T23:59:30+00:00",
+ "method": "Every research-ready pick within the v1 limit in the gate backtest is held for up to 120 trading days from the first close\nafter its date. After a sale the money sits in XBI, so the excess is the excess up to the sale.\n  H1 (existing rule): sell after the close is above the limit for 5 trading days in a row (limit price = entry close x\n     limit equity / market value), as a ticket that turns to \"wait\" is held at most 5 suggestion days.\n  H2 (risk sale): sell at the next close after a new 10-K/10-Q (XBRL filed date) shows cash runway under 12 months or\n     falling revenue, the distress_watch definitions (the going-concern text is not checked here).\n  H3: H1 and H2 together. Main test: H3 vs buy-and-hold, paired sign-flip permutation; old dates and the six 2024-2025\n  dates reported apart.",
+ "groups": {
+  "old dates": {
+   "hold": {
+    "n": 44,
+    "median": -0.0476,
+    "hit": 0.432
+   },
+   "H1": {
+    "n": 44,
+    "median": -0.0049,
+    "hit": 0.477
+   },
+   "H2": {
+    "n": 44,
+    "median": -0.0476,
+    "hit": 0.455
+   },
+   "H3": {
+    "n": 44,
+    "median": 0.0347,
+    "hit": 0.523
+   },
+   "pH3": 0.008798240351929614,
+   "pH2": 0.10437912417516497
+  },
+  "2024-2025 six dates": {
+   "hold": {
+    "n": 4,
+    "median": 0.2405,
+    "hit": 0.5
+   },
+   "H1": {
+    "n": 4,
+    "median": 0.3194,
+    "hit": 0.75
+   },
+   "H2": {
+    "n": 4,
+    "median": 0.5312,
+    "hit": 0.75
+   },
+   "H3": {
+    "n": 4,
+    "median": 0.5312,
+    "hit": 1.0
+   },
+   "pH3": 0.506498700259948,
+   "pH2": 1.0
+  },
+  "all": {
+   "hold": {
+    "n": 48,
+    "median": -0.0381,
+    "hit": 0.438
+   },
+   "H1": {
+    "n": 48,
+    "median": 0.0314,
+    "hit": 0.5
+   },
+   "H2": {
+    "n": 48,
+    "median": -0.0206,
+    "hit": 0.479
+   },
+   "H3": {
+    "n": 48,
+    "median": 0.0643,
+    "hit": 0.562
+   },
+   "pH3": 0.003599280143971206,
+   "pH2": 0.046390721855628876
+  }
+ },
+ "rows": [
+  {
+   "visible": "2020-06-30",
+   "ticker": "CSTL",
+   "clean": false,
+   "hold": {
+    "excess": 0.5019,
+    "exit": "2020-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.5019,
+    "exit": "2020-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.5019,
+    "exit": "2020-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.5019,
+    "exit": "2020-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2021-06-30",
+   "ticker": "ABCL",
+   "clean": false,
+   "hold": {
+    "excess": -0.0762,
+    "exit": "2021-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.0762,
+    "exit": "2021-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.18,
+    "exit": "2021-11-11",
+    "why": "risk",
+    "sessions": 93
+   },
+   "H3": {
+    "excess": -0.18,
+    "exit": "2021-11-11",
+    "why": "risk",
+    "sessions": 93
+   }
+  },
+  {
+   "visible": "2022-03-31",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": 0.3495,
+    "exit": "2022-09-23",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.4541,
+    "exit": "2022-06-01",
+    "why": "above limit",
+    "sessions": 41
+   },
+   "H2": {
+    "excess": 0.3495,
+    "exit": "2022-09-23",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.4541,
+    "exit": "2022-06-01",
+    "why": "above limit",
+    "sessions": 41
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "VCYT",
+   "clean": false,
+   "hold": {
+    "excess": 0.214,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.1173,
+    "exit": "2022-07-11",
+    "why": "above limit",
+    "sessions": 5
+   },
+   "H2": {
+    "excess": 0.214,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.1173,
+    "exit": "2022-07-11",
+    "why": "above limit",
+    "sessions": 5
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "DRIO",
+   "clean": false,
+   "hold": {
+    "excess": -0.4044,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.4044,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.4044,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.4044,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "ABCL",
+   "clean": false,
+   "hold": {
+    "excess": -0.0827,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.0827,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.0827,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.0827,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "MRNA",
+   "clean": false,
+   "hold": {
+    "excess": 0.3218,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.3218,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.0117,
+    "exit": "2022-11-04",
+    "why": "risk",
+    "sessions": 88
+   },
+   "H3": {
+    "excess": 0.0117,
+    "exit": "2022-11-04",
+    "why": "risk",
+    "sessions": 88
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "OM",
+   "clean": false,
+   "hold": {
+    "excess": 0.6086,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.6086,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.142,
+    "exit": "2022-08-03",
+    "why": "risk",
+    "sessions": 22
+   },
+   "H3": {
+    "excess": 0.142,
+    "exit": "2022-08-03",
+    "why": "risk",
+    "sessions": 22
+   }
+  },
+  {
+   "visible": "2022-06-30",
+   "ticker": "CLOV",
+   "clean": false,
+   "hold": {
+    "excess": -0.6465,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.6465,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.6465,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.6465,
+    "exit": "2022-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-09-30",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": 0.1427,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.1427,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.1427,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.1427,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-09-30",
+   "ticker": "VCYT",
+   "clean": false,
+   "hold": {
+    "excess": 0.3449,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.3858,
+    "exit": "2022-11-09",
+    "why": "above limit",
+    "sessions": 27
+   },
+   "H2": {
+    "excess": 0.3449,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.3858,
+    "exit": "2022-11-09",
+    "why": "above limit",
+    "sessions": 27
+   }
+  },
+  {
+   "visible": "2022-09-30",
+   "ticker": "HTGMQ",
+   "clean": false,
+   "hold": {
+    "excess": -0.4521,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.4521,
+    "exit": "2023-03-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.2521,
+    "exit": "2022-11-11",
+    "why": "risk",
+    "sessions": 29
+   },
+   "H3": {
+    "excess": -0.2521,
+    "exit": "2022-11-11",
+    "why": "risk",
+    "sessions": 29
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "RXRX",
+   "clean": false,
+   "hold": {
+    "excess": -0.0317,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.0657,
+    "exit": "2023-02-07",
+    "why": "above limit",
+    "sessions": 24
+   },
+   "H2": {
+    "excess": -0.0317,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.0657,
+    "exit": "2023-02-07",
+    "why": "above limit",
+    "sessions": 24
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "GH",
+   "clean": false,
+   "hold": {
+    "excess": 0.3481,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.2984,
+    "exit": "2023-06-16",
+    "why": "above limit",
+    "sessions": 114
+   },
+   "H2": {
+    "excess": 0.3481,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.2984,
+    "exit": "2023-06-16",
+    "why": "above limit",
+    "sessions": 114
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": 0.6494,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.6494,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.6494,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.6494,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "VCYT",
+   "clean": false,
+   "hold": {
+    "excess": 0.1021,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.1021,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.1021,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.1021,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "ABCL",
+   "clean": false,
+   "hold": {
+    "excess": -0.348,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.348,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.0995,
+    "exit": "2023-02-22",
+    "why": "risk",
+    "sessions": 34
+   },
+   "H3": {
+    "excess": -0.0995,
+    "exit": "2023-02-22",
+    "why": "risk",
+    "sessions": 34
+   }
+  },
+  {
+   "visible": "2022-12-31",
+   "ticker": "CLOV",
+   "clean": false,
+   "hold": {
+    "excess": -0.1284,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.1284,
+    "exit": "2023-06-27",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.1062,
+    "exit": "2023-05-10",
+    "why": "risk",
+    "sessions": 88
+   },
+   "H3": {
+    "excess": -0.1062,
+    "exit": "2023-05-10",
+    "why": "risk",
+    "sessions": 88
+   }
+  },
+  {
+   "visible": "2023-03-31",
+   "ticker": "RXRX",
+   "clean": false,
+   "hold": {
+    "excess": 0.1833,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.8676,
+    "exit": "2023-07-18",
+    "why": "above limit",
+    "sessions": 72
+   },
+   "H2": {
+    "excess": 0.1833,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.8676,
+    "exit": "2023-07-18",
+    "why": "above limit",
+    "sessions": 72
+   }
+  },
+  {
+   "visible": "2023-03-31",
+   "ticker": "BBLNF",
+   "clean": false,
+   "hold": {
+    "excess": -0.9328,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.9328,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.8842,
+    "exit": "2023-05-11",
+    "why": "risk",
+    "sessions": 27
+   },
+   "H3": {
+    "excess": -0.8842,
+    "exit": "2023-05-11",
+    "why": "risk",
+    "sessions": 27
+   }
+  },
+  {
+   "visible": "2023-03-31",
+   "ticker": "HTGMQ",
+   "clean": false,
+   "hold": {
+    "excess": -0.826,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.826,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.1513,
+    "exit": "2023-05-12",
+    "why": "risk",
+    "sessions": 28
+   },
+   "H3": {
+    "excess": -0.1513,
+    "exit": "2023-05-12",
+    "why": "risk",
+    "sessions": 28
+   }
+  },
+  {
+   "visible": "2023-03-31",
+   "ticker": "BFLY",
+   "clean": false,
+   "hold": {
+    "excess": -0.3125,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.505,
+    "exit": "2023-04-11",
+    "why": "above limit",
+    "sessions": 5
+   },
+   "H2": {
+    "excess": -0.1407,
+    "exit": "2023-05-12",
+    "why": "risk",
+    "sessions": 28
+   },
+   "H3": {
+    "excess": 0.505,
+    "exit": "2023-04-11",
+    "why": "above limit",
+    "sessions": 5
+   }
+  },
+  {
+   "visible": "2023-03-31",
+   "ticker": "MRAI",
+   "clean": false,
+   "hold": {
+    "excess": -0.7573,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.7573,
+    "exit": "2023-09-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.4368,
+    "exit": "2023-05-11",
+    "why": "risk",
+    "sessions": 27
+   },
+   "H3": {
+    "excess": -0.4368,
+    "exit": "2023-05-11",
+    "why": "risk",
+    "sessions": 27
+   }
+  },
+  {
+   "visible": "2023-06-30",
+   "ticker": "RXRX",
+   "clean": false,
+   "hold": {
+    "excess": 0.3123,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.8151,
+    "exit": "2023-07-18",
+    "why": "above limit",
+    "sessions": 10
+   },
+   "H2": {
+    "excess": -0.0674,
+    "exit": "2023-11-10",
+    "why": "risk",
+    "sessions": 92
+   },
+   "H3": {
+    "excess": 0.8151,
+    "exit": "2023-07-18",
+    "why": "above limit",
+    "sessions": 10
+   }
+  },
+  {
+   "visible": "2023-06-30",
+   "ticker": "VCYT",
+   "clean": false,
+   "hold": {
+    "excess": 0.103,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.103,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.103,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.103,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-06-30",
+   "ticker": "GEHC",
+   "clean": false,
+   "hold": {
+    "excess": -0.0636,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.0636,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.0636,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.0636,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-06-30",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": -0.3125,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3125,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.3125,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.3125,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-06-30",
+   "ticker": "RDNT",
+   "clean": false,
+   "hold": {
+    "excess": 0.0896,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.0896,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.0896,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.0896,
+    "exit": "2023-12-21",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-09-30",
+   "ticker": "VCYT",
+   "clean": false,
+   "hold": {
+    "excess": -0.3556,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3556,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.3556,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.3556,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-09-30",
+   "ticker": "BFLY",
+   "clean": false,
+   "hold": {
+    "excess": -0.3833,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3833,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.0748,
+    "exit": "2023-11-07",
+    "why": "risk",
+    "sessions": 26
+   },
+   "H3": {
+    "excess": -0.0748,
+    "exit": "2023-11-07",
+    "why": "risk",
+    "sessions": 26
+   }
+  },
+  {
+   "visible": "2023-09-30",
+   "ticker": "GEHC",
+   "clean": false,
+   "hold": {
+    "excess": -0.0095,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.0095,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.0095,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.0095,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-09-30",
+   "ticker": "OM",
+   "clean": false,
+   "hold": {
+    "excess": -1.1096,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -1.1096,
+    "exit": "2024-03-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.9972,
+    "exit": "2024-02-22",
+    "why": "risk",
+    "sessions": 98
+   },
+   "H3": {
+    "excess": -0.9972,
+    "exit": "2024-02-22",
+    "why": "risk",
+    "sessions": 98
+   }
+  },
+  {
+   "visible": "2023-12-31",
+   "ticker": "HYPR",
+   "clean": false,
+   "hold": {
+    "excess": -0.3249,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3249,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.3249,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.3249,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-12-31",
+   "ticker": "GEHC",
+   "clean": false,
+   "hold": {
+    "excess": -0.0002,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.0002,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.0577,
+    "exit": "2024-05-01",
+    "why": "risk",
+    "sessions": 83
+   },
+   "H3": {
+    "excess": 0.0577,
+    "exit": "2024-05-01",
+    "why": "risk",
+    "sessions": 83
+   }
+  },
+  {
+   "visible": "2023-12-31",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": 0.2652,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.2652,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.2652,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.2652,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2023-12-31",
+   "ticker": "RDNT",
+   "clean": false,
+   "hold": {
+    "excess": 0.6361,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.6361,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.6361,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.6361,
+    "exit": "2024-06-25",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2024-03-31",
+   "ticker": "HYPR",
+   "clean": true,
+   "hold": {
+    "excess": -0.0444,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.1133,
+    "exit": "2024-07-22",
+    "why": "above limit",
+    "sessions": 77
+   },
+   "H2": {
+    "excess": -0.0444,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.1133,
+    "exit": "2024-07-22",
+    "why": "above limit",
+    "sessions": 77
+   }
+  },
+  {
+   "visible": "2024-03-31",
+   "ticker": "VCYT",
+   "clean": true,
+   "hold": {
+    "excess": 0.5255,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.5255,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.5255,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.5255,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2024-03-31",
+   "ticker": "LNTH",
+   "clean": true,
+   "hold": {
+    "excess": 0.7468,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.7468,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.7468,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.7468,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2024-03-31",
+   "ticker": "OM",
+   "clean": true,
+   "hold": {
+    "excess": -0.8086,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.8086,
+    "exit": "2024-09-20",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.5368,
+    "exit": "2024-05-10",
+    "why": "risk",
+    "sessions": 29
+   },
+   "H3": {
+    "excess": 0.5368,
+    "exit": "2024-05-10",
+    "why": "risk",
+    "sessions": 29
+   }
+  },
+  {
+   "visible": "2024-06-30",
+   "ticker": "HYPR",
+   "clean": false,
+   "hold": {
+    "excess": 0.0465,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.063,
+    "exit": "2024-07-09",
+    "why": "above limit",
+    "sessions": 5
+   },
+   "H2": {
+    "excess": 0.0465,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.063,
+    "exit": "2024-07-09",
+    "why": "above limit",
+    "sessions": 5
+   }
+  },
+  {
+   "visible": "2024-06-30",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": 0.1838,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 0.1838,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.1838,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 0.1838,
+    "exit": "2024-12-19",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "BDSX",
+   "clean": false,
+   "hold": {
+    "excess": -0.3206,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3206,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 0.3689,
+    "exit": "2025-08-08",
+    "why": "risk",
+    "sessions": 27
+   },
+   "H3": {
+    "excess": 0.3689,
+    "exit": "2025-08-08",
+    "why": "risk",
+    "sessions": 27
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "CBLL",
+   "clean": false,
+   "hold": {
+    "excess": -0.3445,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.3445,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.3445,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": -0.3445,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "DRIO",
+   "clean": false,
+   "hold": {
+    "excess": -0.6734,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.6734,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.4437,
+    "exit": "2025-08-13",
+    "why": "risk",
+    "sessions": 30
+   },
+   "H3": {
+    "excess": -0.4437,
+    "exit": "2025-08-13",
+    "why": "risk",
+    "sessions": 30
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "LNTH",
+   "clean": false,
+   "hold": {
+    "excess": -0.6561,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.6561,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": -0.3362,
+    "exit": "2025-08-07",
+    "why": "risk",
+    "sessions": 26
+   },
+   "H3": {
+    "excess": -0.3362,
+    "exit": "2025-08-07",
+    "why": "risk",
+    "sessions": 26
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "GLUE",
+   "clean": false,
+   "hold": {
+    "excess": 1.8848,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": 1.8848,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H2": {
+    "excess": 1.8848,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H3": {
+    "excess": 1.8848,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   }
+  },
+  {
+   "visible": "2025-06-30",
+   "ticker": "VIR",
+   "clean": false,
+   "hold": {
+    "excess": -0.3589,
+    "exit": "2025-12-19",
+    "why": "held",
+    "sessions": 120
+   },
+   "H1": {
+    "excess": -0.1877,
+    "exit": "2025-12-10",
+    "why": "above limit",
+    "sessions": 113
+   },
+   "H2": {
+    "excess": -0.1757,
+    "exit": "2025-08-07",
+    "why": "risk",
+    "sessions": 26
+   },
+   "H3": {
+    "excess": -0.1757,
+    "exit": "2025-08-07",
+    "why": "risk",
+    "sessions": 26
+   }
+  }
+ ],
+ "test": {
+  "old": {
+   "n": 44,
+   "p": 0.008798240351929614,
+   "H3": 0.0347,
+   "hold": -0.0476
+  },
+  "clean": {
+   "n": 4,
+   "p": 0.506498700259948,
+   "H3": 0.5312,
+   "hold": 0.2405
+  }
+ }
+}
