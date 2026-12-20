@@ -13,16 +13,16 @@
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | OABI | 0 | 0 | 15 | 1 | 2 | 0 | 0 | 0 | science-linked |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
+| ODTX | 1 | 1 | 6 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | BDSX | 0 | 0 | 6 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
-| ODTX | 1 | 1 | 5 | 1 | 7 | 0 | 0 | 0 | science-linked |
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
-| CBIO | 0 | 3 | 0 | 3 | 8 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
+| ANTX | 0 | 0 | 4 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
+| CBIO | 0 | 3 | 0 | 2 | 8 | 0 | 0 | 0 | science-linked |
 | IONS | 0 | 11 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
-| ANTX | 0 | 0 | 3 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CRBP | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
@@ -220,6 +220,25 @@
 - [OpenAlex author affiliation](https://doi.org/10.1080/19420862.2024.2394229) · researcher_company_affiliation：Alaa Amash, Gesa Volkers, Patrick J. Farber, Daniel Griffin affiliated with AbCellera (Canada) on Developability considerations for bispecific and multispecific antibodies
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm) · license：Patent Portfolio We have developed an expansive patent portfolio with claims related to multiple aspects of our discovery and development capabilities, beginning with our first patent applications exclusively licensed from UBC in 2013.
 
+## ODTX · Odyssey Therapeutics, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex company institution](https://doi.org/10.1038/s41586-024-07318-y) · company_authored_research：13 papers since 2023-12-16 list Odyssey Therapeutics (United States) as an author institution; most cited: Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
+- [OpenAlex author affiliation](https://doi.org/10.1038/s41586-024-07318-y) · researcher_company_affiliation：Robert T. Abraham affiliated with Odyssey Therapeutics (United States) on Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) · patent_portfolio：We own an issued patent in the United States that claims the composition of matter of OD-001.
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74543/524) · uspto_assignment：USPTO recorded assignment 074543/0524 from AVERSA, ROBERT; KOELMEL, DOMINIK K.; PAN, SHIFENG; VANHUIS, CHAD; WLODARSKA, MARTA; TAYLOR, CLARKE to ODYSSEY THERAPEUTICS, INC. on 2026-05-01
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74776/804) · uspto_assignment：USPTO recorded assignment 074776/0804 from HUANG, HAIYAN; DOUTHWAITE, JAMES LEWIS; SCHWAID, ADAM GABRIEL; DALES, NATALIE ALYSIA; HORNE, DANIEL BRIAN; ROUSH, WILLIAM R.; ST. JEAN, DAVID JOSEPH, JR.; WICKERSHAM, KYLE ADAM; BUTLER, CHRISTOPHER RYAN to ODYSSEY THERAPEUTICS, INC. on 2026-05-27
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/813) · uspto_assignment：USPTO recorded assignment 073311/0813 from ABRAHAM, ROBERT THOMAS; DAKE, TAMARA; OPIPARI, ANTHONY W.; PINHEIRO, ELAINE MARIA; FRANCHI, LUIGI to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/904) · uspto_assignment：USPTO recorded assignment 073311/0904 from HUBER, FERDINAND; PREISS, LAURA; KÖNIG, PAUL-ALBERT to ODYSSEY THERAPEUTICS GMBH on 2025-12-24
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/961) · uspto_assignment：USPTO recorded assignment 073311/0961 from ODYSSEY THERAPEUTICS GMBH to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
+
 ## BDSX · BIODESIX INC
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -277,25 +296,6 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75390/614) · uspto_assignment：USPTO recorded assignment 075390/0614 from MORPHOGENESIS, INC. to TUHURA BIOSCIENCES, INC. on 2026-04-14
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75967/735) · uspto_assignment：USPTO recorded assignment 075967/0735 from LAWMAN, MICHAEL J. P.; LAWMAN, PATRICIA D.; ELIZABETH, MEGHAN to TUHURA BIOSCIENCES, INC. on 2026-09-10
 
-## ODTX · Odyssey Therapeutics, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1038/s41586-024-07318-y) · company_authored_research：13 papers since 2023-12-16 list Odyssey Therapeutics (United States) as an author institution; most cited: Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
-- [OpenAlex author affiliation](https://doi.org/10.1038/s41586-024-07318-y) · researcher_company_affiliation：Robert T. Abraham affiliated with Odyssey Therapeutics (United States) on Chemoproteomic discovery of a covalent allosteric inhibitor of WRN helicase
-- [SEC filing](https://www.sec.gov/Archives/edgar/data/1882782/000119312526446208/odtx-20260930.htm) · patent_portfolio：We own an issued patent in the United States that claims the composition of matter of OD-001.
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74543/524) · uspto_assignment：USPTO recorded assignment 074543/0524 from AVERSA, ROBERT; KOELMEL, DOMINIK K.; PAN, SHIFENG; VANHUIS, CHAD; WLODARSKA, MARTA; TAYLOR, CLARKE to ODYSSEY THERAPEUTICS, INC. on 2026-05-01
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/813) · uspto_assignment：USPTO recorded assignment 073311/0813 from ABRAHAM, ROBERT THOMAS; DAKE, TAMARA; OPIPARI, ANTHONY W.; PINHEIRO, ELAINE MARIA; FRANCHI, LUIGI to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/904) · uspto_assignment：USPTO recorded assignment 073311/0904 from HUBER, FERDINAND; PREISS, LAURA; KÖNIG, PAUL-ALBERT to ODYSSEY THERAPEUTICS GMBH on 2025-12-24
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/961) · uspto_assignment：USPTO recorded assignment 073311/0961 from ODYSSEY THERAPEUTICS GMBH to ODYSSEY THERAPEUTICS, INC. on 2025-12-24
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1882782/000119312526335822/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceInitialPublicOffering): 2026-01-01 to 2026-06-30: $291.5M (10-Q)
-
 ## PRME · Prime Medicine, Inc.
 
 目前只到科研/关系发现层，不能升级为商业化结论。
@@ -316,26 +316,6 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
-## CBIO · CRESCENT BIOPHARMA, INC.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺公司专利、专利受让或大学技术许可的明确证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Rashika Sood is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Felix Meier is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [OpenAlex author affiliation](https://doi.org/10.3389/fsybi.2026.1977859) · researcher_company_affiliation：Ian Paulsen is affiliated with ARC Centre of Excellence in Synthetic Biology on Discovering and engineering ligand-binding domains for chemically induced dimerisation-based biosensors
-- [SEC Form D](https://www.sec.gov/Archives/edgar/data/2168693/000153949726003354/primary_doc.xml) · form_d_financing：SPECIFIC BIOLOGICS INC reported $3,749,999 sold in this offering
-- [SEC Form D](https://www.sec.gov/Archives/edgar/data/1526054/000152605426000004/primary_doc.xml) · form_d_financing：Mosaic Biosciences, Inc. reported $3,000,000 sold in this offering
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073389/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2025-01-01 to 2025-12-31: $178.9M (10-K); 2026-01-01 to 2026-09-30: $11.1M (10-Q)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000110465926135621/xslSCHEDULE_13D_X02/primary_doc.xml) · schedule_13d：Fairmount Funds Management LLC reported beneficial ownership of 14.71% on SCHEDULE 13D/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1253689/000173804826000090/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Venrock Healthcare Capital Partners III, L.P. reported beneficial ownership of 5.9% on SCHEDULE 13G/A.
-
 ## SDGR · Schrodinger
 
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
@@ -354,6 +334,26 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000110465926128339/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Rubric Capital Management LP reported beneficial ownership of 3.02% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000110465926062525/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Rubric Capital Management LP reported beneficial ownership of 9.28% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1490978/000121465926005311/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Sumitomo Mitsui Trust Group, Inc. reported beneficial ownership of 4.9% on SCHEDULE 13G/A.
+
+## ANTX · AN2 Therapeutics, Inc.
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺论文作者/创始人与公司的原始关系证据
+- 缺融资投资人身份及资金进入的原始证据
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · license：In October 2023, we announced an exclusive license agreement with the University of Georgia Research Foundation to advance the development of AN2-502998, originally discovered by researchers at Anacor, in close collaboration with the University of Georgia.
+- [SEC filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · exclusive_license：We have sublicensed certain patents from Anacor that are owned, maintained and prosecuted by GlaxoSmithKline plc (“GSK”).
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76430/11) · uspto_assignment：USPTO recorded assignment 076430/0011 from PHARMARON, INC. to AN2 THERAPEUTICS, INC. on 2026-10-19
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71938/87) · uspto_assignment：USPTO recorded assignment 071938/0087 from CHANDA, SANJAY; HERNANDEZ, VINCENT S.; STEFANAKIS, RIANNA; ALLEY, DICKON; LUNDE, CHRIS to AN2 THERAPEUTICS, INC. on 2025-08-05
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000048/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.
+- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000207367926000066/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Almitas Capital LLC reported beneficial ownership of 4.1% on SCHEDULE 13G/A.
 
 ## BIOA · BioAge Labs, Inc.
 

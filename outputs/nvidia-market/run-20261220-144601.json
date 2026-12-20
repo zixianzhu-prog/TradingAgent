@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-20T19:45:40.415645+00:00",
+  "mode": "dry-run",
+  "data_provider": "openbb",
+  "results": [
+    {
+      "signal": {
+        "ticker": "NVDA",
+        "score": 0.0,
+        "direction": "hold",
+        "price": 141.22000122070312,
+        "stop_price": 125.61143057686942,
+        "reasons": [
+          "close=141.22",
+          "MA20=139.39",
+          "MA50=174.14",
+          "ATR14=7.80",
+          "Kronos5D=+0.44%"
+        ],
+        "as_of": "2026-12-18"
+      },
+      "order": null,
+      "fill": null
+    }
+  ],
+  "kronos": {
+    "NVDA": {
+      "last_close": 141.22000122070312,
+      "predicted_close": 141.8446502685547,
+      "forecast_return": 0.004423233553690009
+    }
+  },
+  "portfolio": {
+    "cash": 100000.0,
+    "positions": {}
+  }
+}

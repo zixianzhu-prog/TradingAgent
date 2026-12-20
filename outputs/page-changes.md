@@ -66,7 +66,7 @@
 
 [https://www.tempus.com/about-us/our-team/](https://www.tempus.com/about-us/our-team/) · error · 建议复核：management_governance
 
-抓取失败：HTTP Error 429: Too Many Requests（连续 13 天）；需换页面
+抓取失败：HTTP Error 429: Too Many Requests（连续 14 天）；需换页面
 
 
 ## HNGE · leadership

@@ -1,6 +1,6 @@
 # 前沿趋势投资研究 Agent：演示结果
 
-生成时间：2026-12-19 13:10:06 EST
+生成时间：2026-12-20 14:44:48 EST
 
 > 研究与 dry-run 演示，不构成投资建议；未连接券商，未产生任何成交。
 
@@ -204,7 +204,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 ## 9. 审计文件
 
-- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261219-131048.json`
+- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261220-144537.json`
 - 每日公司新闻评分：`trend-agent/reports/daily/company-news/company-news-scores.json`
 - 每日趋势评分：`trend-agent/reports/daily/trends/latest-trends.json`
 - Serenity 门槛：`state/serenity-auto-assessments.json`

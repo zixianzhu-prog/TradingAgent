@@ -1,6 +1,6 @@
 # 认错条件监控
 
-检查日期：2026-12-19。价格使用单子所载收盘价；历史 CRL 不代表当前仍未解决。5.02 仅表示人事事项，需核实是否离职。
+检查日期：2026-12-20。价格使用单子所载收盘价；历史 CRL 不代表当前仍未解决。5.02 仅表示人事事项，需核实是否离职。
 
 ## TEM：需人工
 
@@ -20,7 +20,7 @@
 ## CAI：触发
 
 - 安全底线｜触发：价格 16.33（2026-12-18），安全底线 23.38；价格取自单子，需核对时效
-- 全年指引｜未触发：2026-11-04 raised: Caris Life Sciences Reports Third Quarter 2026 Financial Results and Increases 2026 Revenue Guidance Revenue growth of 27% driven by strong performance in molecular profiling services, including approximately 61,500 clinical cases, consisting of over 358,000 total oncology tests Raises 2026 revenue guidance to $1.04 to $1.05 billion, representing growth of 28% to 29% IRVING, Texas, November 04, 20（[原文](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000067/cai_ex99-1.htm)）
+- 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
 - 单子原文｜需人工：The material weakness is not remediated by the next annual report
@@ -35,7 +35,7 @@
 ## SDGR：触发
 
 - 安全底线｜触发：价格 24.43（2026-12-18），安全底线 25.24；价格取自单子，需核对时效
-- 全年指引｜未触发：2026-11-04 raised: Schrödinger Reports Third Quarter 2026 Financial Results Third Quarter ACV of $45 Million, Representing 17% Growth Increases Full-Year 2026 ACV and Drug Discovery Revenue Guidance New York, November 4, 2026 – Schrödinger, Inc. (Nasdaq: SDGR) today announced financial results for the quarter ended September 30, 2026.（[原文](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000075/sdgr-20260930x8kxexx991.htm)）
+- 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
 - 单子原文｜需人工：Software ACV or retention weakens for two consecutive reported periods

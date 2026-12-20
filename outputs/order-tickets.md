@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-19T18:15；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-20T19:50；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -48,8 +48,7 @@
 
 - 理由：Price $16.33 is below the safety floor $23.38: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-11.9%、XBI +9.9%、同行中位数+7.7%（个股单独下跌）；60交易日：个股-49.4%、XBI +1.5%、同行中位数-7.5%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Caris Life Sciences Reports Third Quarter 2026 Financial Results and Increases 2026 Revenue Guidance Revenue growth of 27% driven by strong performance in molecular profiling services, including approximately 61,500 clinical cases, consisting of over 358,000 total oncology tests Raises 2026 revenue guidance to $1.04 to $1.05 billion, representing growth of 28% to 29% IRVING, Texas, November 04, 20）。
-  - 2026-11-04 [8-K (2.02,9.01)](https://www.sec.gov/Archives/edgar/data/2019410/000201941026000067/cai-20261104.htm)
+- 跌破底线背景：20交易日：个股-11.9%、XBI +9.9%、同行中位数+7.7%（个股单独下跌）；60交易日：个股-49.4%、XBI +1.5%、同行中位数-7.5%（个股单独下跌）；近45天没有公司公告或新闻。
 - 仓位调整：worst day in 6 months -22%: halved for the drawdown budget
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $77.4, where even the bull case earns less than 12% a year
@@ -59,8 +58,7 @@
 
 - 理由：Price $24.43 is below the safety floor $25.24: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-7.3%、XBI +9.9%、同行中位数+7.7%（个股单独下跌）；60交易日：个股-17.0%、XBI +1.5%、同行中位数-7.5%（个股单独下跌）；近45天：8-K 1条，新闻 0条；2026-11-04 季报上调全年指引（原文：Schrödinger Reports Third Quarter 2026 Financial Results Third Quarter ACV of $45 Million, Representing 17% Growth Increases Full-Year 2026 ACV and Drug Discovery Revenue Guidance New York, November 4, 2026 – Schrödinger, Inc. (Nasdaq: SDGR) today announced financial results for the quarter ended September 30, 2026.）。
-  - 2026-11-04 [8-K (2.02,7.01,9.01)](https://www.sec.gov/Archives/edgar/data/1490978/000149097826000075/sdgr-20261104.htm)
+- 跌破底线背景：20交易日：个股-7.3%、XBI +9.9%、同行中位数+7.7%（个股单独下跌）；60交易日：个股-17.0%、XBI +1.5%、同行中位数-7.5%（个股单独下跌）；近45天没有公司公告或新闻。
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $64.41, where even the bull case earns less than 12% a year
 - 认错条件：Software ACV or retention weakens for two consecutive reported periods；Software gross margin fails to recover during the hosted transition；Major pharmaceutical collaborations contract without replacement；open counter-point: software growth slowed to 6%
