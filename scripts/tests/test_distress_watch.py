@@ -15,3 +15,11 @@ def test_flags_and_range():
     assert dw.in_range({"price": 9, "limitPrice": 10}) is True
     assert dw.in_range({"price": 11, "limitPrice": 10}) is False
     assert dw.in_range({"price": 11}) is None
+
+
+def test_invalidation_flags_distress_sale():
+    from datetime import date
+    import invalidation_monitor as im
+    row = {"ticker": "X", "checks": [], "status": "未触发"}
+    out = im.extra_checks(row, date(2026, 12, 20), recalls={}, mgmt=[], distress={"X": {"ticker": "X", "flags": ["revenue falling"]}})
+    assert out["status"] == "需人工" and any(c["type"] == "濒危卖出" for c in out["checks"])

@@ -55,7 +55,7 @@ def check_ticket(ticket, filings, filings_status, guidance, crl_rows, crl_availa
     return {'ticker': ticket['ticker'], 'action': ticket.get('action'), 'checks': checks,
             'status': '触发' if any(c['status'] == '触发' for c in checks) else ('需人工' if any(c['status'] == '需人工' for c in checks) else '未触发')}
 
-def extra_checks(row, today, recalls=None, mgmt=None):
+def extra_checks(row, today, recalls=None, mgmt=None, distress=None):
     """FDA Class I recalls in the last 90 days (scripts/fda_recalls.py) and officer departures with their checklist
     verdict (scripts/management_changes.py). Both need a person: neither changes the ticket by itself."""
     recalls = recalls if recalls is not None else read(ROOT / 'state/fda-recalls.json', {}).get('companies', {})
@@ -73,6 +73,15 @@ def extra_checks(row, today, recalls=None, mgmt=None):
             status = '需人工' if a['verdict'] != '像有序交接' else '未触发'
             row['checks'].append({'type': '高管离任背景', 'status': status,
                                   'detail': f"{e['date']} {a['verdict']}；风险信号：{'、'.join(a['red']) or '无'}；缓和信号：{'、'.join(a['green']) or '无'}", 'url': e.get('url')})
+    # Distress sale (H2, backtested 2026-12-20): going concern, under 12 months of cash or falling revenue -> consider selling.
+    distress = distress if distress is not None else {r['ticker']: r for r in read(ROOT / 'state/distress-watch.json', {}).get('rows', [])}
+    d = distress.get(row['ticker']) or {}
+    names = {'going concern': '持续经营存疑', 'runway < 12 months': '现金跑道不足 12 个月', 'revenue falling': '收入下滑'}
+    if d.get('flags'):
+        row['checks'].append({'type': '濒危卖出', 'status': '需人工',
+                              'detail': '、'.join(names.get(f, f) for f in d['flags']) + '：回测中出现这种情况就卖出更好，请复核是否卖出', 'url': None})
+    elif d:
+        row['checks'].append({'type': '濒危卖出', 'status': '未触发', 'detail': '没有持续经营存疑、现金跑道不足或收入下滑', 'url': None})
     if any(c['status'] == '触发' for c in row['checks']):
         row['status'] = '触发'
     elif any(c['status'] == '需人工' for c in row['checks']):
