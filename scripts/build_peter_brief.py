@@ -423,6 +423,10 @@ def readiness_rows() -> str:
         live = [r["ticker"] for r in dw["rows"] if r.get("flags") and r.get("action") in ("buy", "starter")]
         rows.append(("濒危提醒（只提醒，前瞻检验中）", f"{len(dw['rows'])} 家；有提醒：{'、'.join(flagged) or '无'}"
                      + (f"；其中正在买入或试探仓：{'、'.join(live)}" if live else ""), "wip" if live else "yes", "有提醒" if live else "下单的单子无提醒"))
+        pd_t, pd_p = dw.get("pipelineDriven") or [], dw.get("pipelineDrivenPool") or []
+        if pd_t or pd_p:
+            rows.append(("管线驱动：估值方法不适用", f"收入下滑或不到 2000 万美元的药企，价值主要在临床管线，Agent 按收入估值的方法不适用，只跟踪事件日历；"
+                         f"单子里 {'、'.join(pd_t) or '无'}；候选池里 {len(pd_p)} 家（含 {'、'.join(x for x in ('MRNA', 'PBLS') if x in pd_p) or '—'}）", "yes", "已标记"))
     fa = load("state/filing-alerts.json", {})
     if fa.get("checkedAt"):
         week = [a for a in fa.get("alerts", []) if a.get("date", "") >= (date.today() - timedelta(days=7)).isoformat()]

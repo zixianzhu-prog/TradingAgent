@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2026-12-20。
+检查日期：2026-12-21。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the
@@ -39,3 +39,10 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | SDGR | starter | 是 | — | 35 | +19% |
 | SOPH | starter | 是 | — | — | +19% |
 | TEM | buy | 是 | — | 74 | +23% |
+
+## 管线驱动：估值方法不适用
+
+药企收入在下滑或一年不到 2000 万美元，价值主要在临床管线；Agent 按收入估值的方法不适用，只跟踪事件日历，不据此给买卖建议。
+
+- 单子里：IRD、ODTX、OABI
+- 候选池里（没有单子）：ADPT、AGMB、AIAI、ALEC、ANTX、AVXL、CGEM、DDD、ELDN、FATE、GENB、HURA、IBIO、KALA、MRNA、NAUT、PALI、PBLS、PRME、SCTX、SGMT、TECX、WVE

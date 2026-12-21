@@ -32,6 +32,8 @@ LEDGER = ROOT / "outputs/distress-ledger.jsonl"
 # Securities many filers tag outside gate_price_backtest.SHORT_TERM (GRAL, GLUE); a data fix, not a rule change.
 LIQUID = gp.SHORT_TERM + ("DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent", "DebtSecuritiesAvailableForSaleExcludingAccruedInterest",
                           "AvailableForSaleSecuritiesDebtSecurities", "MarketableSecurities", "AvailableForSaleSecurities")
+DRUG_SEGMENTS = ("Drug discovery", "Drug developer")
+PIPELINE_NOTE = "pipeline-driven: revenue falling or under $20M, value mainly in the clinical pipeline; the agent's revenue-based valuation does not apply, events tracked only"
 LABELS = {"going concern": "持续经营存疑", "runway < 12 months": "现金跑道不足 12 个月", "revenue falling": "收入下滑"}
 
 
@@ -69,6 +71,15 @@ def latest_going_concern(cik: int, today: str, agent: str) -> bool | None:
         return None
 
 
+def pipeline_driven(segment: str | None, facts: dict, today: str) -> bool:
+    """Decided 2026-12-21 (user, Claude): drug companies whose revenue is falling or under $20M a year are outside the
+    revenue-multiple valuation. Marked, not priced or traded on that basis; the event calendar still tracks them."""
+    if segment not in DRUG_SEGMENTS:
+        return False
+    basis = gp.revenue_basis(facts, today)
+    return basis is None or basis["basis"] < gp.MIN_REVENUE or (basis.get("start") is not None and basis["start"] < 0)
+
+
 def in_range(t: dict) -> bool | None:
     price, limit = t.get("price"), t.get("limitPrice")
     return None if not price or not limit else price <= limit
@@ -82,6 +93,7 @@ def main() -> None:
     tickets = json.loads((ROOT / "state/order-tickets.json").read_text(encoding="utf-8"))["tickets"]
     names = mapper.http_json("https://www.sec.gov/files/company_tickers.json", agent)
     cik_of = {v["ticker"].upper(): int(v["cik_str"]) for v in names.values()}
+    segments = {k: v.get("segment") for k, v in json.loads((ROOT / "state/candidate-filter.json").read_text(encoding="utf-8")).get("companies", {}).items()}
     rows = []
     for t in tickets:
         cik = cik_of.get(t["ticker"].upper())
@@ -96,16 +108,31 @@ def main() -> None:
         gc = latest_going_concern(cik, today, agent)
         time.sleep(0.2)
         rows.append({"ticker": t["ticker"], "action": t["action"], "price": t.get("price"), "limitPrice": t.get("limitPrice"),
-                     "inRange": in_range(t), "status": "ok" if facts else "no-facts", **check(facts, today, gc)})
+                     "inRange": in_range(t), "status": "ok" if facts else "no-facts", **check(facts, today, gc),
+                     "pipelineDriven": bool(facts) and pipeline_driven(segments.get(t["ticker"]), facts, today)})
+    # Drug companies in the candidate pool without a ticket (e.g. MRNA): only the pipeline mark, no distress checks.
+    have = {t["ticker"] for t in tickets}
+    pool = []
+    for tk, seg in sorted(segments.items()):
+        if tk in have or seg not in DRUG_SEGMENTS or not cik_of.get(tk.upper()):
+            continue
+        try:
+            facts = mapper.http_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_of[tk.upper()]:010d}.json", agent, timeout=60)
+        except Exception:
+            continue
+        time.sleep(0.2)
+        if pipeline_driven(seg, facts, today):
+            pool.append(tk)
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "date": today, "rows": rows,
-               "flagged": [r["ticker"] for r in rows if r.get("flags")]}
+               "flagged": [r["ticker"] for r in rows if r.get("flags")],
+               "pipelineDriven": [r["ticker"] for r in rows if r.get("pipelineDriven")], "pipelineDrivenPool": pool, "pipelineNote": PIPELINE_NOTE}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     with LEDGER.open("a", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps({"date": today, **{k: r.get(k) for k in ("ticker", "action", "price", "limitPrice", "inRange", "flags", "status")}},
                                 ensure_ascii=False) + "\n")
     REPORT.write_text(render(payload), encoding="utf-8")
-    print(json.dumps({"tickets": len(rows), "flagged": payload["flagged"]}))
+    print(json.dumps({"tickets": len(rows), "flagged": payload["flagged"], "pipelineDriven": payload["pipelineDriven"], "pool": pool}))
 
 
 def render(p: dict) -> str:
@@ -117,6 +144,10 @@ def render(p: dict) -> str:
         rw = "—" if r.get("runwayMonths") is None else f"{r['runwayMonths']:.0f}"
         g = "—" if r.get("revenueGrowth") is None else f"{r['revenueGrowth']:+.0%}"
         lines.append(f"| {r['ticker']} | {r['action']} | {rng} | {flags} | {rw} | {g} |")
+    lines += ["", "## 管线驱动：估值方法不适用", "",
+              "药企收入在下滑或一年不到 2000 万美元，价值主要在临床管线；Agent 按收入估值的方法不适用，只跟踪事件日历，不据此给买卖建议。", "",
+              f"- 单子里：{'、'.join(p.get('pipelineDriven') or []) or '无'}",
+              f"- 候选池里（没有单子）：{'、'.join(p.get('pipelineDrivenPool') or []) or '无'}"]
     return "\n".join(lines) + "\n"
 
 

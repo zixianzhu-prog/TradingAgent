@@ -23,3 +23,13 @@ def test_invalidation_flags_distress_sale():
     row = {"ticker": "X", "checks": [], "status": "未触发"}
     out = im.extra_checks(row, date(2026, 12, 20), recalls={}, mgmt=[], distress={"X": {"ticker": "X", "flags": ["revenue falling"]}})
     assert out["status"] == "需人工" and any(c["type"] == "濒危卖出" for c in out["checks"])
+
+
+def test_pipeline_driven_only_for_drug_companies_with_falling_or_tiny_revenue():
+    q = lambda e, v: {"start": e[:5] + "01-01" if False else None}
+    facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+        {"start": "2024-07-01", "end": "2024-09-30", "val": 100e6, "filed": "2024-11-01"},
+        {"start": "2025-07-01", "end": "2025-09-30", "val": 40e6, "filed": "2025-11-01"}]}}}}}
+    assert dw.pipeline_driven("Drug discovery", facts, "2025-12-31")
+    assert not dw.pipeline_driven("Diagnostics", facts, "2025-12-31")
+    assert dw.pipeline_driven("Drug developer", {}, "2025-12-31")
