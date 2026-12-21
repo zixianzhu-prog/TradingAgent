@@ -116,7 +116,10 @@ def main() -> None:
     league = sorted(table + others, key=lambda r: -(r.get("excessCagr") or -9))
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[1].strip(),
                "dates": dates, "agent": table, "league": [{k: r.get(k) for k in ("name", "kind", "cagr", "excessCagr", "maxDrawdown", "from")} for r in league],
-               "holdings": [{"day": d, "tickers": [p["ticker"] for p in ps]} for d, ps in plan]}
+               "holdings": [{"day": d, "tickers": [p["ticker"] for p in ps]} for d, ps in plan],
+               # Weekly curves (Fridays and the last day) for charts.
+               "curves": {name: {d: round(v, 4) for d, v in nav.items() if datetime.fromisoformat(d).weekday() == 4 or d == max(nav)}
+                          for name, nav in {**navs, "XBI": {d: xbi[d] / xbi[min(navs[next(iter(navs))])] for d in navs[next(iter(navs))]}}.items()}}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     # Only 2019-07 to 2024-03 is printed; the later period waits for the six 2024-2025 dates.

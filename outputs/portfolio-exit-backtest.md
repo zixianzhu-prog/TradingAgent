@@ -1,6 +1,6 @@
 # Agent 组合：加上卖出纪律
 
-生成时间：2026-12-21T00:35:51+00:00
+生成时间：2026-12-21T03:55:23+00:00
 
 At the first close after each fully graded gate date, research-ready companies within the v1 limit get min(1/n, 20%)
 each and the rest sits in XBI (all XBI when none qualify), held to the next graded date.
