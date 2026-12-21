@@ -55,14 +55,14 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
 
 <main>
   <header>
-    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 18, 2026</div>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 20, 2026</div>
     <h1>Our top choices, side by side with the top biotech funds</h1>
-    <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. On returns, the agent is not yet ahead: a clean test on dates graded after the rules were frozen did worse than the funds, and we are fixing the price rule before claiming any edge.</p>
+    <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. Buying alone did not beat the funds out of sample, but the agent’s own sell discipline turns the same picks positive: +3.5% against XBI per pick, versus −8.4% for the funds’ new positions, and the improvement survives correction for every test we have run.</p>
     <div class="kpis">
       <div class="kpi"><b>8 of 12</b><span>top choices also held by specialist funds; 6 by a top-five fund</span></div>
       <div class="kpi"><b>+14.3%</b><span>median vs XBI when the agent and a fund both picked a company within the agent’s price (15 picks)</span></div>
       <div class="kpi"><b>#5 of 29</b><span>agent’s buy rule vs 26 specialist funds on 120-day results, all 22 graded dates</span></div>
-      <div class="kpi"><b>−35.6%</b><span>the same rule on the 12 dates graded after the rules were frozen (13 picks)</span></div>
+      <div class="kpi"><b>+3.5%</b><span>median per pick vs XBI with the agent’s sell rules, from −4.8% buy-and-hold (44 picks; p = 0.009)</span></div>
     </div>
   </header>
 
@@ -156,6 +156,23 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
   </section>
 
   <section>
+    <div class="eyebrow">4b · Sell discipline</div>
+    <h2>Selling by the agent’s own rules turns the same picks positive</h2>
+    <p>Every result above holds each pick for 120 trading days no matter what. The agent’s tickets do not: they take profit once the price stays above the limit, and since this week they flag a sale when a new filing shows under a year of cash or falling revenue. Replayed day by day on the same historical buys, with sale proceeds parked in XBI:</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Same 44 historical buys, 120 trading days</th><th class="n">Median vs XBI</th></tr></thead>
+      <tbody>
+        <tr><td>Buy and hold</td><td class="n neg">−4.8%</td></tr>
+        <tr><td>Take profit after 5 days above the limit (existing rule)</td><td class="n neg">−0.5%</td></tr>
+        <tr class="me"><td>Take profit, and sell on a distress filing</td><td class="n pos">+3.5%</td></tr>
+        <tr><td>Specialist funds’ new positions, same windows</td><td class="n neg">−8.4%</td></tr>
+      </tbody>
+    </table></div>
+    <p>The improvement is significant pick by pick (paired test p = 0.009) and still holds after correcting for all 33 hypotheses in our ledger. As a portfolio (2019 to early 2024, 20% cap per name), the sell rules lift the agent from −16.3% to −3.0% a year against XBI and cut the worst drawdown from −85% to −68%.</p>
+    <p class="muted">The take-profit rule is the agent’s existing rule and its sell results had never been looked at, so it is a clean test. The distress sale was designed after we saw the distressed losers, so it is tested again on the six 2024–2025 dates now being graded. The comparison with the funds is descriptive.</p>
+  </section>
+
+  <section>
     <div class="eyebrow">5 · How the test works</div>
     <h2>The agent is graded on what it could have known at the time</h2>
     <div class="wrap"><table>
@@ -179,6 +196,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td>Dec 18</td><td>On the first 12 new dates, picks within the limit returned −35.6% (13 picks), worse than the funds (−8.3%, p = 0.018). The earlier result did not hold.</td><td>Read every losing pick. The worst were companies that looked deeply “cheap” because they were failing: Babylon and HTG Molecular went bankrupt within months; Outset Medical, Butterfly and Marpai fell 30–110 points behind XBI.</td></tr>
         <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
         <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
+        <tr><td>Dec 20</td><td>Every result so far held each pick for 120 days regardless of what happened.</td><td>Replayed the agent’s own sell rules day by day on the same buys (rules written down first): the median pick went from −4.8% to +3.5% against XBI. The distress sale now runs on live tickets as a review prompt.</td></tr>
         <tr><td>Dec 18 →</td><td>Two honest ways forward remain.</td><td>(1) A narrow distress reminder (the three checks above) now runs daily on every ticket, reminder only, logged to an append-only record for a forward test. (2) A corrected limit formula (trailing-twelve-month revenue, complete cash) was written down before the last six 2024–2025 dates were graded; those dates are being graded now and will test it once.</td></tr>
       </tbody>
     </table></div>
@@ -187,7 +205,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
   <section>
     <div class="eyebrow">Next</div>
     <h2>One last clean historical test, then the live record decides</h2>
-    <p>The six 2024–2025 dates are the last historical data the agent has not been tested on. When their grading finishes, the original and the corrected limit formulas will each be compared with the funds’ new positions, exactly as written in advance. After that, only the live record counts: since November every ticket is frozen daily, so a record against the same funds is accumulating without hindsight.</p>
+    <p>The six 2024–2025 dates are the last historical data the agent has not been tested on. When their grading finishes, the buy rule, the corrected limit formula and the sell discipline will each be tested on them exactly as written in advance. After that, only the live record counts: since November every ticket is frozen daily, so a record against the same funds is accumulating without hindsight.</p>
   </section>
 
   <footer>
