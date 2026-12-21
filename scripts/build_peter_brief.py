@@ -427,6 +427,13 @@ def readiness_rows() -> str:
         if pd_t or pd_p:
             rows.append(("管线驱动：估值方法不适用", f"收入下滑或不到 2000 万美元的药企，价值主要在临床管线，Agent 按收入估值的方法不适用，只跟踪事件日历；"
                          f"单子里 {'、'.join(pd_t) or '无'}；候选池里 {len(pd_p)} 家（含 {'、'.join(x for x in ('MRNA', 'PBLS') if x in pd_p) or '—'}）", "yes", "已标记"))
+        ec = load("state/event-calendar.json", {})
+        pe = [e for e in ec.get("events", []) if e.get("pipeline") and e.get("kind") != "财报"]
+        sg = ec.get("surges") or []
+        rows.append(("管线催化剂雷达（只提醒）", f"未来 90 天管线驱动药企的临床完成、FDA 日期和数据读出 {len(pe)} 个"
+                     + (f"，最近：{pe[0]['ticker']} {pe[0]['date']} {pe[0]['kind']}" if pe else "")
+                     + "；近 5 个交易日单日相对 XBI 涨 30% 以上：" + ("、".join(f"{x['ticker']}（{x['date']}，{x['move']:+.0%}）" for x in sg) or "无"),
+                     "yes", "已运行"))
     fa = load("state/filing-alerts.json", {})
     if fa.get("checkedAt"):
         week = [a for a in fa.get("alerts", []) if a.get("date", "") >= (date.today() - timedelta(days=7)).isoformat()]

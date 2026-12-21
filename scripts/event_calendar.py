@@ -40,7 +40,7 @@ KINDS = (   # first match wins
     ("大会报告", re.compile(r"\bpresent(?:ation|s|ed|ing)?\b.{0,80}\b(?:conference|congress|meeting|symposium|summit|forum)\b|\b(?:conference|congress|symposium)\b.{0,80}\bpresent", re.I)),
     ("投资者活动", re.compile(r"investor day|R&D day|capital markets day|fireside chat", re.I)),
 )
-ACTION_ZH = {"buy": "模拟买入", "starter": "模拟试探仓", "wait": "等待"}
+ACTION_ZH = {"pipeline": "管线跟踪（不估值）", "buy": "模拟买入", "starter": "模拟试探仓", "wait": "等待"}
 
 
 def load(path: Path, default):
@@ -134,6 +134,11 @@ def build(today: date, agent: str | None) -> dict:
     for t, c in flt.items():
         if c.get("serenity") == "research-ready":
             wanted.setdefault(t, {"ticker": t, "action": None, "company": c.get("company")})
+    # Pipeline-driven drug companies (distress_watch, decided 2026-12-21): outside the valuation, so their catalysts are watched.
+    dw = load(ROOT / "state/distress-watch.json", {})
+    pipeline = set(dw.get("pipelineDriven") or []) | set(dw.get("pipelineDrivenPool") or [])
+    for t in pipeline:
+        wanted.setdefault(t, {"ticker": t, "action": "pipeline", "company": (flt.get(t) or {}).get("company")})
     registry = load(ROOT / "state/sec-company-tickers.json", {})
     rows = registry.values() if isinstance(registry, dict) else registry
     ciks = {str(r["ticker"]).upper(): int(r["cik_str"]) for r in rows}
@@ -159,6 +164,7 @@ def build(today: date, agent: str | None) -> dict:
         tk = wanted.get(e["ticker"], {})
         e["action"] = tk.get("action")
         e["daysAway"] = (date.fromisoformat(e["date"]) - today).days
+        e["pipeline"] = e["ticker"] in pipeline
     return {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "asOf": today.isoformat(),
             "windowDays": WINDOW, "companies": sorted(wanted), "events": events}
 
@@ -174,15 +180,87 @@ def render(data: dict) -> str:
         lines.append(f"| {e['date']} | {e['daysAway']} 天 | {e['ticker']} | {ACTION_ZH.get(e.get('action'), '观察')} | {e['kind']} | {src} | {quote} |")
     if not data["events"]:
         lines.append("| — | — | — | — | 未来 90 天没有找到事件 | — | — |")
+    sg = data.get("surges") or []
+    lines += ["", "## 暴涨提醒（候选池，近 5 个交易日单日相对 XBI +30% 以上）", ""]
+    lines += [f"- {x['date']} {x['ticker']} 单日 {x['move']:+.0%}（相对 XBI {x['excess']:+.0%}）；当天 SEC 文件：{'、'.join(x['filings'])}" for x in sg] or ["- 无"]
     lines += ["", "事件前后怎么做：财报、FDA 日期和数据读出前，试探仓不加仓；事件后按单子的认错条件复核，再决定加仓、维持或退出。"]
     return "\n".join(lines) + "\n"
 
 
+LEDGER = ROOT / "outputs/catalyst-ledger.jsonl"
+SURGE = 0.30
+
+
+def log_catalysts(events: list[dict], today: date, path: Path = LEDGER) -> int:
+    """Append each pipeline catalyst (ticker, kind, date) the first time it appears (pre-registered 2026-12-21)."""
+    seen = set()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+                seen.add((r["ticker"], r["kind"], r["date"]))
+            except Exception:
+                continue
+    new = [e for e in events if e.get("pipeline") and e["kind"] != "财报" and (e["ticker"], e["kind"], e["date"]) not in seen]
+    with path.open("a", encoding="utf-8") as fh:
+        for e in new:
+            fh.write(json.dumps({"seen": today.isoformat(), **{k: e.get(k) for k in ("ticker", "kind", "date", "source", "quote", "url")}}, ensure_ascii=False) + "\n")
+    return len(new)
+
+
+def surges(tickers: list[str], ciks: dict, agent: str | None, today: date) -> list[dict]:
+    """Candidate-pool companies up 30% or more vs XBI on one of the last 5 sessions, with that day's 8-Ks."""
+    import yfinance as yf
+    if not tickers:
+        return []
+    frame = yf.download(sorted(set(tickers)) + ["XBI"], period="1mo", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    try:
+        xbi = frame["XBI"]["Close"].dropna()
+    except Exception:
+        return []
+    out = []
+    for t in sorted(set(tickers)):
+        try:
+            c = frame[t]["Close"].dropna()
+        except Exception:
+            continue
+        r, xr = c.pct_change(), xbi.pct_change()
+        for d in list(r.index)[-5:]:
+            if d in xr.index and r[d] - xr[d] >= SURGE:
+                day = d.strftime("%Y-%m-%d")
+                filings = []
+                if agent and t in ciks:
+                    try:
+                        rec = mapper_json(f"https://data.sec.gov/submissions/CIK{ciks[t]:010d}.json", agent)["filings"]["recent"]
+                        filings = [f"{f} {fd}" for f, fd in zip(rec["form"], rec["filingDate"]) if fd in (day,) and f in ("8-K", "6-K")]
+                    except Exception:
+                        pass
+                out.append({"ticker": t, "date": day, "move": round(float(r[d]), 3), "excess": round(float(r[d] - xr[d]), 3),
+                            "filings": filings or ["无 SEC 文件"]})
+    return out
+
+
+def mapper_json(url: str, agent: str) -> dict:
+    import beneficiary_mapper as mapper
+    return mapper.http_json(url, agent)
+
+
 def main() -> None:
     data = build(date.today(), os.environ.get("SEC_USER_AGENT"))
+    data["newCatalysts"] = log_catalysts(data["events"], date.today())
+    flt = load(ROOT / "state/candidate-filter.json", {}).get("companies", {})
+    registry = load(ROOT / "state/sec-company-tickers.json", {})
+    rows = registry.values() if isinstance(registry, dict) else registry
+    ciks = {str(r["ticker"]).upper(): int(r["cik_str"]) for r in rows}
+    try:
+        data["surges"] = surges(list(flt), ciks, os.environ.get("SEC_USER_AGENT"), date.today())
+    except Exception as exc:
+        print(f"surge check skipped ({type(exc).__name__})")
+        data["surges"] = []
     STATE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REPORT.write_text(render(data), encoding="utf-8")
-    print(json.dumps({"companies": len(data["companies"]), "events": len(data["events"])}))
+    print(json.dumps({"companies": len(data["companies"]), "events": len(data["events"]), "pipelineEvents": sum(1 for e in data["events"] if e.get("pipeline")),
+                      "newCatalysts": data["newCatalysts"], "surges": data["surges"]}))
 
 
 if __name__ == "__main__":
