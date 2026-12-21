@@ -6,9 +6,9 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 393 | 28 | -0.21% | +0.15% | -0.36% | -1.82% | -0.73% | +49.87% | 可进行描述性评估 |
-| 5 | 329 | 24 | -1.61% | +1.47% | -3.08% | -6.09% | -2.52% | +58.36% | 可进行描述性评估 |
-| 20 | 91 | 9 | -6.93% | +6.08% | -13.00% | -15.18% | -5.82% | +41.76% | 样本不足 |
+| 1 | 409 | 29 | -0.12% | +0.15% | -0.27% | -1.79% | -0.70% | +49.63% | 可进行描述性评估 |
+| 5 | 345 | 25 | -1.11% | +1.49% | -2.60% | -5.89% | -2.43% | +58.26% | 可进行描述性评估 |
+| 20 | 107 | 10 | -4.19% | +7.16% | -11.36% | -13.44% | -4.95% | +47.66% | 可进行描述性评估 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 
@@ -18,21 +18,21 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 25 | -0.071 | 0.360 | -0.98 | 36% |
-| 1 | 新闻分 | 24 | -0.043 | 0.311 | -0.67 | 46% |
-| 1 | 技术分 | 25 | -0.062 | 0.441 | -0.71 | 52% |
-| 1 | Kronos分 | 25 | +0.048 | 0.243 | +0.99 | 52% |
-| 1 | 20日动量基线 | 25 | +0.005 | 0.362 | +0.07 | 56% |
-| 5 | 综合分 | 21 | -0.040 | 0.331 | -0.55 | 48% |
-| 5 | 新闻分 | 20 | -0.111 | 0.249 | -1.99 | 25% |
-| 5 | 技术分 | 21 | -0.013 | 0.347 | -0.18 | 48% |
-| 5 | Kronos分 | 21 | +0.158 | 0.228 | +3.18 | 86% |
-| 5 | 20日动量基线 | 21 | +0.024 | 0.337 | +0.33 | 48% |
-| 20 | 综合分 | 6 | -0.219 | 0.150 | —（<10日） | 17% |
-| 20 | 新闻分 | 5 | -0.447 | 0.221 | —（<10日） | 0% |
-| 20 | 技术分 | 6 | -0.118 | 0.208 | —（<10日） | 33% |
-| 20 | Kronos分 | 6 | +0.004 | 0.143 | —（<10日） | 33% |
-| 20 | 20日动量基线 | 6 | -0.210 | 0.330 | —（<10日） | 33% |
+| 1 | 综合分 | 26 | -0.084 | 0.359 | -1.19 | 35% |
+| 1 | 新闻分 | 25 | -0.031 | 0.310 | -0.50 | 48% |
+| 1 | 技术分 | 26 | -0.075 | 0.437 | -0.87 | 50% |
+| 1 | Kronos分 | 26 | +0.022 | 0.272 | +0.42 | 50% |
+| 1 | 20日动量基线 | 26 | +0.015 | 0.358 | +0.21 | 58% |
+| 5 | 综合分 | 22 | -0.062 | 0.340 | -0.85 | 45% |
+| 5 | 新闻分 | 21 | -0.097 | 0.252 | -1.76 | 29% |
+| 5 | 技术分 | 22 | -0.035 | 0.353 | -0.46 | 45% |
+| 5 | Kronos分 | 22 | +0.146 | 0.228 | +3.01 | 82% |
+| 5 | 20日动量基线 | 22 | +0.007 | 0.339 | +0.09 | 45% |
+| 20 | 综合分 | 7 | -0.259 | 0.173 | —（<10日） | 14% |
+| 20 | 新闻分 | 6 | -0.377 | 0.261 | —（<10日） | 0% |
+| 20 | 技术分 | 7 | -0.166 | 0.228 | —（<10日） | 29% |
+| 20 | Kronos分 | 7 | +0.036 | 0.156 | —（<10日） | 43% |
+| 20 | 20日动量基线 | 7 | -0.235 | 0.308 | —（<10日） | 29% |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
 
@@ -42,9 +42,9 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 25 | -0.47% | 36% |
-| 5 | 21 | -1.53% | 52% |
-| 20 | 6 | -5.75% | 17% |
+| 1 | 26 | -0.54% | 35% |
+| 5 | 22 | -1.82% | 50% |
+| 20 | 7 | -6.49% | 14% |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
 
@@ -54,14 +54,14 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 129 | 22 | +0.08% | [-0.76%, +0.83%] |
-| 1 | watch | 248 | 28 | -0.59% | [-1.52%, +0.25%] |
-| 1 | reject | 16 | 16 | -0.34% | [-1.23%, +0.43%] |
-| 5 | research-ready | 101 | 18 | -2.19% | [-3.75%, -0.45%] |
-| 5 | watch | 216 | 24 | -3.70% | [-5.33%, -1.90%] |
-| 5 | reject | 12 | 12 | +0.66% | [-0.95%, +1.95%] |
+| 1 | research-ready | 136 | 23 | +0.15% | [-0.66%, +0.87%] |
+| 1 | watch | 256 | 29 | -0.49% | [-1.38%, +0.35%] |
+| 1 | reject | 17 | 17 | -0.26% | [-1.09%, +0.50%] |
+| 5 | research-ready | 108 | 19 | -1.58% | [-3.35%, +0.27%] |
+| 5 | watch | 224 | 25 | -3.30% | [-4.99%, -1.45%] |
+| 5 | reject | 13 | 13 | +0.94% | [-0.61%, +2.27%] |
 | 20 | research-ready | 18 | 5 | -20.33% | [-23.83%, -17.67%] |
-| 20 | watch | 73 | 9 | -11.20% | [-13.53%, -8.74%] |
+| 20 | watch | 89 | 10 | -9.54% | [-12.90%, -6.46%] |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
 | 120 | 等待数据 | 0 | 0 | 等待数据 | — |
 
@@ -401,6 +401,10 @@
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
 - 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
 
+### CAI · 2026-11-20 · 20日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
+- 2026-12-18 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WFMZ.com), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQNFBmUmN2cDIxT1h0SDlOazRrZTVJb0NvMjB1NkxNbTc5Q0l2Y3ZPam1vZmJ6MVZZLW9BUEpYMWVSMktLbU40NVZYTW8zSHMzV2ROdnBFNnFDa2h4Uk04aVZBMFpuUFZSREpVd05Day03cmFvZDlqN0pHamd4cHFFaXJwWnBvc3MtU2xwS2NMUFlucXo2b29Zc19RLVNPWTA0Umd4bHdWZHIzanY2TUViSFpwbXRfenBlMlI2eGNTcm5jVjVfMHhFYXladlNjMWNqaTJHQ1MtcFVCNC1NREFrdVdVYzNvd0lxV09neTBOQnk3RkMwUVdGdnZHMzZqLTRmQnVST1NoWHNxNU10S3gxSHd4YmZlaDZ2b1k3YkI3eXFZdXhRR0VnZU9vaw?oc=5)）
+
 ### NVDA · 2026-11-23 · 1日
 - 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
 - 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
@@ -498,3 +502,6 @@
 
 ### NVDA · 2026-12-09 · 5日
 - 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
+
+### CAI · 2026-12-18 · 1日
+- 2026-12-18 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WFMZ.com), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQNFBmUmN2cDIxT1h0SDlOazRrZTVJb0NvMjB1NkxNbTc5Q0l2Y3ZPam1vZmJ6MVZZLW9BUEpYMWVSMktLbU40NVZYTW8zSHMzV2ROdnBFNnFDa2h4Uk04aVZBMFpuUFZSREpVd05Day03cmFvZDlqN0pHamd4cHFFaXJwWnBvc3MtU2xwS2NMUFlucXo2b29Zc19RLVNPWTA0Umd4bHdWZHIzanY2TUViSFpwbXRfenBlMlI2eGNTcm5jVjVfMHhFYXladlNjMWNqaTJHQ1MtcFVCNC1NREFrdVdVYzNvd0lxV09neTBOQnk3RkMwUVdGdnZHMzZqLTRmQnVST1NoWHNxNU10S3gxSHd4YmZlaDZ2b1k3YkI3eXFZdXhRR0VnZU9vaw?oc=5)）

@@ -1,25 +1,25 @@
 # 认错条件监控
 
-检查日期：2026-12-20。价格使用单子所载收盘价；历史 CRL 不代表当前仍未解决。5.02 仅表示人事事项，需核实是否离职。
+检查日期：2026-12-21。价格使用单子所载收盘价；历史 CRL 不代表当前仍未解决。5.02 仅表示人事事项，需核实是否离职。
 
-## TEM：需人工
+## SDGR：需人工
 
-- 安全底线｜未触发：价格 67.71（2026-12-18），安全底线 47.9；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 26.62（2026-12-21），安全底线 25.24；价格取自单子，需核对时效
 - 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
-- 单子原文｜需人工：Diagnostic volume growth stalls for two consecutive reported quarters
-- 单子原文｜需人工：Data-and-services growth materially trails total company growth
-- 单子原文｜需人工：Gross margin or cash-flow progress deteriorates despite higher volume
-- 单子原文｜需人工：open counter-point: related-party revenue (~20% of data revenue from Pathos)
-- 单子原文｜需人工：open counter-point: debt exceeds cash
-- 单子原文｜需人工：base-case growth can fall 0.2 points a year (from 12.3% to 12.1%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 1% before the price leaves the range
+- 单子原文｜需人工：Software ACV or retention weakens for two consecutive reported periods
+- 单子原文｜需人工：Software gross margin fails to recover during the hosted transition
+- 单子原文｜需人工：Major pharmaceutical collaborations contract without replacement
+- 单子原文｜需人工：open counter-point: software growth slowed to 6%
+- 单子原文｜需人工：base-case growth can fall 2.3 points a year (from 10.7% to 8.4%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 9% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
+- 濒危卖出｜未触发：没有持续经营存疑、现金跑道不足或收入下滑
 
 ## CAI：触发
 
-- 安全底线｜触发：价格 16.33（2026-12-18），安全底线 23.38；价格取自单子，需核对时效
+- 安全底线｜触发：价格 17.21（2026-12-21），安全底线 23.38；价格取自单子，需核对时效
 - 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
@@ -28,27 +28,14 @@
 - 单子原文｜需人工：Pharma services revenue declines
 - 单子原文｜需人工：open counter-point: material weakness in internal control
 - 单子原文｜需人工：open counter-point: $400M term loan; sole-source sequencers
-- 单子原文｜需人工：base-case growth can fall 15.4 points a year (from 13.8% to -1.6%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 51% before the price leaves the range
+- 单子原文｜需人工：base-case growth can fall 14.4 points a year (from 13.8% to -0.5%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 48% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
-
-## SDGR：触发
-
-- 安全底线｜触发：价格 24.43（2026-12-18），安全底线 25.24；价格取自单子，需核对时效
-- 全年指引｜需人工：未取得可判断的季报全年指引
-- 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
-- FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
-- 单子原文｜需人工：Software ACV or retention weakens for two consecutive reported periods
-- 单子原文｜需人工：Software gross margin fails to recover during the hosted transition
-- 单子原文｜需人工：Major pharmaceutical collaborations contract without replacement
-- 单子原文｜需人工：open counter-point: software growth slowed to 6%
-- 单子原文｜需人工：base-case growth can fall 4.4 points a year (from 10.7% to 6.4%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 17% before the price leaves the range
-- FDA 召回｜未触发：近 90 天没有匹配到一级召回
+- 濒危卖出｜未触发：没有持续经营存疑、现金跑道不足或收入下滑
 
 ## SOPH：触发
 
-- 安全底线｜触发：价格 6.89（2026-12-18），安全底线 7.11；价格取自单子，需核对时效
+- 安全底线｜触发：价格 6.98（2026-12-21），安全底线 7.11；价格取自单子，需核对时效
 - 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
@@ -57,14 +44,15 @@
 - 单子原文｜需人工：Cash runway falls below two years without financing
 - 单子原文｜需人工：open counter-point: repeated dilution
 - 单子原文｜需人工：open counter-point: high-cost debt
-- 单子原文｜需人工：base-case growth can fall 6.7 points a year (from 13.1% to 6.4%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 26% before the price leaves the range
+- 单子原文｜需人工：base-case growth can fall 6.4 points a year (from 13.1% to 6.6%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 25% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
+- 濒危卖出｜未触发：没有持续经营存疑、现金跑道不足或收入下滑
 
 ## CERT：触发
 
-- 安全底线｜触发：价格 11.0（2026-12-18），安全底线 12.51；价格取自单子，需核对时效
-- 全年指引｜未触发：2026-11-05 narrowed: With nine months of results reported, we are narrowing our 2026 full year revenue growth range to 2% to 3%.” Third Quarter 2026 and Recent Corporate Updates（[原文](https://www.sec.gov/Archives/edgar/data/1827090/000182709026000034/q32026earningsreleaseex99.htm)）
+- 安全底线｜触发：价格 11.15（2026-12-21），安全底线 12.51；价格取自单子，需核对时效
+- 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
 - 单子原文｜需人工：Organic software growth falls back below high single digits for two consecutive quarters
@@ -72,19 +60,21 @@
 - 单子原文｜需人工：Customers can replace core workflows without meaningful switching cost
 - 单子原文｜需人工：open counter-point: modest growth
 - 单子原文｜需人工：open counter-point: $295.5M credit-agreement debt
-- 单子原文｜需人工：base-case growth can fall 5.5 points a year (from 4.0% to -1.5%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 24% before the price leaves the range
+- 单子原文｜需人工：base-case growth can fall 5.2 points a year (from 4.0% to -1.2%) before today's price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 23% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
+- 濒危卖出｜未触发：没有持续经营存疑、现金跑道不足或收入下滑
 
 ## HNGE：需人工
 
-- 安全底线｜未触发：价格 131.15（2026-12-18），安全底线 88.21；价格取自单子，需核对时效
+- 安全底线｜未触发：价格 133.35（2026-12-21），安全底线 88.21；价格取自单子，需核对时效
 - 全年指引｜需人工：未取得可判断的季报全年指引
 - 高管离职｜未触发：近 30 天未发现 8-K Item 5.02
 - FDA 拒批信｜未触发：现有 CRL 数据未匹配代码
 - 单子原文｜需人工：open counter-point: Partner concentration unchecked: 82% of revenue flows through non-exclusive partner channels; loss of any top-three payer is material with no structural lock-in shown
 - 单子原文｜需人工：open counter-point: No chokepoint: AI MSK care platforms face low barriers to replication; no supply concentration or switching-cost evidence in the record
 - 单子原文｜需人工：base-case growth can fall 8.8 points a year (from 22.8% to 14.0%) before today's price leaves the range
-- 单子原文｜需人工：the terminal sales multiple can shrink 12% before the price leaves the range
+- 单子原文｜需人工：the terminal sales multiple can shrink 11% before the price leaves the range
 - FDA 召回｜未触发：近 90 天没有匹配到一级召回
 - 高管离任背景｜未触发：2026-11-02 像有序交接；风险信号：特别声明没有分歧（回测中更差）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1）；缓和信号：提前 63 天宣布（-1）、已有继任安排（-1）（[原文](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm)）
+- 濒危卖出｜未触发：没有持续经营存疑、现金跑道不足或收入下滑

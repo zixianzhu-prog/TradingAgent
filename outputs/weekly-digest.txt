@@ -1,6 +1,6 @@
-Weekly research update - 2026-12-20
+Weekly research update - 2026-12-21
 
-Paper portfolio: 18 of 60 trading days, +0.42% vs XBI +0.19%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 19 of 60 trading days, +0.65% vs XBI +0.20%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -9,14 +9,12 @@ What changed this week
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $67.71, limit $68.25
-- CAI: paper starter 0.5%, price $16.33, limit $33.12; below the safety floor $23.38 (20-day -12% vs XBI +10%)
-- SDGR: paper starter 1.0%, price $24.43, limit $29.26; below the safety floor $25.24 (20-day -7% vs XBI +10%)
-- SOPH: paper starter 0.5%, price $6.89, limit $9.25; below the safety floor $7.11 (20-day +3% vs XBI +10%)
-- CERT: paper starter 1.0%, price $11.00, limit $14.49; below the safety floor $12.51 (20-day +3% vs XBI +10%); last report narrowed guidance
-- HNGE: paper starter 1.0%, price $131.15, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +45% vs XBI in 20 trading days. Warning only: do not chase.
-- IRTC (wait): raised guidance on 2026-11-05, then +15% vs XBI in 20 trading days. Warning only: do not chase.
+- SDGR: paper buy 1.0%, price $26.62, limit $29.26
+- CAI: paper starter 0.5%, price $17.21, limit $33.12; below the safety floor $23.38 (20-day -2% vs XBI +13%)
+- SOPH: paper starter 0.5%, price $6.98, limit $9.25; below the safety floor $7.11 (20-day +12% vs XBI +13%)
+- CERT: paper starter 1.0%, price $11.15, limit $14.49; below the safety floor $12.51 (20-day +6% vs XBI +13%)
+- HNGE: paper starter 1.0%, price $133.35, limit $149.39
+- CARL (wait): raised guidance on 2026-11-10, then +39% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -39,12 +37,14 @@ New SEC filings (held or ticketed names)
 
 Research notes
 
-- Backtest ledger: 32 hypotheses tested; 7 nominally significant, 5 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
+- Backtest ledger: 33 hypotheses tested; 9 nominally significant, 7 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
 - Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 13 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
 - Monte Carlo around the drug rNPV (36 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, SPRO, JANX, ZNTL, KROS; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
 Next two weeks
 
+- 2026-12-21 AVXL - earnings (estimated)
+- 2026-12-28 CGEM - trial primary completion (estimated): A Study of CLN-978, a Subcutaneously Administered CD19-directed T Cell Engager, in Subject
 - 2026-12-28 GLUE - trial primary completion (estimated): Study of Oral MRT-2359 in Selected Cancer Patients
 - 2026-12-28 ODTX - trial primary completion (estimated): The Mass Balance Recovery, Metabolite Profile and Metabolite Identification of [14C]OD-001
 - 2026-12-31 CBLL - trial primary completion (estimated): EEG Abnormalities in Adult ICU Patients With High Risk of Delirium

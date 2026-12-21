@@ -18,11 +18,11 @@
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 11 | 0 | 3 | 0 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | ANTX | 0 | 0 | 4 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | CBIO | 0 | 3 | 0 | 2 | 8 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 11 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | CGEM | 0 | 0 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | CRBP | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | science-linked |
 | FATE | 1 | 1 | 5 | 1 | 4 | 0 | 0 | 0 | science-linked |
@@ -316,6 +316,27 @@
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) · uspto_assignment：USPTO recorded assignment 073927/0780 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-02-27
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) · uspto_assignment：USPTO recorded assignment 075204/0928 from HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA to PRIME MEDICINE, INC. on 2026-07-08
 
+## IONS · IONIS PHARMACEUTICALS INC
+
+目前只到科研/关系发现层，不能升级为商业化结论。
+
+**尚缺证据**
+- 缺公司专利、专利受让或大学技术许可的明确证据
+- 缺 13D/13G 重要股东证据；这与公司融资是两个不同信号
+- 缺大药厂付费、许可或具有经济条款的合作证据
+- 缺 IND 生效或已登记临床试验证据
+- 缺经 SEC/XBRL 核验的收入证据
+
+**已核验证据**
+- [OpenAlex author affiliation](https://doi.org/10.3390/app162412184) · researcher_company_affiliation：Ahmed Abdulhasan Al-Fatlawi is affiliated with University of Information Technology and Communications on Hierarchical Communication-Efficient Federated Learning for Multimodal Medical Report Generation with Missing Modalities
+- [OpenAlex author affiliation](https://doi.org/10.1007/s11547-026-02321-x) · researcher_company_affiliation：Tadashi Watabe is affiliated with Institute for Radiation Sciences, The University of Osaka on Delayed phase imaging in abdominal CT: current clinical impact and future directions from dual-energy to photon-counting technologies
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefaan S. P. Hessmann is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Khaled Kahouli is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefan Gugler is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Michael Plainer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Klaus Robert Müller is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Niklas W. A. Gebauer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
+
 ## SDGR · Schrodinger
 
 已有商业信号，但不能把合作公告当成客户收入；仍按缺口继续核验。
@@ -354,26 +375,6 @@
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000207367926000066/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Almitas Capital LLC reported beneficial ownership of 4.1% on SCHEDULE 13G/A.
-
-## BIOA · BioAge Labs, Inc.
-
-目前只到科研/关系发现层，不能升级为商业化结论。
-
-**尚缺证据**
-- 缺公司专利、专利受让或大学技术许可的明确证据
-- 缺大药厂付费、许可或具有经济条款的合作证据
-- 缺 IND 生效或已登记临床试验证据
-- 缺经 SEC/XBRL 核验的收入证据
-
-**已核验证据**
-- [OpenAlex company institution](https://doi.org/10.1016/j.jpowsour.2025.238059) · company_authored_research：3 papers since 2023-12-16 list BioAge (Italy) as an author institution; most cited: Proof of concept of flexible supercapacitors fabricated with carbon gels and MnO2 printed on carbon cloth
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm) · founder：Kristen Fortney, Ph.D., our Chief Executive Officer and co-founder.
-- [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm) · founder：Eric Morgen, M.D., our Chief Operating Officer and co-founder.
-- [OpenAlex author affiliation](https://doi.org/10.1016/j.jpowsour.2025.238059) · researcher_company_affiliation：Stefano Sinopoli, Umberto Emanuele affiliated with BioAge (Italy) on Proof of concept of flexible supercapacitors fabricated with carbon gels and MnO2 printed on carbon cloth
-- [SEC XBRL](https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/) · equity_raise：Cash received from issuing equity (XBRL ProceedsFromIssuanceOfCommonStock): 2024-01-01 to 2024-12-31: $211.8M (10-K); 2025-01-01 to 2025-12-31: $17.2M (10-K)
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126005290/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 4.88% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Cormorant Asset Management, LP reported beneficial ownership of 5.38% on SCHEDULE 13G/A.
-- [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1709941/000119312526226770/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Khosla Ventures VI, LP reported beneficial ownership of 4.0% on SCHEDULE 13G/A.
 
 ## 如何补齐
 

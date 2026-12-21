@@ -36,9 +36,9 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | NTRA | wait | 否 | — | — | +34% |
 | RDNT | wait | 否 | — | — | +12% |
 | RXRX | wait | 否 | — | 19 | +27% |
-| SDGR | starter | 是 | — | 35 | +19% |
+| SDGR | buy | 是 | — | 35 | +19% |
 | SOPH | starter | 是 | — | — | +19% |
-| TEM | buy | 是 | — | 74 | +23% |
+| TEM | wait | 否 | — | 74 | +23% |
 
 ## 管线驱动：估值方法不适用
 

@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 44 份；本次新增 0 份；已确认公开市场交易 52 笔；读取错误 1。
+模式：`monitor`；近期开表 47 份；本次新增 0 份；已确认公开市场交易 68 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -13,6 +13,21 @@
 | 2026-12-16 | HTFL | Rogers Campbell | S 公开市场卖出 | 23,943 | $41.87 | $1,002,493 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000180/xslF345X06/form4.xml) |
 | 2026-12-16 | HTFL | Rogers Campbell | S 公开市场卖出 | 5,654 | $41.87 | $236,733 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000180/xslF345X06/form4.xml) |
 | 2026-12-16 | HTFL | Rogers Campbell | S 公开市场卖出 | 6,503 | $41.87 | $272,281 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000180/xslF345X06/form4.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 4,855 | $62.77 | $304,748 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 12,758 | $63.76 | $813,450 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 21,579 | $64.68 | $1,395,730 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 15,259 | $65.66 | $1,001,906 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 3,049 | $66.30 | $202,149 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 11,381 | $62.77 | $714,385 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 29,961 | $63.76 | $1,910,313 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 50,663 | $64.68 | $3,276,883 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 35,833 | $65.66 | $2,352,795 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 7,162 | $66.30 | $474,841 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 644 | $62.77 | $40,424 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 1,663 | $63.76 | $106,033 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 2,808 | $64.68 | $181,621 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 1,988 | $65.66 | $130,532 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
+| 2026-12-17 | TEM | LEFKOFSKY ERIC P | S 公开市场卖出 | 397 | $66.30 | $26,321 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml) |
 | 2026-12-16 | GH | Kalia Kumud | S 公开市场卖出 | 3,000 | $175.32 | $525,960 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000192783126000026/xslF345X06/wk-form4_1797548662.xml) |
 | 2026-12-16 | GH | Bell Michael Brian | S 公开市场卖出 | 26,000 | $171.92 | $4,470,021 | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) |
 | 2026-12-16 | NTRA | Baynes Roy D. | S 公开市场卖出 | 2,614 | $325.00 | $849,550 | [SEC](https://www.sec.gov/Archives/edgar/data/1604821/000168073926000017/xslF345X06/form4-12172026_091201.xml) |
@@ -40,6 +55,7 @@
 | 2026-12-07 | RXRX | Khan Najat | S 公开市场卖出 | 17,623 | $3.10 | $54,684 | [SEC](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000159/xslF345X06/wk-form4_1796772505.xml) |
 | 2026-12-01 | CAI | Spetzler David Baxley | S 公开市场卖出 | 113,161 | $18.34 | $2,075,418 | [SEC](https://www.sec.gov/Archives/edgar/data/2019410/000207195326000009/xslF345X06/wk-form4_1796337751.xml) |
 | 2026-12-01 | CAI | Spetzler David Baxley | S 公开市场卖出 | 48,539 | $19.05 | $924,484 | [SEC](https://www.sec.gov/Archives/edgar/data/2019410/000207195326000009/xslF345X06/wk-form4_1796337751.xml) |
+| 2026-12-01 | TEM | Epstein David R | S 公开市场卖出 | 250 | $62.48 | $15,620 | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000144582626000022/xslF345X06/form4-12032026_041216.xml) |
 | 2026-12-01 | SDGR | Lorton Kenneth Patrick | S 公开市场卖出 | 9,000 | $26.67 | $240,003 | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml) |
 | 2026-12-01 | SDGR | Lorton Kenneth Patrick | S 公开市场卖出 | 1,000 | $27.18 | $27,180 | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml) |
 | 2026-11-19 | ISRG | Brosius Mark | S 公开市场卖出 | 46 | $420.95 | $19,364 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) |
@@ -66,6 +82,7 @@
 - 2026-12-18 · GH · Hidalgo Medina Manuel · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000036/xslF345X06/wk-form4_1797630983.xml)
 - 2026-12-18 · SOPH · Menu Philippe · M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000386/xslF345X06/wk-form4_1797627904.xml)
 - 2026-12-18 · HTFL · Rogers Campbell · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000180/xslF345X06/form4.xml)
+- 2026-12-18 · TEM · LEFKOFSKY ERIC P · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml)
 - 2026-12-17 · GH · Kalia Kumud · S 公开市场卖出, G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000192783126000026/xslF345X06/wk-form4_1797548662.xml)
 - 2026-12-17 · GH · Bell Michael Brian · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml)
 - 2026-12-17 · NTRA · Baynes Roy D. · M 期权行权或转换, S 公开市场卖出, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000168073926000017/xslF345X06/form4-12172026_091201.xml)
@@ -82,7 +99,6 @@
 - 2026-12-11 · NVDA · Kress Colette · F 以股份支付税款, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml)
 - 2026-12-11 · HTFL · Farquhar John C.M. · M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml)
 - 2026-12-11 · NVDA · GAWEL SCOTT · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000124382126000011/xslF345X06/wk-form4_1797026742.xml)
-- 2026-12-08 · ISRG · Brosius Mark · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml)
 
 ## 解释规则
 

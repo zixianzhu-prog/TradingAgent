@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-20；覆盖 16 家公司、39 名已读取申报人、33 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-21；覆盖 16 家公司、42 名已读取申报人、35 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -15,13 +15,13 @@
 | 监控 | SOPH | 3 | 3 | 0 | 3 | — |
 | 监控 | GH | 3 | 2 | 0 | 2 | — |
 | 监控 | SDGR | 3 | 2 | 0 | 2 | — |
+| 监控 | TEM | 3 | 2 | 0 | 2 | — |
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
 | 监控 | RXRX | 2 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
 | 监控 | GEHC | 3 | 0 | 0 | 0 | — |
 | 监控 | RDNT | 3 | 0 | 0 | 0 | — |
-| 监控 | TEM | 0 | 0 | 0 | 0 | — |
 
 ## NVDA · 紧急重审
 
@@ -109,6 +109,13 @@
   - 9,000 shares; value $240,003; code S
 - 2026-11-11 · **Abel Robert Lorne open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1490978/000179817926000007/xslF345X06/wk-form4_1794520216.xml)
   - 21,927 shares; value $745,518; code S
+
+## TEM · 监控
+
+- 2026-12-17 · **LEFKOFSKY ERIC P open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000111435726000052/xslF345X06/form4-12182026_111238.xml)
+  - 4,855 shares; value $304,748; code S
+- 2026-12-01 · **Epstein David R open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1717115/000144582626000022/xslF345X06/form4-12032026_041216.xml)
+  - 250 shares; value $15,620; code S
 
 ## ABCL · 监控
 

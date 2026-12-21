@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-20。OpenAlex 论文 628 篇，PubMed 独立记录 41 条；目标研究机构相关 24 篇，直接公司提及 2 篇。
+> 截至 2026-12-21。OpenAlex 论文 643 篇，PubMed 独立记录 41 条；目标研究机构相关 26 篇，直接公司提及 2 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -25,6 +25,8 @@
 | 2026-12-03 | Medical imaging and clinical decision AI | [Bladder Cancer Diagnosis With Deep Learning: A Multi‐Task Framework and Online Platform](https://doi.org/10.1002/med4.70096) | Nanjing Tech University, Nanjing University of Science and Technology, Nanjing University | — | 43 |
 | 2026-12-16 | Protein and antibody design | [Conformational ensemble prediction for multidomain proteins and complexes](https://doi.org/10.1038/s41586-026-11440-4) | Shanghai Jiao Tong University, State Key Laboratory of Microbial Metabolism, University of Copenhagen | — | 43 |
 | 2026-12-17 | Precision oncology and clinical genomics | [Cell-Free DNA as a Window Into the Tumor Microenvironment During Radiotherapy](https://doi.org/10.1016/j.semradonc.2026.151078) | Mayo Clinic, Institute for Stem Cell Biology and Regenerative Medicine, Stanford University | — | 43 |
+| 2026-12-18 | Novel therapeutic platforms | [Targeting the sweet coat: glycan-directed chimeric antigen receptor-T cell therapies for cancer](https://doi.org/10.1038/s12276-026-01913-x) | Harvard University, Massachusetts General Hospital, Mass General Brigham | — | 43 |
+| 2026-12-18 | Novel therapeutic platforms | [Revealing the hidden proteome with AlphaNovo](https://doi.org/10.64898/2026.12.17.774742) | Max Planck Institute of Biochemistry, Howard Hughes Medical Institute, Harvard University | — | 43 |
 | 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
 | 2026-11-24 | AI drug discovery | [ZipAEr: A compressive convolutional autoencoder for high-dimensional spatial omics data at subcellular resolution](https://doi.org/10.1186/s12859-026-06682-y) | The University of Texas at San Antonio Health Science Center, Washington University in St. Louis, United States Department of Veterans Affairs | — | 42 |
 | 2026-11-22 | AI drug discovery | [Disruption of the TCF7L1‐TLE3 Complex by Sulforaphane De‐Represses TFRC Transcription to Overcome Chemoresistance Through Ferroptosis in Pancreatic Cancer](https://doi.org/10.1002/advs.78876) | State Key Laboratory of Chemical Resource Engineering, Beijing University of Chemical Technology, BaiCheng Normal University | — | 40 |
@@ -34,12 +36,10 @@
 | 2026-11-28 | AI drug discovery | [New drug delivery systems in periodontal regenerative medicine](https://doi.org/10.1111/prd.70114) | Harvard University, Wyss Institute for Biologically Inspired Engineering, McGill University | — | 40 |
 | 2026-11-28 | Precision oncology and clinical genomics | [Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology](https://doi.org/10.1002/adon.70012) | University of Electronic Science and Technology of China, Sichuan Cancer Hospital, National University of Singapore | — | 40 |
 | 2026-12-01 | Protein and antibody design | [Tissue reconstruction with generative AI](https://doi.org/10.1038/s41592-026-03332-2) | École Polytechnique Fédérale de Lausanne, SIB Swiss Institute of Bioinformatics | — | 40 |
-| 2026-12-03 | Protein and antibody design | [A somatic model of IDH-mutant astrocytoma reveals spatially organized tumor states conserved in human disease](https://doi.org/10.64898/2026.12.02.770562) | University College London, Memorial Sloan Kettering Cancer Center, German Center for Neurodegenerative Diseases | — | 40 |
-| 2026-12-04 | Protein and antibody design | [Hit identification and optimization in the era of AI/ML-powered drug discovery](https://doi.org/10.1080/17460441.2026.2769815) | Sanofi (France), Vernalis (R&D) Limited (United Kingdom), AstraZeneca (United Kingdom) | — | 40 |
 
 ## 数据源警告
 
-- OpenAlex / novel_therapeutic_platforms：TimeoutError: The read operation timed out
+- OpenAlex / precision_oncology：TimeoutError: The read operation timed out
 
 ## 下一验证步骤
 

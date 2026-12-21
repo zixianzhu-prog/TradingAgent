@@ -25,9 +25,9 @@
 | 2027-02-18 | 59 天 | GRAL | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-23 | 64 天 | ABCL | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-23 | 64 天 | CBLL | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
-| 2027-02-23 | 64 天 | TEM | 模拟买入 | 财报 | 市场日历（预估，以公司公告为准） |  |
+| 2027-02-23 | 64 天 | TEM | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-24 | 65 天 | RXRX | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
-| 2027-02-24 | 65 天 | SDGR | 模拟试探仓 | 财报 | 市场日历（预估，以公司公告为准） |  |
+| 2027-02-24 | 65 天 | SDGR | 模拟买入 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-25 | 66 天 | ALEC | 管线跟踪（不估值） | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-25 | 66 天 | BFLY | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-02-25 | 66 天 | CAI | 模拟试探仓 | 财报 | 市场日历（预估，以公司公告为准） |  |
@@ -45,7 +45,7 @@
 | 2027-02-27 | 68 天 | CGEM | 管线跟踪（不估值） | FDA 审批截止日 | [8-K 2026-08-06](https://www.sec.gov/Archives/edgar/data/1789972/000119312526336700/cgem-ex99_1.htm) | The Prescription Drug User Fee Act (PDUFA) target action date is February 27, 2027. o In February, Taiho completed enrollment of the pivotal study REZILIENT3 in 1L EGFR ex20ins NSCLC. |
 | 2027-02-28 | 69 天 | ABCL | 等待 | 临床试验主要完成 | [ClinicalTrials.gov NCT07118891（PHASE1/PHASE2）](https://clinicaltrials.gov/study/NCT07118891) | Study Evaluating ABCL635 for Vasomotor Symptoms of Menopause |
 | 2027-02-28 | 69 天 | NTRA | 等待 | 临床试验主要完成 | [ClinicalTrials.gov NCT06414603（NA）](https://clinicaltrials.gov/study/NCT06414603) | A Comparative Effectiveness Study in Heart Transplant Patients of Rejection Surveillance With Cell-free DNA Versus Endomyocardial Biopsy |
-| 2027-02-28 | 69 天 | TEM | 模拟买入 | 临床试验主要完成 | [ClinicalTrials.gov NCT05234177（phase n/a）](https://clinicaltrials.gov/study/NCT05234177) | Tempus CRC Surveillance Study: A ctDNA Biomarker Profiling Study of Patients With CRC Using NGS Assays |
+| 2027-02-28 | 69 天 | TEM | 等待 | 临床试验主要完成 | [ClinicalTrials.gov NCT05234177（phase n/a）](https://clinicaltrials.gov/study/NCT05234177) | Tempus CRC Surveillance Study: A ctDNA Biomarker Profiling Study of Patients With CRC Using NGS Assays |
 | 2027-03-02 | 71 天 | SOPH | 模拟试探仓 | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-03-03 | 72 天 | SCTX | 管线跟踪（不估值） | 财报 | 市场日历（预估，以公司公告为准） |  |
 | 2027-03-04 | 73 天 | IRD | 等待 | 财报 | 市场日历（预估，以公司公告为准） |  |
