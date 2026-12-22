@@ -1,9 +1,16 @@
 # SEC 新文件提醒
 
-检查时间：2026-12-21T18:07:09+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
+检查时间：2026-12-22T16:48:50+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
 
 | 日期 | 公司 | 关注原因 | 级别 | 文件 | 内容 |
 |---|---|---|---|---|---|
+| 2026-12-21 | BFLY | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000126/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-21 | IRTC | 等待 | 低 | [8-K](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000106/irtc-20261221.htm) | 公开披露（Reg FD） |
+| 2026-12-21 | NTRA | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000047/xslF345X06/form4-12212026_081201.xml) | 内部人交易申报 |
+| 2026-12-21 | RDNT | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/790526/000168316826009721/xslF345X06/ownership.xml) | 内部人交易申报 |
+| 2026-12-21 | SOPH | 模拟试探仓 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1840706/000195004726012573/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-21 | SOPH | 模拟试探仓 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1840706/000195004726012544/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-21 | SOPH | 模拟试探仓 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1840706/000195004726012543/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
 | 2026-12-18 | GRAL | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/1699031/000162828026080381/gral-20261216.htm) | 其他事项 |
 | 2026-12-18 | BFLY | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139242/xslF345X06/tm2632294-2_4seq1.xml) | 内部人交易申报 |
 | 2026-12-18 | BFLY | 等待 | 低 | [SCHEDULE 13D/A](https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/xslSCHEDULE_13D_X02/primary_doc.xml) | SCHEDULE 13D/A |

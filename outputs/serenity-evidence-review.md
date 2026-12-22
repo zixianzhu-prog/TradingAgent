@@ -5120,7 +5120,7 @@ NAUT仅有一个报告分部（ReportableSegment），前瞻性声明明确围�
 
 ## NTRA · complete
 
-审查记录：`state/serenity-reviews/NTRA-claude-5f9eb1df1d51755d6038.json`
+审查记录：`state/serenity-reviews/NTRA-claude-904949e70cc76b045900.json`
 
 ### supply_chain_map: pass
 
@@ -5176,11 +5176,13 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 
 ### management_governance: partial
 
-按 Serenity 规则：一手材料尚未证明领导层连续。所给摘录仅为 Form 4 交易记录，未列明现任 CEO 和 CFO，也未披露进行中的调查或未解决的继任事项；这些事项是否存在仍无法确定。现有状态提及关联方投资，但所给摘录没有支持该事项的原文。
+按 Serenity 规则：一手材料尚未证明领导层连续。摘录仅为交易申报，未确认现任 CEO 和 CFO，也未披露正在进行的调查或未解决的继任事项；这些问题仍无法确定。现有状态提及关联方投资，但所给摘录没有支持该事项的原文。
 
-- 缺口：现任 CEO 和 CFO 的身份及在任证据
-- 缺口：调查及继任事项的相关披露
-- 缺口：关联方投资的原始披露
+- 支持 [ev_f2f604a5de30add0](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000047/xslF345X06/form4-12212026_081201.xml) (primary-document): X Director 10% Owner Officer (give title below) X Other (specify below) CO-FOUNDER
+- 缺口：确认现任 CEO 和 CFO 的资料
+- 缺口：足以判断是否存在未结调查的资料
+- 缺口：足以判断 CEO、CFO 或董事会主席是否存在未解决继任事项的资料
+- 缺口：关联方投资的支持性原文
 
 ## NVDA · complete
 

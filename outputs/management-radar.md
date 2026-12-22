@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-21；覆盖 16 家公司、42 名已读取申报人、35 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-22；覆盖 16 家公司、41 名已读取申报人、35 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -9,7 +9,7 @@
 | 紧急重审 | NVDA | 3 | 4 | 0 | 2 | counter_thesis, earnings_validation, management_governance, reputation_risk |
 | 监控 | HTFL | 2 | 5 | 0 | 5 | — |
 | 监控 | ISRG | 2 | 4 | 0 | 4 | — |
-| 监控 | NTRA | 3 | 4 | 0 | 4 | — |
+| 监控 | NTRA | 2 | 4 | 0 | 4 | — |
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
 | 监控 | CBLL | 3 | 3 | 0 | 3 | — |
 | 监控 | SOPH | 3 | 3 | 0 | 3 | — |
@@ -60,14 +60,14 @@
 
 ## NTRA · 监控
 
+- 2026-12-18 · **Sheena Jonathan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000047/xslF345X06/form4-12212026_081201.xml)
+  - 65 shares; value $20,678; code S
 - 2026-12-17 · **Baynes Roy D. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000168073926000017/xslF345X06/form4-12172026_091201.xml)
   - 4,255 shares; value $1,423,935; code S
 - 2026-12-16 · **Baynes Roy D. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000168073926000017/xslF345X06/form4-12172026_091201.xml)
   - 2,614 shares; value $849,550; code S
 - 2026-12-16 · **Sheena Jonathan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000046/xslF345X06/form4-12172026_091204.xml)
   - 520 shares; value $155,651; code S
-- 2026-12-14 · **Chapman Rowan E open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1604821/000178624026000009/xslF345X06/form4-12152026_081202.xml)
-  - 345 shares; value $99,740; code S
 
 ## CAI · 监控
 

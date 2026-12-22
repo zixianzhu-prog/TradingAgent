@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2026-12-21。
+检查日期：2026-12-22。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the
@@ -36,9 +36,9 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | NTRA | wait | 否 | — | — | +34% |
 | RDNT | wait | 否 | — | — | +12% |
 | RXRX | wait | 否 | — | 19 | +27% |
-| SDGR | buy | 是 | — | 35 | +19% |
+| SDGR | starter | 是 | — | 35 | +19% |
 | SOPH | starter | 是 | — | — | +19% |
-| TEM | wait | 否 | — | 74 | +23% |
+| TEM | buy | 否 | — | 74 | +23% |
 
 ## 管线驱动：估值方法不适用
 

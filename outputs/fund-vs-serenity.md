@@ -1,6 +1,6 @@
 # 专业基金行为 vs Serenity 同截止时间对比
 
-> 生成：2026-12-21T17:56:39+00:00。基金信号 273 条，其中有方向 127 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
+> 生成：2026-12-22T16:37:56+00:00。基金信号 273 条，其中有方向 127 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
 
 > 13F 一律从 SEC 申报日开始计算，不使用季度末日期。13D/13G 修订没有足够交易方向信息，保持中性。所有交易均为纸面评测。
 
@@ -9,8 +9,8 @@
 | 指标 | 事前配对 | 事后 10 日内评级 | 历史重评 |
 |---|---:|---:|---:|
 | 信号数 | 32 | 0 | 45 |
-| 20 日 Serenity 成熟方向样本 | 0 | 0 | 16 |
-| 60 日 Serenity 成熟方向样本 | 0 | 0 | 4 |
+| 20 日 Serenity 成熟方向样本 | 0 | 0 | 13 |
+| 60 日 Serenity 成熟方向样本 | 0 | 0 | 3 |
 | 120 日 Serenity 成熟方向样本 | 0 | 0 | 2 |
 
 事后评级仅供回顾，不代表申报时已知，交易日按纽约证券交易所常规休市日计算。历史重评只用信号日当天或之前提交的 10-K/10-Q，按同一规则事后重算，是重建结果而不是当时有人看到的评级，不并入事前配对。重评时摘录引文的模型可能已经知道后来的结果（前视偏差），模型只摘原文、由代码判分，影响较小但不能排除。
@@ -115,7 +115,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 专业基金 | 127 | 52% | -2.8% | +1.6% | -12.3% | -3.9% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 124 | 55% | -5.0% | +1.6% | -10.4% | -3.9% |
+| 固定种子随机组合 | 122 | 54% | -5.2% | +1.5% | -10.4% | -3.9% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -127,7 +127,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 专业基金 | 11 | 45% | -7.9% | -7.9% | -21.3% | -5.0% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 11 | 45% | -3.0% | -3.0% | -21.3% | -5.0% |
+| 固定种子随机组合 | 10 | 50% | +3.6% | +3.6% | -17.3% | -5.5% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -139,7 +139,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 专业基金 | 8 | 12% | -32.5% | -32.5% | -34.5% | -3.4% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 8 | 62% | +2.3% | +2.3% | -27.8% | -3.4% |
+| 固定种子随机组合 | 7 | 71% | +16.1% | +16.1% | -22.1% | -3.3% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -186,7 +186,9 @@
 
 ### TEM · 2026-11-16 · 20日 · 专业基金
 - 2026-11-30 · Personalis shareholder vote（无链接）
+- 2026-12-02 · Jacob Mercer: Tempus AI Studies Selected for SABCS 2026 Poster Spotlight Presentations（[来源](https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQV9zbjFTdUtfY0VqWF9TZ3lUU0tGOTdGUHVKSUhrNEtDTGNDRjJCUUMwSW1FZEVtWHp0WDE4eVFKcHZxT05XbWlyNjJlQzhybDVLTnpXTVU5Yk5zcGIxbWg5djhRdHAwaGNN?oc=5)）
 
 ### TEM · 2026-11-16 · 20日 · 专业基金
 - 2026-11-30 · Personalis shareholder vote（无链接）
+- 2026-12-02 · Jacob Mercer: Tempus AI Studies Selected for SABCS 2026 Poster Spotlight Presentations（[来源](https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQV9zbjFTdUtfY0VqWF9TZ3lUU0tGOTdGUHVKSUhrNEtDTGNDRjJCUUMwSW1FZEVtWHp0WDE4eVFKcHZxT05XbWlyNjJlQzhybDVLTnpXTVU5Yk5zcGIxbWg5djhRdHAwaGNN?oc=5)）
 

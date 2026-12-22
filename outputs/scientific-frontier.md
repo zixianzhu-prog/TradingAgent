@@ -1,15 +1,17 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-21。OpenAlex 论文 643 篇，PubMed 独立记录 41 条；目标研究机构相关 26 篇，直接公司提及 2 篇。
+> 截至 2026-12-22。OpenAlex 论文 675 篇，PubMed 独立记录 41 条；目标研究机构相关 28 篇，直接公司提及 2 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
 | 日期 | 方向 | 论文 | 机构 | 公司关系 | 优先级 |
 |---|---|---|---|---|---:|
 | 2026-11-27 | AI drug discovery | [Generating proteins with computationally predicted functions and multiple states via multimodal diffusion](https://doi.org/10.1038/s42256-026-01329-2) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology, Harvard University | — | 71 |
+| 2026-12-21 | Protein and antibody design | [Boltz-1: democratizing biomolecular interaction modeling](https://doi.org/10.1038/s41592-026-03389-z) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology | — | 66 |
 | 2026-11-27 | AI drug discovery | [Expanding antimicrobial chemical space by engineering drug safety](https://doi.org/10.1038/s41467-026-78959-y) | Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology, Vidyasirimedhi Institute of Science and Technology | — | 60 |
 | 2026-12-07 | Novel therapeutic platforms | [NF1 modulates microtubule repair and sensitivity to antibody–drug conjugates](https://doi.org/10.1038/s43018-026-01233-z) | Inserm, Université Paris-Saclay, Institut Gustave Roussy | — | 55 |
 | 2026-11-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 54 |
+| 2026-12-21 | AI drug discovery | [Machine Learning Unveils Proteomic Signatures of Recurrent Bone Stress Injuries in Female Athletes](https://doi.org/10.1093/jbmr/zjag181) | University of Oregon, Oregon Center For Applied Science (United States), Boston Children's Hospital | — | 54 |
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
 | 2026-12-07 | Protein and antibody design | [BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks](https://doi.org/10.48550/arxiv.2612.10537) | Stanford University, University of Southern California, Carnegie Mellon University | — | 50 |
 | 2026-11-26 | Protein and antibody design | [Modeling Protein Evolution with Generative Models: From Extant Sequence Data to Evolutionary Dynamics](https://doi.org/10.1007/s00239-026-10369-6) | University of British Columbia, Michael Smith Laboratories, Centre National de la Recherche Scientifique | — | 48 |
@@ -27,19 +29,13 @@
 | 2026-12-17 | Precision oncology and clinical genomics | [Cell-Free DNA as a Window Into the Tumor Microenvironment During Radiotherapy](https://doi.org/10.1016/j.semradonc.2026.151078) | Mayo Clinic, Institute for Stem Cell Biology and Regenerative Medicine, Stanford University | — | 43 |
 | 2026-12-18 | Novel therapeutic platforms | [Targeting the sweet coat: glycan-directed chimeric antigen receptor-T cell therapies for cancer](https://doi.org/10.1038/s12276-026-01913-x) | Harvard University, Massachusetts General Hospital, Mass General Brigham | — | 43 |
 | 2026-12-18 | Novel therapeutic platforms | [Revealing the hidden proteome with AlphaNovo](https://doi.org/10.64898/2026.12.17.774742) | Max Planck Institute of Biochemistry, Howard Hughes Medical Institute, Harvard University | — | 43 |
+| 2026-12-18 | Protein and antibody design | [Quantitative mapping of antigen specificity in adaptive immune repertoire embedding spaces](https://doi.org/10.1038/s44488-026-00038-4) | Oslo University Hospital, University of Oslo, Sapienza University of Rome | — | 43 |
 | 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
 | 2026-11-24 | AI drug discovery | [ZipAEr: A compressive convolutional autoencoder for high-dimensional spatial omics data at subcellular resolution](https://doi.org/10.1186/s12859-026-06682-y) | The University of Texas at San Antonio Health Science Center, Washington University in St. Louis, United States Department of Veterans Affairs | — | 42 |
 | 2026-11-22 | AI drug discovery | [Disruption of the TCF7L1‐TLE3 Complex by Sulforaphane De‐Represses TFRC Transcription to Overcome Chemoresistance Through Ferroptosis in Pancreatic Cancer](https://doi.org/10.1002/advs.78876) | State Key Laboratory of Chemical Resource Engineering, Beijing University of Chemical Technology, BaiCheng Normal University | — | 40 |
 | 2026-11-23 | Protein and antibody design | [Next-generation multispecific antibodies for oncology: mechanisms and clinical translation](https://doi.org/10.1038/s41392-026-03076-7) | Central South University, Xiangya Hospital Central South University, Shandong University | — | 40 |
 | 2026-11-26 | Novel therapeutic platforms | [Medicinal plants as neuroprotective agents: multi-omics and epigenetic insights from ethnopharmacology](https://doi.org/10.3389/fphar.2026.1926196) | Czech Academy of Sciences, Czech Academy of Sciences, Institute of Experimental Botany, Liverpool John Moores University | — | 40 |
 | 2026-11-28 | Precision oncology and clinical genomics | [Patient-Derived Advanced Tumor Models for Functional Drug Screening: From Construction to Precision Oncology](https://doi.org/10.7150/ijbs.139213) | Zhejiang Provincial People's Hospital, Second Affiliated Hospital of Anhui Medical University, Hangzhou Medical College | — | 40 |
-| 2026-11-28 | AI drug discovery | [New drug delivery systems in periodontal regenerative medicine](https://doi.org/10.1111/prd.70114) | Harvard University, Wyss Institute for Biologically Inspired Engineering, McGill University | — | 40 |
-| 2026-11-28 | Precision oncology and clinical genomics | [Technology Empowered Cancer Exposomics: An Exposure Damage Carcinogenesis Continuum for Precision Oncology](https://doi.org/10.1002/adon.70012) | University of Electronic Science and Technology of China, Sichuan Cancer Hospital, National University of Singapore | — | 40 |
-| 2026-12-01 | Protein and antibody design | [Tissue reconstruction with generative AI](https://doi.org/10.1038/s41592-026-03332-2) | École Polytechnique Fédérale de Lausanne, SIB Swiss Institute of Bioinformatics | — | 40 |
-
-## 数据源警告
-
-- OpenAlex / precision_oncology：TimeoutError: The read operation timed out
 
 ## 下一验证步骤
 

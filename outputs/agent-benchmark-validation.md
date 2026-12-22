@@ -6,9 +6,9 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 409 | 29 | -0.12% | +0.15% | -0.27% | -1.79% | -0.70% | +49.63% | 可进行描述性评估 |
-| 5 | 345 | 25 | -1.11% | +1.49% | -2.60% | -5.89% | -2.43% | +58.26% | 可进行描述性评估 |
-| 20 | 107 | 10 | -4.19% | +7.16% | -11.36% | -13.44% | -4.95% | +47.66% | 可进行描述性评估 |
+| 1 | 425 | 30 | -0.20% | +0.10% | -0.30% | -1.81% | -0.72% | +50.35% | 可进行描述性评估 |
+| 5 | 361 | 26 | -0.71% | +1.46% | -2.17% | -5.64% | -2.33% | +57.89% | 可进行描述性评估 |
+| 20 | 123 | 11 | -3.44% | +7.03% | -10.46% | -12.68% | -4.31% | +50.41% | 可进行描述性评估 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 
@@ -18,21 +18,21 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 26 | -0.084 | 0.359 | -1.19 | 35% |
+| 1 | 综合分 | 27 | -0.058 | 0.379 | -0.79 | 37% |
 | 1 | 新闻分 | 25 | -0.031 | 0.310 | -0.50 | 48% |
-| 1 | 技术分 | 26 | -0.075 | 0.437 | -0.87 | 50% |
-| 1 | Kronos分 | 26 | +0.022 | 0.272 | +0.42 | 50% |
-| 1 | 20日动量基线 | 26 | +0.015 | 0.358 | +0.21 | 58% |
-| 5 | 综合分 | 22 | -0.062 | 0.340 | -0.85 | 45% |
-| 5 | 新闻分 | 21 | -0.097 | 0.252 | -1.76 | 29% |
-| 5 | 技术分 | 22 | -0.035 | 0.353 | -0.46 | 45% |
-| 5 | Kronos分 | 22 | +0.146 | 0.228 | +3.01 | 82% |
-| 5 | 20日动量基线 | 22 | +0.007 | 0.339 | +0.09 | 45% |
-| 20 | 综合分 | 7 | -0.259 | 0.173 | —（<10日） | 14% |
-| 20 | 新闻分 | 6 | -0.377 | 0.261 | —（<10日） | 0% |
-| 20 | 技术分 | 7 | -0.166 | 0.228 | —（<10日） | 29% |
-| 20 | Kronos分 | 7 | +0.036 | 0.156 | —（<10日） | 43% |
-| 20 | 20日动量基线 | 7 | -0.235 | 0.308 | —（<10日） | 29% |
+| 1 | 技术分 | 27 | -0.051 | 0.446 | -0.59 | 52% |
+| 1 | Kronos分 | 27 | +0.044 | 0.289 | +0.79 | 52% |
+| 1 | 20日动量基线 | 27 | -0.013 | 0.378 | -0.17 | 56% |
+| 5 | 综合分 | 23 | -0.073 | 0.336 | -1.04 | 43% |
+| 5 | 新闻分 | 22 | -0.076 | 0.265 | -1.34 | 32% |
+| 5 | 技术分 | 23 | -0.053 | 0.356 | -0.72 | 43% |
+| 5 | Kronos分 | 23 | +0.138 | 0.227 | +2.93 | 78% |
+| 5 | 20日动量基线 | 23 | -0.007 | 0.337 | -0.10 | 43% |
+| 20 | 综合分 | 8 | -0.267 | 0.162 | —（<10日） | 12% |
+| 20 | 新闻分 | 7 | -0.383 | 0.239 | —（<10日） | 0% |
+| 20 | 技术分 | 8 | -0.166 | 0.212 | —（<10日） | 25% |
+| 20 | Kronos分 | 8 | +0.053 | 0.153 | —（<10日） | 50% |
+| 20 | 20日动量基线 | 8 | -0.208 | 0.295 | —（<10日） | 25% |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
 
@@ -42,9 +42,9 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 26 | -0.54% | 35% |
-| 5 | 22 | -1.82% | 50% |
-| 20 | 7 | -6.49% | 14% |
+| 1 | 27 | -0.38% | 37% |
+| 5 | 23 | -1.81% | 48% |
+| 20 | 8 | -6.14% | 12% |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
 
@@ -54,14 +54,15 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 136 | 23 | +0.15% | [-0.66%, +0.87%] |
-| 1 | watch | 256 | 29 | -0.49% | [-1.38%, +0.35%] |
-| 1 | reject | 17 | 17 | -0.26% | [-1.09%, +0.50%] |
-| 5 | research-ready | 108 | 19 | -1.58% | [-3.35%, +0.27%] |
-| 5 | watch | 224 | 25 | -3.30% | [-4.99%, -1.45%] |
-| 5 | reject | 13 | 13 | +0.94% | [-0.61%, +2.27%] |
+| 1 | research-ready | 143 | 24 | +0.09% | [-0.66%, +0.81%] |
+| 1 | watch | 264 | 30 | -0.52% | [-1.39%, +0.26%] |
+| 1 | reject | 18 | 18 | -0.19% | [-0.99%, +0.51%] |
+| 5 | research-ready | 115 | 20 | -1.06% | [-2.96%, +0.86%] |
+| 5 | watch | 232 | 26 | -2.93% | [-4.73%, -1.05%] |
+| 5 | reject | 14 | 14 | +1.26% | [-0.30%, +2.53%] |
 | 20 | research-ready | 18 | 5 | -20.33% | [-23.83%, -17.67%] |
-| 20 | watch | 89 | 10 | -9.54% | [-12.90%, -6.46%] |
+| 20 | watch | 104 | 11 | -8.87% | [-11.94%, -6.13%] |
+| 20 | reject | 1 | 1 | +1.47% | 预测日不足 |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
 | 120 | 等待数据 | 0 | 0 | 等待数据 | — |
 
@@ -405,6 +406,10 @@
 - 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
 - 2026-12-18 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WFMZ.com), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQNFBmUmN2cDIxT1h0SDlOazRrZTVJb0NvMjB1NkxNbTc5Q0l2Y3ZPam1vZmJ6MVZZLW9BUEpYMWVSMktLbU40NVZYTW8zSHMzV2ROdnBFNnFDa2h4Uk04aVZBMFpuUFZSREpVd05Day03cmFvZDlqN0pHamd4cHFFaXJwWnBvc3MtU2xwS2NMUFlucXo2b29Zc19RLVNPWTA0Umd4bHdWZHIzanY2TUViSFpwbXRfenBlMlI2eGNTcm5jVjVfMHhFYXladlNjMWNqaTJHQ1MtcFVCNC1NREFrdVdVYzNvd0lxV09neTBOQnk3RkMwUVdGdnZHMzZqLTRmQnVST1NoWHNxNU10S3gxSHd4YmZlaDZ2b1k3YkI3eXFZdXhRR0VnZU9vaw?oc=5)）
 
+### CAI · 2026-11-23 · 20日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
+- 2026-12-18 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WFMZ.com), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQNFBmUmN2cDIxT1h0SDlOazRrZTVJb0NvMjB1NkxNbTc5Q0l2Y3ZPam1vZmJ6MVZZLW9BUEpYMWVSMktLbU40NVZYTW8zSHMzV2ROdnBFNnFDa2h4Uk04aVZBMFpuUFZSREpVd05Day03cmFvZDlqN0pHamd4cHFFaXJwWnBvc3MtU2xwS2NMUFlucXo2b29Zc19RLVNPWTA0Umd4bHdWZHIzanY2TUViSFpwbXRfenBlMlI2eGNTcm5jVjVfMHhFYXladlNjMWNqaTJHQ1MtcFVCNC1NREFrdVdVYzNvd0lxV09neTBOQnk3RkMwUVdGdnZHMzZqLTRmQnVST1NoWHNxNU10S3gxSHd4YmZlaDZ2b1k3YkI3eXFZdXhRR0VnZU9vaw?oc=5)）
+
 ### NVDA · 2026-11-23 · 1日
 - 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
 - 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
@@ -419,6 +424,18 @@
 - 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
 - 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### NVDA · 2026-11-23 · 20日
+- 2026-11-23 · NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)）
+- 2026-11-24 · Reporters grill Blanche over handling of Huang affair, Nvidia chip exports - The Hill（The Hill，[来源](https://news.google.com/rss/articles/CBMimgFBVV95cUxPS2RhQmxVTmItNkxnR1ZiYzFUWm10MGhsNS1tc0ZxLU81RGRteDBPanZMemFybkxOQUw0MFdSOHVVQnJxSDQtS2NRaGpuTkFHTF9KMGFLWGhHcXYyUno4V2xKNHFvUmlScFpkU1U0MnRiOXJFNjNpTFd5S0JKMkw5MkRiOE5vMkZpRS14YXJ5WTdybTdjWHdmVzRB0gGfAUFVX3lxTFBXLTFGazlhY2hQTDB2aXAyYUVQc1RHTWI0MHpzRUM5UGVvYnlhSThhd0pnVlg1RDlMODY3bXZiN3puM1FDRHAybHNBenFDa0FfWGFPREM4TmZQTllSRm1YdG9ER2x0SXFKcGRLancwVGV4QjlIV0RJY1hFOHFCY0xHMjkwbjk4bGhQT291eFNxRWxvUEFLNVRwcFdTUUpHUQ?oc=5)）
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+- 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
 
 ### GEHC · 2026-11-24 · 1日
 - 2026-11-24 · What Is GE HealthCare Technologies (GEHC) Signaling With Its RSNA 2026 AI Push?（newswire (Yahoo Finance), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMipAFBVV95cUxNV2pkdlhMaDMzN3otdWQzVjdYbnd2cW9qVjhDSFQtV0tVOXdHN3pacWtxa2ZiUWc5dTJIQlFhamJMQzdXb2VDWXpOdjUtRk5qQzRaMmExcWFla2dHZ2R0b0VndW1VX1U2ZHJKN2pic1ZFX3RVX0Q3T2ExNzhIdHZyRHJZSFFvQmJ4X05jdEZ0V3RxRHNHUS15QmVPdmpCYzNZc2V3cw?oc=5)）

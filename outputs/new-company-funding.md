@@ -2,7 +2,7 @@
 
 我们追踪的核心人物出现在 1 家新融资公司的 Form D 里（已售合计 $237,523,833）。
 
-前沿候选 2 家，已售金额合计 $3,058,564；公司名 AI 关键词但未匹配前沿 168 家。
+前沿候选 2 家，已售金额合计 $3,058,564；公司名 AI 关键词但未匹配前沿 176 家。
 
 0 份旧记录缺少关联人，无法进行人名匹配。已售金额按公司取已售最高的一份申报，不累加修订；未知金额按零计，金额并非估值。未查到股票代码不等于确认未上市。
 
@@ -10,7 +10,7 @@
 
 ## 科学家参与的新融资公司
 
-共 168 家；OpenAlex 已缓存 1314 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
+共 176 家；OpenAlex 已缓存 1393 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
 
 - Pathos AI, Inc.：已售 $237,523,833；[Form D](https://www.sec.gov/Archives/edgar/data/1967854/000196785426000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Iker Huerga / [Iker Huerga](https://openalex.org/A5046875593)；近 5 年论文 10 篇；主题：Advanced Breast Cancer Therapies, Breast Cancer Treatment Studies, Cancer-related Molecular Pathways, Breast cancer, Cancer research, Cancer；匹配机构：无；引用最多的近 5 年论文：[Long-term breast cancer response to CDK4/6 inhibition defined by TP53-mediated geroconversion](https://doi.org/10.1016/j.ccell.2024.09.009)。
@@ -75,6 +75,9 @@
   - 唯一同名作者，需人工确认：TIMOTHY E. SWEENEY / [Timothy E. Sweeney](https://openalex.org/A5058341211)；近 5 年论文 51 篇；主题：COVID-19 Clinical Research Studies, Intensive care medicine, Medicine, Clinical Practice, Clinical trial, Disease；匹配机构：无；引用最多的近 5 年论文：[Redefining critical illness](https://doi.org/10.1038/s41591-022-01843-x)。
   - 唯一同名作者，需人工确认：FLORIAN KAINZINGER / [Florian Kainzinger](https://openalex.org/A5005657707)；近 5 年论文 1 篇；主题：Travel-related health issues, Coronavirus disease 2019 (COVID-19), Medicine, Test (biology), Biology, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[International biathlon season during the COVID-19 pandemic was based on frequent on-site PCR-testing protocol with rapid result management](https://doi.org/10.3389/fspor.2023.1217463)。
   - 唯一同名作者，需人工确认：DAVID PERSING / [David H. Persing](https://openalex.org/A5108274306)；近 5 年论文 12 篇；主题：Molecular diagnostics, Coronavirus disease 2019 (COVID-19), Infectious disease (medical specialty), Biology, Medicine, Disease；匹配机构：无；引用最多的近 5 年论文：[Forty Years of Molecular Diagnostics for Infectious Diseases](https://doi.org/10.1128/jcm.02446-21)。
+- Nyra Medical, Inc.：已售 $47,415,938；[Form D](https://www.sec.gov/Archives/edgar/data/1955347/000195534726000003/primary_doc.xml)。
+  - 同名 2 人之一，需人工确认：Gowri Raman / [Gowri Raman](https://openalex.org/A5112622922)；近 5 年论文 1 篇；主题：Dialysis and Renal Disease Management, Chronic Kidney Disease and Diabetes, Medicine, Family medicine, Kidney disease, Health care；匹配机构：无；引用最多的近 5 年论文：[Kidney supportive care in Australia and New Zealand: an Australian and New Zealand Society of Nephrology (ANZSN) and Australian and New Zealand Society of Palliative Medicine (ANZSPM) guidance document](https://doi.org/10.1111/imj.70463)。
+  - 同名 2 人之一，需人工确认：Gowri Raman / [Gowri Raman](https://openalex.org/A5062282892)；近 5 年论文 2 篇；主题：Health Systems, Economic Evaluations, Quality of Life, Health technology, Health care, Medicine, Medical education, Alternative medicine；匹配机构：无；引用最多的近 5 年论文：[Emerging healthcare interventions: Patient-Centered Outcomes Research Institute’s programmatic initiative](https://doi.org/10.1017/s0266462323000284)。
 - QurAlis Corp：已售 $41,014,940；[Form D](https://www.sec.gov/Archives/edgar/data/1811817/000092963826004746/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Johannes Fruehauf / [Johannes H. Fruehauf](https://openalex.org/A5045244384)；近 5 年论文 1 篇；主题：Biology, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Life Science Incubation at LabCentral/BioLabs with Partners Extending from the USA to Europe](https://doi.org/10.1007/164_2024_727)。
   - 唯一同名作者，需人工确认：Cillian King / [Cillian R. King](https://openalex.org/A5083634558)；近 5 年论文 2 篇；主题：Wnt/β-catenin signaling in development and cancer, Genetics and Neurodevelopmental Disorders, Biology, Cell biology, Genetics；匹配机构：无；引用最多的近 5 年论文：[Common DISC1 Polymorphisms Disrupt Wnt/GSK3β Signaling and Brain Development](https://doi.org/10.1016/j.neuron.2025.04.021)。
@@ -82,6 +85,9 @@
 - Estuary Biotherapeutics, Inc.：已售 $40,654,685；[Form D](https://www.sec.gov/Archives/edgar/data/2138862/000213886226000003/primary_doc.xml)。
   - 同名 3 人之一，需人工确认：Jacob Bauer / [Jacob Bauer](https://openalex.org/A5050333946)；近 5 年论文 11 篇；主题：Function (biology), Biochemical engineering, Biochemistry, Chemistry, Biology, Cell biology；匹配机构：无；引用最多的近 5 年论文：[Glucose Oxidase, an Enzyme “Ferrari”: Its Structure, Function, Production and Properties in the Light of Various Industrial and Biotechnological Applications](https://doi.org/10.3390/biom12030472)。
   - 同名 3 人之一，需人工确认：Jacob Bauer / [Jacob N. Bauer](https://openalex.org/A5080805985)；近 5 年论文 1 篇；主题：Altruism (biology)；匹配机构：无；引用最多的近 5 年论文：[What’s effective altruism? A philosopher explains](https://doi.org/10.64628/aai.fkqdadn9p)。
+- Mediar Therapeutics, Inc.：已售 $37,849,815；[Form D](https://www.sec.gov/Archives/edgar/data/1766784/000176678426000003/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Rahul Ballal / [Rahul D. Ballal](https://openalex.org/A5028239740)；近 5 年论文 1 篇；主题：Genomics, phytochemicals, and oxidative stress, Bone morphogenetic protein 6, Internal medicine, Chemistry, Biology, Medicine；匹配机构：无；引用最多的近 5 年论文：[IMR‐261, A NOVEL, ORAL NRF2 ACTIVATOR, REDUCES IRON OVERLOAD IN AN EXPERIMENTAL MOUSE MODEL BY ACTIVATING BMP6‐MEDIATED HEPCIDIN SYNTHESIS](https://doi.org/10.1097/01.hs9.0000849096.76572.19)。
+  - 唯一同名作者，需人工确认：Cassidy Blundell / [Cassidy Blundell](https://openalex.org/A5027424603)；近 5 年论文 1 篇；主题：3D Printing in Biomedical Research, Biology, Cell biology, Cancer research, Genetics；匹配机构：无；引用最多的近 5 年论文：[A microphysiological model of human trophoblast invasion during implantation](https://doi.org/10.1038/s41467-022-28663-4)。
 - Traversal Health, Inc.：已售 $36,984,994；[Form D](https://www.sec.gov/Archives/edgar/data/2167471/000216747126000001/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：Stephen Schleicher / [Stephen M. Schleicher](https://openalex.org/A5110951492)；近 5 年论文 27 篇；主题：Dermatology and Skin Diseases, Medicine, Pharmacology, Internal medicine, Alternative medicine, Dermatological diseases and infestations；匹配机构：无；引用最多的近 5 年论文：[The regulatory T cell-selective interleukin-2 receptor agonist rezpegaldesleukin in the treatment of inflammatory skin diseases: two randomized, double-blind, placebo-controlled phase 1b trials](https://doi.org/10.1038/s41467-024-53384-1)。
   - 同名 2 人之一，需人工确认：Stephen Schleicher / [Stephen M. Schleicher](https://openalex.org/A5084028330)；近 5 年论文 1 篇；主题：Cancer and Skin Lesions, Medicine, Cancer research, Computational biology, Cell biology, Molecular biology；匹配机构：无；引用最多的近 5 年论文：[A case report on the pathogenesis of BAP1 inactivating melanocytomas (BIMTs)](https://doi.org/10.1016/j.jdcr.2026.08.048)。
@@ -115,10 +121,17 @@
   - 唯一同名作者，需人工确认：Alex Andrianopoulos / [Alex Andrianopoulos](https://openalex.org/A5023498470)；近 5 年论文 6 篇；主题：Biochemical engineering, Biology, Microbiology, Chemistry, Biochemistry, Fungal and yeast genetics research；匹配机构：无；引用最多的近 5 年论文：[Tangled Tales of Mycelium and Architecture: Learning From Failure](https://doi.org/10.3389/fbuil.2022.805292)。
 - Allyx Therapeutics, Inc.：已售 $27,927,729；[Form D](https://www.sec.gov/Archives/edgar/data/1865257/000186525726000005/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Stephen Strittmatter / [Stephen M. Strittmatter](https://openalex.org/A5026147594)；近 5 年论文 68 篇；主题：Alzheimer's disease research and treatments, Genetic Associations and Epidemiology, Biology, Disease, Alzheimer's disease, Genetics；匹配机构：无；引用最多的近 5 年论文：[New insights into the genetic etiology of Alzheimer’s disease and related dementias](https://doi.org/10.1038/s41588-022-01024-z)。
+- Auron Therapeutics, Inc.：已售 $27,289,180；[Form D](https://www.sec.gov/Archives/edgar/data/1746139/000174613926000003/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Katharine Yen / [Katharine E. Yen](https://openalex.org/A5053897548)；近 5 年论文 9 篇；主题：Metabolism and Genetic Disorders, Neurological diseases and metabolism, Internal medicine, Medicine, Biology, Genetics；匹配机构：无；引用最多的近 5 年论文：[Enasidenib treatment in two individuals with D-2-hydroxyglutaric aciduria carrying a germline IDH2 mutation](https://doi.org/10.1038/s41591-023-02382-9)。
+  - 同名 2 人之一，需人工确认：Anna French / [Anna French](https://openalex.org/A5102788481)；近 5 年论文 1 篇；主题：Tissue Engineering and Regenerative Medicine, Medicine, Internal medicine, Chemistry, Biology；匹配机构：无；引用最多的近 5 年论文：[Enhancement of Subcutaneous Islet Transplant Performance by Collagen 1 Gel](https://doi.org/10.1177/09636897241283728)。
+  - 唯一同名作者，需人工确认：Victoria Richon / [Victoria M. Richon](https://openalex.org/A5027363771)；近 5 年论文 2 篇；主题：Asthma and respiratory diseases, PARP inhibition in cancer therapy, Biology, Cancer research, Cell biology, Molecular biology；匹配机构：无；引用最多的近 5 年论文：[The PARP14 inhibitor RBN-3143 suppresses lung inflammation in preclinical models](https://doi.org/10.1183/13993003.congress-2022.4642)。
 - ExtRNA, Inc.：已售 $19,012,451；[Form D](https://www.sec.gov/Archives/edgar/data/2168463/000216846326000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Erkin Kuru / [Erkin Kuru](https://openalex.org/A5077491347)；近 5 年论文 9 篇；主题：DNA and Nucleic Acid Chemistry, Combinatorial chemistry, Chemistry, Computational biology, Biochemistry, Biology；匹配机构：无；引用最多的近 5 年论文：[Template-independent enzymatic synthesis of RNA oligonucleotides](https://doi.org/10.1038/s41587-024-02244-w)。
 - Magnus Medical, Inc.：已售 $18,999,988；[Form D](https://www.sec.gov/Archives/edgar/data/2057312/000205731226000003/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Brandon Bentzley / [Brandon S. Bentzley](https://openalex.org/A5083001883)；近 5 年论文 23 篇；主题：Neuroscience and Neuropharmacology Research, Biology, Artificial intelligence, Biochemistry, Medicine, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[Opponent control of reinforcement by striatal dopamine and serotonin](https://doi.org/10.1038/s41586-024-08412-x)。
+- BioSkryb Genomics, Inc.：已售 $18,639,394；[Form D](https://www.sec.gov/Archives/edgar/data/2170570/000217057026000001/primary_doc.xml)。
+  - 同名 2 人之一，需人工确认：David Seldin / [David C. Seldin](https://openalex.org/A5026644077)；近 5 年论文 1 篇；主题：Signaling Pathways in Disease, Cell biology, Biology, Molecular biology, Genetics；匹配机构：无；引用最多的近 5 年论文：[Regulation of Mouse CK2α (Csnk2a1) Promoter Expression In Vitro and in Cell Lines](https://doi.org/10.3390/kinasesphosphatases3030015)。
+  - 唯一同名作者，需人工确认：Charles Gawad / [Charles Gawad](https://openalex.org/A5019447793)；近 5 年论文 11 篇；主题：Cancer Genomics and Diagnostics, Genomics and Phylogenetic Studies, Biology, Genetics, Computational biology, Cancer Cells and Metastasis；匹配机构：无；引用最多的近 5 年论文：[Single-cell genome sequencing of human neurons identifies somatic point mutation and indel enrichment in regulatory elements](https://doi.org/10.1038/s41588-022-01180-2)。
 - Dandelion Health Inc.：已售 $18,402,073；[Form D](https://www.sec.gov/Archives/edgar/data/2015969/000201596926000004/primary_doc.xml)。
   - 同名 3 人之一，需人工确认：Elliott Green / [Elliott D. Green](https://openalex.org/A5060399805)；近 5 年论文 16 篇；主题：Medicine, Biology, Chemistry, Biochemistry, Indigenous Health, Education, and Rights；匹配机构：无；引用最多的近 5 年论文：[Industrialization and Assimilation: Understanding Ethnic Change in the Modern World](https://doi.org/10.1017/9781009268356)。
   - 同名 3 人之一，需人工确认：Elliott Green / [Elliott D. Green](https://openalex.org/A5040276681)；近 5 年论文 1 篇；主题：Biology；匹配机构：无；引用最多的近 5 年论文：[Cases of Non-industrialization in Africa: Somalia and Uganda](https://doi.org/10.1017/9781009268356.006)。
@@ -401,8 +414,6 @@
   - 唯一同名作者，需人工确认：James A. Foote / [James A. Foote](https://openalex.org/A5030117000)；近 5 年论文 2 篇；主题：Medicine；匹配机构：无；引用最多的近 5 年论文：[Perioperative Outcomes Using Single-Fire Stapler](https://doi.org/10.1007/s11695-024-07357-4)。
 - Vantage Health, Inc.：已售 $2,525,000；[Form D](https://www.sec.gov/Archives/edgar/data/2157570/000215757026000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Sukhjit Takhar / [Sukhjit S. Takhar](https://openalex.org/A5016320922)；近 5 年论文 1 篇；主题：Virology and Viral Diseases, Medicine, Environmental health, Chemistry, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Epidemiologic and Clinical Characteristics of Monkeypox Cases – United States, May 17 - July 22, 2022](https://doi.org/10.1016/j.annemergmed.2022.11.009)。
-- Pierrepont Therapeutics, Inc.：已售 $2,409,876；[Form D](https://www.sec.gov/Archives/edgar/data/2019360/000201936026000003/primary_doc.xml)。
-  - 唯一同名作者，需人工确认：Daniel DiPietro / [Daniel M. DiPietro](https://openalex.org/A5009883096)；近 5 年论文 4 篇；主题：Artificial intelligence, Machine learning, Genetic programming, Mental Health via Writing, Mental health, Medicine；匹配机构：无；引用最多的近 5 年论文：[Symplectically Integrated Symbolic Regression of Hamiltonian Dynamical Systems](https://doi.org/10.48550/arxiv.2209.01521)。
 - Key Proteo, Inc.：已售 $2,330,000；[Form D](https://www.sec.gov/Archives/edgar/data/1977784/000197778426000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：SIHOUN HAHN / [Sihoun Hahn](https://openalex.org/A5013910778)；近 5 年论文 37 篇；主题：Genomics and Rare Diseases, Metabolism and Genetic Disorders, Medicine, Family medicine, Internal medicine, Environmental health；匹配机构：无；引用最多的近 5 年论文：[Expanded Newborn Screening Using Genome Sequencing for Early Actionable Conditions](https://doi.org/10.1001/jama.2024.19662)。
 - Accufy Diagnostics, Inc.：已售 $2,000,000；[Form D](https://www.sec.gov/Archives/edgar/data/2089723/000208972326000001/primary_doc.xml)。
@@ -482,6 +493,13 @@
   - 同名 3 人之一，需人工确认：Rishi Puri / [Rishi Puri](https://openalex.org/A5087247030)；近 5 年论文 319 篇；主题：Lipoproteins and Cardiovascular Health, Atherosclerosis and Cardiovascular Diseases, Medicine, Internal medicine, Alternative medicine, Cardiac Valve Diseases and Treatments；匹配机构：无；引用最多的近 5 年论文：[Effect of Evolocumab on Coronary Plaque Phenotype and Burden in Statin-Treated Patients Following Myocardial Infarction](https://doi.org/10.1016/j.jcmg.2022.03.002)。
   - 同名 3 人之一，需人工确认：Rishi Puri / [Rishi Puri](https://openalex.org/A5029320882)；近 5 年论文 3 篇；主题：Medicine, Internal medicine, Cardiac Valve Diseases and Treatments, Intensive care medicine, Cancer, Selection (genetic algorithm)；匹配机构：无；引用最多的近 5 年论文：[Direct oral anticoagulants vs. warfarin for left ventricular thrombus](https://doi.org/10.1093/ehjopen/oeaf166)。
   - 同名 3 人之一，需人工确认：Rishi Puri / [Rishi Puri](https://openalex.org/A5139206234)；近 5 年论文 7 篇；主题：Cardiac Valve Diseases and Treatments, Aortic Disease and Treatment Approaches, Medicine, Internal medicine, valvular heart disease, Medical imaging；匹配机构：无；引用最多的近 5 年论文：[Outcomes of Transcatheter TricValve Valve Implantation in Patients With Prior Failed Tricuspid Valve Intervention](https://doi.org/10.1016/j.jacadv.2026.103226)。
+- Surgical Caregivers of Fort Worth, LLC：已售 $1,162,000；[Form D](https://www.sec.gov/Archives/edgar/data/1463790/000146379026000002/primary_doc.xml)。
+  - 同名 2 人之一，需人工确认：Jennifer Chavez / [Jennifer V. Chavez](https://openalex.org/A5052615011)；近 5 年论文 29 篇；主题：Gut microbiota and health, Medicine, Biology, Maternal and Neonatal Healthcare, Health equity, Public health；匹配机构：无；引用最多的近 5 年论文：[Through the Looking-Glass: Psychoneuroimmunology and the Microbiome-Gut-Brain Axis in the Modern Antiretroviral Therapy Era](https://doi.org/10.1097/psy.0000000000001133)。
+  - 同名 2 人之一，需人工确认：Jennifer Chavez / [Jennifer V. Chavez](https://openalex.org/A5052615011)；近 5 年论文 29 篇；主题：Gut microbiota and health, Medicine, Biology, Maternal and Neonatal Healthcare, Health equity, Public health；匹配机构：无；引用最多的近 5 年论文：[Through the Looking-Glass: Psychoneuroimmunology and the Microbiome-Gut-Brain Axis in the Modern Antiretroviral Therapy Era](https://doi.org/10.1097/psy.0000000000001133)。
+- Cadenza Bio, Inc.：已售 $1,023,266；[Form D](https://www.sec.gov/Archives/edgar/data/2083534/000208353426000001/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Michael Panzara / [Michael A. Panzara](https://openalex.org/A5044515907)；近 5 年论文 7 篇；主题：Clinical Reasoning and Diagnostic Skills, Disease, Clinical trial, Medicine, Clinical Practice, Medical physics；匹配机构：无；引用最多的近 5 年论文：[Do the current MS clinical course descriptors need to change and if so how? A survey of the MS community](https://doi.org/10.1177/13524585231196786)。
+- Nomad Therapeutics LLC：已售 $1,001,377；[Form D](https://www.sec.gov/Archives/edgar/data/2171097/000217109726000001/primary_doc.xml)。
+  - 同名 2 人之一，需人工确认：Jason Parks / [Jason C. Parks](https://openalex.org/A5007168148)；近 5 年论文 5 篇；主题：Epigenetics and DNA Methylation, Genetic Syndromes and Imprinting, Biology, Epigenetics, Genetics, Dominance (genetics)；匹配机构：无；引用最多的近 5 年论文：[Paternal aging impacts expression and epigenetic markers as early as the first embryonic tissue lineage differentiation](https://doi.org/10.1186/s40246-024-00599-4)。
 - CoapTech, Inc.：已售 $969,999；[Form D](https://www.sec.gov/Archives/edgar/data/1823195/000182319526000004/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Steven Tropello / [Steven P. Tropello](https://openalex.org/A5076693379)；近 5 年论文 2 篇；主题：Clinical Nutrition and Gastroenterology, Medicine, Clinical trial, Intensive care medicine；匹配机构：无；引用最多的近 5 年论文：[First-in-children experience with a novel pediatric ultrasound guided gastrostomy method using the PUMA-G Pediatric System](https://doi.org/10.52843/cassyni.mh6c0z)。
 - Swift Cardiovascular, Inc.：已售 $810,000；[Form D](https://www.sec.gov/Archives/edgar/data/2117135/000211713526000001/primary_doc.xml)。
@@ -523,8 +541,16 @@
   - 唯一同名作者，需人工确认：David Yoskowitz / [David W. Yoskowitz](https://openalex.org/A5032096992)；近 5 年论文 7 篇；主题：Biology, Environmental health, Medicine, Ichthyology and Marine Biology；匹配机构：无；引用最多的近 5 年论文：[Future Flood Risk Exacerbated by the Dynamic Impacts of Sea Level Rise Along the Northern Gulf of Mexico](https://doi.org/10.1029/2021ef002414)。
 - Telemachus Therapeutics, Inc.：已售 $375,000；[Form D](https://www.sec.gov/Archives/edgar/data/2152986/000215298626000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Michael Bozik / [Michael E. Bozik](https://openalex.org/A5071076502)；近 5 年论文 11 篇；主题：Asthma and respiratory diseases, Medicine, Clinical endpoint, Internal medicine, Alternative medicine, Pharmacological Effects and Toxicity Studies；匹配机构：无；引用最多的近 5 年论文：[Safety and Efficacy of Dexpramipexole in Eosinophilic Asthma (EXHALE): A randomized controlled trial](https://doi.org/10.1016/j.jaci.2023.05.014)。
+- Accufix Holdings, Inc.：已售 $275,000；[Form D](https://www.sec.gov/Archives/edgar/data/1827801/000182780126000002/primary_doc.xml)。
+  - 同名 3 人之一，需人工确认：Michael Parisi / [Michael J Parisi](https://openalex.org/A5089769301)；近 5 年论文 8 篇；主题：Neuroscience and Neuropharmacology Research, Wnt/β-catenin signaling in development and cancer, Alzheimer's disease research and treatments, Biology, Cell biology, Genetics；匹配机构：无；引用最多的近 5 年论文：[γ-secretase promotes Drosophila postsynaptic development through the cleavage of a Wnt receptor](https://doi.org/10.1016/j.devcel.2022.05.006)。
+  - 同名 3 人之一，需人工确认：Michael Parisi / [Michael Parisi](https://openalex.org/A5000755151)；近 5 年论文 3 篇；主题：Computational Drug Discovery Methods, Parkinson's Disease Mechanisms and Treatments, Chemical Synthesis and Analysis, Chemistry, Drug discovery, Drug；匹配机构：无；引用最多的近 5 年论文：[Discovery of Potent, Selective, CNS-Penetrant Macrocyclic LRRK2 Inhibitors for the Treatment of Parkinson’s Disease](https://doi.org/10.1021/acs.jmedchem.6c00238)。
+  - 同名 3 人之一，需人工确认：Michael Parisi / [Michael N. Parisi](https://openalex.org/A5109707699)；近 5 年论文 5 篇；主题：Medicine, Biology, Artificial intelligence, LGBTQ Health, Identity, and Policy, Patient Satisfaction in Healthcare, Public health；匹配机构：无；引用最多的近 5 年论文：[Early Penile and Donor Site Sensory Outcomes After Innervated Radial Forearm Free Flap Phalloplasty: A Pilot Prospective Study](https://doi.org/10.1002/micr.31228)。
 - Care Nimble, Inc.：已售 $275,000；[Form D](https://www.sec.gov/Archives/edgar/data/2164767/000216476726000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Erik Vanderlip / [Erik R. Vanderlip](https://openalex.org/A5017552930)；近 5 年论文 2 篇；主题：Psychiatric care and mental health services, Health Policy Implementation Science, Medicine, Medical education, Family medicine, Health care；匹配机构：无；引用最多的近 5 年论文：[Considerations for Implementation of Measurement-Based Care: Focus on Solo and Small-Group Practitioners](https://doi.org/10.1176/appi.ps.20240372)。
+- LITTLE SPARROWS TECHNOLOGIES, INC.：已售 $250,000；[Form D](https://www.sec.gov/Archives/edgar/data/1979929/000197992926000004/primary_doc.xml)。
+  - 同名 3 人之一，需人工确认：FRANCIS KIM / [Francis Kim](https://openalex.org/A5067724612)；近 5 年论文 15 篇；主题：Medicine, Internal medicine, Alternative medicine, Cardiovascular Health and Disease Prevention, Coronary artery disease, Ethics and Legal Issues in Pediatric Healthcare；匹配机构：无；引用最多的近 5 年论文：[Dapagliflozin reduces systemic inflammation in patients with type 2 diabetes without known heart failure](https://doi.org/10.1186/s12933-024-02294-z)。
+  - 同名 3 人之一，需人工确认：FRANCIS KIM / [Francis S. Kim](https://openalex.org/A5082527573)；近 5 年论文 1 篇；主题：Disease, Medicine, Cancer research, Computational biology；匹配机构：无；引用最多的近 5 年论文：[Author Correction: Non-catalytic ubiquitin binding by A20 prevents psoriatic arthritis–like disease and inflammation](https://doi.org/10.1038/s41590-026-02687-0)。
+  - 同名 3 人之一，需人工确认：FRANCIS KIM / [Francis Y. Kim](https://openalex.org/A5024960698)；近 5 年论文 5 篇；主题：Cardiac Valve Diseases and Treatments, Aortic Disease and Treatment Approaches, Medicine, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[Transcatheter Aortic Valve Replacement and Impact of Subclinical Leaflet Thrombosis in Low-Risk Patients: LRT Trial 4-Year Outcomes](https://doi.org/10.1161/circinterventions.122.012655)。
 - Renue Life Sciences, Inc.：已售 $250,000；[Form D](https://www.sec.gov/Archives/edgar/data/2158207/000215820726000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Samuel David Perli / [Samuel David Perli](https://openalex.org/A5037282404)；近 5 年论文 1 篇；主题：Developmental Biology and Gene Regulation, Digestive system and related health, Cell biology, Biology, Epigenetics, Translation (biology)；匹配机构：无；引用最多的近 5 年论文：[eIF4G2-mediated selective translation of chromatin regulators safeguards adult intestinal stem cell identity and differentiation](https://doi.org/10.1016/j.stem.2026.04.006)。
   - 唯一同名作者，需人工确认：Phanidhar Kukutla / [Phanidhar Kukutla](https://openalex.org/A5085522386)；近 5 年论文 5 篇；主题：Cell biology, Cancer research, Chemistry, Biology, Molecular biology, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Chimeric TIM-4 receptor-modified T cells targeting phosphatidylserine mediates both cytotoxic anti-tumor responses and phagocytic uptake of tumor-associated antigen for T cell cross-presentation](https://doi.org/10.1016/j.ymthe.2023.05.009)。
@@ -532,8 +558,8 @@
   - 唯一同名作者，需人工确认：Prisco Piscitelli / [Prisco Piscitelli](https://openalex.org/A5055377139)；近 5 年论文 75 篇；主题：Coronavirus disease 2019 (COVID-19), Environmental health, Public health, Medical emergency, Medicine, Infectious disease (medical specialty)；匹配机构：无；引用最多的近 5 年论文：[The role of outdoor and indoor air quality in the spread of SARS-CoV-2: Overview and recommendations by the research group on COVID-19 and particulate matter (RESCOP commission)](https://doi.org/10.1016/j.envres.2022.113038)。
 - RCE Technologies, Inc.：已售 $110,000；[Form D](https://www.sec.gov/Archives/edgar/data/1791860/000179186026000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Atandra Burman / [Atandra Burman](https://openalex.org/A5076677571)；近 5 年论文 5 篇；主题：Artificial Intelligence in Healthcare, Medicine, Internal medicine, Pharmacology, Spectroscopy Techniques in Biomedical and Chemical Research, Biology；匹配机构：无；引用最多的近 5 年论文：[A novel breakthrough in wrist-worn transdermal troponin-I-sensor assessment for acute myocardial infarction](https://doi.org/10.1093/ehjdh/ztad015)。
-- Seattle Neurosound Solutions, Inc.：已售 $100,000；[Form D](https://www.sec.gov/Archives/edgar/data/2155763/000215576326000001/primary_doc.xml)。
-  - 强匹配（作者机构含公司名）：David W Newell / [David W. Newell](https://openalex.org/A5113487176)；近 5 年论文 2 篇；主题：Medicine, Biomedical engineering；匹配机构：Seattle Science Foundation；引用最多的近 5 年论文：[Transcranial volumetric imaging using a conformal ultrasound patch](https://doi.org/10.1038/s41586-024-07381-5)。
+- Anvion Bio, Inc.：已售 $100,000；[Form D](https://www.sec.gov/Archives/edgar/data/2158000/000149315226046112/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Kevin Ernst / [Kevin Ernst](https://openalex.org/A5034967639)；近 5 年论文 6 篇；主题：Genomics and Phylogenetic Studies, Biology, Computational biology, Genetics, Function (biology), Viral-associated cancers and disorders；匹配机构：无；引用最多的近 5 年论文：[CisBP-RNA: a web resource for eukaryotic RNA-binding proteins and their motifs](https://doi.org/10.1093/nar/gkaf1081)。
 - Uvantis Therapeutics, Inc.：已售 $100,000；[Form D](https://www.sec.gov/Archives/edgar/data/2156954/000215695426000001/primary_doc.xml)。
   - 同名 3 人之一，需人工确认：William Sheahan / [William D. Sheahan](https://openalex.org/A5026426976)；近 5 年论文 8 篇；主题：History of Medicine and Tropical Health, Global Maternal and Child Health, Environmental health, Medicine, Biology, Vector-borne infectious diseases；匹配机构：无；引用最多的近 5 年论文：[Malaria Burden Stratification in Malawi- A report of a consultative workshop to inform the 2023-2030 Malawi Malaria Strategic Plan](https://doi.org/10.12688/wellcomeopenres.19110.1)。
   - 同名 3 人之一，需人工确认：William Sheahan / [William Sheahan](https://openalex.org/A5116253740)；近 5 年论文 3 篇；主题：Telemedicine and Telehealth Implementation, Healthcare Systems and Technology, Telehealth, Medicine, Telemedicine, Family medicine；匹配机构：无；引用最多的近 5 年论文：[Connected Primary Care: Using Nurse Practitioners via Telehealth to Boost Patient Access and Physician Well-Being](https://doi.org/10.1056/cat.24.0426)。
@@ -652,6 +678,11 @@
 已售 $47,421,597；融资总额 $57,272,732；首次出售 2024-04-05；[Form D](https://www.sec.gov/Archives/edgar/data/1801477/000123191926001616/primary_doc.xml)。
 
 
+## Nyra Medical, Inc.
+
+已售 $47,415,938；融资总额 $77,828,383；首次出售 2026-12-14；[Form D](https://www.sec.gov/Archives/edgar/data/1955347/000195534726000003/primary_doc.xml)。
+
+
 ## QurAlis Corp
 
 已售 $41,014,940；融资总额 $86,770,560；首次出售 2026-11-06；[Form D](https://www.sec.gov/Archives/edgar/data/1811817/000092963826004746/primary_doc.xml)。
@@ -660,6 +691,11 @@
 ## Estuary Biotherapeutics, Inc.
 
 已售 $40,654,685；融资总额 $103,654,385；首次出售 2026-07-01；[Form D](https://www.sec.gov/Archives/edgar/data/2138862/000213886226000003/primary_doc.xml)。
+
+
+## Mediar Therapeutics, Inc.
+
+已售 $37,849,815；融资总额 $75,699,630；首次出售 2025-12-10；[Form D](https://www.sec.gov/Archives/edgar/data/1766784/000176678426000003/primary_doc.xml)。
 
 
 ## Traversal Health, Inc.
@@ -717,6 +753,11 @@
 已售 $27,927,729；融资总额 $29,999,999；首次出售 2026-05-04；[Form D](https://www.sec.gov/Archives/edgar/data/1865257/000186525726000005/primary_doc.xml)。
 
 
+## Auron Therapeutics, Inc.
+
+已售 $27,289,180；融资总额 $42,289,180；首次出售 2024-12-18；[Form D](https://www.sec.gov/Archives/edgar/data/1746139/000174613926000003/primary_doc.xml)。
+
+
 ## ExtRNA, Inc.
 
 已售 $19,012,451；融资总额 $20,499,998；首次出售 2026-11-25；[Form D](https://www.sec.gov/Archives/edgar/data/2168463/000216846326000001/primary_doc.xml)。
@@ -725,6 +766,11 @@
 ## Magnus Medical, Inc.
 
 已售 $18,999,988；融资总额 $35,000,000；首次出售 2026-11-24；[Form D](https://www.sec.gov/Archives/edgar/data/2057312/000205731226000003/primary_doc.xml)。
+
+
+## BioSkryb Genomics, Inc.
+
+已售 $18,639,394；融资总额 $30,032,798；首次出售 2026-12-15；[Form D](https://www.sec.gov/Archives/edgar/data/2170570/000217057026000001/primary_doc.xml)。
 
 
 ## Dandelion Health Inc.
@@ -1123,11 +1169,6 @@
 已售 $2,525,000；融资总额 $5,000,000；首次出售 2026-09-24；[Form D](https://www.sec.gov/Archives/edgar/data/2157570/000215757026000001/primary_doc.xml)。
 
 
-## Pierrepont Therapeutics, Inc.
-
-已售 $2,409,876；融资总额 $5,859,876；首次出售 2024-04-02；[Form D](https://www.sec.gov/Archives/edgar/data/2019360/000201936026000003/primary_doc.xml)。
-
-
 ## Key Proteo, Inc.
 
 已售 $2,330,000；融资总额 $2,500,000；首次出售 2026-03-25；[Form D](https://www.sec.gov/Archives/edgar/data/1977784/000197778426000002/primary_doc.xml)。
@@ -1253,11 +1294,26 @@
 已售 $1,200,000；融资总额 $3,000,000；首次出售 2026-09-29；[Form D](https://www.sec.gov/Archives/edgar/data/1283259/000128325926000005/primary_doc.xml)。
 
 
+## Surgical Caregivers of Fort Worth, LLC
+
+已售 $1,162,000；融资总额 $1,162,000；首次出售 2026-10-27；[Form D](https://www.sec.gov/Archives/edgar/data/1463790/000146379026000002/primary_doc.xml)。
+
+
 ## OpenMotion AI, Inc
 
 已售 $1,087,500；融资总额 未知；首次出售 2025-07-22；[Form D](https://www.sec.gov/Archives/edgar/data/2170397/000217039726000001/primary_doc.xml)。
 
 - 公司名 AI 关键词：AI；原文：OpenMotion AI, Inc（未据此推断具体论文）。
+
+## Cadenza Bio, Inc.
+
+已售 $1,023,266；融资总额 $2,000,000；首次出售 2026-12-21；[Form D](https://www.sec.gov/Archives/edgar/data/2083534/000208353426000001/primary_doc.xml)。
+
+
+## Nomad Therapeutics LLC
+
+已售 $1,001,377；融资总额 $1,046,511；首次出售 2026-11-09；[Form D](https://www.sec.gov/Archives/edgar/data/2171097/000217109726000001/primary_doc.xml)。
+
 
 ## CoapTech, Inc.
 
@@ -1344,9 +1400,19 @@
 已售 $375,000；融资总额 $1,500,000；首次出售 2026-08-20；[Form D](https://www.sec.gov/Archives/edgar/data/2152986/000215298626000002/primary_doc.xml)。
 
 
+## Accufix Holdings, Inc.
+
+已售 $275,000；融资总额 $1,000,000；首次出售 2026-09-09；[Form D](https://www.sec.gov/Archives/edgar/data/1827801/000182780126000002/primary_doc.xml)。
+
+
 ## Care Nimble, Inc.
 
 已售 $275,000；融资总额 $1,500,000；首次出售 2026-10-30；[Form D](https://www.sec.gov/Archives/edgar/data/2164767/000216476726000001/primary_doc.xml)。
+
+
+## LITTLE SPARROWS TECHNOLOGIES, INC.
+
+已售 $250,000；融资总额 $2,000,000；首次出售 2026-12-07；[Form D](https://www.sec.gov/Archives/edgar/data/1979929/000197992926000004/primary_doc.xml)。
 
 
 ## Renue Life Sciences, Inc.
@@ -1364,9 +1430,9 @@
 已售 $110,000；融资总额 $3,000,000；首次出售 2026-09-02；[Form D](https://www.sec.gov/Archives/edgar/data/1791860/000179186026000001/primary_doc.xml)。
 
 
-## Seattle Neurosound Solutions, Inc.
+## Anvion Bio, Inc.
 
-已售 $100,000；融资总额 $5,000,000；首次出售 2025-10-23；[Form D](https://www.sec.gov/Archives/edgar/data/2155763/000215576326000001/primary_doc.xml)。
+已售 $100,000；融资总额 $1,000,000；首次出售 2026-09-22；[Form D](https://www.sec.gov/Archives/edgar/data/2158000/000149315226046112/primary_doc.xml)。
 
 
 ## Uvantis Therapeutics, Inc.
