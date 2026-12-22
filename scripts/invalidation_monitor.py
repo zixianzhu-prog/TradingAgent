@@ -73,15 +73,15 @@ def extra_checks(row, today, recalls=None, mgmt=None, distress=None):
             status = '需人工' if a['verdict'] != '像有序交接' else '未触发'
             row['checks'].append({'type': '高管离任背景', 'status': status,
                                   'detail': f"{e['date']} {a['verdict']}；风险信号：{'、'.join(a['red']) or '无'}；缓和信号：{'、'.join(a['green']) or '无'}", 'url': e.get('url')})
-    # Distress sale (H2, backtested 2026-12-20): going concern, under 12 months of cash or falling revenue -> consider selling.
+    # Distress reminder. The distress sale (H2) failed its clean test on 2024-2025 (2026-12-22), so it is not a sell rule.
     distress = distress if distress is not None else {r['ticker']: r for r in read(ROOT / 'state/distress-watch.json', {}).get('rows', [])}
     d = distress.get(row['ticker']) or {}
     names = {'going concern': '持续经营存疑', 'runway < 12 months': '现金跑道不足 12 个月', 'revenue falling': '收入下滑'}
     if d.get('flags'):
-        row['checks'].append({'type': '濒危卖出', 'status': '需人工',
-                              'detail': '、'.join(names.get(f, f) for f in d['flags']) + '：回测中出现这种情况就卖出更好，请复核是否卖出', 'url': None})
+        row['checks'].append({'type': '濒危提醒', 'status': '需人工',
+                              'detail': '、'.join(names.get(f, f) for f in d['flags']) + '：请读原文复核论点；濒危卖出在 2024–2025 干净检验中没有改善，不作卖出依据', 'url': None})
     elif d:
-        row['checks'].append({'type': '濒危卖出', 'status': '未触发', 'detail': '没有持续经营存疑、现金跑道不足或收入下滑', 'url': None})
+        row['checks'].append({'type': '濒危提醒', 'status': '未触发', 'detail': '没有持续经营存疑、现金跑道不足或收入下滑', 'url': None})
     if any(c['status'] == '触发' for c in row['checks']):
         row['status'] = '触发'
     elif any(c['status'] == '需人工' for c in row['checks']):

@@ -1,33 +1,33 @@
 {
- "generatedAt": "2026-12-20T23:58:47+00:00",
+ "generatedAt": "2026-12-22T22:00:36+00:00",
  "method": "Method (pre-registered 2026-12-16, before reading the results; see docs/agent-memory.md):\n- Agent picks: the research-ready companies of the Serenity gate backtest at its 10 dates (2019-2025), graded only on\n  filings dated on or before each date. Entry: the first close after the date. Watch companies are shown as a second\n  row; every company the screen looked at is the agent's base rate.\n- Fund picks: the new positions of the 13F track records (state/fund-13f-history.json). Entry: the first close after\n  the 13F went public.\n- Same arithmetic for both (fund_13f_history.outcome): return minus XBI over 120 (primary) and 252 trading days; a\n  stock that stopped trading is carried at its last close. Also the maximum drawdown of the stock over the holding\n  period (from the entry close to each later close's fall below its running peak).\n- (1) League table: the agent placed among the 26 funds, by median 120-day excess; descriptive only.\n- (2) Same window: agent research-ready vs fund new positions that went public within 91 days of the gate date,\n  permutation test, into the backtest ledger.\n- (3) Drawdown: median maximum drawdown, descriptive only.\n- (4) Who came first: for each research-ready company, any specialist fund new position in the same company within a\n  year either side of the agent's first research-ready date.",
  "groups": {
   "research-ready": {
-   "n": 170,
-   "mean": -0.0698,
-   "median": -0.1183,
-   "hit": 0.371,
-   "drawdown": -0.4383,
-   "companies": 34,
-   "missing": 44
+   "n": 219,
+   "mean": -0.0802,
+   "median": -0.1352,
+   "hit": 0.37,
+   "drawdown": -0.4287,
+   "companies": 39,
+   "missing": 53
   },
   "watch": {
-   "n": 161,
-   "mean": -0.0655,
-   "median": -0.1725,
-   "hit": 0.348,
-   "drawdown": -0.4677,
-   "companies": 41,
-   "missing": 81
+   "n": 215,
+   "mean": -0.0951,
+   "median": -0.2228,
+   "hit": 0.33,
+   "drawdown": -0.4894,
+   "companies": 43,
+   "missing": 103
   },
   "screened": {
-   "n": 421,
-   "mean": -0.0105,
-   "median": -0.1284,
-   "hit": 0.385,
-   "drawdown": -0.4444,
-   "companies": 61,
-   "missing": 139
+   "n": 541,
+   "mean": -0.0309,
+   "median": -0.1491,
+   "hit": 0.379,
+   "drawdown": -0.4437,
+   "companies": 64,
+   "missing": 174
   },
   "funds": {
    "n": 2446,
@@ -48,17 +48,17 @@
    "missing": 0
   },
   "gatePrice": {
-   "n": 48,
-   "mean": -0.0459,
-   "median": -0.0381,
-   "hit": 0.438,
-   "drawdown": -0.3842,
-   "companies": 21,
+   "n": 71,
+   "mean": -0.0145,
+   "median": -0.0317,
+   "hit": 0.465,
+   "drawdown": -0.3874,
+   "companies": 26,
    "missing": 0
   }
  },
  "interval": [
-  -0.1709,
+  -0.1765,
   -0.0636
  ],
  "sameWindow": {
@@ -71,7 +71,7 @@
   "missing": 1163
  },
  "test": {
-  "p": 0.4571,
+  "p": 0.178,
   "agent": [
    0.1627,
    0.1424,
@@ -227,6 +227,26 @@
    -0.0738,
    0.3182,
    -0.2094,
+   -0.1499,
+   0.1719,
+   0.0106,
+   -0.1762,
+   -0.2601,
+   -0.2604,
+   0.1032,
+   -0.1959,
+   0.1796,
+   -0.2945,
+   -0.5719,
+   0.8442,
+   0.7773,
+   -0.5955,
+   0.1903,
+   -0.707,
+   -0.289,
+   -0.2269,
+   -0.402,
+   -0.1497,
    -0.6557,
    -0.3206,
    0.1151,
@@ -241,8 +261,37 @@
    -1.3076,
    -0.3589,
    -0.1811,
+   -0.6047,
+   0.749,
+   -0.4023,
+   0.3974,
+   -0.7782,
+   0.2386,
+   -0.6143,
+   0.8684,
+   -0.4018,
+   -0.6888,
+   -0.7719,
+   -0.4135,
+   0.4163,
+   -0.9745,
+   -0.848,
+   -0.4418,
+   -0.5381,
+   0.2371,
+   0.3523,
    2.3331,
-   -0.3419
+   -0.3419,
+   -0.6116,
+   -0.3833,
+   0.176,
+   0.4534,
+   -0.0387,
+   -0.3422,
+   0.9,
+   -0.0119,
+   -0.0421,
+   0.4087
   ],
   "funds": [
    -0.3641,
@@ -2460,12 +2509,12 @@
   {
    "name": "Agent 门槛 + 价格区间",
    "kind": "agent",
-   "n": 48,
-   "mean": -0.0459,
-   "median": -0.0381,
-   "hit": 0.438,
-   "drawdown": -0.3842,
-   "companies": 21,
+   "n": 71,
+   "mean": -0.0145,
+   "median": -0.0317,
+   "hit": 0.465,
+   "drawdown": -0.3874,
+   "companies": 26,
    "missing": 0,
    "rank": 4
   },
@@ -2638,18 +2687,6 @@
    "rank": 18
   },
   {
-   "name": "Agent research-ready",
-   "kind": "agent",
-   "n": 170,
-   "mean": -0.0698,
-   "median": -0.1183,
-   "hit": 0.371,
-   "drawdown": -0.4383,
-   "companies": 34,
-   "missing": 44,
-   "rank": 19
-  },
-  {
    "name": "Boxer Capital",
    "kind": "fund",
    "n": 76,
@@ -2659,19 +2696,7 @@
    "drawdown": -0.4126,
    "companies": 63,
    "missing": 72,
-   "rank": 20
-  },
-  {
-   "name": "Agent 筛到的全部公司",
-   "kind": "agent",
-   "n": 421,
-   "mean": -0.0105,
-   "median": -0.1284,
-   "hit": 0.385,
-   "drawdown": -0.4444,
-   "companies": 61,
-   "missing": 139,
-   "rank": 21
+   "rank": 19
   },
   {
    "name": "Casdin Capital",
@@ -2683,7 +2708,19 @@
    "drawdown": -0.3742,
    "companies": 65,
    "missing": 29,
-   "rank": 22
+   "rank": 20
+  },
+  {
+   "name": "Agent research-ready",
+   "kind": "agent",
+   "n": 219,
+   "mean": -0.0802,
+   "median": -0.1352,
+   "hit": 0.37,
+   "drawdown": -0.4287,
+   "companies": 39,
+   "missing": 53,
+   "rank": 21
   },
   {
    "name": "Cormorant Asset Management",
@@ -2695,6 +2732,18 @@
    "drawdown": -0.4379,
    "companies": 101,
    "missing": 91,
+   "rank": 22
+  },
+  {
+   "name": "Agent 筛到的全部公司",
+   "kind": "agent",
+   "n": 541,
+   "mean": -0.0309,
+   "median": -0.1491,
+   "hit": 0.379,
+   "drawdown": -0.4437,
+   "companies": 64,
+   "missing": 174,
    "rank": 23
   },
   {
@@ -2722,18 +2771,6 @@
    "rank": 25
   },
   {
-   "name": "Agent watch",
-   "kind": "agent",
-   "n": 161,
-   "mean": -0.0655,
-   "median": -0.1725,
-   "hit": 0.348,
-   "drawdown": -0.4677,
-   "companies": 41,
-   "missing": 81,
-   "rank": 26
-  },
-  {
    "name": "Ally Bridge Group",
    "kind": "fund",
    "n": 110,
@@ -2743,7 +2780,7 @@
    "drawdown": -0.4403,
    "companies": 90,
    "missing": 65,
-   "rank": 27
+   "rank": 26
   },
   {
    "name": "Fairmount Funds Management",
@@ -2755,7 +2792,7 @@
    "drawdown": -0.3853,
    "companies": 31,
    "missing": 21,
-   "rank": 28
+   "rank": 27
   },
   {
    "name": "Octagon Capital",
@@ -2767,6 +2804,18 @@
    "drawdown": -0.4466,
    "companies": 81,
    "missing": 42,
+   "rank": 28
+  },
+  {
+   "name": "Agent watch",
+   "kind": "agent",
+   "n": 215,
+   "mean": -0.0951,
+   "median": -0.2228,
+   "hit": 0.33,
+   "drawdown": -0.4894,
+   "companies": 43,
+   "missing": 103,
    "rank": 29
   },
   {
@@ -2793,34 +2842,34 @@
   }
  ],
  "ranked": 29,
- "agentRank": 19,
+ "agentRank": 21,
  "year": {
   "Agent 门槛 + 价格区间": {
-   "n": 48,
-   "mean": -0.0181,
-   "median": -0.0462,
-   "hit": 0.458,
-   "drawdown": -0.3842,
-   "companies": 21,
+   "n": 67,
+   "mean": -0.0646,
+   "median": -0.1079,
+   "hit": 0.433,
+   "drawdown": -0.3874,
+   "companies": 26,
    "missing": 0
   },
   "Agent research-ready": {
-   "n": 168,
-   "mean": -0.1294,
-   "median": -0.1767,
-   "hit": 0.31,
-   "drawdown": -0.4383,
-   "companies": 34,
-   "missing": 44
+   "n": 203,
+   "mean": -0.1387,
+   "median": -0.2085,
+   "hit": 0.305,
+   "drawdown": -0.4361,
+   "companies": 38,
+   "missing": 53
   },
   "Agent watch": {
-   "n": 160,
-   "mean": -0.1752,
-   "median": -0.3012,
-   "hit": 0.331,
-   "drawdown": -0.4655,
-   "companies": 41,
-   "missing": 81
+   "n": 202,
+   "mean": -0.1636,
+   "median": -0.3244,
+   "hit": 0.317,
+   "drawdown": -0.482,
+   "companies": 42,
+   "missing": 102
   },
   "价格规则买入信号（事后补充）": {
    "n": 51,
@@ -2853,107 +2902,107 @@
  "overlap": {
   "both": {
    "120": {
-    "n": 70,
-    "mean": 0.0239,
-    "median": -0.0826,
-    "hit": 0.414,
+    "n": 90,
+    "mean": 0.0238,
+    "median": -0.0794,
+    "hit": 0.433,
     "drawdown": -0.3893,
-    "companies": 15,
+    "companies": 18,
     "missing": 4
    },
    "252": {
-    "n": 69,
-    "mean": -0.0098,
-    "median": -0.1682,
-    "hit": 0.319,
-    "drawdown": -0.3913,
-    "companies": 15,
+    "n": 84,
+    "mean": 0.0109,
+    "median": -0.1665,
+    "hit": 0.345,
+    "drawdown": -0.3955,
+    "companies": 17,
     "missing": 4
    }
   },
   "agentOnly": {
    "120": {
-    "n": 100,
-    "mean": -0.1353,
-    "median": -0.1318,
-    "hit": 0.34,
-    "drawdown": -0.4723,
-    "companies": 27,
-    "missing": 40
+    "n": 129,
+    "mean": -0.1529,
+    "median": -0.1499,
+    "hit": 0.326,
+    "drawdown": -0.4714,
+    "companies": 29,
+    "missing": 49
    },
    "252": {
-    "n": 99,
-    "mean": -0.2127,
-    "median": -0.1853,
-    "hit": 0.303,
-    "drawdown": -0.4714,
-    "companies": 27,
-    "missing": 40
+    "n": 119,
+    "mean": -0.2444,
+    "median": -0.2139,
+    "hit": 0.277,
+    "drawdown": -0.4766,
+    "companies": 29,
+    "missing": 49
    }
   },
   "fundOnly": {
    "120": {
-    "n": 2154,
-    "mean": -0.0352,
+    "n": 2150,
+    "mean": -0.0351,
     "median": -0.0887,
     "hit": 0.403,
     "drawdown": -0.3581,
-    "companies": 593,
+    "companies": 592,
     "missing": 1163
    },
    "252": {
-    "n": 2041,
-    "mean": -0.0098,
+    "n": 2039,
+    "mean": -0.0101,
     "median": -0.1809,
     "hit": 0.368,
-    "drawdown": -0.3606,
-    "companies": 578,
+    "drawdown": -0.3598,
+    "companies": 577,
     "missing": 1162
    }
   },
   "bothInRange": {
    "120": {
-    "n": 17,
-    "mean": 0.246,
-    "median": 0.1838,
-    "hit": 0.647,
-    "drawdown": -0.3275,
-    "companies": 7,
+    "n": 26,
+    "mean": 0.1405,
+    "median": 0.1228,
+    "hit": 0.615,
+    "drawdown": -0.358,
+    "companies": 9,
     "missing": 0
    },
    "252": {
-    "n": 17,
-    "mean": 0.2519,
-    "median": 0.0986,
-    "hit": 0.588,
-    "drawdown": -0.3275,
-    "companies": 7,
+    "n": 25,
+    "mean": 0.076,
+    "median": -0.0352,
+    "hit": 0.48,
+    "drawdown": -0.3468,
+    "companies": 9,
     "missing": 0
    }
   },
   "agentOnlyInRange": {
    "120": {
-    "n": 31,
-    "mean": -0.206,
-    "median": -0.1284,
-    "hit": 0.323,
+    "n": 45,
+    "mean": -0.104,
+    "median": -0.0636,
+    "hit": 0.378,
     "drawdown": -0.4513,
-    "companies": 16,
+    "companies": 19,
     "missing": 0
    },
    "252": {
-    "n": 31,
-    "mean": -0.1662,
-    "median": -0.1079,
-    "hit": 0.387,
-    "drawdown": -0.4513,
-    "companies": 16,
+    "n": 42,
+    "mean": -0.1482,
+    "median": -0.1201,
+    "hit": 0.405,
+    "drawdown": -0.454,
+    "companies": 19,
     "missing": 0
    }
   }
  },
  "overlapTest": {
-  "p": 0.4888777805548613,
+  "p": 0.25818545363659084,
   "both": [
    0.1627,
    -0.1709,
@@ -3018,13 +3067,33 @@
    0.0615,
    -0.3761,
    -0.2094,
+   0.1719,
+   0.0106,
+   -0.1762,
+   -0.2604,
+   -0.2945,
+   0.7773,
+   -0.5955,
+   0.1903,
+   -0.707,
+   -0.289,
    -0.6557,
    -0.3445,
    1.8848,
    -0.308,
    0.0955,
    -0.1811,
-   -0.3419
+   0.3974,
+   -0.6143,
+   0.8684,
+   -0.4018,
+   0.4163,
+   -0.5381,
+   -0.3419,
+   0.176,
+   0.4534,
+   0.9,
+   -0.0119
   ],
   "agentOnly": [
    0.1424,
@@ -3118,6 +3187,16 @@
    0.2888,
    -0.0738,
    0.3182,
+   -0.1499,
+   -0.2601,
+   0.1032,
+   -0.1959,
+   0.1796,
+   -0.5719,
+   0.8442,
+   -0.2269,
+   -0.402,
+   -0.1497,
    -0.3206,
    0.1151,
    -0.6734,
@@ -3126,7 +3205,26 @@
    -0.6292,
    -1.3076,
    -0.3589,
-   2.3331
+   -0.6047,
+   0.749,
+   -0.4023,
+   -0.7782,
+   0.2386,
+   -0.6888,
+   -0.7719,
+   -0.4135,
+   -0.9745,
+   -0.848,
+   -0.4418,
+   0.2371,
+   0.3523,
+   2.3331,
+   -0.6116,
+   -0.3833,
+   -0.0387,
+   -0.3422,
+   -0.0421,
+   0.4087
   ]
  },
  "firstMover": [
@@ -3193,12 +3291,17 @@
   },
   {
    "ticker": "BDSX",
-   "agent": "2025-06-30",
+   "agent": "2025-03-31",
    "verdict": "no-fund"
   },
   {
    "ticker": "BFLY",
    "agent": "2023-03-31",
+   "verdict": "no-fund"
+  },
+  {
+   "ticker": "BGLC",
+   "agent": "2025-09-30",
    "verdict": "no-fund"
   },
   {
@@ -3212,9 +3315,31 @@
    "verdict": "no-fund"
   },
   {
-   "ticker": "CBLL",
-   "agent": "2025-06-30",
+   "ticker": "CAI",
+   "agent": "2025-09-30",
    "verdict": "fund-first",
+   "funds": [
+    {
+     "fund": "Perceptive Advisors",
+     "visible": "2025-08-14",
+     "weight": 0.011
+    },
+    {
+     "fund": "OrbiMed Advisors",
+     "visible": "2025-08-14",
+     "weight": 0.0204
+    },
+    {
+     "fund": "Rock Springs Capital",
+     "visible": "2025-08-14",
+     "weight": 0.0132
+    }
+   ]
+  },
+  {
+   "ticker": "CBLL",
+   "agent": "2024-12-31",
+   "verdict": "agent-first",
    "funds": [
     {
      "fund": "Redmile Group",
@@ -3283,9 +3408,33 @@
    "verdict": "no-fund"
   },
   {
+   "ticker": "GRAL",
+   "agent": "2025-12-31",
+   "verdict": "agent-first",
+   "funds": [
+    {
+     "fund": "Casdin Capital",
+     "visible": "2026-05-15",
+     "weight": 0.009
+    }
+   ]
+  },
+  {
    "ticker": "GRTS",
    "agent": "2020-09-30",
    "verdict": "no-fund"
+  },
+  {
+   "ticker": "HNGE",
+   "agent": "2025-09-30",
+   "verdict": "fund-first",
+   "funds": [
+    {
+     "fund": "Redmile Group",
+     "visible": "2025-08-14",
+     "weight": 0.0165
+    }
+   ]
   },
   {
    "ticker": "HTGMQ",
@@ -3310,6 +3459,11 @@
   {
    "ticker": "IGC",
    "agent": "2024-09-30",
+   "verdict": "no-fund"
+  },
+  {
+   "ticker": "IQV",
+   "agent": "2025-03-31",
    "verdict": "no-fund"
   },
   {
@@ -3364,6 +3518,11 @@
   {
    "ticker": "ME",
    "agent": "2025-06-30",
+   "verdict": "no-fund"
+  },
+  {
+   "ticker": "MEHCQ",
+   "agent": "2025-09-30",
    "verdict": "no-fund"
   },
   {
@@ -6840,6 +6999,410 @@
    "drawdown": -0.6348
   },
   {
+   "ticker": "RNLX",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "HYPR",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.1499,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.298,
+     "ended": false
+    }
+   },
+   "drawdown": -0.6813
+  },
+  {
+   "ticker": "KYMR",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.1719,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.4577,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5255
+  },
+  {
+   "ticker": "LNTH",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.0106,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.5542,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3286
+  },
+  {
+   "ticker": "TRXDW",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "AUGX",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "CBLL",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.1762,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.4986,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5688
+  },
+  {
+   "ticker": "GLUE",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.2601,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.9129,
+     "ended": false
+    }
+   },
+   "drawdown": -0.484
+  },
+  {
+   "ticker": "MRNA",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.2604,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.4898,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5024
+  },
+  {
+   "ticker": "SDGR",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.1032,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.4178,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3128
+  },
+  {
+   "ticker": "VIR",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.1959,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.5191,
+     "ended": false
+    }
+   },
+   "drawdown": -0.6394
+  },
+  {
+   "ticker": "OM",
+   "visible": "2024-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.1796,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.0944,
+     "ended": false
+    }
+   },
+   "drawdown": -0.6071
+  },
+  {
+   "ticker": "RXRX",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.2945,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.0456,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3089
+  },
+  {
+   "ticker": "RNLX",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "BDSX",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.5719,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.4126,
+     "ended": false
+    }
+   },
+   "drawdown": -0.6497
+  },
+  {
+   "ticker": "HYPR",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.8442,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.044,
+     "ended": false
+    }
+   },
+   "drawdown": -0.2977
+  },
+  {
+   "ticker": "KYMR",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.7773,
+     "ended": false
+    },
+    "252": {
+     "excess": 1.7282,
+     "ended": false
+    }
+   },
+   "drawdown": -0.2247
+  },
+  {
+   "ticker": "CBLL",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.5955,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.6667,
+     "ended": false
+    }
+   },
+   "drawdown": -0.4205
+  },
+  {
+   "ticker": "GLUE",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.1903,
+     "ended": false
+    },
+    "252": {
+     "excess": 2.2018,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3058
+  },
+  {
+   "ticker": "LNTH",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.707,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.8789,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5392
+  },
+  {
+   "ticker": "TRXDW",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "AUGX",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "MRNA",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.289,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.1555,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3219
+  },
+  {
+   "ticker": "SDGR",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.2269,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.0414,
+     "ended": false
+    }
+   },
+   "drawdown": -0.32
+  },
+  {
+   "ticker": "VIR",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.402,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.19,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3395
+  },
+  {
+   "ticker": "IQV",
+   "visible": "2025-03-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.1497,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.6442,
+     "ended": false
+    }
+   },
+   "drawdown": -0.2143
+  },
+  {
    "ticker": "RXRX",
    "visible": "2025-06-30",
    "group": "research-ready",
@@ -7092,6 +7655,326 @@
    "drawdown": -0.472
   },
   {
+   "ticker": "RXRX",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.6047,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.7218,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5331
+  },
+  {
+   "ticker": "RNLX",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "BDSX",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.749,
+     "ended": false
+    },
+    "252": {
+     "excess": 2.0844,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3651
+  },
+  {
+   "ticker": "HYPR",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.4023,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.9001,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5909
+  },
+  {
+   "ticker": "CBLL",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.3974,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.5196,
+     "ended": false
+    }
+   },
+   "drawdown": -0.2514
+  },
+  {
+   "ticker": "DRIO",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.7782,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.1538,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5657
+  },
+  {
+   "ticker": "LNTH",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.2386,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.4064,
+     "ended": false
+    }
+   },
+   "drawdown": -0.128
+  },
+  {
+   "ticker": "CAI",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.6143,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.5966,
+     "ended": false
+    }
+   },
+   "drawdown": -0.4646
+  },
+  {
+   "ticker": "GLUE",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.8684,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.1297,
+     "ended": false
+    }
+   },
+   "drawdown": -0.4184
+  },
+  {
+   "ticker": "HNGE",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.4018,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.4738,
+     "ended": false
+    }
+   },
+   "drawdown": -0.4207
+  },
+  {
+   "ticker": "MEHCQ",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "SDGR",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.6888,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.1006,
+     "ended": false
+    }
+   },
+   "drawdown": -0.5018
+  },
+  {
+   "ticker": "BGLC",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.7719,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.2979,
+     "ended": false
+    }
+   },
+   "drawdown": -0.6492
+  },
+  {
+   "ticker": "IQV",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.4135,
+     "ended": false
+    },
+    "252": {
+     "excess": -0.2626,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3372
+  },
+  {
+   "ticker": "NRIX",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.4163,
+     "ended": false
+    },
+    "252": {
+     "excess": 0.9161,
+     "ended": false
+    }
+   },
+   "drawdown": -0.3279
+  },
+  {
+   "ticker": "OM",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.9745,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.2472,
+     "ended": false
+    }
+   },
+   "drawdown": -0.8001
+  },
+  {
+   "ticker": "OPRX",
+   "visible": "2025-09-30",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.848,
+     "ended": false
+    },
+    "252": {
+     "excess": -1.0781,
+     "ended": false
+    }
+   },
+   "drawdown": -0.7265
+  },
+  {
+   "ticker": "RXRX",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.4418,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.4274
+  },
+  {
+   "ticker": "GRAL",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.5381,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.6292
+  },
+  {
+   "ticker": "HYPR",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.2371,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.2727
+  },
+  {
+   "ticker": "LNTH",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.3523,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.1217
+  },
+  {
    "ticker": "BDSX",
    "visible": "2025-12-31",
    "group": "research-ready",
@@ -7116,6 +7999,150 @@
     "252": null
    },
    "drawdown": -0.3043
+  },
+  {
+   "ticker": "DRIO",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.6116,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.5556
+  },
+  {
+   "ticker": "IGC",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.3833,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.2571
+  },
+  {
+   "ticker": "GLUE",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.176,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.4184
+  },
+  {
+   "ticker": "HNGE",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.4534,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.3692
+  },
+  {
+   "ticker": "LTRN",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.0387,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.688
+  },
+  {
+   "ticker": "MEHCQ",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "missing": true
+    },
+    "252": {
+     "missing": true
+    }
+   },
+   "drawdown": null
+  },
+  {
+   "ticker": "SDGR",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.3422,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.4109
+  },
+  {
+   "ticker": "MRNA",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.9,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.2267
+  },
+  {
+   "ticker": "NRIX",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.0119,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.2566
+  },
+  {
+   "ticker": "OM",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": -0.0421,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.4437
+  },
+  {
+   "ticker": "VIR",
+   "visible": "2025-12-31",
+   "group": "research-ready",
+   "outcomes": {
+    "120": {
+     "excess": 0.4087,
+     "ended": false
+    },
+    "252": null
+   },
+   "drawdown": -0.2561
   }
  ]
 }
