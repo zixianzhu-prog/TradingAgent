@@ -1,6 +1,6 @@
 # 核心人物信号与人工复核队列
 
-> 覆盖 61 家公司、222 位核心人物；新增事件 12 条，到期 7 人，本周按优先级安排 7 人。
+> 覆盖 56 家公司、201 位核心人物；新增事件 7 条，到期 7 人，本周按优先级安排 7 人。
 
 > LinkedIn 只提供搜索链接，不自动抓取。新论文、职务变化和离职只会触发复核，不能自动通过 Serenity 门槛或形成交易建议。
 
@@ -8,18 +8,13 @@
 
 | 公司 | 类型 | 人物 | 证据 | 待复核门槛 |
 |---|---|---|---|---|
-| AVXL | new_publication | Christopher U Missling | [Blarcamesine in Early Alzheimer Disease Phase 2b/3 Randomized Clinical Trial](https://doi.org/10.1002/alz.090729) | supply_chain_map |
-| CYDY | new_publication | Jacob P Lalezari | [134eP Observed survival following treatment with leronlimab in patients with metastatic colorectal cancer](https://doi.org/10.1016/j.annonc.2025.05.146) | supply_chain_map |
-| DDD | new_key_person | Jeffrey A Graves | New name in the SEC/founder roster | management_governance |
-| DDD | new_key_person | Charles W Hull | New name in the SEC/founder roster | management_governance |
-| DDD | new_key_person | Phyllis B Nordstrom | New name in the SEC/founder roster | management_governance |
-| DDD | new_key_person | Jeffrey D Creech | New name in the SEC/founder roster | management_governance |
-| HCAT | new_publication | Simeon Kohl | [Opsin-Miner: Disentangling Pathogenic Variation in the Red-Green Opsin Gene Cluster From Short-Read Sequencing Data.](https://pubmed.ncbi.nlm.nih.gov/43121560/) | supply_chain_map |
-| IRD | new_publication | Ashwath Jayagopal | [Toxicity and Efficacy of Subretinal Injection of an Adeno-Associated Viral Vector that Combines Rhodopsin Knockdown and Replacement in a Canine Model of RHO-Associated Autosomal Dominant Retinitis Pigmentosa.](https://pubmed.ncbi.nlm.nih.gov/43188847/) | supply_chain_map |
-| SPRO | new_key_person | Debra Zack | New name in the SEC/founder roster | management_governance |
-| SPRO | new_key_person | Timothy Keutzer | New name in the SEC/founder roster | management_governance |
-| SRZN | new_publication | Yang Li | [A targeted bispecific TGFBR2 antagonist antibody demonstrates cell selectivity and enhanced potency on human fibroblasts.](https://pubmed.ncbi.nlm.nih.gov/43130003/) | supply_chain_map |
-| SRZN | new_key_person | Christopher Garcia | New name in the SEC/founder roster | management_governance |
+| AKBA | new_publication | Steven Keith Burke | [Safety and Efficacy of Vadadustat for the Treatment of CKD-Related Anemia within and outside the United States](https://doi.org/10.1681/asn.0000000708) | supply_chain_map |
+| FATE | new_publication | Bahram Valamehr | [CXCR4 has a dual role in improving the efficacy of BCMA-redirected CAR-NK cells in multiple myeloma](https://doi.org/10.3389/fimmu.2024.1383136) | supply_chain_map |
+| GH | new_publication | Darya Chudova | [Analytical Validation of an Integrated Genomic and Methylation Cell-Free DNA Technology for Tumor Detection, Quantitation, and Molecular Characterization.](https://pubmed.ncbi.nlm.nih.gov/43205497/) | supply_chain_map |
+| GLUE | new_publication | Filip Janku | [GFORCE-2: A phase 2b randomized study of the oral NEK7 degrader MRT-8102 in patients with coronary artery disease.](https://pubmed.ncbi.nlm.nih.gov/43219041/) | supply_chain_map |
+| HCAT | new_publication | Simeon Kohl | [Multicenter Study of Retinal Dystrophies Caused by Variants in RNU4ATAC.](https://pubmed.ncbi.nlm.nih.gov/43210165/) | supply_chain_map |
+| HCAT | new_publication | Benjamin Albert | [Changes in whole-body static posture following a 12-session septum work structural integration series: A quantitative analysis.](https://pubmed.ncbi.nlm.nih.gov/43200324/) | supply_chain_map |
+| NTRA | new_publication | Matthew Rabinowitz | [Single-nucleotide polymorphism-based cell-free DNA screening for 22q11.2 deletion syndrome: clinical performance in a general obstetric population.](https://pubmed.ncbi.nlm.nih.gov/43195106/) | supply_chain_map |
 
 ## 每周 LinkedIn 人工检查
 

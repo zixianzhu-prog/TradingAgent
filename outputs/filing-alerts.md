@@ -1,9 +1,15 @@
 # SEC 新文件提醒
 
-检查时间：2026-12-22T16:48:50+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
+检查时间：2026-12-23T20:49:13+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
 
 | 日期 | 公司 | 关注原因 | 级别 | 文件 | 内容 |
 |---|---|---|---|---|---|
+| 2026-12-22 | BFLY | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000127/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-22 | FRNM | 等待 | 低 | [S-8](https://www.sec.gov/Archives/edgar/data/2017526/000201752626000041/freenome-formsx82026induce.htm) | S-8 |
+| 2026-12-22 | GH | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1576280/000125839426000024/xslF345X06/wk-form4_1797984206.xml) | 内部人交易申报 |
+| 2026-12-22 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml) | 内部人交易申报 |
+| 2026-12-22 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml) | 内部人交易申报 |
+| 2026-12-22 | SOPH | 模拟试探仓 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml) | 内部人交易申报 |
 | 2026-12-21 | BFLY | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1804176/000197415826000126/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
 | 2026-12-21 | IRTC | 等待 | 低 | [8-K](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000106/irtc-20261221.htm) | 公开披露（Reg FD） |
 | 2026-12-21 | NTRA | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000047/xslF345X06/form4-12212026_081201.xml) | 内部人交易申报 |

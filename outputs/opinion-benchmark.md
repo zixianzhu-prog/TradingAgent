@@ -1,6 +1,6 @@
 # 生物科技公开观点与专业资金对标
 
-> 生成：2026-12-22T16:37:00+00:00。公开观点 0 条；可计分观察 0 条；13D/13G 77 条；13F 季度持仓变化 196 条。
+> 生成：2026-12-23T20:36:38+00:00。公开观点 0 条；可计分观察 0 条；13D/13G 68 条；13F 季度持仓变化 193 条。
 
 > 观点只在系统首次发现后向前计分；旧文章不会从原发布日期回填收益。基金持仓是背景信息，不是买入建议，也不等于公司获得融资。
 
@@ -33,7 +33,6 @@
 | 2026-11-16 | Woodline | SGMT | SCHEDULE 13G | 5.10% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1400118/000091957426008060/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | Vestal Point Capital | CBIO | SCHEDULE 13G/A | 8.10% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000090266426004580/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | Vestal Point Capital | GLUE | SCHEDULE 13G/A | 8.40% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000090266426004583/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-11-16 | Vestal Point Capital | IMTX | SCHEDULE 13G | 9.90% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000090266426004576/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | Venrock | CBIO | SCHEDULE 13G/A | 5.90% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000173804826000090/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | TCG Crossover Management | GLUE | SCHEDULE 13G/A | 4.40% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000119312526464030/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | TCG Crossover Management | SRZN | SCHEDULE 13G/A | 0.00% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1824893/000119312526464080/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -49,23 +48,18 @@
 | 2026-11-16 | Biotechnology Value Fund | CBIO | SCHEDULE 13G/A | 9.80% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000092189526003172/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | Biotechnology Value Fund | GLUE | SCHEDULE 13G/A | 5.00% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000092189526003182/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | Biotechnology Value Fund | ELDN | SCHEDULE 13G/A | 9.99% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1404281/000092189526003175/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-11-16 | Baker Brothers | IMTX | SCHEDULE 13G/A | 2.80% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000110465926128332/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | 5AM | SRZN | SCHEDULE 13G/A | 3.90% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1824893/000187354526000012/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-16 | 5AM | ZNTL | SCHEDULE 13G/A | 5.30% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1725160/000187351526000003/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-11-13 | MPM | CRBP | SCHEDULE 13G | 8.60% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000168707826000022/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-13 | ARCH Venture | PRME | SCHEDULE 13D/A | 8.40% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1894562/000119312526460600/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-11-12 | Adage Capital | IRD | SCHEDULE 13G/A | 2.71% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1228627/000091957426007560/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-12 | Adage Capital | EQ | SCHEDULE 13G/A | 5.93% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1746466/000091957426007564/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-11-09 | Redmile Group | FATE | SCHEDULE 13D/A | 14.99% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1434316/000090514826004718/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-11-03 | Perceptive Advisors | NAUT | SCHEDULE 13D/A | 3.90% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1808805/000119312526445289/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-11-03 | Octagon Capital | DTIL | SCHEDULE 13G/A | 5.73% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1357874/000121465926013679/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-11-02 | Cormorant Asset Management | CRBP | SCHEDULE 13G/A | 7.76% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000092963826004181/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-10-26 | RA Capital | ALEC | SCHEDULE 13G | 5.10% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000134682426000247/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-10-08 | OrbiMed Advisors | AVBP | SCHEDULE 13D/A | 5.80% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1868279/000094787126000931/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-10-07 | Commodore Capital | SGMT | SCHEDULE 13G | 7.60% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1400118/000183194226000045/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-09-30 | RA Capital | CRBP | SCHEDULE 13G | 9.90% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000134682426000243/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-09-18 | Biotechnology Value Fund | ALEC | SCHEDULE 13G | 8.40% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000092189526002587/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-08-27 | Perceptive Advisors | IMTX | SCHEDULE 13D/A | 7.60% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000119312526371236/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-08-14 | Vestal Point Capital | GLUE | SCHEDULE 13G | 5.40% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000090266426003506/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-08-14 | Samsara BioCapital | ELOX | SCHEDULE 13G | 9.90% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1035354/000169973726000018/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-08-14 | RTW Investments | RDNT | SCHEDULE 13G/A | 6.20% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/790526/000149321526000155/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -76,12 +70,10 @@
 | 2026-08-14 | Cormorant Asset Management | BIOA | SCHEDULE 13G/A | 5.38% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1709941/000117266126003686/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-08-14 | Commodore Capital | PALI | SCHEDULE 13G/A | 0.00% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1357459/000183194226000040/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-08-14 | Biotechnology Value Fund | CGEM | SCHEDULE 13G/A | 9.99% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1789972/000092189526002166/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-08-14 | Baker Brothers | IMTX | SCHEDULE 13G/A | 7.00% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000110465926097045/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-08-12 | Adage Capital | EQ | SCHEDULE 13G/A | 7.25% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1746466/000091957426004991/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-07-20 | Fairmount Funds Management | CBIO | SCHEDULE 13D/A | 16.52% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1253689/000110465926085114/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-07-06 | New Enterprise Associates | GLUE | SCHEDULE 13D/A | 7.90% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000107261326000558/xslSCHEDULE_13D_X02/primary_doc.xml) |
 | 2026-06-16 | EcoR1 Capital | ELOX | SCHEDULE 13G | 9.90% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1035354/000093583626000321/xslSCHEDULE_13G_X02/primary_doc.xml) |
-| 2026-05-15 | Vestal Point Capital | IMTX | SCHEDULE 13G/A | 4.60% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1809196/000090266426002549/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | Samsara BioCapital | STRO | SCHEDULE 13G | 6.40% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1382101/000169973726000010/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | Redmile Group | AGMB | SCHEDULE 13G | 5.60% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/2020932/000110465926062718/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | RA Capital | RNA | SCHEDULE 13G | 5.60% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/2093101/000134682426000145/xslSCHEDULE_13G_X02/primary_doc.xml) |
@@ -89,6 +81,14 @@
 | 2026-05-15 | Cormorant Asset Management | BIOA | SCHEDULE 13G/A | 6.51% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1709941/000117266126002218/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | Cormorant Asset Management | AGMB | SCHEDULE 13G | 5.01% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/2020932/000117266126002216/xslSCHEDULE_13G_X02/primary_doc.xml) |
 | 2026-05-15 | Biotechnology Value Fund | CGEM | SCHEDULE 13G/A | 9.99% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1789972/000092189526001387/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-05-15 | Biotechnology Value Fund | ELDN | SCHEDULE 13G/A | 9.99% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1404281/000092189526001390/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-05-14 | Polaris | ALEC | SCHEDULE 13G/A | 4.70% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000119312526224270/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-05-13 | Adage Capital | MGTX | SCHEDULE 13G/A | 4.91% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1735438/000091957426002917/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-05-07 | Baker Brothers | ABCL | SCHEDULE 13G/A | 10.80% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1703057/000110465926057139/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-04-24 | Perceptive Advisors | MGTX | SCHEDULE 13D/A | 12.60% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1735438/000119312526177535/xslSCHEDULE_13D_X02/primary_doc.xml) |
+| 2026-04-22 | Redmile Group | FATE | SCHEDULE 13D/A | 14.90% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1434316/000110465926047066/xslSCHEDULE_13D_X02/primary_doc.xml) |
+| 2026-03-16 | Commodore Capital | ANTX | SCHEDULE 13G | 9.90% | 首次 | [SEC](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000014/xslSCHEDULE_13G_X02/primary_doc.xml) |
+| 2026-03-05 | Sofinnova | AVBP | SCHEDULE 13G/A | 4.10% | 修订 | [SEC](https://www.sec.gov/Archives/edgar/data/1868279/000110465926023750/xslSCHEDULE_13G_X01/primary_doc.xml) |
 
 ## 专业资金季度持仓（SEC 13F）
 
@@ -160,7 +160,6 @@
 | 2026-09-30 | RA Capital | JANX | 持有 | 11,189,693 | 11,189,693 | $193.4M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | FRNM | 新建仓 | 15,367,270 | 0 | $242.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | EQ | 减仓 | 2,317,741 | 3,096,336 | $3.8M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
-| 2026-09-30 | RA Capital | CRBP | 新建仓 | 1,914,788 | 0 | $13.1M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | RA Capital | BIOA | 清仓 | 0 | 1,671,648 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1346824/000110465926128411/) |
 | 2026-09-30 | Perceptive Advisors | YARW | 新建仓 | 813,098 | 0 | $18.3M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | STRO | 减仓 | 970,846 | 1,304,846 | $15.6M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
@@ -176,6 +175,7 @@
 | 2026-09-30 | Perceptive Advisors | ISRG | 清仓 | 0 | 51,884 | $0.0M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | IRTC | 减仓 | 113,766 | 223,766 | $12.9M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 | 2026-09-30 | Perceptive Advisors | IRD | 新建仓 | 9,000,000 | 0 | $43.6M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
+| 2026-09-30 | Perceptive Advisors | IMTX | 持有 | 11,246,516 | 10,383,456 | $98.7M | [SEC](https://www.sec.gov/Archives/edgar/data/1224962/000101297526001063/) |
 
 ## 判定纪律
 

@@ -1,8 +1,8 @@
 # 专业生物医药基金 13F 持仓
 
-生成：2026-12-15T22:37:58+00:00
+生成：2026-12-23T19:02:04+00:00
 
-25 家基金、63 家覆盖公司；最新一季新建仓 36 次、清仓 25 次。
+25 家基金、62 家覆盖公司；最新一季新建仓 35 次、清仓 25 次。
 
 > Limits: 13F is filed up to 45 days after quarter end, so it shows what a fund held, not what it holds now; it lists
 long US-listed equity and options only; issuer matching is by name (CUSIP-to-ticker maps are not free).
@@ -59,9 +59,6 @@ long US-listed equity and options only; issuer matching is by name (CUSIP-to-tic
 | CGEM | Perceptive Advisors | 2026-09-30 | 清仓 | 0 | 426,478 | $0.0M |
 | CGEM | RTW Investments | 2026-09-30 | 持有 | 2,364,347 | 2,364,347 | $36.3M |
 | CGEM | TCG Crossover Management | 2026-09-30 | 持有 | 406,786 | 406,786 | $6.2M |
-| CRBP | Cormorant Asset Management | 2026-09-30 | 持有 | 2,344,971 | 2,344,971 | $16.0M |
-| CRBP | OrbiMed Advisors | 2026-09-30 | 持有 | 1,665,656 | 1,737,287 | $11.4M |
-| CRBP | RA Capital Management | 2026-09-30 | 新建仓 | 1,914,788 | 0 | $13.1M |
 | DTIL | Octagon Capital | 2026-09-30 | 减仓 | 430,000 | 1,350,000 | $2.7M |
 | DTIL | Vivo Capital | 2026-09-30 | 持有 | 4,675 | 4,675 | $0.0M |
 | ELOX | EcoR1 Capital | 2026-09-30 | 持有 | 400,000 | 400,000 | $6.1M |

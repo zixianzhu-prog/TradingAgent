@@ -160,3 +160,30 @@
 {"date": "2026-12-22", "ticker": "CV", "action": "wait", "price": 6.65, "limitPrice": null, "inRange": null, "flags": ["going concern"], "status": "ok"}
 {"date": "2026-12-22", "ticker": "IRTC", "action": "wait", "price": 122.3, "limitPrice": 64.33, "inRange": false, "flags": [], "status": "ok"}
 {"date": "2026-12-22", "ticker": "IQV", "action": "avoid", "price": 271.98, "limitPrice": null, "inRange": null, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "TEM", "action": "buy", "price": 66.82, "limitPrice": 68.25, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "CAI", "action": "starter", "price": 17.15, "limitPrice": 33.12, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "SDGR", "action": "starter", "price": 23.99, "limitPrice": 29.26, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "SOPH", "action": "starter", "price": 6.65, "limitPrice": 9.25, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "CERT", "action": "starter", "price": 10.57, "limitPrice": 14.49, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "HNGE", "action": "starter", "price": 131.66, "limitPrice": 149.39, "inRange": true, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "HTFL", "action": "wait", "price": 44.09, "limitPrice": 37.11, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "CBLL", "action": "wait", "price": 31.22, "limitPrice": 26.59, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "ISRG", "action": "wait", "price": 436.14, "limitPrice": 315.84, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "GEHC", "action": "wait", "price": 78.61, "limitPrice": 50.51, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "RXRX", "action": "wait", "price": 3.2, "limitPrice": 1.2, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "NTRA", "action": "wait", "price": 311.53, "limitPrice": 171.2, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "RDNT", "action": "wait", "price": 62.66, "limitPrice": 45.21, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "GH", "action": "wait", "price": 174.6, "limitPrice": 85.62, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "ABCL", "action": "wait", "price": 11.23, "limitPrice": 2.44, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "IRD", "action": "wait", "price": 5.95, "limitPrice": 2.42, "inRange": false, "flags": ["revenue falling"], "status": "ok"}
+{"date": "2026-12-23", "ticker": "GLUE", "action": "wait", "price": 9.14, "limitPrice": 6.76, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "ODTX", "action": "wait", "price": 17.92, "limitPrice": 6.78, "inRange": false, "flags": ["revenue falling"], "status": "ok"}
+{"date": "2026-12-23", "ticker": "CARL", "action": "wait", "price": 26.61, "limitPrice": 18.65, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "GRAL", "action": "wait", "price": 87.53, "limitPrice": 19.74, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "OABI", "action": "wait", "price": 4.77, "limitPrice": 0.34, "inRange": false, "flags": ["revenue falling"], "status": "ok"}
+{"date": "2026-12-23", "ticker": "FRNM", "action": "wait", "price": 10.42, "limitPrice": 1.62, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "IAM", "action": "wait", "price": 21.56, "limitPrice": 3.58, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "BFLY", "action": "wait", "price": 5.59, "limitPrice": 2.97, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "CV", "action": "wait", "price": 6.32, "limitPrice": null, "inRange": null, "flags": ["going concern"], "status": "ok"}
+{"date": "2026-12-23", "ticker": "IRTC", "action": "wait", "price": 121.25, "limitPrice": 64.33, "inRange": false, "flags": [], "status": "ok"}
+{"date": "2026-12-23", "ticker": "IQV", "action": "avoid", "price": 271.25, "limitPrice": null, "inRange": null, "flags": [], "status": "ok"}

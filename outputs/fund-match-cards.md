@@ -1,6 +1,6 @@
 # 我们的首选 vs 顶级基金：对照卡
 
-生成时间：2026-12-16T17:40:14+00:00
+生成时间：2026-12-23T20:39:06+00:00
 
 Peter's goal: "match some of our top choices to some of the top funds." For each research-ready company this puts the
 funds that hold it on one card: when each fund came in, how (IPO, follow-on offering, private placement or the open
@@ -16,16 +16,16 @@ table takes the largest positions of the top funds and says whether the agent sa
 
 ## CAI（Caris Life Sciences）
 
-Agent：动作 starter，现价 15.91，限价 33.12，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 17.03，限价 33.12，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| OrbiMed Advisors | 2025-06-30 | IPO | 26.72 | 6 | -40.1% | -129.0% | +2.7% | train-not-qualified | 基金 |
+| OrbiMed Advisors | 2025-06-30 | IPO | 26.72 | 6 | -40.1% | -129.0% | +3.1% | train-not-qualified | 基金 |
 | Rock Springs Capital | 2025-06-30 | IPO | 26.72 | 6 | -40.1% | -129.0% | +5.2% | train-not-qualified | 基金 |
 
 ## HTFL（HeartFlow）
 
-Agent：动作 wait，现价 41.87，限价 37.11，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 42.62，限价 37.11，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -34,7 +34,7 @@ Agent：动作 wait，现价 41.87，限价 37.11，首次 research-ready 2026-1
 
 ## CBLL（Ceribell）
 
-Agent：动作 wait，现价 30.54，限价 26.59，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 31.74，限价 26.59，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -44,19 +44,19 @@ Agent：动作 wait，现价 30.54，限价 26.59，首次 research-ready 2026-1
 
 ## SDGR（Schrodinger）
 
-Agent：动作 starter，现价 22.96，限价 29.26，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 25.19，限价 29.26，首次 research-ready 2026-11-15。
 
 最新 13F 里没有专业基金持有。
 
 ## SOPH（SOPHiA GENETICS）
 
-Agent：动作 starter，现价 6.36，限价 9.25，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 6.71，限价 9.25，首次 research-ready 2026-11-15。
 
 最新 13F 里没有专业基金持有。
 
 ## TEM（Tempus AI）
 
-Agent：动作 buy，现价 55.51，限价 68.25，首次 research-ready 2026-11-15。
+Agent：动作 buy，现价 68.59，限价 68.25，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -65,7 +65,7 @@ Agent：动作 buy，现价 55.51，限价 68.25，首次 research-ready 2026-11
 
 ## RDNT（RadNet / DeepHealth）
 
-Agent：动作 wait，现价 65.22，限价 45.21，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 63.18，限价 45.21，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -74,13 +74,13 @@ Agent：动作 wait，现价 65.22，限价 45.21，首次 research-ready 2026-1
 
 ## CARL（CARLSMED, INC.）
 
-Agent：动作 wait，现价 24.75，限价 18.12，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 26.15，限价 18.65，首次 research-ready 2026-11-25。
 
 最新 13F 里没有专业基金持有。
 
 ## FRNM（Freenome, Inc.）
 
-Agent：动作 wait，现价 10.5，限价 1.62，首次 research-ready 2026-12-02。
+Agent：动作 wait，现价 10.28，限价 1.62，首次 research-ready 2026-12-02。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -88,12 +88,12 @@ Agent：动作 wait，现价 10.5，限价 1.62，首次 research-ready 2026-12-
 | Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.8% | insufficient-sample | — |
 | RA Capital Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -7.3% | train-not-qualified | 基金 |
 | Perceptive Advisors（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -0.5% | train-not-qualified | 基金 |
-| Cormorant Asset Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -8.4% | train-not-qualified | 基金 |
+| Cormorant Asset Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -7.9% | train-not-qualified | 基金 |
 | Rock Springs Capital | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | +5.2% | train-not-qualified | 基金 |
 
 ## GLUE（Monte Rosa Therapeutics, Inc.）
 
-Agent：动作 wait，现价 10.09，限价 6.76，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 9.44，限价 6.76，首次 research-ready 2026-11-25。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -104,7 +104,7 @@ Agent：动作 wait，现价 10.09，限价 6.76，首次 research-ready 2026-11
 
 ## GRAL（GRAIL, Inc.）
 
-Agent：动作 wait，现价 92.98，限价 19.74，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 89.07，限价 19.74，首次 research-ready 2026-11-25。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -114,7 +114,7 @@ Agent：动作 wait，现价 92.98，限价 19.74，首次 research-ready 2026-1
 
 ## IAM（Iambic Therapeutics, Inc.）
 
-Agent：动作 wait，现价 18.97，限价 —，首次 research-ready 2026-12-01。
+Agent：动作 wait，现价 20.57，限价 —，首次 research-ready 2026-12-01。
 
 最新 13F 里没有专业基金持有。
 

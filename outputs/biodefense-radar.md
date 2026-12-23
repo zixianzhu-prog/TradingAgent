@@ -1,8 +1,8 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-22。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-23。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 17 笔（≥500 万美元），合计 $726M，其中 6 家上市公司；近 60 天 WHO 疫情通报 17 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 17 笔（≥500 万美元），合计 $726M，其中 6 家上市公司；近 60 天 WHO 疫情通报 16 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
@@ -47,7 +47,6 @@
 | 2026-11-06 | [Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON625) | REGN |
 | 2026-11-06 | [Yellow fever - WHO African Region](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON624) | — |
 | 2026-11-02 | [Shamonda virus in human - France](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON623) | — |
-| 2026-10-23 | [Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON622) | REGN |
 
 ## CDC 健康警报（HAN，近 365 天）
 

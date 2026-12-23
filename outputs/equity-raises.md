@@ -1,7 +1,7 @@
 # 上市公司股权融资（SEC XBRL）
 
-> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-12-15。
-> 38 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
+> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-12-23。
+> 35 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
 
 | 公司 | 近 24 个月融资 | 期间 | 来源 |
 |---|---:|---|---|
@@ -10,7 +10,6 @@
 | TEM · Tempus AI | $382.0M | 2024-01-01→2024-12-31 $382.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000095017025025603/) |
 | GLUE · Monte Rosa Therapeutics, Inc. | $345.0M | 2025-01-01→2025-12-31 $345.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/) |
 | ODTX · Odyssey Therapeutics, Inc. | $291.5M | 2026-01-01→2026-06-30 $291.5M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1882782/000119312526335822/) |
-| CRBP · Corbus Pharmaceuticals Holdings, Inc. | $287.1M | 2024-01-01→2024-12-31 $182.1M (10-K); 2025-01-01→2025-12-31 $77.4M (10-K); 2026-01-01→2026-09-30 $27.6M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000119312526455614/) |
 | SGMT · Sagimet Biosciences Inc. | $280.8M | 2024-01-01→2024-12-31 $105.8M (10-K); 2026-01-01→2026-09-30 $175.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1400118/000119312526456948/) |
 | CGEM · Cullinan Therapeutics, Inc. | $262.7M | 2024-01-01→2024-12-31 $262.7M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1789972/000095017025028346/) |
 | GH · Guardant Health | $257.1M | 2025-01-01→2025-12-31 $257.1M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000157628026000013/) |
@@ -22,7 +21,6 @@
 | TECX · Tectonic Therapeutic, Inc. | $186.2M | 2025-01-01→2025-12-31 $173.1M (10-K); 2026-01-01→2026-06-30 $13.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1681087/000119312526338062/) |
 | STRO · SUTRO BIOPHARMA, INC. | $174.6M | 2024-01-01→2024-12-31 $71.5M (10-K); 2026-01-01→2026-03-31 $103.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1382101/000119312526224170/) |
 | OM · Outset Medical, Inc. | $161.5M | 2025-01-01→2025-12-31 $161.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1484612/000119312526051278/) |
-| OMDA · Omada Health, Inc. | $160.5M | 2025-01-01→2025-12-31 $160.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1611115/000162828026015637/) |
 | CARL · CARLSMED, INC. | $145.8M | 2024-01-01→2024-12-31 $52.3M (10-K); 2025-01-01→2025-12-31 $93.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/) |
 | PALI · PALISADE BIO, INC. | $140.1M | 2024-01-01→2024-12-31 $8.4M (10-K); 2025-01-01→2025-12-31 $128.2M (10-K); 2026-01-01→2026-09-30 $3.5M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1357459/000135745926000024/) |
 | SRZN · Surrozen, Inc./DE | $120.5M | 2024-01-01→2024-12-31 $16.0M (10-K); 2025-01-01→2025-12-31 $74.7M (10-K); 2026-10-01→2026-10-31 $29.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1824893/000119312526453790/) |
@@ -36,7 +34,6 @@
 | ELOX · Eloxx Pharmaceuticals, Inc. | $60.3M | 2026-01-01→2026-06-30 $60.3M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1035354/000119312526344964/) |
 | CV · CapsoVision, Inc | $55.6M | 2024-01-01→2024-12-31 $15.0M (10-K); 2025-01-01→2025-12-31 $26.6M (10-K); 2026-01-01→2026-09-30 $14.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1378325/000137832526000056/) |
 | PRME · Prime Medicine, Inc. | $40.9M | 2024-01-01→2024-12-31 $38.1M (10-K); 2026-01-01→2026-09-30 $2.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1894562/000162828026073392/) |
-| OABI · OmniAb, Inc. | $39.6M | 2024-01-01→2024-12-31 $11.4M (10-K); 2025-01-01→2025-12-31 $28.2M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1846253/000184625326000009/) |
 | IRD · Opus Genetics, Inc. | $35.3M | 2024-01-01→2024-12-31 $4.5M (10-K); 2025-01-01→2025-12-31 $5.8M (10-K); 2026-01-01→2026-09-30 $25.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1228627/000162828026072697/) |
 | HURA · TuHURA Biosciences, Inc./NV | $31.6M | 2024-01-01→2024-12-31 $5.0M (10-K); 2025-01-01→2025-12-31 $18.3M (10-K); 2026-01-01→2026-09-30 $8.3M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1498382/000119312526459326/) |
 | BDTX · Black Diamond Therapeutics, Inc. | $24.5M | 2024-01-01→2024-12-31 $24.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1701541/000170154125000016/) |

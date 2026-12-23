@@ -1,6 +1,6 @@
 # 核心人物跟踪
 
-> 61 家公司、222 位核心人物（其中科研岗位 52 位，48 位近 3 年有以该公司署名的论文）；近期离职 0 起。
+> 56 家公司、201 位核心人物（其中科研岗位 48 位，46 位近 3 年有以该公司署名的论文）；近期离职 0 起。
 
 > 来源：SEC Form 3/4/5 申报人职务（近四个季度）+ 10-K 中的创始人；论文来自 PubMed（作者名与公司署名同时匹配）。LinkedIn 不允许自动抓取，下表每人附 LinkedIn 搜索链接，供人工关注。
 
@@ -152,17 +152,6 @@
 | Mary Kay Fenton | Chief Financial Officer | 2026-07-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Mary+Kay+Fenton+Cullinan) |
 | Corrine Savill | Chief Business Officer | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Corrine+Savill+Cullinan) |
 
-## CRBP · Corbus Pharmaceuticals Holdings, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Yuval Cohen | Chief Executive Officer | 2026-08-10 | 2 | [Seventeen years since rimonabant's downfall: reassessing its](https://pubmed.ncbi.nlm.nih.gov/38887179/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yuval+Cohen+Corbus) |
-| Leonardo Viana Nicacio | Chief Medical Officer | 2026-08-17 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leonardo+Viana+Nicacio+Corbus) |
-| Dominic Smethurst | Chief Medical Officer | 2026-03-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Dominic+Smethurst+Corbus) |
-| Nishant C Saxena | Chief Business Officer | 2026-08-12 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Nishant+C+Saxena+Corbus) |
-| Sean F. Moran | Chief Financial Officer | 2026-08-10 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sean+F.+Moran+Corbus) |
-| Ian Hodgson | Chief Operating Officer | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ian+Hodgson+Corbus) |
-
 ## CYDY · CytoDyn Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
@@ -178,15 +167,6 @@
 | Vojo Vukovic | CHIEF MEDICAL OFFICER | 2026-02-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Vojo+Vukovic+DELCATH) |
 | Sandra Pennell | Chief Financial Officer | 2026-03-06 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sandra+Pennell+DELCATH) |
 | Martha S. Rook | CHIEF OPERATING OFFICER | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Martha+S.+Rook+DELCATH) |
-
-## DDD · 3D SYSTEMS CORP
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Jeffrey A Graves | President and CEO | 2026-09-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+A+Graves+3D+SYSTEMS) |
-| Charles W Hull | EVP & Chief Technology Officer | 2026-09-10 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Charles+W+Hull+3D+SYSTEMS) |
-| Phyllis B Nordstrom | EVP, CFO and CAO | 2026-09-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Phyllis+B+Nordstrom+3D+SYSTEMS) |
-| Jeffrey D Creech | former EVP & CFO | 2026-03-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+D+Creech+3D+SYSTEMS) |
 
 ## DTIL · PRECISION BIOSCIENCES INC
 
@@ -245,7 +225,7 @@
 |---|---|---|---:|---|---|
 | Helmy Eltoukhy | Co-Chief Executive Officer | 2026-08-27 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Helmy+Eltoukhy+Guardant) |
 | Amirali Talasaz | Co-Chief Executive Officer | 2026-08-24 | 4 | [Cost-effectiveness of blood-based colorectal cancer screenin](https://pubmed.ncbi.nlm.nih.gov/39894975/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Amirali+Talasaz+Guardant) |
-| Darya Chudova | Chief Technology Officer | 2026-09-17 | 1 | [A Cell-free DNA Blood-Based Test for Colorectal Cancer Scree](https://pubmed.ncbi.nlm.nih.gov/38477985/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Darya+Chudova+Guardant) |
+| Darya Chudova | Chief Technology Officer | 2026-09-17 | 2 | [Analytical Validation of an Integrated Genomic and Methylati](https://pubmed.ncbi.nlm.nih.gov/43205497/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Darya+Chudova+Guardant) |
 | Craig Eagle | Chief Medical Officer | 2026-04-02 | 4 | [Cost-effectiveness of blood-based colorectal cancer screenin](https://pubmed.ncbi.nlm.nih.gov/39894975/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Craig+Eagle+Guardant) |
 | Michael Brian Bell | Chief Financial Officer | 2026-07-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+Brian+Bell+Guardant) |
 
@@ -255,7 +235,7 @@
 |---|---|---|---:|---|---|
 | Markus Warmuth | President & CEO | 2026-07-17 | 1 | [Mining the CRBN target space redefines rules for molecular g](https://pubmed.ncbi.nlm.nih.gov/40608931/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Markus+Warmuth+Monte) |
 | Sharon Townson | Chief Scientific Officer | 2026-07-07 | 4 | [Cereblon induces G3BP2 neosubstrate degradation using molecu](https://pubmed.ncbi.nlm.nih.gov/41559416/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sharon+Townson+Monte) |
-| Filip Janku | Chief Medical Officer | 2026-07-01 | 4 | [Therapy, Safety, and Logistics of Preoperative vs Postoperat](https://pubmed.ncbi.nlm.nih.gov/40531511/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Filip+Janku+Monte) |
+| Filip Janku | Chief Medical Officer | 2026-07-01 | 5 | [GFORCE-2: A phase 2b randomized study of the oral NEK7 degra](https://pubmed.ncbi.nlm.nih.gov/43219041/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Filip+Janku+Monte) |
 | Jennifer Champoux | Chief Operating Officer | 2026-07-16 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jennifer+Champoux+Monte) |
 | Philip Nickson | Chief Business & Legal Officer | 2026-04-10 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Philip+Nickson+Monte) |
 
@@ -263,8 +243,8 @@
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 31 | [Opsin-Miner: Disentangling Pathogenic Variation in the Red-G](https://pubmed.ncbi.nlm.nih.gov/43121560/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
-| Benjamin Albert | CEO | 2026-09-11 | 29 | [Human milk oligosaccharide supplementation for metabolic hea](https://pubmed.ncbi.nlm.nih.gov/41874892/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Benjamin+Albert+Health) |
+| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 32 | [Multicenter Study of Retinal Dystrophies Caused by Variants ](https://pubmed.ncbi.nlm.nih.gov/43210165/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
+| Benjamin Albert | CEO | 2026-09-11 | 30 | [Changes in whole-body static posture following a 12-session ](https://pubmed.ncbi.nlm.nih.gov/43200324/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Benjamin+Albert+Health) |
 | Daniel D. Burton | Chief Executive Officer | 2025-12-03 | 1 | [Small intestinal bacterial overgrowth in diabetic gastroente](https://pubmed.ncbi.nlm.nih.gov/38651669/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Daniel+D.+Burton+Health) |
 | Jason Alger | Chief Financial Officer | 2026-09-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jason+Alger+Health) |
 
@@ -282,16 +262,6 @@
 | Maria Sainz | President and CEO | 2026-04-01 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Maria+Sainz+Hyperfine) |
 | Thomas Teisseyre | Chief Operating Officer | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Thomas+Teisseyre+Hyperfine) |
 | Brett Hale | CFO and CAO | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Brett+Hale+Hyperfine) |
-
-## IMTX · Immatics N.V.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Jasuja Harpreet Singh | Chief Executive Officer | 2026-03-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jasuja+Harpreet+Singh+Immatics) |
-| Cedrik Michael Britten | Chief Medical Officer | 2026-03-18 | 8 | [PRAME-Specific T-Cell Therapy in Advanced Pediatric Nephrobl](https://pubmed.ncbi.nlm.nih.gov/42585654/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Cedrik+Michael+Britten+Immatics) |
-| Venkat Ramanan | Chief Financial Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Venkat+Ramanan+Immatics) |
-| Steffen Martin Walter | Chief Operating Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steffen+Martin+Walter+Immatics) |
-| Rainer Kramer | Chief Business Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Rainer+Kramer+Immatics) |
 
 ## IRD · Opus Genetics, Inc.
 
@@ -360,7 +330,7 @@
 |---|---|---|---:|---|---|
 | Steven Leonard Chapman | CEO AND PRESIDENT | 2026-09-03 | 2 | [Genetic Testing in the Management of Adult CKD.](https://pubmed.ncbi.nlm.nih.gov/41563380/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+Leonard+Chapman+Natera) |
 | Solomon Moshkevich | PRESIDENT, CLINICALDIAGNOSTICS | 2026-09-18 | 2 | [Correlation between variant allele frequency and mean tumor ](https://pubmed.ncbi.nlm.nih.gov/38037739/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Solomon+Moshkevich+Natera) |
-| Matthew Rabinowitz | EXECUTIVE CHAIRMAN（创始人） | 2026-09-16 | 23 | [Post-operative ctDNA dynamics and eligibility for treat-on-m](https://pubmed.ncbi.nlm.nih.gov/42843562/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+Rabinowitz+Natera) |
+| Matthew Rabinowitz | EXECUTIVE CHAIRMAN（创始人） | 2026-09-16 | 24 | [Single-nucleotide polymorphism-based cell-free DNA screening](https://pubmed.ncbi.nlm.nih.gov/43195106/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+Rabinowitz+Natera) |
 | John Fesko | PRESIDENT, CHIEF BUS. OFFICER | 2026-08-28 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=John+Fesko+Natera) |
 | Jonathan Sheena | Founder (10-K) | — | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jonathan+Sheena+Natera) |
 | Michael Burkes Brophy | CHIEF FINANCIAL OFFICER | 2026-08-05 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+Burkes+Brophy+Natera) |
@@ -371,14 +341,6 @@
 |---|---|---|---:|---|---|
 | Ron Bentsur | Chairman & CEO | 2026-07-01 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ron+Bentsur+Nuvectis) |
 | Michael J. Carson | Vice President, Finance | 2026-08-05 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Michael+J.+Carson+Nuvectis) |
-
-## OABI · OmniAb, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Matthew W Foehr | President and CEO | 2026-04-07 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Matthew+W+Foehr+OmniAb) |
-| Amechi Ekeke Nwachuku | Chief Operating Officer | 2026-08-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Amechi+Ekeke+Nwachuku+OmniAb) |
-| Kurt A Gustafson | Executive VP, Finance and CFO | 2026-04-07 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kurt+A+Gustafson+OmniAb) |
 
 ## OCGN · Ocugen, Inc.
 
@@ -400,14 +362,6 @@
 | Leslie Trigg | Chair and CEO | 2026-08-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leslie+Trigg+Outset) |
 | Marc Nash | EVP Operations R&D & Service | 2026-05-19 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Marc+Nash+Outset) |
 | Renee Gaeta | Chief Financial Officer | 2026-08-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Renee+Gaeta+Outset) |
-
-## OMDA · Omada Health, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Sean P. Duffy | Chief Executive Officer | 2026-09-14 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sean+P.+Duffy+Omada) |
-| Wei-Li Shao | President | 2026-09-14 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Wei-Li+Shao+Omada) |
-| Steven L. Cook | Chief Financial Officer | 2026-09-14 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+L.+Cook+Omada) |
 
 ## PALI · PALISADE BIO, INC.
 

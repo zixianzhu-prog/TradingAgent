@@ -1,6 +1,6 @@
 # USPTO 专利受让独立核验
 
-> 待核验 15 家；已由官方记录核验 10 家；官方记录 56 条。
+> 待核验 15 家；已由官方记录核验 9 家；官方记录 51 条。
 
 > SEC 中的专利/许可说法只负责建立队列。只有 USPTO Assignment Center/Open Data Portal 的受让记录才能把独立核验改为通过。
 
@@ -16,7 +16,7 @@
 | HURA · TuHURA Biosciences, Inc./NV | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | IRD · Opus Genetics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | IRTC · IRTC | 1 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
-| OABI · OmniAb, Inc. | 6 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
+| OABI · OABI | 6 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | ODTX · Odyssey Therapeutics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | PRME · Prime Medicine, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | RXRX · Recursion Pharmaceuticals | 8 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
@@ -57,11 +57,6 @@
 | HURA | 18060605 | MODIFIED MRNA FOR MULTICELL TRANSFORMATION | TUHURA BIOSCIENCES, INC. | MORPHOGENESIS, INC. | 2024-03-08 | [066778/0087](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/66778/87) |
 | IRD | 19566464 | METHODS AND COMPOSITIONS FOR TREATMENT OF MYDRIASIS | OCUPHIRE PHARMA, INC. | CHARIZANIS, KONSTANTINOS; SOOCH, MINA; HOFFMANN, BERNHARD; M | 2026-07-29 | [075447/0730](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75447/730) |
 | IRD | 19566464 | METHODS AND COMPOSITIONS FOR TREATMENT OF MYDRIASIS | OPUS GENETICS, INC. | OCUPHIRE PHARMA, INC. | 2026-07-29 | [076271/0229](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76271/229) |
-| OABI | 19147638 | ANTIBODIES FOR ZIKA VIRUS | OMNIAB, INC. | LI, YUXING; SHANG, XIAORAN | 2025-07-11 | [071683/0569](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71683/569) |
-| OABI | PCTUS2025026857 | HETEROARYLINDOLE INHIBITORS OF APOL-1 | OMNIAB, INC. | MECHIN, INGRID; NAIR, ANIL | 2025-06-02 | [071289/0187](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71289/187) |
-| OABI | PCTUS2025026857 | HETEROARYLINDOLE INHIBITORS OF APOL-1 | ICAGEN, LLC | BIOPHARMAWORKS, LLC | 2025-06-02 | [071289/0208](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71289/208) |
-| OABI | PCTUS2025026857 | HETEROARYLINDOLE INHIBITORS OF APOL-1 | BIOPHARMAWORKS, LLC | DOW, ROBERT | 2025-06-02 | [071289/0205](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71289/205) |
-| OABI | PCTUS2025026857 | HETEROARYLINDOLE INHIBITORS OF APOL-1 | OMNIAB, INC. | ICAGEN, LLC | 2025-06-02 | [071289/0211](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/71289/211) |
 | ODTX | 19540128 | INHIBITORS OF RIPK2 AND MEDICAL USES THEREOF | ODYSSEY THERAPEUTICS, INC. | AVERSA, ROBERT; KOELMEL, DOMINIK K.; PAN, SHIFENG; VANHUIS,  | 2026-05-01 | [074543/0524](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74543/524) |
 | ODTX | 63959722 | SLC15A4 MODULATORS AND USES THEREOF | ODYSSEY THERAPEUTICS, INC. | HUANG, HAIYAN; DOUTHWAITE, JAMES LEWIS; SCHWAID, ADAM GABRIE | 2026-05-27 | [074776/0804](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74776/804) |
 | ODTX | 19497133 | ANTI-TRAILR2 ANTIGEN-BINDING PROTEINS AND USES THEREOF | ODYSSEY THERAPEUTICS, INC. | ABRAHAM, ROBERT THOMAS; DAKE, TAMARA; OPIPARI, ANTHONY W.; P | 2025-12-24 | [073311/0813](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/813) |

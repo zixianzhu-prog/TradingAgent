@@ -1,8 +1,8 @@
 # 论文作者 → 专利发明人 → 公司（USPTO）
 
-生成：2026-11-30T19:16:21+00:00
+生成：2026-12-23T19:00:40+00:00
 
-检索 133 人；42 人是本公司专利的发明人；1 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
+检索 131 人；42 人是本公司专利的发明人；3 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
 
 > 只有申请人是公司本身或 10-K 披露的授权方时才算同一人；其他同名记录只计数，不作为证据。
 
@@ -31,8 +31,8 @@
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
 | Steven Keith Burke | paper author、scientist | 19 | 0 | 31 | 18991047 Akebia Therapeutics, Inc.：METHODS FOR TREATING VIRAL INFECTIONS, ORGAN INJUR；18279680 Akebia Therapeutics, Inc.：MODULATION OF DRUG-DRUG INTERACTIONS OF VADADUSTAT |
+| Irfan Ullah | paper author | 0 | 0 | 13 |  |
 | Wenli Luo | paper author | 0 | 0 | 1 |  |
-| Zhihui Yang | paper author | 0 | 0 | 50 |  |
 
 ## ALEC · Alector, Inc.
 
@@ -53,14 +53,14 @@
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Stuart Lutzker | scientist | 0 | 0 | 12 |  |
+| Stuart Lutzker | founder、founder (10-K) | 0 | 0 | 12 |  |
 
 ## AVXL · ANAVEX LIFE SCIENCES CORP.
 
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Kun Lin Jin | paper author | 0 | 0 | 26 |  |
+| Kun Jin | paper author | 0 | 0 | 26 |  |
 
 ## BDTX · Black Diamond Therapeutics, Inc.
 
@@ -94,16 +94,6 @@
 | Jennifer Michaelson | scientist | 13 | 0 | 29 | PCTUS2026022602 CULLINAN THERAPEUTICS, INC.：MICA/B TARGETED T-CELL ENGAGERS；19472320 CULLINAN THERAPEUTICS, INC.：METHODS OF USE OF MULTI-SPECIFIC BINDING PROTEINS |
 | Jeffrey Alan Jones | scientist | 0 | 0 | 50 |  |
 
-## CRBP · Corbus Pharmaceuticals Holdings, Inc.
-
-
-| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
-|---|---|---:|---:|---:|---|
-| Andrew F. Kolodziej | paper author | 9 | 0 | 41 | 19629313 Corbus Pharmaceuticals, Inc.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI；PCTUS2026020881 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI |
-| Yuval Cohen | paper author | 2 | 0 | 48 | 15924510 Teva Pharmaceuticals International GmbH：SALTS AND SOLID STATE FORMS OF VORTIOXETINE；PCTUS2015045070 TEVA PHARMACEUTICALS USA, INC.：SOLID STATE FORMS OF IBRUTINIB |
-| Barbara White | paper author | 1 | 0 | 25 | PCTUS2020043198 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR ATTENUATING SIDE EFFE |
-| Dominic Smethurst | scientist | 0 | 0 | 1 |  |
-
 ## CYDY · CytoDyn Inc.
 
 
@@ -120,6 +110,7 @@
 
 ## DTIL · PRECISION BIOSCIENCES INC
 
+10-K 授权方：Duke University
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
@@ -128,6 +119,7 @@
 
 ## ELOX · Eloxx Pharmaceuticals, Inc.
 
+10-K 授权方：President and Fellows of Harvard College；Technion Institute for Research and Development Ltd.
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
@@ -182,7 +174,7 @@
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Dennis Brown | paper author | 0 | 0 | 50 |  |
+| Dennis M. Brown | paper author | 0 | 0 | 50 |  |
 
 ## HYPR · Hyperfine, Inc.
 
@@ -190,14 +182,6 @@
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
 | Francesco Padormo | paper author | 0 | 0 | 1 |  |
-
-## IMTX · Immatics N.V.
-
-10-K 授权方：Cancer Prevention and Research Institute of Texas；The University of Texas MD Anderson Center
-
-| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
-|---|---|---:|---:|---:|---|
-| Cedrik Michael Britten | scientist | 0 | 0 | 3 |  |
 
 ## IRD · Opus Genetics, Inc.
 
@@ -225,6 +209,7 @@
 
 ## KROS · Keros Therapeutics, Inc.
 
+10-K 授权方：The Brigham and Women's Hospital, Inc.；The General Hospital Corporation
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
@@ -253,10 +238,11 @@
 
 ## OCGN · Ocugen, Inc.
 
+10-K 授权方：The Schepens Eye Research Institute, Inc.；University of Colorado；Washington University in St. Louis
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Farokh Dotiwala | paper author | 0 | 0 | 2 |  |
+| Arun Upadhyay | paper author | 5 | 3 | 1 | 18359793 The Regents of the University of Colorado, A Body Corporate：Novel Peptide Carrier Compositions；PCTUS2022013851 THE REGENTS OF THE UNIVERSITY OF COLORADO, A BODY CORPORATE：NOVEL PEPTIDE CARRIER COMPOSITIONS |
 | Pushpendra Singh | paper author | 0 | 0 | 33 |  |
 
 ## ODTX · Odyssey Therapeutics, Inc.
@@ -264,8 +250,8 @@
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
+| Chaya D. Stern | paper author | 6 | 0 | 0 | PCTUS2024045503 ODYSSEY THERAPEUTICS, INC.：CDK2 INHIBITORS AND USES THEREOF；PCTUS2024045474 ODYSSEY THERAPEUTICS, INC.：CDK2 INHIBITORS AND USES THEREOF |
 | Robert T. Abraham | paper author | 0 | 0 | 17 |  |
-| Stephen M. Soisson | paper author | 0 | 0 | 2 |  |
 
 ## PALI · PALISADE BIO, INC.
 
@@ -320,8 +306,26 @@
 | Zhenyu Xu | scientist | 28 | 0 | 22 | 19629843 Sophia Genetics S.A.：METHODS FOR DETECTING AND CHARACTERIZING MICROSATE；19545068 SOPHIA GENETICS S.A.：APPARATUS, SYSTEMS, AND METHODS FOR DETECTING INTR |
 | Philippe Menu | scientist | 0 | 0 | 2 |  |
 
+## SPRO · Spero Therapeutics, Inc.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| David Melnick | paper author | 4 | 0 | 7 | 18646893 SPERO THERAPEUTICS, INC.：HUMAN EFFICACIOUS DOSE AND DOSAGE SCHEDULE OF SPR7；PCTUS2022047865 SPERO THERAPEUTICS, INC.：HUMAN EFFICACIOUS DOSE AND DOSAGE SCHEDULE OF SPR7 |
+| Debra Zack | scientist | 0 | 0 | 10 |  |
+| Suzanne S. Stokes | paper author | 0 | 0 | 4 |  |
+
+## SRZN · Surrozen, Inc./DE
+
+10-K 授权方：Stanford University；University of Washington
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Christopher Garcia | founder、founder (10-K) | 0 | 39 | 11 | 19686445 The Board of Trustees of the Leland Stanford Junior University：Synthekine Compositions and Methods of Use；PCTUS2026022771 UNIVERSITY OF WASHINGTON：DE NOVO DESIGNED TRKA-SPECIFIC AGONISTS |
+
 ## STRO · SUTRO BIOPHARMA, INC.
 
+10-K 授权方：Board of Trustees of the Leland Stanford Junior University
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
@@ -346,15 +350,6 @@
 | Eric P Lefkofsky | founder、founder (10-K) | 30 | 0 | 5 | 19432050 TEMPUS AI, INC.：MOBILE SUPPLEMENTATION, EXTRACTION, AND ANALYSIS O；19362133 Tempus AI, Inc.：DATA BASED CANCER RESEARCH AND TREATMENT SYSTEMS A |
 | Lijun Cheng | paper author | 0 | 0 | 3 |  |
 | Mary Flaherty | paper author | 0 | 0 | 7 |  |
-
-## YARW · Yarrow Bioscience, Inc.
-
-10-K 授权方：University of Dundee
-
-| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
-|---|---|---:|---:|---:|---|
-| Iain Stuart | scientist | 0 | 0 | 50 |  |
-| Steven Ryder | scientist | 0 | 0 | 5 |  |
 
 ## ZNTL · Zentalis Pharmaceuticals, Inc.
 

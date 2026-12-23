@@ -1,6 +1,6 @@
 # 基金为什么买：原文
 
-生成时间：2026-12-17T04:14:39+00:00
+生成时间：2026-12-23T20:39:27+00:00
 
 Two sources, both rule-based and quoted exactly:
 - Schedule 13D Item 4 ("Purpose of Transaction"), from the raw 13D XML of the active filings the agent tracks
@@ -13,7 +13,7 @@ Funds that only file 13F give no reasons; that gap is reported, not filled.
 
 ## 结论
 
-- 13D 共 36 份，写了第 4 项（交易目的）的 21 份：参与融资 4、进董事会 7、积极股东 4、仅为投资 6。
+- 13D 共 35 份，写了第 4 项（交易目的）的 20 份：参与融资 4、进董事会 7、积极股东 4、仅为投资 6。
 - 对照卡里能定建仓季度的 12 次持有，在公司融资公告或招股书里找到点名该基金原文的 4 次，其中明确写'领投'的 0 次。
 - 只申报 13F 的基金不写理由，这部分没有原文可引。
 
@@ -83,7 +83,6 @@ Funds that only file 13F give no reasons; that gap is reported, not filled.
 | HCAT | Palogic Value Management, LP | [2026-09-08](https://www.sec.gov/Archives/edgar/data/1636422/000110465926105948/xslSCHEDULE_13D_X02/primary_doc.xml) | 其他 | Item 4 is hereby amended and supplemented as follows: "On September 4, 2026, Palogic Value Management sent a letter (the "September 2026 Letter") to the Board of Directors of the Issuer following the Issuer's VitalWare sale. In the September 2026 Letter, Palogic Value Management applauded the sale a |
 | NAUT | AH Bio Fund II, L.P. | [2026-08-28](https://www.sec.gov/Archives/edgar/data/1808805/000172572126000006/xslSCHEDULE_13D_X02/primary_doc.xml) | — | （本次修订没有重写第 4 项） |
 | HURA | James A. Bianco, M.D. | [2026-08-28](https://www.sec.gov/Archives/edgar/data/1498382/000089706926001732/xslSCHEDULE_13D_X02/primary_doc.xml) | 进董事会 | Item 4 of the Original Schedule 13D is hereby amended and supplemented to add the following: As described in Item 5, as a result of the issuance by the Issuer of additional shares of Common Stock, and not as a result of any acquisition or disposition of securities by the Reporting Person, the Report |
-| IMTX | Perceptive Advisors LLC | [2026-08-27](https://www.sec.gov/Archives/edgar/data/1809196/000119312526371236/xslSCHEDULE_13D_X02/primary_doc.xml) | 其他 | The information set forth in Item 6 below in this Amendment No. 2 to Schedule 13D is incorporated by reference. |
 | NAUT | Perceptive Advisors LLC | [2026-08-14](https://www.sec.gov/Archives/edgar/data/1808805/000119312526352644/xslSCHEDULE_13D_X02/primary_doc.xml) | — | （本次修订没有重写第 4 项） |
 | TEM | Tempus AI, Inc. | [2026-07-21](https://www.sec.gov/Archives/edgar/data/1717115/000119312526310289/xslSCHEDULE_13D_X02/primary_doc.xml) | 进董事会、积极股东 | Merger Agreement Following conclusion of confidential preliminary discussions between the Issuer and Tempus, and in response to the Issuer's request for Tempus to submit a proposal, on July 19, 2026, Tempus submitted a non-binding proposal to acquire all of the outstanding Common Stock of the Issuer |
 | CBIO | Fairmount Funds Management LLC | [2026-07-20](https://www.sec.gov/Archives/edgar/data/1253689/000110465926085114/xslSCHEDULE_13D_X02/primary_doc.xml) | 参与融资、仅为投资 | Item 4 of the Statement is hereby amended and supplemented as follows: Fund II purchased the Ordinary Shares and Pre-funded Warrants referenced in Item 3 for investment purposes. Lock-Up Agreement In connection with the Company's underwritten public offering of Ordinary Shares and Pre-Funded Warrant |

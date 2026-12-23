@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-22。OpenAlex 论文 675 篇，PubMed 独立记录 41 条；目标研究机构相关 28 篇，直接公司提及 2 篇。
+> 截至 2026-12-23。OpenAlex 论文 705 篇，PubMed 独立记录 41 条；目标研究机构相关 31 篇，直接公司提及 2 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -10,6 +10,7 @@
 | 2026-12-21 | Protein and antibody design | [Boltz-1: democratizing biomolecular interaction modeling](https://doi.org/10.1038/s41592-026-03389-z) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology | — | 66 |
 | 2026-11-27 | AI drug discovery | [Expanding antimicrobial chemical space by engineering drug safety](https://doi.org/10.1038/s41467-026-78959-y) | Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology, Vidyasirimedhi Institute of Science and Technology | — | 60 |
 | 2026-12-07 | Novel therapeutic platforms | [NF1 modulates microtubule repair and sensitivity to antibody–drug conjugates](https://doi.org/10.1038/s43018-026-01233-z) | Inserm, Université Paris-Saclay, Institut Gustave Roussy | — | 55 |
+| 2026-12-22 | Protein and antibody design | [Evaluating variant effect prediction across viruses](https://doi.org/10.1038/s41592-026-03256-x) | Harvard University, Future House, Inc., Broad Institute | — | 55 |
 | 2026-11-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 54 |
 | 2026-12-21 | AI drug discovery | [Machine Learning Unveils Proteomic Signatures of Recurrent Bone Stress Injuries in Female Athletes](https://doi.org/10.1093/jbmr/zjag181) | University of Oregon, Oregon Center For Applied Science (United States), Boston Children's Hospital | — | 54 |
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
@@ -35,7 +36,6 @@
 | 2026-11-22 | AI drug discovery | [Disruption of the TCF7L1‐TLE3 Complex by Sulforaphane De‐Represses TFRC Transcription to Overcome Chemoresistance Through Ferroptosis in Pancreatic Cancer](https://doi.org/10.1002/advs.78876) | State Key Laboratory of Chemical Resource Engineering, Beijing University of Chemical Technology, BaiCheng Normal University | — | 40 |
 | 2026-11-23 | Protein and antibody design | [Next-generation multispecific antibodies for oncology: mechanisms and clinical translation](https://doi.org/10.1038/s41392-026-03076-7) | Central South University, Xiangya Hospital Central South University, Shandong University | — | 40 |
 | 2026-11-26 | Novel therapeutic platforms | [Medicinal plants as neuroprotective agents: multi-omics and epigenetic insights from ethnopharmacology](https://doi.org/10.3389/fphar.2026.1926196) | Czech Academy of Sciences, Czech Academy of Sciences, Institute of Experimental Botany, Liverpool John Moores University | — | 40 |
-| 2026-11-28 | Precision oncology and clinical genomics | [Patient-Derived Advanced Tumor Models for Functional Drug Screening: From Construction to Precision Oncology](https://doi.org/10.7150/ijbs.139213) | Zhejiang Provincial People's Hospital, Second Affiliated Hospital of Anhui Medical University, Hangzhou Medical College | — | 40 |
 
 ## 下一验证步骤
 

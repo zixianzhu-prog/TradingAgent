@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-22；覆盖 16 家公司、41 名已读取申报人、35 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-23；覆盖 16 家公司、41 名已读取申报人、34 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -13,10 +13,10 @@
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
 | 监控 | CBLL | 3 | 3 | 0 | 3 | — |
 | 监控 | SOPH | 3 | 3 | 0 | 3 | — |
-| 监控 | GH | 3 | 2 | 0 | 2 | — |
 | 监控 | SDGR | 3 | 2 | 0 | 2 | — |
 | 监控 | TEM | 3 | 2 | 0 | 2 | — |
 | 监控 | ABCL | 2 | 1 | 1 | 0 | — |
+| 监控 | GH | 3 | 1 | 0 | 1 | — |
 | 监控 | IQV | 3 | 1 | 0 | 1 | — |
 | 监控 | RXRX | 2 | 1 | 0 | 1 | — |
 | 监控 | CERT | 1 | 0 | 0 | 0 | — |
@@ -89,19 +89,12 @@
 
 ## SOPH · 监控
 
-- 2026-12-17 · **Menu Philippe open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000386/xslF345X06/wk-form4_1797627904.xml)
-  - 12,500 shares; value $86,278; code S
-- 2026-12-16 · **Menu Philippe open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000386/xslF345X06/wk-form4_1797627904.xml)
-  - 87,500 shares; value $574,551; code S
-- 2026-12-10 · **Camblong Jurgi open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml)
-  - 8,500 shares; value $55,237; code S
-
-## GH · 监控
-
-- 2026-12-16 · **Kalia Kumud open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000192783126000026/xslF345X06/wk-form4_1797548662.xml)
-  - 3,000 shares; value $525,960; code S
-- 2026-12-16 · **Bell Michael Brian open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml)
-  - 26,000 shares; value $4,470,021; code S
+- 2026-12-22 · **Truesdell John open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml)
+  - 19,115 shares; value $133,727; code S
+- 2026-12-21 · **CARDOZA GEORGE open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml)
+  - 774 shares; value $5,364; code S
+- 2026-12-21 · **Muken Ross open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml)
+  - 422 shares; value $2,924; code S
 
 ## SDGR · 监控
 
@@ -121,6 +114,11 @@
 
 - 2026-11-13 · **Booth Andrew open-market purchase** · supportive · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1703057/000183441126000010/xslF345X06/wk-form4_1794591678.xml)
   - 8,600 shares; value $97,438; code P
+
+## GH · 监控
+
+- 2026-12-16 · **Kalia Kumud open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1576280/000192783126000026/xslF345X06/wk-form4_1797548662.xml)
+  - 3,000 shares; value $525,960; code S
 
 ## IQV · 监控
 
