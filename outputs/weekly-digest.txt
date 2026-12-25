@@ -1,20 +1,18 @@
-Weekly research update - 2026-12-23
+Weekly research update - 2026-12-25
 
-Paper portfolio: 20 of 60 trading days, +0.35% vs XBI +0.13%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 22 of 60 trading days, +0.37% vs XBI +0.15%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
-- No change in research-ready names or ticket actions since 2026-12-16.
+- SDGR: paper buy -> paper starter
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $66.82, limit $68.25
-- CAI: paper starter 0.5%, price $17.15, limit $33.12; below the safety floor $23.38 (20-day -10% vs XBI +6%)
-- SDGR: paper starter 1.0%, price $23.99, limit $29.26; below the safety floor $25.24 (20-day -2% vs XBI +6%)
-- SOPH: paper starter 0.5%, price $6.65, limit $9.25; below the safety floor $7.11 (20-day +3% vs XBI +6%)
-- CERT: paper starter 1.0%, price $10.57, limit $14.49; below the safety floor $12.51 (20-day -1% vs XBI +6%)
-- HNGE: paper starter 1.0%, price $131.66, limit $149.39
-- CARL (wait): raised guidance on 2026-11-10, then +42% vs XBI in 20 trading days. Warning only: do not chase.
+- CAI: paper starter 0.5%, price $16.93, limit $31.54; below the safety floor $22.30 (20-day -5% vs XBI +0%)
+- SDGR: paper starter 1.0%, price $24.27, limit $30.42; below the safety floor $26.14 (20-day -0% vs XBI +0%)
+- SOPH: paper starter 0.5%, price $6.62, limit $9.25; below the safety floor $7.11 (20-day +5% vs XBI +0%)
+- CERT: paper starter 1.0%, price $10.80, limit $16.79; below the safety floor $14.52 (20-day +0% vs XBI +0%)
+- CARL (wait): raised guidance on 2026-11-10, then +41% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -29,16 +27,13 @@ FDA Class I recalls (last year)
 
 New SEC filings (held or ticketed names)
 
-- 2026-12-16 GRAL 424B5 (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026079715/grailinc-prelim424b5dec2026.htm
-- 2026-12-17 OABI S-3 (to read): https://www.sec.gov/Archives/edgar/data/1846253/000119312526500370/d110657ds3.htm
-- 2026-12-17 GRAL 424B5 (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026080077/grailinc-final424b5dec2026.htm
 - 2026-12-18 GRAL 8-K (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026080381/gral-20261216.htm
 
 Research notes
 
 - Backtest ledger: 34 hypotheses tested; 9 nominally significant, 7 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
-- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 11 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
-- Monte Carlo around the drug rNPV (34 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, KROS, SPRO, BIOA; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
+- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 12 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
+- Monte Carlo around the drug rNPV (35 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, KROS, SPRO, BIOA; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
 Next two weeks
 

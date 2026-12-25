@@ -2912,7 +2912,7 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ## GH · complete
 
-审查记录：`state/serenity-reviews/GH-claude-1c204cad8dc2171300a4.json`
+审查记录：`state/serenity-reviews/GH-claude-30cc7ec6bc7bc7bea7cf.json`
 
 ### supply_chain_map: partial
 
@@ -2999,11 +2999,14 @@ AI 是影像设备和软件上的功能（如 EchoPAC 的 AI 多普勒周期检�
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。所给段落显示两位联合CEO及CFO在任。段落未披露未结调查或未解决的继任事项，但这不证明此类事项不存在。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。两位联合CEO（Helmy Eltoukhy、AmirAli Talasaz）及CFO（Michael Brian Bell）均有原文确认在任；11月8-K第5.02条内容为绩效股权激励授予，非离任披露；段落未披露任何未结政府/监管/董事会调查，亦无继任未定情形。
 
 - 支持 [ev_d0959b6c731bc6ae](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz (the “Co-CEOs”)
-- 支持 [ev_4e4f900f20308ee5](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): Bell Michael Brian (Last) (First) (Middle)
+- 支持 [ev_e2258b8f88702620](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): approved the grant of performance-based restricted stock units (“PSU Awards”) under the Company’s 2018 Incentive Award Plan (the “Plan”) to each of the Company’s founders and Co-Chief Executive Officers, Helmy Eltoukhy and AmirAli Talasaz
 - 支持 [ev_bafe4e0baa5e6521](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): X Officer (give title below) Other (specify below) Chief Financial Officer
+- 支持 [ev_4e4f900f20308ee5](https://www.sec.gov/Archives/edgar/data/1576280/000170282426000018/xslF345X06/wk-form4_1797548644.xml) (primary-document): Bell Michael Brian (Last) (First) (Middle)
+- 支持 [ev_45dbf24cc3fe02e2](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): The Board believes that the Co-CEOs’ continued leadership is critical as the Company advances its growth strategy
+- 支持 [ev_e8f503acf842d366](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) (primary-document): subject to the Co-CEO’s continued service through that date
 
 ## GLUE · complete
 
@@ -4265,7 +4268,7 @@ Immatics是临床阶段生物技术公司，非半导体/AI基础设施供应链
 
 ## IQV · complete
 
-审查记录：`state/serenity-reviews/IQV-claude-3056b12059b5c25b4308.json`
+审查记录：`state/serenity-reviews/IQV-claude-228dd4b82209e8b30942.json`
 
 ### supply_chain_map: partial
 
@@ -4347,22 +4350,11 @@ IQV在制药价值链上横跨数据分析（TAS）、临床研究外包（R&DS�
 - 证伪条件：若积压订单取消率大幅上升
 - 证伪条件：若监管机构对跨境健康数据传输实施禁令
 
-### management_governance: partial
+### management_governance: pass
 
-CEO Ari Bousbib与CFO Ronald E. Bruehlman均在职并签署内控报告，PwC已确认截至2025年12月31日内部控制有效；EVP总法律顾问Sherbet行权后出售4,446股（代码S，无10b5-1计划标注），但其仍直接持有约21,000股，且EVP/GC职位级别低于CEO/CFO，该交易不构成领导层稳定性、未决调查或继任问题。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。年报（截至2025年12月31日）由CEO Ari Bousbib与CFO Ronald E. Bruehlman共同签署，内部控制有效性已经PwC确认，领导层在任；各段落均未披露任何政府、监管或董事会调查，亦无CEO/CFO/董事会主席职位空缺或继任未定情况；三名部门级高管于2026年11-12月公开市场出售股票，均未标注10b5-1计划，作为其他治理事项记录。
 
 - 支持 [ev_b1440ec26b43db44](https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm) (primary-document): /s/ Ari Bousbib /s/ Ronald E. Bruehlman Ari Bousbib Ronald E. Bruehlman Chairman and Chief Executive Officer Executive Vice President and Chief Financial Officer
-- 支持 [ev_522d047e20bf8ed3](https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm) (primary-document): management has concluded that, as of December 31, 2025, the Company’s internal control over financial reporting was effective.
-- 支持 [ev_e1a5e866b27c61d0](https://www.sec.gov/Archives/edgar/data/1478242/000162828026008322/iqv-20251231.htm) (primary-document): the Company maintained, in all material respects, effective internal control over financial reporting as of December 31, 2025
-- 反证 [ev_484329e7f00ee65b](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml) (primary-document): Common Stock 11/09/2026 S 4,446 D $ 278.83 24,989 D
-- 反证 [ev_6bb59afa81499a3a](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml) (primary-document): Check this box to indicate that a transaction was made pursuant to a contract, instruction or written plan for the purchase or sale of equity securities of the issuer that is intended to satisfy the affirmative defense conditions of Rule 10b5-1(c).
-- 反证 [ev_d8a8b42bdf4957fc](https://www.sec.gov/Archives/edgar/data/1478242/000119312526458941/xslF345X06/ownership.xml) (primary-document): Remarks: Executive Vice President, General Counsel /s/ Abigail Jeck, Attorney-in-Fact for Eric Sherbet 11/12/2026
-- 缺口：Sherbet此次S交易及D交易是否依据10b5-1(c)预设计划执行的明确披露（表格中该复选框未标注选中）
-- 缺口：Sherbet在所有IQV证券中的总持股比例及其占个人净资产的背景信息
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：SEC就IQV或其高管启动正式调查的披露
-- 证伪条件：CEO Bousbib或CFO Bruehlman离职或继任悬而未决的公告
-- 证伪条件：CEO/CFO级别高管发生无10b5-1计划的大规模开市场出售
 
 ## IRD · complete
 
@@ -6497,6 +6489,103 @@ Levi & Korsinsky律所已公开通知正在调查ResMed管理层可能的信托�
 - 证伪条件：关键高管因调查离职
 - 证伪条件：发现重大会计违规或内控缺陷
 
+## RMTX · complete
+
+审查记录：`state/serenity-reviews/RMTX-claudecli-5fb29c43cfbdd681813d.json`
+
+### supply_chain_map: unknown
+
+证据仅描述了公司产品层（REM-422 mRNA降解剂）及下游适应症（ACC、AML、MDS患者），未披露任何上游原材料供应商、合同制造机构或具体下游商业关系。供应链图谱不完整。
+
+- 支持 [ev_9395f5891eb42bb0](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): Remix is a clinical stage biopharmaceutical company focused on small molecule approaches to reprograming RNA
+- 支持 [ev_9395f5891eb42bb0](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): ACC is characterized by relentless growth, high rates of metastasis and no FDA‑approved therapies
+- 缺口：上游原料药供应商或CDMO合作方名称
+- 缺口：具体下游客户或商业分销协议
+- 缺口：制造节点及外包/自制情况
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：上游供应商集中度导致原料供应瓶颈
+- 证伪条件：商业合作协议列明下游分销渠道
+
+### chokepoint_evidence: unknown
+
+证据仅描述RNA重编程技术的新颖性及对靶点MYB的潜在作用机制，未提供任何供应集中度数据、替代障碍或替代路径的量化分析。无法认定存在Serenity方法论所要求的供应链咽喉要道节点。
+
+- 缺口：全球mRNA靶向小分子降解剂供应商格局（竞争对手数量及市场份额）
+- 缺口：替代技术（如反义寡核苷酸、RNAi）切换至相同靶点的时间成本
+- 缺口：MYB抑制剂领域专利壁垒的量化分析
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：多家公司已有同类MYB靶向mRNA降解剂进入临床
+- 证伪条件：竞争分子可在短期内替代REM-422
+
+### customer_dependency: unknown
+
+证据中无任何已披露的商业客户或已签署具体使用条款的合作方。XBRL标签中出现的JanssenPharmaceuticaMember和RocheAgreementMember均为XBRL字段名，不构成可引用的披露文本，不能作为客户关系的证据。
+
+- 缺口：与Janssen或Roche合作协议的具体文本（里程碑、使用条款、合作范围）
+- 缺口：任何已签署的商业供应或授权协议
+- 缺口：临床试验赞助商或付款方的具体披露
+- 证伪条件：合作协议文本显示仅为研究性授权而非商业依赖
+- 证伪条件：合作方已终止协议或不再续签
+
+### pure_play: partial
+
+公司描述显示其专注于RNA重编程小分子领域，但该公司由原Passage Bio与Legacy Remix合并而成并改名，合并后原有基因治疗资产是否已完全剥离尚无明确证据，业务集中度无法由分部数据确认。
+
+- 支持 [ev_9395f5891eb42bb0](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): Remix is a clinical stage biopharmaceutical company focused on small molecule approaches to reprograming RNA, potentially offering new treatment options to patients with devastating diseases
+- 反证 [ev_108b7a91b170e2d6](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): On November 24, 2026, Passage Bio, Inc.
+- 缺口：Passage Bio原有基因治疗资产是否已剥离或停止开发的明确声明
+- 缺口：合并后公司的完整管线列表
+- 缺口：分部收入或研发费用分配情况
+- 证伪条件：合并后公司仍保留Passage Bio的基因治疗项目并分配重大资源
+- 证伪条件：管线中存在与RNA重编程无关的多个独立治疗领域
+
+### multi_node_control: unknown
+
+证据中无任何关于公司控制多个供应链节点的信息。公司为临床阶段药企，尚无商业制造或分销资产的披露，不满足至少两个相连供应链节点的要求。
+
+- 缺口：公司是否自有原料药生产或制剂能力
+- 缺口：是否控制关键中间体合成或递送技术节点
+- 缺口：与制造伙伴的垂直整合程度
+- 证伪条件：公司完全依赖第三方CDMO，不控制任何制造节点
+- 证伪条件：证据显示仅有单一临床候选药物，无其他节点资产
+
+### earnings_validation: unknown
+
+公司为临床阶段，无收入预期，零收入本身不构成失败理由。证据显示合并前完成了约1亿美元融资（7000万美元股权加3000万美元可转换票据），证明近期有资金支持运营，但证据中未披露具体现金余额、季度烧钱速率或资金可维持期限，无法确认跑道是否覆盖Phase 2完成所需里程碑。
+
+- 支持 [ev_108b7a91b170e2d6](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): Legacy Remix issued and sold shares of its common stock and pre‑funded warrants to certain accredited investors pursuant to an amended and restated subscription agreement, dated September 2, 2026, for an aggregate purchase price of approximately $70.0 million
+- 支持 [ev_9395f5891eb42bb0](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): REM‑422 has completed the Phase 1 dose escalation portion of a Phase 1/2 study
+- 缺口：具体现金及现金等价物余额（截至最近报告日期）
+- 缺口：季度或年度运营烧钱速率
+- 缺口：管理层对资金可维持期限的明确声明
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：财务报表显示现金余额低于12个月烧钱额且无已披露融资安排
+- 证伪条件：可转换票据触发违约条款导致现金大幅减少
+
+### counter_thesis: unknown
+
+证据中未对供给、需求、替代、地缘政治或估值风险进行系统性压力测试。可识别的风险包括：S-1为转售注册，大量早期股东可随时卖出，存在股价压制；公司无任何已批准产品，临床失败概率高；合并带来治理整合不确定性。但上述风险在证据中均无对应的反驳分析或缓解措施引用。
+
+- 缺口：竞争对手管线（同靶点或同适应症）的具体对比分析
+- 缺口：替代治疗方案对REM-422市场准入的影响评估
+- 缺口：估值相对同类临床阶段公司的合理性分析
+- 缺口：转售股票注册对股价的潜在压制影响分析
+- 证伪条件：有已上市或更晚期的MYB抑制剂竞品
+- 证伪条件：主要合作方已终止或缩减合作
+- 证伪条件：Phase 1数据显示无法达到FDA可接受的安全性阈值
+
+### management_governance: partial
+
+公司于2026年11月24日完成合并，管理层结构处于整合期，S-1于合并后不足一个月（12月18日）提交。证据中无合并后董事会构成、高管任期或继任安排的具体内容，也无未解决的调查或监管处罚记录被引用。合并后领导层连续性无法由现有证据确认，故评为partial而非pass。
+
+- 支持 [ev_108b7a91b170e2d6](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): Amended and Restated Agreement and Plan of Merger, dated September 2, 2026
+- 支持 [ev_ff684dd4183440e6](https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/rmtx-20261218.htm) (primary-document): as such, have elected to comply with certain reduced public company reporting requirements
+- 缺口：合并后董事会及高管团队构成
+- 缺口：CEO/CSO等关键管理人员的任期及激励结构
+- 缺口：是否存在合并后管理层离职或关键职位空缺的披露
+- 证伪条件：关键管理人员离职或存在待决监管调查
+- 证伪条件：合并条款导致Legacy Remix原管理团队全部退出新公司
+
 ## RNA · complete
 
 审查记录：`state/serenity-reviews/RNA-claudecli-4de2708bcd53c49c9ccc.json`
@@ -6820,102 +6909,107 @@ SEC一手材料提供了带日期的实际公司级收入、利润、现金或�
 
 ## SCTX · complete
 
-审查记录：`state/serenity-reviews/SCTX-claudecli-92358a89b0d2574a1502.json`
+审查记录：`state/serenity-reviews/SCTX-claudecli-9cbfae7c34efd22e3dff.json`
 
-### supply_chain_map: partial
+### supply_chain_map: unknown
 
-已识别自研技术、候选疗法及目标患者，但缺少关键原料、递送和生产供应商，无法画出完整供应链。
+招股说明书描述了公司产品管线（STX-1150、STX-1200、STX-1400，均针对 ASCVD 脂质驱动因素）及下游战略合作方（赛诺菲、礼来）；但上游关键投入（LNP 递送载体来源、CRISPR 酶合成供应商、CMO 合作方）均无披露，供应链图谱上下游不对称，仅完成了公司产品与部分下游关系的映射。
 
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our lead product candidate, STX-1150, utilizes ELXR, our highly engineered epigenetic silencing technology, and is designed to deliver persistent and potent LDL-C reductions without permanent genetic changes.
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We have secured regulatory clearance from the Australian Therapeutic Goods Administration, or TGA, for and initiated a first-in-human clinical trial of STX-1150 in Australia in up to 64 adults with elevated LDL-C and increased risk of ASCVD.
-- 缺口：递送载体、原料及生产商
-- 缺口：生产与患者之间的具体供应关系
-- 证伪条件：关键原料或生产服务无法按临床计划供应
-- 证伪条件：递送技术无法在人体实现所需效果
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We are a clinical-stage biotechnology company engineering purpose-built in vivo CRISPR technologies designed to extend healthy lifespan through disease prevention and durable therapeutic intervention.
+- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We are advancing three in vivo product candidates targeting three key lipid drivers of ASCVD
+- 缺口：上游 LNP 递送载体及 CRISPR 酶的供应商名称与集中度
+- 缺口：CMO/CDMO 合作方披露
+- 缺口：关键原材料（如脂质成分）的采购来源
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：披露单一来源 CMO 断供导致临床供药中断
+- 证伪条件：关键递送载体供应商向竞争对手独家授权
 
-### chokepoint_evidence: unknown
+### chokepoint_evidence: partial
 
-公司声称拥有两种技术，但材料没有证明供应集中度、不可替代性或替换所需时间。
+公司在招股说明书中声称是全球极少数同时具备两种独立 CRISPR 技术平台（ELXR 表观沉默与 XE 基因编辑）的企业，潜在护城河来自专有酶基础与知识产权组合；但该声明为公司自述，无第三方市场集中度数据佐证，且证据明确承认 CRISPR 基因编辑、碱基编辑、prime editing 等替代技术路径的存在，表明替代壁垒并非封闭。
 
-- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We believe our engineering-first philosophy has enabled us to become one of the only companies that has created two distinct, novel and therapeutically relevant CRISPR technologies derived from a unique CRISPR enzyme foundation.
-- 缺口：同类技术供应商数量及份额
-- 缺口：专利覆盖范围和实际替代壁垒
-- 缺口：替代技术的成本与时间
-- 证伪条件：其他技术以相近效果和成本替代其平台
-- 证伪条件：关键知识产权被无效或绕开
+- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): one of the only companies that has created two distinct, novel and therapeutically relevant CRISPR technologies derived from a unique CRISPR enzyme foundation
+- 反证 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Unlike CRISPR gene editing, base editing, or prime editing approaches, STX-1150 utilizes our ELXR silencing technology
+- 缺口：独立第三方对 CRISPR 表观沉默市场竞争格局的分析
+- 缺口：相关专利范围与有效期披露
+- 缺口：全球从事 PCSK9 表观沉默的竞争管线数量
+- 证伪条件：命名的竞争对手披露同类 PCSK9 表观沉默程序并获得临床许可
+- 证伪条件：第三方报告显示 ELXR 技术有多家公司实现同等效果
 
-### customer_dependency: partial
+### customer_dependency: unknown
 
-披露了与药企的战略合作，但未证明具体客户使用程度、收入贡献或不可替代依赖；临床试验也不等同于商业采用。
+赛诺菲通过私募配售认购 50 万股并建立战略合作，礼来在神经/神经肌肉疾病领域有合作关系，合作伙伴身份已在招股说明书中明确披露；但两者均属研发许可合作而非商业付费客户，季度协作收入从 2025Q3 的 2011 万美元骤降至 2026Q3 的 163 万美元（-91.9%），合作产生收入的活跃度大幅下滑，客户依赖证据仅达合作公告级别，无商业采购披露。
 
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our strategic collaborations – including with Sanofi in rare genetic diseases, such as sickle cell disease, and Lilly in neurological and neuromuscular disorders – leverage the commercial and delivery expertise of leading biopharmaceutical companies while demonstrating the versatility of our technologies.
-- 缺口：合作项目实际使用和进展
-- 缺口：客户收入及合同条款
-- 缺口：客户替换平台的难度
-- 证伪条件：主要合作方终止合作或转用其他平台
-- 证伪条件：合作收入持续下降且无替代客户
+- 支持 [ev_1a884faa56411474](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Aventis, Inc., a Sanofi company, together with Genzyme Corporation, Sanofi, has agreed to purchase 500,000 shares of our common stock in a concurrent private placement exempt from the registration requirements
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
+- 缺口：赛诺菲与礼来合作合同金额及剩余里程碑付款计划
+- 缺口：商业客户或付款方的具体名称与合同细节
+- 缺口：协作收入骤降的原因披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：赛诺菲或礼来正式终止合作协议的公告
+- 证伪条件：10-Q/10-K 披露合作方行使终止权或未续约
 
-### pure_play: partial
+### pure_play: unknown
 
-业务聚焦基因药物平台和候选疗法，但合作覆盖多个疾病领域，缺少按项目或业务划分的收入，不能量化目标主题敞口。
+公司内部管线（STX-1150/1200/1400）均指向同一 ASCVD 心血管代谢主题，主业集中度高；但赛诺菲合作覆盖镰刀型细胞病（罕见病）、礼来合作覆盖神经/神经肌肉疾病，存在治疗领域分散化，且收入来源以合作里程碑为主，无法从现有证据中获得各治疗领域的收入拆分，纯正度无法量化。
 
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our focus is on cardiovascular and metabolic diseases with initial programs to address the key drivers of atherosclerotic cardiovascular disease, or ASCVD.
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our strategic collaborations – including with Sanofi in rare genetic diseases, such as sickle cell disease, and Lilly in neurological and neuromuscular disorders – leverage the commercial and delivery expertise of leading biopharmaceutical companies while demonstrating the versatility of our technologies.
-- 缺口：收入和研发支出按项目及疾病领域的拆分
-- 缺口：商业化后目标疗法的潜在收入占比
-- 证伪条件：披露显示目标疗法相关收入和支出仅占业务很小比例
+- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our focus is on cardiovascular and metabolic diseases with initial programs to address the key drivers of atherosclerotic cardiovascular disease
+- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We are advancing three in vivo product candidates targeting three key lipid drivers of ASCVD
+- 缺口：各合作项目贡献收入的分部披露
+- 缺口：内部 ASCVD 研发支出占总 R&D 的比例
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：分部财务披露显示非 ASCVD 合作收入占总收入多数
 
 ### multi_node_control: unknown
 
-披露自研技术和候选药物，但没有充分证据证明公司控制同一供应链中至少两个相连节点。
+证据中未发现公司控制供应链两个或以上相连节点的直接描述。公司拥有 ELXR 与 XE 两套 CRISPR 技术平台以及多个产品候选物，但技术平台多样性属于产品层面，不等同于掌控递送载体制造、原料合成、临床分发等相连供应链节点；无法从现有证据评定该项。
 
-- 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Our lead product candidate, STX-1150, utilizes ELXR, our highly engineered epigenetic silencing technology, and is designed to deliver persistent and potent LDL-C reductions without permanent genetic changes.
-- 缺口：递送、生产及关键投入环节的所有权或控制权
-- 缺口：各节点之间的实际生产关系
-- 证伪条件：关键技术与生产节点均由第三方独立控制
-- 证伪条件：公司对上下游环节缺乏排他权或运营控制
+- 缺口：LNP 递送平台是否自有或外包的披露
+- 缺口：CRISPR 酶/向导 RNA 合成是否内部完成
+- 缺口：制造与递送节点的所有权或排他性控制证据
+- 证伪条件：披露公司同时控制 CRISPR 酶生产与 LNP 递送平台两个节点
+- 证伪条件：明确垂直整合至少两个相连供应链节点的合同或产能描述
 
 ### earnings_validation: partial
 
-截至2026年9月底的现金相对前九个月经营现金流消耗较充足，按当期平均速度静态推算约可覆盖64个月，表面上足以覆盖预计2027年上半年的初步数据；但后续试验支出、现金流变动及管理层里程碑资金计划未披露，无法确认。收入同比下降也尚无构成解释。
+公司为临床阶段，尚无商业收入，按规则以现金跑道及下一里程碑资金充足性评分。截至 2026-09-30 现金余额 1.721 亿美元，2026 年前九个月经营性现金流出 2414 万美元（年化约 3200 万美元），隐含现金跑道超过 5 年，远超 12 个月基准；下一关键里程碑为 2027 年上半年 STX-1150 一期数据读出，资金充足。另获 CIRM 高达 2570 万美元资助，进一步支撑 STX-1200/1400 临床前推进；财务状况支持论文主线。
 
-- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -24,143,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported); form 10-Q filed 2026-11-12.
-- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 172,050,000 for as of 2026-09-30; form 10-Q filed 2026-11-12.
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 172,050,000 for as of 2026-09-30
+- 支持 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -24,143,000 for 2026-01-01 to 2026-09-30
 - 支持 [ev_2176632a3706175a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We anticipate reporting initial data from this trial, including safety, tolerability, and LDL-C-lowering activity, in the first half of 2027.
-- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%.
-- 缺口：预计临床及生产支出
-- 缺口：管理层现金续航和里程碑资金指引
-- 缺口：收入下降的构成及原因
-- 证伪条件：现金消耗加速至现有资金不足以覆盖下一临床里程碑
-- 证伪条件：试验成本显著超出计划且无可用融资
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): We have been awarded grant funding from the California Institute for Regenerative Medicine, or CIRM, of up to approximately $25.7 million
+- 缺口：IPO 后各季度独立现金消耗趋势
+- 缺口：STX-1150 一期试验完整预算及剩余里程碑资金需求
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：后续季报显示现金余额降至低于 12 个月烧钱率且无已披露融资安排
+- 证伪条件：临床试验成本超支导致跑道低于一年
 
 ### counter_thesis: partial
 
-已识别替代治疗、临床转化和收入波动等反面路径，但缺少供应、地缘政治和估值证据，尚不能完成全面压力测试。动物实验结果不能证明人体疗效。
+招股说明书承认他汀类、依折麦布、PCSK9 抗体等现有替代品，并讨论了真实世界依从性缺口作为差异化论据；还明确提及 CRISPR 基因编辑、碱基编辑、prime editing 等替代技术路径。然而，系统性反论审查不够深入：竞争性 CRISPR 心血管管线、IP 诉讼风险、一期试验安全性失败情形以及协作收入骤降（-91.9%）所暗示的合作健康度风险，均未在证据中得到明确应对。
 
-- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): In a study conducted with non-human primates, or NHPs, a single dose of a prototype STX-1150 was generally well-tolerated and produced therapeutically meaningful, durable LDL-C reduction of greater than 50% sustained for two years.
-- 反证 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): When LDL-C goals are not met, clinicians may layer on additional therapies, with combination regimens capable of reducing LDL-C by 80% to 90%.
-- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%.
-- 缺口：人体安全性、疗效和持久性数据
-- 缺口：竞争疗法比较及可及性
-- 缺口：供应链和地缘政治风险
-- 缺口：估值及市场预期
-- 缺口：收入下降的原因
-- 证伪条件：初步人体数据出现严重安全问题或降脂效果不足
-- 证伪条件：现有或新疗法以更好的安全性、成本或便利性获得采用
-- 证伪条件：关键供应中断或试验资金不足
-- 证伪条件：临床进展无法支持当前估值预期
+- 支持 [ev_a5dde7e8a1721764](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): discontinuation rates by day 300 have been reported at 71% for statins, 73% for ezetimibe, and 55% for PCSK9 antibodies
+- 支持 [ev_03b4d73fc66f518a](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Unlike CRISPR gene editing, base editing, or prime editing approaches, STX-1150 utilizes our ELXR silencing technology
+- 反证 [ev_c3b245838d4e9a53](https://data.sec.gov/api/xbrl/companyfacts/CIK0001853921.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 20,113,000, a change of -91.9%
+- 缺口：竞争性 CRISPR 心血管管线（如 Verve、Intellia）的进展对比分析
+- 缺口：ELXR 专利受到挑战的 IP 风险评估
+- 缺口：STX-1150 一期安全性不达标的情景分析
+- 缺口：赛诺菲/礼来合作收入骤降原因及其对论文的影响
+- 证伪条件：命名的 CRISPR 竞争对手管线进入三期临床或获批，直接先于 SCTX 占领 PCSK9 表观沉默市场
+- 证伪条件：赛诺菲或礼来正式终止合作并收回里程碑权利
 
 ### management_governance: unknown
 
-材料提及联合创始人，但没有足够证据评估现任管理层、董事会独立性、激励及领导层连续性。
+证据记录了公司联合创始人为诺贝尔奖得主 Jennifer Doudna，自 2017 年成立至今仅完成一次稀释性融资，显示资本运作具有一定纪律性；赛诺菲参与私募配售也体现出外部战略方的信任背书。但证据未披露董事会构成与独立性比例、高管薪酬结构、内部人持股与出售情况，亦无未解决调查或继任争议的线索可核实；治理细节不足以作出明确评定。
 
-- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Since the groundbreaking discovery of CRISPR-based genome editing by our co-founder, Nobel Laureate Dr. Jennifer Doudna, the extraordinary potential for genetic medicine has become increasingly clear.
-- 缺口：现任高管与董事名单及任期
-- 缺口：董事会独立性和股权激励
-- 缺口：关联交易、调查及继任安排
-- 证伪条件：关键管理人员连续离职且无明确继任
-- 证伪条件：发现重大未解决治理调查或损害股东的关联交易
+- 支持 [ev_ef169e0d372c3ed4](https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm) (primary-document): Since our founding in 2017, we have raised approximately $150.0 million in equity financing, with only one dilutive financing in the past four years
+- 缺口：董事会构成及独立董事比例
+- 缺口：高管薪酬结构与激励对齐设计
+- 缺口：内部人员 IPO 后锁定期届满的出售计划
+- 缺口：审计委员会独立性及内控评估
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：披露 SEC 调查或创始人/CEO 离职
+- 证伪条件：10-K 披露重大内控缺陷或审计师意见保留
 
 ## SDGR · complete
 
@@ -7130,7 +7224,7 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ## SOPH · complete
 
-审查记录：`state/serenity-reviews/SOPH-claude-663f00008f5455e9898c.json`
+审查记录：`state/serenity-reviews/SOPH-claude-53341a1e8651a8e786d7.json`
 
 ### supply_chain_map: pass
 
@@ -7232,12 +7326,14 @@ SGMT为preparation阶段Phase 3公司，亏损属预期。公司披露截至2026
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。摘录显示 Ross Muken 担任 CEO，年报花名册列示 George Cardoza 担任 CFO；较晚摘录未报告其离任或变动。摘录未披露未结调查或未定继任，但未披露不等于证明不存在，Form 4 也不能证明没有发生离职。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。摘录确认 Ross Muken 现任 CEO（Form 4 及季报点名），George Cardoza 现任 CFO（Form 4 及年报点名）；1月宣布、7月生效的总裁升任CEO过渡已完成，无未定继任；摘录未披露任何未结调查；另有一份Form 4显示"执行董事长"职务但姓名未在摘录中出现，记录备查。
 
+- 支持 [ev_6906868a7d5f9cac](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml) (primary-document): Chief Executive Officer
 - 支持 [ev_be7b6e3566a0664a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex993q32026.htm) (primary-document): said Ross Muken, Chief Executive Officer of SOPHiA GENETICS
+- 支持 [ev_eb5d9ea0c92378d3](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml) (primary-document): Chief Financial Officer
 - 支持 [ev_37e44de940fc1a2a](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm) (primary-document): George Cardoza Chief Financial Officer 64
 - 支持 [ev_0dca9e8ecc5ed3d1](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000350/sophiageneticssaex991q32026.htm) (primary-document): As announced in January 2026, the Company’s President was promoted to CEO in July 2026 and, from that date, assumed the role of CODM.
-- 支持 [ev_e11e51665b9ec034](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000384/xslF345X06/wk-form4_1797022864.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Executive Chairman
+- 支持 [ev_6906868a7d5f9cac](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml) (primary-document): Chief Executive Officer
 
 ## TECX · complete
 

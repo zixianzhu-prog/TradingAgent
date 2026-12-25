@@ -1,10 +1,10 @@
 # 临床成功率敏感性：BIO（现用） vs MIT Project ALPHA（按治疗领域）
 
-生成：2026-12-23T20:49:19+00:00。现在 rNPV 用 BIO 2011–2020 全部适应症的平均成功率，所有领域一样；MIT 的数据按治疗领域区分（肿瘤最低、疫苗和眼科最高）。按主要试验的标题把 37 家药物开发公司归到 MIT 的领域（能归类的 26 家），用 MIT 的获批概率替换后，获批后销售的风险调整价值按比例变化（研发成本、现金和负债不变）。只作参考，下单区间仍按 BIO 计算。
+生成：2026-12-25T05:06:03+00:00。现在 rNPV 用 BIO 2011–2020 全部适应症的平均成功率，所有领域一样；MIT 的数据按治疗领域区分（肿瘤最低、疫苗和眼科最高）。按主要试验的标题把 37 家药物开发公司归到 MIT 的领域（能归类的 27 家），用 MIT 的获批概率替换后，获批后销售的风险调整价值按比例变化（研发成本、现金和负债不变）。只作参考，下单区间仍按 BIO 计算。
 
 来源：Wong, Siah & Lo (2019), Biostatistics 20(2):273-286, Table 2 (industry, path-by-path, 2000-2015); https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/。
 
-结论：换成 MIT 口径后，11 家的估值明显下降（多为肿瘤药），15 家明显上升。
+结论：换成 MIT 口径后，12 家的估值明显下降（多为肿瘤药），15 家明显上升。
 
 | 公司 | 阶段 | MIT 领域 | 获批概率 BIO → MIT | 基准每股价值 BIO → MIT | 现价 | 主要试验 |
 |---|---:|---|---|---|---:|---|
@@ -15,6 +15,7 @@
 | BDTX | 2 | 肿瘤 | 15% → 7% | $1.17 → $0.69 | $1.18 | Study of Silevertinib With Temozolomide for the Treatment of Newly Diagnosed GBM |
 | CBIO | 2 | 肿瘤 | 15% → 7% | $4.20 → $3.49 | $22.68 | CR-002 in Adult Participants With Locally Advanced or Metastatic Solid Tumors |
 | GLUE | 2 | 肿瘤 | 15% → 7% | $2.79 → $2.47 | $9.15 | Study of Oral MRT-2359 With Apalutamide in Prostate Cancer |
+| IAM | 2 | 肿瘤 | 15% → 7% | $3.33 → $2.76 | $21.75 | A Phase 1/2 Study of IAM217 in Advanced/Metastatic Cancers |
 | RXRX | 2 | 肿瘤 | 15% → 7% | $0.00 → $0.00 | $3.20 | REC-7735 in Participants With Solid Tumors |
 | AVBP | 3 | 肿瘤 | 52% → 36% | $5.97 → $4.38 | $10.56 | Study to Evaluate Efficacy and Safety of Firmonertinib Compared With Investigato |
 | HURA | 3 | 肿瘤 | 52% → 36% | $0.00 → $0.00 | $1.17 | Placebo-Controlled Trial of IFx-Hu2.0 Followed By Pembrolizumab In Checkpoint In |
@@ -44,7 +45,6 @@
 | PRME | 2 | 未能归类 | — | — | — | A Study of the Safety and Efficacy of Prime Editing (PM647a) in Participants Wit |
 | RNA | 2 | 未能归类 | — | — | — | ATR 1072 in Participants With PRKAG2 Syndrome |
 | FRNM | — | 未能归类 | — | — | — |  |
-| IAM | — | 未能归类 | — | — | — |  |
 
 ## 局限
 

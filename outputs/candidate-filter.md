@@ -6,23 +6,23 @@
 
 | 公司 | 轨道 | 产业链位置 | AI 判断 | 硬证据 | Serenity 完整度 |
 |---|---|---|---|---|---:|
-| CAI · Caris Life Sciences, Inc. | ai | Diagnostics | AI is core (medical_decision) | revenue $1,102M a year | 95 |
+| CAI · Caris Life Sciences, Inc. | ai | Diagnostics | AI is core (medical_decision) | revenue $1,048M a year | 95 |
 | CARL · CARLSMED, INC. | ai | Diagnostics | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $86M a year | 95 |
 | SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
-| CBLL · Ceribell, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $117M a year | 90 |
+| CBLL · Ceribell, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $109M a year | 90 |
 | GLUE · Monte Rosa Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $218M a year; registered clinical trial | 90 |
-| GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $150M a year | 90 |
-| HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $292M a year | 90 |
+| GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $167M a year | 90 |
+| HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $239M a year | 90 |
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
-| OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $42M a year | 87 |
-| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,602M a year | 85 |
-| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device | 85 |
+| OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $40M a year | 87 |
+| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,509M a year | 85 |
+| FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | FDA-cleared AI device | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | pharma deal or IND | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
-| HNGE · Hinge Health, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | revenue $940M a year | 77 |
-| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $124M a year | 77 |
+| HNGE · Hinge Health, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | revenue $801M a year | 77 |
+| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $123M a year | 77 |
 | CV · CapsoVision, Inc | ai | Diagnostics | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $14M a year | 48 |
-| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $892M a year | 48 |
+| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $854M a year | 48 |
 
 通过但不在队列（大公司作对标，或完整度排在后面）：BRKR, ODTX, GEHC, GENB, ISRG, PBLS, XRAY, PRCT, IRD, RMD, MRNA, CGEM, TECX, SGMT, MDT, PHG, ALEC
 
@@ -34,7 +34,7 @@
 | ADPT · Adaptive Biotechnologies Corp | AI is feature (research_development) |
 | AGMB · Agomab Therapeutics NV | AI is marketing (none) |
 | AGPU · Axe Compute Inc. | AI is core (other) |
-| AIAI · AIAI Holdings Corp | AI is core (other) |
+| AIAI · AIAI Holdings Corp | AI is core (administrative) |
 | ANIK · Anika Therapeutics, Inc. | market value $194M, $1.9M a day |
 | ANTX · AN2 Therapeutics, Inc. | market value $212M, $1.7M a day |
 | ATEC · Alphatec Holdings, Inc. | AI is marketing (none) |

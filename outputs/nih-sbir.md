@@ -1,6 +1,6 @@
 # NIH SBIR/STTR：AI 医疗的小公司拿到的政府资助
 
-生成：2026-12-23T18:48:36+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 219 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
+生成：2026-12-25T03:23:00+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 219 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
 
 | 公司 | 所在地 | 二期/一期 | 资助合计（美元） | 首次财年 | NIH 机构 | 负责人 | 对接 | 金额最大的项目 |
 |---|---|---:|---:|---:|---|---|---|---|
@@ -14,7 +14,7 @@
 | TRANSLUCENCE BIOSYSTEMS, INC. | Irvine CA | 2/0 | 2,708,028 | 2025 | NIA | Wheeler, Damian G. | — | [Brain-Wide Quantification of Blood-Brain Barrier Penetrating Antibody ](https://reporter.nih.gov/project-details/11181776) |
 | MAPHABIT, INC. | Atlanta GA | 2/0 | 2,575,046 | 2025 | NIA | Golden, Matthew | — | [Adding technology that will enhance commercialization of our neuroscie](https://reporter.nih.gov/project-details/11086173) |
 | OUTLIER TECHNOLOGY, LLC | GAINESVILLE FL | 2/0 | 2,535,927 | 2025 | NIA | Gray, Peter | — | [NeuroSync: a data-driven, music-based augmented reality neurorehabilit](https://reporter.nih.gov/project-details/11077657) |
-| AROMHA, INC. | POTOMAC MD | 2/0 | 2,492,974 | 2025 | NIA | Reineke, Sean | Form D 已融资 $0.1M | [Digital Accessible Remote Olfactory Mediated Health Assessments forPre](https://reporter.nih.gov/project-details/11069429) |
+| AROMHA, INC. | POTOMAC MD | 2/0 | 2,492,974 | 2025 | NIA | Reineke, Sean | — | [Digital Accessible Remote Olfactory Mediated Health Assessments forPre](https://reporter.nih.gov/project-details/11069429) |
 | CELLIA SCIENCE, INC. | FAYETTEVILLE AR | 2/1 | 2,308,481 | 2025 | NIAID、NIBIB | Castleman, Amy J | — | [Deep-UV Microscopy for Real-Time Adequacy Analysis of Bone Marrow Aspi](https://reporter.nih.gov/project-details/11069801) |
 | TOI LABS, INC. | SAN FRANCISCO CA | 2/0 | 2,299,916 | 2025 | NIA | Kashyap, Vikram | — | [Use of a Novel Toilet Seat to Passively Collect Digital Biomarkers in ](https://reporter.nih.gov/project-details/11183149) |
 | RAIZ DIAGNOSTICS, INC. | BOSTON MA | 2/0 | 2,290,000 | 2025 | NCI | Briercheck, Edward、Guyon, Timothy | — | [Scaling Lymphoma Diagnosis: A Cost-Effective Gene Expression Assay for](https://reporter.nih.gov/project-details/11314071) |

@@ -1,6 +1,6 @@
 # Form D 医疗私募融资雷达
 
-生成：2026-12-23T20:54:07+00:00；近 90 天；XML 抓取失败 0 条。
+生成：2026-12-25T03:15:31+00:00；近 90 天；XML 抓取失败 0 条。
 
 AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无代码不代表一定未上市。金额为美元，同一融资的修订可能重复出现。
 
@@ -84,7 +84,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Peca Labs, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 21493540 / 12789342 | 2026-09-30 / 30 | 未发现 AI 关键词 | [D 2026-10-09](https://www.sec.gov/Archives/edgar/data/1641404/000164140426000001/primary_doc.xml) |
 | ExtRNA, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2023 | 20499998 / 19012451 | 2026-11-25 / 4 | 未发现 AI 关键词 | [D 2026-12-03](https://www.sec.gov/Archives/edgar/data/2168463/000216846326000001/primary_doc.xml) |
 | EdenRoc Sciences LLC | 未查到代码 | Biotechnology | DELAWARE / — | 20393167 / 20393167 | 2024-11-07 / 15 | 未发现 AI 关键词 | [D/A 2026-12-18](https://www.sec.gov/Archives/edgar/data/1685567/000168556726000002/primary_doc.xml) |
-| AngelEye Health, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 20000010 / 9999992 | 2026-09-10 / 28 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/1844416/000184441626000003/primary_doc.xml) |
 | AngioInsight, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 20000000 / 16314000 | 2025-10-09 / 94 | 未发现 AI 关键词 | [D 2026-11-10](https://www.sec.gov/Archives/edgar/data/2164579/000216457926000001/primary_doc.xml) |
 | Beckley Clinical, P.B.C. | 未查到代码 | Other Health Care | DELAWARE / 2023 | 20000000 / 8602259 | 2026-11-16 / 6 | 未发现 AI 关键词 | [D 2026-12-16](https://www.sec.gov/Archives/edgar/data/2134887/000213488726000002/primary_doc.xml) |
 | Gut-Brain-Axis Therapeutics Inc. | 未查到代码 | Biotechnology | DELAWARE / 2022 | 20000000 / 1965000 | 2025-10-31 / 22 | 未发现 AI 关键词 | [D/A 2026-10-27](https://www.sec.gov/Archives/edgar/data/1996678/000199667826000001/primary_doc.xml) |
@@ -150,7 +149,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Linnaeus Therapeutics, Inc. | 未查到代码 | Biotechnology | DELAWARE / — | 10000000 / 3734103 | 2026-11-16 / 4 | 未发现 AI 关键词 | [D 2026-11-18](https://www.sec.gov/Archives/edgar/data/1752026/000175202626000008/primary_doc.xml) |
 | Nocionix,Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 10000000 / 2700000 | 2026-10-23 / 1 | 未发现 AI 关键词 | [D 2026-11-04](https://www.sec.gov/Archives/edgar/data/2162517/000216251726000001/primary_doc.xml) |
 | Septal Solutions, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 10000000 / 7319695 | 2026-10-16 / 29 | 未发现 AI 关键词 | [D 2026-10-27](https://www.sec.gov/Archives/edgar/data/1955031/000195503126000004/primary_doc.xml) |
-| Seraxis Holdings, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2021 | 10000000 / 10000000 | 2026-09-07 / 1 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/1845486/000184548626000003/primary_doc.xml) |
 | Solaris Endovascular Inc. | 未查到代码 | Biotechnology | DELAWARE / 2024 | 10000000 / 4972500 | 2025-09-05 / 45 | 未发现 AI 关键词 | [D 2026-10-01](https://www.sec.gov/Archives/edgar/data/2156481/000215648126000001/primary_doc.xml) |
 | Tenora Studios, LLC | 未查到代码 | Other Health Care | TEXAS / 2025 | 10000000 / 1500000 | 2026-08-01 / 14 | 未发现 AI 关键词 | [D/A 2026-10-30](https://www.sec.gov/Archives/edgar/data/2151144/000121390026114364/primary_doc.xml) |
 | reFrontier USA, LLC | 未查到代码 | Other Health Care | DELAWARE / 2023 | 10000000 / 873000 | 2026-01-23 / 5 | 未发现 AI 关键词 | [D/A 2026-11-17](https://www.sec.gov/Archives/edgar/data/2095586/000199937126025651/primary_doc.xml) |
@@ -297,7 +295,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Dvant Pharma, Inc. | 未查到代码 | Biotechnology | DELAWARE / — | 3090400 / 1230400 | 2026-09-29 / 9 | 未发现 AI 关键词 | [D 2026-10-13](https://www.sec.gov/Archives/edgar/data/2158986/000215898626000001/primary_doc.xml) |
 | TREASURE VALLEY HOSPITAL LIMITED PARTNERSHIP | 未查到代码 | Other Health Care | IDAHO / — | 3051993 / 0 | — / 0 | 未发现 AI 关键词 | [D 2026-11-05](https://www.sec.gov/Archives/edgar/data/1058908/000105890826000002/primary_doc.xml) |
 | Medaica Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 3051856 / 3051856 | 2026-04-24 / 2 | 未发现 AI 关键词 | [D 2026-12-02](https://www.sec.gov/Archives/edgar/data/1856541/000110465926133490/primary_doc.xml) |
-| Acuitive Technologies, Inc. | 未查到代码 | Other Health Care | NEW JERSEY / — | 3000000 / 1875000 | 2026-08-14 / 11 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/1864239/000186423926000004/primary_doc.xml) |
 | Alercell Inc | 未查到代码 | Biotechnology | MONTANA / — | 3000000 / 108860 | 2026-10-12 / 10 | 未发现 AI 关键词 | [D/A 2026-12-02](https://www.sec.gov/Archives/edgar/data/2160842/000216084226000002/primary_doc.xml) |
 | Aptevo Therapeutics Inc. | 已上市 APVO | Pharmaceuticals | DELAWARE / — | 3000000 / 3000000 | 2026-11-11 / 3 | 未发现 AI 关键词 | [D 2026-11-25](https://www.sec.gov/Archives/edgar/data/1671584/000119312526478470/primary_doc.xml) |
 | BIOVENTRIX, INC. | 未查到代码 | Biotechnology | DELAWARE / — | 3000000 / 1200000 | 2026-09-29 / 6 | 未发现 AI 关键词 | [D 2026-10-08](https://www.sec.gov/Archives/edgar/data/1283259/000128325926000005/primary_doc.xml) |
@@ -361,7 +358,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Beckley Clinical, P.B.C. | 未查到代码 | Other Health Care | DELAWARE / 2023 | 1999999 / 1999999 | 2026-10-14 / 2 | 未发现 AI 关键词 | [D 2026-12-16](https://www.sec.gov/Archives/edgar/data/2134887/000213488726000003/primary_doc.xml) |
 | Kaliber Labs Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 1845886 / 1845886 | 2020-01-01 / 20 | 未发现 AI 关键词 | [D 2026-11-23](https://www.sec.gov/Archives/edgar/data/2120054/000212005426000005/primary_doc.xml) |
 | Kaliber Labs Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 1845886 / 1845886 | 2022-04-22 / 20 | 未发现 AI 关键词 | [D 2026-11-23](https://www.sec.gov/Archives/edgar/data/2120054/000212005426000003/primary_doc.xml) |
-| Argonaute RNA Ltd | 未查到代码 | Biotechnology | UNITED KINGDOM / — | 1800000 / 1800000 | 2026-09-09 / 27 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/2157150/000215715026000001/primary_doc.xml) |
 | Coast Medical Innovations, LLC | 未查到代码 | Other Health Care | FLORIDA / 2025 | 1800000 / 550000 | 2025-11-13 / 4 | 未发现 AI 关键词 | [D 2026-10-08](https://www.sec.gov/Archives/edgar/data/2157443/000215744326000001/primary_doc.xml) |
 | PulsePoint Lake Norman ASC, LLC | 未查到代码 | Other Health Care | NORTH CAROLINA / 2026 | 1760000 / 0 | — / 0 | 未发现 AI 关键词 | [D 2026-11-04](https://www.sec.gov/Archives/edgar/data/2163724/000216372426000001/primary_doc.xml) |
 | PulsePoint Lake Norman ASC, LLC | 未查到代码 | Other Health Care | NORTH CAROLINA / 2026 | 1760000 / 88000 | 2026-11-18 / 1 | 未发现 AI 关键词 | [D/A 2026-11-19](https://www.sec.gov/Archives/edgar/data/2163724/000216372426000002/primary_doc.xml) |
@@ -378,12 +374,12 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Care Nimble, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 1500000 / 275000 | 2026-10-30 / 2 | 未发现 AI 关键词 | [D 2026-11-12](https://www.sec.gov/Archives/edgar/data/2164767/000216476726000001/primary_doc.xml) |
 | EarlySignal Diagnostics, Inc. | 未查到代码 | Other Health Care | NEVADA / 2026 | 1500000 / 0 | — / 0 | 未发现 AI 关键词 | [D 2026-12-14](https://www.sec.gov/Archives/edgar/data/2161617/000216161726000001/primary_doc.xml) |
 | Evon Medics, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 1500000 / 15000 | 2026-11-12 / 1 | 未发现 AI 关键词 | [D 2026-11-27](https://www.sec.gov/Archives/edgar/data/2162346/000216234626000001/primary_doc.xml) |
+| Go Vitalize Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 1500000 / 300000 | 2026-12-08 / 3 | 未发现 AI 关键词 | [D 2026-12-23](https://www.sec.gov/Archives/edgar/data/2171993/000217199326000001/primary_doc.xml) |
 | HCW Biologics Inc. | 已上市 HCWB | Biotechnology | DELAWARE / — | 1500000 / 1500000 | 2026-09-24 / 1 | 未发现 AI 关键词 | [D 2026-10-08](https://www.sec.gov/Archives/edgar/data/1828673/000182867326000006/primary_doc.xml) |
 | Pace Surgical, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2023 | 1500000 / 500000 | 2026-12-07 / 1 | 未发现 AI 关键词 | [D 2026-12-18](https://www.sec.gov/Archives/edgar/data/1987157/000198715726000002/primary_doc.xml) |
 | Quagga Health, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2026 | 1500000 / 425000 | 2026-12-02 / 6 | 未发现 AI 关键词 | [D 2026-12-15](https://www.sec.gov/Archives/edgar/data/2169466/000216946626000001/primary_doc.xml) |
 | Renerva, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 1500000 / 1500000 | 2025-09-15 / 37 | 未发现 AI 关键词 | [D/A 2026-12-01](https://www.sec.gov/Archives/edgar/data/1748198/000174819826000001/primary_doc.xml) |
 | Sialia Therapeutics, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2026 | 1500000 / 1500000 | 2026-09-02 / 1 | 未发现 AI 关键词 | [D 2026-09-29](https://www.sec.gov/Archives/edgar/data/2156754/000215675426000001/primary_doc.xml) |
-| Swift Cardiovascular, Inc. | 未查到代码 | Biotechnology | DELAWARE / 2025 | 1500000 / 810000 | 2026-01-21 / 7 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/2117135/000211713526000001/primary_doc.xml) |
 | Telemachus Therapeutics, Inc. | 未查到代码 | Pharmaceuticals | DELAWARE / 2026 | 1500000 / 375000 | 2026-08-20 / 3 | 未发现 AI 关键词 | [D/A 2026-10-28](https://www.sec.gov/Archives/edgar/data/2152986/000215298626000002/primary_doc.xml) |
 | Tiger Diagnostics Laboratory, Inc. | 未查到代码 | Other Health Care | SOUTH CAROLINA / 2024 | 1500000 / 100000 | 2026-10-23 / 1 | 未发现 AI 关键词 | [D 2026-11-12](https://www.sec.gov/Archives/edgar/data/2164745/000216474526000001/primary_doc.xml) |
 | iPill Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 1500000 / 1291364 | 2026-10-01 / 8 | 未发现 AI 关键词 | [D 2026-10-13](https://www.sec.gov/Archives/edgar/data/1839187/000183918726000002/primary_doc.xml) |
@@ -450,6 +446,7 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | BestPractice Holdings, Inc. | 未查到代码 | Other Health Care | ALABAMA / 2025 | 650000 / 250000 | 2026-02-23 / 4 | 未发现 AI 关键词 | [D/A 2026-12-22](https://www.sec.gov/Archives/edgar/data/2079193/000207919326000005/primary_doc.xml) |
 | Integrated Transfer Solutions, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2025 | 650000 / 450000 | 2026-11-19 / 4 | 未发现 AI 关键词 | [D 2026-12-01](https://www.sec.gov/Archives/edgar/data/2166806/000216680626000001/primary_doc.xml) |
 | Digestive Disease Center, L.P. | 未查到代码 | Other Health Care | CALIFORNIA / — | 640000 / 640000 | 2026-10-09 / 3 | 未发现 AI 关键词 | [D/A 2026-12-10](https://www.sec.gov/Archives/edgar/data/1942525/000194252526000002/primary_doc.xml) |
+| Imagen Wilmot Support Services, LLC | 未查到代码 | Other Health Care | DELAWARE / 2026 | 593771 / 593771 | 2026-12-18 / 1 | 未发现 AI 关键词 | [D 2026-12-23](https://www.sec.gov/Archives/edgar/data/2171751/000217175126000001/primary_doc.xml) |
 | Allina Health Surgery Center - Brooklyn Park, LLC | 未查到代码 | Other Health Care | MINNESOTA / — | 585000 / 135000 | 2026-10-19 / 1 | 未发现 AI 关键词 | [D 2026-11-04](https://www.sec.gov/Archives/edgar/data/1890254/000189025426000003/primary_doc.xml) |
 | FibroBiologics, Inc. | 已上市 FBLG | Pharmaceuticals | DELAWARE / 2021 | 545000 / 545000 | 2026-11-23 / 5 | 未发现 AI 关键词 | [D 2026-12-04](https://www.sec.gov/Archives/edgar/data/1958777/000149315226055424/primary_doc.xml) |
 | Aevitai, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2026 | 500000 / 25000 | 2026-11-27 / 1 | 未发现 AI 关键词 | [D 2026-12-11](https://www.sec.gov/Archives/edgar/data/2168647/000216864726000001/primary_doc.xml) |
@@ -489,7 +486,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Lev 18, Inc. | 未查到代码 | Other Health Care | FLORIDA / 2026 | 250000 / 250000 | 2026-09-25 / 1 | 未发现 AI 关键词 | [D 2026-10-09](https://www.sec.gov/Archives/edgar/data/2159418/000109991026000276/primary_doc.xml) |
 | Lift Managing Partners LLC | 未查到代码 | Other Health Care | CONNECTICUT / 2023 | 250000 / 0 | — / 0 | 未发现 AI 关键词 | [D 2026-11-05](https://www.sec.gov/Archives/edgar/data/2163497/000216349726000001/primary_doc.xml) |
 | Piezo Therapeutics, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2022 | 250000 / 100000 | 2026-11-09 / 1 | 未发现 AI 关键词 | [D 2026-12-04](https://www.sec.gov/Archives/edgar/data/1961262/000196126226000003/primary_doc.xml) |
-| Toetal Solutions, Inc. | 未查到代码 | Other Health Care | DELAWARE / 2021 | 250000 / 50000 | 2026-09-15 / 1 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/1888204/000188820426000002/primary_doc.xml) |
 | Point01 Biosciences Inc. | 未查到代码 | Other Health Care | DELAWARE / 2025 | 230000 / 230000 | 2026-07-17 / 4 | 未发现 AI 关键词 | [D 2026-12-23](https://www.sec.gov/Archives/edgar/data/2171384/000217138426000001/primary_doc.xml) |
 | Frequency Exchange Corp. | 已上市 FRECF | Other Health Care | BRITISH COLUMBIA, CANADA / — | 217933 / 217933 | 2026-09-11 / 4 | 未发现 AI 关键词 | [D 2026-09-28](https://www.sec.gov/Archives/edgar/data/1816133/000181613326000001/primary_doc.xml) |
 | Cosmetic Physician Partners, LLC | 未查到代码 | Other Health Care | DELAWARE / 2021 | 204284 / 204284 | 2026-10-01 / 0 | 未发现 AI 关键词 | [D 2026-10-14](https://www.sec.gov/Archives/edgar/data/1897259/000189725926000012/primary_doc.xml) |
@@ -512,7 +508,6 @@ AI 仅为关键词线索，搜索得到的官网候选也需人工核实；无�
 | Mobile Hydration LLC | 未查到代码 | Other Health Care | COLORADO / 2023 | 100000 / 100000 | 2026-11-02 / 1 | 未发现 AI 关键词 | [D 2026-11-13](https://www.sec.gov/Archives/edgar/data/2160669/000216066926000001/primary_doc.xml) |
 | Ventoux Biosciences, Inc | 未查到代码 | Biotechnology | DELAWARE / 2022 | 95000 / 95000 | 2023-12-27 / 5 | 未发现 AI 关键词 | [D 2026-11-12](https://www.sec.gov/Archives/edgar/data/2002904/000200290426000004/primary_doc.xml) |
 | Newport News URS Solutions, LLC | 未查到代码 | Other Health Care | DELAWARE / 2026 | 84547 / 84547 | 2026-12-14 / 4 | 未发现 AI 关键词 | [D 2026-12-15](https://www.sec.gov/Archives/edgar/data/2170278/000217027826000001/primary_doc.xml) |
-| Aromha, Inc. | 未查到代码 | Other Health Care | DELAWARE / — | 75000 / 75000 | 2026-09-17 / 1 | 未发现 AI 关键词 | [D 2026-09-24](https://www.sec.gov/Archives/edgar/data/2047430/000204743026000001/primary_doc.xml) |
 | Spiritus, Inc. | 未查到代码 | Pharmaceuticals | OREGON / 2022 | 68470 / 66061 | 2026-09-28 / 2 | 未发现 AI 关键词 | [D 2026-10-13](https://www.sec.gov/Archives/edgar/data/2159901/000215990126000001/primary_doc.xml) |
 | Glucose Health, Inc. | 已上市 GLUC | Other Health Care | DELAWARE / — | 60000 / 60000 | 2026-10-05 / 1 | 未发现 AI 关键词 | [D 2026-10-19](https://www.sec.gov/Archives/edgar/data/1420108/000142010826000007/primary_doc.xml) |
 | Avectic Corp | 未查到代码 | Other Health Care | DELAWARE / 2026 | 50000 / 50000 | 2026-11-11 / 1 | 未发现 AI 关键词 | [D 2026-11-27](https://www.sec.gov/Archives/edgar/data/2166411/000216641126000001/primary_doc.xml) |

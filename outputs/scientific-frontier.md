@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-23。OpenAlex 论文 705 篇，PubMed 独立记录 41 条；目标研究机构相关 31 篇，直接公司提及 2 篇。
+> 截至 2026-12-25。OpenAlex 论文 705 篇，PubMed 独立记录 22 条；目标研究机构相关 31 篇，直接公司提及 2 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -36,6 +36,16 @@
 | 2026-11-22 | AI drug discovery | [Disruption of the TCF7L1‐TLE3 Complex by Sulforaphane De‐Represses TFRC Transcription to Overcome Chemoresistance Through Ferroptosis in Pancreatic Cancer](https://doi.org/10.1002/advs.78876) | State Key Laboratory of Chemical Resource Engineering, Beijing University of Chemical Technology, BaiCheng Normal University | — | 40 |
 | 2026-11-23 | Protein and antibody design | [Next-generation multispecific antibodies for oncology: mechanisms and clinical translation](https://doi.org/10.1038/s41392-026-03076-7) | Central South University, Xiangya Hospital Central South University, Shandong University | — | 40 |
 | 2026-11-26 | Novel therapeutic platforms | [Medicinal plants as neuroprotective agents: multi-omics and epigenetic insights from ethnopharmacology](https://doi.org/10.3389/fphar.2026.1926196) | Czech Academy of Sciences, Czech Academy of Sciences, Institute of Experimental Botany, Liverpool John Moores University | — | 40 |
+
+## 数据源警告
+
+- OpenAlex / ai_drug_discovery：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / protein_design：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / precision_oncology：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
+- PubMed / medical_imaging_ai：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / novel_therapeutic_platforms：HTTPError: HTTP Error 429: Too Many Requests
+- OpenAlex / biosecurity：HTTPError: HTTP Error 429: Too Many Requests
 
 ## 下一验证步骤
 

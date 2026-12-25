@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T22:00:36+00:00",
+ "generatedAt": "2026-12-23T20:39:33+00:00",
  "method": "Method (pre-registered 2026-12-16, before reading the results; see docs/agent-memory.md):\n- Agent picks: the research-ready companies of the Serenity gate backtest at its 10 dates (2019-2025), graded only on\n  filings dated on or before each date. Entry: the first close after the date. Watch companies are shown as a second\n  row; every company the screen looked at is the agent's base rate.\n- Fund picks: the new positions of the 13F track records (state/fund-13f-history.json). Entry: the first close after\n  the 13F went public.\n- Same arithmetic for both (fund_13f_history.outcome): return minus XBI over 120 (primary) and 252 trading days; a\n  stock that stopped trading is carried at its last close. Also the maximum drawdown of the stock over the holding\n  period (from the entry close to each later close's fall below its running peak).\n- (1) League table: the agent placed among the 26 funds, by median 120-day excess; descriptive only.\n- (2) Same window: agent research-ready vs fund new positions that went public within 91 days of the gate date,\n  permutation test, into the backtest ledger.\n- (3) Drawdown: median maximum drawdown, descriptive only.\n- (4) Who came first: for each research-ready company, any specialist fund new position in the same company within a\n  year either side of the agent's first research-ready date.",
  "groups": {
   "research-ready": {
@@ -30,13 +30,13 @@
    "missing": 174
   },
   "funds": {
-   "n": 2446,
-   "mean": -0.0372,
+   "n": 2442,
+   "mean": -0.0373,
    "median": -0.084,
    "hit": 0.404,
-   "drawdown": -0.3591,
-   "companies": 642,
-   "missing": 1316
+   "drawdown": -0.359,
+   "companies": 641,
+   "missing": 1322
   },
   "orderRule": {
    "n": 64,
@@ -62,16 +62,16 @@
   -0.0636
  ],
  "sameWindow": {
-  "n": 2173,
+  "n": 2169,
   "mean": -0.0346,
   "median": -0.0896,
   "hit": 0.403,
   "drawdown": -0.3581,
-  "companies": 595,
-  "missing": 1163
+  "companies": 594,
+  "missing": 1167
  },
  "test": {
-  "p": 0.178,
+  "p": 0.1752,
   "agent": [
    0.1627,
    0.1424,
@@ -682,7 +682,6 @@
    1.1805,
    -0.1804,
    -0.248,
-   0.5397,
    -0.0937,
    -0.2839,
    -0.229,
@@ -770,7 +769,6 @@
    -0.3677,
    -0.681,
    -0.1534,
-   -0.1824,
    0.1634,
    -0.2269,
    0.0033,
@@ -1135,7 +1133,6 @@
    0.0354,
    -0.4715,
    0.1259,
-   0.5397,
    -0.2307,
    0.1232,
    -0.3194,
@@ -1985,7 +1982,6 @@
    0.0598,
    -0.592,
    0.0175,
-   -0.9691,
    0.1568,
    -0.1549,
    -1.0537,
@@ -2531,18 +2527,6 @@
    "rank": 5
   },
   {
-   "name": "OrbiMed Advisors",
-   "kind": "fund",
-   "n": 97,
-   "mean": 0.0525,
-   "median": -0.0596,
-   "hit": 0.433,
-   "drawdown": -0.2598,
-   "companies": 76,
-   "missing": 50,
-   "rank": 6
-  },
-  {
    "name": "RTW Investments",
    "kind": "fund",
    "n": 97,
@@ -2552,7 +2536,7 @@
    "drawdown": -0.3593,
    "companies": 83,
    "missing": 51,
-   "rank": 7
+   "rank": 6
   },
   {
    "name": "Perceptive Advisors",
@@ -2564,6 +2548,18 @@
    "drawdown": -0.3586,
    "companies": 81,
    "missing": 54,
+   "rank": 7
+  },
+  {
+   "name": "OrbiMed Advisors",
+   "kind": "fund",
+   "n": 96,
+   "mean": 0.0475,
+   "median": -0.0617,
+   "hit": 0.427,
+   "drawdown": -0.2591,
+   "companies": 75,
+   "missing": 51,
    "rank": 8
   },
   {
@@ -2579,6 +2575,18 @@
    "rank": 9
   },
   {
+   "name": "Great Point Partners",
+   "kind": "fund",
+   "n": 180,
+   "mean": 0.0054,
+   "median": -0.0722,
+   "hit": 0.422,
+   "drawdown": -0.3833,
+   "companies": 138,
+   "missing": 114,
+   "rank": 10
+  },
+  {
    "name": "价格规则买入信号（事后补充）",
    "kind": "agent",
    "n": 64,
@@ -2588,18 +2596,6 @@
    "drawdown": -0.2987,
    "companies": 33,
    "missing": 0,
-   "rank": 10
-  },
-  {
-   "name": "Great Point Partners",
-   "kind": "fund",
-   "n": 181,
-   "mean": 0.0,
-   "median": -0.074,
-   "hit": 0.42,
-   "drawdown": -0.385,
-   "companies": 139,
-   "missing": 112,
    "rank": 11
   },
   {
@@ -2725,13 +2721,13 @@
   {
    "name": "Cormorant Asset Management",
    "kind": "fund",
-   "n": 118,
-   "mean": 0.0048,
-   "median": -0.1378,
-   "hit": 0.407,
-   "drawdown": -0.4379,
-   "companies": 101,
-   "missing": 91,
+   "n": 117,
+   "mean": 0.0002,
+   "median": -0.138,
+   "hit": 0.402,
+   "drawdown": -0.4355,
+   "companies": 100,
+   "missing": 92,
    "rank": 22
   },
   {
@@ -2761,13 +2757,13 @@
   {
    "name": "EcoR1 Capital",
    "kind": "fund",
-   "n": 122,
-   "mean": -0.1133,
-   "median": -0.1715,
-   "hit": 0.344,
-   "drawdown": -0.4124,
-   "companies": 96,
-   "missing": 71,
+   "n": 121,
+   "mean": -0.1127,
+   "median": -0.1711,
+   "hit": 0.347,
+   "drawdown": -0.4119,
+   "companies": 95,
+   "missing": 73,
    "rank": 25
   },
   {
@@ -2881,22 +2877,22 @@
    "missing": 0
   },
   "同期基金新建仓": {
-   "n": 2060,
-   "mean": -0.0107,
-   "median": -0.1811,
-   "hit": 0.367,
-   "drawdown": -0.3606,
-   "companies": 580,
-   "missing": 1162
+   "n": 2056,
+   "mean": -0.0085,
+   "median": -0.1799,
+   "hit": 0.368,
+   "drawdown": -0.3598,
+   "companies": 579,
+   "missing": 1167
   },
   "全部基金新建仓": {
-   "n": 2201,
-   "mean": -0.0081,
-   "median": -0.1687,
-   "hit": 0.373,
-   "drawdown": -0.3597,
-   "companies": 608,
-   "missing": 1315
+   "n": 2197,
+   "mean": -0.0061,
+   "median": -0.1661,
+   "hit": 0.374,
+   "drawdown": -0.3594,
+   "companies": 607,
+   "missing": 1322
   }
  },
  "overlap": {
@@ -2942,22 +2938,22 @@
   },
   "fundOnly": {
    "120": {
-    "n": 2150,
-    "mean": -0.0351,
+    "n": 2146,
+    "mean": -0.0352,
     "median": -0.0887,
     "hit": 0.403,
     "drawdown": -0.3581,
-    "companies": 592,
-    "missing": 1163
+    "companies": 591,
+    "missing": 1167
    },
    "252": {
-    "n": 2039,
-    "mean": -0.0101,
-    "median": -0.1809,
-    "hit": 0.368,
+    "n": 2035,
+    "mean": -0.0078,
+    "median": -0.1787,
+    "hit": 0.369,
     "drawdown": -0.3598,
-    "companies": 577,
-    "missing": 1162
+    "companies": 576,
+    "missing": 1167
    }
   },
   "bothInRange": {

@@ -503,6 +503,92 @@
         "type": "self-commercialized",
         "checked": "https://www.sec.gov/Archives/edgar/data/1382101/000119312526119873/stro-20251231.htm"
       }
+    },
+    "SPRO": {
+      "asset": "A Study of Oral Tebipenem Pivoxil Hydrobromide (TBP-PI-HBr) Compared to Intravenous Imipenem-cilastatin in Participants  (NCT06059846)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 612000,
+        "derivation": "3,400,000 (US annual incidence) x covered share 18%",
+        "quotes": [
+          "With an estimated 3.4 million cases each year in the United States, cUTI is a leading cause of infection-related hospitalization."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1701108/000119312526126192/spro-20251231.htm",
+        "indication": "Complicated urinary tract infection (cUTI) / acute pyelonephritis"
+      },
+      "netPricePerYearUsd": 4500,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.05,
+        "base": 0.14,
+        "bull": 0.28
+      },
+      "assumptions": "Trial was vs IV imipenem-cilastatin, so the label covers patients sick enough to require IV-equivalent therapy (~18% of 3.4M cUTI cases ≈ 610K); net price reflects a ~7-day oral antibiotic course priced at a modest premium to generic fluoroquinolones but well below IV carbapenem hospitalization costs; penetration limited by formulary access, stewardship programs, and generic competition.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "royalty",
+        "rate": 0.065,
+        "rateAssumed": false,
+        "partner": "GSK (GlaxoSmithKline)",
+        "quotes": [
+          "Such royalties are 1% for annual sales up to $750.0 million each year and range from high single-digit 8 percentages on annual net sales above $750.0 million each year to low double-digit percentages on annual net sales above $1,000.0 million each year."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1701108/000119312526126192/spro-20251231.htm",
+        "extractedBy": "claude-sonnet (quote verified)",
+        "basis": "midpoint of the stated royalty range"
+      }
+    },
+    "CYDY": {
+      "asset": "CLOVER - CCR5-targeting Leronlimab With Oral Chemotherapy and VEGF-inhibitor Enriched Regimen (NCT06699836)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 50000,
+        "derivation": "200,000 (US prevalence, statutory rare disease ceiling) x covered share 25%",
+        "quotes": [
+          "In the United States, a rare disease or condition is statutorily defined as a condition that affects fewer than 200,000 individuals in the United States or that affects more than 200,000 individuals in the United States and for which there is no reasonable expectation that the cost of developing and making available the drug for the disease or condition will be recovered from sales of the product in the United States."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1175680/000117568026000014/ck0001175680-20260531.htm",
+        "indication": "CLOVER - CCR5-targeting Leronlimab With Oral Chemotherapy and VEGF-inhibitor Enriched Regimen (likely metastatic triple-negative breast cancer or similar rare oncology indication)"
+      },
+      "netPricePerYearUsd": 140000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.06,
+        "bull": 0.12
+      },
+      "assumptions": "The 200,000 figure is the statutory rare-disease ceiling; actual target population (e.g., CCR5-high mTNBC) is a fraction of that, so addressable share set at 25%; net price benchmarked to mid-range oncology biologics in combination regimens; penetration is conservative given early-stage trial (60 enrollees) and competitive landscape.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1175680/000117568026000014/ck0001175680-20260531.htm"
+      }
+    },
+    "MGNX": {
+      "asset": "A Study of Lorigerlimab in Participants With Advanced Solid Tumors (NCT06730347)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 3,
+        "derivation": "40 (trial enrollment cap (single expansion cohort, not indication prevalence)) x covered share 7%",
+        "quotes": [
+          "If a certain predefined threshold of activity is achieved in part 1 of the two-stage design, the study will be expanded with a total of up to 40 patients evaluated."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000017/mgnx-20251231.htm",
+        "indication": "Advanced Solid Tumors"
+      },
+      "netPricePerYearUsd": 155000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.02,
+        "base": 0.05,
+        "bull": 0.12
+      },
+      "assumptions": "Lorigerlimab is a PD-1×CTLA-4 bispecific; net price benchmarked to Opdualag (~$180K list, ~$155K net); \"advanced solid tumors\" label would realistically be narrowed to 1–2 tumor types (est. 7% of the ~700K annual US advanced solid tumor patients), with 2–12% peak penetration in a crowded checkpoint market.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000017/mgnx-20251231.htm"
+      }
     }
   }
 }

@@ -46,7 +46,7 @@
 | IAM | research-ready | 85/100 | 66/100 | 77/100 | 无 | 无 | 是 |
 | IBIO | watch | 26/100 | 66/100 | 42/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | IMTX | watch | 5/100 | 42/100 | 20/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| IQV | reject | 56/100 | 79/100 | 65/100 | supply_chain_map, customer_dependency | 无 | 是 |
+| IQV | reject | 61/100 | 76/100 | 67/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | IRD | watch | 43/100 | 64/100 | 51/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | IRTC | watch | 48/100 | 76/100 | 59/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | ISRG | watch | 69/100 | 72/100 | 70/100 | supply_chain_map, customer_dependency | 无 | 是 |
@@ -69,10 +69,11 @@
 | PRME | watch | 0/100 | 77/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | RDNT | research-ready | 85/100 | 56/100 | 73/100 | 无 | 无 | 是 |
 | RMD | watch | 41/100 | 58/100 | 48/100 | supply_chain_map, customer_dependency | 无 | 是 |
+| RMTX | watch | 10/100 | 44/100 | 24/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | RNA | watch | 0/100 | 62/100 | 25/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | RXRX | watch | 90/100 | 67/100 | 81/100 | 无 | 无 | 是 |
 | RYTM | watch | 14/100 | 42/100 | 25/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| SCTX | watch | 33/100 | 76/100 | 50/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| SCTX | watch | 19/100 | 72/100 | 40/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | SDGR | research-ready | 90/100 | 60/100 | 78/100 | 无 | 无 | 是 |
 | SGMT | watch | 17/100 | 71/100 | 39/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | SOPH | research-ready | 90/100 | 65/100 | 80/100 | 无 | 无 | 是 |

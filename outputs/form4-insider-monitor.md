@@ -2,12 +2,16 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 47 份；本次新增 4 份；已确认公开市场交易 76 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 1 份；已确认公开市场交易 70 笔；读取错误 0。
 
 ## 公开市场交易
 
 | 日期 | 股票 | 内部人 | 类型 | 股数 | 价格 | 金额 | 申报 |
 |---|---|---|---|---:|---:|---:|---|
+| 2026-12-22 | IQV | STAUB W RICHARD | S 公开市场卖出 | 7,228 | $271.45 | $1,962,041 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml) |
+| 2026-12-22 | IQV | STAUB W RICHARD | S 公开市场卖出 | 640 | $272.07 | $174,125 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml) |
+| 2026-12-21 | IQV | Grenfell Alistair | S 公开市场卖出 | 10,000 | $272.23 | $2,722,300 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/xslF345X06/wk-form4_1798063345.xml) |
+| 2026-12-21 | IQV | Grenfell Alistair | S 公开市场卖出 | 3,000 | $273.04 | $819,120 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/xslF345X06/wk-form4_1798063345.xml) |
 | 2026-12-21 | SOPH | CARDOZA GEORGE | S 公开市场卖出 | 774 | $6.93 | $5,364 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml) |
 | 2026-12-21 | SOPH | Muken Ross | S 公开市场卖出 | 422 | $6.93 | $2,924 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml) |
 | 2026-12-22 | SOPH | Truesdell John | S 公开市场卖出 | 19,115 | $7.00 | $133,727 | [SEC](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml) |
@@ -68,16 +72,6 @@
 | 2026-12-01 | SDGR | Lorton Kenneth Patrick | S 公开市场卖出 | 1,000 | $27.18 | $27,180 | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000179773026000005/xslF345X06/wk-form4_1796245548.xml) |
 | 2026-11-19 | ISRG | Brosius Mark | S 公开市场卖出 | 46 | $420.95 | $19,364 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) |
 | 2026-11-20 | ISRG | Brosius Mark | S 公开市场卖出 | 46 | $407.24 | $18,733 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000041/xslF345X06/edgardoc.xml) |
-| 2026-02-20 | HTFL | Rogers Campbell | S 公开市场卖出 | 16,918 | $24.40 | $412,799 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-03-19 | HTFL | Rogers Campbell | S 公开市场卖出 | 16,918 | $25.00 | $422,950 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-04-01 | HTFL | Rogers Campbell | S 公开市场卖出 | 16,918 | $24.67 | $417,367 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-09-18 | HTFL | Rogers Campbell | S 公开市场卖出 | 5,653 | $50.15 | $283,498 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-09-18 | HTFL | Rogers Campbell | S 公开市场卖出 | 6,503 | $50.15 | $326,125 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-10-22 | HTFL | Rogers Campbell | S 公开市场卖出 | 5,654 | $55.01 | $311,027 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-10-22 | HTFL | Rogers Campbell | S 公开市场卖出 | 6,503 | $55.01 | $357,730 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-11-17 | HTFL | Rogers Campbell | S 公开市场卖出 | 24,188 | $46.39 | $1,122,081 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-11-17 | HTFL | Rogers Campbell | S 公开市场卖出 | 5,654 | $46.39 | $262,289 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
-| 2026-11-17 | HTFL | Rogers Campbell | S 公开市场卖出 | 6,503 | $46.39 | $301,674 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000175/xslF345X06/form4.xml) |
 | 2026-11-13 | ABCL | Booth Andrew | P 公开市场买入 | 8,600 | $11.33 | $97,438 | [SEC](https://www.sec.gov/Archives/edgar/data/1703057/000183441126000010/xslF345X06/wk-form4_1794591678.xml) |
 | 2026-11-11 | SDGR | Abel Robert Lorne | S 公开市场卖出 | 21,927 | $34.00 | $745,518 | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000179817926000007/xslF345X06/wk-form4_1794520216.xml) |
 | 2026-11-11 | SDGR | Abel Robert Lorne | S 公开市场卖出 | 1,678 | $34.00 | $57,052 | [SEC](https://www.sec.gov/Archives/edgar/data/1490978/000179817926000007/xslF345X06/wk-form4_1794520216.xml) |
@@ -87,10 +81,13 @@
 
 ## 最近申报（含非市场交易）
 
-- 2026-12-22 · SOPH · CARDOZA GEORGE · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml) **NEW**
-- 2026-12-22 · SOPH · Muken Ross · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml) **NEW**
-- 2026-12-22 · SOPH · Truesdell John · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml) **NEW**
-- 2026-12-22 · GH · MIGNONE ROBERTO · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000125839426000024/xslF345X06/wk-form4_1797984206.xml) **NEW**
+- 2026-12-23 · IQV · STAUB W RICHARD · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml)
+- 2026-12-23 · IQV · Grenfell Alistair · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/xslF345X06/wk-form4_1798063345.xml)
+- 2026-12-23 · HTFL · Farquhar John C.M. · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000182/xslF345X06/form4.xml) **NEW**
+- 2026-12-22 · SOPH · CARDOZA GEORGE · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml)
+- 2026-12-22 · SOPH · Muken Ross · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml)
+- 2026-12-22 · SOPH · Truesdell John · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml)
+- 2026-12-22 · GH · MIGNONE ROBERTO · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000125839426000024/xslF345X06/wk-form4_1797984206.xml)
 - 2026-12-21 · RDNT · Patel Mital · M 期权行权或转换, M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/790526/000168316826009721/xslF345X06/ownership.xml)
 - 2026-12-21 · NTRA · Sheena Jonathan · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000047/xslF345X06/form4-12212026_081201.xml)
 - 2026-12-18 · GH · Hidalgo Medina Manuel · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1576280/000186552526000036/xslF345X06/wk-form4_1797630983.xml)
@@ -104,9 +101,6 @@
 - 2026-12-16 · ISRG · Widman Fredrik · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1035267/000189797026000014/xslF345X06/edgardoc.xml)
 - 2026-12-16 · NVDA · Teter Timothy S. · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml)
 - 2026-12-16 · RXRX · Taylor Ben R · F 以股份支付税款 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000161/xslF345X06/wk-form4_1797458403.xml)
-- 2026-12-16 · CBLL · Parvizi Josef · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526499365/xslF345X06/ownership.xml)
-- 2026-12-11 · NVDA · Kress Colette · F 以股份支付税款, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml)
-- 2026-12-11 · HTFL · Farquhar John C.M. · M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml)
 
 ## 解释规则
 
