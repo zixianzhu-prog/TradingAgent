@@ -106,7 +106,10 @@ def main() -> None:
         try:
             return as_of, c, gbg.grade(fresh, args.model)
         except claude_cli.ClaudeCLIError as exc:
-            print(f"  {c['ticker']} {as_of}: not graded ({str(exc)[:100]})")
+            print(f"  {c['ticker']} {as_of}: not graded ({str(exc)[:100]})", flush=True)
+            return as_of, c, None
+        except Exception as exc:   # SEC download trouble: skip, a rerun retries it
+            print(f"  {c['ticker']} {as_of}: not graded (data: {type(exc).__name__})", flush=True)
             return as_of, c, None
 
     rows = dict(have)

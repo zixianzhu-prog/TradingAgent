@@ -30,16 +30,29 @@ WINDOW = 1200
 MAX_BYTES = 25_000_000  # inline-XBRL 10-K files run 5-15 MB, above the 2 MB cap used for press pages
 
 
-def fetch_sec(url: str) -> str:
-    """Download an SEC filing with the caller's contact User-Agent and return clean text."""
+def fetch_sec(url: str, attempts: int = 4) -> str:
+    """Download an SEC filing with the caller's contact User-Agent and return clean text. SEC answers 5xx or drops the
+    connection now and then; those are retried with a growing pause, anything else is raised at once."""
+    import time
+    import urllib.error
     import urllib.request
 
     request = urllib.request.Request(url, headers={"User-Agent": os.environ["SEC_USER_AGENT"], "Accept-Encoding": "identity"})
     opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ser.context()))
-    with opener.open(request, timeout=60) as response:
-        if not ser.host_matches(response.geturl(), {"sec.gov"}):
-            raise ValueError("Redirect left sec.gov")
-        data = response.read(MAX_BYTES + 1)
+    for attempt in range(attempts):
+        try:
+            with opener.open(request, timeout=60) as response:
+                if not ser.host_matches(response.geturl(), {"sec.gov"}):
+                    raise ValueError("Redirect left sec.gov")
+                data = response.read(MAX_BYTES + 1)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 or attempt == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == attempts - 1:
+                raise
+        time.sleep(5 * (attempt + 1) ** 2)
     if len(data) > MAX_BYTES:
         raise ValueError("Filing exceeds 25 MB")
     return ser.clean(data.decode("utf-8", errors="replace"))

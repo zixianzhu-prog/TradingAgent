@@ -139,16 +139,19 @@ def grade_all(model: str, parallel: int, stop_after: int) -> None:
             return as_of, c, gbg.grade(c, model), ""
         except claude_cli.ClaudeCLIError as exc:
             return as_of, c, None, str(exc)[:120]
+        except Exception as exc:   # SEC download or parsing trouble: skip this one, a rerun retries it
+            return as_of, c, None, "data: " + f"{type(exc).__name__}: {exc}"[:110]
 
     with ThreadPoolExecutor(max_workers=parallel) as pool:
         for as_of, c, result, note in pool.map(one, queue):
             if result is None:
-                fails += 1
-                print(f"  {as_of} {c['ticker']}: not graded ({note})")
+                if not note.startswith("data: "):
+                    fails += 1            # only model failures count towards the quota stop
+                print(f"  {as_of} {c['ticker']}: not graded ({note})", flush=True)
                 continue
             fails = 0
             save(as_of, c["ticker"], result)   # main thread only
-            print(f"  {as_of} #{c['rank']} {c['ticker']} ({c['tier']}): {result['decision']}")
+            print(f"  {as_of} #{c['rank']} {c['ticker']} ({c['tier']}): {result['decision']}", flush=True)
 
 
 def main() -> None:
