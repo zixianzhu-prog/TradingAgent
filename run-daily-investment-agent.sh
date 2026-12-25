@@ -418,6 +418,7 @@ if [ ! -f state/fund-13f-history.json ] || [ -n "$(find state/fund-13f-history.j
   # Historical limit prices at the gate-backtest dates: the gate + price-range rule replayed.
   ai-fund-lab/.venv/bin/python -I scripts/gate_price_backtest.py || note_fail "Gate + price backtest failed; keeping the last result"
   ai-fund-lab/.venv/bin/python -I scripts/fund_13f_clone.py || note_fail "13F clone portfolios failed; keeping the last result"
+  ai-fund-lab/.venv/bin/python -I scripts/power_analysis.py || note_fail "Power analysis failed; keeping the last result"
   # Match cards: our research-ready companies next to the funds that hold them, and the top funds' largest positions.
   ai-fund-lab/.venv/bin/python -I scripts/fund_match_cards.py || note_fail "Match cards failed; keeping the last result"
   ai-fund-lab/.venv/bin/python -I scripts/fund_entry_vs_limit.py || note_fail "Fund entry vs limit failed; keeping the last result"
@@ -446,6 +447,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/order_tickets.py
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/portfolio_risk.py || note_fail "Portfolio risk report failed; keeping the last result"
 # The tickets replayed as one paper portfolio since the ledger began: daily value against XBI and a random basket.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/paper_portfolio.py || note_fail "Paper portfolio failed; keeping the last result"
+# Live scorecard: frozen daily tickets vs XBI, the wait control and same-period fund new positions (no hindsight).
+ai-fund-lab/.venv/bin/python -I scripts/live_scorecard.py || note_fail "Live scorecard failed; keeping the last result"
 # Order readiness: second-source data check, daily invalidation check, and the order sheet a person places from.
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_verification.py || note_fail "Ticket verification failed; keeping the last result"
 # Distress reminder on every ticket (going concern, runway under 12 months, falling revenue): reminder only, logged for a forward test.

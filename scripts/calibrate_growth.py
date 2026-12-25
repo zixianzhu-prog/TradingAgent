@@ -36,6 +36,7 @@ GROWTH_URLS = {
     "historical": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histgr.html",
 }
 XBRL_CACHE = ROOT / "state/serenity-source-cache/xbrl"
+REFRESH_DAYS = 7  # re-fetch companyfacts weekly so the trailing-four-quarter revenue picks up new 10-Qs
 SEC_VALIDATION = ROOT / "state/sec-xbrl-validation.json"
 OUTPUT = ROOT / "state/growth-calibration.json"
 REVENUE_TAGS = ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet")
@@ -115,7 +116,8 @@ def fiscal_year_revenue(facts: dict) -> list[tuple[str, float]]:
 
 def load_companyfacts(ticker: str, cik: str, fetch: bool) -> dict | None:
     path = XBRL_CACHE / f"companyfacts-{ticker}.json"
-    if path.exists():
+    stale = path.exists() and (date.today() - date.fromtimestamp(path.stat().st_mtime)).days > REFRESH_DAYS
+    if path.exists() and not (fetch and stale):
         return json.loads(path.read_text(encoding="utf-8"))
     if not fetch:
         return None
@@ -132,6 +134,18 @@ def load_companyfacts(ticker: str, cik: str, fetch: bool) -> dict | None:
     XBRL_CACHE.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     return json.loads(data)
+
+
+def trailing_revenue(facts: dict, row: dict) -> dict:
+    """Limit formula v3 (pre-registered 2026-12-18, adopted for live tickets 2026-12-24): the revenue
+    basis is the sum of the last four reported quarters (TTM) when SEC XBRL has them, else nothing
+    (the scenario model then keeps its previous basis). Same function as the gate backtest."""
+    import gate_price_backtest as gp  # late import: gate_price_backtest imports this module
+
+    basis = gp.revenue_basis(facts, date.today().isoformat()) if facts else None
+    if not basis or not basis.get("ttm"):
+        return {}
+    return {"ttm_revenue_m": round(basis["ttm"] / 1e6, 1), "ttm_period_end": basis["basisPeriod"]}
 
 
 def cagr_of_path(path: list[float]) -> float:
@@ -176,11 +190,13 @@ def calibrate(companies: list[dict], snapshot: dict, facts_by_ticker: dict[str, 
         start_basis = ("latest quarter year over year" if start == quarter else f"fiscal {history[-1][0]} over {history[-2][0]}")
         model = growth_paths(start, fundamental[industry], historical[industry])
         three_year = (history[-1][1] / history[-4][1]) ** (1 / 3) - 1 if len(history) >= 4 else None
+        ttm = trailing_revenue(facts_by_ticker.get(ticker) or {}, row)
         out[ticker] = {
             "start": round(start, 4), "start_basis": start_basis,
             "quarter_yoy": quarter, "fiscal_year_yoy": round(fy_growth, 4) if fy_growth is not None else None,
             "three_year_cagr": round(three_year, 4) if three_year is not None else None,
             "revenue_history_m": history,
+            **ttm,
             "industry": industry,
             "industry_fundamental_growth": fundamental[industry],
             "industry_historical_cagr": historical[industry],

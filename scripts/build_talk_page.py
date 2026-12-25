@@ -93,7 +93,7 @@ def basis_section() -> str:
         rows += ("<tr>"
                  f"<td><b>{html.escape(t['ticker'])}</b></td>"
                  f"<td>{m['revenue_basis_m']:,.0f} 百万美元<br><span class=\"muted-note\">{html.escape(c.get('financial_period') or '')}，"
-                 f"{'全年指引' if 'guidance' in (c.get('revenue_basis_type') or '') else '最近一季年化'}</span><br>{link(src, '公司财报原文')}</td>"
+                 f"{'最近四季合计（TTM）' if 'TTM' in (c.get('revenue_basis_type') or '') else '全年指引' if 'guidance' in (c.get('revenue_basis_type') or '') else '最近一季年化'}</span><br>{link(src, '公司财报原文')}</td>"
                  f"<td>{g.get('start', 0):.0%} → 5 年平均 {base['revenue_cagr']:.0%}<br><span class=\"muted-note\">从公司最近增速逐年降到行业基本面增速 "
                  f"{g.get('industry_fundamental_growth', 0):.1%}</span><br>{link(DAMODARAN_FUND, 'Damodaran 行业增速')}</td>"
                  f"<td>基准 {base['terminal_multiple']:.1f} 倍<br><span class=\"muted-note\">18 家同行市销率中位数；悲观 {bear['terminal_multiple']:.1f} 倍</span><br>{link(DAMODARAN_PS, 'Damodaran 行业市销率')}</td>"

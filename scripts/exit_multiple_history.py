@@ -34,9 +34,9 @@ def ttm_revenue(facts, cutoff):
         return None
     return None
 
-def calculate(companies, facts, prices):
+def calculate(companies, facts, prices, span=range(2019, 2026)):
     years = {}
-    for year in range(2019, 2026):
+    for year in span:
         cutoff = f'{year}-06-30'; rows = {}; missing = {}
         for r in companies:
             t = r['ticker']
@@ -53,19 +53,40 @@ def calculate(companies, facts, prices):
         years[str(year)] = {'peers': rows, 'excluded': missing, 'count': len(vals), 'q1': percentile(vals,.25) if vals else None, 'median': percentile(vals,.5) if vals else None, 'q3': percentile(vals,.75) if vals else None}
     return {'method': __doc__, 'comparisonMultiple': 8.6, 'years': years}
 
+def _after(splits, day):
+    f = 1.0
+    for d, r in splits.items():
+        if d > day:
+            f *= r
+    return f
+
+
+EARLY = range(2015, 2019)  # added 2026-12-25 for the early gate-backtest dates; 2019 onward is never recomputed by --early
+
+
 def main():
+    import sys
     import yfinance as yf
+    early = '--early' in sys.argv
+    span, start, end = (EARLY, '2015-06-20', '2018-07-01') if early else (range(2019, 2026), '2019-06-20', '2025-07-01')
     companies = json.loads(FINANCIALS.read_text())['companies']; facts = load_facts(companies); prices = {}
     for r in companies:
         t = r['ticker']
         if t in PEER_EXCLUDE: continue
         try:
-            frame = yf.download(t, start='2019-06-20', end='2025-07-01', auto_adjust=False, progress=False)
+            frame = yf.download(t, start=start, end=end, auto_adjust=False, progress=False)
             close = frame['Close']; close = close.iloc[:,0] if getattr(close,'ndim',1)>1 else close
             prices[t] = {i.date().isoformat():float(v) for i,v in close.dropna().items()}
+            if early:  # Yahoo closes carry later splits; filed share counts do not. Undo the splits (amendment 2026-12-25).
+                splits = {i.date().isoformat(): float(r) for i, r in yf.Ticker(t).splits.items() if r and r > 0}
+                prices[t] = {d: v * _after(splits, d) for d, v in prices[t].items()}
         except Exception as exc: print(f'{t}: prices unavailable ({type(exc).__name__})')
-    result = calculate(companies, facts, prices)
-    (ROOT/'state/exit-multiple-history.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    result = calculate(companies, facts, prices, span)
+    path = ROOT/'state/exit-multiple-history.json'
+    if early:  # add the early years, keep every stored year as it was
+        stored = json.loads(path.read_text())
+        result = {**stored, 'years': {**result['years'], **stored['years']}}
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     lines = ['# 退出倍数历史检验', '', '当前同行名单存在幸存者偏差；Yahoo 收盘价可能经过拆股调整，而历史股数未统一调整，拆股公司需人工核对；股数和收入仅使用当日已提交文件。当前比较值 8.6x 为近似值，历史样本不足或数据缺失时不能据此推断。', '', '| 年份 | 样本数 | 25分位 | 中位数 | 75分位 | 中位数相对8.6x |', '|---|---:|---:|---:|---:|---:|']
     fmt = lambda x: f'{x:.2f}x' if x is not None else '缺失'
     for y,r in result['years'].items(): lines.append(f"| {y} | {r['count']} | {fmt(r['q1'])} | {fmt(r['median'])} | {fmt(r['q3'])} | {fmt(r['median']-8.6 if r['median'] is not None else None)} |")

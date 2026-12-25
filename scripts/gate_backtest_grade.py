@@ -115,7 +115,7 @@ def grade(c: dict, model: str) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--as-of", choices=gb.DATES, action="append")
+    parser.add_argument("--as-of", choices=gb.ALL_DATES, action="append")
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--parallel", type=int, default=3)
     args = parser.parse_args()

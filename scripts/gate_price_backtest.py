@@ -362,10 +362,25 @@ def cases(picks: list[dict], snaps: list[dict], k: int = 3) -> list[dict]:
     return out
 
 
+def early_peer_multiple(multiples: dict, year: int, min_values: int = 3) -> float:
+    """Early dates (2016-2018, amendment 2026-12-25, before any early result): two or three peers a year are too few for
+    a yearly median, so pool every peer P/S from 2015 through the year; if fewer than three values, add later years
+    until there are three."""
+    early = sorted(int(y) for y in multiples if int(y) < 2019)
+    vals = [r["ps"] for y in early if y <= year for r in (multiples[str(y)].get("peers") or {}).values()]
+    for y in (y for y in early if y > year):
+        if len(vals) >= min_values:
+            break
+        vals += [r["ps"] for r in (multiples[str(y)].get("peers") or {}).values()]
+    return statistics.median(vals) if vals else 8.6
+
+
 def peer_multiple(multiples: dict, as_of: str) -> float:
     """Peer median P/S known on the date: that year's June 30 value from June 30 on, else the year before (2026-12-16)."""
     year = int(as_of[:4]) if as_of[5:] >= "06-30" else int(as_of[:4]) - 1
-    known = sorted(int(y) for y in multiples if (multiples[y] or {}).get("median"))
+    if as_of < "2019-01-01":
+        return early_peer_multiple(multiples, year)
+    known = sorted(int(y) for y in multiples if int(y) >= 2019 and (multiples[y] or {}).get("median"))  # frozen 2019+ rule
     if not known:
         return 8.6
     pick = max((y for y in known if y <= year), default=known[0])

@@ -49,8 +49,13 @@ def apply_calibrated_dilution(scenario_inputs: dict, calibration: dict | None) -
 def analyze(row: dict, calibration: dict | None = None, growth: dict | None = None, dilution: dict | None = None) -> dict:
     market_cap_m = row["price"] * row["shares"] / 1_000_000
     guide = row.get("full_year_revenue_guide_m")
-    annualized_revenue = guide or row["quarterly_revenue_m"] * 4
-    revenue_basis_type = "full-year guidance" if guide else "latest quarter annualized (not TTM)"
+    ttm = (growth or {}).get("ttm_revenue_m")
+    if ttm and ttm > 0:  # limit formula v3 (pre-registered 2026-12-18, adopted 2026-12-24): trailing four quarters
+        annualized_revenue = ttm
+        revenue_basis_type = f"trailing four quarters to {growth.get('ttm_period_end')} (TTM, SEC XBRL)"
+    else:
+        annualized_revenue = guide or row["quarterly_revenue_m"] * 4
+        revenue_basis_type = "full-year guidance" if guide else "latest quarter annualized (not TTM)"
     price_to_sales = market_cap_m / annualized_revenue if annualized_revenue > 0 else None
     net_debt = row.get("net_debt_m")
     enterprise_value_m = market_cap_m + net_debt if net_debt is not None else None

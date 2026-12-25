@@ -397,7 +397,21 @@ def readiness_rows() -> str:
     xbi = (pp.get("xbi") or {}).get("cumulativeReturn")
     ret = agent.get("cumulativeReturn")
     perf = f"纸面组合 {sessions} / {need} 个交易日" + (f"，累计 {ret:+.2%}" if ret is not None else "") + (f"（XBI {xbi:+.2%}）" if xbi is not None else "")
-    rows.append(("业绩记录", perf + "；历史回测里没有一组跑赢 XBI", "no" if sessions < need else "wip", "样本不足" if sessions < need else "可以评估"))
+    rows.append(("业绩记录", perf, "no" if sessions < need else "wip", "样本不足" if sessions < need else "可以评估"))
+    ls = load("state/live-scorecard.json", {})
+    if ls.get("agent", {}).get("n"):
+        a, w, f = ls["agent"], ls["waits"], ls["funds"]
+        pc = lambda x: "—" if x is None else f"{x * 100:+.1f}%"
+        days = max((r.get("sessions") or 0 for r in ls.get("picks", [])), default=0)
+        rows.append(("真实成绩单（每日冻结，没有事后选择）",
+                     f"{ls['since']} 起 {days} 个交易日，相对 XBI 中位数：Agent 买入/试探仓 {a['n']} 家 {pc(a['median'])}，"
+                     f"等待中的公司 {w['n']} 家 {pc(w['median'])}，同期专业基金新建仓 {f['n']} 次 {pc(f['median'])}；"
+                     f"满 120 个交易日、每组至少 {ls['minN']} 个样本才下结论（outputs/live-scorecard.md）", "wip", "中途数字"))
+    pw = load("state/power-analysis.json", {}).get("scenarios", {})
+    if pw.get("all28") and pw.get("clean6v3"):
+        rows.append(("统计功效", f"按 2024–2025 的差距（{pw['clean6v3']['agentMedian']:+.1%} 对 {pw['clean6v3']['fundsMedian']:+.1%}），"
+                     f"约 {pw['clean6v3']['needed10'] or '600+'} 个样本能有 80% 把握显著；按 28 个时点的差距要约 {pw['all28']['needed10'] or '600+'} 个。"
+                     "真实记录每季度约增加 6 个，所以主要看方向是否持续一致（outputs/power-analysis.md）", "wip", "样本不足"))
     ver = load("state/ticket-verification.json", {}).get("tickets", [])
     counts = {"通过": 0, "不通过": 0, "无法核对": 0}
     for t in ver:

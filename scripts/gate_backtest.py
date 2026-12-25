@@ -15,6 +15,9 @@ FIRST_DATES = ('2019-06-30', '2020-06-30', '2021-06-30', '2021-12-31', '2022-06-
 # Quarterly from 2019 to 2025 (added 2026-12-16, graded after the rules were frozen): a fresh test of the same rules.
 DATES = tuple(sorted({f"{y}-{md}" for y in range(2019, 2026) for md in ("03-31", "06-30", "09-30", "12-31")}))
 NEW_DATES = tuple(d for d in DATES if d not in FIRST_DATES)
+# 2016-2018 (added 2026-12-25, pre-registered; history never looked at before): the earliest out-of-sample test.
+EARLY_DATES = tuple(sorted({f"{y}-{md}" for y in range(2016, 2019) for md in ("03-31", "06-30", "09-30", "12-31")}))
+ALL_DATES = EARLY_DATES + DATES
 
 
 def agent():
@@ -118,7 +121,7 @@ def evaluate(snapshot, prices):
 
 
 def main():
-    parser = argparse.ArgumentParser(); parser.add_argument('--as-of', choices=DATES, action='append'); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument('--as-of', choices=ALL_DATES, action='append'); args = parser.parse_args()
     DIR.mkdir(parents=True, exist_ok=True)
     for day in args.as_of or DATES:
         path = snapshot_path(day)
