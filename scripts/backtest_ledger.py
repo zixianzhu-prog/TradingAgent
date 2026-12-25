@@ -154,6 +154,17 @@ def tests() -> list[dict]:
     if (gp.get("secondary") or {}).get("inRange") and gp["secondary"].get("aboveRange"):
         out.append(row_test("门槛 + 价格区间：research-ready 在区间内 vs 高于限价", "买入以价格区间为准",
                             gp["secondary"]["inRange"], gp["secondary"]["aboveRange"], "在区间内", "高于限价", "120 个交易日"))
+    # Extensions pre-registered 2026-12-25 (scripts/gate_backtest_extra.py, written once the grading is done): the early
+    # dates (2016-2018) and the wider candidate lists, research-ready within the v1 limit.
+    gx = load("state/gate-backtest-extra.json", {})
+    for key, label in (("early", "早期时点 2016–2018"), ("wide", "放宽候选名单（新增公司）")):
+        v1 = ((gx.get(key) or {}).get("v1") or {}).get("values") or {}
+        if v1.get("in") and v1.get("funds"):
+            out.append(row_test(f"{label}：research-ready 在限价以内 vs 同期基金新建仓", "Agent 和基金同场比较（只作描述）",
+                                v1["in"], v1["funds"], "在区间内", "基金", "120 个交易日"))
+        if v1.get("in") and v1.get("above"):
+            out.append(row_test(f"{label}：research-ready 在限价以内 vs 高于限价", "买入以价格区间为准",
+                                v1["in"], v1["above"], "在区间内", "高于限价", "120 个交易日"))
     # Buy-layer filters, pre-registered 2026-12-18: in range and no distress / falling / departure flag vs same-window funds.
     pf = load("state/price-filter-backtest.json", {}).get("tests", {})
     for key, name in (("primary", "买入层过滤：在区间内且无濒危/下跌/离任标记 vs 同期基金（全部时点）"),
