@@ -213,7 +213,10 @@ def surges(tickers: list[str], ciks: dict, agent: str | None, today: date) -> li
     import yfinance as yf
     if not tickers:
         return []
-    frame = yf.download(sorted(set(tickers)) + ["XBI"], period="1mo", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    # threads=False: a stalled Yahoo request then blocks only the main thread, where the time limit in main() can stop it
+    # (12-25: a threaded download hung for 20 hours and held up the whole daily run).
+    frame = yf.download(sorted(set(tickers)) + ["XBI"], period="1mo", auto_adjust=True, progress=False, group_by="ticker",
+                        threads=False, timeout=20)
     try:
         xbi = frame["XBI"]["Close"].dropna()
     except Exception:
@@ -245,6 +248,29 @@ def mapper_json(url: str, agent: str) -> dict:
     return mapper.http_json(url, agent)
 
 
+SURGE_LIMIT_S = 300
+
+
+class StepTimeout(Exception):
+    pass
+
+
+def with_limit(seconds: int, fn, *args):
+    """Run fn(*args), raising StepTimeout if it takes longer than `seconds` (SIGALRM, main thread only)."""
+    import signal
+
+    def alarm(*_):
+        raise StepTimeout(f"over {seconds}s")
+
+    old = signal.signal(signal.SIGALRM, alarm)
+    signal.alarm(seconds)
+    try:
+        return fn(*args)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
 def main() -> None:
     data = build(date.today(), os.environ.get("SEC_USER_AGENT"))
     data["newCatalysts"] = log_catalysts(data["events"], date.today())
@@ -253,7 +279,7 @@ def main() -> None:
     rows = registry.values() if isinstance(registry, dict) else registry
     ciks = {str(r["ticker"]).upper(): int(r["cik_str"]) for r in rows}
     try:
-        data["surges"] = surges(list(flt), ciks, os.environ.get("SEC_USER_AGENT"), date.today())
+        data["surges"] = with_limit(SURGE_LIMIT_S, surges, list(flt), ciks, os.environ.get("SEC_USER_AGENT"), date.today())
     except Exception as exc:
         print(f"surge check skipped ({type(exc).__name__})")
         data["surges"] = []
