@@ -1,6 +1,6 @@
 # 业界投资人 vs Serenity Agent
 
-> 生成：2026-12-25T03:30:22+00:00。追踪 36 个投资人或基金；正式合格 benchmark 0 个；样本不足 36 个。
+> 生成：2026-12-25T06:19:17+00:00。追踪 36 个投资人或基金；正式合格 benchmark 0 个；样本不足 36 个。
 
 同股重合只说明两套独立研究过程关注了同一家公司。它不能证明 Agent 正确，也不能替代收益、时机和回撤检验。
 
@@ -134,7 +134,7 @@
 | 3 | CBLL | wait | Perceptive Advisors | Adage Capital, Redmile Group | 重点基金独立印证，业绩未验证 |
 | 4 | SDGR | starter | — | — | 暂无基金重合 |
 | 6 | SOPH | starter | — | — | 暂无基金重合 |
-| 10 | TEM | buy | — | Casdin Capital, Deerfield Management | 专业基金独立印证，业绩未验证 |
+| 10 | TEM | wait | — | Casdin Capital, Deerfield Management | 专业基金独立印证，业绩未验证 |
 | 11 | RDNT | wait | RTW Investments | — | 重点基金独立印证，业绩未验证 |
 
 这里验证的是两套独立研究过程是否收敛，不是说基金持有就代表公司一定会上涨。

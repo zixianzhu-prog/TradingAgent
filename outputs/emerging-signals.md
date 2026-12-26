@@ -1,6 +1,6 @@
 # 新兴信号雷达
 
-截至：2026-12-25T05:18:42.985087+00:00　近 3 天 vs 前 21 天基线（实际基线 21.0 天）
+截至：2026-12-25T06:12:20.776689+00:00　近 3 天 vs 前 21 天基线（实际基线 20.9 天）
 
 > 不预设主题：统计每个词和短语的提及量，找出突然暴增、出现在多个独立来源的话题。纯统计方法，不使用语言模型，可按历史日期回放。信号只代表“有人开始大量讨论”，不代表利好或利空。
 
@@ -33,9 +33,9 @@
 - [Korea to increase 2027 biotech and medical R&D budget 15% to 873.6 billion won - 더파마뉴스](https://news.google.com/rss/articles/CBMib0FVX3lxTFBDMlljQURMX2RaQXNtYmJVeFVNd0dQODlkTVppOTVTSURkZFJUMWJlb2lYNGtfNDFnU25tcGJtQmNGUlRjcDA1ekVyLW5RbGJEOEdDZk8tSEQ2NndkcFgzOTB2WFp3cVZxNkNlQXlfWQ?oc=5) — 더파마뉴스, 2026-12-23
 - [Korea to raise biotech and medical R&D budget 15% to 873.6 billion won - Chosunbiz](https://news.google.com/rss/articles/CBMigAFBVV95cUxPQnNlaGRKM3V5ZElxdmdRWTFyaDY2eGpoRjctczA4bFAyOGRueXpydG9iMGc0VEp6MmZORFp6RnBfUGV2M0VTczJiS0RxdmM1c1N2TGtIcXlPR1I2amF3RzJ6VXVfaDU2XzFMSjZFQlU0QnRGcWNlOXd3SmZHbmRfV9IBlAFBVV95cUxNbUZyang3QjVfMWx4dGZPRVR0QzExbXlOZlktWldxdmotMUMxeVA4MVVZMG9lMVRDdGZpYmJzOTBqVDlPNmEzakdWUkVKdkJ6azg3aWxqdEJZajBMNjFCbXVtd2dXMVN5UFZHTER5Q2xKRkR4c1FJcVNHYjdNVzNoVlJuR1VRZFlMNFlKaVFjamk5eXBM?oc=5) — Chosunbiz, 2026-12-23
 - [Korea to Invest 873.6 Billion Won in Advanced Bio Technology - Seoul Economic Daily](https://news.google.com/rss/articles/CBMipAFBVV95cUxPQjBNWlY0RC1lV0hiQnFjeVFybUlCMktyRExEYWRaeUNmZk1FOXAySmRHTjR0dW1fVkc4bDlQa0ZRVGdNX1AxQ2FKWWs4dDM4enVyY2ZxZzNwMERodnRnbE9fa1JWTlBheXNCdUZrOGVvMThOVFA3ZmtGOFJnY0RvUTFNSDA5T0NSUjFpSWRYNHpjaDhSRk4yMll5ZFV4NzdGNGJ3UA?oc=5) — Seoul Economic Daily, 2026-12-23
+- [South Korea to Invest 870 Billion Won to Lead in Future Biotech - 파이낸셜뉴스](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nTTdfcm9sRk1ILVVmdkV1SXBxdWJUTjJWZTRfU0J0c0N0Q2NOU2c2ZlI2SXIyMk9Kd2QycGdFTzR0Y3ZJYjB6N2Ryci1oTlBkMmc0dWZYd3Y?oc=5) — 파이낸셜뉴스, 2026-12-23
 - [MSIT to invest 873.6 billion won in 2027 bio-medical R&D and launch public–private venture for rare and intractable diseases - DongA Science](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBxcWg1bmw3NDczejViYTB4UVZXWE9OWk1MTjllSjFzRDRMd3dpSjA3SWFkel9YM3hIcmpFVTJQclZwaVlRLTFBVXprQ3RKeEQ0YXZKbQ?oc=5) — DongA Science, 2026-12-23
 - [AI Drug Development, Brain Industry to Get Boost... Government to Invest 873.6 Billion Won in Bio R&D Next Year - 아시아경제](https://news.google.com/rss/articles/CBMiZEFVX3lxTE9VNFNmVTRmTjh5eHpsZzdRVExDZmtvVi15YVJUazlsRDNRSFA0LWtOSkVzTDVRMTZVTmY0ZUtjS3U5dkRhMEpCZFJuNk9POUpPQUxmbmJpOVZSZ0s4MkhLVTJ3N3Y?oc=5) — 아시아경제, 2026-12-23
-- [South Korea to Invest 870 Billion Won to Lead in Future Biotech - 파이낸셜뉴스](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nTTdfcm9sRk1ILVVmdkV1SXBxdWJUTjJWZTRfU0J0c0N0Q2NOU2c2ZlI2SXIyMk9Kd2QycGdFTzR0Y3ZJYjB6N2Ryci1oTlBkMmc0dWZYd3Y?oc=5) — 파이낸셜뉴스, 2026-12-23
 
 ## 3. multiple myeloma
 

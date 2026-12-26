@@ -1,10 +1,17 @@
-Weekly research update - 2026-12-25
+Weekly research update - 2026-12-26
 
 Paper portfolio: 22 of 60 trading days, +0.37% vs XBI +0.15%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
-- SDGR: paper buy -> paper starter
+- CARL: limit $18.12 -> $15.74
+- CBLL: limit $26.59 -> $24.90
+- CERT: limit $14.49 -> $16.79
+- GH: limit $85.62 -> $80.14
+- GRAL: limit $19.74 -> $21.63
+- HNGE: paper starter -> wait
+- HTFL: limit $37.11 -> $30.64
+- TEM: paper buy -> wait
 
 Paper tickets today
 
@@ -27,7 +34,7 @@ FDA Class I recalls (last year)
 
 New SEC filings (held or ticketed names)
 
-- 2026-12-18 GRAL 8-K (to read): https://www.sec.gov/Archives/edgar/data/1699031/000162828026080381/gral-20261216.htm
+- No important new SEC filings for held or ticketed names this week.
 
 Research notes
 

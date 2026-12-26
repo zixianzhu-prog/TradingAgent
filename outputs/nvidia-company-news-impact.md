@@ -1,6 +1,6 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-25T03:27:14.696822+00:00
+生成时间：2026-12-25T06:16:50.834323+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
@@ -49,9 +49,9 @@
 - [Nvidia board says it spoke to Clayton and Bessent after Huang resigned - ABC News - Breaking News, Latest News and Videos](https://news.google.com/rss/articles/CBMipgFBVV95cUxNZS1kRFhxWDVGZ0tpOE9qc2NvRVR5NTA4aU10YmU1UHpxTlJHVUIwWjVuZUI4cXJub29kakpjWHhJQjVfLTVJNUZsdV9PZnVBWlUydDI5SC1jWGlvT0FMcTlVc3RzbXh1Vkx0WXB1WGkxY0NKc1NNMUR3d0VVZ3FCalRIZC1SUU55MEdUc3FTUExiR21pYkdXNlZnTmZMdHl1OGxRQ2d30gGrAUFVX3lxTE1tTnFtWVBubG4tZGx4cUVZM0RGSFpFaFhBSVdmYzJhOWo4Q0FHTFoteTdwLS1kOWVEc3U3bnkwczEtbHRqdERraWxVZlBjSFhOSTR2MEVzdXZYTk8zbGtYeHBLX3FyclNleUtFQzYtRlVVUVpLVUNMWlhESDNyQW95LTNjZkhOLXBhY0RtU2VBOVpob3oxZVVtSmJtQmFWVlU3TVpxeXhnX1lVaw?oc=5) — ABC News - Breaking News, Latest News and Videos · Sat, 19 Dec 2026 03:20:25 GMT
 - [‘I let you down’: Nvidia CEO promises board and compliance oversight | CNN Business - CNN](https://news.google.com/rss/articles/CBMifkFVX3lxTE9QTXZ0Z0cwZnNWczd0ZHNXOVVMVlJHcVh1ejJSaTF3NG1vUE9HbUJmZ2RBQjFscXlaSDVkVVFwZzJMYmJqRXAyOFRNSkJ2QVNGOEJOZkZLTm4tM2FpZ2twdmQ5X1NfcjQ5RG1KWDBIcVA4OWwwUHhvdzRWRUFTUQ?oc=5) — CNN · Mon, 21 Dec 2026 21:00:36 GMT
 - [‘I let you down’: Nvidia CEO promises board and compliance oversight - CNN](https://news.google.com/rss/articles/CBMifkFVX3lxTE9QTXZ0Z0cwZnNWczd0ZHNXOVVMVlJHcVh1ejJSaTF3NG1vUE9HbUJmZ2RBQjFscXlaSDVkVVFwZzJMYmJqRXAyOFRNSkJ2QVNGOEJOZkZLTm4tM2FpZ2twdmQ5X1NfcjQ5RG1KWDBIcVA4OWwwUHhvdzRWRUFTUQ?oc=5) — CNN · Mon, 21 Dec 2026 20:58:12 GMT
+- [Jensen Huang Affair Scandal Could Spark Billion-Dollar Giving - Wealth Management](https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZU5HYnBCU2duZTgwUmFIUDhUZHVucVg5aXpZaFFVQkc4Sk93LTROUEx5Y0Y2WE5udnRqaXF0WHk3d0FkWndsTDBOSXgtNXd0U1U5UmQ3QThjRG0tSGFBQVpoQ203LVRTNkZYTnMxUERJRzdpajlKTHM5d2ZRcUJoZEtwbU9rSmJhLXg1S0FESnJhRU9YajJ3Q0t6MjBXdjNmd18tay15bkhoSmdvYk9LTE5PNTQteFRQa3Rj?oc=5) — Wealth Management · Mon, 21 Dec 2026 15:08:13 GMT
 - [Nvidia CEO Jensen Huang reportedly admits to even more affairs - Mashable](https://news.google.com/rss/articles/CBMiakFVX3lxTE5hTDdSRDRIaGtQQ1Z2Uk9OZW5sV2FTVnVjeXZES3dILTduZjBya3FfZW1TV2dDODJQMEhDaDU2c1hnNllTOHVua3E0ZVVQYU95ZmFHZHpscm5TMDBEMVRfLTZua2lEWHY0NVE?oc=5) — Mashable · Mon, 21 Dec 2026 04:35:25 GMT
 - [Nvidia board reveals it consulted top Trump administration officials before deciding to reinstate Jensen Huang as CEO - CNN](https://news.google.com/rss/articles/CBMid0FVX3lxTE9mUVZJY2p2UHBYTHVhUVA0LWx3SXVSTGlHTmVld1VOY0E5YkFhZ2Z3bERsNDBsY0tuZFdkb2dNVHAwMGJST2gxTFRvMm4xZW8zMHdQS3FKRXFtNVQyN09KblNQbHAtT3NaUGZPRXpmLWxHWWdmWHV3?oc=5) — CNN · Fri, 18 Dec 2026 23:16:48 GMT
 - [Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO - Yahoo Finance](https://news.google.com/rss/articles/CBMi4wFBVV95cUxPaVcxNWhnQzE3RzFWM3FVNlFQTERBZEM5MlZhZzZCUndvT3M3S0dHVmZPMDR2a2dLemVyVlI2QmVCLVVPYUNqODZybWJTeUlOYURnUTN6b0hzNnQ5QnZlUzhSQXcyaUJCSnBNeVp3NkVqUC16TzZ1QUdPUUd6bkFTLUZkWkdPSnQwMXpvbUNWQWl1N1B4cEdreHMtWDg4WGtCNlJ1Z1dBa21fRWtwSnpldjNuWWR2ZWxaTkFPSjFNU2VoRGEyTFRiMDctb3h5dHhMRXlKSFhNSHJJV0NhLXBGY2NXbw?oc=5) — Yahoo Finance · Fri, 18 Dec 2026 21:52:51 GMT
-- [How Jensen Huang’s Affair Magnified the Battle for Nvidia’s A.I. Chips - The New York Times](https://news.google.com/rss/articles/CBMingFBVV95cUxQWHdDdDNUTGdKYnBuWVdzYlF6MUlvN05pZHZ4TGJtb2JEcVIxM1Y5elZ0U1hFMGdTMnp0SnMzZEFvVVk1R2lkYkJWY3hwLW4waFg0NXZSc1BGZFRfWWk4M2kyOWJKMXo2NTVtazA3b1FSZ2JsRG9VeUFUOW1HSjNXSlpxdmxxMVV6T3JjQThPTURFenk2ZTlydXBVbWZTUQ?oc=5) — The New York Times · Wed, 23 Dec 2026 20:03:16 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261224-222711.json`
+市场快照文件：`outputs/nvidia-market/run-20261225-011648.json`

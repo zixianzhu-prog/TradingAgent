@@ -2,7 +2,7 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 47 份；本次新增 1 份；已确认公开市场交易 70 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 0 份；已确认公开市场交易 70 笔；读取错误 0。
 
 ## 公开市场交易
 
@@ -83,7 +83,7 @@
 
 - 2026-12-23 · IQV · STAUB W RICHARD · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml)
 - 2026-12-23 · IQV · Grenfell Alistair · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/xslF345X06/wk-form4_1798063345.xml)
-- 2026-12-23 · HTFL · Farquhar John C.M. · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000182/xslF345X06/form4.xml) **NEW**
+- 2026-12-23 · HTFL · Farquhar John C.M. · M 期权行权或转换 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000182/xslF345X06/form4.xml)
 - 2026-12-22 · SOPH · CARDOZA GEORGE · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000392/xslF345X06/wk-form4_1797962914.xml)
 - 2026-12-22 · SOPH · Muken Ross · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000391/xslF345X06/wk-form4_1797962909.xml)
 - 2026-12-22 · SOPH · Truesdell John · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000390/xslF345X06/wk-form4_1797962901.xml)

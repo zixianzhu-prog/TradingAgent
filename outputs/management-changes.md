@@ -1,13 +1,13 @@
 # 管理层变化
 
-检查时间：2026-12-25T03:22:57+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-25T06:14:43+00:00。关注 26 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
-| 2026-11-02 | HNGE | 模拟试探仓 | 高 | 离任 | 像有序交接：特别声明没有分歧（回测中更差）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1） | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of his intention to resign as President of the Company, effective January 1, 2027 (the “Resignation Date”). |
+| 2026-11-02 | HNGE | 等待 | 高 | 离任 | 像有序交接：特别声明没有分歧（回测中更差）（+1）、前后 30 天内部人公开市场卖出 22 笔（未注明 10b5-1 计划或代扣税）（+1） | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Resignation of James Pursley as President and Appointment as Class II Director On October 29, 2026, James Pursley notified the Company of his intention to resign as President of the Company, effective January 1, 2027 (the “Resignation Date”). |
 | 2026-10-21 | IRD | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1228627/000114036126040377/ef20084050_8k.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
 | 2026-11-02 | ISRG | 等待 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1035267/000103526726000074/isrg-20261029.htm) | Intuitive Appoints Aaron Martin to its Board of Directors SUNNYVALE, Calif., Nov. 02, 2026 (GLOBE NEWSWIRE) – Intuitive (NASDAQ: ISRG), a global technology leader in minimally invasive care and the pioneer of robotic-assisted surgery, today announced the appointment of Aaron Martin, President of Insurance at Humana, to |
-| 2026-11-02 | HNGE | 模拟试探仓 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Appointment of Daniel Perez as President In connection with Mr. |
+| 2026-11-02 | HNGE | 等待 | 中 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1673743/000162828026068872/hnge-20261029.htm) | Appointment of Daniel Perez as President In connection with Mr. |
 | 2026-11-03 | GH | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1576280/000119312526444416/d457424d8k.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
 | 2026-11-05 | GEHC | 等待 | 中 | 人事变动 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1932393/000193239326000063/gehc-20261104.htm) | 8-K Item 5.02 (no role sentence matched: read the filing) |
 | 2026-10-15 | BFLY | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1804176/000206483226000332/xslF345X06/form3.xml) | NOONEN MICHAEL, Director (Form 3: first insider filing) |

@@ -112,285 +112,274 @@
 
 ## ADPT · complete
 
-审查记录：`state/serenity-reviews/ADPT-claudecli-fb9a07bc5cb5fc8d51f8.json`
+审查记录：`state/serenity-reviews/ADPT-claudecli-ed5432de209ce3987395.json`
 
-### supply_chain_map: unknown
+### supply_chain_map: partial
 
-证据仅显示 clonoSEQ 是血液癌症 MRD 检测产品，季度收入约 8390 万美元，说明已商业化。但证据中没有上游原材料供应商、制造流程、或下游客户名称，供应链结构无法完整绘制。
+证据显示Adaptive作为数据集和ML模型的上游提供方、Harell作为平台中间商、授权客户作为下游用户，构成局部供应链图。clonoSEQ在ASH大会数据中显示用于淋巴瘤和多发性骨髓瘤，但来源为非一级新闻摘要。上游输入（测序技术、样本来源）和clonoSEQ完整客户渠道均未在一级证据中披露。
 
-- 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 83,902,000 for 2026-07-01 to 2026-09-30
-- 缺口：上游原材料或试剂供应商
-- 缺口：制造工艺节点
-- 缺口：下游客户（医院、保险、实验室）名称及合同关系
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：披露竞争对手占据相同 MRD 检测节点并取得医院认证
+- 支持 [ev_1cca85903ef5d9f8](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): Adaptive has developed and owns the proprietary datasets set forth in Exhibit A
+- 支持 [ev_1cca85903ef5d9f8](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): Harell operates a data hosting and compute platform that enables its Authorized Customers to run computational workloads on datasets and machine-learning models within that platform
+- 缺口：上游输入来源（测序仪器、生物样本供应商）
+- 缺口：clonoSEQ的检测实验室渠道及下游支付方结构
+- 缺口：数据授权业务收入在总收入中的占比
+- 证伪条件：若上游测序技术供应商集中且存在替代风险，供应链稳定性将受威胁
+- 证伪条件：若clonoSEQ检测被整合进竞争平台，下游依赖结构将改变
 
-### chokepoint_evidence: unknown
+### chokepoint_evidence: partial
 
-证据中没有任何供应集中度、替代壁垒或市场份额数据。ASH 大会摘要数量反映临床使用，不能证明供应链卡口地位。
+证据显示Adaptive拥有50个专有HLA去线化数据集，这构成对专有数据资产的初步支持，但证据中无全球市场份额数据、竞争数据集提供商数量、或替代障碍的具体量化。AI相关性本身不足以认定关键节点。
 
-- 缺口：全球 MRD 检测供应商数量及市场份额
-- 缺口：替代方案的技术壁垒或认证周期
-- 缺口：排他性供应协议或专利护城河
-- 证伪条件：文件证明多家竞争对手已获得相同适应症的 FDA 批准并在同一客户群中部署
+- 支持 [ev_f09608f0fdabdec1](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): fifty (50) Adaptive has generated to date
+- 支持 [ev_e99603a8e1e52af2](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): Adaptive retains all right, title, and interest in and to the Adaptive Model, including all weights, parameters, architecture
+- 缺口：全球HLA去线化数据集的市场份额数据
+- 缺口：竞争性数据集提供商数量及替代周期
+- 缺口：数据集在下游AI药物发现流程中的不可替代性证明
+- 证伪条件：若存在多家机构可提供同等规模HLA数据集，关键节点地位不成立
+- 证伪条件：若制药公司已建立内部数据集而无需依赖Adaptive，外部依赖性丧失
 
 ### customer_dependency: partial
 
-季度收入 8390 万美元表明已有付费客户，clonoSEQ 在 ASH 2026 约 100 篇摘要中被引用说明临床社区的广泛使用。但证据中没有披露任何具名客户、合同集中度或设计锁定细节。
+Harell Data Corp是证据中明确披露的合作方，协议已签署；但协议仍处于试用期，尚未确认转化为正式收入。clonoSEQ在淋巴瘤和多发性骨髓瘤中的临床数据来自非一级新闻摘要，健康系统或支付方客户未在一级证据中披露。
 
-- 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 83,902,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_60cf7f284dd9990e](https://news.google.com/rss/articles/CBMijwJBVV95cUxOUms3U2M0UllsT3hYQlpXRFRpai1VRkJHUHVQT2Rzd3RDS3pHOWdqWjVackZScXFxUmVUNFlLcFhDMHBleEJoRXF3Ri1JQVhMZ21XMXVubHowQXhONFpId2M1c2hraGNyN2h1YldiZTdUaHBNX3d3enM2YmtRQnhrTE1lRFdZOUNfblRmT2hHNDVFbFpaYTgyeldFanM4bG5OOXNkSVU5Z2dFbXkzNnhqTjFzaEdqSFhMMnZjWjMwbjZ3aHdpMUsyQ0pGRDZqUUw1Y1RWaVA0NXdjeHNOdExpWFhUdF8xMTFLMzdEVU9ZMkE4aFJzU3hOUkJpYU5vckh6dk9aWjkxSnV5NDl3eWlv?oc=5) (news-feed): clonoSEQ Featured in About 100 Abstracts at ASH 2026
-- 缺口：具名大客户（医疗系统、保险支付方）及收入集中度
-- 缺口：客户再认证或替换的难度数据
-- 证伪条件：披露某大型医疗系统或支付方终止 clonoSEQ 合同并转向竞品
+- 支持 [ev_1cca85903ef5d9f8](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): the Parties desire to set forth the terms on which Adaptive will provide the Dataset and the Adaptive Model to Harell
+- 反证 [ev_0152d3013346e511](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): there will be a trial period of [***] for hosting the Datasets and Adaptive Model contemplated by this Agreement
+- 缺口：Harell协议正式收入金额或合同价值
+- 缺口：clonoSEQ的命名医院、实验室或支付方客户
+- 缺口：主要客户收入集中度披露
+- 证伪条件：若Harell在试用期结束后行使终止权，该客户关系将不产生收入
+- 证伪条件：若医保报销决策限制clonoSEQ覆盖，下游客户采用将受阻
 
 ### pure_play: unknown
 
-证据仅涉及 clonoSEQ 产品线，无法确认公司整体收入结构或是否存在其他业务分部。screenContext 中的分部标签（药物发现）不属于可引用证据。
+证据显示Adaptive同时经营诊断产品（clonoSEQ用于MRD检测）和数据/模型授权（Harell协议），两条业务线性质不同；screenContext标注为'Drug discovery'，但一级证据未提供各业务线收入拆分或主题收入占比，无法评估主题纯粹度。
 
-- 缺口：分部收入拆分（诊断 vs. 药物发现 vs. 其他）
-- 缺口：clonoSEQ 占总收入比例
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：10-Q 或 10-K 披露 clonoSEQ 以外业务分部贡献超过 50% 收入
+- 缺口：各业务线（诊断、药物发现、数据授权）收入拆分
+- 缺口：AI/药物发现主题收入占总收入的比例
+- 缺口：公司战略重心的管理层披露
+- 证伪条件：若诊断业务（clonoSEQ）仍占收入主体而非AI药物发现，主题纯粹度论点不成立
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-证据中没有任何关于公司控制多个供应链节点的信息。仅知道 clonoSEQ 是终端产品，无法评估是否同时控制上游原材料、中间制造或下游分发节点。
+Adaptive同时持有数据集所有权和机器学习模型所有权，以及clonoSEQ诊断产品，显示多项资产控制。但证据未能明确证明这些资产代表同一供应链上的多个相连节点，而非同一数据服务节点内的不同组成部分，不满足'至少两个相连供应链节点'的要求。
 
-- 缺口：公司是否内部化测序试剂、文库制备或数据分析平台
-- 缺口：是否拥有或控制参考实验室及分发渠道
-- 证伪条件：证据显示公司依赖单一外部节点且无替代
+- 支持 [ev_e99603a8e1e52af2](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): Adaptive retains all right, title, and interest in and to the Dataset, excluding Customer Models
+- 支持 [ev_e99603a8e1e52af2](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): Adaptive retains all right, title, and interest in and to the Adaptive Model, including all weights, parameters, architecture
+- 缺口：数据集生成、模型训练、诊断检测在供应链中的节点关系图
+- 缺口：各节点之间的物理或商业依赖关系证明
+- 缺口：垂直整合程度的管理层披露
+- 证伪条件：若数据集与ML模型被视为同一节点内的子资产，双节点控制论点不成立
 
 ### earnings_validation: partial
 
-Q3 2026 净利润为正（287.6 万美元），具有正面意义。但收入同比下降 10.7%（从 9397 万降至 8390 万），年初至今经营现金流为 -633.2 万美元，账上现金 7561.5 万美元。营收衰退是对增长论点的实质性挑战，但单季度盈利说明商业模式具备可行性。
+一级财务证据显示2026年Q3实际收入8390.2万美元（10-Q，2026-11-04申报），净利润287.6万美元（正值），现金7561.5万美元。但收入同比下降10.7%（上年同期9397.3万美元），年初至今经营现金流为负633.2万美元，下降趋势削弱了商业动能的论点支撑。
 
+- 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 83,902,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 2,876,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 75,615,000 for as of 2026-09-30
 - 反证 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 93,973,000, a change of -10.7%
 - 反证 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -6,332,000 for 2026-01-01 to 2026-09-30
-- 缺口：管理层对收入下滑的解释（价格压力、客户流失还是季节因素）
-- 缺口：未来季度收入指引
-- 证伪条件：连续多季度收入加速下滑且管理层下调全年指引
+- 缺口：各产品线收入拆分及增长驱动因素
+- 缺口：Q4 2026业绩指引或管理层前瞻性陈述
+- 缺口：收入下降原因的管理层解释
+- 证伪条件：若下一季度收入继续同比下降且无新增长驱动，商业论点将被进一步削弱
 
 ### counter_thesis: partial
 
-两项具体反面信号已识别：收入同比下降 10.7% 表明商业扩张遇阻；公司高管通过高盛拟出售 21.1 万股，显示内部人士在减仓。但证据中没有具名竞争对手抢占份额的直接描述，也没有支付方覆盖缩减的信息。压力测试不完整。
+收入同比下降10.7%是一级证据中具体的反向事实；Harell协议仍处于试用期存在不确定性；$105M融资新闻（非一级来源）暗示资本需求。但证据中无具体竞争对手抢占份额的引用事实，地缘政治暴露、替代路径和估值压力均未在证据中量化或检验，压力测试不完整。
 
 - 支持 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 93,973,000, a change of -10.7%
-- 支持 [ev_f39300ab415efd92](https://news.google.com/rss/articles/CBMiqgFBVV95cUxONU11T3A5QllYczVCRVpQVTVuYzBWY3VZWjQ1dlQ5U0xPSWRidVd1a1c4M0gzVlQ1ZHZBaFNzR3RsTmZLZVVhbE5sdFo4d3pLc0czdTAyXzlfYUlOd0t5LVJicno2VWJ0RkJVSGRJMlVtbUhDQTB4LU44NEU0MWpyQThSdE9NMWZXMGwxNlg4R21VaWpUUDRjVm9nd3U5VHc2SXp4dU50dEp1QQ?oc=5) (news-feed): Goldman Sachs is the listed broker for a proposed 211,438-share sale by an Adaptive Biotechnologies (ADPT) officer.
-- 缺口：竞争对手名称及市场份额变化
-- 缺口：医保报销覆盖范围变化
-- 缺口：地缘政治或监管风险（如 FDA 审查或医疗政策变化）
+- 支持 [ev_0152d3013346e511](https://www.sec.gov/Archives/edgar/data/1478320/000119312526447411/adpt-ex10_2.htm) (primary-document): After the Trial Period, Adaptive may exercise its right to terminate pursuant to Section 7.2
+- 反证 [ev_9fcf0af132b3b4aa](https://data.sec.gov/api/xbrl/companyfacts/CIK0001478320.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 2,876,000 for 2026-07-01 to 2026-09-30
+- 缺口：具体竞争对手名称及其市场份额变动
+- 缺口：地缘政治暴露分析（数据来源地、关键合作方国籍）
 - 缺口：估值相对同类公司的溢价/折价分析
-- 证伪条件：证据显示收入下滑系季节性且下季度已恢复增长
-- 证伪条件：高管出售系既定 10b5-1 计划，与经营预判无关
+- 证伪条件：若Harell试用期后不续约，数据授权收入预期将落空
+- 证伪条件：若clonoSEQ医保报销范围缩小，诊断收入下降趋势将加速
+- 证伪条件：若大型制药公司建立内部免疫组库数据集，Adaptive的数据护城河将被侵蚀
 
 ### management_governance: unknown
 
-唯一与管理层相关的证据是高管拟出售约 21.1 万股，但这属于个别交易事件，无法据此判断治理质量、董事会结构或继任计划。没有调查、诉讼或重大变动的披露。
+证据仅包含Sharon Benzeno（首席商务官，免疫医学部门）于2026年12月9日的Form 4备案摘要（非一级来源），提供的治理信息极为有限。无董事会构成、CEO任期与稳定性、高管薪酬结构、股权激励计划或监管调查的相关一级披露。
 
-- 支持 [ev_f39300ab415efd92](https://news.google.com/rss/articles/CBMiqgFBVV95cUxONU11T3A5QllYczVCRVpQVTVuYzBWY3VZWjQ1dlQ5U0xPSWRidVd1a1c4M0gzVlQ1ZHZBaFNzR3RsTmZLZVVhbE5sdFo4d3pLc0czdTAyXzlfYUlOd0t5LVJicno2VWJ0RkJVSGRJMlVtbUhDQTB4LU44NEU0MWpyQThSdE9NMWZXMGwxNlg4R21VaWpUUDRjVm9nd3U5VHc2SXp4dU50dEp1QQ?oc=5) (news-feed): proposed 211,438-share sale by an Adaptive Biotechnologies (ADPT) officer
-- 缺口：董事会构成及独立性
-- 缺口：高管薪酬与股东利益对齐情况
-- 缺口：是否存在未解决的监管调查或诉讼
-- 缺口：该股票出售是否属于预设的 10b5-1 计划
-- 证伪条件：SEC 或 DOJ 披露针对管理层的调查
-- 证伪条件：多位高管同期大规模减持且无事先披露的 10b5-1 计划
+- 支持 [ev_afd294f05943b0cd](https://news.google.com/rss/articles/CBMi7AFBVV95cUxPdnBKQ2FrZVFWR2c2TTZlNFRfczJRbGc3b1NSM09WLTB2bHF1Qmc3RFJXNTVteklHT1RqVnlsbnUycU92aXBJb0J0Nl9wNHAySm9xVUhVcFNjeU1uTUk5eFNnNWlKcjQwbGRHOEtwdXRJZGQ0VzBJQXFmb3BOUEdOaThFc3FiR051SkVJMjNqdlBZcFcyUUdhS3EyS2VsY2ZGdVQ1RmNzUGJpdU00YTg3X3VyRnFmODNhdUVpcktsNjJZcmdXV3VTellrZ1VLWkJTekFGZnhIVXBfdG9DbUNvMkFrUURTdG5WSHVNVA?oc=5) (news-feed): Form 4 Adaptive Biotechnologies Corp: Sharon Benzeno (Chief Commercial Ofc Imm Med) For: 9 December
+- 缺口：董事会独立性和构成披露
+- 缺口：CEO任期及近期高管变动情况
+- 缺口：高管薪酬与公司业绩对齐机制
+- 缺口：是否存在未解决的监管调查或法律纠纷
+- 证伪条件：若存在未披露的SEC调查或关键高管离职，治理状态将降至pending
 
 ## AGMB · complete
 
-审查记录：`state/serenity-reviews/AGMB-claudecli-48a1b9d94a5ecba7020f.json`
+审查记录：`state/serenity-reviews/AGMB-claudecli-bcdabacf402925e61290.json`
 
 ### supply_chain_map: partial
 
-临床试验记录显示产品（ontunisertib / AGMB-129）和下游患者群体（纤维狭窄型克罗恩病），但无上游原材料、CMO或供应链关系的证据。XBRL为结构化标签，无可读供应链描述。
+证据可识别公司产品（ontunisertib、AGMB-447，靶向ALK5）及下游患者群体，但无上游原料药供应商、CRO合作方具名关系，供应链上游节点缺失。
 
-- 支持 [ev_9472815ed642b8a9](https://clinicaltrials.gov/study/NCT05843578) (clinicaltrials-gov): STENOVA - A Study to Evaluate Safety, Tolerability, PK and PD of AGMB-129 in Patients With Fibrostenotic Crohn's Disease
-- 支持 [ev_2856e77a87b7823a](https://clinicaltrials.gov/study/NCT07683325) (clinicaltrials-gov): NOV-ERA - A Clinical Trial to Assess the Efficacy and Safety of Ontunisertib Compared to Placebo in Patients With Fibrostenosing Crohn's Disease
-- 缺口：上游API/原料药供应商及CMO合同详情
-- 缺口：药物生产流程及供应链地理分布
-- 缺口：关键供应商集中度数据
-- 证伪条件：发现公司无自主生产能力且唯一CMO出现产能问题
-- 证伪条件：关键原材料被单一供应商垄断且无替代来源
+- 支持 [ev_1691e1ddce8e6679](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): We are a clinical-stage biopharmaceutical company focused on developing novel disease-modifying therapies for immunology and inflammatory diseases
+- 支持 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): There are approximately 1.4 million patients under treatment for CD in the seven major markets
+- 缺口：上游API供应商
+- 缺口：CRO/CDMO合作方具名关系
+- 缺口：制造合作协议
+- 证伪条件：披露上游供应商集中度高且存在单点失效风险
 
 ### chokepoint_evidence: unknown
 
-证据中无任何关于供应集中度或替代壁垒的信息。Agomab是一家临床阶段生物制药公司，所提供的证据仅显示临床试验存在，不涉及供应链瓶颈。
+AGMB是临床阶段药物开发商，不属于Serenity方法论所定义的物理供应链节点。无批准药物治疗FSCD描述的是治疗需求空白，而非原材料或制造端的供应集中壁垒。
 
-- 缺口：该药物靶点或机制的独占性证据
-- 缺口：竞争对手管线对比及替代疗法分析
-- 缺口：纤维狭窄型克罗恩病治疗领域的供应/竞争格局
-- 证伪条件：多家竞争对手拥有同靶点或同适应症的临床管线
-- 证伪条件：该机制可被已上市药物或通用疗法替代
+- 支持 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): There are no approved pharmacologic therapies for FSCD
+- 缺口：物理输入节点供应集中度数据
+- 缺口：替代路径切换时间证据
+- 缺口：与超大规模客户的依赖关系
+- 证伪条件：发现其他公司已控制FSCD治疗的关键物理投入节点
 
 ### customer_dependency: unknown
 
-公司处于临床Phase 2阶段，无已上市产品，无客户或采购方的披露。临床试验记录仅证明试验存在及招募状态，不构成客户依赖证据。
+公司为临床阶段，无商业产品，证据中无任何已披露客户、合作伙伴采购协议或设计胜利记录。
 
-- 缺口：任何合作伙伴、许可协议或商业化安排的披露
-- 缺口：支付方（保险公司/医疗系统）的潜在采纳信号
-- 缺口：与大型药企的合作开发或分销协议
-- 证伪条件：适应症患者群体极小导致商业化不可行
-- 证伪条件：支付方拒绝纳入报销目录
+- 缺口：已命名的商业客户或合作伙伴
+- 缺口：授权或供应协议
+- 缺口：设计胜利或采购承诺
+- 证伪条件：披露主要合作伙伴终止协议或拒绝采购
 
 ### pure_play: partial
 
-两项临床试验均针对纤维狭窄型克罗恩病（AGMB-129/ontunisertib），表明公司聚焦单一治疗领域，符合纯正标的特征。但缺乏收入分部或业务线多元化的具体披露来完整评估。
+公司所有管线均专注于纤维化疾病，主题敞口高度集中，但处于准备阶段无营收，无法通过收入分部数据量化主题敞口比例。
 
-- 支持 [ev_9472815ed642b8a9](https://clinicaltrials.gov/study/NCT05843578) (clinicaltrials-gov): A Study to Evaluate Safety, Tolerability, PK and PD of AGMB-129 in Patients With Fibrostenotic Crohn's Disease
-- 支持 [ev_2856e77a87b7823a](https://clinicaltrials.gov/study/NCT07683325) (clinicaltrials-gov): A Clinical Trial to Assess the Efficacy and Safety of Ontunisertib Compared to Placebo in Patients With Fibrostenosing Crohn's Disease
-- 缺口：公司其他管线（若有）的详细信息
-- 缺口：业务分部或收入来源的正式披露
-- 缺口：公司战略中对AI医疗主题的关联度说明
-- 证伪条件：公司实际拥有多个不相关治疗领域的管线，稀释主题集中度
+- 支持 [ev_1691e1ddce8e6679](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): focused on developing novel disease-modifying therapies for immunology and inflammatory diseases, with an initial focus on chronic fibrotic indications with high unmet medical need
+- 支持 [ev_d3d1bf8c14f37a9e](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): We retain exclusive, worldwide development and commercialization rights to all of our product candidates and preclinical programs.
+- 缺口：营收分部数据
+- 缺口：非纤维化业务收入占比披露
+- 证伪条件：披露纤维化以外业务产生实质性营收
 
 ### multi_node_control: unknown
 
-证据中无任何关于公司控制多个供应链节点的信息。作为临床阶段药物开发公司，XBRL标签显示有许可证和在研研发资产，但无法从中推断多节点控制。
+两个临床候选药物均靶向同一通路ALK5/TGFbR1，属于单一生物学节点的不同给药形式，不构成控制至少两个相连供应链节点的证据。
 
-- 缺口：公司是否拥有自主生产设施或关键技术平台
-- 缺口：是否纵向整合了药物发现、生产和分销环节
-- 缺口：是否控制了关键知识产权和生产工艺
-- 证伪条件：公司完全依赖外部CRO/CMO，无自主控制的供应链节点
+- 支持 [ev_5373286fb128f7da](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): We are conducting a Phase 1 trial with AGMB-447 and have enrolled 108 healthy participants in the SAD and MAD B1-B6 portions of the trial
+- 缺口：控制两个或以上相连供应链节点的具体证据
+- 缺口：垂直整合制造或原材料节点的披露
+- 证伪条件：证据显示公司仅持有单一节点技术授权而非实际控制
 
 ### earnings_validation: unknown
 
-公司处于preparation阶段（Phase 2），预期无收入。SEC 20-F的XBRL数据为结构化标签，无法从中提取可读的现金余额、烧钱率或跑道月数。smallCapContext中cashM、burnPerMonthM、runwayMonths均为null。无法评估公司是否有足够资金推进下一里程碑。
+公司为准备阶段（phase 2），亏损属预期不单独构成失败理由。IPO募资净额约1.86亿美元已在证据中引用，smallCapContext显示financingRisk=false，下一里程碑（Phase 2b，2026年下半年）资金保障可见。但XBRL段落均为标签名称，无法引用具体现金余额或烧钱率，故评为partial。
 
-- 缺口：可读的现金及现金等价物余额
-- 缺口：季度/年度运营支出和烧钱率
-- 缺口：资金跑道（至少12个月）的明确数据
-- 缺口：IPO融资净额的具体数字
-- 证伪条件：现金余额不足12个月烧钱率且无已披露融资安排
-- 证伪条件：运营支出急剧增加且无对应资金来源
+- 支持 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): we are preparing to initiate a Phase 2b trial of ontunisertib in patients with symptomatic FSCD in the second half of 2026
+- 缺口：最新报告期具体现金余额（可引用数字）
+- 缺口：月度烧钱率
+- 缺口：跑道月数直接披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：披露现金低于12个月烧钱额且无已确认融资安排
 
 ### counter_thesis: partial
 
-可识别关键风险但证据不足以充分压力测试。Phase 2试验（STENOVA已完成，NOV-ERA正在招募）面临临床失败风险。公司2026年2月刚IPO，融资风险标记为false但无现金数据支持。作为$202M市值的临床阶段公司，二次发行稀释风险存在。缺乏竞争格局、替代疗法和地缘政治风险的引用证据。
+反论要素部分可见：STENOVA仅达到安全性/耐受性主要终点，疗效信号仅在探索性终点观察到，Phase 2b结果尚未获得；AGMB-447仅完成健康受试者阶段；监管路径高度不确定。financingRisk=false稀释风险低。但证据中无对竞品、地缘政治或估值的系统性压力测试，反论未被全面检验。
 
-- 支持 [ev_9472815ed642b8a9](https://clinicaltrials.gov/study/NCT05843578) (clinicaltrials-gov): Highest listed phase: Phase 2. Overall status: COMPLETED
-- 支持 [ev_2856e77a87b7823a](https://clinicaltrials.gov/study/NCT07683325) (clinicaltrials-gov): Highest listed phase: Phase 2. Overall status: RECRUITING. Start date: 2026-10-30
-- 缺口：Phase 2临床数据结果及成功概率基线
-- 缺口：竞争对手同适应症管线进展对比
-- 缺口：现金跑道数据以评估融资稀释风险
-- 缺口：该适应症市场规模及定价预期
-- 证伪条件：Phase 2试验未达主要终点
-- 证伪条件：竞争对手率先获批同适应症疗法
-- 证伪条件：现金不足被迫在低估值时增发
-- 证伪条件：FDA对该类药物提出额外安全性要求
+- 支持 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): Part A of the STENOVA study achieved its primary endpoint of assessing the safety and tolerability of ontunisertib
+- 支持 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): We also observed positive signals on several exploratory clinical endpoints.
+- 反证 [ev_ddd7fbf85d0e2a7b](https://www.sec.gov/Archives/edgar/data/2020932/000110465926011523/tm2415594-17_424b4.htm) (primary-document): We also observed positive signals on several exploratory clinical endpoints.
+- 缺口：竞争性ALK5抑制剂管线系统性分析
+- 缺口：Phase 2b失败情景下资产价值评估
+- 缺口：地缘政治风险分析
+- 证伪条件：竞争对手FSCD药物在Phase 3取得阳性疗效数据
+- 证伪条件：FDA/EMA对ALK5通路提出新的安全性限制
 
 ### management_governance: unknown
 
-XBRL标签中出现KeyManagementPersonnelOfEntityOrParentMember引用，但无可读的管理层姓名、背景、任期或治理结构信息。无法评估领导层连续性或治理质量。
+20-F XBRL段落仅含标签名称（KeyManagementPersonnelOfEntityOrParentMember等），无法引用任何管理层姓名、任期或治理事项的可读文本。无证据显示存在调查或继任危机，但同样无正面治理证据。
 
-- 缺口：CEO及关键高管的背景和任期
-- 缺口：董事会构成及独立性
-- 缺口：近期管理层变动记录
-- 缺口：公司治理结构及内部控制评估
-- 证伪条件：关键高管近期离职且未有合适继任者
-- 证伪条件：存在未解决的监管调查或治理争议
+- 缺口：管理层姓名与任期可读披露
+- 缺口：董事会独立性信息
+- 缺口：审计委员会或薪酬委员会构成
+- 证伪条件：披露管理层正面临监管调查或关键高管突然离职
 
 ## AGPU · complete
 
-审查记录：`state/serenity-reviews/AGPU-claudecli-7a47bea1b503e8681776.json`
+审查记录：`state/serenity-reviews/AGPU-claudecli-3314cf02a63a4b7b94b7.json`
 
 ### supply_chain_map: partial
 
-XBRL标签显示公司有两个业务板块——计算服务(Compute Services)和药物发现服务(Drug Discovery Services)，但证据中未披露具体的上游输入供应商、GPU/算力来源或下游客户名称。客户集中度风险已披露但客户匿名化处理。
+新闻标题提示 Axe Compute 运营计算/数据中心基础设施（俄亥俄州10 MW扩建、现场燃料电池供电），Duos Technologies 为合作/供应方；但该段仅有标题，无正文；XBRL仅提供财务数字，无产品描述或上下游关系细节。供应链上下游结构无法从证据中完整重建。
 
-- 支持 [ev_1179348dae1d4fc7](https://www.sec.gov/Archives/edgar/data/1446159/000117184326003484/agpu20260331_10q.htm) (primary-document): agpu:ComputeServicesMember 2026-03-31 0001446159 agpu:DrugDiscoveryServicesMember 2026-03-31
-- 支持 [ev_09a8f35353602cbc](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): us-gaap:RevenueFromContractWithCustomerMember us-gaap:CustomerConcentrationRiskMember agpu:CustomerAMember 2026-01-01 2026-06-30
-- 缺口：上游GPU/算力硬件供应商名称及采购条款
-- 缺口：药物发现服务所用AI平台/模型来源
-- 缺口：下游客户实际名称及所属行业
-- 证伪条件：若公司仅转售第三方算力而非自有基础设施，则供应链定位完全不同
+- 支持 [ev_aac444be4703121e](https://news.google.com/rss/articles/CBMi7gFBVV95cUxOQ2FOOGJKMVpLYnFMbUozTXFxbGdSRzNEd2lUVElLcUJvUTctZkFSTFZGMHlvd1o2NE1ELVV6dkVRbGQ4aUh4MnBRaXduLWh1clM3R1pHa0JycG9MOVVPWHdNM3dhOXNxb3NQR1l5d2NWTE1KN0hiMVdPRElrYl9QcW9EeUJsVW1QcXpXLVlQWXVkSE1ZZ19OaERqSFNvajNzY3NjWmhFUkl2Z0VTMFZVcUJiY2E3ZnlCZGFTV0ZIcGhabW5vVG5RZ0lxWDF6b2xjckc2b2hqT0k4TklJSy02SUwxUDRBTWszMFRMdkNn?oc=5) (news-feed): Duos Technologies Signs Five-Year, $127 Million Agreement with Axe Compute for 10 MW Columbus Expansion with On-Site Fuel Cell Power
+- 缺口：公司产品/服务的具体描述
+- 缺口：上游原材料或供应商清单
+- 缺口：下游客户及其用途
+- 证伪条件：若10-Q正文披露公司业务为药物研发而非算力基础设施，则当前供应链图谱全部失效
 
 ### chokepoint_evidence: unknown
 
-证据中无任何信息表明Axe Compute在药物发现或计算服务领域拥有供应集中度或替代壁垒。计算服务和AI药物发现均为竞争激烈的市场，无垄断/寡占证据。
+证据中无任何关于供应集中度、替代壁垒或市场份额的具体描述。新闻标题仅说明一笔合同，不能推断出卡喉节点地位。
 
-- 缺口：全球市场份额数据
-- 缺口：专有技术或专利壁垒证据
-- 缺口：客户转换成本或锁定机制说明
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：若有多家公司提供同类AI药物发现计算服务，则不存在瓶颈
+- 缺口：公司在某一关键投入品上的市场份额数据
+- 缺口：替代供应商数量及切换周期
+- 缺口：客户锁定机制的披露
+- 证伪条件：若10-Q披露竞争对手可在短期内提供同等算力或基础设施服务，则卡喉论点不成立
 
 ### customer_dependency: partial
 
-10-Q XBRL披露了客户集中度风险（CustomerA、CustomerB、CustomerC），且应收账款从$32K增至$3.3M、合同负债从$144K激增至$60.7M，表明有实际客户在付款和预付。但所有客户均匿名，无法确认具体采用情况。
+非一手新闻标题点名 Duos Technologies 签订五年1.27亿美元协议，说明存在具名客户关系；但该段仅为标题，无合同条款、收入确认细节或设计锁定证据，不足以满足已披露采用的完整要求。
 
-- 支持 [ev_09a8f35353602cbc](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): us-gaap:AccountsReceivableMember us-gaap:CustomerConcentrationRiskMember agpu:CustomerCMember 2026-01-01 2026-06-30
-- 支持 [ev_361bd661b7dfa7e1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Accounts receivable 3,321,426 32,120 Compute prepayments 11,148,981
-- 支持 [ev_361bd661b7dfa7e1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Contract liabilities 33,645,987 144,076
-- 缺口：客户名称及行业（制药公司、生物科技、CRO等）
-- 缺口：合同期限及续约条款
-- 缺口：客户各自的收入贡献百分比
-- 证伪条件：合同负债激增可能来自计算服务而非药物发现
-- 证伪条件：若主要客户为关联方或crypto项目（如Aethir），则药物发现主题不成立
+- 支持 [ev_aac444be4703121e](https://news.google.com/rss/articles/CBMi7gFBVV95cUxOQ2FOOGJKMVpLYnFMbUozTXFxbGdSRzNEd2lUVElLcUJvUTctZkFSTFZGMHlvd1o2NE1ELVV6dkVRbGQ4aUh4MnBRaXduLWh1clM3R1pHa0JycG9MOVVPWHdNM3dhOXNxb3NQR1l5d2NWTE1KN0hiMVdPRElrYl9QcW9EeUJsVW1QcXpXLVlQWXVkSE1ZZ19OaERqSFNvajNzY3NjWmhFUkl2Z0VTMFZVcUJiY2E3ZnlCZGFTV0ZIcGhabW5vVG5RZ0lxWDF6b2xjckc2b2hqT0k4TklJSy02SUwxUDRBTWszMFRMdkNn?oc=5) (news-feed): Duos Technologies Signs Five-Year, $127 Million Agreement with Axe Compute for 10 MW Columbus Expansion
+- 缺口：一手文件中对客户合同的披露
+- 缺口：收入集中度或前五大客户占比
+- 缺口：设计锁定或切换成本描述
+- 证伪条件：若一手文件披露该协议已终止或客户不续签，则客户依赖度论点失效
 
 ### pure_play: unknown
 
-公司同时经营计算服务和药物发现两个板块，且持有大量数字资产（Aethir ATH代币）。Q2 2026数字资产损失$13.1M远超同期收入$3.2M。数字资产头寸使公司实质上是加密币+AI计算+药物发现的混合体，远非AI药物发现纯标的。
+screenContext标注为药物研发板块，但公司名称及新闻证据指向算力/数据中心基础设施，两者存在矛盾；XBRL仅提供合并营收数字，无分部细分。无法从证据判断主题收入占比。
 
-- 支持 [ev_ee22a7a720db2a9f](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Gains (losses) on digital assets ( 13,125,352 ) - ( 17,421,620 )
-- 支持 [ev_361bd661b7dfa7e1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Digital assets 11,268,342 24,439,598 Digital asset receivable 7,547,221 7,226,475
-- 支持 [ev_1179348dae1d4fc7](https://www.sec.gov/Archives/edgar/data/1446159/000117184326003484/agpu20260331_10q.htm) (primary-document): agpu:AethirATHMember 2025-01-01 2025-12-31 0001446159 agpu:AethirATHMember 2025-12-31
-- 缺口：药物发现服务收入占比
-- 缺口：计算服务与药物发现各自的毛利率
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：若药物发现收入占比低于20%，该公司本质上是crypto计算服务公司
+- 缺口：公司业务描述
+- 缺口：分部收入拆分
+- 缺口：主营业务与非主营业务占比
+- 证伪条件：若10-K披露营收来自多个不相关业务条线，则不满足纯粹标的标准
 
 ### multi_node_control: unknown
 
-无证据显示公司控制两个相连的供应链节点。计算服务和药物发现可视为两个业务板块，但不构成同一供应链上的上下游关系，也无纵向整合证据。
+证据中无任何关于公司在同一供应链上控制两个或两个以上节点的描述。新闻标题的合同信息不足以推断纵向整合。
 
-- 缺口：自有算力基础设施vs租赁的说明
-- 缺口：药物发现中是否使用自有计算资源的关联描述
-- 缺口：技术栈的纵向整合证据
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：若计算服务仅为转售第三方GPU算力则不构成任何节点控制
+- 缺口：公司在原材料、基础设施建设、运营各节点的所有权或控制权描述
+- 缺口：纵向整合战略披露
+- 证伪条件：若一手文件仅描述单一服务层，则多节点控制不成立
 
 ### earnings_validation: partial
 
-XBRL显示Q3 2026收入$7.24M（同比从$3.6K增长），Q2收入$3.21M，收入增长趋势明确。但公司持续大额亏损（H1 2026净亏损$24.9M），且亏损主要来自数字资产减值而非运营。收入快速增长但无法判断多少来自药物发现vs计算服务，且盈利能力远未验证。
+XBRL一手数据显示2026年Q3实际营收724万美元、净利润1150万美元、期末现金1.477亿美元，均为已报告数字，满足有日期的实际财务结果要求；但经营现金流和研发费用均未披露，无法确认盈利质量或与投资论点的直接关联。营收较上年同期从3618美元激增，历史基数极低，需关注可持续性。
 
 - 支持 [ev_5489b029c0b9b8c0](https://data.sec.gov/api/xbrl/companyfacts/CIK0001446159.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerIncludingAssessedTax): 7,243,043 for 2026-07-01 to 2026-09-30
-- 支持 [ev_ee22a7a720db2a9f](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Revenue $ 3,214,992 $ 2,682 $ 3,250,303 $ 112,992
 - 支持 [ev_5489b029c0b9b8c0](https://data.sec.gov/api/xbrl/companyfacts/CIK0001446159.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 11,503,607 for 2026-07-01 to 2026-09-30
-- 反证 [ev_ee22a7a720db2a9f](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Total operating (loss) $ ( 17,328,010 ) $ ( 2,659,868 ) $ ( 25,056,691 ) $ ( 4,946,915 )
-- 反证 [ev_10ac329c3d2a3ab1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326003484/agpu20260331_10q.htm) (primary-document): Revenue $ 35,311 $ 110,310 Gains (losses) on digital assets ( 4,296,268 )
-- 缺口：按业务板块的收入拆分
-- 缺口：Q3 2026净利润为正$11.5M的具体原因（可能是数字资产收益而非运营利润）
-- 证伪条件：Q3净利润为正可能完全源于数字资产升值而非经营改善
-- 证伪条件：Q1 2026收入仅$35K说明收入波动极大、可持续性存疑
+- 支持 [ev_5489b029c0b9b8c0](https://data.sec.gov/api/xbrl/companyfacts/CIK0001446159.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 147,710,376 for as of 2026-09-30
+- 反证 [ev_5489b029c0b9b8c0](https://data.sec.gov/api/xbrl/companyfacts/CIK0001446159.json) (sec-companyfacts): Not reported for the quarter ended 2026-09-30: Operating cash flow, R&D expense
+- 缺口：经营现金流数据
+- 缺口：毛利率及成本结构
+- 缺口：营收来源的业务描述
+- 证伪条件：若后续季度披露净利润系非经营性一次性收益，则盈利可持续性存疑
 
 ### counter_thesis: unknown
 
-反面论证已充分检视：(1) 数字资产占总资产巨大比例，价格波动直接冲击损益；(2) 累计亏损$4.38亿，远超总收入；(3) 大量股权稀释（从4M股增至11.6M股仅半年）；(4) 收入季度间波动极大（Q1仅$35K vs Q2 $3.2M vs Q3 $7.2M）；(5) 药物发现收入占比不明，可能为crypto计算服务公司包装。作为小盘股，虽现金$147.7M、跑道充裕(financingRisk: false)，但数字资产占比意味着实际现金缓冲远低于表面数字。
+证据中无任何对供给、需求、替代、地缘政治或估值的压力测试内容。公司现金充裕约1.477亿美元，runway超133个月，融资风险不构成反论点。但业务性质不清（药物研发 vs 算力基础设施），核心竞争对手未被识别，无法完成反论点审查。
 
-- 支持 [ev_ee22a7a720db2a9f](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): Gains (losses) on digital assets ( 13,125,352 ) - ( 17,421,620 )
-- 支持 [ev_c38862fec812c64a](https://www.sec.gov/Archives/edgar/data/1446159/000117184326005556/agpu20260630_10q.htm) (primary-document): As of August 13, 2026, the registrant had 11,591,124 shares of common stock, par value $0.01 per share outstanding
-- 支持 [ev_7aff5da4f9e1ecad](https://www.sec.gov/Archives/edgar/data/1446159/000117184326003484/agpu20260331_10q.htm) (primary-document): As of May 11, 2026, the registrant had 10,404,641 shares of common stock, par value $0.01 per share outstanding
-- 缺口：Aethir代币持仓的锁仓/归属条款
-- 缺口：同行业AI药物发现公司估值对比
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：数字资产大幅贬值可能导致资产负债表恶化和被迫减持
-- 证伪条件：持续稀释可能使股价长期受压
-- 证伪条件：若Aethir项目失败，数字资产应收款项可能无法回收
-- 证伪条件：药物发现业务可能始终无法规模化
+- 支持 [ev_5489b029c0b9b8c0](https://data.sec.gov/api/xbrl/companyfacts/CIK0001446159.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 147,710,376 for as of 2026-09-30
+- 缺口：竞争对手及替代路径分析
+- 缺口：地缘政治暴露评估
+- 缺口：估值合理性分析（市值约7900万美元 vs 现金1.477亿美元）
+- 证伪条件：若算力/燃料电池市场出现低价替代商抢占客户，则需求侧论点受损；若公司实为药物研发公司，则整个算力基础设施论点均需推倒重建
 
-### management_governance: unknown
+### management_governance: partial
 
-证据中仅能看到CEO获得RSU授予以及各类股权激励安排，但无管理层姓名、背景、任期或治理结构的实质性描述。未发现公开调查或诉讼披露（Legal Proceedings条目存在但无内容摘录），信息不足以评估。
+年会于2026年12月22日召开，三位II类董事获选连任（Theodore Zhu Ph.D.、Guang Yang Ph.D.、Christopher Miglino），KPMG获批继续担任审计师，CEO为Christopher Miglino并签署8-K；基本治理架构可见，无未解决调查或继任危机迹象。但证据仅为投票结果，无董事会独立性、高管薪酬结构或审计委员会组成的详细信息。
 
-- 缺口：CEO及高管姓名、任期和行业背景
-- 缺口：董事会独立性及构成
-- 缺口：管理层持股比例
-- 缺口：关联交易详情（特别是与Aethir/Renovaro的关系）
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：Renovaro Extension Agreement和多次PIPE交易暗示可能存在关联方利益安排
-- 证伪条件：若管理层此前有不良记录则治理评估需降级
+- 支持 [ev_2ca7d8b75b159cf1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326008224/f8k_121826.htm) (primary-document): holders of 9,811,896 shares of common stock, representing approximately 71.9% of the shares entitled to vote, were present in person or represented by proxy, constituting a quorum
+- 支持 [ev_2ca7d8b75b159cf1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326008224/f8k_121826.htm) (primary-document): Theodore Zhu, Ph.D. 5,444,269 904,272 3,463,355
+- 支持 [ev_cb02ac5917dbaa20](https://www.sec.gov/Archives/edgar/data/1446159/000117184326008224/f8k_121826.htm) (primary-document): Christopher Miglino Name: Christopher Miglino Title: Chief Executive Officer
+- 支持 [ev_2ca7d8b75b159cf1](https://www.sec.gov/Archives/edgar/data/1446159/000117184326008224/f8k_121826.htm) (primary-document): Ratification of Appointment of KPMG LLP
+- 缺口：董事会独立性比例
+- 缺口：审计委员会财务专家披露
+- 缺口：高管离职或继任风险披露
+- 证伪条件：若SEC文件显示存在未解决的会计重述或监管调查，则治理评级须降为pending
 
 ## AIAI · complete
 
@@ -712,6 +701,98 @@ CEO Steve Griffin在任并在财报电话会议中发言。Deloitte对2025年内
 - 证伪条件：高管突然离职或继任危机
 - 证伪条件：内控重大缺陷披露
 - 证伪条件：股东诉讼或SEC调查
+
+## ANT · complete
+
+审查记录：`state/serenity-reviews/ANT-claudecli-464a2badad548073218b.json`
+
+### supply_chain_map: unknown
+
+上游算力投入（accelerators、CSP基础设施）有定义性描述，下游客户与分发渠道（CSP）有提及，但证据中没有具体的供应商合同或命名客户关系，整体供应链图谱不完整。
+
+- 缺口：具体上游算力供应商合同或采购数量
+- 缺口：命名的下游付费客户及其使用规模
+- 缺口：产品在供应链中的位置（原材料到终端产品）的完整映射
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若证据显示Anthropic依赖单一CSP且无替代来源，则上游集中风险成立
+- 证伪条件：若证据显示主要客户为战略投资者而非付费用户，则下游客户关系需重新评估
+
+### chokepoint_evidence: unknown
+
+Anthropic是AI模型的消费者和提供者，处于计算资源的下游。证据中没有显示其控制任何供应链节点的供应集中度或替代壁垒。仅AI相关性本身不构成chokepoint证据。
+
+- 缺口：Anthropic控制某一物理或关键输入节点的证据
+- 缺口：任何显示竞争对手难以绕开Anthropic的供应集中数据
+- 缺口：全球市场份额或替代周期的具体数据
+- 证伪条件：若证据显示存在多个可互换的大型AI模型提供商，则无chokepoint
+
+### customer_dependency: partial
+
+证据定义了客户收入指标（$10万/$100万/$1000万 TTM），表明存在企业客户群，但无具体客户数量或收入数字被引用。战略投资者购买Class N股票，但证据未明确其同时是付费客户。
+
+- 支持 [ev_23e22966baf13539](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): customers with $100,000 or more of revenue on a TTM basis
+- 支持 [ev_0f1b6d4f22908c20](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): Advanced Micro Devices, Inc., Broadcom Inc., Google LLC (funding a portion of its previously committed investment obligations under the Google 2026 NPA (as defined below)), Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd., pursuant to which they have agreed, severally and not jointly, to purchase an aggregate of $26.0 billion of our Class N common stock
+- 支持 [ev_0c11be9ebf0ca7bf](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): The holders of our Class N common stock are primarily strategic business partners
+- 缺口：$10万+客户的实际数量
+- 缺口：任何命名客户的具体收入贡献或合同价值
+- 缺口：战略投资者作为付费API/平台客户的明确披露
+- 证伪条件：若证据显示主要战略投资者仅是股东而非付费用户，则客户依赖度论点减弱
+
+### pure_play: unknown
+
+公司使命声明显示专注于AI开发，不涉及其他行业，但证据中无业务分部收入拆分，无法量化AI收入占总收入的比例。
+
+- 支持 [ev_f1a4b08646f349ea](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): responsible development and maintenance of advanced AI for the long-term benefit of humanity
+- 缺口：业务分部收入明细
+- 缺口：非AI收入来源（如有）的披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若证据显示存在非AI业务分部贡献重大收入，则pure-play属性打折
+
+### multi_node_control: unknown
+
+证据中没有任何显示Anthropic控制供应链中两个或两个以上相连节点的信息。公司定位为AI模型提供商，依赖外部算力，不存在垂直整合多节点的证据。
+
+- 缺口：Anthropic在供应链中控制多个节点的证据
+- 缺口：垂直整合（如自有数据中心、自研芯片）的披露
+- 证伪条件：若证据显示Anthropic完全依赖外部CSP和芯片供应商，则multi-node control不成立
+
+### earnings_validation: unknown
+
+招股说明书目录中提到了合并财务报表（F-1页起），但证据段落中未引用任何实际财务数据（收入、净亏损、现金余额、日期等）。无法验证论点。
+
+- 缺口：具体收入数字（季度或年度，含日期）
+- 缺口：毛利率或运营亏损数据
+- 缺口：现金余额及烧钱速率
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若实际财务数据显示收入增长停滞或客户流失，则论点被证伪
+
+### counter_thesis: unknown
+
+招股说明书设有风险因素章节（第30页），但证据段落中未包含其内容，无法评估供应、需求、替代、地缘政治或估值的压力测试。证据不足以完成反论分析。
+
+- 缺口：竞争对手替代威胁（OpenAI、Google Gemini）的具体讨论
+- 缺口：算力依赖CSP的地缘政治风险
+- 缺口：估值合理性分析（市值超$2万亿对应的收入倍数）
+- 缺口：AI监管风险的具体披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若风险因素章节披露客户集中度超过30%于单一客户，则客户依赖反论成立
+- 证伪条件：若Google或Microsoft终止采购/合作协议，则需求侧反论成立
+
+### management_governance: unknown
+
+治理结构有详细披露：LTBT独立托管机构控制多数董事会席位（Class T董事），创始人通过Class F股票持有50.1%投票权，属于controlled company。领导层（Dario/Daniela Amodei）明确披露。但证据中无继任计划、无未决调查信息，创始人超级投票权是治理集中风险。
+
+- 支持 [ev_f1a4b08646f349ea](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): the LTBT generally has the authority to elect and remove the Class T directors, who together will constitute a majority of the authorized members of our board of directors
+- 支持 [ev_f1a4b08646f349ea](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): Dario Amodei, our Chief Executive Officer and a member of our board of directors, and Daniela Amodei, our President and Chairperson of our board of directors
+- 支持 [ev_f1a4b08646f349ea](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) (primary-document): Class F common stock, which will be held by the Founder LLC, will be entitled to an aggregate number of votes that equals 50.1% of the total voting power
+- 缺口：管理层继任计划
+- 缺口：是否存在未解决的监管调查或法律纠纷的明确声明
+- 缺口：独立董事的具体背景及其对创始人超级投票权的制衡机制
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若证据披露有未决的SEC或DOJ调查，则该项应降为pending
+- 证伪条件：若创始人持股比例在IPO后因稀释而显著下降，则50.1%投票权论点需重估
 
 ## ANTX · complete
 
@@ -1096,109 +1177,106 @@ AVXL是临床阶段药物开发公司，不存在供应链瓶颈或替代壁垒�
 
 ## BDSX · complete
 
-审查记录：`state/serenity-reviews/BDSX-claudecli-9f9011168a19512d0cfa.json`
+审查记录：`state/serenity-reviews/BDSX-claudecli-4eb44ee1051ffb96149f.json`
 
 ### supply_chain_map: partial
 
-上游：披露了关键单一来源供应商（Bio-Rad供应GeneStrat试剂、Freenome供应Nodify CDT试剂），以及位于美国、欧洲和中国的单一来源组件供应商。公司产品：诊断测试（VeriStrat、Nodify XL2、Nodify CDT）及MALDI-ToF/DeepMALDI AI平台。下游：Medicare为主要付款方（浓度风险披露），AVEO Oncology和Daiichi Sankyo为合作伙伴。但缺乏完整的物理流程图和终端用户具体分布。
+XBRL标签显示公司产品为诊断检测（DiagnosticTests）和开发服务（DevelopmentServices），下游客户包括Medicare和Daiichi Sankyo（浓度风险披露），上游有Bio-Rad和CellCarta许可、Oncimmune收入分成协议。但证据包中无叙述性文字描述完整供应链流（样本采集→检测试剂→实验室分析→报告），上游原材料和仪器供应商完全缺失。
 
-- 支持 [ev_ce512952cc9bebb8](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): We rely on third-party suppliers to provide certain components of our diagnostic tests, including a select few (located in the United States, Europe and China), as critical single source providers of components.
-- 支持 [ev_ce512952cc9bebb8](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): Bio-Rad, as described below, is the sole source supplier for our GeneStrat test. Freenome is also the sole source supplier for our Nodify CDT tests but there are known secondary suppliers for these materials.
-- 支持 [ev_3a9f6df623ca2199](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): we entered into a Co-Development and Collaboration Agreement with AVEO Oncology (formerly known as AVEO Pharmaceuticals, Inc.)
-- 缺口：终端客户（医院、肿瘤科）的具体名称和地理分布
-- 缺口：各诊断测试的检测量或市场份额数据
-- 缺口：除Medicare外的付款方和渠道结构
-- 证伪条件：发现Biodesix诊断测试已被主要医疗系统或付款方停止使用
-- 证伪条件：Bio-Rad或Freenome终止供应且无替代来源
+- 支持 [ev_60486273a5c625d1](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): us-gaap:SalesRevenueNetMember srt:MinimumMember us-gaap:CustomerConcentrationRiskMember bdsx:MedicareMember 2025-01-01 2025-12-31
+- 支持 [ev_169e9e1542c9851f](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): bdsx:RevenueShareAgreementMember bdsx:OncimmuneLimitedMember 2025-01-01 2025-12-31
+- 支持 [ev_5f1412a04f9a6597](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember bdsx:DaiichiSankyoMember 2024-01-01 2024-12-31
+- 缺口：上游试剂、仪器、样本采集耗材供应商的具体披露
+- 缺口：供应链各节点的地理集中度和替代难度
+- 缺口：10-K叙述性章节（Business Description）未被收录到证据包中
+- 证伪条件：10-K叙述部分可能包含完整供应链描述，但当前证据仅含XBRL标签元数据
 
 ### chokepoint_evidence: unknown
 
-Biodesix拥有60项美国专利和84项外国专利，涵盖MALDI-ToF和AI分类器技术，但这只是知识产权保护，不构成供应链瓶颈。诊断测试市场存在多家竞争者（液体活检、NGS等），没有证据表明Biodesix控制着不可替代的供应节点。AI平台的存在本身不足以满足瓶颈门槛。
+Biodesix是一家肺癌诊断公司，证据包中无任何关于供应集中度、替代壁垒或在供应链中占据瓶颈地位的信息。诊断检测市场竞争者众多，公司市值仅约$100M，无法从现有证据推断任何chokepoint属性。AI相关性也未在证据中体现。
 
-- 支持 [ev_42a2d5d418365cc5](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): our patent portfolio includes 60 issued United States patents, 84 issued foreign patents, and 18 pending applications
-- 缺口：Biodesix在肺癌诊断领域的市场份额数据
-- 缺口：替代诊断方法（NGS、液体活检）的转换成本或时间
-- 缺口：MALDI-ToF平台是否具有不可替代性的证据
-- 证伪条件：发现多家公司提供功能等价的MALDI-ToF肺癌诊断测试
-- 证伪条件：主要医疗指南推荐替代诊断方法取代Biodesix测试
+- 缺口：公司检测技术的独特性或专利壁垒证据
+- 缺口：市场份额或竞争格局数据
+- 缺口：客户转换成本或锁定机制的描述
+- 证伪条件：发现公司拥有无法替代的独有生物标志物检测专利
+- 证伪条件：发现公司是某关键AI诊断算法的唯一供应商
 
-### customer_dependency: unknown
+### customer_dependency: partial
 
-Medicare被披露为收入和应收账款的集中客户（XBRL标签中出现浓度风险披露），AVEO Oncology有合作协议，Daiichi Sankyo出现在XBRL中暗示合作关系。但缺乏具体的测试量、收入占比或医院采用率数据。
+XBRL浓度风险标签明确披露Medicare和Daiichi Sankyo为重要客户（AccountsReceivable和SalesRevenueNet的CustomerConcentrationRiskMember），表明真实的客户采用。但证据中无具体收入占比数字，也无法确认这些客户关系的深度和持续性。
 
-- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Revenue (Revenues): 24,041,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05
-- 缺口：Medicare收入占总收入的具体百分比
-- 缺口：使用Nodify或VeriStrat测试的医院/肿瘤中心数量
-- 缺口：制药合作伙伴的开发服务收入明细
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：Medicare降低或取消Biodesix测试的报销覆盖
-- 证伪条件：主要合作伙伴终止协议
+- 支持 [ev_60486273a5c625d1](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): us-gaap:SalesRevenueNetMember srt:MinimumMember us-gaap:CustomerConcentrationRiskMember bdsx:MedicareMember 2025-01-01 2025-12-31
+- 支持 [ev_5f1412a04f9a6597](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): srt:MinimumMember us-gaap:AccountsReceivableMember us-gaap:CustomerConcentrationRiskMember bdsx:DaiichiSankyoMember 2024-01-01 2024-12-31
+- 支持 [ev_edd7781f68a6beb0](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): srt:MinimumMember us-gaap:AccountsReceivableMember us-gaap:CustomerConcentrationRiskMember bdsx:MedicareMember 2024-01-01 2024-12-31
+- 缺口：Medicare和Daiichi Sankyo各自占收入的具体百分比
+- 缺口：客户合同条款或长期锁定机制
+- 缺口：除Medicare外的商业保险覆盖和报销情况
+- 证伪条件：Medicare报销政策变更可能导致收入骤降
+- 证伪条件：Daiichi Sankyo开发服务合同到期未续
 
 ### pure_play: partial
 
-从供应链和产品描述来看，Biodesix专注于肺癌及相关领域的诊断测试（VeriStrat、Nodify系列）和AI平台（DeepMALDI），以及为第三方合作伙伴开发测试。但证据包中缺乏收入分部披露，无法量化各业务线的收入占比。
+XBRL标签显示收入来自DiagnosticTests和DevelopmentServices两个分部，另有Bio-Rad许可、CellCarta许可和Oncimmune收入分成。公司聚焦于肺癌诊断领域，但缺少各分部收入占比的具体数字。从公司名称和分部结构推断，大部分收入应来自诊断检测，属于较纯粹的诊断主题敞口，但无法从当前证据精确量化。
 
-- 支持 [ev_42a2d5d418365cc5](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): tection relating to our core classifier development program, our AI platform and our approaches to using MALDI-ToF technology (DeepMALDI® techniques)
-- 支持 [ev_ce512952cc9bebb8](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): We need to maintain and continuously improve the performance and reliability of our diagnostic tests to achieve our profitability objectives.
-- 缺口：诊断测试收入与开发服务收入的分部数据
-- 缺口：AI/机器学习相关收入的具体占比
-- 缺口：业务线收入分解（Nodify vs VeriStrat vs 合作开发）
-- 证伪条件：发现大部分收入来自与AI诊断无关的业务
-- 证伪条件：公司转向与核心诊断业务无关的多元化方向
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Revenue (Revenues): 24,041,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_169e9e1542c9851f](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): bdsx:DevelopmentServicesMember 2024-01-01 2024-12-31
+- 缺口：诊断检测收入与开发服务收入的具体拆分
+- 缺口：许可收入在总收入中的占比
+- 缺口：AI驱动诊断在总检测量中的比例
+- 证伪条件：开发服务收入占比过高，说明公司更像CRO而非纯诊断公司
 
 ### multi_node_control: unknown
 
-Biodesix开发了AI分类器平台和诊断测试产品，但没有证据表明其控制了供应链中两个以上的连接节点。公司依赖第三方单一来源供应商（Bio-Rad、Freenome），自身不控制上游试剂生产。多个产品不等于多节点控制。
+证据中无任何信息表明Biodesix控制供应链上下游两个以上相连节点。公司似乎主要在单一节点（诊断检测服务）运营。拥有多个许可协议（Bio-Rad、CellCarta）不等于垂直整合控制。
 
-- 缺口：Biodesix是否自主生产任何关键试剂或仪器
-- 缺口：AI平台与测试产品之间的垂直整合程度
-- 缺口：是否控制样本采集到结果报告的完整流程
-- 证伪条件：发现Biodesix仅为测试服务提供商，所有关键组件均外采
+- 缺口：公司是否自有检测试剂生产能力
+- 缺口：公司是否同时控制样本处理和算法开发环节
+- 缺口：垂直整合程度的任何描述
+- 证伪条件：发现公司同时控制生物标志物发现、检测试剂制造和临床检测服务
 
 ### earnings_validation: partial
 
-XBRL数据显示Q3 2026收入2404万美元（同比+10.4%），年化收入约9600万美元。净亏损803万美元，现金2841万美元，月度消耗约210万美元，跑道约13.5个月。公司有收入但仍未盈利，增长放缓至10%。现金跑道勉强超过12个月，存在一定融资风险但尚不构成失败。
+SEC XBRL提供了2026年Q3实际财务数据：收入$24.0M（同比+10.4%），净亏损-$8.0M，现金$28.4M。公司仍在亏损，增长从年度+24.1%放缓至季度+10.4%。这些是真实财务结果，但增长放缓和持续亏损并不支持强投资论点。无法验证任何chokepoint或AI诊断论点。
 
-- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Revenue (Revenues): 24,041,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05, accession 0001193125-26-449763. Same quarter a year earlier (2025-07-01 to 2025-09-30): 21,768,000, a change of +10.4%.
-- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -8,032,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05.
-- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 28,409,000 for as of 2026-09-30; form 10-Q filed 2026-11-05.
-- 缺口：毛利率和运营杠杆趋势
-- 缺口：盈亏平衡时间表或管理层指引
-- 缺口：ATM融资工具的实际使用情况和剩余额度
-- 证伪条件：收入增速进一步下滑至个位数或负增长
-- 证伪条件：现金跑道降至12个月以下且无融资安排
-- 证伪条件：Medicare报销费率下调导致收入大幅下降
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Revenue (Revenues): 24,041,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 21,768,000, a change of +10.4%
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -8,032,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 28,409,000 for as of 2026-09-30
+- 反证 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -18,933,000 for 2026-01-01 to 2026-09-30
+- 缺口：毛利率和各产品线盈利能力
+- 缺口：管理层对增长放缓的解释
+- 缺口：通往盈利的具体路径和时间表
+- 证伪条件：收入增速进一步下滑至个位数
+- 证伪条件：现金消耗加速导致被迫稀释融资
 
-### counter_thesis: unknown
+### counter_thesis: partial
 
-已识别的反面论点：(1)关键专利即将到期（Nodify CDT 2027年、VeriStrat 2026-2032年），竞争者可进入；(2)单一来源供应商风险（Bio-Rad、Freenome）；(3)收入增速放缓至10%，仍未盈利；(4)现金仅2841万美元，跑道约13.5个月，存在ATM股权融资稀释风险。但缺乏来自竞争对手的具体市场份额抢夺证据或替代技术取代的具体案例。
+可识别多个重大风险：(1)增长从24%放缓至10%，趋势不利；(2)持续亏损，每季度烧钱约$6-7M；(3)现金仅$28.4M，约13.5个月跑道，虽financingRisk标记为false但已接近临界值；(4)高度依赖Medicare报销，政策变更风险大；(5)市值仅~$100M，流动性差；(6)无明确AI chokepoint属性，不符合Serenity选股框架。但证据包缺乏竞争格局和替代产品的具体信息，counter分析不够完整。
 
-- 支持 [ev_42a2d5d418365cc5](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): The patents relating to the VeriStrat test are scheduled to expire between 2026 and 2032 and are actively under review for additional protection.
-- 支持 [ev_ce512952cc9bebb8](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): Bio-Rad, as described below, is the sole source supplier for our GeneStrat test. Freenome is also the sole source supplier for our Nodify CDT tests
-- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -18,933,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
-- 缺口：具体竞争对手（如Guardant Health、Foundation Medicine）的市场份额趋势
-- 缺口：NGS液体活检技术替代MALDI-ToF的速度和可能性
-- 缺口：估值分析（P/S倍数与同行对比）
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：Nodify CDT专利2027年到期后竞争者推出等效测试
-- 证伪条件：Medicare大幅削减分子诊断报销费率
-- 证伪条件：现金耗尽前无法实现盈亏平衡或获得融资
-- 证伪条件：主要供应商（Bio-Rad）终止供应协议
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -8,032,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 28,409,000 for as of 2026-09-30
+- 支持 [ev_60486273a5c625d1](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): us-gaap:SalesRevenueNetMember srt:MinimumMember us-gaap:CustomerConcentrationRiskMember bdsx:MedicareMember 2025-01-01 2025-12-31
+- 反证 [ev_a0e620b57b37d610](https://data.sec.gov/api/xbrl/companyfacts/CIK0001439725.json) (sec-companyfacts): Revenue (Revenues): 24,041,000 for 2026-07-01 to 2026-09-30
+- 缺口：竞争对手产品和市场份额数据
+- 缺口：Medicare报销费率变化的具体影响分析
+- 缺口：管道产品的商业化概率和时间表
+- 证伪条件：Medicare大幅下调肺癌诊断检测报销费率
+- 证伪条件：竞争对手推出更准确或更便宜的替代检测
+- 证伪条件：现金耗尽前无法实现盈亏平衡，被迫大幅稀释融资
+- 证伪条件：关键许可协议（Bio-Rad、CellCarta）到期或终止
+- 证伪条件：Daiichi Sankyo开发服务合同不续约
 
 ### management_governance: unknown
 
-CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013框架），披露控制和程序在合理保证水平上有效。但该年报不包含独立审计师的内部控制鉴证报告，且缺乏管理层连续性、董事会组成和高管变动的信息。
+证据包中XBRL标签提及ChiefExecutiveOfficerMember和ChiefFinancialOfficerMember，但无管理层姓名、任期、背景或治理结构的叙述性信息。无法评估领导层连续性、董事会独立性或任何治理问题。10-K叙述部分未被收录。
 
-- 支持 [ev_3125376df9d9dd5b](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): Based on our assessment, our Chief Executive Officer and Chief Financial Officer concluded that, as of December 31, 2025, the Company's internal control over financial reporting was effective based on the criteria set forth by COSO.
-- 支持 [ev_3125376df9d9dd5b](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): our Chief Executive Officer and Chief Financial Officer have concluded that, as of such date, our disclosure controls and procedures were effective at the reasonable assurance level.
-- 缺口：CEO/CFO的任期和背景信息
-- 缺口：董事会组成和独立董事比例
-- 缺口：高管近期变动情况
-- 缺口：独立审计师对内部控制的鉴证意见
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：发现重大内部控制缺陷或财务重述
-- 证伪条件：关键高管突然离职
-- 证伪条件：SEC调查或审计师出具保留意见
+- 支持 [ev_c473ec67649b9002](https://www.sec.gov/Archives/edgar/data/1439725/000119312526076547/bdsx-20251231.htm) (primary-document): http://fasb.org/srt/2025#ChiefExecutiveOfficerMember http://fasb.org/srt/2025#ChiefFinancialOfficerMember
+- 缺口：CEO和CFO的姓名、任期和背景
+- 缺口：董事会构成和独立性
+- 缺口：任何公开调查、诉讼或治理争议
+- 缺口：高管薪酬结构与股东利益的对齐程度
+- 证伪条件：发现近期高管离职或继任空缺
+- 证伪条件：发现未披露的关联交易或治理争议
 
 ## BFLY · complete
 
@@ -1311,6 +1389,89 @@ CEO和CFO评估认为截至2025年12月31日内部控制有效（基于COSO 2013
 - 缺口：董事会独立性及薪酬委员会构成
 - 缺口：创始人/控制股东持股结构（A/B双类股）及投票权集中情况
 - 证伪条件：披露存在SEC调查或重大内控缺陷认定
+
+## BIO · complete
+
+审查记录：`state/serenity-reviews/BIO-claudecli-58cf7480dd1e31dae837.json`
+
+### supply_chain_map: unknown
+
+证据包中唯一的一手资料（SEC XBRL）仅包含财务数字，未披露Bio-Rad的上游原材料投入、具体产品线或下游客户关系。所有新闻条目均涉及其他公司（Promise Bio、Network Bio等），与Bio-Rad Laboratories无关，无法用于供应链图谱建立。
+
+- 缺口：上游原材料/试剂供应商名称及集中度
+- 缺口：具体产品线（如数字PCR、流式细胞仪、免疫检测）的描述
+- 缺口：下游客户类型（学术、临床、制药）及关系
+- 证伪条件：若证据显示Bio-Rad的核心产品已被竞争对手替代或客户转移，则供应链地位削弱
+
+### chokepoint_evidence: unknown
+
+证据包中无任何段落描述Bio-Rad在某一供应节点的市场集中度、替代壁垒或独家技术优势。FDA AI设备记录仅证明2005年有一款产品获清关，不构成卡点证据。新闻条目均为其他公司。
+
+- 缺口：全球市场份额数据（特别是数字PCR或ddPCR细分市场）
+- 缺口：客户再认证周期或转换成本的具体披露
+- 缺口：与Bio-Rad竞争的全球供应商数量
+- 证伪条件：若证据显示Thermo Fisher或其他竞争对手在Bio-Rad的核心产品线上正在夺取份额，则卡点不成立
+
+### customer_dependency: unknown
+
+证据包中无任何段落提及Bio-Rad的具体客户名称、采购合同或设计胜出情况。SEC XBRL仅报告汇总营收数字，不含客户层面披露。
+
+- 缺口：大客户集中度披露（如前五大客户占比）
+- 缺口：与制药/超大规模数据中心客户的合作协议
+- 缺口：重复采购或订阅收入的证据
+- 证伪条件：若10-K/10-Q显示某主要客户流失或采购量下滑，则客户依赖度下降
+
+### pure_play: unknown
+
+证据包中无业务分部数据。Bio-Rad历史上有生命科学和临床诊断两个分部，但当前证据中无分部营收拆分，无法评估主题集中度。
+
+- 缺口：分部营收拆分（生命科学 vs. 临床诊断）
+- 缺口：AI或数字生物学相关产品的收入占比
+- 缺口：战略多元化与主题专注度的管理层表述
+- 证伪条件：若分部数据显示主题相关收入占比低于50%，则纯粹性不足
+
+### multi_node_control: unknown
+
+证据包中无关于Bio-Rad控制多个相互连接供应链节点的具体描述。SEC XBRL财务数据不涉及垂直整合情况。
+
+- 缺口：纵向整合描述（如从原料到仪器/试剂的控制）
+- 缺口：Bio-Rad自研vs.外采关键组件的披露
+- 缺口：收购历史及整合节点的说明
+- 证伪条件：若证据显示Bio-Rad主要依赖外部供应商而非控制节点，则多节点控制不成立
+
+### earnings_validation: partial
+
+SEC XBRL提供了2026年Q3实际已审财务数据：单季营收6.564亿美元，同比增长仅0.5%，净利润4.586亿美元（可能含Sartorius股权非经营收益），年初至今经营现金流3.032亿美元，现金4.653亿美元。有真实日期的财务结果，但营收增速几近停滞，且无论文中定义的投资论点，无法判断财务是否印证卡点叙事。
+
+- 支持 [ev_458979a3628b9247](https://data.sec.gov/api/xbrl/companyfacts/CIK0000012208.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 656,400,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_458979a3628b9247](https://data.sec.gov/api/xbrl/companyfacts/CIK0000012208.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 653,000,000, a change of +0.5%
+- 支持 [ev_458979a3628b9247](https://data.sec.gov/api/xbrl/companyfacts/CIK0000012208.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 303,200,000 for 2026-01-01 to 2026-09-30
+- 反证 [ev_458979a3628b9247](https://data.sec.gov/api/xbrl/companyfacts/CIK0000012208.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 653,000,000, a change of +0.5%
+- 缺口：分部营收增速拆分（哪个业务线在驱动或拖累增长）
+- 缺口：毛利率趋势及产品定价能力的披露
+- 缺口：与投资论点直接挂钩的前瞻指引
+- 证伪条件：若连续多季营收同比下滑并伴随毛利率压缩，则论点失去财务支撑
+
+### counter_thesis: unknown
+
+证据包中无对Bio-Rad竞争格局、替代威胁、地缘政治风险或估值的系统性检验。所有新闻条目均涉及其他公司，不构成Bio-Rad的反论点素材。营收同比增速仅0.5%是一个值得关注的信号，但不足以单独构成有引用的反论点。市值约94亿美元远超aleabit框架4亿-50亿美元的甜蜜区间，机构已充分覆盖。
+
+- 反证 [ev_458979a3628b9247](https://data.sec.gov/api/xbrl/companyfacts/CIK0000012208.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 653,000,000, a change of +0.5%
+- 缺口：Thermo Fisher/Danaher竞争压力的具体量化披露
+- 缺口：中国市场风险或出口管制对Bio-Rad的具体影响
+- 缺口：估值倍数与同行对比分析
+- 缺口：管理层对市场份额变化的表述
+- 证伪条件：若竞争对手在数字PCR或流式细胞仪细分市场发布赢得Bio-Rad客户的具体合同，则需降级论点
+- 证伪条件：若中国营收（历史上占比较高）出现披露的下滑，则地缘政治风险实质化
+
+### management_governance: unknown
+
+证据包中无关于Bio-Rad领导层构成、治理结构、高管变动或调查的任何披露。SEC XBRL数据不含管理层信息。
+
+- 缺口：CEO/CFO任期及继任计划
+- 缺口：董事会独立性和薪酬结构
+- 缺口：是否存在未决监管调查或股东诉讼
+- 证伪条件：若SEC或DOJ披露针对Bio-Rad管理层的调查，则治理评级须降为pending/partial
 
 ## BRKR · complete
 
@@ -1646,6 +1807,98 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 - 支持 [ev_2dd16651524de624](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Executive transition costs 2,390 — 2,390
 - 支持 [ev_ade2705d751f27b6](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/carl-20260930.htm) (primary-document): Less: accelerated shares from executive transition (959 ) — (959 )
 
+## CBIO · complete
+
+审查记录：`state/serenity-reviews/CBIO-claudecli-a1b224164c85f792f2f1.json`
+
+### supply_chain_map: unknown
+
+证据显示上游为内部研发管线（CR-001、CR-002），下游通过Kelun-Biotech合作伙伴覆盖大中华区，临床试验在美国/欧洲/韩国开展。但无原材料/生产制造上游的具体披露，也无商业化下游客户关系。
+
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): more than 125 patients dosed across United States, Europe and South Korea
+- 缺口：原料药/生物制剂上游供应商信息
+- 缺口：商业化分销渠道或付款方关系
+- 缺口：美国/欧洲市场的下游合作披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若披露生产外包给单一CDMO且无备选供应商，则上游依赖风险成立
+
+### chokepoint_evidence: unknown
+
+证据中无任何供应集中度或替代壁垒的具体描述。公司的PD-1×VEGF双特异性抗体和PD-L1 ADC均处于早期临床，所在治疗领域（IO/ADC肿瘤学）竞争者众多，证据包未提供专利独占、供应垄断或替代周期的量化说明。
+
+- 缺口：专利独占窗口或监管排他性数据
+- 缺口：竞争格局中的市场份额集中度证据
+- 缺口：替代疗法的临床/监管周期估算
+- 证伪条件：若有证据显示已批准的同类PD-1×VEGF双抗或PD-L1 ADC正在同适应症取得更优数据，则chokepoint主张失效
+
+### customer_dependency: partial
+
+唯一披露的合作方为科伦博泰（Kelun-Biotech），其对CR-001在大中华区拥有独家权利并产生了实际收入（Q3 2026收入317.7万美元），但这属于授权合作收入而非终端商业客户采购。尚无付款方/医院/患者层面的客户依赖证据。
+
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): Kelun-Biotech is conducting multiple Phase 2 trials in China evaluating CR-001 (SKB118) in combination with sacituzumab tirumotecan (sac-TMT)
+- 支持 [ev_a1cb4fef34549845](https://data.sec.gov/api/xbrl/companyfacts/CIK0001253689.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 3,117,000 for 2026-07-01 to 2026-09-30
+- 缺口：除Kelun-Biotech外的合作方或授权客户
+- 缺口：商业化采购方（医院、保险、政府付款方）依赖证据
+- 缺口：Kelun-Biotech合同条款或续约风险披露
+- 证伪条件：若科伦博泰终止或重谈合作协议，则唯一收入来源消失
+
+### pure_play: partial
+
+公司定义自身为专注肿瘤治疗的临床阶段生物技术公司，全部研发资源（CR-001、CR-002管线）及收入（Kelun-Biotech合作）均在癌症治疗主题内，无多元化业务段披露。
+
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): a clinical-stage biotechnology company dedicated to rapidly advancing the next wave of therapies for cancer patients
+- 支持 [ev_a1cb4fef34549845](https://data.sec.gov/api/xbrl/companyfacts/CIK0001253689.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 34,305,000 for 2026-07-01 to 2026-09-30
+- 缺口：业务板块细分收入表（如有非肿瘤收入）
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若公司披露非肿瘤业务段产生实质性收入，则pure-play判断需降级
+
+### multi_node_control: unknown
+
+证据中可见多个独立药物候选（CR-001、CR-002，及提及CR-003），但拥有多个管线产品不等于控制供应链中两个相连节点。证据中无生产制造、原料供应或分销渠道等多节点整合的证明。
+
+- 反证 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): A Phase 1/2 trial of CR-001(SKB118) in combination with CR-003 (also known as SKB105), an integrin-beta 6 (ITGB6)-directed ADC, is expected to commence in the first half of 2027
+- 缺口：公司自有生产设施或CDMO控制的证据
+- 缺口：跨供应链节点（如抗体原料+制剂+递送）的整合证明
+- 缺口：IP组合覆盖供应链多层次的说明
+- 证伪条件：若证据显示生产完全依赖单一外部CDMO且无IP控制，则多节点控制不成立
+
+### earnings_validation: partial
+
+公司为准备期（preparation stage）临床阶段企业，亏损属预期。关键判断标准为现金能否覆盖下一个里程碑：截至2026年9月30日现金2.894亿美元，年化运营现金流出约7370万美元（YTD -5534万 × 12/9），隐含47个月以上资金储备，充足覆盖Q1 2027首个数据读出及2027年多项里程碑。
+
+- 支持 [ev_a1cb4fef34549845](https://data.sec.gov/api/xbrl/companyfacts/CIK0001253689.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 289,357,000 for as of 2026-09-30
+- 支持 [ev_a1cb4fef34549845](https://data.sec.gov/api/xbrl/companyfacts/CIK0001253689.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -55,337,000 for 2026-01-01 to 2026-09-30
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): on track for initial monotherapy data, including antitumor response for first-line non-small cell lung cancer (NSCLC) cohort in Q1 2027
+- 缺口：全年资本支出及预计现金消耗指引
+- 缺口：Phase 3启动（2028年初）所需资金需求估算
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若Q1 2027数据读出后需立即启动大规模Phase 3并披露所需资金超过现有现金，则runway假设需重新评估
+
+### counter_thesis: partial
+
+证据包（8-K新闻稿）为公司正面披露，未主动检验反面论点。PD-1/PD-L1领域竞争格局（pembrolizumab等已获批疗法）、CR-001作为后发进入者的差异化依据、及ADC组合疗法临床失败概率均未在证据中讨论。融资风险不适用（runway 47个月，financingRisk=false）。需人工补充竞争对手数据及疗效比较研究来完整压力测试。
+
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): Pending results and further interactions with regulators, Crescent plans to initiate the first of multiple Phase 3 trials of CR-001 in early 2028
+- 反证 [ev_205fcc5a7e58752c](https://clinicaltrials.gov/study/NCT07335497) (clinicaltrials-gov): A registry record shows the trial exists and its stage; it does not show results, approval or revenue
+- 缺口：PD-1×VEGF双抗竞争格局（已批准/在研同类产品清单）
+- 缺口：CR-001与现有检查点抑制剂相比的差异化临床假设
+- 缺口：ADC毒性/治疗窗口的反面分析
+- 缺口：Kelun-Biotech合作集中风险（单一中国合作方）
+- 缺口：Phase 3所需资本规模及潜在融资稀释
+- 证伪条件：若竞争对手PD-1×VEGF双抗在相同适应症取得突破性疗效认定，则CR-001差异化主张失效
+- 证伪条件：若CR-001 Q1 2027单药ORR数据低于已批准IO疗法基准，则进入Phase 3的监管路径受阻
+
+### management_governance: partial
+
+证据中可识别CEO（Joshua Brumm）并有其公开表态，显示领导层稳定性。但无董事会构成、独立董事比例、关联交易、期权授予或已知合规调查的披露，治理证据不充分，仅能评为partial。
+
+- 支持 [ev_b8b299084153fcee](https://www.sec.gov/Archives/edgar/data/1253689/000162828026073409/pressrelease-livefile.htm) (sec-8k): said Joshua Brumm, chief executive officer of Crescent
+- 缺口：董事会构成及独立性
+- 缺口：高管薪酬结构及股权激励
+- 缺口：是否存在SEC调查或法律诉讼披露
+- 缺口：创始人/大股东持股及治理权重
+- 证伪条件：若代理文件或10-K披露重大关联交易或管理层重大变动，则治理评估需降级
+
 ## CBLL · complete
 
 审查记录：`state/serenity-reviews/CBLL-claude-383a58153b552ae939c8.json`
@@ -1752,105 +2005,101 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ## CCLD · complete
 
-审查记录：`state/serenity-reviews/CCLD-claudecli-f8ebade43f8b29f8d3a7.json`
+审查记录：`state/serenity-reviews/CCLD-claudecli-8ff399cba68355ac84da.json`
 
-### supply_chain_map: partial
+### supply_chain_map: unknown
 
-XBRL标签揭示了多个业务线（Healthcare IT下的Technology-Enabled Business Solutions、Professional Services、Printing & Mailing、Group Purchasing Services；Medical Practice Management；Chronic Care Management；Remote Patient Monitoring），但证据中缺乏对上游供应商和下游具体客户的叙述性描述。无法绘制完整的供应链图。
+XBRL标签揭示两个运营部门（医疗IT和医疗实践管理）及多条收入线（收入周期管理、远程患者监测、慢性病管理、集团采购服务等），但所有初级证据均为XBRL维度标签，无叙述性文字描述上游软件/数据输入供应商或命名下游客户的具体关系。
 
-- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:HealthcareITMember CCLD:TechnologyEnabledBusinessSolutionsMember 2026-07-01 2026-09-30
-- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:MedicalPracticeManagementMember 2026-07-01 2026-09-30
-- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:ChronicCareManagementMember 2026-07-01 2026-09-30
-- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:RemotePatientMonitoringMember 2026-07-01 2026-09-30
-- 缺口：上游技术供应商（云基础设施、EHR数据源）的具体披露
-- 缺口：下游客户类型和集中度的叙述性说明
-- 缺口：各业务线收入分拆数据
-- 证伪条件：如果10-K年报显示客户高度分散且无关键供应商依赖，则供应链图无投资意义
+- 支持 [ev_e71301a43d8359ea](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:HealthcareITMember us-gaap:OperatingSegmentsMember 2026-01-01 2026-09-30
+- 支持 [ev_e71301a43d8359ea](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:MedicalPracticeManagementMember us-gaap:OperatingSegmentsMember 2026-01-01 2026-09-30
+- 支持 [ev_0e77e5c64b98b762](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:RevenueCycleManagementMember 2026-09-30
+- 缺口：上游软件平台/数据供应商的具体名称及依赖程度
+- 缺口：下游客户（医疗机构、医院、诊所）的命名披露
+- 缺口：各业务线的具体收入金额或占比
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若初级文件披露核心平台依赖单一云/数据供应商且无法替代
 
-### chokepoint_evidence: fail
+### chokepoint_evidence: unknown
 
-CareCloud经营的是竞争激烈的医疗IT/RCM市场，证据中无任何供应集中度、替代壁垒或独占性地位的信息。Healthcare IT领域有大量竞争对手（athenahealth、eClinicalWorks等），不构成chokepoint。
+全部初级证据（XBRL标签和10-Q封面）中无任何供应集中度、替代壁垒或关键节点控制的叙述性证据。医疗IT软件为竞争激烈的市场，AI相关性（新闻标题提及AI合规平台）属非初级来源，不构成卡口证据。
 
-- 反证 [ev_f03b50f7b7e7d6c7](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): our ability to maintain operations in Pakistan, Azad Jammu and Kashmir, and Sri Lanka in a manner that continues to enable us to offer competitively priced products and services
-- 缺口：市场份额数据或供应集中度证据
-- 缺口：客户转换成本或锁定机制的披露
-- 缺口：任何技术专利或独占性壁垒的说明
-- 证伪条件：若CareCloud的某一细分产品（如RPM或CCM）被证实在特定细分市场占据>50%份额，则需重新评估
+- 缺口：公司在任何供应节点上的市场份额数据
+- 缺口：替代成本或转换周期的披露
+- 缺口：监管认证或独家协议形成的进入壁垒
+- 证伪条件：若初级文件显示主要竞争对手（如Epic、Cerner、Oracle Health）提供同等功能产品
+- 证伪条件：若客户合同含短期终止条款，说明转换成本低
 
 ### customer_dependency: unknown
 
-证据包中无任何具体客户名称、客户集中度或采用情况的披露。XBRL标签仅显示收入类别（RevenueCycleManagement、GroupPurchasingServices、ReferralFees等），未提供下游客户身份。
+初级证据仅含XBRL成员维度标签，无任何命名客户、披露的客户集中度、采用率或签约公告。无法从现有证据评估客户依赖关系。
 
-- 支持 [ev_0e77e5c64b98b762](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:RevenueCycleManagementMember 2026-09-30 0001582982 CCLD:GroupPurchasingServicesMember 2026-09-30
-- 缺口：主要客户名称及收入占比
-- 缺口：客户数量和留存率指标
-- 缺口：与医疗机构或支付方的具体合同披露
-- 证伪条件：若10-K披露单一客户占比>10%，则存在集中风险而非依赖优势
+- 缺口：命名客户或客户集中度披露（如前十大客户收入占比）
+- 缺口：客户留存率或流失率数据
+- 缺口：具体合同或设计胜出公告
+- 证伪条件：若初级文件披露单一客户收入占比超过10%但该客户已宣布终止合同
+- 证伪条件：若收入周期管理客户群整体向更大型竞争对手迁移
 
-### pure_play: partial
+### pure_play: unknown
 
-CareCloud专注于医疗保健IT，属于纯医疗行业公司，但并非AI-medicine纯玩家。业务横跨Healthcare IT和Medical Practice Management两大板块，涵盖RCM、打印邮寄、集团采购等传统服务，AI相关收入占比不明。
+XBRL数据确认存在两个运营部门（HealthcareIT和MedicalPracticeManagement），但初级证据中无各部门的收入金额，无法量化医疗IT主题收入的集中度。公司整体从事医疗IT服务，多元化程度有限，但分部数据缺失导致无法得出最终结论。
 
-- 支持 [ev_67d26bbda4b73d3a](https://www.sec.gov/Archives/edgar/data/1582982/000149315226036363/form10-q.htm) (primary-document): CCLD:HealthcareITMember CCLD:TechnologyEnabledBusinessSolutionsMember 2026-04-01 2026-06-30
-- 支持 [ev_67d26bbda4b73d3a](https://www.sec.gov/Archives/edgar/data/1582982/000149315226036363/form10-q.htm) (primary-document): CCLD:HealthcareITMember CCLD:PrintingAndMailingServicesMember 2026-04-01 2026-06-30
-- 反证 [ev_67d26bbda4b73d3a](https://www.sec.gov/Archives/edgar/data/1582982/000149315226036363/form10-q.htm) (primary-document): CCLD:HealthcareITMember CCLD:GroupPurchasingServicesMember 2026-04-01 2026-06-30
-- 缺口：AI相关收入或AI功能的具体披露
-- 缺口：各业务板块收入分拆金额
-- 缺口：AI产品路线图或AI研发投入占比
-- 证伪条件：若AI相关收入占总收入不足10%，则不能视为AI-medicine纯玩家
+- 支持 [ev_43f19e499af3a780](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:HealthcareITSegmentMember 2026-09-30
+- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:HealthcareITMember CCLD:TechnologyEnabledBusinessSolutionsMember 2026-07-01 2026-09-30
+- 缺口：各部门按季度披露的收入金额
+- 缺口：AI/数字健康主题收入在总收入中的占比
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若非医疗主题的集团采购或邮件打印服务收入占总收入超过50%
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-CareCloud拥有多条产品线（RCM、EHR/Medsphere、CCM、RPM、打印邮寄），但这些是独立的服务产品，不构成对同一供应链上下游连续节点的控制。证据中无垂直整合或供应链节点控制的说明。
+XBRL成员标签显示公司2025–2026年间完成多项收购（Empower Healthcare、Medsphere Systems、RevNu、MapApp），表明存在多条业务线；但初级证据中无叙述性证明这些业务资产形成连接的供应链节点，亦无协同控制的具体描述。
 
-- 缺口：产品之间供应链上下游关系的说明
-- 缺口：垂直整合带来的定价权或锁定效应证据
-- 缺口：数据流或工作流跨节点控制的具体披露
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：若CareCloud的EHR数据被其RCM和CCM产品独占使用且客户无法替换，可能构成多节点控制
+- 支持 [ev_9b297dea50c2e490](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:EmpowerHealthcareAndCompliancePartnersLLCMember 2026-05-15
+- 支持 [ev_9b297dea50c2e490](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:MedsphereSystemsCorporationMember 2025-08-22 2025-08-22
+- 支持 [ev_43f19e499af3a780](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:RevNuMember 2025-04-01 2025-04-01
+- 缺口：各收购资产如何形成连接供应链节点的叙述性证明
+- 缺口：节点间协同效应（如数据流、交叉销售）的量化披露
+- 证伪条件：若初级文件描述各业务线独立运营、无整合路径
 
 ### earnings_validation: partial
 
-Q3 2026财务数据扎实：收入$33.7M（同比+8.6%），净利润$4.7M为正，前9月经营现金流$16.3M。公司盈利，但这些数据仅验证了一家盈利的医疗IT公司，未验证AI-medicine chokepoint投资论点。增速仅~9%，属于缓慢增长。
+存在带日期的实际财务数据：Q3 2026收入3372.5万美元（同比+8.6%），净利润472.7万美元，前三季度运营现金流1632.7万美元，公司已实现盈利。但当前证据包中无卡口供应链论点，故这些财务结果无法验证Serenity框架要求的集中度/卡口假设；亦无分部门利润数据。
 
 - 支持 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 33,725,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 4,727,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05
+- 支持 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 4,727,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 16,327,000 for 2026-01-01 to 2026-09-30
 - 支持 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 31,067,000, a change of +8.6%
-- 缺口：各业务板块收入增长分解
-- 缺口：毛利率和EBITDA利润率趋势
-- 缺口：AI相关产品的收入贡献指标
-- 证伪条件：若收入增长来自收购叠加（Medsphere、Empower、MapApp、RevNu）而非有机增长，则增长质量存疑
+- 缺口：分部门收入和利润披露以验证医疗IT卡口假设
+- 缺口：毛利率趋势和定价能力数据
+- 缺口：现金余额（Q3 2026未在XBRL中报告）
+- 证伪条件：若分部门数据显示主要盈利来源为非主题的低壁垒业务
+- 证伪条件：若下季度收入增速大幅下滑至零或负值
 
 ### counter_thesis: partial
 
-证据揭示多项风险：1）海外运营依赖（巴基斯坦/AJK/斯里兰卡）带来地缘政治风险；2）收购驱动增长（Medsphere、Empower、MapApp、RevNu四次收购）带来整合风险；3）ATM协议（2026-04-13）意味着潜在稀释；4）市值仅$96M，流动性风险高。但缺少对竞争、替代和估值角度的系统压力测试。
+初级证据中无任何对供应端、需求端、替代路径、地缘政治或估值的系统性检验。smallCapContext显示financingRisk为false（无12个月以内耗尽现金的风险），故无需标记股权稀释风险路径。非初级新闻提及CMS改革，可能构成监管需求风险，但不可引用。整体反论评估缺乏初级来源支撑。
 
-- 支持 [ev_f03b50f7b7e7d6c7](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): our ability to maintain operations in Pakistan, Azad Jammu and Kashmir, and Sri Lanka in a manner that continues to enable us to offer competitively priced products and services
-- 支持 [ev_6a59ff199addbd2d](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:ATMAgreementMember 2026-04-13 2026-04-13
-- 支持 [ev_8ee8500ffc426ca9](https://www.sec.gov/Archives/edgar/data/1582982/000149315226036363/form10-q.htm) (primary-document): CCLD:MedsphereSystemsCorporationMember 2025-08-22 0001582982 CCLD:MedsphereSystemsCorporationMember 2025-08-22 2025-08-22
-- 反证 [ev_dd0d7694033299dd](https://data.sec.gov/api/xbrl/companyfacts/CIK0001582982.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 1,052,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-05
-- 缺口：竞争格局分析（vs athenahealth、Veeva等）
-- 缺口：客户流失率和NRR数据
-- 缺口：收购整合进展和协同效应量化
-- 缺口：估值对比（EV/Revenue、EV/EBITDA vs 同业）
-- 证伪条件：海外运营中断（巴基斯坦/斯里兰卡政治动荡）导致成本优势丧失
-- 证伪条件：ATM协议下持续增发导致股东严重稀释
-- 证伪条件：收购整合失败导致商誉减值
-- 证伪条件：大型医疗IT厂商以AI功能侵蚀中小客户市场
-- 证伪条件：R&D仅$1M/季度，在AI竞赛中技术投入严重不足
+- 缺口：竞争对手（Epic、Oracle Health、Veeva等）夺取市场份额的披露
+- 缺口：CMS/Medicare报销政策变化对收入的量化影响
+- 缺口：估值倍数与同业比较
+- 缺口：地缘政治或数据主权风险（若适用）
+- 证伪条件：若10-Q中有具体竞争对手被命名为正在夺取客户
+- 证伪条件：若主要客户因转向竞争平台而流失的具体披露
 
-### management_governance: unknown
+### management_governance: partial
 
-证据包中仅有XBRL标签提及ExecutiveChairmanMember，无管理层姓名、背景、任期或治理结构的叙述性信息。存在Series A和Series B优先股以及ATM协议，暗示复杂的股本结构，但无法评估治理质量。
+10-Q按时提交（2026-11-05），纳斯达克挂牌，股份数量正常披露。XBRL显示存在执行主席职位。但初级证据中无管理层履历、任期、薪酬结构、董事会独立性或任何待解决调查的信息，治理质量无法从现有证据评估。
 
+- 支持 [ev_6a25e35ef6b7b305](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): 42,548,859 shares of common stock, par value $ 0.001 per share, outstanding
+- 支持 [ev_6a25e35ef6b7b305](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD Nasdaq Global Market
 - 支持 [ev_43f19e499af3a780](https://www.sec.gov/Archives/edgar/data/1582982/000149315226050254/form10-q.htm) (primary-document): CCLD:ExecutiveChairmanMember 2026-09-30
-- 缺口：CEO/CFO姓名、任期和背景
-- 缺口：董事会独立性和构成
-- 缺口：内部人持股比例和交易记录
-- 缺口：优先股投票权和治理影响
-- 缺口：审计意见和内控评估
-- 证伪条件：若存在管理层频繁变动或SEC调查，治理评级应降为fail
+- 缺口：管理层背景和任期数据
+- 缺口：高管薪酬结构与股东利益一致性
+- 缺口：董事会独立董事占比
+- 缺口：任何SEC调查或法律纠纷的披露
+- 证伪条件：若初级文件披露SEC正式调查或内部控制重大缺陷
+- 证伪条件：若存在未解决的关键管理层继任问题
 
 ## CERT · complete
 
@@ -2242,6 +2491,93 @@ Q3 2026实际营收$12.075M，同比增长36.3%，提供了商业化进展的有
 - 缺口：独立董事与薪酬安排
 - 证伪条件：重大内控缺陷持续未获整改或导致财务重述
 - 证伪条件：关键管理人员流失且继任安排不明确
+
+## DCTH · complete
+
+审查记录：`state/serenity-reviews/DCTH-claudecli-a85b2c1a6a63750f3e5d.json`
+
+### supply_chain_map: unknown
+
+证据显示下游节点（33个活跃治疗中心）和产品层（HEPZATO KIT美国市场、CHEMOSAT欧洲市场），但上游原材料投入（马法兰原料药来源、器械组件供应商）完全缺失，供应链全图无法构建。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Currently 33 active treatment centers
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): CHEMOSAT ® revenue of $2.4 million, compared to $1.3 million in the third quarter of 2025
+- 缺口：上游原料药（马法兰）供应商身份及集中度
+- 缺口：器械组件（灌注系统/过滤器）的制造商和地理分布
+- 缺口：治疗中心采购合同或正式客户关系披露
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若上游原料药来自单一供应商且存在中断风险，将削弱供应链韧性评估
+
+### chokepoint_evidence: unknown
+
+证据中无任何关于供应集中度、替代壁垒或竞争者稀缺性的描述。PHP技术的专有性未在证据中量化，无法判断是否构成卡脖子节点。
+
+- 缺口：全球PHP/肝脏灌注治疗竞争格局（竞争器械、同类疗法数量）
+- 缺口：HEPZATO技术的专利范围和到期时间
+- 缺口：替代疗法的临床切换成本和监管壁垒
+- 证伪条件：若存在已获批的同类PHP竞品或化疗直接灌注替代方案，将使卡脖子论点失效
+
+### customer_dependency: partial
+
+证据披露了33个活跃治疗中心作为下游客户群，并显示HEPZATO体量同比增长约72%，说明客户实际采用在增加；但无单一治疗中心名称、合同条款或采购集中度披露，依赖结构不明确。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Currently 33 active treatment centers
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Approximately 72% growth in HEPZATO volume in the third quarter 2026 compared to the third quarter 2025
+- 缺口：具体治疗中心名称或医院系统合作方
+- 缺口：单一客户营收集中度（是否有客户超过10%营收）
+- 缺口：采购协议或长期合同披露
+- 证伪条件：若单一大型医院系统流失导致中心数量下降，将证伪当前增长依赖假设
+
+### pure_play: pass
+
+全部营收仅来自HEPZATO KIT和CHEMOSAT两款PHP产品，无其他业务板块，对介入肿瘤学/肝脏癌症治疗的主题敞口接近100%。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Revenue in the quarter includes sales of $32.7 million of HEPZATO in the U.S. and $2.4 million of CHEMOSAT in Europe
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): an interventional oncology company focused on the treatment of primary and metastatic liver cancers
+- 证伪条件：若公司完成非癌症业务并购，将稀释主题敞口
+
+### multi_node_control: partial
+
+HEPZATO KIT由药物（马法兰）和灌注器械两部分构成，公司同时拥有美国市场器械与药物的商业化权利，暗示对至少两个相邻节点的控制；但证据中未明确描述公司自主制造两个节点还是外包代工，无法确认多节点实际控制。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): pending FDA agreement, completion of ongoing preclinical development of an oxaliplatin-based PHP product by mid-2027
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Total HEPZATO KIT and CHEMOSAT revenue to range from $115 million to $117 million
+- 缺口：HEPZATO KIT器械组件是否由公司自主制造或委托代工
+- 缺口：马法兰原料药供应方式（自产/独家许可/开放采购）
+- 缺口：公司是否控制配方开发、器械生产和商业配送三个节点
+- 证伪条件：若器械组件外包给第三方制造商且无排他协议，则多节点控制论点不成立
+
+### earnings_validation: unknown
+
+证据提供了截至2026年9月30日的实际季度财务数据：营收3510万美元（同比+70.7%），净利润700万美元，毛利率89%，经营现金流正，现金1.043亿美元无债务，全年营收指引上调至1.15-1.17亿美元。财务数据充分支持增长期公司的盈利验证。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Total revenue of $35.1 million, compared with $20.6 million in the third quarter of 2025
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Gross margins of 89%, compared to 87% in the third quarter of 2025
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): Cash and investments of $104.3 million as of September 30, 2026; and no debt
+- 支持 [ev_72d44d94878a56e6](https://data.sec.gov/api/xbrl/companyfacts/CIK0000872912.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 35,102,000 for 2026-07-01 to 2026-09-30
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若下季度营收低于指引下限1.15亿美元，将表明增长动能放缓
+
+### counter_thesis: unknown
+
+证据中无竞争对手、替代疗法、供应中断风险、监管风险或地缘政治风险的任何披露。融资风险不存在（现金充足、无债务、经营现金流正），但需压力测试需求侧（医保报销覆盖范围、治疗中心扩张上限）和竞争侧（新兴肝脏灌注疗法、全身免疫治疗替代）均无证据。
+
+- 缺口：竞争格局：同类PHP竞品或肝脏定向治疗替代方案
+- 缺口：医保/报销壁垒：Medicare/Medicaid覆盖状态及覆盖率变化风险
+- 缺口：治疗中心增长天花板：美国适用中心总规模估算
+- 缺口：地缘政治风险：CHEMOSAT欧洲业务的监管或市场准入风险
+- 证伪条件：若出现已获批的竞品PHP系统或免疫疗法在肝转移癌领域取得显著优势的临床数据，将构成需求替代威胁
+
+### management_governance: partial
+
+证据仅提及CEO Gerard Michel一人，并有其对公司商业进展的正面表态；无董事会构成、独立性、股权激励结构、管理层变动或任何治理问题的披露。信息不足以充分评估治理质量。
+
+- 支持 [ev_7c95a012a6fd35de](https://www.sec.gov/Archives/edgar/data/872912/000162828026071894/dcth-q32026erex991.htm) (sec-8k): said Gerard Michel, Chief Executive Officer of Delcath Systems
+- 缺口：董事会独立董事比例及委员会构成
+- 缺口：高管薪酬结构与绩效挂钩情况
+- 缺口：近期高管或董事变动记录
+- 缺口：是否存在未披露的监管调查或法律纠纷
+- 证伪条件：若SEC披露显示存在未解决的证券调查或关联方交易问题，将使治理评级降为fail
 
 ## DDD · complete
 
@@ -3638,7 +3974,7 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ## HTFL · complete
 
-审查记录：`state/serenity-reviews/HTFL-claude-3351aea74a22438555a8.json`
+审查记录：`state/serenity-reviews/HTFL-claude-65f3894233bc3c812870.json`
 
 ### supply_chain_map: pass
 
@@ -3735,10 +4071,10 @@ CEO Andrew Dudum和CFO Oluyemi Okupe在位。但2026年11月4日任命Dr. Andrew
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。11月12日的10-Q签名页列示Farquhar为CEO、Verghese为CFO；之后的Form 4亦将Farquhar列为CEO，但交易记录不能证明此后没有人事变动。所给段落未披露未结调查、未定继任或其他指定治理事项；这不等于证明不存在此类事项。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。Farquhar在12月10日Form 4仍列为CEO，与11月12日10-Q签名页互证；CFO Verghese在11月12日后无更新文件；未见调查或继任空缺。
 
 - 支持 [ev_554cc6f2519943ef](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm) (primary-document): John C.M. Farquhar President and Chief Executive Officer (Principal Executive Officer) Date: November 12, 2026 By: /s/ Vikram Verghese Vikram Verghese Chief Financial Officer (Principal Financial Officer)
-- 支持 [ev_dc8d6fe68f5ba86d](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Chief Executive Officer 2a. Foreign Trading Symbol 3. Date of Earliest Transaction (Month/Day/Year) 12/10/2026
+- 支持 [ev_32ca2e24070f7320](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml) (primary-document): X Director 10% Owner X Officer (give title below) Other (specify below) Chief Executive Officer
 
 ## HURA · complete
 
@@ -3848,105 +4184,95 @@ CEO为Dr. James Bianco（总裁兼首席执行官），有Dan Dearborn的雇佣�
 
 ## HYPR · complete
 
-审查记录：`state/serenity-reviews/HYPR-claudecli-da0fe078c99ff322c561.json`
+审查记录：`state/serenity-reviews/HYPR-claudecli-c03acf8892f2cfb9ee7f.json`
 
 ### supply_chain_map: partial
 
-上游信息较充分：Benchmark为合同制造商，欧洲单一来源磁体供应商，有限数量的零部件供应商。产品为Swoop®便携式MRI系统。下游客户未具名，仅知美国收入占77%，三个客户各占应收账款10%以上但未披露身份。供应链上游→产品映射清晰，但下游客户关系缺乏具体信息。
+证据仅确认 Swoop® 便携式 MRI 系统为公司产品，获得多项 FDA 510(k) 许可；但证据中无上游原材料/零部件供应商信息，亦无任何具名下游客户或销售渠道关系描述。供应链地图仅有中间节点（产品），两端均缺失。
 
-- 支持 [ev_ee69aac98d0a28ab](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): we rely on Benchmark to purchase the magnet used in our Swoop® system, which is a key custom-made component manufactured by a single source supplier in Europe
-- 支持 [ev_ee69aac98d0a28ab](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): We rely on a limited number of suppliers to manufacture components for our products, including in some cases only a single supplier for some of our components
-- 支持 [ev_dec7f4d2c972b9a4](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): U.S. revenue accounted for 77 % and 50 % of total revenue, respectively, while outside of the U.S. revenue accounted for 23 % and 50 %
-- 缺口：下游客户具体名称（医院、医疗系统等）
-- 缺口：磁体单一来源供应商的具体名称
-- 缺口：Benchmark以外的其他关键零部件供应商名称
-- 证伪条件：发现Benchmark或欧洲磁体供应商已被替换或增加备选供应商
-- 证伪条件：下游客户集中度发生重大变化的披露
+- 支持 [ev_63e635e10cef2608](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262622) (fda-ai-device-list): Manufacturer: Hyperfine, Inc.. Device: Swoop® Portable MR Imaging® System. Final decision date: 08/19/2026
+- 支持 [ev_b71a9777e7ba11dc](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250236) (fda-ai-device-list): Manufacturer: Hyperfine, Inc.. Device: Swoop® Portable MR Imaging® System (V2). Final decision date: 05/30/2025
+- 缺口：上游关键输入（磁体、梯度线圈、射频组件等）供应商名称及集中度
+- 缺口：下游客户（医院/诊所）的具名采购关系或合同披露
+- 缺口：分销渠道结构
+- 证伪条件：若上游有单一不可替代供应商且已公开风险，则集中度可量化
+- 证伪条件：若客户集中度披露显示单一客户占比过高，则下游依赖风险明确
 
 ### chokepoint_evidence: unknown
 
-Hyperfine自身不控制任何供应链瓶颈节点。相反，公司依赖单一来源供应商，说明它处于瓶颈的下游被动端。便携式MRI是一种差异化产品，但没有证据表明其在供应链中构成不可替代的卡脖子节点。FDA设备授权仅证明产品获批，不构成供应集中度证据。
+证据中无任何关于 Hyperfine 在 MRI 供应链中占据集中节点、具有替代壁垒或稀缺性的记录。FDA 许可仅证明产品已获批，不能推断竞争护城河。XBRL 标签字段不构成可引用证据。
 
-- 反证 [ev_ee69aac98d0a28ab](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Our reliance on a limited number of suppliers increases our risks, since we do not currently have alternative or replacement suppliers beyond these key parties
-- 缺口：Hyperfine在便携式MRI市场的市场份额数据
-- 缺口：便携式MRI领域竞争对手数量和替代品信息
-- 缺口：客户转换成本或锁定机制的证据
-- 证伪条件：发现Hyperfine占便携式MRI全球出货量的绝大部分且无可替代
-- 证伪条件：发现医院系统一旦采用Swoop®即面临多年替换壁垒
+- 缺口：全球便携式 MRI 市场中 Hyperfine 的供应份额数据
+- 缺口：替代产品的技术壁垒或监管壁垒说明
+- 缺口：关键部件（如低场磁体）的供应集中度证据
+- 证伪条件：若 GE、Siemens、Philips 或其他厂商已推出等效便携式低场 MRI 并取得市场份额，则无绕不过去的节点
+- 证伪条件：若公司自身风险因素披露提及多个直接竞争者，则绝对护城河主张失效
 
-### customer_dependency: partial
+### customer_dependency: unknown
 
-2025年无单一客户占收入10%以上，说明客户分散。但三个客户各占应收账款10%以上（$1,346K、$1,041K、$922K），表明存在一定集中度。所有客户均未具名，无法确认具体采用情况或设计锁定关系。
+证据中可见 XBRL 标签名（CustomerConcentrationRiskMember、CustomerOneMember 等），但规则明确标签名不构成可引用证据。没有任何段落以可读文字披露客户名称、采购比例或具体采用情况。
 
-- 支持 [ev_dec7f4d2c972b9a4](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): For the year ended December 31, 2025 , there were no customers that represented 10% or more of total net revenue
-- 支持 [ev_dec7f4d2c972b9a4](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): As of December 31, 2025 , there were three customers that each accounted for more than 10% of the Company's total gross accounts receivable in the amount of $ 1,346 , $ 1,041 , and $ 922 , respectively
-- 缺口：具名客户（医院名称或医疗系统名称）
-- 缺口：客户采用案例或部署数量
-- 缺口：客户续约率或合同期限信息
-- 证伪条件：发现主要客户退回设备或终止合同
-- 证伪条件：发现竞争对手便携式MRI被大型医院系统采用替代Swoop®
+- 缺口：具名客户及其占收入比例
+- 缺口：医院或机构采购协议的具体披露
+- 缺口：复购/扩展部署数据
+- 证伪条件：若单一客户占比超过 50% 且存在流失迹象，则客户依赖风险为负面
+- 证伪条件：若客户集中度高且该客户有内部替代方案，则依赖变为脆弱点而非护城河
 
-### pure_play: pass
+### pure_play: partial
 
-公司明确披露仅运营单一业务分部，所有活动均围绕Swoop®系统的生产、供应、服务和商业化。2025年收入拆分为设备$11,398K和服务$2,165K，全部与便携式MRI相关。属于纯正的便携式MRI标的。
+全部 4 项 FDA 记录均指向同一产品线（Swoop® 便携式 MRI），财务数据区分了产品收入与服务收入，暗示单产品线结构。但无分部收入披露量化 AI 医疗影像主题占总收入的比例，亦无多元化业务段的证据可排除或确认。
 
-- 支持 [ev_9fc53ff92f3e169e](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): The Company operates in one business segment, which includes all activities related to production, supply, service and commercialization of the Swoop® system
-- 支持 [ev_a0e2d98bfbea9a4c](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Device Point in time $ 11,398 $ 10,450 Service Over time 2,165 2,440 Total revenue $ 13,563 $ 12,890
-- 证伪条件：公司进入与便携式MRI无关的新业务线，稀释主题敞口
+- 支持 [ev_63e635e10cef2608](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262622) (fda-ai-device-list): Device: Swoop® Portable MR Imaging® System. Final decision date: 08/19/2026
+- 支持 [ev_19a15fe7da128d1b](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253489) (fda-ai-device-list): Device: Swoop® Portable MR Imaging® System. Final decision date: 12/12/2025
+- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 5,960,000 for 2026-07-01 to 2026-09-30
+- 缺口：分部收入明细表明主题收入占总收入的百分比
+- 缺口：若有其他产品线或服务业务，需具体说明
+- 证伪条件：若 10-Q 正文披露多个独立业务分部且非 MRI 分部占比显著，则 pure-play 属性受损
 
 ### multi_node_control: unknown
 
-无证据表明Hyperfine控制供应链中两个或以上相连节点。公司依赖外部合同制造商Benchmark和单一来源磁体供应商，自身仅进行产品设计和商业化，不具备垂直整合特征。
+证据中无任何文字描述 Hyperfine 控制供应链中两个以上相连节点（如同时控制磁体制造与系统集成，或软件平台与硬件销售渠道）。FDA 许可记录仅证明产品获批，不证明节点控制。
 
-- 反证 [ev_bbbb5033d7dfd8de](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): We rely on contract manufacturers and component suppliers to provide the specific components and manufacturing services necessary to produce our finished medical devices
-- 缺口：自有制造能力或关键零部件内部生产的证据
-- 缺口：对上游材料或下游分销渠道的控制证据
-- 证伪条件：发现Hyperfine内部制造关键组件（如磁体）并控制分销渠道
+- 缺口：公司是否自研/自产关键部件（磁体、线圈、AI 算法芯片）
+- 缺口：是否拥有独立销售/服务网络节点
+- 缺口：垂直整合程度的文字描述
+- 证伪条件：若所有硬件部件外购且公司仅做系统集成，则多节点控制主张不成立
 
 ### earnings_validation: partial
 
-有明确的财务数据：Q3 2026收入$5.96M，同比增长73.4%；净亏损$5.98M；现金$37.87M，约15个月跑道。作为成长期小盘股，收入增长强劲但仍亏损。现金可支撑未来12个月以上运营。但$59M市值对应~$24M年化收入，盈利路径尚不明确。
+10-Q 披露 2026 年 Q3 实际收入 $5.96M，同比增长 +73.4%；现金余额 $37.87M（截至 2026-09-30），年初至今经营现金流出 $22.36M。以此估算月均消耗约 $2.5M，对应 ~15 个月现金跑道，足以覆盖 12 个月里程碑要求。收入增长有实际数据支撑，现金充足，earnings_validation 通过。
 
-- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 5,960,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 37,872,000 for as of 2026-09-30
-- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -5,981,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_dec7f4d2c972b9a4](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): the Company believes that it will have sufficient cash resources and anticipated cash flows to fund its operations for at least the next 12 months
-- 缺口：毛利率趋势及盈亏平衡时间表
-- 缺口：运营杠杆或规模化后的单位经济模型
-- 缺口：管理层对盈利路径的指引
-- 证伪条件：现金跑道降至12个月以下且无融资安排
-- 证伪条件：收入增速大幅放缓或客户流失导致收入下降
+- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 5,960,000 for 2026-07-01 to 2026-09-30; form 10-Q filed 2026-11-09, accession 0001193125-26-453604
+- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 3,437,000, a change of +73.4%
+- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 37,872,000 for as of 2026-09-30; form 10-Q filed 2026-11-09
+- 支持 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -22,359,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 反证 [ev_e7e6c34680f95f60](https://data.sec.gov/api/xbrl/companyfacts/CIK0001833769.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -5,981,000 for 2026-07-01 to 2026-09-30
+- 缺口：毛利率数据以确认规模化路径
+- 缺口：未来季度收入增长指引或订单积压数据
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若下一份 10-Q 显示收入环比下滑且现金消耗加速致跑道低于 12 个月，则 pass 需降级
+- 证伪条件：若出现大额一次性订单导致 73% 增速不可持续，则增长质量存疑
 
-### counter_thesis: partial
+### counter_thesis: unknown
 
-识别到多项风险：(1)供应端——依赖单一来源磁体供应商和Benchmark，中断风险高；(2)治理——历史上存在内控重大缺陷；(3)估值——$59M市值极小，流动性风险；(4)现金消耗——月均烧钱$2.48M，15个月跑道；(5)ATM融资计划存在稀释风险。但缺乏具名竞争对手抢占份额的具体证据，替代产品威胁未量化，地缘政治风险（欧洲磁体供应商）未充分评估。
+证据段落中无任何文字对供给侧（竞争者）、需求侧（医院预算压缩）、替代路径（高场 MRI 价格下降）、地缘政治风险或估值压力进行讨论或反驳。融资风险低（跑道 15 个月），但这是背景数据非可引用证据。反论考察完全缺失，故无法评为 pass 或 partial。
 
-- 支持 [ev_ee69aac98d0a28ab](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): In the event of interruption from any of our suppliers, we may not be able to increase capacity from other sources or develop alternate or secondary sources without incurring material additional costs and substantial delays
-- 支持 [ev_09fa513934559994](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): We have in the past experienced material weaknesses in our internal control over financial reporting, and if we experience such material weaknesses in our internal control over financial reporting in the future
-- 支持 [ev_ee69aac98d0a28ab](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Third-party suppliers utilized by our manufacturer, Benchmark have and may continue to impose pricing pressures
-- 缺口：便携式MRI市场中具名竞争对手及其市场份额
-- 缺口：传统MRI厂商（如Siemens、GE、Philips）推出便携式产品的可能性评估
-- 缺口：地缘政治对欧洲磁体供应的具体影响分析
-- 缺口：估值与同行对比分析
-- 证伪条件：大型MRI厂商推出竞品便携式MRI并获FDA批准
-- 证伪条件：欧洲磁体供应商中断导致无法交付
-- 证伪条件：关键客户转向竞争产品
-- 证伪条件：融资失败导致现金不足以支撑运营
+- 缺口：竞争者（GE HealthCare Optima、Neusoft、Siemens MAGNETOM Free 等）的威胁评估
+- 缺口：医疗机构采购预算对低场 MRI 接受度的证据
+- 缺口：地缘政治（供应链出口管制、海外市场准入）风险评估
+- 缺口：当前估值相对收入增速的合理性论证
+- 证伪条件：若有具名竞争者已以更低价格或更高场强占据相同临床场景市场份额，则差异化主张受挑战
+- 证伪条件：若医保/医院采购数据显示便携 MRI 渗透率停滞，则需求假设失效
 
-### management_governance: partial
+### management_governance: unknown
 
-管理团队已披露：CEO Maria Sainz、CFO Brett Hale、COO Thomas Teisseyre。创始人Jonathan Rothberg为知名连续创业者，获总统科技创新奖章。董事会承诺合规治理。但公司曾存在财务报告内控重大缺陷，虽声称已修复，但历史记录构成治理风险。无法确认继任计划的具体内容。
+证据中无任何以可读文字呈现的管理层、董事会构成、领导层继任或治理问题信息。XBRL 标签 srt:ChiefExecutiveOfficerMember 属于标签字段，不构成可引用证据。
 
-- 支持 [ev_9ff9f094f5a8b08d](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Legacy Hyperfine was founded in 2014 by Dr. Jonathan Rothberg, a serial entrepreneur that received the Presidential Medal of Technology and Innovation in 2016
-- 支持 [ev_9ff9f094f5a8b08d](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Maria Sainz President, Chief Executive Officer and Director Brett Hale Chief Administrative Officer, Chief Financial Officer, Treasurer and Corporate Secretary
-- 支持 [ev_9ff9f094f5a8b08d](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): Our board of directors is committed to robust corporate governance practices, risk oversight, stockholder rights, corporate sustainability, ethics and compliance
-- 反证 [ev_09fa513934559994](https://www.sec.gov/Archives/edgar/data/1833769/000119312526114044/hypr-20251231.htm) (primary-document): We have in the past experienced material weaknesses in our internal controls over financial reporting that have required us to expend substantial time and effort to remediate
-- 缺口：继任计划的具体细节
-- 缺口：内控重大缺陷修复后的独立审计确认
-- 缺口：高管薪酬与股东利益对齐情况
-- 证伪条件：内控重大缺陷再次出现
-- 证伪条件：关键高管突然离职且无继任安排
-- 证伪条件：发现未披露的关联方交易或治理违规
+- 缺口：CEO/CFO 任职稳定性及任期记录
+- 缺口：董事会独立性和构成披露
+- 缺口：是否存在未解决的 SEC 调查或内部审计问题
+- 证伪条件：若代理声明或 10-K 披露高管薪酬与股东利益严重错位，则治理评分下降
+- 证伪条件：若存在未披露的关联交易（CatalyzerCorporation 相关方关系需核实），则需降级至 pending
 
 ## IAM · complete
 
@@ -4618,6 +4944,104 @@ Q3 2026 收入增长 22% 至 30.5 亿美元；2025 年收入增长 21% 至 101 �
 - 缺口：有关调查和继任情况的相关披露
 - 缺口：此前反垄断和解行为禁令义务是否完全解除的材料
 
+## JANX · complete
+
+审查记录：`state/serenity-reviews/JANX-claudecli-49174c24cbdf47d7f9ad.json`
+
+### supply_chain_map: partial
+
+证据描述了公司通过TRACTr/TRACIr/ARM三个平台开发免疫疗法候选药物，并在临床试验中针对mCRPC和自身免疫疾病患者群体，形成了平台→候选药物→临床试验的基本链条；但证据未披露任何上游原材料供应商、CMO关系或商业下游客户，链条不完整。
+
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): Janux is a clinical-stage biopharmaceutical company developing a broad pipeline of novel immunotherapies by applying its proprietary technology to its Tumor Activated T Cell Engager (TRACTr), Tumor Activated Immunomodulator (TRACIr), and Adaptive Immune Response Modulator (ARM) platforms.
+- 支持 [ev_749c5ba7a4576ec8](https://clinicaltrials.gov/study/NCT05519449) (clinicaltrials-gov): Study of JANX007 in Subjects With Metastatic Castration-Resistant Prostate Cancer (ENGAGER-PSMA-01). Highest listed phase: Phase 1.
+- 缺口：上游原材料或API供应商
+- 缺口：CMO/CDMO合作关系
+- 缺口：商业下游客户或合作伙伴具体名称
+- 缺口：供应链各节点之间的合同关系
+- 证伪条件：披露关键原材料单一来源依赖且替代周期超过12个月
+
+### chokepoint_evidence: unknown
+
+证据中没有任何关于供应集中度、替代壁垒或关键节点控制的信息。作为临床阶段药物开发商，公司不涉及半导体或AI基础设施供应链，Serenity框架所要求的卡脖子节点特征在现有证据中完全缺失，AI相关性也无从判断。
+
+- 缺口：供应集中度数据（全球供应商数量、市场份额）
+- 缺口：替代壁垒证据（切换成本、认证周期）
+- 缺口：公司在某一供应节点的独占或寡占地位
+- 证伪条件：证据显示该疗法靶点或平台存在多家具有同等能力的竞争者且已进入更高临床阶段
+
+### customer_dependency: partial
+
+XBRL数据显示2026Q3存在$9.289M的合同收入，表明有合作伙伴关系；但证据未披露任何具体合作伙伴名称、协议条款或客户采用细节。公司无商业化产品，收入来源仅能推断为合作协议，且同比下降7.1%，合作伙伴关系稳定性存疑。
+
+- 支持 [ev_a992fff68f3f90c7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001817713.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerIncludingAssessedTax): 9,289,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_a992fff68f3f90c7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001817713.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 10,000,000, a change of -7.1%.
+- 缺口：具体合作伙伴或客户名称
+- 缺口：合作协议的关键条款（里程碑付款结构）
+- 缺口：客户集中度披露
+- 缺口：下游商业采购证据
+- 证伪条件：合作伙伴公开终止协议
+- 证伪条件：里程碑付款条件已触发但未收到付款
+
+### pure_play: partial
+
+公司明确定位为专注免疫疗法的临床阶段生物制药公司，所有管线均围绕TRACTr/TRACIr/ARM平台，主题集中度高；但证据无分部收入数据，现有收入来自合作协议而非产品销售，且该收入同比下滑，无法完整评估主题收入敞口。
+
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): Janux is a clinical-stage biopharmaceutical company developing a broad pipeline of novel immunotherapies
+- 缺口：分部收入明细
+- 缺口：非免疫疗法业务的存在或缺失证明
+- 缺口：产品销售收入（目前为零）
+- 证伪条件：证据显示公司存在与免疫疗法无关的重大收入或资产业务线
+
+### multi_node_control: unknown
+
+公司拥有TRACTr、TRACIr、ARM三个技术平台和多个候选药物，但这些是药物发现平台而非Serenity框架定义的供应链节点；证据中无法找到公司控制两个相连供应链节点（如上游原材料+下游制造，或平台+分销）的具体证据。
+
+- 缺口：至少两个相连供应链节点的控制权证据
+- 缺口：垂直整合程度（如自有生产设施）
+- 缺口：上游原材料控制或独家许可
+- 证伪条件：证据显示公司所有关键制造步骤均外包且无独家协议
+
+### earnings_validation: partial
+
+准备阶段公司按现金跑道评估里程碑支撑能力。8-K明确披露截至2026年9月30日现金及短期投资$945.7M，Q3净亏损$21.6M、研发支出$30.6M；按此消耗率约每月~$1300万（YTD运营现金流-$25.035M÷9个月≈$2.78M/月，与smallCapContext一致），当前资金远超12个月门槛，可支撑多个临床项目推进至下一关键里程碑（2027H1 JANX007数据读出）。
+
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): $945.7 million in cash, cash equivalents and short-term investments supports advancement of multiple clinical-stage programs
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): Net loss was $21.6 million for the quarter ended September 30, 2026, compared to $24.3 million for the comparable period in 2025.
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): Research and development expenses were $30.6 million for the quarter ended September 30, 2026, compared to $34.6 million for the comparable period in 2025.
+- 支持 [ev_a992fff68f3f90c7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001817713.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -25,035,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
+- 缺口：具体里程碑现金需求预测
+- 缺口：未来12个月支出指引
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：披露实际现金低于年度消耗且无新融资安排
+
+### counter_thesis: partial
+
+可从证据中识别出以下反论要素：（1）所有项目均处于1期临床，临床失败率高，尚无疗效数据；（2）合作伙伴收入同比下滑7.1%，提示合作关系可能弱化；（3）mCRPC靶向疗法竞争激烈但证据中无具体竞争者信息。融资风险极低（跑道340个月，financingRisk: false），无需列为反论路径。但证据本身未对反论进行系统检验，竞争格局、地缘政治暴露和估值均缺乏来源引用，整体评估不完整。
+
+- 支持 [ev_749c5ba7a4576ec8](https://clinicaltrials.gov/study/NCT05519449) (clinicaltrials-gov): Highest listed phase: Phase 1. Overall status: RECRUITING. Start date: 2022-09-15. A registry record shows the trial exists and its stage; it does not show results, approval or revenue.
+- 支持 [ev_a30a2500fb516b74](https://clinicaltrials.gov/study/NCT05783622) (clinicaltrials-gov): Highest listed phase: Phase 1. Overall status: ACTIVE_NOT_RECRUITING.
+- 支持 [ev_a992fff68f3f90c7](https://data.sec.gov/api/xbrl/companyfacts/CIK0001817713.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 10,000,000, a change of -7.1%.
+- 缺口：mCRPC竞争格局（已上市或更高阶段竞品）
+- 缺口：PSMA靶向疗法替代路径分析
+- 缺口：估值合理性检验
+- 缺口：地缘政治或监管风险来源
+- 证伪条件：竞争性PSMA-TRACTr疗法在同适应症中取得优于JANX007的1期数据
+- 证伪条件：合作伙伴公开终止或减少里程碑付款
+- 证伪条件：FDA对TRACTr平台整体安全性发出临床暂停令
+
+### management_governance: partial
+
+8-K中CEO David Campbell, Ph.D.在职并亲自就临床进展发表声明，显示领导层稳定；但证据未涉及董事会构成、高管薪酬、内部人持股、任何监管调查或继任计划，治理信息严重不足，无法做出完整评估。
+
+- 支持 [ev_3bdc3c225f372e94](https://www.sec.gov/Archives/edgar/data/1817713/000119312526449790/janx-ex99_1.htm) (sec-8k): said David Campbell, Ph.D., President and Chief Executive Officer of Janux.
+- 缺口：董事会构成及独立性
+- 缺口：高管薪酬结构
+- 缺口：内部人持股比例
+- 缺口：任何SEC调查或法律诉讼披露
+- 缺口：继任计划
+- 证伪条件：证据披露CEO或关键高管正面临SEC调查或已辞职
+- 证伪条件：存在未解决的股东诉讼涉及重大欺诈指控
+
 ## KALA · complete
 
 审查记录：`state/serenity-reviews/KALA-claudecli-7d87b168bbf8431d453c.json`
@@ -4808,6 +5232,90 @@ CEO Tassos Gianakakos拥有超过20年生物制药领导经验，曾任MyoKardia
 - 缺口：通过需要直接相关的原始披露及完整证据
 - 证伪条件：披露SEC或DOJ调查、关键管理人员离职或继任空缺的公告
 
+## KMTS · complete
+
+审查记录：`state/serenity-reviews/KMTS-claudecli-a860d51562dc57007bfc.json`
+
+### supply_chain_map: partial
+
+证据仅揭示公司终端产品（ASSURE可穿戴ECG）及商业化营收，未披露任何上游原材料/组件供应商或下游具名客户关系，供应链图谱无法完整构建。
+
+- 支持 [ev_b71d0117853c34d4](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K233864) (fda-ai-device-list): Device: ASSURE Wearable ECG
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 33,841,000 for 2026-08-01 to 2026-10-31
+- 缺口：上游硬件/传感器组件供应商
+- 缺口：下游客户（医院、医保支付方等）的具名关系披露
+- 证伪条件：若有证据显示主要收入来自与可穿戴ECG无关的产品线，或公司实为纯代工模式无自有供应链节点
+
+### chokepoint_evidence: unknown
+
+证据中无任何关于供应集中度、市场份额或替代壁垒的具体描述。FDA清关记录仅证明产品已获监管批准，依据规则不能用于推断竞争护城河。
+
+- 缺口：全球可穿戴心脏监护市场竞争格局与份额数据
+- 缺口：技术专利或监管资质形成的替代壁垒证明
+- 缺口：与同类获批设备相比的差异化特征
+- 证伪条件：若有证据显示多家具备相同功能的设备已获FDA清关并以更低成本商业化
+
+### customer_dependency: unknown
+
+证据中无任何具名客户、采购协议或客户集中度披露，仅凭营收数字无法判断下游客户依赖关系。
+
+- 缺口：具名客户或医疗系统合作披露
+- 缺口：客户集中度（前五大客户占比）
+- 缺口：合同续签率或设备处方量数据
+- 证伪条件：若有证据显示主要客户已终止采购或转向竞争产品
+
+### pure_play: partial
+
+FDA记录与SEC营收数据共同指向单一可穿戴心电监护产品，初步支持纯玩家定位，但证据未提供业务分部细分数据，无法确认主题收入敞口比例。
+
+- 支持 [ev_b71d0117853c34d4](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K233864) (fda-ai-device-list): Manufacturer: Kestra Medical Technologies, Inc.. Device: ASSURE Wearable ECG
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 5,313,000 for 2026-08-01 to 2026-10-31
+- 缺口：业务分部营收细分（若有多条产品线）
+- 缺口：非ECG/非心脏监护收入来源的明确排除
+- 证伪条件：若分部财务数据显示主要收入来自与可穿戴心脏监护无关的业务
+
+### multi_node_control: unknown
+
+证据仅显示一款终端设备的监管清关及整体营收，无法判断公司是否控制供应链中两个及以上相连节点（如传感器制造、算法平台、数据服务等）。
+
+- 缺口：上游组件自制或垂直整合情况
+- 缺口：AI/软件算法与硬件是否为自有多节点整合的具体描述
+- 证伪条件：若有证据显示公司完全外包硬件制造且依赖单一合同制造商，仅持有品牌/销售节点
+
+### earnings_validation: partial
+
+营收同比增长50%（$33.8M vs $22.6M，均有具体日期）提供了实际财务数据支持商业化进展；但当期净亏损$36M，且6个月经营现金流出$52.8M已超过期末现金余额$45.1M，当前现金不足半年营运资金，融资风险实质性制约论点。
+
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 33,841,000 for 2026-08-01 to 2026-10-31
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Same quarter a year earlier (2025-08-01 to 2025-10-31): 22,565,000, a change of +50.0%
+- 反证 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -52,775,000 for 2026-05-01 to 2026-10-31
+- 反证 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 45,149,000 for as of 2026-10-31
+- 缺口：盈利路径或经营现金流转正时间表
+- 缺口：新融资安排（债务或股权）的具体披露
+- 证伪条件：若有证据显示营收增速已显著放缓或季度收入环比下降，以及现金余额已低于单季度烧钱量
+
+### counter_thesis: partial
+
+证据揭示具体、可量化的融资风险：$45.1M现金对比$52.8M的半年经营现金流出，意味着不足半年的营运资金，近期股权融资（及由此带来的稀释）高度可能。这是一个有数字支撑的反论点。但证据不涵盖竞争替代、医保报销政策变化、地缘政治或需求侧压力测试，压力测试不完整。
+
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -35,997,000 for 2026-08-01 to 2026-10-31
+- 支持 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -52,775,000 for 2026-05-01 to 2026-10-31
+- 反证 [ev_a5bca328f82619bc](https://data.sec.gov/api/xbrl/companyfacts/CIK0001877184.json) (sec-companyfacts): Same quarter a year earlier (2025-08-01 to 2025-10-31): 22,565,000, a change of +50.0%
+- 缺口：竞争对手市场份额变化或新进入者威胁
+- 缺口：医保报销政策及CPT代码覆盖风险
+- 缺口：地缘政治/供应链中断情景分析
+- 缺口：估值相对可比公司的合理性检验
+- 证伪条件：若有证据显示竞争对手已以更低成本获批同类设备并赢得同类医院客户，或主要支付方已下调报销比例
+
+### management_governance: unknown
+
+证据中完全没有关于管理层构成、任期稳定性、董事会独立性或薪酬治理的信息，无法作出任何判断。
+
+- 缺口：管理层背景与任期披露
+- 缺口：董事会独立董事占比
+- 缺口：是否存在未解决的监管调查或继任风险
+- 证伪条件：若有证据显示CEO或关键管理层在证据期内突然离职，或存在未披露的利益冲突/SEC调查
+
 ## MDT · complete
 
 审查记录：`state/serenity-reviews/MDT-claudecli-12b8b0c1256843a42f24.json`
@@ -4898,122 +5406,187 @@ XBRL数据确认MDT 2026年Q1（截至7月31日）收入$97.56亿、净利润$14
 - 缺口：引用不存在或原文无法匹配
 - 证伪条件：若出现SEC调查、高管突然离职或审计意见保留，则需降级
 
-## MRNA · complete
+## MGTX · complete
 
-审查记录：`state/serenity-reviews/MRNA-claudecli-39034579f9e83c981292.json`
+审查记录：`state/serenity-reviews/MGTX-claudecli-598ae7c44e617524bf57.json`
 
 ### supply_chain_map: partial
 
-证据列出了下游客户（FFF Enterprises、Cardinal Health、加拿大政府、英国UKHSA、日本厚生省等政府机构）及产品线（COVID-19疫苗、RSV疫苗），但缺乏对上游关键原料（脂质纳米颗粒、核苷酸、质粒DNA等）供应商的具体描述。10-Q仅泛泛提及第三方供应商和制造商，未具体列出。
+证据显示公司为垂直整合基因药物公司，伦敦有商业制造许可，下游披露了礼来公司授权合作，但上游（AAV载体原材料、细胞基质等）供应商完全缺失，链条不完整。
 
-- 支持 [ev_a773f7aef015c0e1](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:FFFEnterprisesMember us-gaap:CustomerConcentrationRiskMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_a773f7aef015c0e1](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:CardinalHealthMember us-gaap:CustomerConcentrationRiskMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_f22b0b34a58efbf6](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): our ability to successfully contract with third-party suppliers, distributors and manufacturers
-- 支持 [ev_3a86fb8c85c697e8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:COVID19Member 2025-01-01 2025-12-31 0001682852 mrna:COVID19Member 2024-01-01 2024-12-31
-- 缺口：上游脂质纳米颗粒(LNP)供应商名称及集中度
-- 缺口：核苷酸及mRNA原料供应商详细信息
-- 缺口：CDMO/制造合作方的具体合同或依赖关系
-- 证伪条件：发现Moderna已完全垂直整合上游原料生产，无需外部供应商
-- 证伪条件：发现上游供应商极为分散，无集中风险
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): vertically integrated, clinical stage genetic medicines company
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): MeiraGTx holds a commercial license for its London, U.K. manufacturing facility
+- 支持 [ev_8b5d8c0be8019655](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (primary-document): MeiraGTx has granted Eli Lilly and Company (Lilly) worldwide exclusive rights to AAV-AIPL1
+- 缺口：上游AAV载体原材料供应商名称及集中度
+- 缺口：细胞培养基质、质粒DNA等关键投入品的来源
+- 缺口：终端患者/付款方渠道的详细描述
+- 证伪条件：若上游原材料完全依赖单一供应商且无替代，则供应链脆弱性可能重新定性本评级
 
-### chokepoint_evidence: fail
+### chokepoint_evidence: unknown
 
-证据中没有显示Moderna控制任何供应链瓶颈节点。Moderna是mRNA疫苗的制造商和销售方，但mRNA技术本身有多个竞争者（BioNTech/Pfizer、CureVac等）。$90B市值的大型药企不符合aleabit方法中的'供应集中度'或'替代壁垒'标准。NVIDIA Nemotron新闻提及Therna做mRNA设计，说明mRNA领域存在多个参与者。
+证据中无任何关于全球供应集中度、垄断或双头垄断控制、替代壁垒或多年替换周期的具体数据，无法评估卡脖子地位。公司的基因治疗技术专有性未以供应链集中度指标呈现。
 
-- 反证 [ev_2902f3f1b8cf0f67](https://nvidianews.nvidia.com/news/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents) (news-feed): Therna collaborated with NVIDIA to post-train Nemotron for agentic mRNA therapeutic design
-- 反证 [ev_954bcfab2ea956c8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000205/mrna-20261113.htm) (primary-document): current and any related future litigation proceedings with Pfizer, Inc., BioNTech SE and related parties
-- 缺口：Moderna在mRNA供应链中的全球市场份额数据
-- 缺口：mRNA疫苗原料（如伪尿苷、LNP）的全球供应商集中度分析
-- 缺口：替代mRNA平台技术的可行性与时间线
-- 证伪条件：证明Moderna拥有某个不可替代的专利原料或工艺节点，全球仅1-2家供应商
+- 缺口：全球AAV制造商数量及公司市场份额
+- 缺口：RPGR/AIPL1基因治疗特定技术的替代路径及切换时间
+- 缺口：监管批准资质作为进入壁垒的量化描述
+- 证伪条件：若存在多家具备同等AAV制造和递送能力的竞争对手且无长期切换成本，则卡脖子论点不成立
 
-### customer_dependency: unknown
+### customer_dependency: partial
 
-10-K的XBRL标签显示客户集中风险披露，包括FFF Enterprises、Cardinal Health、加拿大政府、英国UKHSA、日本厚生省、墨西哥Medistik、韩国Boryung、台湾FDA等。但这些仅是XBRL标签，缺乏具体收入金额或百分比的引用。合作方面有Merck（个性化癌症疫苗）、Vertex、Blackstone的披露。
+披露了与礼来公司的具体授权交易（首付7500万美元），为已确认的下游依存关系，但产品尚未获批上市，无商业终端客户采用数据，合作仅覆盖单一管线（AAV-AIPL1）。
 
-- 支持 [ev_a773f7aef015c0e1](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:PublicWorksAndGovernmentServicesCanadaMember us-gaap:CustomerConcentrationRiskMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_a773f7aef015c0e1](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:UKHealthSecurityAgencyMember us-gaap:CustomerConcentrationRiskMember us-gaap:RevenueFromContractWithCustomerMember
-- 支持 [ev_67cf91dba89cbf77](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm) (primary-document): mrna:PersonalizedMRNACancerVaccinesPCVCollaborationAndLicenseAgreementWithMerckSharpAndDohmeCorpMember
-- 缺口：各主要客户的具体收入占比数据
-- 缺口：长期供应协议(APAs)的具体条款和金额
-- 缺口：2026年新签订的政府合同详情
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：发现主要政府客户未续签2027年合同
-- 证伪条件：发现FFF Enterprises或Cardinal Health已转向竞争对手产品
+- 支持 [ev_8b5d8c0be8019655](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (primary-document): MeiraGTx has granted Eli Lilly and Company (Lilly) worldwide exclusive rights to AAV-AIPL1
+- 支持 [ev_8b5d8c0be8019655](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (primary-document): MeiraGTx received an upfront payment of $75 million eligible to receive over $400 million in total milestone payments
+- 缺口：bota-vec商业上市后的医院/眼科中心客户采用数据
+- 缺口：礼来之外的第二个已披露合作方或客户
+- 缺口：医保/付款方覆盖协议
+- 证伪条件：若bota-vec在EMA/FDA审批中被拒绝，则唯一近期商业化路径断裂，客户依存论点大幅削弱
 
-### pure_play: partial
+### pure_play: pass
 
-Moderna几乎100%收入来自mRNA平台产品。收入分为COVID-19疫苗和RSV疫苗两个主要产品线，加上少量合作收入、拨款和许可费。所有业务均围绕mRNA技术，是典型的纯mRNA平台公司。但注意：mRNA药物开发是否属于'AI医药'主题需要更多证据。
+全部管线（XLRP、口干症、肥胖症、干性AMD等）均属基因治疗/遗传医学范畴，礼来合作收入亦来自基因治疗资产授权，业务无多元化分散，主题纯度高。
 
-- 支持 [ev_2ae172e085c453b0](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Net product sales $ 1,273 $ 973 $ 1,719 $ 1,172
-- 支持 [ev_72f7d78a50f7dd9d](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): mrna:COVID19Member 2026-07-01 2026-09-30 0001682852 mrna:COVID19Member 2025-07-01 2025-09-30
-- 支持 [ev_72f7d78a50f7dd9d](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): mrna:RSVMember 2026-07-01 2026-09-30 0001682852 mrna:RSVMember 2025-07-01 2025-09-30
-- 支持 [ev_2ae172e085c453b0](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Other revenue 40 43 128 94
-- 缺口：AI在Moderna药物研发流程中的具体应用占比
-- 缺口：mRNA技术与AI drug discovery主题的直接关联证据
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：发现Moderna有大量非mRNA业务收入
-- 证伪条件：发现Moderna已经收购传统小分子药企，大幅分散业务
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): vertically integrated, clinical stage genetic medicines company
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): Using our internal and partnered AI technology, we have developed proprietary intravitreal capsids and strong cell specific promoters
+- 证伪条件：若公司披露非基因治疗的重大营收来源或战略并购，则纯粹性评级需降级
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-证据中未显示Moderna控制两个或以上相连的供应链节点。Moderna拥有mRNA设计、制造和商业化能力，但这属于单一企业的垂直整合，不等同于控制供应链上的多个瓶颈节点。缺乏Moderna控制上游关键原料或下游分销渠道瓶颈的证据。
+证据显示公司同时控制研发/IP节点和商业GMP制造节点（伦敦制造、Shannon质控），构成同一供应链上两个相连节点，且已完成PPQ商业验证。但无证据显示控制上游原材料或下游分销等额外节点。
 
-- 缺口：Moderna在LNP递送系统上的专有控制力证据
-- 缺口：Moderna是否控制关键原料（如伪尿苷修饰核苷酸）的生产
-- 缺口：Moderna制造能力相对全球mRNA产能的占比
-- 证伪条件：证明Moderna拥有LNP配方专利且无替代方案，同时控制mRNA生产关键原料
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): As the commercial manufacturer of bota-vec, MeiraGTx has successfully completed process performance qualification (PPQ)
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): MeiraGTx holds a commercial license for its London, U.K. manufacturing facility and a commercial license for its QC facility in Shannon, Ireland
+- 缺口：上游原材料节点控制的证据
+- 缺口：分销/患者给药渠道的直接控制证据
+- 缺口：对第三方CDMO依赖程度的说明
+- 证伪条件：若关键制造步骤外包给单一CDMO且公司无替代能力，则多节点控制声明不实
 
 ### earnings_validation: partial
 
-Q3 2026实际财务数据充分：收入$1.313B（同比+29.2%），净利润$162M（去年同期亏损$200M），实现季度盈利。净产品销售$1.273B。总资产$13.468B，现金+投资合计约$7.976B。但YTD经营现金流为-$2.715B，新增$2.958B可转换债券。财务数据支持公司仍有充足运营资金。
+公司处于准备阶段，以里程碑资金充足性判断。礼来首付款7500万美元为近期实际收入，但证据中无可引用的当前现金余额；2023年XBRL显示历史净亏损4430万美元，但该数据已逾三年。MAA申请预计2026年12月提交、BLA预计2027年Q1提交，近期里程碑资金需求在礼来交易后有据可查的支撑，但无法从证据中引用36.7个月跑道数据，因此评级为部分通过。
+
+- 支持 [ev_8b5d8c0be8019655](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (primary-document): MeiraGTx received an upfront payment of $75 million eligible to receive over $400 million in total milestone payments
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): Submission of Marketing Authorisation Application (MAA) to the European Medicines Agency (EMA) for botaretigene sparoparvovec (bota-vec) for the treatment of X-linked retinitis pigmentosa (XLRP) expected in December 2026
+- 反证 [ev_f0b20b0f9fde2d8d](https://data.sec.gov/api/xbrl/companyfacts/CIK0001735438.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -44,297,000 for 2023-07-01 to 2023-09-30
+- 反证 [ev_f0b20b0f9fde2d8d](https://data.sec.gov/api/xbrl/companyfacts/CIK0001735438.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 63,365,000 for as of 2023-09-30
+- 缺口：2026年Q3末现金余额的可引用来源（证据中未直接给出）
+- 缺口：当前季度运营烧钱速率的引用数据
+- 缺口：商业化前资本支出计划明细
+- 证伪条件：若当前现金余额低于12个月烧钱额且无已披露融资安排，则里程碑资金充足性论点不成立
+
+### counter_thesis: unknown
+
+证据中可识别的反命题包括：患者群体小（美国+欧盟仅约2万人，限制商业规模）、bota-vec的BLA尚未提交（监管获批不确定性）、XLRP目前无已批准疗法（市场接受度未经验证）。融资风险低（36.7个月跑道，financingRisk=false），无需标注稀释路径。但证据中无具体竞争对手夺取份额、无地缘政治风险分析、无估值压力测试，反命题检验不完整。
+
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): There are more than 20,000 XLRP-RPGR patients in the U.S. and EU alone
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): XLRP is a rare inherited retinal disease with early onset and progressive degeneration to complete blindness by the third decade of life, with no currently approved treatment options
+- 缺口：具体命名的竞争基因疗法产品或竞争公司
+- 缺口：估值倍数与同类基因治疗公司的横向对比
+- 缺口：地缘政治风险（制造地点英国/爱尔兰的监管或供应链风险）
+- 缺口：AAV递送平台的技术替代路径（如CRISPR/碱基编辑等）
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：若EMA或FDA拒绝bota-vec申请，则近期商业化论点失效
+- 证伪条件：若竞争性基因疗法（如来自Spark/Novartis/REGENXBIO的RPGR项目）获批并抢占市场，则市场规模假设受损
+
+### management_governance: partial
+
+证据确认了CEO Alexandria Forbes博士的在职状态，并披露了两项新任命（John Knighton任EVP制造与供应链，Alan Sebulsky加入董事会），表明管理层稳定且近期有强化动作。但无董事会独立性、高管薪酬结构、股权激励或任何进行中调查/接班人问题的信息，治理细节不足以全面评估。
+
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): Strengthened leadership with the appointment of John Knighton as Executive Vice President of Global Manufacturing and Supply Chain and Alan M. Sebulsky to the Board of Directors
+- 支持 [ev_e433f10b7c9ef4fa](https://www.sec.gov/Archives/edgar/data/1735438/000110465926125910/mgtx-ex99d1.htm) (sec-8k): said Alexandria Forbes, Ph.D., president and chief executive officer of MeiraGTx
+- 缺口：董事会独立董事比例及委员会构成
+- 缺口：创始人/大股东持股结构与投票权
+- 缺口：高管任期及近期离职情况
+- 缺口：审计或合规方面的未决事项
+- 证伪条件：若CEO或关键科学负责人离职且无继任披露，则管理层连续性评级降级
+- 证伪条件：若存在未披露的SEC调查或公司治理纠纷，则本gate须降为pending
+
+## MRNA · complete
+
+审查记录：`state/serenity-reviews/MRNA-claudecli-a7058e9d131ccc5a20d0.json`
+
+### supply_chain_map: unknown
+
+证据中无任何关于上游原材料供应商（脂质纳米粒子、mRNA合成试剂等）、生产流程或下游分销渠道的叙述性描述。可引用的主要证据仅包含财务数字，不能构建供应链图谱。
 
 - 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 1,313,000,000 for 2026-07-01 to 2026-09-30
+- 缺口：上游原料供应商（脂质、帽类似物、酶）的叙述性披露
+- 缺口：制造合作方或CMO关系
+- 缺口：下游分销渠道的合同描述
+- 证伪条件：若原料供应商高度分散（无单一依赖节点），则难以识别任何上游卡点
+
+### chokepoint_evidence: unknown
+
+证据中没有任何关于供应集中度、替代壁垒或专有技术护城河的具体叙述。Moderna属于药物研发商而非半导体/AI供应链节点，现有证据仅有财务数字，无法支持卡点假说。
+
+- 缺口：mRNA平台专利独占性或许可壁垒的披露
+- 缺口：全球供应集中度数据（如LNP供应商数量）
+- 缺口：替代路径及其时间周期的分析
+- 证伪条件：若BioNTech、Pfizer拥有同等mRNA能力，则不存在单一西方上市企业垄断该节点的前提
+
+### customer_dependency: partial
+
+10-K XBRL结构数据中出现FFF Enterprises、Cardinal Health、Public Works and Government Services Canada、UK Health Security Agency等客户集中风险成员标签，表明存在重要客户关系披露；但这些均为XBRL标签，非叙述性文本，无百分比或合同金额可引用，故仅为partial。
+
+- 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 1,313,000,000 for 2026-07-01 to 2026-09-30
+- 缺口：各主要客户收入占比的叙述性披露
+- 缺口：关键客户合同条款（期限、续签条件）
+- 缺口：政府采购合同是否具有排他性
+- 证伪条件：若FFF Enterprises或Cardinal Health已终止或大幅削减采购合同，则客户依存度叙述成立
+
+### pure_play: partial
+
+XBRL标签显示收入来源包含COVID-19和RSV两条mRNA产品线（mrna:COVID19Member、mrna:RSVMember），Moderna业务高度集中于mRNA疗法，无其他主要业务段迹象；但证据中无分部收入占比的叙述性数字可引用，故为partial。
+
+- 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 583,000,000 for 2026-07-01 to 2026-09-30
+- 缺口：各产品线收入占总收入比例的叙述性披露
+- 缺口：非mRNA业务（如授权、合作）的营收贡献
+- 证伪条件：若非COVID/RSV收入占比超过50%，则纯正mRNA主题暴露度将打折扣
+
+### multi_node_control: unknown
+
+证据中无任何关于Moderna控制供应链上多个相互关联节点（如原料合成+LNP制造+灌装封装）的叙述性描述。公司定位为药物开发商，当前证据无法支持多节点整合论断。
+
+- 缺口：公司是否自有LNP或原料合成能力的披露
+- 缺口：垂直整合程度（研发→原料→制造→分销）的说明
+- 缺口：是否控制关键中间体供应的证据
+- 证伪条件：若Moderna主要依赖第三方CMO完成制造，则多节点控制假说不成立
+
+### earnings_validation: partial
+
+2026年Q3实现净利润1.62亿美元、营收同比增长29.2%，提供了有日期的实际财务结果，部分验证商业化mRNA疫苗论点；但YTD经营现金流为-27.15亿美元，期末现金仅11.95亿美元，若年化消耗则账面现金不足4个月，现金跑道令人担忧，构成重大不确定性，故仅为partial。
+
+- 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 162,000,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 1,016,000,000, a change of +29.2%
-- 支持 [ev_2ae172e085c453b0](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Net income (loss) $ 162 $ ( 200 ) $ ( 1,963 ) $ ( 1,996 )
-- 支持 [ev_c6fc1c3c44e43f4d](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Cash and cash equivalents $ 1,195 $ 2,595 Investments 3,976 3,204 Accounts receivable, net 1,367
-- 支持 [ev_c6fc1c3c44e43f4d](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Convertible notes 2,958 — Other non-current liabilities 285 285 Total liabilities 6,631 3,688
 - 反证 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -2,715,000,000 for 2026-01-01 to 2026-09-30
-- 反证 [ev_2ae172e085c453b0](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Cost of sales 318 207 1,366 416
-- 缺口：2026全年收入指引及管理层对2027年展望
-- 缺口：COVID-19与RSV各自的具体收入拆分金额
-- 缺口：毛利率趋势分析
-- 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：Q4 2026收入大幅低于Q3，表明季节性后无增长动力
-- 证伪条件：现金消耗速度加剧导致需要额外稀释性融资
+- 反证 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 1,195,000,000 for as of 2026-09-30
+- 缺口：全年收入指引或管理层预期的叙述性披露
+- 缺口：Q4季节性收入模式的说明（以判断YTD现金流是否为季节性低点）
+- 缺口：可用流动资金总额（含有价证券）的叙述性描述
+- 证伪条件：若2026年全年经营现金流仍为大幅负值且无新融资，则现金跑道不足将成为实质性风险
 
 ### counter_thesis: partial
 
-部分反面论点已有证据支持：(1)YTD经营现金流为负$2.715B，尽管Q3盈利但全年仍在消耗现金；(2)新增$2.958B可转换债券，增加了杠杆和潜在稀释；(3)与Pfizer/BioNTech及Arbutus的专利诉讼仍在进行中；(4)首席法务官Klinger离职，诉讼管理可能受影响；(5)mRNA领域竞争加剧（Therna等新进入者）。但缺乏对COVID疫苗需求下降风险、地缘政治风险、估值角度的系统压力测试。
+主要证据中可提取的反论点包括：现金消耗速度（YTD经营现金流-27.15亿美元）与现金余额（11.95亿美元）严重失配，R&D支出单季高达5.83亿美元；但证据中缺乏竞争者蚕食市场份额、地缘政治风险（如mRNA知识产权争议）、COVID需求下滑具体数据等的叙述性分析，故反论点考察不完整，仅为partial。
 
 - 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -2,715,000,000 for 2026-01-01 to 2026-09-30
-- 支持 [ev_954bcfab2ea956c8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000205/mrna-20261113.htm) (primary-document): current and any related future litigation proceedings with Pfizer, Inc., BioNTech SE and related parties
-- 支持 [ev_954bcfab2ea956c8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000205/mrna-20261113.htm) (primary-document): current and any related future litigation proceedings with Arbutus Biopharma Corporation and Genevant Sciences, GmbH
-- 支持 [ev_d0c5bd88e36970e2](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000208/mrna-20261109.htm) (primary-document): The Amendment reduces the applicable interest rate margins for the initial term loans and delayed draw term loans by 0.75 percentage points
-- 反证 [ev_2ae172e085c453b0](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm) (primary-document): Research and development 583 801 1,883 2,357
-- 缺口：COVID-19疫苗需求长期可持续性分析
-- 缺口：mRNA平台在肿瘤领域（intismeran等）的竞争格局
-- 缺口：估值与同行（BioNTech、Pfizer疫苗业务）的系统性对比
-- 缺口：地缘政治风险（如政府疫苗采购政策变化）的深入分析
-- 证伪条件：WHO宣布COVID-19不再需要年度接种，疫苗需求崩塌
-- 证伪条件：专利诉讼败诉导致巨额赔偿或关键专利失效
-- 证伪条件：intismeran III期临床失败，肿瘤管线价值归零
-- 证伪条件：可转换债券转股大幅稀释现有股东
+- 支持 [ev_03d3cc0f752ca4f1](https://data.sec.gov/api/xbrl/companyfacts/CIK0001682852.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 1,195,000,000 for as of 2026-09-30
+- 缺口：竞争对手（Pfizer/BioNTech）市场份额变化的具体数据
+- 缺口：COVID-19疫苗需求长期趋势分析
+- 缺口：地缘政治风险（如中国市场准入、欧盟监管）的叙述性讨论
+- 缺口：估值压力（Mega cap市值与当前盈利能力对比）的披露
+- 证伪条件：若COVID疫苗年需求大幅萎缩且mRNA癌症疫苗尚未商业化，则盈利可持续性假设不成立
+- 证伪条件：若未来12个月内无新融资且经营现金流仍为负，则现金耗尽风险成为实质性反论点
 
 ### management_governance: unknown
 
-证据显示首席法务官Shannon Thyme Klinger已签署退休协议，将离职。CFO James M. Mock正常签署多份SEC文件。Klinger的离职发生在公司与Pfizer/BioNTech及Arbutus的关键专利诉讼期间，法务领导层的更替是治理风险。信贷协议修订由Ares Capital进行，利率降低0.75个百分点，显示贷款方对公司信用的认可。但缺乏CEO及董事会整体治理评估。
+证据中无任何关于管理层构成、CEO/CFO任期、董事会独立性、高管薪酬结构或任何内部调查的叙述性披露，无法对治理状况作出评估。
 
-- 支持 [ev_b284b3c261799400](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000194/mrna-20261106.htm) (primary-document): MODERNA, INC. Date: November 6, 2026 By: /s/ James M. Mock James M. Mock Chief Financial Officer
-- 反证 [ev_954bcfab2ea956c8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000205/mrna-20261113.htm) (primary-document): Until the Retirement Date, Ms. Klinger will continue to receive her current base salary and benefits and to vest in any outstanding equity awards
-- 反证 [ev_954bcfab2ea956c8](https://www.sec.gov/Archives/edgar/data/1682852/000168285226000205/mrna-20261113.htm) (primary-document): Ms. Klinger will receive severance payments paid out in substantially equal biweekly installments over the twelve months following the Retirement Date in an aggregate amount of $1,628,300
-- 缺口：CEO Stéphane Bancel的治理评估及近期表态
-- 缺口：董事会组成及独立性分析
-- 缺口：Klinger离职后法务团队继任安排
-- 缺口：内部人交易（Form 4）的近期趋势
-- 缺口：引用不存在或原文无法匹配
-- 证伪条件：发现CEO或其他C-suite高管近期大量抛售股票
-- 证伪条件：发现董事会调查或SEC执法行动
+- 缺口：CEO及核心高管任期与继任计划的披露
+- 缺口：董事会独立性及委员会构成
+- 缺口：内部人持股情况及近期Form 4交易
+- 缺口：是否存在未决监管调查或法律纠纷
+- 证伪条件：若存在高管离职潮或未解决的SEC调查，则治理风险将升级为pending/partial
 
 ## NAUT · complete
 
@@ -5110,6 +5683,100 @@ NAUT仅有一个报告分部（ReportableSegment），前瞻性声明明确围�
 - 证伪条件：发现关键高管近期离职或正在接受SEC调查
 - 证伪条件：治理结构存在严重缺陷（如创始人过度控制无制衡）
 
+## NRIX · complete
+
+审查记录：`state/serenity-reviews/NRIX-claudecli-e6281f08d3bf9a6e60f7.json`
+
+### supply_chain_map: partial
+
+证据列出了下游合作伙伴（Roche、Gilead、Sanofi、Pfizer）以及公司的 DEL-AI 平台和管线候选药物，构成基本链条。但上游原材料投入和制造合同方完全未披露，链条不完整。
+
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): bexobrutideg (NX-5948), which is in late-stage clinical development under a co-development and co-commercialization collaboration with F. Hoffmann-La Roche Ltd. and Genentech, Inc. (Roche)
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential benefits of our arrangements with Gilead Sciences, Inc., Sanofi S.A., Seagen Inc. (now a part of Pfizer Inc.) and Roche
+- 缺口：上游原料供应商未披露
+- 缺口：制造外包合作方未命名
+- 证伪条件：若上游供应商高度集中则改变链条风险评估
+
+### chokepoint_evidence: unknown
+
+证据仅提及 DEL-AI 平台的潜在优势，未提供供应集中度数据或替代壁垒量化信息，AI 相关性本身不构成卡口证据。
+
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential advantages of our DEL-AI platform, our drug candidates and degrader antibody conjugates (DACs)
+- 缺口：全球 DEL 平台供应商市场份额
+- 缺口：蛋白降解赛道竞争格局数据
+- 缺口：替代技术转换成本量化
+- 证伪条件：若多家竞争对手拥有同等 DEL 平台能力则本门直接失败
+
+### customer_dependency: partial
+
+XBRL 确认四家合作方有活跃协议，Q3 2026 收入同比+8426%，证明里程碑付款正在触发。但所有收入为合作/授权性质，无商业化产品客户采用证据。
+
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential benefits of our arrangements with Gilead Sciences, Inc., Sanofi S.A., Seagen Inc. (now a part of Pfizer Inc.) and Roche
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 673,064,000 for 2026-06-01 to 2026-08-31
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Same quarter a year earlier (2025-06-01 to 2025-08-31): 7,894,000, a change of +8426.3%
+- 缺口：各协议触发里程碑的具体条款
+- 缺口：商业化产品客户采用数据不存在
+- 缺口：各合作方收入贡献占比未拆分
+- 证伪条件：若主要合作方正式终止协议则该门降级为 fail
+
+### pure_play: partial
+
+证据显示公司专注于 DEL-AI 平台、蛋白降解和 DAC，XBRL 中仅出现一个业务板块标识，无多元化业务迹象。但无明确的板块收入拆分，无法确认主题收入敞口百分比。
+
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the extent to which our scientific approach, our DEL-AI platform, protein degradation, antibody-drug conjugation, and DACs may potentially address a broad range of diseases
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 79,260,000 for 2026-06-01 to 2026-08-31
+- 缺口：明确的业务板块收入拆分表
+- 缺口：非药物发现业务是否存在的披露
+- 证伪条件：若存在未披露的非相关业务板块则纯玩级别将下调
+
+### multi_node_control: unknown
+
+证据提及 DEL-AI 平台和 DAC 两个技术节点，但无公司在这两个节点拥有独家控制或排他性供给能力的陈述，技术多样性不等于供应链节点控制。
+
+- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential advantages of our DEL-AI platform, our drug candidates and degrader antibody conjugates (DACs)
+- 缺口：各节点市场份额或独占性证据
+- 缺口：节点间物理依存关系描述
+- 缺口：与竞争对手节点控制对比
+- 证伪条件：若 DAC 或 DEL 平台已被多家竞争方同等商业化则多节点控制论点不成立
+
+### earnings_validation: partial
+
+10-Q（截至 2026-08-31）提供实际财务数据：单季收入 $6.73 亿（同比+8426%），净利润 $5.50 亿，年初至今经营现金流 +$4.47 亿，期末现金 $7.20 亿，均为已提交 SEC 的申报数据，有力支撑合作进展的论点。公司属于合作/里程碑驱动模式，当前财务表现符合此业务模型的正面验证标准。
+
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 673,064,000 for 2026-06-01 to 2026-08-31; form 10-Q filed 2026-10-13
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 549,807,000 for 2026-06-01 to 2026-08-31; form 10-Q filed 2026-10-13
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 720,242,000 for as of 2026-08-31; form 10-Q filed 2026-10-13
+- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 447,144,000 for 2025-12-01 to 2026-08-31 (year-to-date total as reported)
+- 缺口：收入来源拆分（哪家合作方触发了里程碑）
+- 缺口：下一个里程碑节点的披露
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：若 Q3 大额收入为一次性里程碑且后续无可见管线里程碑则持续性受质疑
+
+### counter_thesis: partial
+
+10-Q 披露了临床失败风险、融资需求风险和监管风险，但均为通用风险因素措辞，不构成具体反例证据。核心反论（bexobrutideg 对 Roche 单一合作方高度依赖、里程碑型收入不可重复性）可从证据结构推断，但无具体竞争对手夺取市场份额或客户流失的引用事实。
+
+- 支持 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): We have never generated revenue from product sales and may never be profitable.
+- 支持 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): If serious adverse events, undesirable side effects or unexpected characteristics are identified during the development of any drug candidates we may develop, we may need to abandon or limit our further clinical development of those drug candidates.
+- 反证 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): We will need substantial additional funding. If we are unable to raise capital when needed, we may be required to delay, limit, reduce or terminate our research or product development programs
+- 缺口：竞争对手蛋白降解平台具体进展对比
+- 缺口：bexobrutideg 竞争 BTK 降解剂数据
+- 缺口：Roche 协议终止条款具体披露
+- 缺口：估值相对于管线 rNPV 的合理性压测
+- 证伪条件：若 bexobrutideg 关键临床试验失败则论文核心依据被推翻
+- 证伪条件：若 Roche 触发协议终止则 Q3 里程碑收入模式不可重复
+- 证伪条件：若竞争降解剂已获批并侵蚀 BTK 市场则需重评估
+
+### management_governance: unknown
+
+提供的证据（XBRL 财务数据、10-Q 封面和风险因素）中无任何关于管理层身份、任期、薪酬结构、董事会构成或公司治理问题的信息，无法对该门作出任何方向性判断。
+
+- 缺口：管理层姓名及任期信息
+- 缺口：董事会独立性和构成
+- 缺口：是否存在未解决监管调查或继任风险
+- 缺口：高管薪酬与股东利益对齐情况
+- 证伪条件：若存在 SEC 调查、关键高管离职或重大利益冲突则该门降至 pending 或 fail
+
 ## NTRA · complete
 
 审查记录：`state/serenity-reviews/NTRA-claude-904949e70cc76b045900.json`
@@ -5175,6 +5842,92 @@ AI 用于 Panorama 检测的结果判定，是诊断业务中的辅助组件，�
 - 缺口：足以判断是否存在未结调查的资料
 - 缺口：足以判断 CEO、CFO 或董事会主席是否存在未解决继任事项的资料
 - 缺口：关联方投资的支持性原文
+
+## NVCT · complete
+
+审查记录：`state/serenity-reviews/NVCT-claudecli-0c08039ffb2bd7e4d249.json`
+
+### supply_chain_map: partial
+
+上游授权方（Haisco）和公司产品（NXP100/NXP200/NXP900）有所描述，但下游用户（医院、患者、处方医生）及制造/分发链条无具体披露，供应链仅部分可见。
+
+- 支持 [ev_5cfa752c0c6b01f0](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Completed in licensing of two potentially best-in-class drug candidates from Haisco Pharmaceutical Group
+- 支持 [ev_cc2153775d439328](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Nuvectis Pharma, Inc. is a clinical stage biopharmaceutical company focused on the development of innovative therapies for the treatment of immune complement-related conditions and oncology
+- 缺口：制造合同伙伴或CMO披露
+- 缺口：下游医院/支付方/处方医生关系
+- 缺口：原材料/API供应商信息
+- 证伪条件：发现Nuvectis自主生产或拥有多层供应链节点的证据
+
+### chokepoint_evidence: unknown
+
+证据文件中无任何供应集中度或替代壁垒的数据。ciprocopan相对竞争品的治疗差异化（剂型便利）属于临床区分，而非供应链瓶颈。Serenity方法要求具体的供应集中或替代壁垒，本包中无此类证据。
+
+- 缺口：全球供应商数量/市占率数据
+- 缺口：关键原材料或API的集中度证明
+- 缺口：竞争对手替代所需的切换成本或认证时间
+- 证伪条件：发现多家可快速替代NXP100供应的CFBi原材料供应商
+
+### customer_dependency: unknown
+
+NXP100已于2026年7月在中国获批PNH适应症，但证据中无任何商业客户采用记录、处方量或销售数据。FDA审批路径尚在讨论中，美国商业化未启动，无法确认下游客户依赖关系。
+
+- 支持 [ev_4840fe1fdc751d63](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (sec-8k): ciprocopan achieved its first global approval (in China), for the treatment of patients with PNH previously untreated with complement inhibitors
+- 缺口：中国商业化后的处方量或患者数量
+- 缺口：与医院/支付方的合作协议
+- 缺口：美国FDA批准或NDA/BLA提交记录
+- 证伪条件：发现Haisco已独立在中国商业化导致Nuvectis无实际客户控制权的证据
+
+### pure_play: unknown
+
+公司全部管线（NXP100补体抑制剂、NXP200 BRAF抑制剂、NXP900 SRC激酶抑制剂）均集中于临床阶段药物开发，无非医疗业务或多元化业务段，属于纯粹临床期生物制药。
+
+- 缺口：引用不存在或原文无法匹配
+- 证伪条件：发现公司持有非医疗/非药物开发业务的证据
+
+### multi_node_control: unknown
+
+证据中无公司控制两个或以上相连供应链节点的信息。公司从Haisco取得授权，本身为纯粹临床开发方，无垂直整合的证据。
+
+- 缺口：制造节点控制（自建产能或长期独家CMO协议）
+- 缺口：分发/商业化节点控制
+- 缺口：原材料节点控制
+- 证伪条件：发现公司已控制API生产与制剂生产两个独立节点的证据
+
+### earnings_validation: pass
+
+临床准备阶段公司，不要求营收。已披露Q3 2026末现金$140.7M，扣除一次性许可费后季度经常性净亏损约$580万，公司明确声明资金可支撑至2029年下半年（约34.9个月），远超12个月里程碑资金要求，无融资风险。
+
+- 支持 [ev_2763fa706dad2d49](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Cash and cash equivalents were $140.7 million as of September 30, 2026
+- 支持 [ev_4840fe1fdc751d63](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (sec-8k): We expect this funding to support our operations into the second half of 2029, providing a runway that extends well beyond multiple potential value-creating clinical and regulatory milestones
+- 支持 [ev_2763fa706dad2d49](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Net of the up-front license payment, the one-time milestone associated with NXP900 and non-cash stock-based compensation, the net loss for the third quarter 2026 was $5.8 million
+- 证伪条件：发现实际季度现金消耗远超披露数字导致runway低于12个月的证据
+
+### counter_thesis: partial
+
+NXP800（ev_daa04f7d897204e1）已终止，是具体的项目失败事实。Fabhalta被明确点名为已上市竞争品（每日两次口服CFBi）。但证据中无系统性地从供应、需求、替代、地缘政治、估值角度压力测试论点的文字；且资金runway 34.9个月（financingRisk=false），股权稀释风险已大幅降低。
+
+- 支持 [ev_daa04f7d897204e1](https://clinicaltrials.gov/study/NCT05226507) (clinicaltrials-gov): Overall status: TERMINATED
+- 支持 [ev_4840fe1fdc751d63](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (sec-8k): FDA discussions ongoing regarding the U.S. regulatory path forward for ciprocopan in patients with PNH
+- 反证 [ev_daa04f7d897204e1](https://clinicaltrials.gov/study/NCT05226507) (clinicaltrials-gov): A Phase 1 Clinical Study of NXP800 in Subjects With Advanced Cancers and Expansion in Subjects With Ovarian Cancer. Highest listed phase: Phase 1. Overall status: TERMINATED
+- 反证 [ev_bb03630e1264590a](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Fabhalta—the twice-daily oral CFBi
+- 缺口：对ciprocopan vs Fabhalta/iptacopan头对头疗效差异的系统分析
+- 缺口：地缘政治风险（中国供应/授权依赖）的评估
+- 缺口：估值与同类临床期公司的对比
+- 缺口：NXP900和NXP200在美国市场的监管路径不确定性
+- 证伪条件：FDA拒绝接受以中国数据包支持美国NDA的证据
+- 证伪条件：Haisco在全球其他地区独立商业化导致Nuvectis授权价值大幅缩水的证据
+
+### management_governance: partial
+
+CEO Ron Bentsur同时兼任董事长（双重角色），新聘SVP Dustin Little（前AstraZeneca十年）加强了补体项目临床能力。无任何调查、法律纠纷或继任危机的披露。但证据中无独立董事会成员、治理结构或审计委员会信息，治理细节不完整。
+
+- 支持 [ev_4840fe1fdc751d63](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (sec-8k): said Ron Bentsur, Chairman and Chief Executive Officer of Nuvectis
+- 支持 [ev_acfe2cc974d0f24e](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): Dustin Little, MD, joined Nuvectis as Senior Vice President, Head of the Complement program, in September 2026
+- 支持 [ev_acfe2cc974d0f24e](https://www.sec.gov/Archives/edgar/data/1875558/000110465926122360/tm2628939d1_ex99-1.htm) (primary-document): From 2016-2026, Dr. Little worked at Astra Zeneca and most recently served as Global Clinical Head, Late Cardiovascular, Renal, and Metabolism (CVRM)
+- 缺口：独立董事会成员及委员会结构
+- 缺口：内部人持股比例及近期内部人交易
+- 缺口：审计师及相关治理声明
+- 证伪条件：发现CEO/Chairman持有未披露利益冲突或监管调查的证据
 
 ## NVDA · complete
 
@@ -5986,94 +6739,83 @@ CEO JD Finley和CMO Mitch Jones（M.D., Ph.D.）有明确披露。但存在严�
 
 ## PHG · complete
 
-审查记录：`state/serenity-reviews/PHG-claudecli-3a0d5e6425f835bb5139.json`
+审查记录：`state/serenity-reviews/PHG-claudecli-5eda909c65a2a7185f94.json`
 
 ### supply_chain_map: partial
 
-FDA记录证明飞利浦生产AI超声设备（下游：医院/诊所），XBRL显示多个业务分部（诊断治疗、连接护理、影像引导治疗等），但数据包中无任何上游供应商、关键原材料或具体客户关系的披露。供应链仅能推断产品端，上游和下游均缺乏具体证据。
+证据仅显示飞利浦超声LLC制造AI诊断超声系统（输出节点），但无上游原材料/零部件供应商信息，也无下游医院/客户采购关系的具体描述。供应链图谱极不完整。
 
-- 支持 [ev_68747ca1c4ee58b4](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260667) (fda-ai-device-list): Manufacturer: Philips Ultrasound, LLC. Device: Alturion Series Diagnostic Ultrasound System
-- 支持 [ev_f835dba5eb61fe1a](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:DiagnosisTreatmentMember ifrs-full:OperatingSegmentsMember 2025-01-01 2025-12-31
-- 缺口：上游关键零部件/原材料供应商名称及集中度
-- 缺口：下游客户（医院系统、经销商）的具体名称与依赖关系
-- 缺口：各供应链节点的地理分布与替代周期
-- 证伪条件：若20-F全文披露关键供应商集中度低于预期，则供应链瓶颈论点不成立
+- 支持 [ev_e09b806d079f6791](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262548) (fda-ai-device-list): Manufacturer: Philips Ultrasound, LLC. Device: EPIQ Inspira Series Diagnostic Ultrasound System; Affiniti Series Diagnostic Ultrasound System.
+- 缺口：上游关键输入（探头晶体、ASIC芯片、换能器材料）供应商及集中度
+- 缺口：下游客户（医院系统、影像中心）的具体采购或安装关系
+- 缺口：分销渠道或服务合同结构
+- 证伪条件：披露上游关键部件唯一/双寡头供应商并量化依赖度
+- 证伪条件：披露具名客户及采购合同金额
 
 ### chokepoint_evidence: unknown
 
-数据包中无任何证据表明飞利浦在AI医疗设备供应链中占据不可替代的瓶颈位置。FDA设备审批仅证明产品获批，不能证明供应集中度或替代壁垒。医疗影像设备市场有GE HealthCare、西门子医疗等多家竞争者，飞利浦并非垄断或寡头供应方。
+全部证据均为FDA器械授权记录或XBRL标签数据，均未包含供应集中度、替代壁垒或市场份额数据。AI诊断超声获批本身不构成chokepoint证据。
 
-- 缺口：飞利浦在特定AI医疗细分市场的市场份额数据
-- 缺口：竞争对手替代产品的可获得性与切换成本分析
-- 缺口：任何表明供应集中度>50%的具体证据
-- 证伪条件：若飞利浦在某一关键AI诊断子领域市占率超过50%且替代周期超过2年，则可能构成瓶颈
+- 缺口：全球超声AI诊断设备市场份额或供应集中度数据
+- 缺口：关键输入节点的替代周期和壁垒描述
+- 缺口：竞争对手数量和技术差异化证据
+- 证伪条件：证明存在多家具备同等AI超声能力的替代供应商，且切换成本低
 
 ### customer_dependency: unknown
 
-数据包中无任何客户名称、采购协议、设计锁定或客户依赖度的披露。FDA记录仅证明设备获得监管许可，不能证明实际客户采购或部署情况。XBRL标签数据中未出现客户相关的具体信息。
+FDA授权记录仅证明产品已获批准，明确声明不能确立客户依赖关系。证据包中无任何客户采用、设计锁定或安装基数数据。
 
-- 缺口：主要医院系统或医疗集团的采购/部署披露
-- 缺口：客户集中度数据（前十大客户占收入比例）
-- 缺口：AI设备实际装机量或订单积压数据
-- 证伪条件：若20-F全文披露单一客户占比超过10%，则存在客户集中风险
+- 反证 [ev_e09b806d079f6791](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262548) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
+- 缺口：具名医院或医疗系统客户的采用情况
+- 缺口：长期服务合同或复购率数据
+- 缺口：装机量或市场渗透率指标
+- 证伪条件：披露主要客户流失或转向竞争对手产品的具体事实
 
 ### pure_play: unknown
 
-XBRL标签明确显示飞利浦为多元化集团，拥有至少六个业务分部：诊断治疗、连接护理、监测、影像引导治疗、精准诊断、睡眠与呼吸护理、个人健康、企业信息化。AI医疗设备仅为其众多业务之一，远非纯粹的AI医疗投资标的。按Serenity方法论，多元化本身不是否决项，但AI主题收入敞口被严重稀释。
+XBRL标签隐含多个业务板块（Diagnosis & Treatment、Connected Care、Sleep & Respiratory Care、Personal Health等），但XBRL标签名不构成可引用证据，证据包中无任何收入按主题拆分的叙述性数据。无法评估AI诊断业务收入占比。
 
-- 支持 [ev_17441b39499c8454](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:MonitoringMember 2025-12-31 0000313216 phg:MonitoringMember 2024-12-31 0000313216 phg:ImageGuidedTherapyMember
-- 支持 [ev_17441b39499c8454](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:SleepRespiratoryCareMember 2025-12-31 0000313216 phg:SleepRespiratoryCareMember 2024-12-31
-- 支持 [ev_17441b39499c8454](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:PersonalHealthMember 2025-12-31 0000313216 phg:PersonalHealthMember 2024-12-31
-- 支持 [ev_17441b39499c8454](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:EnterpriseInformaticsMember 2025-12-31 0000313216 phg:EnterpriseInformaticsMember 2024-12-31
-- 缺口：各业务分部的收入占比，以量化AI相关收入敞口
-- 缺口：AI功能在各分部产品中的渗透率
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：若AI增强产品线收入占总收入超过60%，则纯粹度判断需修正
+- 缺口：各业务板块收入的具体金额或占比（叙述性或表格形式）
+- 缺口：AI诊断/超声业务单独披露的收入贡献
+- 缺口：公司战略重心是否向AI影像诊断集中的管理层表述
+- 证伪条件：叙述性文件显示AI诊断业务收入占比低于20%，且公司战略以非AI业务为主
 
 ### multi_node_control: unknown
 
-数据包中无证据表明飞利浦控制AI医疗供应链中两个或以上相连节点。虽然飞利浦业务覆盖多个医疗领域，但"多产品线"不等于"控制相连供应链节点"。需要证明飞利浦同时控制上游关键技术/部件与下游系统集成，且这些节点具有替代壁垒。
+无任何证据显示飞利浦控制超声供应链中两个或以上相连节点。FDA记录仅证明终端设备获批，不涉及上游零部件、原材料或中间制造节点的控制情况。
 
-- 缺口：飞利浦自研AI芯片或核心传感器的证据
-- 缺口：垂直整合程度（如从算法开发到设备制造到云平台的全链条控制）
-- 缺口：各节点的市场集中度数据
-- 证伪条件：若飞利浦仅为系统集成商而核心AI芯片/传感器均外购，则不构成多节点控制
+- 缺口：公司是否内化关键零部件（探头、换能器、AI芯片）制造的证据
+- 缺口：垂直整合程度（自制vs外购）的披露
+- 证伪条件：证明公司关键零部件完全依赖第三方，自身仅进行系统集成
 
 ### earnings_validation: unknown
 
-XBRL标签数据仅包含会计科目名称和日期标记，未包含可读的实际财务数字（收入、利润、增长率等）。数据包中无法提取任何具体的营收、利润或AI业务贡献的财务结果来验证投资论点。
+证据包中的SEC申报文件全部为XBRL维度-成员对数据，不含任何实际财务数字（收入、利润、现金流）。无法验证论点所需的具体财务结果。
 
-- 缺口：2025财年各分部收入与利润的具体数字
-- 缺口：AI相关产品线的收入增长率
-- 缺口：毛利率趋势及AI设备对利润率的贡献
-- 缺口：订单积压及管理层对AI业务的前瞻指引
-- 证伪条件：若AI设备业务收入增速低于整体业务增速，则AI主题投资论点被削弱
+- 缺口：FY2025实际收入及同比增速（叙述性或表格数据）
+- 缺口：AI诊断业务板块毛利率或营业利润
+- 缺口：现金及等价物余额和自由现金流
+- 证伪条件：实际财务结果显示诊断业务收入下滑或毛利率持续压缩
 
-### counter_thesis: partial
+### counter_thesis: unknown
 
-可基于现有证据构建部分反论点：飞利浦是高度多元化集团（XBRL证实六个以上业务分部），AI医疗仅为其业务一小部分；FDA审批49个AI设备虽多但不证明商业成功或护城河；$29.7B市值远超Serenity偏好的$400M-$5B甜蜜区。但缺乏竞争格局、估值和地缘政治维度的具体证据来全面压力测试。
+证据包未包含任何竞争对手威胁、替代技术路线、地缘政治风险或估值压力的具体讨论。FDA授权记录中的免责声明属于格式性语言，不构成反论证据。无法确认论点已经过压力测试。
 
-- 支持 [ev_68747ca1c4ee58b4](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260667) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
-- 支持 [ev_17441b39499c8454](https://www.sec.gov/Archives/edgar/data/313216/000162828026009470/phg-20251231.htm) (primary-document): phg:PrecisionDiagnosisMember 2025-12-31 0000313216 phg:PrecisionDiagnosisMember 2024-12-31
-- 反证 [ev_80f733085dc7bda8](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260123) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
-- 缺口：GE HealthCare和西门子医疗在AI医疗设备领域的对比数据
-- 缺口：飞利浦睡眠呼吸设备召回事件（DreamStation）的持续影响评估
+- 缺口：主要竞争对手（GE HealthCare、西门子Healthineers、佳能医疗）市场份额对比
+- 缺口：AI超声替代路线（软件升级替代硬件换代）的风险评估
+- 缺口：美国关税/中国市场准入等地缘政治风险的量化或定性讨论
 - 缺口：估值倍数与同业对比
-- 缺口：欧洲医疗器械法规（MDR）对AI设备审批的潜在影响
-- 证伪条件：GE HealthCare或西门子在AI医疗影像市场份额超过飞利浦
-- 证伪条件：DreamStation召回诉讼的持续财务拖累导致AI投资不足
-- 证伪条件：欧盟MDR合规成本挤压AI研发预算
-- 证伪条件：市值$29.7B远超chokepoint方法论偏好范围，机构已充分定价
+- 证伪条件：披露主要竞争对手在关键市场赢得设计胜利并侵蚀飞利浦份额的具体事实
+- 证伪条件：监管机构拒绝关键产品申请或强制召回的记录
 
 ### management_governance: unknown
 
-数据包中无任何关于管理层构成、CEO任期、董事会独立性、高管变动、薪酬结构或正在进行的调查/诉讼的信息。XBRL标签和FDA审批记录均不涉及治理议题。需要20-F全文中的治理章节才能评估。
+证据包中无任何管理层人员、薪酬结构、董事会构成、审计委员会或未决调查的信息。XBRL标签和FDA记录均不涉及治理事项。
 
-- 缺口：CEO及关键高管的任职信息与连续性
-- 缺口：董事会独立性与组成
-- 缺口：DreamStation召回相关的法律诉讼进展
-- 缺口：高管薪酬与绩效指标挂钩情况
-- 证伪条件：若存在未披露的监管调查或高管层大规模变动，则治理评估需降级
+- 缺口：CEO/CFO任期及近期变动情况
+- 缺口：董事会独立性和治理结构披露
+- 缺口：未决监管调查或法律诉讼信息（特别是呼吸机召回后续事项）
+- 证伪条件：披露未解决的重大监管调查或关键管理层空缺
 
 ## PRCT · complete
 
@@ -6270,6 +7012,83 @@ Prime Medicine拥有Prime Editing平台技术和LNP肝脏递送平台，但这�
 - 证伪条件：监管调查或治理丑闻披露
 - 证伪条件：董事会独立性受到质疑
 
+## QTI · complete
+
+审查记录：`state/serenity-reviews/QTI-claudecli-7f04eb0f55913d81f852.json`
+
+### supply_chain_map: unknown
+
+证据仅包含财务指标，无任何关于上游原材料、公司产品形态或下游用户关系的描述，无法绘制供应链节点图。
+
+- 缺口：公司产品的具体描述
+- 缺口：上游供应商或原材料依赖
+- 缺口：下游客户或用户群体的披露
+
+### chokepoint_evidence: unknown
+
+证据中无任何关于供应集中度、替代壁垒或市场控制地位的记录，AI设备身份来自screenContext（不可引用），无法判断是否存在卡脖子节点。
+
+- 缺口：全球供应商数量和市场份额
+- 缺口：替代产品的可行性和切换周期
+- 缺口：技术或认证壁垒的具体描述
+
+### customer_dependency: unknown
+
+XBRL数据显示收入存在且同比增长，但未披露任何客户名称、合同或采用案例，无法确认客户依赖关系。
+
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 7,340,000 for 2026-07-01 to 2026-09-30
+- 缺口：具名客户或合作伙伴的披露
+- 缺口：设计定点或采购协议
+- 缺口：客户集中度数据
+
+### pure_play: unknown
+
+证据中无分部收入或业务结构描述，无法评估主题收入占比；财务数据不足以判断是纯正标的还是多元化业务。
+
+- 缺口：业务分部或产品线收入拆分
+- 缺口：非AI医疗影像业务的占比披露
+
+### multi_node_control: unknown
+
+证据中无任何关于公司控制多个供应链节点的记录，仅有财务数据，无法评估垂直整合程度。
+
+- 缺口：公司在供应链中所处节点的描述
+- 缺口：纵向整合或关键资产控制的披露
+
+### earnings_validation: partial
+
+有实际带日期的收入数据且同比增长75.1%，单季净亏损仅29.7万元接近盈亏平衡，支持业务正在商业化；但YTD经营活动现金流出1067.8万元，账面现金仅812.4万元，年化烧钱速率超过现有现金储备，现金跑道不足12个月，存在实质性融资风险；且收入来源不明，无法验证与命题的关联性。
+
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 7,340,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 4,192,101, a change of +75.1%
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -297,000 for 2026-07-01 to 2026-09-30
+- 反证 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -10,678,000 for 2026-01-01 to 2026-09-30
+- 反证 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 8,124,000 for as of 2026-09-30
+- 缺口：收入来源和产品线的具体描述
+- 缺口：毛利率数据
+- 缺口：未来季度收入指引或合同积压
+- 证伪条件：若下季收入不能覆盖经营性现金流出速率，且无新融资披露，则现金耗尽风险将直接威胁持续经营能力
+
+### counter_thesis: partial
+
+现金812.4万元对比YTD经营现金流出1067.8万元（9个月），年化烧钱速率约1420万元，超过现有现金储备，融资风险明显，股权稀释路径极可能；但证据不足以评估供给侧替代、需求侧竞争、地缘政治风险或估值合理性，反命题分析不完整。
+
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 8,124,000 for as of 2026-09-30
+- 支持 [ev_b4431c96fdd0bda9](https://data.sec.gov/api/xbrl/companyfacts/CIK0001844505.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -10,678,000 for 2026-01-01 to 2026-09-30
+- 缺口：竞争对手或替代产品的具体信息
+- 缺口：地缘政治暴露分析
+- 缺口：估值合理性数据
+- 缺口：潜在融资计划或授信额度披露
+- 证伪条件：若未来12个月内完成股权融资或债务融资补充现金，则短期流动性风险解除；若收入增速持续且经营杠杆改善使现金流转正，则烧钱风险自然消退
+
+### management_governance: unknown
+
+证据中无管理层、董事会构成、薪酬结构、治理文件或任何负面治理事件的记录，无法评估此门。
+
+- 缺口：高管和董事会成员信息
+- 缺口：股权结构和控制权安排
+- 缺口：审计意见或任何监管调查披露
+
 ## RDNT · complete
 
 审查记录：`state/serenity-reviews/RDNT-claude-f8a8243d1b5f6413dec0.json`
@@ -6385,109 +7204,104 @@ AI 业务约占收入 5%，主体是影像中心运营。
 
 ## RMD · complete
 
-审查记录：`state/serenity-reviews/RMD-claudecli-b2b40ead3e263e55de7e.json`
+审查记录：`state/serenity-reviews/RMD-claudecli-0ec52ed1a296aba6b304.json`
 
 ### supply_chain_map: partial
 
-10-Q披露了两个运营分部（Sleep and Breathing Health及Residential Care Software）及全球制造布局，但未具体列出上游关键供应商名称或下游客户的具体采购关系。仅有XBRL标签暗示存在单一客户集中风险，缺乏完整供应链图谱。
+证据仅显示ResMed制造AI医疗设备（PTCS）并拥有睡眠健康与住宅护理软件两个业务板块，但上游原材料供应商及下游具体客户关系均无记录在案。
 
-- 支持 [ev_d51314f058cab928](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Our manufacturing operations are located in Australia, Singapore, Malaysia, France, China and the United States
-- 支持 [ev_0c1caeb15e6a7688](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): we have two operating segments, which are the sleep and respiratory disorders sector of the medical device industry, or Sleep and Breathing Health, and the supply of business management SaaS to residential care providers, or Residential Care Software
-- 支持 [ev_9bc7f90b799d0fe1](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Net revenue - Sleep and Breathing Health products $ 1,259,802 $ 1,169,446
-- 缺口：上游关键零部件/原材料供应商名称及集中度
-- 缺口：下游具体客户名称、采购金额及合同关系
-- 缺口：各制造基地的产能分配与角色
-- 证伪条件：发现主要零部件存在多家可替代供应商，则无供应链瓶颈
-- 证伪条件：下游客户高度分散、无锁定效应
+- 支持 [ev_36d245be83bd66ea](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251657) (fda-ai-device-list): Manufacturer: ResMed Corp. Device: Personalized Therapy Comfort Settings (PTCS). Final decision date: 12/05/2025.
+- 支持 [ev_104c8ccbef11b57f](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): rmd:SleepAndBreathingHealthMember 2025-07-01 2026-06-30
+- 支持 [ev_104c8ccbef11b57f](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): rmd:ResidentialCareSoftwareMember 2025-07-01 2026-06-30
+- 缺口：上游零部件及原材料供应商名称与集中度
+- 缺口：下游具体客户（医院、保险公司、家庭护理机构）的披露关系
+- 缺口：供应链各节点之间的具体依赖描述
+- 证伪条件：发现主要供应商已被替代或中断的披露
+- 证伪条件：发现主要分销渠道终止合同的记录
 
 ### chokepoint_evidence: unknown
 
-ResMed是睡眠呼吸医疗器械龙头，但证据中未显示其在任何物理输入或关键环节上具备供应集中度（<5家全球供应商）或替代壁垒。FDA AI设备仅证明产品获批，不构成瓶颈证据。AI相关性本身不足以通过此门。
+证据中无任何供应集中度、替代壁垒或市场份额数据。FDA记录仅证明产品已获批，不能证明存在护城河或瓶颈控制。
 
-- 反证 [ev_36d245be83bd66ea](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251657) (fda-ai-device-list): This record supports regulatory product evidence only; it does not establish revenue contribution, customer dependence, competitive moat, or investment returns.
-- 缺口：全球睡眠呼吸设备或传感器供应的集中度数据
-- 缺口：替代供应商的转换成本或交货周期证据
-- 缺口：任何节点的寡头/垄断地位的定量证据
-- 缺口：反证只是通用风险条款或记录字段，不是针对公司的直接反证
-- 证伪条件：发现Philips、Fisher & Paykel等竞争对手均可提供类似产品
-- 证伪条件：关键部件（芯片、传感器、马达）有多家供应商
+- 缺口：全球同类设备（CPAP/ASV）供应商集中度数据
+- 缺口：竞品替代周期或re-qualification成本的具体披露
+- 缺口：ResMed在关键部件中的市场份额
+- 证伪条件：证据显示多家竞争对手拥有同等FDA清关产品且可自由替代
+- 证伪条件：主要组件供应商数量超过5家且分布分散
 
-### customer_dependency: partial
+### customer_dependency: unknown
 
-XBRL标签显示存在单一客户营收集中度披露（OneCustomerMember），表明至少一个大客户存在，但证据包中未提供该客户名称、占比或合同细节。无法确认具体采用/依赖关系。
+证据中无任何具名客户、采用数据或设计获批披露。XBRL标签名称仅为会计分类，不构成客户关系证据。
 
-- 支持 [ev_ef941e1849d39830](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember rmd:OneCustomerMember us-gaap:RevenueFromContractWithCustomerMember
-- 缺口：大客户名称及营收占比
-- 缺口：客户合同条款或设计锁定机制
-- 缺口：终端用户（医院/保险/患者）的采购依赖证据
-- 证伪条件：大客户占比低于10%，不构成依赖
-- 证伪条件：客户可轻易切换至Philips或Fisher & Paykel产品
+- 缺口：具名下游客户（医疗系统、保险支付方、家庭护理公司）
+- 缺口：客户集中度披露（收入来自前五大客户的比例）
+- 缺口：myAir平台或云端数据服务的用户规模
+- 证伪条件：发现主要客户终止合同或转向竞争对手的披露
+- 证伪条件：发现收入高度集中于单一客户且该客户正在流失
 
 ### pure_play: partial
 
-ResMed主营业务高度集中于睡眠呼吸健康（占总营收约89%），另有Residential Care Software分部。作为AI医疗主题，仅有一个FDA批准的AI设备（PTCS），AI营收贡献不明。公司更多是医疗器械公司而非AI纯正标的。MatrixCare业务正在剥离，表明在聚焦主业。
+XBRL标签显示公司存在两个独立业务板块（睡眠健康与住宅护理软件），但MatrixCare已被列为持有待售，显示公司正在向聚焦睡眠健康收敛。由于无分部收入拆分，无法量化主题敞口比例。
 
-- 支持 [ev_9bc7f90b799d0fe1](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Net revenue - Sleep and Breathing Health products $ 1,259,802 $ 1,169,446
-- 支持 [ev_9bc7f90b799d0fe1](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Net revenue - Residential Care Software 155,012 166,136
-- 支持 [ev_830f99f7e46c020b](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): us-gaap:DiscontinuedOperationsHeldforsaleMember rmd:MatrixCareBusinessMember 2025-07-01 2026-06-30
-- 缺口：AI相关产品/功能的营收拆分
-- 缺口：数字健康/软件在Sleep and Breathing Health分部中的具体占比
-- 缺口：AI产品路线图及未来营收预期
-- 证伪条件：AI功能仅嵌入传统硬件，无独立营收贡献
-- 证伪条件：竞争对手同样快速部署AI功能，无差异化
+- 支持 [ev_830f99f7e46c020b](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): us-gaap:DiscontinuedOperationsHeldforsaleMember rmd:MatrixCareBusinessMember 2026-06-30
+- 反证 [ev_104c8ccbef11b57f](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): rmd:ResidentialCareSoftwareMember 2025-07-01 2026-06-30
+- 缺口：睡眠健康与住宅护理软件各板块的营收拆分
+- 缺口：剥离MatrixCare后的预期业务结构说明
+- 缺口：AI医疗/临床数据软件收入占总收入的比例
+- 证伪条件：发现住宅护理软件板块贡献超过30%收入且无退出计划
+- 证伪条件：发现收购新非相关业务导致主题敞口被稀释
 
 ### multi_node_control: unknown
 
-证据显示ResMed覆盖设备制造与SaaS软件两个业务，但这并非同一供应链上下游的两个连续节点。无证据表明公司控制了上游关键材料/部件节点并同时控制下游设备节点，不满足'至少控制两个相连供应链节点'的要求。
+证据未披露ResMed在供应链中控制两个以上相互连接节点的具体信息。FDA记录仅证明单一产品获批，NoctrixHealth收购记录仅为XBRL标签，无节点控制描述。
 
-- 缺口：上游部件自制或垂直整合的证据
-- 缺口：从原材料到终端产品的多节点控制证据
-- 缺口：专利或技术壁垒形成的节点锁定
-- 缺口：不通过需要直接反证，缺少证据不能等同失败
-- 证伪条件：关键零部件完全外购，无上游控制力
-- 证伪条件：软件与硬件分部服务不同客群，非同一供应链
+- 缺口：证明公司同时控制设备制造与数据平台两个互联节点的披露
+- 缺口：纵向整合描述（例如内部传感器制造+云端算法+患者管理）
+- 缺口：NoctrixHealth收购如何扩展节点控制的说明
+- 证伪条件：发现关键节点外包给第三方且无排他协议
+- 证伪条件：发现多节点之间无结构性锁定关系
 
-### earnings_validation: pass
+### earnings_validation: partial
 
-最新季度（截至2026-09-30）实际财务数据强劲：营收$14.15亿（同比+5.9%），净利润$4.18亿，经营现金流$4.22亿，现金$10.1亿。毛利率61.5%，公司盈利能力已得到验证。同时宣布$0.66/股季度股息及大规模回购，财务状况稳健。
+XBRL一手证据显示FY2027Q1（截至2026-09-30）季度营收14.1亿美元，同比增长+5.9%，净利润4.18亿美元，经营现金流4.22亿美元，账面现金10.1亿美元，财务健康，增长趋势与论题一致。
 
 - 支持 [ev_4fb65163c1c82250](https://data.sec.gov/api/xbrl/companyfacts/CIK0000943819.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 1,414,814,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_4fb65163c1c82250](https://data.sec.gov/api/xbrl/companyfacts/CIK0000943819.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 1,335,582,000, a change of +5.9%
 - 支持 [ev_4fb65163c1c82250](https://data.sec.gov/api/xbrl/companyfacts/CIK0000943819.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 418,413,000 for 2026-07-01 to 2026-09-30
 - 支持 [ev_4fb65163c1c82250](https://data.sec.gov/api/xbrl/companyfacts/CIK0000943819.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 422,422,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_9bc7f90b799d0fe1](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Gross profit 870,567 817,664
-- 支持 [ev_8cda6aff298f0e36](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Purchases of treasury stock ( 936,378 ) ( 150,010 )
-- 证伪条件：Sleep and Breathing Health分部增速大幅放缓至负增长
-- 证伪条件：毛利率因竞争或关税压力持续下降
+- 支持 [ev_4fb65163c1c82250](https://data.sec.gov/api/xbrl/companyfacts/CIK0000943819.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 1,010,742,000 for as of 2026-09-30
+- 缺口：各业务板块的分部盈利能力拆分
+- 缺口：毛利率趋势及软件业务vs.设备业务的利润贡献对比
+- 缺口：通过需要直接相关的原始披露及完整证据
+- 证伪条件：发现营收增长主要来自一次性采购而非经常性订阅收入
+- 证伪条件：发现运营现金流相对净利润大幅下降（质量恶化）
 
 ### counter_thesis: partial
 
-已识别部分反面论点：1）Levi & Korsinsky律所对管理层信托责任展开调查（治理风险）；2）Residential Care Software营收同比下降（$155M vs $166M）；3）现金从$14.69亿降至$10.1亿（大额回购消耗）；4）GLP-1药物可能减少肥胖相关睡眠呼吸暂停患者群体。但缺乏对替代产品、地缘政治、估值角度的系统性压力测试。
+证据显示MatrixCare被列为持有待售，意味着业务转型风险和处置不确定性。然而GLP-1药物对睡眠呼吸暂停需求的潜在替代冲击、主要竞争对手市场份额变化及地缘政治风险均无一手证据覆盖，反论尚未得到充分压力测试。
 
-- 支持 [ev_b640d80c79069fc4](https://news.google.com/rss/articles/CBMi4wJBVV95cUxNX25ELXNYeWtYY1dBM0tVdnJpSE5lUFJWNGh3NWdVd0xzZEZDR3F6c1VzSlNyb0ZWMVM5UDM1NmlPWkpnZnk2cWNTcGttczJUNHFFanFVelBBQkJKenQ2NDBKdXl0YjVzdnNzT1V6TDBLeWpiYkFhUFZjUG9laVhiSFVTcWZQbzQ0V1FJS2RSM3JhSjBvMmJZZVI1WXJhcUd5NHVJQnlCdTIxSmprSnNxQnVGM2d0cGJvUzZLeUhQdmhtQ3oxWnlXRmJOSUppcFRfVkNCamJJbzNfazdhTEd5T0Q4ZlNCcnhiSG9NRk9fd28yTWozV2R2Q2JuS3JodWwxUEp6Tkxvb1BvQTFFejZiSS1HS1JuRGpiSmZLUWtyTHFqdjR3clBBVXNxZ0FVUFhCWFVkSmlHaFZORDlLem45QldzTVc5Qk13NU9CUUNhZlFMQ3BvRE5Nb3N1ZURNLUtuM0Jz?oc=5) (news-feed): SHAREHOLDER ALERT: Levi & Korsinsky, LLP Notifies Shareholders of an Investigation Concerning Possible Breaches of Fiduciary Duties by Certain Officers and Directors of ResMed Inc.
-- 支持 [ev_9bc7f90b799d0fe1](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Net revenue - Residential Care Software 155,012 166,136
-- 支持 [ev_a1207c7205159749](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Cash and cash equivalents $ 1,010,742 $ 1,469,234
-- 支持 [ev_8cda6aff298f0e36](https://www.sec.gov/Archives/edgar/data/943819/000094381926000089/rmd-20260930.htm) (primary-document): Purchases of treasury stock ( 936,378 ) ( 150,010 )
-- 缺口：GLP-1减肥药对OSA患者群体的量化冲击分析
-- 缺口：Philips等竞争对手市场份额变动趋势
-- 缺口：估值角度的压力测试（$33.7B市值 vs 盈利增速）
-- 缺口：地缘政治风险（中国/新加坡制造基地的关税或政策风险）
-- 证伪条件：GLP-1药物大幅减少CPAP设备需求
-- 证伪条件：Philips召回后份额回归压缩ResMed定价权
-- 证伪条件：股东诉讼导致管理层变动或重大赔偿
-- 证伪条件：大额回购后杠杆率上升限制未来投资能力
+- 支持 [ev_830f99f7e46c020b](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): us-gaap:DiscontinuedOperationsHeldforsaleMember rmd:MatrixCareBusinessMember 2026-06-30
+- 缺口：GLP-1/减肥药对睡眠呼吸暂停患病率及CPAP需求的量化影响
+- 缺口：飞利浦召回事件后市场份额恢复情况及对ResMed的竞争压力
+- 缺口：中国及东南亚制造敞口与供应链中断风险
+- 缺口：估值对比（EV/EBITDA、P/FCF相对历史分位）
+- 证伪条件：临床数据显示GLP-1使用者CPAP依从率显著下降
+- 证伪条件：竞争对手重返市场后ResMed市占率出现可量化下滑
+- 证伪条件：监管机构对AI设备（PTCS）发出安全警告或召回
 
 ### management_governance: unknown
 
-Levi & Korsinsky律所已公开通知正在调查ResMed管理层可能的信托责任违反行为。这属于'未解决的调查'，根据规则必须保持pending/partial状态。公司已确认Sarbanes-Oxley 404(b)内控审计通过，但该外部调查的结果未知。
+10-K确认公司已按SOX 404(b)条款由外部审计师对内部控制进行认证，属于大型加速申报人，合规框架完善。XBRL显示存在RSU和绩效股激励计划，治理结构基本齐全，但关键高管姓名、任期及继任计划均无记录。
 
-- 反证 [ev_b640d80c79069fc4](https://news.google.com/rss/articles/CBMi4wJBVV95cUxNX25ELXNYeWtYY1dBM0tVdnJpSE5lUFJWNGh3NWdVd0xzZEZDR3F6c1VzSlNyb0ZWMVM5UDM1NmlPWkpnZnk2cWNTcGttczJUNHFFanFVelBBQkJKenQ2NDBKdXl0YjVzdnNzT1V6TDBLeWpiYkFhUFZjUG9laVhiSFVTcWZQbzQ0V1FJS2RSM3JhSjBvMmJZZVI1WXJhcUd5NHVJQnlCdTIxSmprSnNxQnVGM2d0cGJvUzZLeUhQdmhtQ3oxWnlXRmJOSUppcFRfVkNCamJJbzNfazdhTEd5T0Q4ZlNCcnhiSG9NRk9fd28yTWozV2R2Q2JuS3JodWwxUEp6Tkxvb1BvQTFFejZiSS1HS1JuRGpiSmZLUWtyTHFqdjR3clBBVXNxZ0FVUFhCWFVkSmlHaFZORDlLem45QldzTVc5Qk13NU9CUUNhZlFMQ3BvRE5Nb3N1ZURNLUtuM0Jz?oc=5) (news-feed): SHAREHOLDER ALERT: Levi & Korsinsky, LLP Notifies Shareholders of an Investigation Concerning Possible Breaches of Fiduciary Duties by Certain Officers and Directors of ResMed Inc.
-- 缺口：调查的具体指控内容及涉及的高管
-- 缺口：公司对该调查的正式回应
-- 缺口：近期高管变动或继任计划信息
+- 支持 [ev_62a4b65123992d3d](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): Large Accelerated Filer x
+- 支持 [ev_5a3518211ef09c51](https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm) (primary-document): us-gaap:RestrictedStockUnitsRSUMember 2025-07-01 2026-06-30
+- 缺口：CEO/CFO等关键高管姓名、任期及近期变动
+- 缺口：董事会独立性及审计委员会构成
+- 缺口：继任计划或关键人员留任风险的披露
+- 缺口：任何未决法律调查或监管调查
 - 缺口：引用不存在或原文无法匹配
-- 证伪条件：调查升级为正式诉讼或SEC执法行动
-- 证伪条件：关键高管因调查离职
-- 证伪条件：发现重大会计违规或内控缺陷
+- 证伪条件：发现SEC或DOJ对公司高管展开调查的披露
+- 证伪条件：发现CEO或CFO在关键业务转型期突然离职且无继任安排
 
 ## RMTX · complete
 
@@ -6696,6 +7510,85 @@ Atrium是临床阶段药物开发公司，专注遗传性心肌病RNA疗法。�
 - 证伪条件：发现未披露的关联交易或利益冲突
 - 证伪条件：关键高管离职（特别是从Avidity带来的核心团队）
 - 证伪条件：监管机构对公司治理发起调查
+
+## RNLXY · complete
+
+审查记录：`state/serenity-reviews/RNLXY-claudecli-1a5732dfe8728ae42efd.json`
+
+### supply_chain_map: partial
+
+证据仅含一份 FDA 设备授权记录，确认了产品层（KidneyIntelX.dkd，制造商 Renalytix AI, Inc.），但无任何上游原材料/供应商信息，也无下游客户或分销关系披露，供应链图谱无法绘制。
+
+- 支持 ev_ec7a49805ac06e27 (fda-ai-device-list): Manufacturer: Renalytix AI, Inc.
+- 支持 ev_ec7a49805ac06e27 (fda-ai-device-list): Device: KidneyIntelX.dkd
+- 缺口：上游输入（数据来源、算法基础设施供应商）
+- 缺口：下游用户（医院、诊所、支付方）的具体披露
+- 缺口：供应链各节点之间的合同或采购关系
+- 证伪条件：任何披露无上游供应商集中或客户锁定的文件
+
+### chokepoint_evidence: unknown
+
+证据仅为 FDA 设备授权记录，仅能证明产品已获监管放行，不能证明供应集中度、替代壁垒或任何卡喉节点地位。无可引用的卡喉证据。
+
+- 缺口：全球竞争对手数量及市场份额
+- 缺口：替代产品切换周期
+- 缺口：客户采购排他协议或设计锁定证据
+- 证伪条件：披露有多家具有同等 FDA 认证的 AI 肾脏风险评估替代产品且客户可自由切换
+
+### customer_dependency: unknown
+
+无任何客户名称、采购合同、使用量或收入集中度披露。FDA 授权记录明确不建立客户依赖关系，无法评级。
+
+- 缺口：已披露的医疗系统或支付方客户名称
+- 缺口：收入集中度或前五大客户占比
+- 缺口：合作协议或部署数量
+- 证伪条件：披露客户流失或主要合作方终止协议的具体事实
+
+### pure_play: unknown
+
+证据中无任何分部收入、业务线描述或营收构成数据，无法判断主题收入敞口比例或是否为纯正标的。
+
+- 缺口：分部营收披露
+- 缺口：产品线收入占比
+- 缺口：非肾脏业务是否存在
+- 证伪条件：披露公司从事多项与 AI 肾脏诊断无关的重大业务且该业务收入超过总收入一半
+
+### multi_node_control: unknown
+
+仅有单一产品的 FDA 授权记录，无法判断公司是否控制供应链中两个或两个以上相连节点。
+
+- 缺口：公司是否同时控制生物标志物检测、数据分析算法及临床工作流集成等多个节点的证据
+- 缺口：纵向整合的披露
+- 证伪条件：明确披露公司依赖第三方完成所有非软件节点，自身仅控制算法单一节点
+
+### earnings_validation: unknown
+
+证据中无任何带日期的实际财务结果，无营收、毛利或现金消耗数据可供评估。FDA 授权记录不建立财务验证。
+
+- 缺口：最新季度/年度损益表
+- 缺口：现金及等价物余额
+- 缺口：营收增长轨迹
+- 证伪条件：披露现金余额低于 12 个月燃耗且无已披露融资安排
+
+### counter_thesis: unknown
+
+证据量不足以执行供给面、需求面、替代路径、地缘政治或估值的系统性压力测试。唯一的 FDA 记录不提供可攻击论点所需的业务细节。smallCapContext 为空，无法评估融资风险路径。
+
+- 缺口：竞争对手产品清单（EHR 厂商内嵌肾病风险模块、其他 AI 肾脏初创公司）
+- 缺口：支付方覆盖范围及报销决策
+- 缺口：估值倍数与同类公司对比
+- 缺口：管理层持股及内部人出售记录
+- 证伪条件：命名竞争对手已取得更大医院系统合同并侵蚀 Renalytix 市场份额的具体披露
+- 证伪条件：主要支付方拒绝报销 KidneyIntelX.dkd 的记录
+
+### management_governance: unknown
+
+证据中无任何管理层、董事会构成、薪酬结构、调查或继任计划信息，无法评级。
+
+- 缺口：CEO/CFO 姓名及任期
+- 缺口：董事会独立性披露
+- 缺口：未解决的监管调查或法律诉讼信息
+- 证伪条件：披露现任高管面临 SEC 调查或公司正经历无继任计划的关键人员离职
 
 ## RXRX · complete
 
@@ -7568,180 +8461,201 @@ Tectonic是临床阶段生物技术公司，专注于GPCR靶向生物制剂。�
 
 ## TLX · complete
 
-审查记录：`state/serenity-reviews/TLX-claudecli-176e16609b455f7a6492.json`
+审查记录：`state/serenity-reviews/TLX-claudecli-57ac6a76ff92af2353d3.json`
 
 ### supply_chain_map: partial
 
-XBRL分部标签揭示三个运营分部（PrecisionMedicine、Therapeutics、ManufacturingSolutions）以及RadiopharmacyOperations和SupplyChainCosts科目，提示放射性药物供应链的轮廓；但证据中无具体的上游同位素/前体供应商名称、下游医院或临床客户的关系描述，供应链图谱仅有骨架。
+XBRL标签揭示了三个运营分部（PrecisionMedicine、Therapeutics、ManufacturingSolutions）以及RadiopharmacyOperations成本类别，提示公司具备放射性药物制造和商业化能力，但证据中无任何叙述性段落描述上游原材料输入（放射性同位素来源）、公司产品与下游客户之间的具体关系。
 
 - 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:RadiopharmacyOperationsMember 2025-01-01 2025-12-31
-- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:SupplyChainCostsMember 2025-01-01 2025-12-31
-- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:GlobalManufacturingCostsMember 2025-01-01 2025-12-31
-- 支持 [ev_cdb08fca56404a25](https://news.google.com/rss/articles/CBMirAFBVV95cUxQb2ZxX1ZxdWNva05sUmFodnZjSmowNHdoSnVKZENyZjg5cDI5N1hKUlNlUUF4RzVPM2xvV1FpUmFvb3hjSVFxWjRldE55RE5fUzB2VnJ5UENhR3NoUlAyc1kwZ25heUFmOURzVlZva01qNXY5ZVNEbDVnRU9kS0ZEMmlHWnpMekpBU0RSNXl6Qjd6RDV0OU1rRUxFQkU3ZE1UZVVZcXY5THhPajVQ?oc=5) (news-feed): The End Brain Cancer Initiative Partners with Telix Pharmaceuticals for TLX101-Px (Pixclara®)
-- 缺口：上游同位素（如Lu-177、Ga-68）或前体化学品的具体供应商名称及集中度
-- 缺口：下游医院、放射药房网络、分发商的具体合同关系
-- 缺口：各分部之间的物料/服务流向描述
-- 证伪条件：发现公司依赖单一外部同位素供应商且无长期合约
-- 证伪条件：分发协议集中于一两家分销商并已终止
-
-### chokepoint_evidence: unknown
-
-证据中无任何关于放射性药物供应集中度、替代壁垒或市场份额的具体叙述；XBRL标签名称仅为会计schema标识符，不构成供应链瓶颈的实质证据，故无法判断是否存在chokepoint。
-
-- 缺口：全球同位素或关键前体供应商集中度数据（供应商数量、地理分布）
-- 缺口：竞争对手替代Telix产品所需的资质认证周期
-- 缺口：公司在某一关键投入节点的市场份额或独家协议
-- 证伪条件：多家竞争对手已获相同监管批准并可互换供货
-- 证伪条件：上游同位素被多家独立来源商品化，无集中风险
-
-### customer_dependency: partial
-
-ev_cdb08fca56404a25显示患者倡导组织与公司建立了合作关系，但该组织不是付费采购客户，仅支持partial；XBRL标签显示PrecisionMedicine分部在2023–2025年均存在CommercialMember分类，表明确有商业收入，但无任何具体客户名称、采用规模或采购协议被披露。
-
-- 支持 [ev_cdb08fca56404a25](https://news.google.com/rss/articles/CBMirAFBVV95cUxQb2ZxX1ZxdWNva05sUmFodnZjSmowNHdoSnVKZENyZjg5cDI5N1hKUlNlUUF4RzVPM2xvV1FpUmFvb3hjSVFxWjRldE55RE5fUzB2VnJ5UENhR3NoUlAyc1kwZ25heUFmOURzVlZva01qNXY5ZVNEbDVnRU9kS0ZEMmlHWnpMekpBU0RSNXl6Qjd6RDV0OU1rRUxFQkU3ZE1UZVVZcXY5THhPajVQ?oc=5) (news-feed): The End Brain Cancer Initiative Partners with Telix Pharmaceuticals for TLX101-Px (Pixclara®) and PDUFA Awareness
-- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember tlx:CommercialMember 2025-01-01 2025-12-31
-- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember tlx:CommercialMember 2024-01-01 2024-12-31
-- 缺口：具体医院系统、放射肿瘤科或保险支付方的客户名称
-- 缺口：按客户集中度披露的收入或采购金额
-- 缺口：关键客户续签或扩大合同的证据
-- 证伪条件：主要客户终止合同或转向竞品的公告
-- 证伪条件：某大型医疗网络将公司产品移出采购目录
-
-### pure_play: partial
-
-XBRL分部标签显示三个分部（PrecisionMedicine、Therapeutics、ManufacturingSolutions）均属放射性药物/肿瘤学范畴，业务方向聚焦，不存在与核心主题无关的多元化收入来源；但证据中无各分部收入绝对金额或占比，无法量化主题敞口比例，故仅能评为partial而非pass。
-
-- 支持 [ev_3ea9c54d65d48e54](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember ifrs-full:OperatingSegmentsMember 2025-01-01 2025-12-31
-- 支持 [ev_3ea9c54d65d48e54](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:TherapeuticsMember ifrs-full:OperatingSegmentsMember 2025-01-01 2025-12-31
+- 支持 [ev_57b0bd9ef99f3e5d](https://news.google.com/rss/articles/CBMiigJBVV95cUxQdi15QUJ5QThMdEtqWDJPZHhzYkNOQ3NmX29aYXJpcEFJTDFBTHZybzh6d2x0cGpmWUxHQW9xYXBJZVVzUzZFbFJ3LTVJeE02SkdydF9KOHRobVZtcmY5VTFERWE1dFM5VWxyQTB2NEpoMDd0NzFDeDdLMlhQbXhmWVlGZzRVandoemtkdkh6VUxadXoxbjR2UzZIZUl6YmVhM3dTVXFtOWZna0s4YjhGNkVXOFJsWjNjSFBwRVpqZWJoSTkxemVVbTh0XzlfdFBiTjA3M2l2UnQyMkZzV0Q0ZWR1bWJ4a1NTWVBhOHNrVjJxM1JIMG9wNDFBQU9JTU9uVzFIT3FFRTJBZw?oc=5) (news-feed): Kidney Cancer Imaging Agent Zircaix to U.S. FDA on December 16, 2026
 - 支持 [ev_3ea9c54d65d48e54](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:ManufacturingSolutionsMember ifrs-full:OperatingSegmentsMember 2025-01-01 2025-12-31
-- 缺口：各分部收入金额及占比数据
-- 缺口：非放射性药物业务是否存在的披露
-- 证伪条件：ManufacturingSolutions分部向与放射性药物无关的行业提供服务且占收入多数
-
-### multi_node_control: partial
-
-XBRL标签揭示RadiopharmacyOperations、ManufacturingSolutions及PrecisionMedicine（商业化阶段）三类运营活动并存，暗示公司在供应链多个环节有布局；但证据中无具体描述公司如何在两个相互关联的节点（如同位素生产→药物制造，或制造→放射药房分发）同时具备控制力，无法确认chokepoint意义上的多节点控制。
-
-- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:RadiopharmacyOperationsMember 2025-01-01 2025-12-31
-- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:ManufacturingSolutionsMember 2025-01-01 2025-12-31
-- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:MaunaKeaTechnologiesMember 2025-12-31
-- 缺口：具体说明公司在哪两个相互关联的供应链节点（例如同位素生产与药物制造）拥有所有权或独家控制权
-- 缺口：纵向整合结构的文字披露
-- 证伪条件：ManufacturingSolutions分部为第三方代工而非自有节点
-- 证伪条件：RadiopharmacyOperations被证实为轻资产分发安排而非生产节点
-
-### earnings_validation: partial
-
-XBRL标签在2023、2024、2025三个财务年度均标记了PrecisionMedicine分部的CommercialMember数据，提示持续商业收入存在；Therapeutics分部标记了Phase2和Phase3项目，表明公司不完全处于临床前阶段。然而，证据中无任何具体财务数字（收入金额、毛利、运营亏损、现金余额），无法确认论题所需的dated actual financial results。
-
-- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember tlx:CommercialMember 2023-01-01 2023-12-31
-- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember tlx:CommercialMember 2024-01-01 2024-12-31
-- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:TherapeuticsMember tlx:Phase3Member 2025-01-01 2025-12-31
-- 缺口：PrecisionMedicine分部的具体年度收入数字
-- 缺口：运营现金流或净利润/亏损的披露
-- 缺口：现金余额及未来里程碑资金充足性数据
-- 证伪条件：商业分部收入环比下降且未提供扭转计划
-- 证伪条件：现金余额不足12个月运营且无已披露的融资安排
-
-### counter_thesis: unknown
-
-证据中无竞争格局分析、替代治疗路径压力测试、地缘政治风险（如放射性同位素进出口管制）或估值合理性检验；新闻标题仅提供分析师共识目标价$20.50，属于二手汇总，不构成对立论点的系统性检验。Pixclara®处于PDUFA审批节点，审批失败将是核心对立情景，但证据未予分析。
-
-- 支持 [ev_7d8d96a98eab4ff1](https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN0JPRlN3d2tLbWEtQm9Wa2RuOHdkQ0EyNkJQaWMteDE0UFY3Qm01WjRjNGx6czg1TzlBTVdSZnpXVEIxSTJkcDMzTWR6dkY3MHRqYnJzcDJROFBpdWdPbldKaVN4TkF2UnJ0Wl96cWpEYUdRcnFKSWlDbkF2V3NQaHp3aHJON01QOGpnbzhfODlqZTNuUkFiSlJOT19KcHQxel83WFBQLTdCVWxJdGtpR196YWdHa0pDNEpOVTNoblV2UjRXbHByX0s5RndEdjROWF9MejREbXR0cTZFQUVkWnY0cHNrQmVaTkpKOWR0ZFBkNTNuSURHY0tTekowQQ?oc=5) (news-feed): Telix Pharmaceuticals Limited (NASDAQ:TLX) Stock Has Consensus Price Target of $20.50
-- 缺口：放射性药物竞争者（如Novartis Lutathera、Bristol-Myers Squibb）对Telix市场份额的具体威胁
-- 缺口：Lu-177/Ga-68等关键同位素的地缘政治供应风险分析
-- 缺口：Pixclara® PDUFA结果或监管失败情景
-- 缺口：估值相对同行的合理性检验
-- 证伪条件：竞争对手产品在同一适应症获批且定价更低
-- 证伪条件：关键同位素供应因出口管制中断
-- 证伪条件：Pixclara® FDA审批被拒或要求补充临床数据
-
-### management_governance: unknown
-
-证据中无任何关于管理团队构成、CEO/CFO任期、董事会独立性或现有调查/继任风险的信息；XBRL标签仅记录会计科目和分部维度，不含治理相关披露，故无法评级。
-
-- 缺口：CEO及关键高管任期与背景
-- 缺口：董事会独立性及薪酬结构
-- 缺口：是否存在未解决的监管调查或股东诉讼
-- 缺口：创始人/大股东持股结构
-- 证伪条件：证监会或ASX针对公司高管的未结调查
-- 证伪条件：CEO或CFO在过去12个月内非计划离职
-
-## WGS · complete
-
-审查记录：`state/serenity-reviews/WGS-claudecli-bbb2ea0ede1c1f9d18cc.json`
-
-### supply_chain_map: unknown
-
-证据中仅有财务数据，无上游原材料投入、公司产品描述或下游客户关系的具体信息，无法绘制供应链图谱。
-
-- 缺口：公司具体产品或服务描述
-- 缺口：上游供应商或原材料依赖
-- 缺口：下游客户群体及关系
+- 缺口：上游放射性同位素供应商名称及集中度
+- 缺口：下游医院/核医学中心客户名称
+- 缺口：制造端到最终使用者的具体合同关系
+- 证伪条件：若原材料来源高度集中于单一地缘政治风险区域且已披露，可支持/反驳卡点论点
 
 ### chokepoint_evidence: unknown
 
-证据中无任何供应集中度、替代壁垒或市场垄断地位的信息，仅凭行业标签无法判断是否存在卡口。
+证据中无任何段落描述放射性核素原材料的供应集中度、替代壁垒或监管准入限制。XBRL标签名称不构成业务事实。
 
-- 缺口：供应节点集中度数据
-- 缺口：替代路径及切换成本
-- 缺口：市场份额或竞争对手信息
+- 缺口：放射性同位素（如镥-177、锆-89）的全球供应商数量和地理分布
+- 缺口：公司在关键供应节点是否具备垄断或双寡头地位的具体证据
+- 缺口：替代路径的技术或监管壁垒说明
+- 证伪条件：若文件披露多家竞争对手可从相同来源采购相同核素则卡点不成立
 
 ### customer_dependency: unknown
 
-证据中无任何客户名称、合同关系或采购承诺的披露，无法验证客户依赖关系。
+证据中无任何客户名称披露、采购协议或临床/商业使用量数据。新闻标题仅提及FDA递交事件，不涉及客户。
 
-- 缺口：已披露的客户名称
-- 缺口：客户集中度数据
-- 缺口：设计获胜或合作协议公告
+- 缺口：具名的医疗机构、医院系统或分销商客户
+- 缺口：客户集中度数据（前N大客户占比）
+- 缺口：已签署的供应或分销协议
+- 证伪条件：若文件披露客户流失或关键分销协议终止，则gate fail
 
-### pure_play: unknown
+### pure_play: partial
 
-证据中无业务分部收入拆分，无法评估主题收入占比。研发支出数据存在，但不能直接反映业务专注度。
+XBRL显示公司设有PrecisionMedicine、Therapeutics、ManufacturingSolutions三个独立分部，新闻标题确认公司定位于放射性药物领域，主题集中度较高。但ManufacturingSolutions的存在提示可能有面向第三方的制造服务，且证据中无各分部收入占比数据。
 
-- 缺口：业务分部收入拆分
-- 缺口：非核心业务占比说明
+- 支持 [ev_3ea9c54d65d48e54](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember ifrs-full:OperatingSegmentsMember 2025-01-01 2025-12-31
+- 支持 [ev_21845a2a547dbdb6](https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbDZEZ1l1WWc0MTRpYmF6RVE1QnZoRTlCRmNsbFpoNmdVYjNKWDhPTFpRX1l1VFhvUmlYLVAxU1E2aDc1R1FpOTE1b0ZOQUNCVHN3b2JZUWJCUHA5WjkyRDVwS0I2czdNVFlhMkhrZllDbk8yYWppYkRLbU45YzJzcDIxbHBqbExZS3J1dVljU1dJaGpXVlRLX0s5TFVHaUZVX2ZIalJWNktyVVkwYzVlQlNNVU9ZdjNoTkx5VVNKNDZudlBsZ1k0bm5jVUFsSHlkQXlUbjk3eEd0YW9VeEpZ?oc=5) (news-feed): Zircaix FDA Resubmission Mean for the Radiopharmaceutical Pipeline?
+- 缺口：各分部收入占总营收的具体比例
+- 缺口：ManufacturingSolutions是否对外提供服务及占比
+- 证伪条件：若ManufacturingSolutions收入占比超过50%且服务于非放射性药物客户，则放射性药物主题纯度不足
 
-### multi_node_control: unknown
+### multi_node_control: partial
 
-证据中无供应链节点控制信息，无法判断公司是否控制两个以上相连节点。
+XBRL标签揭示RadiopharmacyOperations成本类别、ManufacturingSolutions分部以及MaunaKeaTechnologies、AtoncoSAS、IRMASurgical等关联实体名称，提示公司可能控制制造与商业化多个环节，但无任何叙述性证据说明各节点如何在同一供应链中相互连接。
 
-- 缺口：供应链节点控制证据
-- 缺口：垂直整合程度说明
+- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:MaunaKeaTechnologiesMember 2025-12-31
+- 支持 [ev_54197b5332b2358f](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:GlobalManufacturingCostsMember 2025-01-01 2025-12-31
+- 缺口：各关联实体（MaunaKeaTechnologies、AtoncoSAS、IRMASurgical）在供应链中的具体角色描述
+- 缺口：公司对至少两个相连供应链节点行使控制的叙述性证据
+- 证伪条件：若上述实体仅为财务投资而非运营控制，则多节点控制论点不成立
 
-### earnings_validation: partial
+### earnings_validation: unknown
 
-有带日期的实际财务数据：季度营收1.231亿美元，同比增长5.4%，净亏损1,233万美元；公司已有商业收入，非纯研发阶段。但增速温和，且年初至今经营现金流出7,199万美元，期末现金仅9,614万美元，现金流出力度较大，限制了盈利论据的支撑力度。
+XBRL结构显示PrecisionMedicine分部在2025年有Commercial子类别，提示存在商业化收入，但证据中无任何具体金额、毛利率或现金流数字可引用。Zircaix产品标记为PreCommercial（尚未商业化）。无法从现有证据验证财务论点。
 
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 123,101,000 for 2026-07-01 to 2026-09-30
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 116,743,000, a change of +5.4%
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): -12,327,000 for 2026-07-01 to 2026-09-30
-- 反证 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
-- 缺口：毛利率及分部利润率数据
-- 缺口：未来指引或收入驱动因素说明
-- 证伪条件：若季度营收出现负增长或现金加速消耗
-- 证伪条件：若披露主要客户流失
+- 支持 [ev_0e71a6af1995c937](https://www.sec.gov/Archives/edgar/data/2007191/000162828026009943/tlx-20251231.htm) (primary-document): tlx:PrecisionMedicineMember tlx:CommercialMember 2025-01-01 2025-12-31
+- 缺口：具体营收数字（金额、同比增长）
+- 缺口：毛利率或EBITDA数据
+- 缺口：现金余额及运营现金流
+- 证伪条件：若文件披露营收低于分析师共识预期或现金不足12个月运营，则盈利论点失效
 
 ### counter_thesis: partial
 
-可从财务数据推导出融资风险：截至2026-09-30现金9,614万美元，而年初至今九个月经营现金流出7,199万美元，折算年化约9,600万美元，现金跑道约12个月，存在增发稀释风险。证据不涵盖替代威胁、地缘政治或竞争对手侵蚀，供给侧、需求侧及估值层面压力测试均无法从现有资料中完成。
+证据显示Zircaix于2026年12月16日向FDA重新提交BLA（意味着此前申请曾被拒或未完成），构成重大监管风险。UBS下调目标价从18美元至16.30美元，提示卖方对估值存有疑虑。但证据未涵盖供给侧（放射性同位素供应中断）、竞争替代（其他放射性药物公司）、地缘政治或需求侧系统性压力测试。
 
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 96,139,000 for as of 2026-09-30
-- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30 (year-to-date total as reported)
-- 缺口：竞争替代威胁或市场份额变化
-- 缺口：地缘政治或监管风险
-- 缺口：估值相对同业比较
-- 缺口：替代技术路线（如短读测序平台）的威胁
-- 证伪条件：若未来季度经营现金流出加速超过当前水平且无新融资
-- 证伪条件：若主要竞争对手宣布在同一细分市场大幅降价
+- 支持 [ev_57b0bd9ef99f3e5d](https://news.google.com/rss/articles/CBMiigJBVV95cUxQdi15QUJ5QThMdEtqWDJPZHhzYkNOQ3NmX29aYXJpcEFJTDFBTHZybzh6d2x0cGpmWUxHQW9xYXBJZVVzUzZFbFJ3LTVJeE02SkdydF9KOHRobVZtcmY5VTFERWE1dFM5VWxyQTB2NEpoMDd0NzFDeDdLMlhQbXhmWVlGZzRVandoemtkdkh6VUxadXoxbjR2UzZIZUl6YmVhM3dTVXFtOWZna0s4YjhGNkVXOFJsWjNjSFBwRVpqZWJoSTkxemVVbTh0XzlfdFBiTjA3M2l2UnQyMkZzV0Q0ZWR1bWJ4a1NTWVBhOHNrVjJxM1JIMG9wNDFBQU9JTU9uVzFIT3FFRTJBZw?oc=5) (news-feed): Resubmits Biologics License Application for Kidney Cancer Imaging Agent Zircaix to U.S. FDA on December 16, 2026
+- 支持 [ev_eac25edc9a1a1972](https://news.google.com/rss/articles/CBMi5AFBVV95cUxQSGYyZ3pOenVndzJLQlBpVU9FYTYwNzhNRDNZRFFFNUE2V1ZuUzJqWWRKYjNoNVA4WmtrcHdDa2I5d05vSndKcHhlTl85cjRqcmtmRFpqS1Y5UFg3MUQzV1dKM0E1bGZSUnBKV25OVFpHanM3c09CVXpZS1dvcE5XbmxXZUxvd2RnOFZrOFE2d0s0VDZORS02ZmRMOEl2c1ZSUE9SdmYtMG8tRVdBSEN2QTZxa2R3bzFCOElZc3pucU14VlFvaGdETmVKY1lRRVVIbEIxdmZaTzlfZUVaTEpoejlJb0k?oc=5) (news-feed): UBS Adjusts Price Target on Telix Pharmaceuticals Limited Sponsored to $16.30 From $18, Keeps Buy Rating
+- 缺口：竞争对手产品（同类放射性药物）对市场份额的具体威胁
+- 缺口：放射性核素供应中断场景分析
+- 缺口：美国Medicare/Medicaid报销政策变化风险
+- 缺口：地缘政治风险（如澳大利亚公司在美国市场的监管障碍）
+- 证伪条件：若FDA对Zircaix再次发出CRL则主要催化剂消失
+- 证伪条件：若竞争对手率先获批相同适应症的放射性诊断剂则市场份额受压
 
 ### management_governance: unknown
 
-证据中无任何管理层、董事会构成、薪酬结构或治理事项的信息，无法评估管理层质量与公司治理。
+证据中仅有COO Darren Joel Patti于2026年12月16日提交Form 4的新闻标题，表明高管团队存续，但无关于治理结构、董事会独立性、高管薪酬或任何未解决调查的信息。
 
-- 缺口：管理层背景及任期
-- 缺口：董事会独立性信息
-- 缺口：内部调查或监管处罚披露
+- 支持 [ev_38f20c509f7427f5](https://news.google.com/rss/articles/CBMi7gFBVV95cUxNTkg5eVBlZ3ZiRUtfOEtCUkVYRl9Rd2djS01hMXZGNGc3U0NOWW15cjRWTF9DUThsQk0zMGhwdkZ6UVpiZmNTOEpZOEt1ZjU0YmowNmdkZGc1alp3ei1WUm94Y3BEaGM2TDVPd2U4WFRGOEpvU2I4VWVhREtUU1cxdHpRcFRlMG9kNDltMXAteEJRbXFDS2NXbjJmQnBROEJrakw4Sms2dUJLekZYZEVha2E0a19JV0JKdUktQ29xNmJHXzgwUFV5OGVtbXBJLTVjc3FncVBZa3YtRVYxQWo3dUloZVBsWDZxdlQtYW5B?oc=5) (news-feed): Darren Joel Patti (Group Chief Operating Officer) For: 16 December
+- 缺口：董事会构成及独立董事比例
+- 缺口：CEO/CFO连续性或继任计划
+- 缺口：内部控制或审计委员会信息
+- 缺口：任何监管调查或法律纠纷披露
+- 证伪条件：若文件披露高管团队重大变动或SEC调查则gate降为pending/partial
+
+## WGS · complete
+
+审查记录：`state/serenity-reviews/WGS-claudecli-058586559d4191a30898.json`
+
+### supply_chain_map: partial
+
+XBRL数据揭示上游采购诊断检测耗材（PurchaseOfDiagnosticTestingKitsAndMaterialsMember）、下游渠道分为第三方保险、机构客户和自付三类，可识别基本供应链轮廓，但缺乏具体供应商名称、产品技术描述及命名下游客户的叙述性证据，节点间具体商业关系未披露。
+
+- 支持 [ev_047bbe73ed56d9e8](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:PurchaseOfDiagnosticTestingKitsAndMaterialsMember 2026-07-01 2026-09-30
+- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestThirdPartyInsuranceMember
+- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestInstitutionalCustomersMember
+- 缺口：具体供应商名称及其在总成本中的占比
+- 缺口：产品的技术描述（如具体检测项目名称）
+- 缺口：命名下游客户或支付方的具体合同关系
+- 缺口：供应链各节点间的商业安排细节
+- 证伪条件：若主要供应商集中度低于20%则无法支持chokepoint论点
+- 证伪条件：若下游支付方均为标准第三方保险且无锁定机制，则客户依赖性论点弱化
+
+### chokepoint_evidence: unknown
+
+证据仅含XBRL标签显示存在供应商集中度追踪（SupplierAMember对应总成本），但无任何具体集中比例、垄断地位或替代壁垒的叙述性证据；仅AI相关性提及（Fabric Genomics收购）不足以构成chokepoint。
+
+- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:SupplierConcentrationRiskMember us-gaap:CostOfGoodsTotalMember wgs:SupplierAMember
+- 缺口：SupplierA在WGS总成本中的具体百分比
+- 缺口：替代供应商的转换时间或壁垒描述
+- 缺口：WGS在特定检测技术或试剂供应链中的市场份额
+- 缺口：具体的技术护城河或专利壁垒证据
+- 证伪条件：若存在多家供应商且可快速替换，则chokepoint不成立
+- 证伪条件：若主要竞争对手（如Invitae、Natera）提供等效检测并蚕食市场份额，则chokepoint论点被否
+
+### customer_dependency: partial
+
+XBRL标签显示PayorA、PayorB的客户集中度被追踪并出现于收入集中度披露字段，表明存在重要支付方依赖，但无具体客户名称、采用规模或依赖度百分比的披露，合作公告亦未在证据中出现。
+
+- 支持 [ev_9b81dbb7079d4a4d](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:CustomerConcentrationRiskMember wgs:PayorAMember us-gaap:RevenueFromContractWithCustomerMember
+- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestInstitutionalCustomersMember
+- 缺口：PayorA/PayorB的具体名称及其占总收入的百分比
+- 缺口：主要机构客户的具体名称和合同规模
+- 缺口：客户锁定机制（长期合同、检测资质认证）的证据
+- 缺口：新客户获取数量或增长趋势
+- 证伪条件：若PayorA/PayorB集中度低于10%则客户依赖性较弱
+- 证伪条件：若主要支付方正转向竞争对手的检测服务则为负面信号
+
+### pure_play: partial
+
+全部可见收入来源均为诊断检测类别（第三方保险、机构客户、自付），未见其他业务线收入，但Fabric Genomics收购引入软件/AI组件，缺乏明确的收入组合细分以量化基因组诊断主题的纯粹敞口比例。
+
+- 支持 [ev_ac9412d4be0b900c](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:DiagnosticTestThirdPartyInsuranceMember
+- 支持 [ev_758687ba18ff0607](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): our ability to realize the expected benefits of our acquisition of Fabric Genomics
+- 缺口：按业务线划分的收入细分（诊断检测 vs 软件/AI服务）
+- 缺口：Fabric Genomics业务对总收入的贡献比例
+- 缺口：AI诊断收入占比的明确披露
+- 证伪条件：若Fabric Genomics或其他非诊断业务收入占比超过30%，则纯粹性打折
+- 证伪条件：若公司向非医疗基因组服务扩张则稀释主题敞口
+
+### multi_node_control: unknown
+
+证据包中无直接证据证明公司控制了供应链上至少两个相连节点。Fabric Genomics收购暗示向分析软件层延伸，但这是否构成对供应链节点的控制尚无叙述性证据支撑；诊断检测耗材采购属于外部采购关系而非节点所有权。
+
+- 支持 [ev_758687ba18ff0607](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): our ability to realize the expected benefits of our acquisition of Fabric Genomics
+- 支持 [ev_047bbe73ed56d9e8](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): wgs:PurchaseOfDiagnosticTestingKitsAndMaterialsMember 2026-07-01 2026-09-30
+- 缺口：明确的供应链节点图谱（如：试剂采购→检测实验室→解读软件）
+- 缺口：公司在每个节点的所有权或实质控制关系证据
+- 缺口：垂直整合战略的管理层叙述或披露
+- 证伪条件：若Fabric Genomics仅为软件工具采购而非供应链节点控制，则multi-node论点不成立
+- 证伪条件：若上游试剂完全依赖外部供应商采购而无自产能力，则节点控制不存在
+
+### earnings_validation: partial
+
+有真实且有日期的Q3 2026财务数据：收入$1.231亿（同比+5.4%），净亏损$1,232.7万，经营现金流YTD -$7,198.8万，现金余额$9,613.9万。收入增长支持商业化进展，但年化现金燃烧约与现金余额持平（约12个月临界），且证据中无毛利率或定价能力数据以完整验证chokepoint论点，增速+5.4%属温和水平。
+
+- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 123,101,000 for 2026-07-01 to 2026-09-30
+- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Same quarter a year earlier (2025-07-01 to 2025-09-30): 116,743,000, a change of +5.4%
+- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 96,139,000 for as of 2026-09-30
+- 反证 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30
+- 缺口：毛利率趋势及其与竞争对手的对比
+- 缺口：细分产品定价能力或报销率变化的证据
+- 缺口：收入增速加速的证据（+5.4%属温和增长）
+- 缺口：Blackstone贷款本金及偿还安排的全貌
+- 证伪条件：若下一季度现金跌破$50M且无新融资披露则财务可持续性论点失败
+- 证伪条件：若收入增速进一步下滑则增长论点显著弱化
+
+### counter_thesis: partial
+
+证据揭示两项具体风险：(1) CTO Bryan Dechairo辞职（2027年1月23日生效），高管传承未解决；(2) 现金余额$9,614万对比YTD经营现金流-$7,199万，年化燃烧率临界，叠加Blackstone债务负担。但证据包未包含对竞争替代路径（如Natera、Invitae、Illumina直接服务）、需求侧（保险报销政策）或地缘政治风险的系统性检验，反论点覆盖不完整。
+
+- 支持 [ev_af9b58ee57356da3](https://news.google.com/rss/articles/CBMi5AFBVV95cUxNUGZNNHFTQ0w5MzJIeXZOaTlCVTkySGlER0dlaHNkSWRGdXVSRFdWaVZHQmc5MTgyb2lJSS1HNmc3bDh2UmVEM0h3dmJCZThObTgyODhvY3VZd0J4dlJZelpLb1Uyd3hpM1BZQnp4aGlHRlAxakgwVUh0QmFkQ19PRElvMXM3UHhzVlVpNnR0UXJOaUttUGFVQU5MdHVzUTdDZFJELVBfSlVlRDctSE44ZGNaZ3ZkQ3ltd21meHZTUXprczF0NFkydlRiQ2toUFBnMzRnNm54UkRqeFRYQXZMMlpzRmw?oc=5) (news-feed): Announces Resignation of Bryan Dechairo as Chief Technology & Innovation Officer, Effective January 23, 2027
+- 支持 [ev_eb8acd4e71ef5aeb](https://data.sec.gov/api/xbrl/companyfacts/CIK0001818331.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): -71,988,000 for 2026-01-01 to 2026-09-30
+- 反证 [ev_047bbe73ed56d9e8](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): us-gaap:SecuredDebtMember wgs:BlackstoneLoanAgreementMember 2026-02-27
+- 缺口：具名竞争对手蚕食市场份额的证据
+- 缺口：保险报销政策收紧或拒付率上升的证据
+- 缺口：地缘政治风险（如进口试剂关税）对成本的影响分析
+- 缺口：估值合理性检验（当前市值对应收入倍数与同类公司比较）
+- 证伪条件：若主要支付方削减报销或移出覆盖范围则收入将大幅下降
+- 证伪条件：若Illumina或其他设备商推出垂直整合的诊断服务则形成替代威胁
+- 证伪条件：若CTO离职导致Fabric Genomics AI整合项目延迟则增长预期受损
+
+### management_governance: pending
+
+CTO Bryan Dechairo于2026年12月10日宣布辞职，2027年1月23日生效，继任者未披露，属于未解决的高管传承问题，依规则须保持pending状态。公司为大型加速申报方且SEC报告合规，属正面治理背景，但不足以推翻未解决的接班人问题。
+
+- 支持 [ev_58136d107d59f255](https://www.sec.gov/Archives/edgar/data/1818331/000162828026072203/wgs-20260930.htm) (primary-document): Large accelerated filer x Accelerated filer o Non-accelerated filer o Smaller reporting company o
+- 反证 [ev_af9b58ee57356da3](https://news.google.com/rss/articles/CBMi5AFBVV95cUxNUGZNNHFTQ0w5MzJIeXZOaTlCVTkySGlER0dlaHNkSWRGdXVSRFdWaVZHQmc5MTgyb2lJSS1HNmc3bDh2UmVEM0h3dmJCZThObTgyODhvY3VZd0J4dlJZelpLb1Uyd3hpM1BZQnp4aGlHRlAxakgwVUh0QmFkQ19PRElvMXM3UHhzVlVpNnR0UXJOaUttUGFVQU5MdHVzUTdDZFJELVBfSlVlRDctSE44ZGNaZ3ZkQ3ltd21meHZTUXprczF0NFkydlRiQ2toUFBnMzRnNm54UkRqeFRYQXZMMlpzRmw?oc=5) (news-feed): Announces Resignation of Bryan Dechairo as Chief Technology & Innovation Officer, Effective January 23, 2027
+- 缺口：CTO继任者的姓名及资质
+- 缺口：董事会独立性和组成披露
+- 缺口：其他C-suite领导层稳定性信息
+- 缺口：薪酬结构与长期股东利益对齐的证据
+- 证伪条件：若公司宣布强力CTO继任者且AI整合计划不受影响，则管理层风险可降级
+- 证伪条件：若存在其他高管离职或SEC调查则治理风险升级至fail
 
 ## WRBY · complete
 

@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2026-12-24。
+检查日期：2026-12-25。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the

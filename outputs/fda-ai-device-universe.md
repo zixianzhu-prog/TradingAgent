@@ -1,10 +1,10 @@
 # FDA AI 器械清单里的上市公司：候选池之外的新名字
 
-生成：2026-12-25T03:23:57+00:00。FDA AI 器械清单 1709 个授权，按申请公司名称和 SEC 上市公司代码表对接，匹配到 30 家上市公司；其中 11 家不在我们的候选池里，2 家市值在 10 亿美元以下。FDA 授权只证明产品获批，不证明收入或竞争壁垒；新名字仍要过 Serenity 审查和硬过滤。名称匹配会漏掉以子公司名义申请的情况。
+生成：2026-12-25T06:15:42+00:00。FDA AI 器械清单 1709 个授权，按申请公司名称和 SEC 上市公司代码表对接，匹配到 30 家上市公司；其中 11 家不在我们的候选池里，2 家市值在 10 亿美元以下。FDA 授权只证明产品获批，不证明收入或竞争壁垒；新名字仍要过 Serenity 审查和硬过滤。名称匹配会漏掉以子公司名义申请的情况。
 
 | 股票 | 公司 | FDA 上的申请名 | 匹配 | 器械数 | 最近授权 | 市值 | 在候选池 | 最近的器械 |
 |---|---|---|---|---:|---|---:|---|---|
-| CAJPY | CANON INC | Canon Inc.；Canon Medical Informatics, Inc. | 全名 | 46 | 2026-05-22 | $26.03B | **否** | [Vitrea CT Transcatheter Aortic Valve Replacement (](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260324) |
+| CAJPY | CANON INC | Canon Inc.；Canon Medical Informatics, Inc. | 全名 | 46 | 2026-05-22 | $26.01B | **否** | [Vitrea CT Transcatheter Aortic Valve Replacement (](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260324) |
 | AAPL | Apple Inc. | Apple Inc. | 全名 | 5 | 2025-09-11 | $5,023.34B | **否** | [Hypertension Notification Feature (HTNF)](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250507) |
 | ABT | ABBOTT LABORATORIES | ABBOTT MEDICAL；Abbott | 近似（首词），需人工确认 | 5 | 2026-09-17 | $187.10B | **否** | [EnSite X EP System](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261729) |
 | EW | Edwards Lifesciences Corp | Edwards Lifeciences, LLC；Edwards Lifesciences LLC | 全名 | 4 | 2024-08-02 | $61.02B | **否** | [Acumen Assisted Fluid Management (AFM) Software Fe](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K233984) |

@@ -5,9 +5,9 @@
 | 代码 | 项目 | 来源 A | 来源 B | 差异 | 结果 |
 |---|---|---|---|---|---|
 | CAI | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
-| CAI | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 286784504 (2026-11-02) | yfinance sharesOutstanding: 286784504 (日期未知) | 0.00% | 通过 |
-| CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 825.705 | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
-| CAI | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1048.129 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1048.1 (日期未知) | 0.00% | 通过 |
+| CAI | 流通股数 | SEC SEC 股数: None | yfinance sharesOutstanding: 286784504 | — | 无法核对  |
+| CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: None | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
+| CAI | 过去12个月收入 | SEC XBRL TTM（百万美元）: None | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1048.1 | — | 无法核对 缺少模型值、TTM 或最近一季数据 |
 | CAI | 限价 | 单子 limitPrice: 31.54 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 31.54 (日期未知) | 0.00% | 通过 |
 | SDGR | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
 | SDGR | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 62977316 | yfinance sharesOutstanding: 65913601 | — | 无法核对 SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
@@ -36,8 +36,8 @@
 | HNGE | 限价 | 单子 limitPrice: 128.35 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 128.35 (日期未知) | 0.00% | 通过 |
 
 - CAI 收盘价：没有同日收盘价
-- CAI 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=819.90、RestrictedCash=3.49、MarketableSecuritiesCurrent=2.31；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1101.6（2026-09-30）；模型收入与 TTM 和季度年化并列比较
+- CAI 现金及短期投资：其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
+- CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: None（日期未知）；缺少模型值、TTM 或最近一季数据
 - SDGR 收盘价：没有同日收盘价
 - SDGR 流通股数：SEC 最新数据截至 2023-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - SDGR 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=246.98、RestrictedCashCurrent=7.02、MarketableSecuritiesCurrent=119.38；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金

@@ -1,11 +1,10 @@
 # FDA 召回（openFDA 执法报告）
 
-生成：2026-12-25T03:23:45+00:00。单子和深审队列公司，近 365 天。按召回公司名称匹配（同名或相近名称可能不是同一家，请点开核对）。一级召回（可能造成严重伤害）为"高"，二级为"中"，三级为"低"。召回只是提醒读原文，单子不会因此自动改变。
+生成：2026-12-25T06:15:32+00:00。单子和深审队列公司，近 365 天。按召回公司名称匹配（同名或相近名称可能不是同一家，请点开核对）。一级召回（可能造成严重伤害）为"高"，二级为"中"，三级为"低"。召回只是提醒读原文，单子不会因此自动改变。
 
 | 日期 | 公司 | 级别 | 类别 | 状态 | 产品 | 原因 | 记录 |
 |---|---|---|---|---|---|---|---|
 | 2026-05-13 | ISRG | 高（Class I） | 器械 | Ongoing | Intuitive 8 mm SureForm 30 Gray Reloads   Reference Numbers: 48230M-05 and 48230M-06 | Reloads for curved-tipped stapler may potentially produce an incomplete staple line. | [Z-1855-2026](https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1855-2026%22) |
-| 2025-12-24 | GEHC | 中（Class II） | 器械 | Ongoing | GE HealthCare ViewPoint 6, Catalog Number H47601AA; Radiological image processing system | GE HealthCare has become aware that the Patient History tab in ViewPoint 6 versions 6.15.3 and 6.15.4 ultrasound softwar | [Z-0935-2026](https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0935-2026%22) |
 | 2025-12-31 | ISRG | 中（Class II） | 器械 | Ongoing | da Vinci 5, Surgeon Console Column Motor Connector; ASSY,DV5 CONSOLE,SSC,IS5000; Part Numb | Surgical system Error 23062 due to connector1) Partially damaged "Potential problem with ergonomics: Disable - Retry " o | [Z-0964-2026](https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0964-2026%22) |
 | 2026-01-21 | ISRG | 中（Class II） | 器械 | Ongoing | da Vinci  SP, SP Access Port Kit, Large Incision    Reference Numbers:430073 (2.7-4cm,SP10 | Access Port System tray may develop cracks  potentially resulting in a sterility breach. | [Z-1096-2026](https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1096-2026%22) |
 | 2026-01-28 | ISRG | 中（Class II） | 器械 | Ongoing | Brand Name: Ion Endoluminal System  Product Name: Ion Vision Probe Bag  Model/Catalog Numb | Due to probe bags that may have a compromised or incomplete sterile pouch seal. | [Z-1134-2026](https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1134-2026%22) |
