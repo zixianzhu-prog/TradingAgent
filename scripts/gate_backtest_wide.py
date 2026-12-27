@@ -102,12 +102,14 @@ def build(as_of: str) -> dict:
             "C medical AI phrase + health SIC; up to 40 new a date", "companies": companies}
 
 
-def todo(snaps: dict[str, dict]) -> list[tuple[str, dict]]:
+def todo(snaps: dict[str, dict], max_rank: int = CAP) -> list[tuple[str, dict]]:
     import gate_backtest_grade as gbg
 
     out = []
     for as_of, s in snaps.items():
         for c in s["companies"]:
+            if c["rank"] > max_rank:
+                continue
             d = (c.get("gates") or {}).get("decision")
             if d in (None, "incomplete") or (d == "not-ai-medicine" and gbg.is_ai_medicine((c.get("gates") or {}).get("ai") or {})):
                 out.append((as_of, c))
@@ -166,12 +168,12 @@ def save(as_of: str, ticker: str, gates: dict) -> None:
         tmp.replace(path(as_of))
 
 
-def grade_all(model: str, parallel: int, stop_after: int) -> None:
+def grade_all(model: str, parallel: int, stop_after: int, max_rank: int = CAP) -> None:
     import claude_cli
     import gate_backtest_grade as gbg
 
     snaps = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(WIDE_DIR.glob("*.json"))}
-    queue = todo(snaps)
+    queue = todo(snaps, max_rank)
     print(f"{len(queue)} company-dates to grade across {len(snaps)} dates")
     fails = 0
 
@@ -218,6 +220,7 @@ def main() -> None:
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--parallel", type=int, default=2)
     parser.add_argument("--stop-after", type=int, default=12, help="stop after this many model failures in a row (quota)")
+    parser.add_argument("--max-rank", type=int, default=CAP, help="grade only the first N names a date (readout point, 12-27: 10)")
     args = parser.parse_args()
     if "@" not in os.getenv("SEC_USER_AGENT", ""):
         sys.exit("Set SEC_USER_AGENT with your contact email (SEC fair-access policy).")
@@ -235,7 +238,7 @@ def main() -> None:
             tiers = {t: sum(c["tier"] == t for c in snap["companies"]) for t in "ABC"}
             print(f"{day}: {len(snap['companies'])} new ({tiers})", flush=True)
     if args.grade:
-        grade_all(args.model, args.parallel, args.stop_after)
+        grade_all(args.model, args.parallel, args.stop_after, args.max_rank)
 
 
 if __name__ == "__main__":
