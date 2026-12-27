@@ -114,12 +114,56 @@ def todo(snaps: dict[str, dict]) -> list[tuple[str, dict]]:
     return sorted(out, key=lambda x: (x[1]["rank"], x[0]))
 
 
-def save(as_of: str, ticker: str, gates: dict) -> None:
+CLAIM_TTL_S = 3 * 3600
+
+
+def _locked():
+    import fcntl
+
+    WIDE_DIR.mkdir(parents=True, exist_ok=True)
+    fh = open(WIDE_DIR / ".lock", "w")
+    fcntl.flock(fh, fcntl.LOCK_EX)
+    return fh
+
+
+def claim(as_of: str, ticker: str, ttl: int = CLAIM_TTL_S) -> bool:
+    """Two graders (Claude and Codex) can share the queue: a company is graded by whoever claims it first. A claim
+    older than `ttl` (a crashed grader) can be taken over."""
+    d = WIDE_DIR / ".claims"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{as_of}_{ticker}"
+    try:
+        fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        if time.time() - p.stat().st_mtime < ttl:
+            return False
+        p.unlink(missing_ok=True)
+        return claim(as_of, ticker, ttl)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    return True
+
+
+def release(as_of: str, ticker: str) -> None:
+    (WIDE_DIR / ".claims" / f"{as_of}_{ticker}").unlink(missing_ok=True)
+
+
+def decided(as_of: str, ticker: str) -> bool:
+    """Graded since this grader built its queue (by the other grader)?"""
     snap = json.loads(path(as_of).read_text(encoding="utf-8"))
-    for c in snap["companies"]:
-        if c["ticker"] == ticker:
-            c["gates"] = gates
-    path(as_of).write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    c = next((c for c in snap["companies"] if c["ticker"] == ticker), {})
+    return (c.get("gates") or {}).get("decision") not in (None, "incomplete")
+
+
+def save(as_of: str, ticker: str, gates: dict) -> None:
+    with _locked():
+        snap = json.loads(path(as_of).read_text(encoding="utf-8"))
+        for c in snap["companies"]:
+            if c["ticker"] == ticker:
+                c["gates"] = gates
+        tmp = path(as_of).with_suffix(".tmp")
+        tmp.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(path(as_of))
 
 
 def grade_all(model: str, parallel: int, stop_after: int) -> None:
@@ -131,12 +175,20 @@ def grade_all(model: str, parallel: int, stop_after: int) -> None:
     print(f"{len(queue)} company-dates to grade across {len(snaps)} dates")
     fails = 0
 
+    backend = os.environ.get("EXTRACT_BACKEND", "claude")
+
     def one(item):
         as_of, c = item
         if fails >= stop_after:
             return as_of, c, None, "skipped after repeated model failures"
+        if not claim(as_of, c["ticker"]):
+            return as_of, c, None, "taken: the other grader has it"
         try:
-            return as_of, c, gbg.grade(c, model), ""
+            if decided(as_of, c["ticker"]):
+                release(as_of, c["ticker"])
+                return as_of, c, None, "taken: already graded"
+            result = gbg.grade(c, model)
+            return as_of, c, {**result, "backend": backend}, ""
         except claude_cli.ClaudeCLIError as exc:
             return as_of, c, None, str(exc)[:120]
         except Exception as exc:   # SEC download or parsing trouble: skip this one, a rerun retries it
@@ -145,12 +197,16 @@ def grade_all(model: str, parallel: int, stop_after: int) -> None:
     with ThreadPoolExecutor(max_workers=parallel) as pool:
         for as_of, c, result, note in pool.map(one, queue):
             if result is None:
+                if note.startswith("taken: "):
+                    continue
+                release(as_of, c["ticker"])
                 if not note.startswith("data: "):
                     fails += 1            # only model failures count towards the quota stop
                 print(f"  {as_of} {c['ticker']}: not graded ({note})", flush=True)
                 continue
             fails = 0
-            save(as_of, c["ticker"], result)   # main thread only
+            save(as_of, c["ticker"], result)   # main thread; the file lock keeps a second grader's writes intact
+            release(as_of, c["ticker"])
             print(f"  {as_of} #{c['rank']} {c['ticker']} ({c['tier']}): {result['decision']}", flush=True)
 
 

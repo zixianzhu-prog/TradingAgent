@@ -138,7 +138,7 @@ def main() -> None:
                 if result is None:
                     print(f"  {t}: not graded ({note})")
                     continue
-                gb.save_gates(day, t, result)   # one company at a time, from this thread only
+                gb.save_gates(day, t, {**result, "backend": os.environ.get("EXTRACT_BACKEND", "claude")})   # this thread only
                 states = " ".join(f"{g.split('_')[0]}={v['status']}" for g, v in (result.get("gates") or {}).items())
                 print(f"  {t}: {result['decision']} {states}")
 
