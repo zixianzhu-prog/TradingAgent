@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2026-12-25。
+检查日期：2026-12-26。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the
@@ -14,6 +14,7 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 |---|---|---|---|---:|---:|
 | CV | wait | — | 持续经营存疑 | — | +1% |
 | IRD | wait | 否 | 收入下滑 | 21 | -63% |
+| NRIX | wait | — | 持续经营存疑 | — | +54% |
 | OABI | wait | 否 | 收入下滑 | — | -29% |
 | ODTX | wait | 否 | 收入下滑 | 30 | -100% |
 | ABCL | wait | 否 | — | — | +19% |
@@ -45,4 +46,4 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 药企收入在下滑或一年不到 2000 万美元，价值主要在临床管线；Agent 按收入估值的方法不适用，只跟踪事件日历，不据此给买卖建议。
 
 - 单子里：IRD、ODTX、OABI
-- 候选池里（没有单子）：ADPT、AGMB、ALEC、ANTX、AVXL、CGEM、ELDN、FATE、GENB、GSK、HURA、IBIO、IMTX、KALA、MRNA、NAUT、PALI、PBLS、PRME、SCTX、SGMT、TECX、WVE
+- 候选池里（没有单子）：ADPT、AGMB、ALEC、ANT、ANTX、AVXL、CBIO、CGEM、ELDN、FATE、GENB、GSK、HURA、IBIO、IMTX、JANX、KALA、MGTX、MRNA、NAUT、NVCT、PALI、PBLS、PRME、SCTX、SGMT、TECX、WVE

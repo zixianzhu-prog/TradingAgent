@@ -1,15 +1,15 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-25T06:20；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-26T20:36；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
-合计目标仓位 3.0%，现在可买 3.0%；模拟买入 0，模拟试探仓 4，等待 22，回避 1。
+合计目标仓位 3.0%，现在可买 2.5%；模拟买入 0，模拟试探仓 4，等待 23，回避 1。
 
 | 动作 | 股票 | 价格 | 限价 | 安全底线 | 仓位（现在） | 理由 |
 |---|---|---:|---:|---:|---:|---|
 | **模拟试探仓** | CAI | $16.93 | $31.54 | $22.30 | 0.5%（0.5%） | Price $16.93 is below the safety floor $22.3: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | SDGR | $24.27 | $30.42 | $26.14 | 1.0%（1.0%） | Price $24.27 is below the safety floor $26.14: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
+| **模拟试探仓** | SDGR | $24.27 | $30.42 | $26.14 | 1.0%（0.5%） | Price $24.27 is below the safety floor $26.14: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | SOPH | $6.62 | $9.25 | $7.11 | 0.5%（0.5%） | Price $6.62 is below the safety floor $7.11: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | CERT | $10.80 | $16.79 | $14.52 | 1.0%（1.0%） | Price $10.8 is below the safety floor $14.52: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **等待** | HTFL | $44.22 | $30.64 | $19.48 | — | Price $44.22 is 44% above $30.64; it implies 28% growth a year against 19% in the base case |
@@ -30,17 +30,18 @@
 | **等待** | OABI | $4.67 | $0.33 | $0.33 | — | Price $4.67 is 1315% above $0.33; it implies 38% growth a year against -29% in the base case |
 | **等待** | FRNM | $10.33 | $1.62 | $0.21 | — | Price $10.33 is 538% above net cash $1.62 a share: the market pays $971M for the business (12.4 years of burn) |
 | **等待** | IAM | $21.75 | $3.58 | $1.20 | — | Price $21.75 is 508% above net cash $3.58 a share: the market pays $889M for the pipeline and platform (15.3 years of burn) |
-| **等待** | HNGE | $131.26 | $128.35 | $75.79 | — | Price $131.26 is 2% above $128.35; it implies 18% growth a year against 23% in the base case |
 | **等待** | BFLY | $5.68 | $2.95 | $2.43 | — | Price $5.68 is 92% above $2.95; it implies 29% growth a year against 12% in the base case |
+| **等待** | HNGE | $131.26 | $128.35 | $75.79 | — | Price $131.26 is 2% above $128.35; it implies 18% growth a year against 23% in the base case |
 | **等待** | CV | $6.23 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **等待** | IRTC | $123.25 | $63.53 | $63.53 | — | Price $123.25 is 94% above $63.53; it implies 22% growth a year against 10% in the base case |
+| **等待** | NRIX | $16.00 | — | — | — | No citation-checked Serenity memo yet: gate reviews exist, the deep memo does not |
 | **回避** | IQV | $276.67 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |
 
 ## CAI · 模拟试探仓 0.5%（$500）
 
 - 理由：Price $16.93 is below the safety floor $22.3: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-5.1%、XBI +0.3%、同行中位数+5.0%（个股单独下跌）；60交易日：个股-44.7%、XBI -0.3%、同行中位数-8.7%（个股单独下跌）；近45天没有公司公告或新闻。
+- 跌破底线背景：20交易日：个股-5.1%、XBI +0.3%、同行中位数+5.5%（个股单独下跌）；60交易日：个股-44.7%、XBI -0.3%、同行中位数-9.9%（个股单独下跌）；近45天没有公司公告或新闻。
 - 仓位调整：worst day in 6 months -22%: halved for the drawdown budget
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $73.68, where even the bull case earns less than 12% a year
@@ -50,8 +51,8 @@
 
 - 理由：Price $24.27 is below the safety floor $26.14: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股-0.5%、XBI +0.3%、同行中位数+5.0%（个股单独下跌）；60交易日：个股-21.8%、XBI -0.3%、同行中位数-8.7%（个股单独下跌）；近45天没有公司公告或新闻。
-- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
+- 跌破底线背景：20交易日：个股-0.5%、XBI +0.3%、同行中位数+5.5%（个股单独下跌）；60交易日：个股-21.8%、XBI -0.3%、同行中位数-9.9%（个股单独下跌）；近45天没有公司公告或新闻。
+- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose. Next earnings 2027-02-24: buy half now
 - 减仓：consider trimming above $67.09, where even the bull case earns less than 12% a year
 - 认错条件：Software ACV or retention weakens for two consecutive reported periods；Software gross margin fails to recover during the hosted transition；Major pharmaceutical collaborations contract without replacement；open counter-point: software growth slowed to 6%
 
@@ -59,7 +60,7 @@
 
 - 理由：Price $6.62 is below the safety floor $7.11: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：research-ready，分档 starter
-- 跌破底线背景：20交易日：个股+5.5%、XBI +0.3%、同行中位数+4.3%（无法判断下跌归因）；60交易日：个股-21.0%、XBI -0.3%、同行中位数-8.7%（个股单独下跌）；近45天没有公司公告或新闻。
+- 跌破底线背景：20交易日：个股+5.5%、XBI +0.3%、同行中位数+4.4%（无法判断下跌归因）；60交易日：个股-21.0%、XBI -0.3%、同行中位数-9.9%（个股单独下跌）；近45天没有公司公告或新闻。
 - 仓位调整：market value $456M, under $1B: smaller cap
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $22.52, where even the bull case earns less than 12% a year
@@ -69,7 +70,7 @@
 
 - 理由：Price $10.8 is below the safety floor $14.52: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：watch，分档 starter
-- 跌破底线背景：20交易日：个股+0.1%、XBI +0.3%、同行中位数+5.0%（无法判断下跌归因）；60交易日：个股+17.4%、XBI -0.3%、同行中位数-11.1%（无法判断下跌归因）；近45天没有公司公告或新闻。
+- 跌破底线背景：20交易日：个股+0.1%、XBI +0.3%、同行中位数+5.5%（无法判断下跌归因）；60交易日：个股+17.4%、XBI -0.3%、同行中位数-14.7%（无法判断下跌归因）；近45天没有公司公告或新闻。
 - 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
 - 减仓：consider trimming above $40.2, where even the bull case earns less than 12% a year
 - 认错条件：Organic software growth falls back below high single digits for two consecutive quarters；Bookings or retention weaken despite new AI products；Customers can replace core workflows without meaningful switching cost；open counter-point: modest growth；open counter-point: $295.5M credit-agreement debt

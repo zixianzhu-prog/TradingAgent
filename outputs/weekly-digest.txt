@@ -19,7 +19,6 @@ Paper tickets today
 - SDGR: paper starter 1.0%, price $24.27, limit $30.42; below the safety floor $26.14 (20-day -0% vs XBI +0%)
 - SOPH: paper starter 0.5%, price $6.62, limit $9.25; below the safety floor $7.11 (20-day +5% vs XBI +0%)
 - CERT: paper starter 1.0%, price $10.80, limit $16.79; below the safety floor $14.52 (20-day +0% vs XBI +0%)
-- CARL (wait): raised guidance on 2026-11-10, then +41% vs XBI in 20 trading days. Warning only: do not chase.
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -46,6 +45,7 @@ Next two weeks
 
 - 2026-12-28 CGEM - trial primary completion (estimated): A Study of CLN-978, a Subcutaneously Administered CD19-directed T Cell Engager, in Subject
 - 2026-12-28 GLUE - trial primary completion (estimated): Study of Oral MRT-2359 in Selected Cancer Patients
+- 2026-12-28 NVCT - trial primary completion (estimated): Study of NXP900 With Osimertinib in Subjects With Advanced, EGFR-Mutated Non-Small Cell Lu
 - 2026-12-28 ODTX - trial primary completion (estimated): The Mass Balance Recovery, Metabolite Profile and Metabolite Identification of [14C]OD-001
 - 2026-12-29 AVXL - earnings (estimated)
 - 2026-12-31 CBLL - trial primary completion (estimated): EEG Abnormalities in Adult ICU Patients With High Risk of Delirium

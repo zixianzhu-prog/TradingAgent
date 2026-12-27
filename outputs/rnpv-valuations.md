@@ -1,6 +1,6 @@
 # rNPV 下单区间（无收入的药物开发公司）
 
-生成时间：2026-12-25T06:18:50+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
+生成时间：2026-12-26T20:34:38+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
 峰值销售是未核实的分析师先验（熊 150 / 基准 500 / 牛 1500 百万美元），除非标注了来源；“现价隐含峰值销售”是反推结果，用来判断市场假设是否合理。
 
 | 代码 | 阶段 | 获批概率 | 距上市(年) | 现价 | 下单上限 | 安全底线 | 状态 | 现价隐含峰值销售 | 备注 |
@@ -45,4 +45,4 @@
 
 单一管线的药物开发公司用 rNPV 区间下单；平台型公司用净现金区间（管线和平台按零计算：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金），rNPV 只作参考。
 
-未估值：AGPU（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；SRZN（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；NAUT（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；AGMB（missing cashM）
+未估值：AGPU（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；SRZN（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；NAUT（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；AGMB（missing cashM）；NRIX（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）

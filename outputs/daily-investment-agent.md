@@ -1,6 +1,6 @@
 # 前沿趋势投资研究 Agent：演示结果
 
-生成时间：2026-12-25 01:15:56 EST
+生成时间：2026-12-26 15:30:41 EST
 
 > 研究与 dry-run 演示，不构成投资建议；未连接券商，未产生任何成交。
 
@@ -8,7 +8,7 @@
 
 - 主题：前沿生物科技、AI 临床研究与 mRNA 供应链
 - 当日趋势评分：73/100（emerging）
-- 证据：6 条近期匹配内容，来自 5 个独立来源
+- 证据：7 条近期匹配内容，来自 6 个独立来源
 - 正式研究触发门槛：70；评分用于排列研究优先级，不代表新闻真实性或上涨概率
 
 ## 2. 公司证据门槛
@@ -211,14 +211,14 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 | AI 医疗与智能药物研发 | SOPH | 73 | 61 | deep-research |
 | AI 医疗与智能药物研发 | GH | 73 | 60 | deep-research |
 | AI 医疗与智能药物研发 | ABCL | 73 | 51 | watch |
-| NVIDIA 公司重大新闻 | NVDA | 60 | 51 | watch |
+| NVIDIA 公司重大新闻 | NVDA | 56 | 48 | watch |
 | AI 医疗与智能药物研发 | GEHC | 73 | 18 | weak-link |
 
 这些股票只进入候选研究池；进入行情、估值或订单流程前仍需单独验证。
 
 ## 9. 审计文件
 
-- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261225-011629.json`
+- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261226-153115.json`
 - 每日公司新闻评分：`trend-agent/reports/daily/company-news/company-news-scores.json`
 - 每日趋势评分：`trend-agent/reports/daily/trends/latest-trends.json`
 - Serenity 门槛：`state/serenity-auto-assessments.json`
