@@ -1,6 +1,6 @@
 # 前沿趋势投资研究 Agent：演示结果
 
-生成时间：2026-12-26 15:30:41 EST
+生成时间：2026-12-27 13:22:34 EST
 
 > 研究与 dry-run 演示，不构成投资建议；未连接券商，未产生任何成交。
 
@@ -8,7 +8,7 @@
 
 - 主题：前沿生物科技、AI 临床研究与 mRNA 供应链
 - 当日趋势评分：73/100（emerging）
-- 证据：7 条近期匹配内容，来自 6 个独立来源
+- 证据：8 条近期匹配内容，来自 7 个独立来源
 - 正式研究触发门槛：70；评分用于排列研究优先级，不代表新闻真实性或上涨概率
 
 ## 2. 公司证据门槛
@@ -218,7 +218,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 ## 9. 审计文件
 
-- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261226-153115.json`
+- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20261227-132326.json`
 - 每日公司新闻评分：`trend-agent/reports/daily/company-news/company-news-scores.json`
 - 每日趋势评分：`trend-agent/reports/daily/trends/latest-trends.json`
 - Serenity 门槛：`state/serenity-auto-assessments.json`

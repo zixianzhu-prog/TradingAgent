@@ -1,6 +1,6 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-26T20:31:37.715077+00:00
+生成时间：2026-12-27T18:23:57.944713+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
@@ -54,4 +54,4 @@
 - [S&P downgrades Nvidia credit rating over Jensen Huang scandal - South China Morning Post](https://news.google.com/rss/articles/CBMiyAFBVV95cUxQX1lWSFYtTTBMMDZUMjJOODdFVFBkVGU4ZHpmblV1UmFYMDFoY09aRHhmQmlSclQ2ZUlzS1dXREFlNUZJUHNpUFdrUEZTUHFDUW9TTElXT2Y0LTh1cDB2UDRfMDFwTFc3Q0s2MUpzemdRUU50ekcxOEo2MUJaZDEwcjA2WmE3eERwcEJzWHpOWFhTaEJpQWJvMklMYWtLT2J2ZHhTQUtoeVBIT1NueWNNZkJVYzRYVU5fN2FxOUlEdUJqbjZtQThVOdIByAFBVV95cUxPeTV1cDhMbnlGcjQzaG4yVkhCYk1uRWppOXZvU2hTZ0h1WEdpdkd5SXV4T0xQajhNcFlBSmxjd09fWF90VTR6cER0TXJrSmwzVjRIUHRYMXgxdVhGd0Fkb3lqazdDdHlVS2x5YzhxMFZhR1BzVnJCTk96NU9pd2VWSGxwNUlRX2liYXhFczR5dGlMam01Qy10X0VGUFo1elVtUG9XMTNWRW9EWm5QVjBUa2p3aHM0TmFseVBpRklWaE03cmt4dUVKaQ?oc=5) — South China Morning Post · Tue, 22 Dec 2026 22:42:30 GMT
 - [Nvidia forms interim team to keep firm running in a crisis, CEO Huang says - Reuters](https://news.google.com/rss/articles/CBMivgFBVV95cUxPODJvWXBGU2lrdERMakdPdVBmUlpKZ1F6UnRjSmtUNnF2dm1xMS1rdnNwcm5QNVdyQ2Uta0VfN2JYUU5TdFVETGZ2c1lUOWs3dDlRRWxrSGtscGItcURaeFNaVGJTRVpLcms2R20ydFVReFFwOVBzRjlaSEQ2eUlnN3VCYTdSaFFLX1ZSUHp6RlJ6eDFwUjV1TXF2dmVQZVZIVG4yZFY0NDM2NVNxWUQ5VFkwdzZUbVdUYlkyNEZB?oc=5) — Reuters · Tue, 22 Dec 2026 19:35:37 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261226-153134.json`
+市场快照文件：`outputs/nvidia-market/run-20261227-132354.json`

@@ -2,7 +2,7 @@
 
 我们追踪的核心人物出现在 1 家新融资公司的 Form D 里（已售合计 $237,523,833）。
 
-前沿候选 2 家，已售金额合计 $3,058,564；公司名 AI 关键词但未匹配前沿 201 家。
+前沿候选 3 家，已售金额合计 $3,532,564；公司名 AI 关键词但未匹配前沿 211 家。
 
 0 份旧记录缺少关联人，无法进行人名匹配。已售金额按公司取已售最高的一份申报，不累加修订；未知金额按零计，金额并非估值。未查到股票代码不等于确认未上市。
 
@@ -10,7 +10,7 @@
 
 ## 科学家参与的新融资公司
 
-共 201 家；OpenAlex 已缓存 1650 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
+共 212 家；OpenAlex 已缓存 1740 人，未查询的人不代表没有匹配。OpenAlex 上同名作者超过 3 人的不列出（无法判断是谁）。姓名相同仅为候选，需人工确认。按已售金额排序。
 
 - Pathos AI, Inc.：已售 $237,523,833；[Form D](https://www.sec.gov/Archives/edgar/data/1967854/000196785426000002/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Iker Huerga / [Iker Huerga](https://openalex.org/A5046875593)；近 5 年论文 10 篇；主题：Advanced Breast Cancer Therapies, Breast Cancer Treatment Studies, Cancer-related Molecular Pathways, Breast cancer, Cancer research, Cancer；匹配机构：无；引用最多的近 5 年论文：[Long-term breast cancer response to CDK4/6 inhibition defined by TP53-mediated geroconversion](https://doi.org/10.1016/j.ccell.2024.09.009)。
@@ -128,6 +128,8 @@
   - 唯一同名作者，需人工确认：Erkin Kuru / [Erkin Kuru](https://openalex.org/A5077491347)；近 5 年论文 9 篇；主题：DNA and Nucleic Acid Chemistry, Combinatorial chemistry, Chemistry, Computational biology, Biochemistry, Biology；匹配机构：无；引用最多的近 5 年论文：[Template-independent enzymatic synthesis of RNA oligonucleotides](https://doi.org/10.1038/s41587-024-02244-w)。
 - Magnus Medical, Inc.：已售 $18,999,988；[Form D](https://www.sec.gov/Archives/edgar/data/2057312/000205731226000003/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Brandon Bentzley / [Brandon S. Bentzley](https://openalex.org/A5083001883)；近 5 年论文 23 篇；主题：Neuroscience and Neuropharmacology Research, Biology, Artificial intelligence, Biochemistry, Medicine, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[Opponent control of reinforcement by striatal dopamine and serotonin](https://doi.org/10.1038/s41586-024-08412-x)。
+- Pneuma Respiratory, Inc.：已售 $18,873,855；[Form D](https://www.sec.gov/Archives/edgar/data/1701794/000093583626000669/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Farrukh Hameed / [Farrukh Hameed](https://openalex.org/A5001648299)；近 5 年论文 9 篇；主题：Coronavirus disease 2019 (COVID-19), Medicine, Disease, Infectious disease (medical specialty), Occupational safety and health, Biology；匹配机构：无；引用最多的近 5 年论文：[A Metatheatrical Study of Shahid Nadeem’s Play Dara through Historical Distancing](https://doi.org/10.47205/plhr.2022(6-ii)87)。
 - BioSkryb Genomics, Inc.：已售 $18,639,394；[Form D](https://www.sec.gov/Archives/edgar/data/2170570/000217057026000001/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：David Seldin / [David C. Seldin](https://openalex.org/A5026644077)；近 5 年论文 1 篇；主题：Signaling Pathways in Disease, Cell biology, Biology, Molecular biology, Genetics；匹配机构：无；引用最多的近 5 年论文：[Regulation of Mouse CK2α (Csnk2a1) Promoter Expression In Vitro and in Cell Lines](https://doi.org/10.3390/kinasesphosphatases3030015)。
   - 唯一同名作者，需人工确认：Charles Gawad / [Charles Gawad](https://openalex.org/A5019447793)；近 5 年论文 11 篇；主题：Cancer Genomics and Diagnostics, Genomics and Phylogenetic Studies, Biology, Genetics, Computational biology, Cancer Cells and Metastasis；匹配机构：无；引用最多的近 5 年论文：[Single-cell genome sequencing of human neurons identifies somatic point mutation and indel enrichment in regulatory elements](https://doi.org/10.1038/s41588-022-01180-2)。
@@ -437,6 +439,11 @@
   - 唯一同名作者，需人工确认：Amelia Zellander / [Amelia Zellander](https://openalex.org/A5000385564)；近 5 年论文 6 篇；主题：Cancer Immunotherapy and Biomarkers, Medicine, Cancer research, Biology, Biochemistry, Immune cells in cancer；匹配机构：无；引用最多的近 5 年论文：[A biologic-device combination product delivering tumor-derived antigens elicits immunogenic cell death-associated immune responses against glioblastoma](https://doi.org/10.1136/jitc-2023-006880)。
 - Reputable Labs, Inc.：已售 $1,756,861；[Form D](https://www.sec.gov/Archives/edgar/data/2166416/000216641626000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Kyle Bergquist / [Kyle Bergquist](https://openalex.org/A5076936244)；近 5 年论文 4 篇；主题：Competition (biology), Biology, Medicinal Plant Extracts Effects, Medicine, Physical medicine and rehabilitation, Quality of life (healthcare)；匹配机构：无；引用最多的近 5 年论文：[Measuring Innovation in Energy Technologies: Green Patents As Captured by WIPO's IPC Green Inventory](https://doi.org/10.2139/ssrn.4429912)。
+- ARC Medical Inc.：已售 $1,623,382；[Form D](https://www.sec.gov/Archives/edgar/data/1505556/000091228226001440/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Christopher Springate / [Christopher M. K. Springate](https://openalex.org/A5055675700)；近 5 年论文 2 篇；主题：Medicine, Clinical trial, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[First-in-Human, Randomized, Controlled, Double-Blinded, Safety Clinical Trial of IPCOAT® Liquid Adhesion Barrier Device (N=76)](https://doi.org/10.1016/j.jmig.2025.09.050)。
+  - 同名 3 人之一，需人工确认：Bruce Hay / [Bruce A. Hay](https://openalex.org/A5091827717)；近 5 年论文 12 篇；主题：Autophagy in Disease and Therapy, Cell biology, Biology, Genetics, CRISPR and Genetic Engineering, Insect Resistance and Genetics；匹配机构：无；引用最多的近 5 年论文：[Clueless/CLUH regulates mitochondrial fission by promoting recruitment of Drp1 to mitochondria](https://doi.org/10.1038/s41467-022-29071-4)。
+  - 唯一同名作者，需人工确认：Christopher Springate / [Christopher M. K. Springate](https://openalex.org/A5055675700)；近 5 年论文 2 篇；主题：Medicine, Clinical trial, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[First-in-Human, Randomized, Controlled, Double-Blinded, Safety Clinical Trial of IPCOAT® Liquid Adhesion Barrier Device (N=76)](https://doi.org/10.1016/j.jmig.2025.09.050)。
+  - 同名 3 人之一，需人工确认：Bruce Hay / [Bruce A. Hay](https://openalex.org/A5091827717)；近 5 年论文 12 篇；主题：Autophagy in Disease and Therapy, Cell biology, Biology, Genetics, CRISPR and Genetic Engineering, Insect Resistance and Genetics；匹配机构：无；引用最多的近 5 年论文：[Clueless/CLUH regulates mitochondrial fission by promoting recruitment of Drp1 to mitochondria](https://doi.org/10.1038/s41467-022-29071-4)。
 - Mercury Bio, Inc.：已售 $1,589,992；[Form D](https://www.sec.gov/Archives/edgar/data/1952927/000195292726000002/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：John Tomes / [John Tomes](https://openalex.org/A5036354366)；近 5 年论文 2 篇；主题：Biological small-angle scattering, Biology, Spectroscopy and Chemometric Analyses；匹配机构：无；引用最多的近 5 年论文：[High-Angle Structural Color Scattering Features from Polymeric Photonic Structures](https://doi.org/10.3390/cryst13040622)。
   - 同名 2 人之一，需人工确认：John Tomes / [John Tomes](https://openalex.org/A5036354366)；近 5 年论文 2 篇；主题：Biological small-angle scattering, Biology, Spectroscopy and Chemometric Analyses；匹配机构：无；引用最多的近 5 年论文：[High-Angle Structural Color Scattering Features from Polymeric Photonic Structures](https://doi.org/10.3390/cryst13040622)。
@@ -595,6 +602,8 @@
   - 唯一同名作者，需人工确认：Nicholas K Pinkin / [Nicholas K. Pinkin](https://openalex.org/A5053160342)；近 5 年论文 6 篇；主题：Cell biology, Biochemistry, Chemistry, Biology, Transition (genetics), Genetics；匹配机构：无；引用最多的近 5 年论文：[Time-resolved cryo-EM (TR-EM) analysis of substrate polyubiquitination by the RING E3 anaphase-promoting complex/cyclosome (APC/C)](https://doi.org/10.1038/s41594-023-01105-5)。
 - EpiVario Inc.：已售 $185,000；[Form D](https://www.sec.gov/Archives/edgar/data/1753351/000175335126000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Christopher Cashman / [Christopher R. Cashman](https://openalex.org/A5033244653)；近 5 年论文 5 篇；主题：Cancer Treatment and Pharmacology, Chemotherapy-related skin toxicity, Medicine, Internal medicine, Biology, Genetic Neurodegenerative Diseases；匹配机构：无；引用最多的近 5 年论文：[Recent Advances in Diagnosis, Management, Treatment, and Prevention of Neuropathies in Cancer Patients](https://doi.org/10.1007/s11910-025-01429-3)。
+- FLXION MEDICAL, INC.：已售 $168,000；[Form D](https://www.sec.gov/Archives/edgar/data/2084341/000208434126000001/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Derek Donegan / [Derek J. Donegan](https://openalex.org/A5075695490)；近 5 年论文 22 篇；主题：Medicine, Internal medicine, Medical prescription, Pharmacology, Infection Control in Healthcare, Clinical trial；匹配机构：无；引用最多的近 5 年论文：[Long-term Outcomes with Spinal versus General Anesthesia for Hip Fracture Surgery: A Randomized Trial](https://doi.org/10.1097/aln.0000000000004807)。
 - Allina Health Surgery Center - Brooklyn Park, LLC：已售 $135,000；[Form D](https://www.sec.gov/Archives/edgar/data/1890254/000189025426000003/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Dean Tortorelis / [Dean G. Tortorelis](https://openalex.org/A5075007173)；近 5 年论文 2 篇；主题：Peyronie's disease, Medicine, Internal medicine, Pharmacology, Alternative medicine；匹配机构：无；引用最多的近 5 年论文：[Transdermal application of H100 gel to the penile shaft in patients with Peyronie’s disease infiltrates the tunica albuginea](https://doi.org/10.1038/s41443-023-00819-w)。
 - Pickup Health, Inc.：已售 $125,000；[Form D](https://www.sec.gov/Archives/edgar/data/2165419/000216541926000001/primary_doc.xml)。
@@ -612,8 +621,15 @@
   - 同名 3 人之一，需人工确认：Elizabeth A Scott / [Elizabeth A. Scott](https://openalex.org/A5013759583)；近 5 年论文 4 篇；主题：Artificial intelligence, Biology, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Dynamic Parameter Morphogenesis for Adaptable Task Specialization in Large Language Models to Self-Directed Learning](https://doi.org/10.21203/rs.3.rs-5419589/v1)。
   - 同名 3 人之一，需人工确认：Elizabeth A Scott / [Elizabeth Scott](https://openalex.org/A5102525257)；近 5 年论文 1 篇；主题：Biology；匹配机构：无；引用最多的近 5 年论文：[Patterns of Aquatic Insect Biodiversity in the Highly Urbanized Bronx River, NY](https://doi.org/10.1656/045.030.0201)。
   - 唯一同名作者，需人工确认：Karin Payne / [Karin A. Payne](https://openalex.org/A5089091825)；近 5 年论文 18 篇；主题：Medicine, 3D Printing in Biomedical Research, Tissue Engineering and Regenerative Medicine, Regeneration (biology), Biomedical engineering, Biology；匹配机构：无；引用最多的近 5 年论文：[Epidemiology of Physeal Fractures and Clinically Significant Growth Disturbances Affecting the Distal Tibia, Proximal Tibia, and Distal Femur: A Retrospective Cohort Study](https://doi.org/10.5435/jaaos-d-22-00303)。
+- J3 BIOSCIENCE, INC.：已售 $50,000；[Form D](https://www.sec.gov/Archives/edgar/data/1408012/000140801226000003/primary_doc.xml)。
+  - 同名 3 人之一，需人工确认：Duck Joo Lee / [Duck‐Joo Lee](https://openalex.org/A5002709255)；近 5 年论文 3 篇；主题：Artificial intelligence；匹配机构：无；引用最多的近 5 年论文：[Tonal and broadband noise attenuation of an axial flow fan with forward and backward swept blades](https://doi.org/10.1016/j.apacoust.2022.108837)。
+  - 唯一同名作者，需人工确认：Sheryl A Kingsberg / [Sheryl A. Kingsberg](https://openalex.org/A5007863485)；近 5 年论文 62 篇；主题：Menopause: Health Impacts and Treatments, Medicine, Intensive care medicine, Physical medicine and rehabilitation, Internal medicine, Biology；匹配机构：无；引用最多的近 5 年论文：[Global view of vasomotor symptoms and sleep disturbance in menopause: a systematic review](https://doi.org/10.1080/13697137.2023.2256658)。
 - Univital Inc：已售 $50,000；[Form D](https://www.sec.gov/Archives/edgar/data/2165138/000216513826000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Brigitte Adams / [Brigitte Adams](https://openalex.org/A5082286699)；近 5 年论文 13 篇；主题：Complement system in diseases, Renal Diseases and Glomerulopathies, Medicine, Intensive care medicine, Internal medicine, Chemistry；匹配机构：无；引用最多的近 5 年论文：[Ravulizumab in Atypical Hemolytic Uremic Syndrome: An Analysis of 2-Year Efficacy and Safety Outcomes in 2 Phase 3 Trials](https://doi.org/10.1016/j.xkme.2024.100855)。
+- Upstream Metabolics, Inc.：已售 $50,000；[Form D](https://www.sec.gov/Archives/edgar/data/2151718/000215171826000001/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Ashley Nicole Smith / [Ashley Nicole Smith](https://openalex.org/A5067598711)；近 5 年论文 5 篇；主题：Lung Cancer Diagnosis and Treatment, Patient-Provider Communication in Healthcare, Medicine, Family medicine, Lung cancer screening, Lung cancer；匹配机构：无；引用最多的近 5 年论文：[LungCARE: Encouraging Shared Decision-Making in Lung Cancer Screening—a Randomized Trial](https://doi.org/10.1007/s11606-023-08189-1)。
+- InferenceMD, Inc.：已售 $45,000；[Form D](https://www.sec.gov/Archives/edgar/data/2166021/000216602126000001/primary_doc.xml)。
+  - 同名 3 人之一，需人工确认：Michael McGovern / [Michael F. McGovern](https://openalex.org/A5076299199)；近 5 年论文 2 篇；主题：Race, Genetics, and Society, History of Medicine and Tropical Health, History of Science and Medicine, Coronavirus disease 2019 (COVID-19), Medicine, Infectious disease (medical specialty)；匹配机构：无；引用最多的近 5 年论文：[Epidemic Inequities: Social and Racial Inequality in the History of Pandemics](https://doi.org/10.1086/726986)。
 - Synap Biotech Inc.：已售 $45,000；[Form D](https://www.sec.gov/Archives/edgar/data/2143640/000214364026000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Pallavi Tawde / [Pallavi Tawde](https://openalex.org/A5080937831)；近 5 年论文 1 篇；主题：Medicine, Pharmacology；匹配机构：无；引用最多的近 5 年论文：[Intranasal Multi-Target Nanobody Inhibition of the Nogo-A Pathway: A Novel Neuroregenerative Strategy for Recovery After Brain Injury](https://doi.org/10.1016/j.neurot.2026.e01028)。
 - Sense Diagnostics, Inc.：已售 $35,000；[Form D](https://www.sec.gov/Archives/edgar/data/1789701/000178970126000004/primary_doc.xml)。
@@ -621,12 +637,27 @@
   - 唯一同名作者，需人工确认：Opeolu Adeoye / [Opeolu M Adeoye](https://openalex.org/A5003974931)；近 5 年论文 100 篇；主题：Acute Ischemic Stroke Management, Medicine, Intensive care medicine, Ischemic stroke, Emergency medicine, Evidence-based medicine；匹配机构：无；引用最多的近 5 年论文：[2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: A Guideline From the American Heart Association/American Stroke Association](https://doi.org/10.1161/str.0000000000000513)。
 - North Texas Renal Management VIII, LLC：已售 $28,700；[Form D](https://www.sec.gov/Archives/edgar/data/1762504/000176250426000002/primary_doc.xml)。
   - 强匹配（作者机构含公司名）：Lauren A. McDonald / [Lauren McDonald](https://openalex.org/A5036817881)；近 5 年论文 1 篇；主题：Drug-Induced Ocular Toxicity, Medicine, Intensive care medicine, Family medicine, Biology；匹配机构：Texas Tech University Health Sciences Center, The University of Texas Southwestern Medical Center；引用最多的近 5 年论文：[Anisocoria in patients with hyperhidrosis: A case series for the primary care physician](https://doi.org/10.4103/jfmpc.jfmpc_698_23)。
+- Lymphatix, Inc.：已售 $25,000；[Form D](https://www.sec.gov/Archives/edgar/data/2167344/000216734426000001/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Lee Broderick Bockus / [Lee Broderick Bockus](https://openalex.org/A5109877247)；近 5 年论文 31 篇；主题：Cardiovascular Health and Disease Prevention, Medicine, Internal medicine, Coronary artery disease, Lipoproteins and Cardiovascular Health, Biology；匹配机构：无；引用最多的近 5 年论文：[Coronary endothelial dysfunction: from pathogenesis to clinical implications](https://doi.org/10.1136/openhrt-2022-002200)。
+  - 唯一同名作者，需人工确认：Joseph R. Armstrong / [Joseph Armstrong](https://openalex.org/A5032163165)；近 5 年论文 18 篇；主题：Geochemistry and Elemental Analysis, Geological and Geochemical Analysis, Geochemistry, Chemistry, Organic chemistry, Environmental chemistry；匹配机构：无；引用最多的近 5 年论文：[Mesoproterozoic surface oxygenation accompanied major sedimentary manganese deposition at 1.4 and 1.1 Ga](https://doi.org/10.1111/gbi.12524)。
+- Monocacy Therapeutics Inc.：已售 $25,000；[Form D](https://www.sec.gov/Archives/edgar/data/2137361/000213736126000006/primary_doc.xml)。
+  - 同名 3 人之一，需人工确认：Shashank Patel / [Shashank J. Patel](https://openalex.org/A5003412930)；近 5 年论文 13 篇；主题：Cancer Immunotherapy and Biomarkers, Cancer research, Biology, Genetics, Medicine, Pharmacology；匹配机构：无；引用最多的近 5 年论文：[Internal checkpoint regulates T cell neoantigen reactivity and susceptibility to PD1 blockade](https://doi.org/10.1016/j.medj.2022.07.008)。
+  - 同名 3 人之一，需人工确认：Shashank Patel / [Shashank Patel](https://openalex.org/A5108913777)；近 5 年论文 12 篇；主题：Artificial intelligence, Machine learning, Piperaceae Chemical and Biological Studies, Medicinal Plant Research, Medicine, Traditional medicine；匹配机构：无；引用最多的近 5 年论文：[Fraud Detection in Financial Transactions: A Machine Learning Approach](https://doi.org/10.1109/iconstem60960.2024.10568903)。
+  - 同名 3 人之一，需人工确认：Shashank Patel / [Shashank Patel](https://openalex.org/A5036406306)；近 5 年论文 7 篇；主题：Biology, Chemistry, Genetics, Organic chemistry, Biochemistry；匹配机构：无；引用最多的近 5 年论文：[Agronomic evaluation of rice (Oryza sativa) genotypes under varying fertility levels](https://doi.org/10.56093/ijas.v93i11.141416)。
 - Q-Immune, Inc.：已售 $25,000；[Form D](https://www.sec.gov/Archives/edgar/data/2155816/000215581626000001/primary_doc.xml)。
   - 唯一同名作者，需人工确认：Cameron McCann / [Cameron McCann](https://openalex.org/A5084155549)；近 5 年论文 3 篇；主题：Global Health and Surgery, Healthcare Quality and Management, Medicine, Emergency medicine, Health care, Environmental health；匹配机构：无；引用最多的近 5 年论文：[Effects of hospital facilities on patient outcomes after cancer surgery: an international, prospective, observational study](https://doi.org/10.1016/s2214-109x(22)00168-1)。
 - Evon Medics, Inc.：已售 $15,000；[Form D](https://www.sec.gov/Archives/edgar/data/2162346/000216234626000001/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：Evaristus Nwulia / [Evaristus A. Nwulia](https://openalex.org/A5105880865)；近 5 年论文 36 篇；主题：Cerebrovascular and genetic disorders, Alzheimer's disease research and treatments, Medicine, Internal medicine, Alzheimer's disease, Disease；匹配机构：无；引用最多的近 5 年论文：[Etiology of White Matter Hyperintensities in Autosomal Dominant and Sporadic Alzheimer Disease](https://doi.org/10.1001/jamaneurol.2023.3618)。
   - 同名 2 人之一，需人工确认：Evaristus Nwulia / [Evaristus Nwulia](https://openalex.org/A5108123489)；近 5 年论文 7 篇；主题：Alzheimer's disease research and treatments, Biology, Cell biology, Internal medicine, Chemistry, Medicine；匹配机构：无；引用最多的近 5 年论文：[Sex-specific modulation of amyloid-β on tau phosphorylation underlies faster tangle accumulation in females](https://doi.org/10.1093/brain/awad397)。
   - 唯一同名作者，需人工确认：Charles Nwaokobia / [Charles Nwaokobia](https://openalex.org/A5059682553)；近 5 年论文 2 篇；主题：Alzheimer's disease research and treatments, Medicine, Clinical trial, Physical medicine and rehabilitation, Clinical Dementia Rating, Disease；匹配机构：无；引用最多的近 5 年论文：[Computerized olfactory adaptive training improves Preclinical Alzheimer's Cognitive Composite scores and gray matter volume in medial temporal brain regions of interest: A randomized feasibility clinical trial](https://doi.org/10.1002/trc2.70226)。
+- ADVOCATE SOUTHWEST AMBULATORY SURGERY CENTER, L.L.C.：已售 $0；[Form D](https://www.sec.gov/Archives/edgar/data/1129397/000112939726000001/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：Jeffrey Singh / [Jeffrey M. Singh](https://openalex.org/A5031035055)；近 5 年论文 25 篇；主题：Clinical Practice, Intensive care medicine, Medicine, Function (biology), Family medicine, Biology；匹配机构：无；引用最多的近 5 年论文：[A brain-based definition of death and criteria for its determination after arrest of circulation or neurologic function in Canada: a 2023 clinical practice guideline](https://doi.org/10.1007/s12630-023-02431-4)。
+  - 强匹配（作者机构含公司名）：Benjamin Ticho / [Benjamin H. Ticho](https://openalex.org/A5067727678)；近 5 年论文 9 篇；主题：Medicine, Eye disease, Alternative medicine, Internal medicine, Retinal Diseases and Treatments, Fixation (population genetics)；匹配机构：Advocate Children's Hospital, Advocate Christ Medical Center；引用最多的近 5 年论文：[Low-Dose 0.01% Atropine Eye Drops vs Placebo for Myopia Control: A Randomized Clinical Trial](https://doi.org/10.1001/jamaophthalmol.2023.2855)。
+  - 强匹配（作者机构含公司名）：Silvio Marra / [Silvio Marra](https://openalex.org/A5012803477)；近 5 年论文 4 篇；主题：Medicine, Systemic disease, Disease, Retinal Diseases and Treatments, Internal medicine, Eye disease；匹配机构：Advocate Children's Hospital；引用最多的近 5 年论文：[Keratoconus: The Local Manifestation of a Systemic Disease?](https://doi.org/10.3390/jcm14134587)。
+- LIGHT TOPCO, LLC：已售 $0；[Form D](https://www.sec.gov/Archives/edgar/data/2030368/000203036826000002/primary_doc.xml)。
+  - 唯一同名作者，需人工确认：FNU Priyanka / [Fnu Priyanka](https://openalex.org/A5036060112)；近 5 年论文 17 篇；主题：Gut microbiota and health, Medicine, Microbiology, Biology, Genetics, Internal medicine；匹配机构：无；引用最多的近 5 年论文：[Fresh Versus Frozen Versus Lyophilized Fecal Microbiota Transplant for Recurrent Clostridium Difficile Infection: A Systematic Review and Network Meta-analysis](https://doi.org/10.1097/mcg.0000000000001777)。
+- LeanBio Therapeutics, Inc.：已售 $0；[Form D](https://www.sec.gov/Archives/edgar/data/2160802/000216080226000001/primary_doc.xml)。
+  - 同名 2 人之一，需人工确认：William Hait / [William N. Hait](https://openalex.org/A5113523562)；近 5 年论文 3 篇；主题：Chemistry, Computational biology, Biology, Pharmaceutical Economics and Policy；匹配机构：无；引用最多的近 5 年论文：[Academic entrepreneurship: promise and perils](https://doi.org/10.1016/j.tibtech.2025.02.017)。
 - North Central Florida Surgicenter, LLC：已售 $0；[Form D](https://www.sec.gov/Archives/edgar/data/2163171/000216317126000001/primary_doc.xml)。
   - 同名 2 人之一，需人工确认：Ravi Chari / [Ravi V. J. Chari](https://openalex.org/A5112381046)；近 5 年论文 3 篇；主题：Cancer research, Medicine, Internal medicine, Nanoparticle-Based Drug Delivery, Drug, Antibody-drug conjugate；匹配机构：无；引用最多的近 5 年论文：[A bispecific anti-MUC16/anti-death receptor 5 antibody achieves effective and tumor-selective death receptor 5-mediated tumor regression](https://doi.org/10.1038/s41598-025-93927-0)。
 - Ophthalmology Surgery Center of Dallas, LLC：已售 $0；[Form D](https://www.sec.gov/Archives/edgar/data/1462766/000146276626000001/primary_doc.xml)。
@@ -826,6 +857,11 @@
 ## Magnus Medical, Inc.
 
 已售 $18,999,988；融资总额 $35,000,000；首次出售 2026-11-24；[Form D](https://www.sec.gov/Archives/edgar/data/2057312/000205731226000003/primary_doc.xml)。
+
+
+## Pneuma Respiratory, Inc.
+
+已售 $18,873,855；融资总额 未知；首次出售 2026-06-18；[Form D](https://www.sec.gov/Archives/edgar/data/1701794/000093583626000669/primary_doc.xml)。
 
 
 ## BioSkryb Genomics, Inc.
@@ -1264,6 +1300,11 @@
 已售 $1,756,861；融资总额 $1,756,861；首次出售 2026-01-30；[Form D](https://www.sec.gov/Archives/edgar/data/2166416/000216641626000001/primary_doc.xml)。
 
 
+## ARC Medical Inc.
+
+已售 $1,623,382；融资总额 未知；首次出售 2024-10-04；[Form D](https://www.sec.gov/Archives/edgar/data/1505556/000091228226001440/primary_doc.xml)。
+
+
 ## Mercury Bio, Inc.
 
 已售 $1,589,992；融资总额 $1,589,992；首次出售 2026-10-29；[Form D](https://www.sec.gov/Archives/edgar/data/1952927/000195292726000002/primary_doc.xml)。
@@ -1464,6 +1505,8 @@
 
 已售 $474,000；融资总额 $474,000；首次出售 2025-11-20；[Form D](https://www.sec.gov/Archives/edgar/data/2164602/000216460226000001/primary_doc.xml)。
 
+- 同名候选（需人工确认）：关联人 Robert S Langer（Director），作者 Robert Langer；[Quantitative Cryogenic Orbitrap Secondary Ion Mass Spectrometry for Structural Characterization of Lipid Nanoparticles](https://doi.org/10.1002/adma.76239)。
+- 同名候选（需人工确认）：关联人 Robert S Langer（Director），作者 Robert S. Langer；[Quantitative Cryogenic Orbitrap Secondary Ion Mass Spectrometry for Structural Characterization of Lipid Nanoparticles](https://doi.org/10.1002/adma.76239)。
 
 ## Gibson Oncology, LLC
 
@@ -1560,6 +1603,11 @@
 已售 $185,000；融资总额 $500,000；首次出售 2026-09-25；[Form D](https://www.sec.gov/Archives/edgar/data/1753351/000175335126000001/primary_doc.xml)。
 
 
+## FLXION MEDICAL, INC.
+
+已售 $168,000；融资总额 未知；首次出售 2025-07-06；[Form D](https://www.sec.gov/Archives/edgar/data/2084341/000208434126000001/primary_doc.xml)。
+
+
 ## Allina Health Surgery Center - Brooklyn Park, LLC
 
 已售 $135,000；融资总额 $585,000；首次出售 2026-10-19；[Form D](https://www.sec.gov/Archives/edgar/data/1890254/000189025426000003/primary_doc.xml)。
@@ -1595,9 +1643,24 @@
 已售 $100,000；融资总额 $1,000,000；首次出售 2026-09-14；[Form D](https://www.sec.gov/Archives/edgar/data/2158361/000215836126000001/primary_doc.xml)。
 
 
+## J3 BIOSCIENCE, INC.
+
+已售 $50,000；融资总额 $50,000；首次出售 2026-09-30；[Form D](https://www.sec.gov/Archives/edgar/data/1408012/000140801226000003/primary_doc.xml)。
+
+
 ## Univital Inc
 
 已售 $50,000；融资总额 $2,000,000；首次出售 2026-11-06；[Form D](https://www.sec.gov/Archives/edgar/data/2165138/000216513826000001/primary_doc.xml)。
+
+
+## Upstream Metabolics, Inc.
+
+已售 $50,000；融资总额 $150,000；首次出售 2026-09-21；[Form D](https://www.sec.gov/Archives/edgar/data/2151718/000215171826000001/primary_doc.xml)。
+
+
+## InferenceMD, Inc.
+
+已售 $45,000；融资总额 $100,000；首次出售 2026-11-19；[Form D](https://www.sec.gov/Archives/edgar/data/2166021/000216602126000001/primary_doc.xml)。
 
 
 ## Synap Biotech Inc.
@@ -1621,6 +1684,16 @@
 
 - 同名候选（需人工确认）：关联人 Yi Zhang（Executive Officer, Director, Promoter），作者 Yi Zhang；[Evolution of Breast Cancer Therapy: From Hormonal Manipulation and Chemotherapy to Molecular‐Targeted Precision Medicine](https://doi.org/10.1002/mog2.70113)。
 
+## Lymphatix, Inc.
+
+已售 $25,000；融资总额 $150,000；首次出售 2026-11-24；[Form D](https://www.sec.gov/Archives/edgar/data/2167344/000216734426000001/primary_doc.xml)。
+
+
+## Monocacy Therapeutics Inc.
+
+已售 $25,000；融资总额 $25,000；首次出售 2026-09-25；[Form D](https://www.sec.gov/Archives/edgar/data/2137361/000213736126000006/primary_doc.xml)。
+
+
 ## Q-Immune, Inc.
 
 已售 $25,000；融资总额 $1,000,000；首次出售 2026-09-24；[Form D](https://www.sec.gov/Archives/edgar/data/2155816/000215581626000001/primary_doc.xml)。
@@ -1629,6 +1702,21 @@
 ## Evon Medics, Inc.
 
 已售 $15,000；融资总额 $1,500,000；首次出售 2026-11-12；[Form D](https://www.sec.gov/Archives/edgar/data/2162346/000216234626000001/primary_doc.xml)。
+
+
+## ADVOCATE SOUTHWEST AMBULATORY SURGERY CENTER, L.L.C.
+
+已售 $0；融资总额 $188,724；首次出售 未知；[Form D](https://www.sec.gov/Archives/edgar/data/1129397/000112939726000001/primary_doc.xml)。
+
+
+## LIGHT TOPCO, LLC
+
+已售 $0；融资总额 未知；首次出售 未知；[Form D](https://www.sec.gov/Archives/edgar/data/2030368/000203036826000002/primary_doc.xml)。
+
+
+## LeanBio Therapeutics, Inc.
+
+已售 $0；融资总额 未知；首次出售 未知；[Form D](https://www.sec.gov/Archives/edgar/data/2160802/000216080226000001/primary_doc.xml)。
 
 
 ## North Central Florida Surgicenter, LLC

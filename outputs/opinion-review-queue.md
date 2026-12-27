@@ -1,6 +1,6 @@
 # 公开观点人工核验队列
 
-> 生成：2026-12-26T20:34:18+00:00。扫描 25 条；可映射候选 0 条；新增 0 条；待核验 0 条。
+> 生成：2026-12-27T18:27:00+00:00。扫描 24 条；可映射候选 0 条；新增 0 条；待核验 0 条。
 
 > 这里只负责发现，不判断观点方向，也不自动形成买卖信号。必须打开原始来源，确认确切原文、发布时间、股票、方向和证伪条件后，才能写入 opinion-calls.json 并开始前瞻计分。
 
@@ -13,8 +13,8 @@
 | 评论者 | RSS 返回 |
 |---|---:|
 | brad-loncar | 4 |
-| adam-feuerstein | 13 |
-| peter-kolchinsky | 8 |
+| adam-feuerstein | 11 |
+| peter-kolchinsky | 9 |
 
 以下内容被发现，但未提到当前深审公司，因此不能冒充可计分的个股观点：
 
@@ -25,7 +25,7 @@
 - 2026-12-10 · Adam Feuerstein · [A nontraditional outlook for biotech in 2027](https://news.google.com/rss/articles/CBMiigFBVV95cUxQWUE3YVprQmFtRWpHWGVCSUNScnF5RU5sQkdGYjVvVXoxZ1k3bkVjOWpraG91aURCczRzRUFzTjJCREl0clluWGdfVnk2dzBJTlBMMDFOdUxGc3o2c1RSc21wUnJBSHJXVjM4S3lvSW5vUDUxcXUxeTVHeU13cjZWWWpqNUt6RURlNnc?oc=5)
 - 2026-12-17 · Adam Feuerstein · [The Worst Biopharma CEO of 2026 lost her job, and for good reason](https://news.google.com/rss/articles/CBMijAFBVV95cUxOektwdWVCZ3F3d0RZRWJ3dTAzMUljdmpYN2kzeEpmZWVzNEJfUEt5T0diUjItcElhd3JRVkMyemNQc0p2cFBmMnBDOWZ4QnpzTTJNY1pmZkt3M3VCdUU2UG8tVnp5cDNMdTRRd184cWVyRUY1VHBFZXo1LW1rZnRwdjFLS3Vqd3J5YkRhSg?oc=5)
 - 2026-12-16 · Adam Feuerstein · [Best Biopharma CEO of 2026? It’s no contest](https://news.google.com/rss/articles/CBMihAFBVV95cUxOTW8wSy12M2Z3bllvT3gxR3hxRXdqd3FhQXA3RGJZbnFVVXRxLWZHV0dJeFRQaEZVU3c5aHFoWFEzNW8wMXNyWkxGdFp3QjI0YzlOQWZZRFduUDJVT0ZtR2ZUWjdlYnFWQTZ3bEtpVVA1R0kxazRCWnpfRGZzd0x1Vl9mMms?oc=5)
-- 2026-11-12 · Adam Feuerstein · [Alnylam, once in the hunt to be a $100 billion biotech, needs to solve its heart drug problem](https://news.google.com/rss/articles/CBMie0FVX3lxTFBoMGV2OEJUU0hiQ1lGRTRMbGRLWTdkaU1vTEIzZ1cwQmZOcEh1SjcxRm5tRU5MbGdsbXFBWWxIZXA0THdackY0VU5ETWh4MGRQMW9jcTN6YjlDM202MHhLRW1WMFhyNjd3by1MdEE2aHhzQU5ETzhPWVFJWQ?oc=5)
+- 2026-11-17 · Adam Feuerstein · [Sellas’ experimental blood cancer immunotherapy reduced risk of death in clinical trial](https://news.google.com/rss/articles/CBMimgFBVV95cUxPeS0wYzFpWVF6bzNsZzRnWGlNYnFfWnQ0LWdXVi1lZGFUQlBhN2ZrNi0yMzZVQWY1Z2lzRnU3SHFveFh4ZVctVE83MkIwVFJJUFQtSGpRMTZvaWF0SnV1eDVadExIVHpmM1NiTDdkR1FodU9yQ3RWbmZyVlIteWpHX2daRTdFSGFnMHhJVE04d1ZnTjJqbDhGV0ln?oc=5)
 
 ## 人工核验后需要记录
 

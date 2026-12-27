@@ -1,6 +1,6 @@
 # 专业基金行为 vs Serenity 同截止时间对比
 
-> 生成：2026-12-26T20:35:06+00:00。基金信号 261 条，其中有方向 123 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
+> 生成：2026-12-27T18:27:43+00:00。基金信号 261 条，其中有方向 123 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
 
 > 13F 一律从 SEC 申报日开始计算，不使用季度末日期。13D/13G 修订没有足够交易方向信息，保持中性。所有交易均为纸面评测。
 
@@ -174,6 +174,9 @@
 - 2026-10-08 · Atrium Therapeutics, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/2093101/000119312526417402/d25901dex991.htm)）
 - 2026-10-27 · Atrium Therapeutics, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/2093101/000119312526432949/d134020dex991.htm)）
 - 2026-11-02 · Atrium Therapeutics, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/2093101/000119312526442601/d70523dex992.htm)）
+
+### GH · 2026-11-16 · 20日 · 专业基金
+- 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
 
 ### TEM · 2026-11-16 · 20日 · 专业基金
 - 2026-11-30 · Personalis shareholder vote（无链接）

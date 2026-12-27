@@ -1,6 +1,6 @@
 # 新兴信号雷达
 
-截至：2026-12-26T20:27:06.872136+00:00　近 3 天 vs 前 21 天基线（实际基线 21.0 天）
+截至：2026-12-27T18:18:35.741170+00:00　近 3 天 vs 前 21 天基线（实际基线 21.0 天）
 
 > 不预设主题：统计每个词和短语的提及量，找出突然暴增、出现在多个独立来源的话题。纯统计方法，不使用语言模型，可按历史日期回放。信号只代表“有人开始大量讨论”，不代表利好或利空。
 
@@ -8,38 +8,44 @@
 
 | # | 话题 | 状态 | 确认 | 近期/基线文章 | 暴增倍数 | z 值 | 来源数 | 权威来源 | 首次出现 |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 | regions | 新话题 | 单日 | 4/1 | 4.5× | 3.7 | 2 | 是 | 2026-12-23 |
-| 2 | sleep（单一来源主导） | 新话题 | 单日 | 5/10 | 3.3× | 3.1 | 2 | 是 | 2026-12-23 |
-| 3 | signatures（单一来源主导） | 新话题 | 单日 | 5/11 | 3.2× | 3.0 | 2 | 是 | 2026-12-23 |
-| 4 | stress（单一来源主导） | 新话题 | 单日 | 5/11 | 3.2× | 3.0 | 2 | 是 | 2026-12-23 |
+| 1 | heat | 新话题 | 单日 | 4/2 | 4.3× | 3.5 | 3 | 是 | 2026-12-25 |
+| 2 | reward | 新话题 | 单日 | 4/0 | 4.8× | 3.9 | 2 | 是 | 2026-12-25 |
+| 3 | lineage | 新话题 | 单日 | 4/2 | 4.3× | 3.5 | 2 | 是 | 2026-12-25 |
+| 4 | cognitive | 新话题 | 单日 | 5/8 | 3.8× | 3.5 | 2 | 是 | 2026-12-25 |
+| 5 | proteomics | 新话题 | 单日 | 4/4 | 3.8× | 3.2 | 2 | 是 | 2026-12-25 |
 
-## 1. regions
+## 1. heat
 
-- [Astrocytic aconitase 1 (ACO1) expression declines with the progression of Alzheimer's disease neuropathology across ten regions of the human cerebral cortex](https://www.biorxiv.org/content/10.64898/2026.12.19.775465v1?rss=1) — bioRxiv, 2026-12-26
-- [Transferring Wastewater-Based Prediction Models Across Regions: Application to Confirmed and Hospitalized COVID-19 Cases](https://www.medrxiv.org/content/10.64898/2026.12.23.26371387v1?rss=1) — medRxiv, 2026-12-26
-- [The essential detail: complete haplotype sequences of five human immune regions resolve structure, phase and allelic variation](https://www.biorxiv.org/content/10.64898/2026.12.21.775791v1?rss=1) — bioRxiv, 2026-12-23
-- [Mobile elements and accessory regions drive diversification of the clonal fungal plant pathogen Colletotrichum lupini](https://www.biorxiv.org/content/10.64898/2026.12.19.774822v1?rss=1) — bioRxiv, 2026-12-23
-
-## 2. sleep
-
-- [Personalised olfactory stimulation during sleep modulates slow-wave activity during non-rapid eye movement sleep](https://www.biorxiv.org/content/10.64898/2026.12.17.774875v1?rss=1) — bioRxiv, 2026-12-26
-- [Ultra-long-term subcutaneous electroencephalography reveals abnormal sleep architecture and sleep homeostasis in focal epilepsy](https://www.medrxiv.org/content/10.64898/2026.12.23.26371302v1?rss=1) — medRxiv, 2026-12-23
-- [Dual band-stop eyewear targeting melanopsin preserves evening melatonin, advances sleep timing, and extends sleep: a randomized, placebo- and active-controlled crossover trial under real-world domestic lighting](https://www.medrxiv.org/content/10.64898/2026.12.23.26371319v1?rss=1) — medRxiv, 2026-12-23
-- [Light during sleep, nocturnal heart rate, and glucose across the type 2 diabetes spectrum: within-person and negative-control analyses of AI-READI](https://www.medrxiv.org/content/10.64898/2026.12.22.26371301v1?rss=1) — medRxiv, 2026-12-23
-- [Sleep duration and the color of evening light at home: multispectral sensing in 1,512 adults across the type 2 diabetes spectrum](https://www.medrxiv.org/content/10.64898/2026.12.22.26371296v1?rss=1) — medRxiv, 2026-12-23
-
-## 3. signatures
-
-- [Molecular signatures of insecticide resistance in Anopheles albimanus populations across Central America, a target for malaria elimination](https://www.biorxiv.org/content/10.64898/2026.12.22.776099v1?rss=1) — bioRxiv, 2026-12-26
-- [Plasma Multiomics Signatures of Olive Oil Consumption in Mild Cognitive Impairment](https://www.biorxiv.org/content/10.64898/2026.12.15.774233v1?rss=1) — bioRxiv, 2026-12-25
-- [Longitudinal and spatial microbiome profiling reveals patient-specific bacterial and metabolite signatures in response to therapy across IBD cohorts](https://www.medrxiv.org/content/10.64898/2026.12.22.26371284v1?rss=1) — medRxiv, 2026-12-25
-- [Transcriptomic signatures of multiple insecticide resistance genes in a population of Aedes aegypti, arbovirus vector in Douala, Cameroon.](https://www.biorxiv.org/content/10.64898/2026.12.21.775730v1?rss=1) — bioRxiv, 2026-12-23
-- [An integrated cardiac transcriptome atlas defines core disease and ageing signatures of the human heart](https://www.biorxiv.org/content/10.64898/2026.12.21.775682v1?rss=1) — bioRxiv, 2026-12-23
-
-## 4. stress
-
-- [The stress-activated MAP kinase Mpk1 regulates the assembly and composition of heat-induced stress granules](https://www.biorxiv.org/content/10.64898/2026.12.18.775319v1?rss=1) — bioRxiv, 2026-12-26
-- [T-type Calcium Channel Enhancer SAK3 Induces Oxidative and Nucleolar Stress in MCF7 Breast Cancer Cells](https://www.biorxiv.org/content/10.64898/2026.12.21.775693v1?rss=1) — bioRxiv, 2026-12-25
+- [The glial cation-chloride cotransporter Ncc69 regulates heat- and bang-induced seizure susceptibility across distinct life stages in Drosophila melanogaster](https://www.biorxiv.org/content/10.64898/2026.12.22.776101v1?rss=1) — bioRxiv, 2026-12-27
+- [Understanding Women's Experiences of Heat during Pregnancy and Early Motherhood: An Exploratory Photovoice Study in Segamat, Malaysia](https://www.medrxiv.org/content/10.64898/2026.12.24.26371219v1?rss=1) — medRxiv, 2026-12-26
 - [Eggs surviving heat stress carry developmental costs in an insect facing near-lethal microclimates](https://www.biorxiv.org/content/10.64898/2026.12.22.776068v1?rss=1) — bioRxiv, 2026-12-25
-- [TRNseq Reveals 5'UTR Structure as a Major Determinant of Translational Control During ER Stress](https://www.biorxiv.org/content/10.64898/2026.12.21.775890v1?rss=1) — bioRxiv, 2026-12-23
-- [Biometrics-Guided Magnetic EEG Resonance Therapy for Posttraumatic Stress Disorder: A Multicenter Sham-Controlled Randomized Clinical Trial](https://www.medrxiv.org/content/10.64898/2026.12.22.26371160v1?rss=1) — medRxiv, 2026-12-23
+- [King Charles hosted Jensen Huang in September. On Christmas he warned of the ‘white heat of technology’ - Fortune](https://news.google.com/rss/articles/CBMikAFBVV95cUxNQUdSb2w5Sng5QThUb081TzNENVN5U2tKTUVpSFFnbl9waHhMekJua1ZybE9keU9UcTNNM1d0NnBQOGRyb3g5aFBSc3kyajMxdXVSY3E4TTZCMUUzYjlVTXpDa09DVWx3VTlrM21NQklSU1BvMkFLN2pVbzc2NEkzbnEyOUgyaVZJUk42ak9oLTY?oc=5) — Fortune, 2026-12-25
+
+## 2. reward
+
+- [Targeting Social Reward Sensitivity to Improve Social Disconnection in Anxiety and Depression: A Randomized Controlled Trial of Amplification of Positivity versus Stress Management Training](https://www.medrxiv.org/content/10.64898/2026.12.26.26371384v1?rss=1) — medRxiv, 2026-12-27
+- [MDMA activates an amygdala ensemble that enhances social approach and fear extinction but not reward](https://www.biorxiv.org/content/10.64898/2026.12.21.775750v1?rss=1) — bioRxiv, 2026-12-26
+- [Decision criterion coding in rat medial frontal cortex links reward and punishment history to perceptual choice](https://www.biorxiv.org/content/10.64898/2026.12.22.776047v1?rss=1) — bioRxiv, 2026-12-26
+- [Genetic variation in response to changes in reward value of cocaine in mice](https://www.biorxiv.org/content/10.64898/2026.12.22.773378v1?rss=1) — bioRxiv, 2026-12-25
+
+## 3. lineage
+
+- [Self-reactive TCRs recognizing diverse antigen-presenting molecules drive differentiation along the human unconventional PD-1+ CD8αα+ TCRαβ+ lineage](https://www.biorxiv.org/content/10.64898/2026.12.17.774902v1?rss=1) — bioRxiv, 2026-12-27
+- [Genome size predicts biological invasion success and impacts in the reptile-bird tetrapod lineage](https://www.biorxiv.org/content/10.64898/2026.12.18.775106v1?rss=1) — bioRxiv, 2026-12-27
+- [Dengue serotype shifts and lineage dynamics at two hospitals in Bangladesh, 2019-2025: a retrospective genomic study](https://www.medrxiv.org/content/10.64898/2026.12.24.26371404v1?rss=1) — medRxiv, 2026-12-26
+- [Image denoising is critical for 3D cell segmentation and quantitative lineage analysis](https://www.biorxiv.org/content/10.64898/2026.12.15.774345v1?rss=1) — bioRxiv, 2026-12-25
+
+## 4. cognitive
+
+- [A network model of hippocampal cognitive map formation, stability and drift by regulation of OLM interneurons](https://www.biorxiv.org/content/10.64898/2026.12.22.775802v1?rss=1) — bioRxiv, 2026-12-27
+- [Feasibility, Acceptability and Safety of Cognitive Bias Modification Utilised to Rectify Errors for Depression (CURED): A Double-Blind Randomised Controlled Trial](https://www.medrxiv.org/content/10.64898/2026.12.24.26371424v1?rss=1) — medRxiv, 2026-12-27
+- [Distinct Lexical-Semantic and Spoken-Fluency Dimensions of Cognitive Performance](https://www.medrxiv.org/content/10.64898/2026.12.24.26371447v1?rss=1) — medRxiv, 2026-12-27
+- [1H-MRS GABA in chronic insomnia and following cognitive behavioural therapy](https://www.medrxiv.org/content/10.64898/2026.12.23.26371262v1?rss=1) — medRxiv, 2026-12-26
+- [Plasma Multiomics Signatures of Olive Oil Consumption in Mild Cognitive Impairment](https://www.biorxiv.org/content/10.64898/2026.12.15.774233v1?rss=1) — bioRxiv, 2026-12-25
+
+## 5. proteomics
+
+- [DART Reveals Reproducible Associations Across Discordant Parkinson's Disease Proteomics Studies](https://www.biorxiv.org/content/10.64898/2026.12.17.774723v1?rss=1) — bioRxiv, 2026-12-27
+- [NULISA proteomics confirms GBA1 rs3115534 as an African ancestry protein quantitative trait locus](https://www.medrxiv.org/content/10.64898/2026.12.23.26371372v1?rss=1) — medRxiv, 2026-12-26
+- [Direction-aware drug repurposing from inflammation-filtered tissue proteomics in pancreatic NET and PDAC](https://www.biorxiv.org/content/10.64898/2026.12.21.775891v1?rss=1) — bioRxiv, 2026-12-25
+- [Dynamic proteomics reveals protein-specific responses to circadian synchronisation in skeletal muscle cells.](https://www.biorxiv.org/content/10.64898/2026.12.22.776079v1?rss=1) — bioRxiv, 2026-12-25

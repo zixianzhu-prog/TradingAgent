@@ -58,8 +58,8 @@
 | NVCT | 0 | 0 | 2 | 1 | 1 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | AVXL | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
 | BDTX | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 0 | evidence-fragment |
+| CARL | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | HYPR | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | science-linked |
-| CARL | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | science-linked |
 | DMAC | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | GENB | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 | ownership-and-pharma-validated |
 | IQV | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |

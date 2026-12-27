@@ -1,17 +1,17 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2026-12-26T20:36；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2026-12-27T18:29；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
-合计目标仓位 3.0%，现在可买 2.5%；模拟买入 0，模拟试探仓 4，等待 23，回避 1。
+合计目标仓位 3.0%，现在可买 1.8%；模拟买入 0，模拟试探仓 4，等待 23，回避 1。
 
 | 动作 | 股票 | 价格 | 限价 | 安全底线 | 仓位（现在） | 理由 |
 |---|---|---:|---:|---:|---:|---|
-| **模拟试探仓** | CAI | $16.93 | $31.54 | $22.30 | 0.5%（0.5%） | Price $16.93 is below the safety floor $22.3: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
+| **模拟试探仓** | CAI | $16.93 | $31.54 | $22.30 | 0.5%（0.2%） | Price $16.93 is below the safety floor $22.3: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | SDGR | $24.27 | $30.42 | $26.14 | 1.0%（0.5%） | Price $24.27 is below the safety floor $26.14: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **模拟试探仓** | SOPH | $6.62 | $9.25 | $7.11 | 0.5%（0.5%） | Price $6.62 is below the safety floor $7.11: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
-| **模拟试探仓** | CERT | $10.80 | $16.79 | $14.52 | 1.0%（1.0%） | Price $10.8 is below the safety floor $14.52: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
+| **模拟试探仓** | CERT | $10.80 | $16.79 | $14.52 | 1.0%（0.5%） | Price $10.8 is below the safety floor $14.52: cheaper than the bear case, so a starter only until a fundamental problem is ruled out |
 | **等待** | HTFL | $44.22 | $30.64 | $19.48 | — | Price $44.22 is 44% above $30.64; it implies 28% growth a year against 19% in the base case |
 | **等待** | CBLL | $31.10 | $24.90 | $16.31 | — | Price $31.1 is 25% above $24.9; it implies 22% growth a year against 16% in the base case |
 | **等待** | ISRG | $438.28 | $300.42 | $179.69 | — | Price $438.28 is 46% above $300.42; it implies 22% growth a year against 12% in the base case |
@@ -43,7 +43,7 @@
 - Serenity：research-ready，分档 starter
 - 跌破底线背景：20交易日：个股-5.1%、XBI +0.3%、同行中位数+5.5%（个股单独下跌）；60交易日：个股-44.7%、XBI -0.3%、同行中位数-9.9%（个股单独下跌）；近45天没有公司公告或新闻。
 - 仓位调整：worst day in 6 months -22%: halved for the drawdown budget
-- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
+- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose. Next earnings 2027-02-25: buy half now
 - 减仓：consider trimming above $73.68, where even the bull case earns less than 12% a year
 - 认错条件：The material weakness is not remediated by the next annual report；Revenue growth falls below 15%；Pharma services revenue declines；open counter-point: material weakness in internal control；open counter-point: $400M term loan; sole-source sequencers
 
@@ -71,7 +71,7 @@
 - 理由：Price $10.8 is below the safety floor $14.52: cheaper than the bear case, so a starter only until a fundamental problem is ruled out
 - Serenity：watch，分档 starter
 - 跌破底线背景：20交易日：个股+0.1%、XBI +0.3%、同行中位数+5.5%（无法判断下跌归因）；60交易日：个股+17.4%、XBI -0.3%、同行中位数-14.7%（无法判断下跌归因）；近45天没有公司公告或新闻。
-- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose
+- 加仓：add after earnings, a customer or a deal confirms the thesis, up to 5%; never because the price rose. Next earnings 2027-02-25: buy half now
 - 减仓：consider trimming above $40.2, where even the bull case earns less than 12% a year
 - 认错条件：Organic software growth falls back below high single digits for two consecutive quarters；Bookings or retention weaken despite new AI products；Customers can replace core workflows without meaningful switching cost；open counter-point: modest growth；open counter-point: $295.5M credit-agreement debt
 
