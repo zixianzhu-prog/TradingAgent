@@ -158,6 +158,29 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
   </section>
 
   <section>
+    <div class="eyebrow">2c · Picking within AI medicine</div>
+    <h2>Within its own field the agent picked better on most dates; the field itself trailed XBI</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Average over 120 trading days, vs XBI (18 dates with buys)</th><th class="n">Result</th></tr></thead>
+      <tbody>
+        <tr class="me"><td>Agent’s buys</td><td class="n pos">+3.5%</td></tr>
+        <tr><td>&nbsp;&nbsp;= AI-medicine candidates on the same dates (the field)</td><td class="n neg">−6.3%</td></tr>
+        <tr><td>&nbsp;&nbsp;+ agent’s buys minus those candidates (the picking)</td><td class="n pos">+9.9%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="wrap"><table>
+      <thead><tr><th>Test, written down before it was run</th><th class="n">Dates in the agent’s favour</th><th class="n">p</th></tr></thead>
+      <tbody>
+        <tr><td>Agent’s buys beat the same date’s candidates</td><td class="n">14 of 18</td><td class="n">0.17</td></tr>
+        <tr><td>Cheaper against the limit did better (rank correlation, IC +0.09)</td><td class="n">15 of 22</td><td class="n">0.15</td></tr>
+        <tr><td>Robustness: only dates whose holding periods do not overlap</td><td class="n">9 of 10</td><td class="n">0.005</td></tr>
+        <tr><td>Robustness: corrected limit formula, IC +0.11</td><td class="n">17 of 22</td><td class="n">0.07</td></tr>
+      </tbody>
+    </table></div>
+    <p>Not beating XBI is mostly the field: AI-medicine companies as a group trailed the biotech index, while the agent’s buys did better than the companies it chose them from. Every version of the test points the same way, but the two main tests are not significant (the bar set in advance was p &lt; 0.10 for both), so this is consistent evidence of picking skill, not yet proof. The median pick still trailed XBI (−3.2%; candidates −16.2%), because a few large winners lift the average.</p>
+  </section>
+
+  <section>
     <div class="eyebrow">3 · The clean tests</div>
     <h2>Two out-of-sample rounds: the first failed, the last one passed</h2>
     <div class="wrap"><table>
@@ -240,6 +263,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
         <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
         <tr><td>Dec 20</td><td>Every result so far held each pick for 120 days regardless of what happened.</td><td>Replayed the agent’s own sell rules day by day on the same buys (rules written down first): the median pick went from −4.8% to +3.5% against XBI. The distress sale now runs on live tickets as a review prompt.</td></tr>
+        <tr><td>Dec 27</td><td>Picking skill without beating XBI: within AI medicine, the agent’s buys beat the same date’s candidates on 14 of 18 dates (+9.9% on average) and cheaper names did better on 15 of 22 dates.</td><td>Not significant by the bar set in advance (p 0.17 and 0.15); stated as consistent evidence, not proof.</td></tr>
         <tr><td>Dec 27</td><td>The earliest history, 2016–2018, graded under the frozen rules: few AI-medicine companies filed then. Of the 11 research-ready picks, Simulations Plus (7) was taken private in 2026 and has no price history; Veracyte (4) was always above its limit and then beat XBI by a median of 60% over 120 trading days.</td><td>No picks within the limit, so no comparison with the funds; a fast grower the price rule missed. Rules unchanged.</td></tr>
         <tr><td>Dec 22</td><td>The last six dates (2024–2025), graded after the corrected limit was written down: the agent’s buys within the limit +1.1% (corrected limit +6.2%) vs the funds’ −9.5%.</td><td>Read exactly as pre-registered. Take-profit at the limit is kept; the distress sale failed on these dates and was demoted to a reminder. All historical data is now used; the live record decides from here.</td></tr>
         <tr><td>Dec 18 →</td><td>Two honest ways forward remain.</td><td>(1) A narrow distress reminder (the three checks above) now runs daily on every ticket, reminder only, logged to an append-only record for a forward test. (2) A corrected limit formula (trailing-twelve-month revenue, complete cash) was written down before the last six 2024–2025 dates were graded; those dates are being graded now and will test it once.</td></tr>
