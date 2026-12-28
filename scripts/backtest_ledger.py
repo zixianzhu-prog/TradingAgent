@@ -165,6 +165,17 @@ def tests() -> list[dict]:
         if v1.get("in") and v1.get("above"):
             out.append(row_test(f"{label}：research-ready 在限价以内 vs 高于限价", "买入以价格区间为准",
                                 v1["in"], v1["above"], "在区间内", "高于限价", "120 个交易日"))
+    # Selection skill, pre-registered 2026-12-27 (scripts/selection_skill.py): per-date spread over the same date's
+    # AI-medicine candidates, and the per-date rank correlation of cheapness with the 120-day outcome.
+    sk = (load("state/selection-skill.json", {}).get("main") or {})
+    for key, name, unit in (("spread", "选股能力：Agent 买入组 − 同时点 AI 医疗候选池（按时点）", "pct"),
+                            ("ic", "选股能力：IC（便宜程度 vs 之后 120 日超额，按时点）", "ic")):
+        t = sk.get(key) or {}
+        if t.get("p") is not None:
+            mean = f"{t['mean']:+.1%}" if unit == "pct" else f"{t['mean']:+.3f}"
+            out.append({"name": name, "use": "选股能力的证据", "horizon": "120 个交易日", "kind": "按时点符号置换（均值）",
+                        "n": t["n"], "nControl": t["n"], "effect": t["mean"],
+                        "detail": f"平均 {mean}，{t['positive']}/{t['n']} 个时点为正", "p": t["p"]})
     # Buy-layer filters, pre-registered 2026-12-18: in range and no distress / falling / departure flag vs same-window funds.
     pf = load("state/price-filter-backtest.json", {}).get("tests", {})
     for key, name in (("primary", "买入层过滤：在区间内且无濒危/下跌/离任标记 vs 同期基金（全部时点）"),
