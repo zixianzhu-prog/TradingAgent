@@ -55,7 +55,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
 
 <main>
   <header>
-    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 22, 2026</div>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 27, 2026</div>
     <h1>Our top choices, side by side with the top biotech funds</h1>
     <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. On the last six historical dates, graded after every rule had been frozen, the agent’s buys within its price limit returned +1.1% against XBI while the specialist funds’ new positions returned −9.5%. Across all 28 quarterly dates the agent ranks fourth of 29 against the funds, and taking profit at its own limit adds to that.</p>
     <div class="kpis">
@@ -133,6 +133,28 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
       <div class="bar"><span>RA Capital</span><div class="track"><div class="zero" style="left:65%"></div><div class="fill" style="left:48.5%;width:16.5%"></div></div><span class="v neg">−15.0%</span></div>
     </div>
     <p class="muted">Median excess return vs XBI, 120 trading days. 71 agent picks across 26 companies; vs the funds’ same-window new positions p = 0.32, not significant. Funds are measured from the day their 13F went public; measured instead from the quarter end, closer to when they actually bought, the funds do slightly worse (−9.4%; −12.2% on 2024–2025), so the later start does not flatter the agent.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">2b · Timing and drawdowns</div>
+    <h2>When both picked the same company, the funds were usually there first; drawdowns are about as deep as theirs</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Who was first, 2019–2025</th><th class="n">Companies</th></tr></thead>
+      <tbody>
+        <tr><td>Agent marked research-ready, and a specialist fund opened a position within a year</td><td class="n">16</td></tr>
+        <tr><td>&nbsp;&nbsp;Fund first (7 of these by about 45 days, one testing interval)</td><td class="n">13</td></tr>
+        <tr class="me"><td>&nbsp;&nbsp;Agent first: GRAIL by 4½ months, Absci and Ceribell by 1½</td><td class="n">3</td></tr>
+        <tr><td>No specialist-fund entry within a year either side</td><td class="n">34</td></tr>
+      </tbody>
+    </table></div>
+    <div class="wrap"><table>
+      <thead><tr><th>Worst drawdown while held</th><th class="n">Agent</th><th class="n">Funds</th></tr></thead>
+      <tbody>
+        <tr><td>Single picks, median over 120 trading days (agent within its limit: 71; funds’ same-window new positions: 2,169)</td><td class="n neg">−38.7%</td><td class="n neg">−35.8%</td></tr>
+        <tr><td>Portfolio, July 2019 – Dec 2026 (agent with take-profit vs copying all 26 funds’ 13Fs)</td><td class="n neg">−79%</td><td class="n neg">−65%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">The backtest checks the agent only at quarter ends, so a fund 13F that went public about 45 days before a quarter end counts as “fund first” even when both would have been seen in the same quarter; live, the agent runs daily. 13F filings show quarter-end holdings, so the funds’ actual purchases came earlier still. Most of the agent’s companies sit outside the funds’ usual portfolios; its picks are small, volatile AI-medicine names, which is why its portfolio drawdown is deeper.</p>
   </section>
 
   <section>
@@ -218,6 +240,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
         <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
         <tr><td>Dec 20</td><td>Every result so far held each pick for 120 days regardless of what happened.</td><td>Replayed the agent’s own sell rules day by day on the same buys (rules written down first): the median pick went from −4.8% to +3.5% against XBI. The distress sale now runs on live tickets as a review prompt.</td></tr>
+        <tr><td>Dec 27</td><td>The earliest history, 2016–2018, graded under the frozen rules: few AI-medicine companies filed then. Of the 11 research-ready picks, Simulations Plus (7) was taken private in 2026 and has no price history; Veracyte (4) was always above its limit and then beat XBI by a median of 60% over 120 trading days.</td><td>No picks within the limit, so no comparison with the funds; a fast grower the price rule missed. Rules unchanged.</td></tr>
         <tr><td>Dec 22</td><td>The last six dates (2024–2025), graded after the corrected limit was written down: the agent’s buys within the limit +1.1% (corrected limit +6.2%) vs the funds’ −9.5%.</td><td>Read exactly as pre-registered. Take-profit at the limit is kept; the distress sale failed on these dates and was demoted to a reminder. All historical data is now used; the live record decides from here.</td></tr>
         <tr><td>Dec 18 →</td><td>Two honest ways forward remain.</td><td>(1) A narrow distress reminder (the three checks above) now runs daily on every ticket, reminder only, logged to an append-only record for a forward test. (2) A corrected limit formula (trailing-twelve-month revenue, complete cash) was written down before the last six 2024–2025 dates were graded; those dates are being graded now and will test it once.</td></tr>
       </tbody>

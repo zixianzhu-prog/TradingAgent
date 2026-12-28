@@ -104,10 +104,17 @@ def evaluate(snaps: list[tuple[str, dict]], agent: str) -> list[dict]:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--part", choices=("all", "early"), default="all",
+                        help="early: read only the early dates (they are read as soon as they are graded; the wider lists "
+                             "are read once, at the fixed readout point)")
+    part = parser.parse_args().part
     agent = os.getenv("SEC_USER_AGENT", "")
     if "@" not in agent:
         sys.exit("Set SEC_USER_AGENT with your contact email (SEC fair-access policy).")
-    snaps = snapshots()
+    snaps = [x for x in snapshots() if part == "all" or x[0] == "early"]
     picks = evaluate(snaps, agent)
     early_funds = json.loads(EARLY_FUNDS.read_text(encoding="utf-8"))["events"] if EARLY_FUNDS.exists() else []
     funds = early_funds + json.loads(fh.STATE.read_text(encoding="utf-8"))["events"]
@@ -116,16 +123,17 @@ def main() -> None:
     wide = [r for r in picks if r["source"] == "wide"]
     payload = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "method": __doc__.split("\n\n")[1].strip(),
                "coverage": coverage(snaps), "earlyFundEvents": len(early_funds),
-               "early": compare(early, funds), "wide": compare(wide, funds),
+               "part": part, "early": compare(early, funds),
+               "wide": compare(wide, funds) if part == "all" else None,
                "wideByPeriod": {"2016-2018": compare([r for r in wide if r["visible"] < "2019-01-01"], funds),
-                                "2019-2025": compare([r for r in wide if r["visible"] >= "2019-01-01"], funds)},
-               "pooled": compare(original + early + wide, funds),
+                                "2019-2025": compare([r for r in wide if r["visible"] >= "2019-01-01"], funds)} if part == "all" else None,
+               "pooled": compare(original + early + wide, funds) if part == "all" else None,
                "picks": picks}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
     print(json.dumps({k: {"in": (payload[k]["v1"]["in"] or {}).get("median"), "n": (payload[k]["v1"]["in"] or {}).get("n"),
                           "funds": (payload[k]["funds"] or {}).get("median"), "p": payload[k]["v1"]["pFunds"]}
-                      for k in ("early", "wide", "pooled")}, ensure_ascii=False))
+                      for k in ("early", "wide", "pooled") if payload.get(k)}, ensure_ascii=False))
 
 
 def pct(x) -> str:
@@ -148,7 +156,10 @@ def render(p: dict) -> str:
     lines.append("")
     for k, label in (("early", "早期时点 2016–2018（主读法）"), ("wide", "放宽候选名单（主读法：只看新增公司）"),
                      ("pooled", "合并：原 2019–2025 + 早期 + 放宽（次要）")):
-        x = p[k]
+        x = p.get(k)
+        if not x:
+            lines += [f"## {label}", "", "还没到事先定的读结果时点，未读。", ""]
+            continue
         lines += [f"## {label}", "", "| 组 | 次数 | 公司 | 中位数 | 跑赢 XBI | 对基金 p | 对高于限价 p |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for v in ("v1", "v3"):
             s, a = x[v]["in"] or {}, x[v]["above"] or {}
