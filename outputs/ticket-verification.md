@@ -4,6 +4,11 @@
 
 | 代码 | 项目 | 来源 A | 来源 B | 差异 | 结果 |
 |---|---|---|---|---|---|
+| TEM | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
+| TEM | 流通股数 | SEC us-gaap:WeightedAverageNumberOfSharesOutstandingBasic: 181311 | yfinance sharesOutstanding: 194917240 | — | 无法核对 两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对 |
+| TEM | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 599.989 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 854.4 (2026-09-30) | 42.40% | **不通过 🔴** |
+| TEM | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1509.35 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1509.3 (日期未知) | 0.00% | 通过 |
+| TEM | 限价 | 单子 limitPrice: 65.19 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 65.19 (日期未知) | 0.00% | 通过 |
 | CAI | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
 | CAI | 流通股数 | SEC dei:EntityCommonStockSharesOutstanding: 286784504 (2026-11-02) | yfinance sharesOutstanding: 286784504 (日期未知) | 0.00% | 通过 |
 | CAI | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 825.705 | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 769.2 | — | 无法核对 其中权益类证券 0.00 百万美元，价格会波动，不应当作现金 |
@@ -24,17 +29,16 @@
 | CERT | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 214.932 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 214.9 (2026-09-30) | 0.01% | 通过 |
 | CERT | 过去12个月收入 | SEC XBRL TTM（百万美元）: 425.76 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 438.6 (日期未知) | 3.02% | **不通过 🔴** |
 | CERT | 限价 | 单子 limitPrice: 16.79 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 16.79 (日期未知) | 0.00% | 通过 |
-| TEM | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
-| TEM | 流通股数 | SEC us-gaap:WeightedAverageNumberOfSharesOutstandingBasic: 181311 | yfinance sharesOutstanding: 194917240 | — | 无法核对 两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对 |
-| TEM | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 599.989 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 854.4 (2026-09-30) | 42.40% | **不通过 🔴** |
-| TEM | 过去12个月收入 | SEC XBRL TTM（百万美元）: 1509.35 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 1509.3 (日期未知) | 0.00% | 通过 |
-| TEM | 限价 | 单子 limitPrice: 65.19 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 65.19 (日期未知) | 0.00% | 通过 |
 | HNGE | 收盘价 | yfinance 未复权收盘价: None | Nasdaq 收盘价: None | — | 无法核对 没有同日收盘价 |
 | HNGE | 流通股数 | SEC us-gaap:CommonStockSharesOutstanding: 0 | yfinance sharesOutstanding: 68485043 | — | 无法核对 SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值 |
 | HNGE | 现金及短期投资 | SEC XBRL 现金及短期投资（百万美元）: 358.47900000000004 (2026-09-30) | state/ai-medicine-financial-scenarios.json: cash_and_securities_m: 354.197 (2026-09-30) | 1.19% | 通过 |
 | HNGE | 过去12个月收入 | SEC XBRL TTM（百万美元）: 800.82 (2026-09-30) | state/ai-medicine-financial-scenarios.json: scenario_model.revenue_basis_m: 800.8 (日期未知) | 0.00% | 通过 |
 | HNGE | 限价 | 单子 limitPrice: 128.35 (日期未知) | state/ai-medicine-financial-scenarios.json: scenario_model: 128.35 (日期未知) | 0.00% | 通过 |
 
+- TEM 收盘价：没有同日收盘价
+- TEM 流通股数：两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对
+- TEM 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=590.48、RestrictedCashAndCashEquivalents=4.75、RestrictedCashNoncurrent=4.75；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
+- TEM 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1646.0（2026-09-30）；模型收入与 TTM 和季度年化并列比较
 - CAI 收盘价：没有同日收盘价
 - CAI 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=819.90、RestrictedCash=3.49、MarketableSecuritiesCurrent=2.31；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - CAI 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1101.6（2026-09-30）；模型收入与 TTM 和季度年化并列比较
@@ -49,10 +53,6 @@
 - CERT 收盘价：没有同日收盘价
 - CERT 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=214.93；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
 - CERT 过去12个月收入：SEC 最近一季 ×4（百万美元）: 379.6（2026-09-30）；模型用前瞻口径，高出 TTM 3.0%
-- TEM 收盘价：没有同日收盘价
-- TEM 流通股数：两边数值相差 50 倍以上，疑似单位或口径不同（如千股），无法核对
-- TEM 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=590.48、RestrictedCashAndCashEquivalents=4.75、RestrictedCashNoncurrent=4.75；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金
-- TEM 过去12个月收入：SEC 最近一季 ×4（百万美元）: 1646.0（2026-09-30）；模型收入与 TTM 和季度年化并列比较
 - HNGE 收盘价：没有同日收盘价
 - HNGE 流通股数：SEC 最新数据截至 2025-12-31，已超过 150 天（外国公司通常只有年报），无法核对当前值
 - HNGE 现金及短期投资：SEC 分项：CashAndCashEquivalentsAtCarryingValue=211.55、RestrictedCashAndCashEquivalents=4.28、AvailableForSaleSecuritiesDebtSecuritiesCurrent=83.10、AvailableForSaleSecuritiesDebtSecuritiesNoncurrent=59.54；其中权益类证券 0.00 百万美元，价格会波动，不应当作现金

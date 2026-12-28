@@ -15,10 +15,10 @@
 | HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $239M a year | 90 |
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Drug discovery | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $40M a year | 87 |
+| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,509M a year | 85 |
 | FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | FDA-cleared AI device | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | pharma deal or IND | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
-| TEM · Tempus AI, Inc. | ai | Diagnostics | AI is core (medical_decision) | FDA-cleared AI device; revenue $1,509M a year | 85 |
 | BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $123M a year | 77 |
 | HNGE · Hinge Health, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | revenue $801M a year | 77 |
 | CV · CapsoVision, Inc | ai | Diagnostics | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $14M a year | 48 |
@@ -71,7 +71,7 @@
 | OMDA · Omada Health, Inc. | AI is feature (clinical_workflow) |
 | PALI · PALISADE BIO, INC. | market value $186M, $3.4M a day |
 | PRME · Prime Medicine, Inc. | cash for 5 months |
-| QTI · QT IMAGING HOLDINGS, INC. | market value $30M, $0.1M a day |
+| QTI · QT IMAGING HOLDINGS, INC. | market value $29M, $0.1M a day |
 | RMTX · Remix Therapeutics, Inc. | AI is none (none) |
 | RNA · Atrium Therapeutics, Inc. | market value $146M, $2.1M a day |
 | RNLXY · Renalytix plc | market value $47M, $0.0M a day |

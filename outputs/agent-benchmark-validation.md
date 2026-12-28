@@ -6,9 +6,9 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 456 | 32 | -0.20% | +0.06% | -0.25% | -1.76% | -0.71% | +50.66% | 可进行描述性评估 |
-| 5 | 393 | 28 | -0.41% | +1.27% | -1.68% | -5.28% | -2.29% | +55.98% | 可进行描述性评估 |
-| 20 | 155 | 13 | -2.10% | +5.63% | -7.74% | -11.37% | -3.64% | +51.61% | 可进行描述性评估 |
+| 1 | 472 | 33 | -0.22% | +0.03% | -0.25% | -1.73% | -0.71% | +50.85% | 可进行描述性评估 |
+| 5 | 409 | 29 | -0.44% | +1.16% | -1.60% | -5.19% | -2.27% | +56.48% | 可进行描述性评估 |
+| 20 | 171 | 14 | -1.85% | +4.95% | -6.81% | -11.00% | -3.51% | +50.29% | 可进行描述性评估 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 
@@ -18,21 +18,21 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 29 | -0.055 | 0.365 | -0.81 | 38% |
-| 1 | 新闻分 | 25 | -0.031 | 0.310 | -0.50 | 48% |
-| 1 | 技术分 | 29 | -0.049 | 0.430 | -0.61 | 52% |
-| 1 | Kronos分 | 29 | +0.047 | 0.281 | +0.90 | 52% |
-| 1 | 20日动量基线 | 29 | -0.037 | 0.384 | -0.52 | 52% |
-| 5 | 综合分 | 25 | -0.065 | 0.331 | -0.98 | 44% |
-| 5 | 新闻分 | 24 | -0.039 | 0.282 | -0.68 | 38% |
-| 5 | 技术分 | 25 | -0.063 | 0.350 | -0.90 | 44% |
-| 5 | Kronos分 | 25 | +0.130 | 0.227 | +2.86 | 76% |
-| 5 | 20日动量基线 | 25 | -0.034 | 0.337 | -0.50 | 40% |
-| 20 | 综合分 | 10 | -0.325 | 0.187 | -5.47 | 10% |
-| 20 | 新闻分 | 9 | -0.360 | 0.216 | —（<10日） | 0% |
-| 20 | 技术分 | 10 | -0.205 | 0.207 | -3.13 | 20% |
-| 20 | Kronos分 | 10 | +0.066 | 0.172 | +1.22 | 50% |
-| 20 | 20日动量基线 | 10 | -0.208 | 0.262 | -2.51 | 20% |
+| 1 | 综合分 | 30 | -0.040 | 0.368 | -0.60 | 40% |
+| 1 | 新闻分 | 26 | -0.039 | 0.306 | -0.66 | 46% |
+| 1 | 技术分 | 30 | -0.032 | 0.433 | -0.40 | 53% |
+| 1 | Kronos分 | 30 | +0.054 | 0.279 | +1.07 | 53% |
+| 1 | 20日动量基线 | 30 | -0.048 | 0.382 | -0.69 | 50% |
+| 5 | 综合分 | 26 | -0.044 | 0.342 | -0.65 | 46% |
+| 5 | 新闻分 | 25 | -0.030 | 0.280 | -0.53 | 40% |
+| 5 | 技术分 | 26 | -0.046 | 0.354 | -0.66 | 46% |
+| 5 | Kronos分 | 26 | +0.137 | 0.225 | +3.10 | 77% |
+| 5 | 20日动量基线 | 26 | -0.042 | 0.333 | -0.64 | 38% |
+| 20 | 综合分 | 11 | -0.335 | 0.181 | -6.13 | 9% |
+| 20 | 新闻分 | 10 | -0.324 | 0.234 | -4.37 | 10% |
+| 20 | 技术分 | 11 | -0.213 | 0.198 | -3.56 | 18% |
+| 20 | Kronos分 | 11 | +0.045 | 0.177 | +0.84 | 45% |
+| 20 | 20日动量基线 | 11 | -0.193 | 0.254 | -2.52 | 18% |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
 
@@ -42,9 +42,9 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 29 | -0.34% | 41% |
-| 5 | 25 | -1.62% | 48% |
-| 20 | 10 | -6.74% | 10% |
+| 1 | 30 | -0.28% | 43% |
+| 5 | 26 | -1.43% | 50% |
+| 20 | 11 | -6.75% | 9% |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
 
@@ -54,15 +54,15 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 157 | 26 | +0.08% | [-0.66%, +0.74%] |
-| 1 | watch | 280 | 32 | -0.45% | [-1.22%, +0.32%] |
-| 1 | reject | 19 | 19 | -0.14% | [-0.93%, +0.53%] |
-| 5 | research-ready | 129 | 22 | -0.57% | [-2.29%, +1.19%] |
-| 5 | watch | 248 | 28 | -2.48% | [-4.25%, -0.58%] |
-| 5 | reject | 16 | 16 | +1.72% | [+0.32%, +3.02%] |
-| 20 | research-ready | 27 | 7 | -13.95% | [-20.45%, -7.43%] |
-| 20 | watch | 125 | 13 | -6.72% | [-10.21%, -3.21%] |
-| 20 | reject | 3 | 3 | +5.98% | [+3.02%, +8.94%] |
+| 1 | research-ready | 164 | 27 | +0.07% | [-0.60%, +0.70%] |
+| 1 | watch | 288 | 33 | -0.44% | [-1.22%, +0.34%] |
+| 1 | reject | 20 | 20 | -0.09% | [-0.80%, +0.55%] |
+| 5 | research-ready | 136 | 23 | -0.58% | [-2.24%, +1.10%] |
+| 5 | watch | 256 | 29 | -2.37% | [-4.04%, -0.53%] |
+| 5 | reject | 17 | 17 | +1.89% | [+0.61%, +3.12%] |
+| 20 | research-ready | 31 | 8 | -11.95% | [-18.18%, -5.34%] |
+| 20 | watch | 136 | 14 | -6.06% | [-9.23%, -2.59%] |
+| 20 | reject | 4 | 4 | +7.66% | [+3.80%, +10.94%] |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
 | 120 | 等待数据 | 0 | 0 | 等待数据 | — |
 
@@ -485,6 +485,9 @@
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
 - 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
 
+### CAI · 2026-11-27 · 20日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
+
 ### NVDA · 2026-11-27 · 5日
 - 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
 - 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
@@ -493,6 +496,16 @@
 - 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
 - 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+
+### NVDA · 2026-11-27 · 20日
+- 2026-11-30 · NVIDIA Announces Expanded National Security and Export Controls Compliance Programs（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs)）
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+- 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
 
 ### CAI · 2026-11-30 · 5日
 - 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）

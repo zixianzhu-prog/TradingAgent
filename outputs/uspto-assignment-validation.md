@@ -1,6 +1,6 @@
 # USPTO 专利受让独立核验
 
-> 待核验 15 家；已由官方记录核验 9 家；官方记录 51 条。
+> 待核验 15 家；已由官方记录核验 9 家；官方记录 52 条。
 
 > SEC 中的专利/许可说法只负责建立队列。只有 USPTO Assignment Center/Open Data Portal 的受让记录才能把独立核验改为通过。
 
@@ -42,6 +42,7 @@
 |---|---|---|---|---|---|---|
 | ALEC | 19542026 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-05-19 | [074695/0213](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74695/213) |
 | ALEC | 63979679 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-02-13 | [073782/0694](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) |
+| ALEC | 63911900 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-02-13 | [073782/0694](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) |
 | ANTX | PCTUS2025046302 | BORON HETEROCYCLE CONTAINING COMPOUNDS AS ENPP INHIBITORS AN | AN2 THERAPEUTICS, INC. | PHARMARON, INC. | 2026-10-19 | [076430/0011](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76430/11) |
 | ANTX | 63816415 | USE OF A BENZOXABOROLE COMPOUND FOR TREATING CHAGAS DISEASE | AN2 THERAPEUTICS, INC. | CHANDA, SANJAY; HERNANDEZ, VINCENT S.; STEFANAKIS, RIANNA; A | 2025-08-05 | [071938/0087](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71938/87) |
 | BDSX | 18730197 | SENSITIVE AND ACCURATE FEATURE VALUES FROM DEEP MALDI SPECTR | BIODESIX, INC. | KOC, MATTHEW; RODER, HEINRICH | 2024-07-19 | [068033/0359](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/68033/359) |

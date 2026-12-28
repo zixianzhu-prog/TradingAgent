@@ -1,13 +1,12 @@
 # 行业会议信号（公司 8-K 新闻稿）
 
-生成：2026-12-27T18:27:59+00:00；近 90 天。
+生成：2026-12-28T14:53:11+00:00；近 90 天。
 
-17 家公司、21 条会议记录（学术会议 18，投资者会议 3）；其中点名到核心人物 7 人次。来自 SEC 8-K 13 条，来自新闻通稿 8 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
+16 家公司、20 条会议记录（学术会议 18，投资者会议 2）；其中点名到核心人物 7 人次。来自 SEC 8-K 13 条，来自新闻通稿 7 条（未经 SEC 文件核实）。会议露面只是曝光，学术会议上报告数据才是更强的信号。
 
 | 日期 | 公司 | 会议 | 类型 | 核心人物 | 来源 | 原文 |
 |---|---|---|---|---|---|---|
 | 2026-12-17 | PALI | J.P. Morgan Healthcare Conference | 投资者 | — | 新闻通稿（未核实） | [Palisade Bio to Present PALI-2108 Clinical Progress and 2027 Priorities at the 45th Annual J.P. Morgan Healthcare Confer](https://news.google.com/rss/articles/CBMilgFBVV95cUxOdWxFUVFfU0xvRDFYOUIwUFlGUGJzX1M0VTE1UjNPYWtKUTBPZG5BNUZHMTVLalFGbVR0YkhSdGNrWUtCMXBmS0pLZEtsLW1QLWotZkJURW15QUhTS196NUtBZWpzY2poeGFZM2NIdTJvclM3b3pENFY1VkR2cHV6WmFDLW5NOV9YdlU0dXVlalA1MGlTX3c?oc=5) |
-| 2026-12-16 | BFLY | J.P. Morgan Healthcare Conference | 投资者 | — | 新闻通稿（未核实） | [Butterfly Network to Present at the 45th Annual J.P. Morgan Healthcare Conference](https://news.google.com/rss/articles/CBMinwFBVV95cUxOV2dYZFU5UmdpanVnN2hxdFpMWkxyVF9lelQ2a0FsUVgwNUZqOTBtY1I5SkFNY3ZaQkdVbUhMTmVYLTVrNUREbWcyMDNEVTl1bkQ4UDBNQm5EVjBMUGhUaXdKNklETG1DYUgwX2dtaVFzSVBRUDlFWldJRnIyZ1loY3JZQnRGS0xNaW52UDVnMlJQN083d3d0V0tTSmQxRGM?oc=5) |
 | 2026-12-15 | NRIX | ASH Annual Meeting | 学术 | — | 8-K | [On December 13, 2026, Nurix Therapeutics, Inc., a Delaware corporation (the “Company”), issued a press release announcin](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/nrix-20261213.htm) |
 | 2026-12-14 | NVCT | ASH Annual Meeting | 学术 | — | 新闻通稿（未核实） | [Nuvectis Pharma Highlights 48-Week Phase 3 Data for Ciprocopan (NXP100) in Patients with PNH Presented at the ASH Annual](https://news.google.com/rss/articles/CBMimwFBVV95cUxQWm9XMXFPQzhoRDV2Tk1UV05aSDhsb2EtSl9rOF9iMklYeWMxVDdpblMzTUt2NGNVYUZIcXhMMGhrVDJMU0Fad05LMUdSbzNnUWpQVGR4dkVhTDNmZjIzalBlVFpzSmJSUVdwb3Y1ZlFSQnNnanI0ZDRfWl9qNVNkRGZSZ2hIcHRSb3FNOURlLU5SN090SUNZQk8xNA?oc=5) |
 | 2026-12-14 | CGEM | ASH Annual Meeting | 学术 | Jeffrey Alan Jones（Chief Medical Officer） | 8-K | [X-99.1 2 cgem-ex99_1.htm EX-99.1 EX-99.1 Cullinan Therapeutics Announces Positive Updated Data from Phase 1 Dose Escalat](https://www.sec.gov/Archives/edgar/data/1789972/000119312526495209/cgem-ex99_1.htm) |

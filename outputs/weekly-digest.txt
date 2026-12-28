@@ -1,6 +1,6 @@
-Weekly research update - 2026-12-27
+Weekly research update - 2026-12-28
 
-Paper portfolio: 22 of 60 trading days, +0.37% vs XBI +0.15%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 23 of 60 trading days, +0.30% vs XBI +0.11%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -12,14 +12,15 @@ What changed this week
 - HNGE: paper starter -> wait
 - HTFL: limit $37.11 -> $30.64
 - NRIX: new ticket, wait
-- TEM: paper buy -> wait
+- SDGR: paper buy -> paper starter
 
 Paper tickets today
 
-- CAI: paper starter 0.5%, price $16.93, limit $31.54; below the safety floor $22.30 (20-day -5% vs XBI +0%)
-- SDGR: paper starter 1.0%, price $24.27, limit $30.42; below the safety floor $26.14 (20-day -0% vs XBI +0%)
-- SOPH: paper starter 0.5%, price $6.62, limit $9.25; below the safety floor $7.11 (20-day +5% vs XBI +0%)
-- CERT: paper starter 1.0%, price $10.80, limit $16.79; below the safety floor $14.52 (20-day +0% vs XBI +0%)
+- TEM: paper buy 1.0%, price $64.76, limit $65.19
+- CAI: paper starter 0.5%, price $16.70, limit $31.54; below the safety floor $22.30 (20-day -7% vs XBI -2%)
+- SDGR: paper starter 1.0%, price $23.92, limit $30.42; below the safety floor $26.14 (20-day -2% vs XBI -2%)
+- SOPH: paper starter 0.5%, price $6.48, limit $9.25; below the safety floor $7.11 (20-day -0% vs XBI -2%)
+- CERT: paper starter 1.0%, price $10.82, limit $16.79; below the safety floor $14.52 (20-day -1% vs XBI -2%)
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -34,11 +35,11 @@ FDA Class I recalls (last year)
 
 New SEC filings (held or ticketed names)
 
-- No important new SEC filings for held or ticketed names this week.
+- 2026-12-28 IAM 8-K (to read): https://www.sec.gov/Archives/edgar/data/1997038/000119312526509234/iam-20261224.htm
 
 Research notes
 
-- Backtest ledger: 34 hypotheses tested; 9 nominally significant, 7 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
+- Backtest ledger: 36 hypotheses tested; 9 nominally significant, 6 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
 - Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 12 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
 - Monte Carlo around the drug rNPV (35 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, KROS, SPRO, BIOA; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
@@ -52,8 +53,8 @@ Next two weeks
 - 2026-12-31 CBLL - trial primary completion (estimated): EEG Abnormalities in Adult ICU Patients With High Risk of Delirium
 - 2026-12-31 GH - trial primary completion (estimated): Screening for High Frequency Malignant Disease
 - 2026-12-31 HTFL - trial primary completion (estimated): Using CTA Measures to Define Cardiac Risk In NFL Alumni
-- 2026-12-31 ISRG - trial primary completion (estimated): Use of Force Feedback Instruments With the da Vinci Surgical System, Model IS5000 for Mitr
 - 2026-12-31 ISRG - trial primary completion (estimated): Open Nipple Sparing Mastectomy (NSM)
+- 2026-12-31 ISRG - trial primary completion (estimated): Use of Force Feedback Instruments With the da Vinci Surgical System, Model IS5000 for Mitr
 
 New private companies (Form D)
 

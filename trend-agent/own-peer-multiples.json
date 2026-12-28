@@ -1,34 +1,34 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "source": "Yahoo Finance via yfinance: market cap / trailing-12-month revenue",
   "groups": {
     "CARL": {
       "why": "spine and orthopedic implant makers",
       "peers": {
         "GMED": {
-          "marketCapM": 10621.6,
+          "marketCapM": 10661.3,
           "ttmRevenueM": 3139.6,
-          "ps": 3.38
+          "ps": 3.4
         },
         "SIBN": {
-          "marketCapM": 1140.0,
+          "marketCapM": 1131.9,
           "ttmRevenueM": 220.7,
-          "ps": 5.17
+          "ps": 5.13
         },
         "SYK": {
-          "marketCapM": 113819.0,
+          "marketCapM": 114028.4,
           "ttmRevenueM": 26300.0,
-          "ps": 4.33
+          "ps": 4.34
         },
         "ZBH": {
-          "marketCapM": 20180.1,
+          "marketCapM": 20264.4,
           "ttmRevenueM": 8570.4,
-          "ps": 2.35
+          "ps": 2.36
         },
         "ATEC": {
-          "marketCapM": 1251.2,
+          "marketCapM": 1243.5,
           "ttmRevenueM": 839.7,
-          "ps": 1.49
+          "ps": 1.48
         }
       }
     },
@@ -36,24 +36,24 @@
       "why": "wearable monitoring and cardiac device makers",
       "peers": {
         "DXCM": {
-          "marketCapM": 30440.3,
+          "marketCapM": 30369.4,
           "ttmRevenueM": 5104.4,
-          "ps": 5.96
+          "ps": 5.95
         },
         "PODD": {
-          "marketCapM": 9982.5,
+          "marketCapM": 10018.6,
           "ttmRevenueM": 3189.2,
-          "ps": 3.13
+          "ps": 3.14
         },
         "TNDM": {
-          "marketCapM": 1194.9,
+          "marketCapM": 1202.2,
           "ttmRevenueM": 1075.9,
-          "ps": 1.11
+          "ps": 1.12
         },
         "BSX": {
-          "marketCapM": 68197.7,
+          "marketCapM": 67907.8,
           "ttmRevenueM": 21070.0,
-          "ps": 3.24
+          "ps": 3.22
         }
       }
     }
