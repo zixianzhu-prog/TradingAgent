@@ -1,5 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent vs Top Biotech Funds</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A one-page research memo comparing an AI-medicine stock-picking agent with specialist biotech funds. It shows overlap with fund holdings, returns against XBI, clean out-of-sample tests, sell discipline and a live record, in tables and short findings. Also known as a benchmark report or fund comparison.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a one-column research memo; finding first, then four evidence blocks, each a short claim beside its table or bar chart. */
@@ -52,10 +57,12 @@ tr.me td { background: var(--agent-soft); font-weight: 600 }
 footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 20px }
 @media (max-width: 520px) { .bar { grid-template-columns: 1fr 56px } .bar .track { grid-column: 1 / -1; grid-row: 2 } }
 </style>
+</head>
+<body>
 
 <main>
   <header>
-    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 27, 2026</div>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 29, 2026</div>
     <h1>Our top choices, side by side with the top biotech funds</h1>
     <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. On the last six historical dates, graded after every rule had been frozen, the agent’s buys within its price limit returned +1.1% against XBI while the specialist funds’ new positions returned −9.5%. Across all 28 quarterly dates the agent ranks fourth of 29 against the funds, and taking profit at its own limit adds to that.</p>
     <div class="kpis">
@@ -190,6 +197,8 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr class="me"><td>Last 6 new dates (2024–2025)</td><td class="n">27</td><td class="n pos">+1.1%</td><td class="n neg">−9.5%</td></tr>
         <tr><td>Last 6, corrected limit formula (written before grading)</td><td class="n">25</td><td class="n pos">+6.2%</td><td class="n neg">−9.5%</td></tr>
         <tr><td>All 18 new dates</td><td class="n">40</td><td class="n neg">−4.3%</td><td class="n neg">−9.0%</td></tr>
+        <tr><td>Wider candidate lists, companies never graded before (2016–2025)</td><td class="n">15</td><td class="n neg">−24.9%</td><td class="n neg">−6.2%</td></tr>
+        <tr><td>Everything combined (original, earliest dates, wider lists)</td><td class="n">86</td><td class="n neg">−4.3%</td><td class="n neg">−7.0%</td></tr>
       </tbody>
     </table></div>
     <p>We added 18 quarterly dates after freezing the rules, so the agent could be tested on data it had never been tuned on. The first round failed: companies that looked deeply cheap because they were failing (Babylon and HTG Molecular went bankrupt within months). The final six dates, graded only after the corrected limit formula had been written down, went the other way: within the limit +1.1% (52% beat XBI), above the limit −26.0% (p = 0.041), funds −9.5%. Results swing by period, so no single round is proof; across all 18 new dates the agent is ahead of the funds but not significantly.</p>
@@ -263,6 +272,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
         <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
         <tr><td>Dec 20</td><td>Every result so far held each pick for 120 days regardless of what happened.</td><td>Replayed the agent’s own sell rules day by day on the same buys (rules written down first): the median pick went from −4.8% to +3.5% against XBI. The distress sale now runs on live tickets as a review prompt.</td></tr>
+        <tr><td>Dec 29</td><td>Wider candidate lists (350 more company-dates, graded under the frozen rules): the 15 new buys within the limit came in at −24.9% vs the funds’ −6.2%, hit by diagnostics names in the 2021–22 sell-off (Biodesix, CareDx, GeneDx).</td><td>Read once, as fixed in advance; it goes against the agent. Combined with everything else the agent is still slightly ahead of the funds (−4.3% vs −7.0%), not significantly. Rules unchanged.</td></tr>
         <tr><td>Dec 27</td><td>Picking skill without beating XBI: within AI medicine, the agent’s buys beat the same date’s candidates on 14 of 18 dates (+9.9% on average) and cheaper names did better on 15 of 22 dates.</td><td>Not significant by the bar set in advance (p 0.17 and 0.15); stated as consistent evidence, not proof.</td></tr>
         <tr><td>Dec 27</td><td>The earliest history, 2016–2018, graded under the frozen rules: few AI-medicine companies filed then. Of the 11 research-ready picks, Simulations Plus (7) was taken private in 2026 and has no price history; Veracyte (4) was always above its limit and then beat XBI by a median of 60% over 120 trading days.</td><td>No picks within the limit, so no comparison with the funds; a fast grower the price rule missed. Rules unchanged.</td></tr>
         <tr><td>Dec 22</td><td>The last six dates (2024–2025), graded after the corrected limit was written down: the agent’s buys within the limit +1.1% (corrected limit +6.2%) vs the funds’ −9.5%.</td><td>Read exactly as pre-registered. Take-profit at the limit is kept; the distress sale failed on these dates and was demoted to a reminder. All historical data is now used; the live record decides from here.</td></tr>
@@ -298,3 +308,6 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
     <p>Sources: SEC 13F, 13D/13G, 10-K/10-Q and 8-K filings; prices from Yahoo Finance; benchmark XBI.</p>
   </footer>
 </main>
+
+</body>
+</html>

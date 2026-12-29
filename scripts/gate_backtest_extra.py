@@ -98,7 +98,8 @@ def evaluate(snaps: list[tuple[str, dict]], agent: str) -> list[dict]:
             facts[c["ticker"]] = gp.facts_for(c["ticker"], c.get("cik"), agent)
         r = gp.evaluate_pick(c, as_of, facts[c["ticker"]], px.get(c["ticker"]), gp.peer_multiple(multiples, as_of),
                              sics.get(str(c.get("cik"))))
-        picks.append({**r, "source": source, "tier": c.get("tier"), "rank": c.get("rank")})
+        picks.append({**r, "source": source, "tier": c.get("tier"), "rank": c.get("rank"),
+                      "backend": (c.get("gates") or {}).get("backend", "claude")})
     avf.score(picks, fh.prices(tickers))
     return picks
 
@@ -128,6 +129,9 @@ def main() -> None:
                "wideByPeriod": {"2016-2018": compare([r for r in wide if r["visible"] < "2019-01-01"], funds),
                                 "2019-2025": compare([r for r in wide if r["visible"] >= "2019-01-01"], funds)} if part == "all" else None,
                "pooled": compare(original + early + wide, funds) if part == "all" else None,
+               # Amendment 2026-12-27: the wider list was graded by two models; report each part's direction.
+               "wideByBackend": {b: compare([r for r in wide if r.get("backend") == b], funds) for b in ("claude", "codex")}
+               if part == "all" else None,
                "picks": picks}
     STATE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     REPORT.write_text(render(payload), encoding="utf-8")
@@ -171,6 +175,13 @@ def render(p: dict) -> str:
         lines += [f"| 同期基金新建仓 | {f.get('n', 0)} | {f.get('companies', 0)} | {pct(f.get('median'))} | "
                   f"{pct(f.get('hit'))[1:] if f.get('hit') is not None else '—'} | | |", "",
                   f"按公司聚类（每家公司一个值）：v1 限价以内 {x['v1']['companies']} 家，中位数 {pct(x['v1']['companyMedian'])}，对基金 p = {pv(x['v1']['pCompanyFunds'])}。", ""]
+    if p.get("wideByBackend"):
+        lines += ["## 放宽名单：按打分模型分开（12-27 修正要求）", "", "| 模型 | research-ready 在 v1 限价以内 | 中位数 | 高于限价 | 中位数 | 同期基金 |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        for b, x in p["wideByBackend"].items():
+            i, a2, f = x["v1"]["in"] or {}, x["v1"]["above"] or {}, x["funds"] or {}
+            lines.append(f"| {b} | {i.get('n', 0)} | {pct(i.get('median'))} | {a2.get('n', 0)} | {pct(a2.get('median'))} | {pct(f.get('median'))} |")
+        lines.append("")
     return "\n".join(lines) + "\n"
 
 
