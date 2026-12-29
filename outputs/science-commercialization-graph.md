@@ -6,7 +6,7 @@
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 99 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 110 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
 | ALEC | 1 | 5 | 6 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
@@ -43,6 +43,7 @@
 | ELDN | 0 | 0 | 1 | 0 | 8 | 0 | 0 | 0 | science-linked |
 | EQ | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | GLUE | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
+| NVDA | 3 | 1 | 0 | 0 | 5 | 0 | 0 | 0 | science-linked |
 | OM | 0 | 0 | 0 | 1 | 8 | 0 | 0 | 0 | evidence-fragment |
 | RNA | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | SGMT | 1 | 1 | 0 | 1 | 6 | 0 | 0 | 0 | science-linked |
@@ -50,7 +51,6 @@
 | GEHC | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | HCAT | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
 | JANX | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | evidence-fragment |
-| NVDA | 2 | 1 | 0 | 0 | 5 | 0 | 0 | 0 | science-linked |
 | AGMB | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | evidence-fragment |
 | RDNT | 0 | 0 | 0 | 1 | 5 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | AKBA | 1 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | science-linked |
@@ -95,13 +95,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：665 papers since 2023-12-24 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Hongbin Liu is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Liu Yang is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Yingnan Huang is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Guojie Yao is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Wei Du is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Zhiqiang Gan is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
-- [OpenAlex author affiliation](https://doi.org/10.1007/s12672-026-06504-w) · researcher_company_affiliation：Bangxin Liu is affiliated with General Hospital of Central Theater Command on A bibliometric study and visualization analysis of glioma and hypoxia research from 2005 to 2025 based on the Web of Science Core Collection
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Baicheng Guo is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Mingliang Ying is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaoxiao Cai is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Cang Li is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaojun Chen is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Lin Chen is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Jie Yin is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 
 ## RXRX · Recursion Pharmaceuticals
 

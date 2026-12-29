@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-28T14:48:08.871089+00:00
+生成时间：2026-12-29T14:25:22.085622+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
-- NVIDIA 主题分：56/100；主题传导分：48/100。
-- NVDA 最新本地市场快照：$138.38；技术方向：hold；Kronos 五日预测：+7.09%
+- NVIDIA 主题分：60/100；主题传导分：51/100。
+- NVDA 最新本地市场快照：$141.85；技术方向：hold；Kronos 五日预测：+1.18%
 - Serenity 事件重审任务：18 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -45,13 +45,13 @@
 
 - [Nvidia CEO Jensen Huang: ‘I’m ashamed to have had affairs’ - NBC News](https://news.google.com/rss/articles/CBMipgFBVV95cUxOYlVvS05kOEJZaThYS0pqMXRSM0tUNHgwbzVqb210MGxlMzBnSU9jd0Z1NkVQRVFxNmhPUzA0anN3NFEtRTRGNFlBUWxCS2h5N0ZaRmtIWW9mOFk1RC03NkFaUklqazFlb21JR2JQNkV0bEhHcTVGZk1TU2pwbjIyMG1RY2otdGVCX1I1QUxMN24tUmxYc2RMcWp0bnpnb2dLbFQ1cUZR?oc=5) — NBC News · Tue, 22 Dec 2026 15:46:18 GMT
 - [Nvidia May Have a Big Problem (And No It Has Nothing to Do With the Jensen Huang Scandal or Violating Export Controls) - The Motley Fool](https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaEpabmsyVWVDUERlcjI1RjEtMC1nX1JQMEozTHNjcW9LcjdSX2wxd0I0MjNOX2x5U2ZudWNrMHhTbWxtaF9RZUtkMm9nWWFQTUxONi1CXzZ3X0pUd1dQZEZpUDlqVHJfWWxhY2JDUjBEM3RFMURKakxtNmtPNU5LRV9sQWVwQkZsM1pucnEwR2xKdVgyUWV4aERzeVFkdTdkdEJTbU9taElSazBwNnpTSm1tSnJqME1IdmQyd0ltMWxIWHNmV3c3UHE5NEdYSUhmYkhKeFFmSlpHM1ItZTBwMXh5eHAzWFlxcE5Mdl9pcHk?oc=5) — The Motley Fool · Thu, 24 Dec 2026 18:00:02 GMT
-- [‘I let you down’: Nvidia CEO promises board and compliance oversight | CNN Business - CNN](https://news.google.com/rss/articles/CBMifkFVX3lxTE9QTXZ0Z0cwZnNWczd0ZHNXOVVMVlJHcVh1ejJSaTF3NG1vUE9HbUJmZ2RBQjFscXlaSDVkVVFwZzJMYmJqRXAyOFRNSkJ2QVNGOEJOZkZLTm4tM2FpZ2twdmQ5X1NfcjQ5RG1KWDBIcVA4OWwwUHhvdzRWRUFTUQ?oc=5) — CNN · Mon, 21 Dec 2026 21:00:36 GMT
-- [‘I let you down’: Nvidia CEO promises board and compliance oversight - CNN](https://news.google.com/rss/articles/CBMifkFVX3lxTE9QTXZ0Z0cwZnNWczd0ZHNXOVVMVlJHcVh1ejJSaTF3NG1vUE9HbUJmZ2RBQjFscXlaSDVkVVFwZzJMYmJqRXAyOFRNSkJ2QVNGOEJOZkZLTm4tM2FpZ2twdmQ5X1NfcjQ5RG1KWDBIcVA4OWwwUHhvdzRWRUFTUQ?oc=5) — CNN · Mon, 21 Dec 2026 20:58:12 GMT
-- [Jensen Huang Affair Scandal Could Spark Billion-Dollar Giving - Wealth Management](https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZU5HYnBCU2duZTgwUmFIUDhUZHVucVg5aXpZaFFVQkc4Sk93LTROUEx5Y0Y2WE5udnRqaXF0WHk3d0FkWndsTDBOSXgtNXd0U1U5UmQ3QThjRG0tSGFBQVpoQ203LVRTNkZYTnMxUERJRzdpajlKTHM5d2ZRcUJoZEtwbU9rSmJhLXg1S0FESnJhRU9YajJ3Q0t6MjBXdjNmd18tay15bkhoSmdvYk9LTE5PNTQteFRQa3Rj?oc=5) — Wealth Management · Mon, 21 Dec 2026 15:08:13 GMT
+- [Senator Sheldon Whitehouse: Letter to Nvidia CEO Jensen Huang Regarding Federal Tax Breaks on Chips Reaching Chinese Buyers - Institute on Taxation and Economic Policy](https://news.google.com/rss/articles/CBMiygFBVV95cUxOTjV4V2twVFdtVnoxUTJzTXFZVkQxWUJ1Zlk4Y2lodl9xampzcjIwVk9qTXo4SHpwVTBIa2lsaTAzUHNhMDFDdnJBSnp2SVZfRlZBUHc1R3ZhdV9RUGVrUUxQUXNWMjJzZGFpZW5jblFjdTc3YTUyTXl0ODRKMW9kTFdLYi05b1FyTGJ4cHBlLVNFRThWSnNYOHZQb2lrU2FiY1pDS09hY3F0bkh1ZXRBM25BOV9ZMVJ5VEJPbDA5ZTdDWjg2NG1pWnpR?oc=5) — Institute on Taxation and Economic Policy · Wed, 23 Dec 2026 20:40:41 GMT
 - [How Jensen Huang’s Affair Magnified the Battle for Nvidia’s A.I. Chips - The New York Times](https://news.google.com/rss/articles/CBMingFBVV95cUxQWHdDdDNUTGdKYnBuWVdzYlF6MUlvN05pZHZ4TGJtb2JEcVIxM1Y5elZ0U1hFMGdTMnp0SnMzZEFvVVk1R2lkYkJWY3hwLW4waFg0NXZSc1BGZFRfWWk4M2kyOWJKMXo2NTVtazA3b1FSZ2JsRG9VeUFUOW1HSjNXSlpxdmxxMVV6T3JjQThPTURFenk2ZTlydXBVbWZTUQ?oc=5) — The New York Times · Wed, 23 Dec 2026 20:03:16 GMT
 - [Nvidia CEO Jensen Huang Says AGI Has Arrived With OpenAI's GPT-6 Astra - BeInCrypto](https://news.google.com/rss/articles/CBMia0FVX3lxTE1aRklRam56SGZzaFFCSWpQQUlUaWxoR3lsM2lXdzNSV3JkZ010Mk5jNDlKd2V4Z0xuUExYUUx2X1NPSE1hNkhIMVQyZmJQUEwyTkFKclN1NzV4S1FZLVZONVd3TkhUN2JlSk04?oc=5) — BeInCrypto · Wed, 23 Dec 2026 12:41:02 GMT
 - [S&P downgrades Nvidia credit rating over Jensen Huang scandal - South China Morning Post](https://news.google.com/rss/articles/CBMiyAFBVV95cUxQX1lWSFYtTTBMMDZUMjJOODdFVFBkVGU4ZHpmblV1UmFYMDFoY09aRHhmQmlSclQ2ZUlzS1dXREFlNUZJUHNpUFdrUEZTUHFDUW9TTElXT2Y0LTh1cDB2UDRfMDFwTFc3Q0s2MUpzemdRUU50ekcxOEo2MUJaZDEwcjA2WmE3eERwcEJzWHpOWFhTaEJpQWJvMklMYWtLT2J2ZHhTQUtoeVBIT1NueWNNZkJVYzRYVU5fN2FxOUlEdUJqbjZtQThVOdIByAFBVV95cUxPeTV1cDhMbnlGcjQzaG4yVkhCYk1uRWppOXZvU2hTZ0h1WEdpdkd5SXV4T0xQajhNcFlBSmxjd09fWF90VTR6cER0TXJrSmwzVjRIUHRYMXgxdVhGd0Fkb3lqazdDdHlVS2x5YzhxMFZhR1BzVnJCTk96NU9pd2VWSGxwNUlRX2liYXhFczR5dGlMam01Qy10X0VGUFo1elVtUG9XMTNWRW9EWm5QVjBUa2p3aHM0TmFseVBpRklWaE03cmt4dUVKaQ?oc=5) — South China Morning Post · Tue, 22 Dec 2026 22:42:30 GMT
+- [Jensen Huang says Nvidia will rent, not sell, AI chips to customers it doesn't fully trust - Quartz](https://news.google.com/rss/articles/CBMibkFVX3lxTE04bXg4Vkpta3BYeHJ5YVFzN2RmTS1SZXItM2c5dUI0a01ZLWhxVnZUTG9EUnlGS29jN3lFYXN6M0pKUmI5V3FVSjZaVU1rTFE5TjBrT1YzaUpMMUFyT1FCVlBWMDd0dDJOOTdHUEJR?oc=5) — Quartz · Tue, 22 Dec 2026 22:22:54 GMT
+- [Nvidia to hire first-ever compliance officer after scandal - NPR](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYUhuZVJUV250VG85d0MwNEVWektVMU00Q2RxcmtqT0NiT1Q4eWRLTmZSckltcmlCZUlCNFhkV1JicDAwSGtjMlVodUhscjEyVVQyUUVTSVV1OGFZd2lUeHQ4ZlA3SmFMR0c1c0duWWQyT2doVGV5VDg1QWpzVExGU0pMMkFfLVp5X1VhbWJ1YmpfTnFPZDY5dlhTY1MtRmNROThsNjJOVk5fdw?oc=5) — NPR · Tue, 22 Dec 2026 22:05:39 GMT
+- [Trump Critics Eye New Impeachment Path Over Nvidia and Jensen Huang Scandal - Newsweek](https://news.google.com/rss/articles/CBMirgFBVV95cUxPQUVRZnc2S2I1UVJYLUQ0VUN4UUFEdDcyWW91VVlpWDlnZEtUOUQ4V0hCWHpVeG1zR1doVi1sNndrQ2RSeTdENzZJR0VIN0dhWHpsRVVqY0t1TVBJQzRsYkR2eHlONmdJT3pIUkdUNUhQSWsyLThNQk5tWFhhV3U4aXgzTHpYN0JYLThHTmQydXRJeUFha1VaMnhRLW1YYzZSNGZRNHFxcVJlVExjY2c?oc=5) — Newsweek · Tue, 22 Dec 2026 19:49:00 GMT
 - [Nvidia forms interim team to keep firm running in a crisis, CEO Huang says - Reuters](https://news.google.com/rss/articles/CBMivgFBVV95cUxPODJvWXBGU2lrdERMakdPdVBmUlpKZ1F6UnRjSmtUNnF2dm1xMS1rdnNwcm5QNVdyQ2Uta0VfN2JYUU5TdFVETGZ2c1lUOWs3dDlRRWxrSGtscGItcURaeFNaVGJTRVpLcms2R20ydFVReFFwOVBzRjlaSEQ2eUlnN3VCYTdSaFFLX1ZSUHp6RlJ6eDFwUjV1TXF2dmVQZVZIVG4yZFY0NDM2NVNxWUQ5VFkwdzZUbVdUYlkyNEZB?oc=5) — Reuters · Tue, 22 Dec 2026 19:35:37 GMT
-- [Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight - Yahoo Finance](https://news.google.com/rss/articles/CBMi6gFBVV95cUxQN1VDUFFDNkdDaHhMS2htZXY5cmFZVjlJbnR6cW5GbWtxbGFUOUt5dkZ2SFluV09mMk9XcGtwbjI4cU5ZMGVmUnFYSl96bHlfa2VYaFc1OTVWcDZ4Yk82N3REMHJ5NGdNTFdSd01BdWRzSnMxY2ItbGt0VERpNlFOSG05d0liOFZKV3V1bXE1RHk1VEpkMW9oVTdjaDdhb0IxMm1IZ0ZhZjlXQXJ0dDZFMUMxU3lGejlQcVBLR0pBblZRTnlkc2pWbXZheWFIeUlBaDhZMEZsSXRGaG1iQ1Vfa09PcUNEVVcxSkE?oc=5) — Yahoo Finance · Tue, 22 Dec 2026 18:27:04 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261228-094804.json`
+市场快照文件：`outputs/nvidia-market/run-20261229-092519.json`

@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-28。OpenAlex 论文 764 篇，PubMed 独立记录 39 条；目标研究机构相关 32 篇，直接公司提及 2 篇。
+> 截至 2026-12-29。OpenAlex 论文 788 篇，PubMed 独立记录 39 条；目标研究机构相关 33 篇，直接公司提及 3 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -15,6 +15,7 @@
 | 2026-11-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 54 |
 | 2026-12-21 | AI drug discovery | [Machine Learning Unveils Proteomic Signatures of Recurrent Bone Stress Injuries in Female Athletes](https://doi.org/10.1093/jbmr/zjag181) | University of Oregon, Oregon Center For Applied Science (United States), Boston Children's Hospital | — | 54 |
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
+| 2026-12-28 | Medical imaging and clinical decision AI | [Artificial Intelligence in COPD: New Venues to Study a Complex Disease](https://doi.org/10.23866/brnrev:2019-0014) | Brigham and Women's Hospital, Harvard University | — | 52 |
 | 2026-12-07 | Protein and antibody design | [BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks](https://doi.org/10.48550/arxiv.2612.10537) | Stanford University, University of Southern California, Carnegie Mellon University | — | 50 |
 | 2026-11-26 | Protein and antibody design | [Modeling Protein Evolution with Generative Models: From Extant Sequence Data to Evolutionary Dynamics](https://doi.org/10.1007/s00239-026-10369-6) | University of British Columbia, Michael Smith Laboratories, Centre National de la Recherche Scientifique | — | 48 |
 | 2026-11-27 | AI drug discovery | [End-to-end deep learning versus machine learning for biomarker discovery in cancer genomes](https://doi.org/10.1186/s13073-026-01829-1) | Else Kröner Fresenius Center for Digital Health, Technische Universität Dresden, Helmholtz-Zentrum Dresden-Rossendorf | — | 46 |
@@ -35,7 +36,6 @@
 | 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
 | 2026-11-24 | AI drug discovery | [ZipAEr: A compressive convolutional autoencoder for high-dimensional spatial omics data at subcellular resolution](https://doi.org/10.1186/s12859-026-06682-y) | The University of Texas at San Antonio Health Science Center, Washington University in St. Louis, United States Department of Veterans Affairs | — | 42 |
 | 2026-11-22 | AI drug discovery | [Disruption of the TCF7L1‐TLE3 Complex by Sulforaphane De‐Represses TFRC Transcription to Overcome Chemoresistance Through Ferroptosis in Pancreatic Cancer](https://doi.org/10.1002/advs.78876) | State Key Laboratory of Chemical Resource Engineering, Beijing University of Chemical Technology, BaiCheng Normal University | — | 40 |
-| 2026-11-23 | Protein and antibody design | [Next-generation multispecific antibodies for oncology: mechanisms and clinical translation](https://doi.org/10.1038/s41392-026-03076-7) | Central South University, Xiangya Hospital Central South University, Shandong University | — | 40 |
 
 ## 下一验证步骤
 

@@ -4,78 +4,106 @@
 
 ## CAI · leadership
 
-[https://www.carislifesciences.com/about/leadership/](https://www.carislifesciences.com/about/leadership/) · unchanged · 建议复核：management_governance
+[https://www.carislifesciences.com/about/leadership/](https://www.carislifesciences.com/about/leadership/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## CARL · leadership
 
-[https://carlsmed.com/company/](https://carlsmed.com/company/) · unchanged · 建议复核：management_governance
+[https://carlsmed.com/company/](https://carlsmed.com/company/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## CBLL · leadership
 
-[https://ceribell.com/about-us/leadership-team/](https://ceribell.com/about-us/leadership-team/) · unchanged · 建议复核：management_governance
+[https://ceribell.com/about-us/leadership-team/](https://ceribell.com/about-us/leadership-team/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## GLUE · pipeline
 
-[https://www.monterosatx.com/pipeline/](https://www.monterosatx.com/pipeline/) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://www.monterosatx.com/pipeline/](https://www.monterosatx.com/pipeline/) · error · 建议复核：counter_thesis, earnings_validation
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## GRAL · leadership
 
-[https://grail.com/leadership-team/](https://grail.com/leadership-team/) · unchanged · 建议复核：management_governance
+[https://grail.com/leadership-team/](https://grail.com/leadership-team/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## HTFL · leadership
 
-[https://www.heartflow.com/about/](https://www.heartflow.com/about/) · unchanged · 建议复核：management_governance
+[https://www.heartflow.com/about/](https://www.heartflow.com/about/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## RXRX · pipeline
 
-[https://www.recursion.com/pipeline](https://www.recursion.com/pipeline) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://www.recursion.com/pipeline](https://www.recursion.com/pipeline) · error · 建议复核：counter_thesis, earnings_validation
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## SOPH · leadership
 
-[https://www.sophiagenetics.com/leadership-team/](https://www.sophiagenetics.com/leadership-team/) · unchanged · 建议复核：management_governance
+[https://www.sophiagenetics.com/leadership-team/](https://www.sophiagenetics.com/leadership-team/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## OABI · pipeline
 
-[https://www.omniab.com/partnerships/partnership-pipeline/](https://www.omniab.com/partnerships/partnership-pipeline/) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://www.omniab.com/partnerships/partnership-pipeline/](https://www.omniab.com/partnerships/partnership-pipeline/) · error · 建议复核：counter_thesis, earnings_validation
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## FRNM · leadership
 
-[https://www.freenome.com/our-company/](https://www.freenome.com/our-company/) · unchanged · 建议复核：management_governance
+[https://www.freenome.com/our-company/](https://www.freenome.com/our-company/) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## IAM · pipeline
 
-[https://www.iambic.ai/pipeline](https://www.iambic.ai/pipeline) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://www.iambic.ai/pipeline](https://www.iambic.ai/pipeline) · error · 建议复核：counter_thesis, earnings_validation
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## RDNT · leadership
 
-[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · unchanged · 建议复核：management_governance
+[https://www.radnet.com/about/leadership](https://www.radnet.com/about/leadership) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:992)>（连续 1 天）
 
 
 ## TEM · leadership
 
 [https://www.tempus.com/about-us/our-team/](https://www.tempus.com/about-us/our-team/) · error · 建议复核：management_governance
 
-抓取失败：HTTP Error 429: Too Many Requests（连续 22 天）；需换页面
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 23 天）；需换页面
 
 
 ## HNGE · leadership
 
-[https://ir.hingehealth.com/governance/executive-management/default.aspx](https://ir.hingehealth.com/governance/executive-management/default.aspx) · unchanged · 建议复核：management_governance
+[https://ir.hingehealth.com/governance/executive-management/default.aspx](https://ir.hingehealth.com/governance/executive-management/default.aspx) · error · 建议复核：management_governance
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 
 ## ODTX · pipeline
 
-[https://odysseytx.com/pipeline/](https://odysseytx.com/pipeline/) · unchanged · 建议复核：counter_thesis, earnings_validation
+[https://odysseytx.com/pipeline/](https://odysseytx.com/pipeline/) · error · 建议复核：counter_thesis, earnings_validation
+
+抓取失败：<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)>（连续 1 天）
 
 

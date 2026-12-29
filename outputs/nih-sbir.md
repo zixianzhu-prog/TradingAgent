@@ -1,6 +1,6 @@
 # NIH SBIR/STTR：AI 医疗的小公司拿到的政府资助
 
-生成：2026-12-28T14:45:31+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 219 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
+生成：2026-12-29T14:23:19+00:00。来源：NIH RePORTER 公开接口（财年 2025–2027，SBIR/STTR 资助，标题或摘要提到人工智能、机器学习、深度学习或大语言模型）。共 219 家公司，其中拿到二期资助的 107 家。二期资助要先通过一期验证，金额也更大，是更强的信号。小公司常在私募融资之前先拿到 SBIR，所以这里比 Form D 更早。和 Form D、我们追踪的核心人物、已有名单按名称对接，同名需人工确认。
 
 | 公司 | 所在地 | 二期/一期 | 资助合计（美元） | 首次财年 | NIH 机构 | 负责人 | 对接 | 金额最大的项目 |
 |---|---|---:|---:|---:|---|---|---|---|
@@ -8,6 +8,7 @@
 | FRIENDI.FI CORPORATION | MILLBRAE CA | 4/0 | 2,835,789 | 2025 | NIA、NIMH | Kerssens, Chantal M | — | [Implementing and Scaling the STEADI Fall Prevention Algorithm Using a ](https://reporter.nih.gov/project-details/11370764) |
 | XR NAVIGATION INC. | GILROY CA | 3/0 | 2,997,763 | 2025 | NEI | Biggs, Brandon | — | [Developing and Evaluating Visual, Auditory, and Tactile and Text Digit](https://reporter.nih.gov/project-details/11420791) |
 | ONC.AI, INC. | SAN CARLOS CA | 3/0 | 2,375,000 | 2025 | NCI | Jordan, Petr、Schmidt, Taly Gilat | — | [Deep Learning Serial Radiomics for Improved Cancer Therapy Response As](https://reporter.nih.gov/project-details/11185783) |
+| GLAX, LLC | WILMINGTON DE | 3/0 | 2,121,203 | 2025 | NIMHD | Srivastava, Rakesh K. | — | [Elimination Racial Disparities in Hepatocellular Carcinoma](https://reporter.nih.gov/project-details/11290345) |
 | IHEALTHSCREEN, INC. | Richmond Hill NY | 3/0 | 1,496,064 | 2025 | NEI | Bhuiyan, Alauddin | — | [A Model for Predicting 2-Year Risk of Incident Late Age-related Macula](https://reporter.nih.gov/project-details/11399767) |
 | AKNA HEALTH LLC | GRAND RAPIDS MI | 2/0 | 3,268,729 | 2025 | NIBIB | Drewlo, Sascha | — | [Assay development for the assessment of pregnancy risks in early pregn](https://reporter.nih.gov/project-details/11069534) |
 | INNOVATIVE DESIGN LABS, INC. | MINNEAPOLIS MN | 2/0 | 3,055,400 | 2025 | NIA | Condon, John Paul | — | [Non-Contact Point of Care Device for Sleep Studies](https://reporter.nih.gov/project-details/11255274) |
@@ -34,7 +35,6 @@
 | INSILICA, LLC | Bethesda MD | 2/0 | 2,020,174 | 2025 | NIEHS | Luechtefeld, Thomas | — | [srvc-EHSR: Sysrev Version Control - Environmental and Health Related S](https://reporter.nih.gov/project-details/11179651) |
 | PEDIAMETRIX INC. | Rockville MD | 2/0 | 2,000,000 | 2025 | NIDCR | Seifabadi, Reza | — | [Commercialization Readiness Pilot for A Comprehensive Platform for Ped](https://reporter.nih.gov/project-details/11392275) |
 | OLERA INC. | BRYAN TX | 2/0 | 1,997,707 | 2025 | NIA | Falohun, Tokunbo | — | [Olera CareNavigator - Increasing Affordability and Accessibility of Se](https://reporter.nih.gov/project-details/11144433) |
-| GLAX, LLC | WILMINGTON DE | 2/0 | 1,980,002 | 2025 | NIMHD | Srivastava, Rakesh K. | — | [Elimination Racial Disparities in Hepatocellular Carcinoma](https://reporter.nih.gov/project-details/11290345) |
 | ECLIPSE BIOINNOVATIONS INC | SAN DIEGO CA | 2/0 | 1,972,115 | 2025 | NIGMS | Shishkin, Alexander A | — | [eMOA: A Multi-Omic Service for Mechanism of Action Determination in Dr](https://reporter.nih.gov/project-details/11111218) |
 | TAKEOFF41, INC. | PORTOLA VALLEY CA | 2/0 | 1,965,001 | 2025 | NICHD | Phongpreecha, Thanaphong | — | [An AI-driven total parenteral nutrition platform for cost-effective an](https://reporter.nih.gov/project-details/11335827) |
 | INFORMAI, INC. | Houston TX | 2/0 | 1,960,716 | 2025 | NHLBI | Havelka, Jim | — | [Artificial Intelligence Tool to Optimize Organ Transplantation Outcome](https://reporter.nih.gov/project-details/11419808) |

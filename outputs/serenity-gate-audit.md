@@ -65,7 +65,7 @@
 | NRIX | watch | 33/100 | 68/100 | 47/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NTRA | watch | 72/100 | 68/100 | 70/100 | customer_dependency | 无 | 是 |
 | NVCT | watch | 34/100 | 58/100 | 44/100 | supply_chain_map, customer_dependency | 无 | 是 |
-| NVDA | revalidate | 22/100 | 75/100 | 43/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
+| NVDA | revalidate | 5/100 | 76/100 | 33/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
 | OABI | watch | 87/100 | 66/100 | 79/100 | 无 | 无 | 是 |
 | ODTX | watch | 77/100 | 64/100 | 72/100 | customer_dependency | 无 | 是 |
 | OFIX | watch | 26/100 | 53/100 | 37/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |

@@ -1,12 +1,12 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-28；覆盖 16 家公司、41 名已读取申报人、33 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-29；覆盖 16 家公司、41 名已读取申报人、32 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
 | 状态 | 股票 | 核心人物 | 事件 | 买入 | 待解释卖出 | 重新检查 |
 |---|---|---:|---:|---:|---:|---|
-| 紧急重审 | NVDA | 3 | 4 | 0 | 2 | counter_thesis, earnings_validation, management_governance, reputation_risk |
+| 紧急重审 | NVDA | 3 | 3 | 0 | 1 | counter_thesis, earnings_validation, management_governance, reputation_risk |
 | 监控 | ISRG | 2 | 4 | 0 | 4 | — |
 | 监控 | NTRA | 2 | 4 | 0 | 4 | — |
 | 监控 | CAI | 3 | 3 | 0 | 3 | — |
@@ -27,8 +27,6 @@
 
 - 2026-12-14 · **Teter Timothy S. open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml)
   - 4,629 shares; value $589,177; code S
-- 2026-12-10 · **Kress Colette open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1045810/000158867026000018/xslF345X06/wk-form4_1797026684.xml)
-  - 861 shares; value $112,656; code S
 - 2026-11-12 · **CEO transition and permanent successor search** · revalidate · event watchlist
   - Configured material event; verify against the cited primary filing.
 - 2026-11-10 · **Independent board investigation** · revalidate · event watchlist
