@@ -113,7 +113,7 @@
 
 **EN**
 
-> Limits: news events are classified by keyword rules. **The short-term scores are already backfilled on real trading days, but the sample is still too small; Serenity tiers are tracked alongside them from today.** Next: review GE HealthCare and the rest of the queue, and run a blind test against a general chatbot, scored against XBI.
+> Limits: news events are classified by keyword rules. **The short-term scores are already backfilled on real trading days, but the sample is still too small; Serenity tiers are tracked alongside them from today.** Next: review GE HealthCare and the rest of the queue.
 >
 > **My question for you:** does this answer your question the way you meant it? Which companies would you want added or challenged?
 
