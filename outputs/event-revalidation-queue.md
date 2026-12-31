@@ -1,6 +1,6 @@
 # 事件驱动重新验证队列
 
-生成日期：2026-12-29
+生成日期：2026-12-30
 
 > 事件只触发重新研究，不会自动改变评级、仓位或创建交易。发布时间、发现时间或as-of不一致的事件会被隔离，不能使Serenity门槛失效。
 
@@ -206,4 +206,4 @@
 
 ## 日期异常隔离
 
-当前没有日期异常事件。
+- NVDA · [Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History - The Motley Fool](https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeC1kT0xUeUl4UVlVZEhXOHY2SE5ya0hXMWYxWmJ6VjQ0RlZmWjJLQ2JNUkMtVFZ4elBtM2kwUy1welFzb19LN01Gd2VrbnJ2WTlaN3laRzhFdkM5dlJBa2R6MHdraHJmVTd1N1FBOE1wdjVHS0hZWEVqb0J3TmtZeFBHM3F3anBhSzJ4REF5R0tVVWRyMU5HRTMtUjBoRHdZM0JEOTRiQWtVRGN6RDR4MjJEaXBEUWpaZXFoS055STBhSmI5eUxuN204ZGNsR3BwaFc0OQ?oc=5) · discovered-after-as-of

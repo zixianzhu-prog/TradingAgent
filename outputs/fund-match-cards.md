@@ -1,6 +1,6 @@
 # 我们的首选 vs 顶级基金：对照卡
 
-生成时间：2026-12-23T20:39:06+00:00
+生成时间：2026-12-31T01:28:51+00:00
 
 Peter's goal: "match some of our top choices to some of the top funds." For each research-ready company this puts the
 funds that hold it on one card: when each fund came in, how (IPO, follow-on offering, private placement or the open
@@ -12,109 +12,109 @@ table takes the largest positions of the top funds and says whether the agent sa
 
 - 12 家 research-ready 公司里，8 家有专业基金持有，其中 6 家有五家顶级基金之一。
 - 谁先：Agent 先 0 次，基金先 12 次（Agent 的冻结记录从 2026 年 11 月才开始，对基金有利）。
-- 反方向：顶级基金最大的 90 个持仓里，Agent 看到过 10 个，判为 research-ready 的 4 个。
+- 反方向：顶级基金最大的 90 个持仓里，Agent 看到过 11 个，判为 research-ready 的 4 个。
 
 ## CAI（Caris Life Sciences）
 
-Agent：动作 starter，现价 17.03，限价 33.12，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 16.94，限价 31.54，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| OrbiMed Advisors | 2025-06-30 | IPO | 26.72 | 6 | -40.1% | -129.0% | +3.1% | train-not-qualified | 基金 |
-| Rock Springs Capital | 2025-06-30 | IPO | 26.72 | 6 | -40.1% | -129.0% | +5.2% | train-not-qualified | 基金 |
+| OrbiMed Advisors | 2025-06-30 | IPO | 26.72 | 6 | -37.8% | -125.2% | +2.7% | train-not-qualified | 基金 |
+| Rock Springs Capital | 2025-06-30 | IPO | 26.72 | 6 | -37.8% | -125.2% | +5.1% | train-not-qualified | 基金 |
 
 ## HTFL（HeartFlow）
 
-Agent：动作 wait，现价 42.62，限价 37.11，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 43.45，限价 30.64，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| Rock Springs Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +5.2% | train-not-qualified | — |
-| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +6.9% | train-not-qualified | — |
+| Rock Springs Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +5.1% | train-not-qualified | — |
+| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +7.0% | train-not-qualified | — |
 
 ## CBLL（Ceribell）
 
-Agent：动作 wait，现价 31.74，限价 26.59，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 30.5，限价 24.9，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | Perceptive Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | -0.5% | train-not-qualified | — |
-| Adage Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +13.7% | insufficient-sample | — |
-| Redmile Group | 2024-12-31 | IPO | 25.88 | 8 | +14.7% | -59.2% | -1.1% | train-not-qualified | 基金 |
+| Adage Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +14.4% | insufficient-sample | — |
+| Redmile Group | 2024-12-31 | IPO | 25.88 | 8 | +21.0% | -51.6% | -1.8% | train-not-qualified | 基金 |
 
 ## SDGR（Schrodinger）
 
-Agent：动作 starter，现价 25.19，限价 29.26，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 24.24，限价 30.42，首次 research-ready 2026-11-15。
 
 最新 13F 里没有专业基金持有。
 
 ## SOPH（SOPHiA GENETICS）
 
-Agent：动作 starter，现价 6.71，限价 9.25，首次 research-ready 2026-11-15。
+Agent：动作 starter，现价 6.4，限价 9.25，首次 research-ready 2026-11-15。
 
 最新 13F 里没有专业基金持有。
 
 ## TEM（Tempus AI）
 
-Agent：动作 buy，现价 68.59，限价 68.25，首次 research-ready 2026-11-15。
+Agent：动作 buy，现价 65.79，限价 65.19，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| Deerfield Management | 2026-09-30 | 二级市场（推断） | 81.9 | 1 | -33.1% | -31.9% | +7.6% | holdout-failed | 基金 |
-| Casdin Capital | 2026-09-30 | 二级市场（推断） | 81.9 | 1 | -33.1% | -31.9% | +2.2% | train-not-qualified | 基金 |
+| Deerfield Management | 2026-09-30 | 二级市场（推断） | 81.9 | 1 | -20.8% | -18.9% | +7.6% | holdout-failed | 基金 |
+| Casdin Capital | 2026-09-30 | 二级市场（推断） | 81.9 | 1 | -20.8% | -18.9% | +3.0% | train-not-qualified | 基金 |
 
 ## RDNT（RadNet / DeepHealth）
 
-Agent：动作 wait，现价 63.18，限价 45.21，首次 research-ready 2026-11-15。
+Agent：动作 wait，现价 62.16，限价 45.21，首次 research-ready 2026-11-15。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +6.9% | train-not-qualified | — |
-| Adage Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +13.7% | insufficient-sample | — |
+| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +7.0% | train-not-qualified | — |
+| Adage Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +14.4% | insufficient-sample | — |
 
 ## CARL（CARLSMED, INC.）
 
-Agent：动作 wait，现价 26.15，限价 18.65，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 26.53，限价 15.74，首次 research-ready 2026-11-25。
 
 最新 13F 里没有专业基金持有。
 
 ## FRNM（Freenome, Inc.）
 
-Agent：动作 wait，现价 10.28，限价 1.62，首次 research-ready 2026-12-02。
+Agent：动作 wait，现价 10.31，限价 1.62，首次 research-ready 2026-12-02。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +6.9% | train-not-qualified | — |
-| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.8% | insufficient-sample | — |
-| RA Capital Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -7.3% | train-not-qualified | 基金 |
-| Perceptive Advisors（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -0.5% | train-not-qualified | 基金 |
-| Cormorant Asset Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | -7.9% | train-not-qualified | 基金 |
-| Rock Springs Capital | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -37.2% | -36.1% | +5.2% | train-not-qualified | 基金 |
+| RTW Investments（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +7.0% | train-not-qualified | — |
+| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.3% | insufficient-sample | — |
+| RA Capital Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -34.9% | -33.0% | -7.3% | train-not-qualified | 基金 |
+| Perceptive Advisors（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -34.9% | -33.0% | -0.5% | train-not-qualified | 基金 |
+| Cormorant Asset Management（顶级） | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -34.9% | -33.0% | -7.9% | train-not-qualified | 基金 |
+| Rock Springs Capital | 2026-09-30 | 私募（8-K 3.02） | 15.75 | 1 | -34.9% | -33.0% | +5.1% | train-not-qualified | 基金 |
 
 ## GLUE（Monte Rosa Therapeutics, Inc.）
 
-Agent：动作 wait，现价 9.44，限价 6.76，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 9.27，限价 6.76，首次 research-ready 2026-11-25。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| Vestal Point Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +23.4% | insufficient-sample | — |
-| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.8% | insufficient-sample | — |
-| Casdin Capital | 2021-06-30 | IPO | 22.7 | 22 | -54.1% | -70.0% | +2.2% | train-not-qualified | 基金 |
-| TCG Crossover Management | 2025-12-31 | 二级市场（推断） | 15.68 | 4 | -33.6% | -61.5% | +32.8% | insufficient-sample | 基金 |
+| Vestal Point Capital | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +22.2% | insufficient-sample | — |
+| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.3% | insufficient-sample | — |
+| Casdin Capital | 2021-06-30 | IPO | 22.7 | 22 | -59.0% | -74.0% | +3.0% | train-not-qualified | 基金 |
+| TCG Crossover Management | 2025-12-31 | 二级市场（推断） | 15.68 | 4 | -40.6% | -67.6% | +32.1% | insufficient-sample | 基金 |
 
 ## GRAL（GRAIL, Inc.）
 
-Agent：动作 wait，现价 89.07，限价 19.74，首次 research-ready 2026-11-25。
+Agent：动作 wait，现价 88.47，限价 21.63，首次 research-ready 2026-11-25。
 
 | 基金 | 建仓季度 | 怎么进的（推断） | 季度末价格 | 已持有季度 | 建仓以来 | 相对 XBI | 基金照抄组合年化 | 基金历史结论 | 谁先 |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.8% | insufficient-sample | — |
+| Baker Bros. Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | +9.3% | insufficient-sample | — |
 | Perceptive Advisors（顶级） | 2018 年前或小仓位起步 | 未知 | — | — | — | — | -0.5% | train-not-qualified | — |
-| Casdin Capital | 2026-03-31 | 二级市场（推断） | 51.68 | 3 | +89.5% | +67.4% | +2.2% | train-not-qualified | 基金 |
+| Casdin Capital | 2026-03-31 | 二级市场（推断） | 51.68 | 3 | +66.0% | +44.8% | +3.0% | train-not-qualified | 基金 |
 
 ## IAM（Iambic Therapeutics, Inc.）
 
-Agent：动作 wait，现价 20.57，限价 —，首次 research-ready 2026-12-01。
+Agent：动作 wait，现价 20.89，限价 3.58，首次 research-ready 2026-12-01。
 
 最新 13F 里没有专业基金持有。
 
@@ -161,7 +161,7 @@ Agent：动作 wait，现价 20.57，限价 —，首次 research-ready 2026-12-
 | Fairmount Funds Management | ELVN | 5.3% | not in the agent's screen |
 | Fairmount Funds Management | JADE BIOSCIENCES INC | 4.0% | not in the agent's screen |
 | Fairmount Funds Management | ZBIO | 4.0% | not in the agent's screen |
-| Fairmount Funds Management | CBIO | 3.3% | not in the agent's screen |
+| Fairmount Funds Management | CBIO | 3.3% | screened: watch |
 | Perceptive Advisors | PRAX | 11.0% | not in the agent's screen |
 | Perceptive Advisors | AMLX | 5.8% | not in the agent's screen |
 | Perceptive Advisors | AGLEUSD | 5.5% | not in the agent's screen |
@@ -209,7 +209,7 @@ Agent：动作 wait，现价 20.57，限价 —，首次 research-ready 2026-12-
 | Vestal Point Capital | INSM | 8.0% | not in the agent's screen |
 | Vestal Point Capital | UTHR | 6.7% | not in the agent's screen |
 | Vestal Point Capital | ASND | 4.4% | not in the agent's screen |
-| Vestal Point Capital | NRIX | 4.3% | in the AI-medicine screen, not in the candidate filter |
+| Vestal Point Capital | NRIX | 4.3% | screened: watch |
 | Vestal Point Capital | TARS | 4.1% | not in the agent's screen |
 | Vestal Point Capital | ELVN | 3.8% | not in the agent's screen |
 

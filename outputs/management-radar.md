@@ -1,6 +1,6 @@
 # 管理层与核心人物雷达
 
-> 截至 2026-12-29；覆盖 16 家公司、41 名已读取申报人、32 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
+> 截至 2026-12-30；覆盖 16 家公司、41 名已读取申报人、32 个事件。紧急重审 1 家，普通重审 0 家；待读取 Form 4 共 0 份。
 
 > 这是治理研究触发器，不是涨跌预测。Form 4 卖出不会自动视为看空；重大离职和调查只会重新打开对应的 Serenity 门槛。
 
@@ -65,12 +65,12 @@
 
 ## CBLL · 监控
 
+- 2026-12-28 · **Parvizi Josef open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526513794/xslF345X06/ownership.xml)
+  - 25,000 shares; value $766,750; code S
 - 2026-12-15 · **Chao Xingjuan open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526501460/xslF345X06/ownership.xml)
   - 12,361 shares; value $374,786; code S
 - 2026-12-15 · **Woo Raymond open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526501454/xslF345X06/ownership.xml)
   - 3,110 shares; value $94,264; code S
-- 2026-12-14 · **Parvizi Josef open-market sale** · context-needed · [SEC Form 4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526499365/xslF345X06/ownership.xml)
-  - 25,000 shares; value $741,000; code S
 
 ## IQV · 监控
 

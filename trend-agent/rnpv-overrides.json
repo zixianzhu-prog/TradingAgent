@@ -589,6 +589,32 @@
         "type": "self-commercialized",
         "checked": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000017/mgnx-20251231.htm"
       }
+    },
+    "BDTX": {
+      "asset": "Study of Silevertinib With Temozolomide for the Treatment of Newly Diagnosed GBM With Unmethylated MGMT and EGFRvIII (NCT07326566)",
+      "source": "patients: company 10-K (quote verified); price, covered share and penetration: Sonnet assumptions, unverified",
+      "patients": {
+        "value": 22,
+        "derivation": "22 (Phase 2 dose-escalation trial enrollment (GBM, not US prevalence)) x covered share 100%",
+        "quotes": [
+          "In the fourth quarter of 2023, we announced dose escalation results in 22 patients with GBM demonstrating clinical activity in heavily pre-treated patients, including 1 confirmed partial response and 8 patients with stable disease among 19 patients with measurable disease by RANO criteria."
+        ],
+        "url": "https://www.sec.gov/Archives/edgar/data/1701541/000170154126000009/bdtx-20251231.htm",
+        "indication": "Newly diagnosed GBM with unmethylated MGMT and EGFRvIII (silevertinib + temozolomide)"
+      },
+      "netPricePerYearUsd": 150000,
+      "oneTimeTherapy": false,
+      "penetration": {
+        "bear": 0.05,
+        "base": 0.15,
+        "bull": 0.3
+      },
+      "assumptions": "22 is trial enrollment, not US prevalence; US newly diagnosed GBM ~15,000/year, ~25% EGFRvIII-positive × ~60% unmethylated MGMT ≈ 2,250 addressable patients/year; $150K/year reflects targeted GBM-agent pricing (temozolomide backbone is generic); 15% base penetration assumes competitive landscape and requirement for dual biomarker testing.",
+      "assumptionsBy": "claude-sonnet (unverified)",
+      "economics": {
+        "type": "self-commercialized",
+        "checked": "https://www.sec.gov/Archives/edgar/data/1701541/000170154126000009/bdtx-20251231.htm"
+      }
     }
   }
 }

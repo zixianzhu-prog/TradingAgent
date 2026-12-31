@@ -1,7 +1,7 @@
 # 上市公司股权融资（SEC XBRL）
 
-> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-12-23。
-> 35 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
+> 近 24 个月内结束的财年和今年以来季度中，从投资者处收到的股票发行现金（现金流量表 ProceedsFromIssuance… 标签；不含员工期权行权）。生成：2026-12-31。
+> 37 家融资 ≥ 500 万美元。同一期间多个标签取最大值，不相加。
 
 | 公司 | 近 24 个月融资 | 期间 | 来源 |
 |---|---:|---|---|
@@ -10,6 +10,7 @@
 | TEM · Tempus AI | $382.0M | 2024-01-01→2024-12-31 $382.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1717115/000095017025025603/) |
 | GLUE · Monte Rosa Therapeutics, Inc. | $345.0M | 2025-01-01→2025-12-31 $345.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/) |
 | ODTX · Odyssey Therapeutics, Inc. | $291.5M | 2026-01-01→2026-06-30 $291.5M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1882782/000119312526335822/) |
+| CRBP · Corbus Pharmaceuticals Holdings, Inc. | $287.1M | 2024-01-01→2024-12-31 $182.1M (10-K); 2025-01-01→2025-12-31 $77.4M (10-K); 2026-01-01→2026-09-30 $27.6M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1595097/000119312526455614/) |
 | SGMT · Sagimet Biosciences Inc. | $280.8M | 2024-01-01→2024-12-31 $105.8M (10-K); 2026-01-01→2026-09-30 $175.0M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1400118/000119312526456948/) |
 | CGEM · Cullinan Therapeutics, Inc. | $262.7M | 2024-01-01→2024-12-31 $262.7M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1789972/000095017025028346/) |
 | GH · Guardant Health | $257.1M | 2025-01-01→2025-12-31 $257.1M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1576280/000157628026000013/) |
@@ -20,10 +21,11 @@
 | ABCL · AbCellera Biologics | $188.8M | 2026-01-01→2026-09-30 $188.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1703057/000170305726000059/) |
 | TECX · Tectonic Therapeutic, Inc. | $186.2M | 2025-01-01→2025-12-31 $173.1M (10-K); 2026-01-01→2026-06-30 $13.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1681087/000119312526338062/) |
 | STRO · SUTRO BIOPHARMA, INC. | $174.6M | 2024-01-01→2024-12-31 $71.5M (10-K); 2026-01-01→2026-03-31 $103.1M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1382101/000119312526224170/) |
-| OM · Outset Medical, Inc. | $161.5M | 2025-01-01→2025-12-31 $161.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1484612/000119312526051278/) |
+| OMDA · Omada Health, Inc. | $160.5M | 2025-01-01→2025-12-31 $160.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1611115/000162828026015637/) |
 | CARL · CARLSMED, INC. | $145.8M | 2024-01-01→2024-12-31 $52.3M (10-K); 2025-01-01→2025-12-31 $93.5M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1794546/000119312526071551/) |
 | PALI · PALISADE BIO, INC. | $140.1M | 2024-01-01→2024-12-31 $8.4M (10-K); 2025-01-01→2025-12-31 $128.2M (10-K); 2026-01-01→2026-09-30 $3.5M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1357459/000135745926000024/) |
 | SRZN · Surrozen, Inc./DE | $120.5M | 2024-01-01→2024-12-31 $16.0M (10-K); 2025-01-01→2025-12-31 $74.7M (10-K); 2026-10-01→2026-10-31 $29.8M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1824893/000119312526453790/) |
+| KTTA · Pasithea Therapeutics Corp. | $115.3M | 2024-01-01→2024-12-31 $5.0M (10-K); 2025-01-01→2025-12-31 $55.4M (10-K); 2026-01-01→2026-03-31 $54.9M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1841330/000121390026057837/) |
 | BDSX · BIODESIX INC | $93.3M | 2024-01-01→2024-12-31 $55.6M (10-K); 2025-01-01→2025-12-31 $7.3M (10-K); 2026-01-01→2026-09-30 $30.4M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1439725/000119312526449763/) |
 | ZNTL · Zentalis Pharmaceuticals, Inc. | $92.3M | 2025-01-01→2025-12-31 $5.4M (10-K); 2026-01-01→2026-09-30 $86.9M (10-Q) | [SEC](https://www.sec.gov/Archives/edgar/data/1725160/000172516026000070/) |
 | ALEC · Alector, Inc. | $91.1M | 2024-01-01→2024-12-31 $71.1M (10-K); 2025-01-01→2025-12-31 $20.0M (10-K) | [SEC](https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/) |

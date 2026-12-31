@@ -486,7 +486,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.4x, SIBN 5.0x, SYK 4.3x, ZBH 2.3x, ATEC 1.5x; 2026-12-29): 3.4x; bull = top quartile of the same comparables (4.3x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.4x, SIBN 4.9x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2026-12-30): 3.4x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -497,9 +497,9 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | bear | 35% | 12.5% | 6.0% | n/a | 3.4x | $129.3M | -6.2% |
 | base | 45% | 29.3% | 4.0% | n/a | 3.4x | $259.3M | 8.9% |
-| bull | 20% | 36.4% | 2.0% | n/a | 4.3x | $338.6M | 22.3% |
+| bull | 20% | 36.4% | 2.0% | n/a | 4.2x | $338.6M | 21.8% |
 
-**默认期望财富口径：8.3%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：6.3%。
+**默认期望财富口径：8.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：6.2%。
 
 排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $15.74（相对当前 -13.0%）；悲观达到门槛所需价格 $22.30（相对当前 23.3%）。
 
@@ -728,7 +728,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/)
 
 ### IRTC 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 6.0x, PODD 3.1x, TNDM 1.1x, BSX 3.2x; 2026-12-29): 3.2x; bull = top quartile of the same comparables (3.9x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 6.0x, PODD 3.0x, TNDM 1.1x, BSX 3.1x; 2026-12-30): 3.1x; bull = top quartile of the same comparables (3.8x)（行业：Healthcare Products）。
 
 增速来源：起点 14.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -737,12 +737,12 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 8.0% | 5.1% | n/a | 3.2x | $1254.8M | -2.8% |
-| base | 45% | 10.3% | 3.1% | n/a | 3.2x | $1393.6M | 1.2% |
-| bull | 20% | 17.0% | 0.0% | n/a | 3.9x | $1872.4M | 15.3% |
+| bear | 35% | 8.0% | 5.1% | n/a | 3.1x | $1254.8M | -3.5% |
+| base | 45% | 10.3% | 3.1% | n/a | 3.1x | $1393.6M | 0.5% |
+| bull | 20% | 17.0% | 0.0% | n/a | 3.8x | $1872.4M | 14.7% |
 
-**默认期望财富口径：3.5%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.6%。
+**默认期望财富口径：2.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.0%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $63.53（相对当前 -39.8%）；悲观达到门槛所需价格 $154.74（相对当前 46.7%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $61.51（相对当前 -41.7%）；悲观达到门槛所需价格 $149.81（相对当前 42.0%）。
 
 权重依据：Analyst-set priors; growth, multiples and dilution are replaced by sourced calibration. 净负债假设：SEC 10-Q 2026-09-30 (XBRL): convertible notes $651.9M less cash $394.7M, restricted cash $18.4M and available-for-sale debt securities $166.0M. Added by Claude 2026-12-10. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.

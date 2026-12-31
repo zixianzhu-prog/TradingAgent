@@ -2,12 +2,13 @@
 
 > 只把 P（公开市场买入）与 S（公开市场卖出）视为主动市场交易；A/M/F/G 等授予、行权、纳税或赠与不会被误报为买卖。新申报仅触发研究，不改变评级、不下单。
 
-模式：`monitor`；近期开表 47 份；本次新增 0 份；已确认公开市场交易 67 笔；读取错误 0。
+模式：`monitor`；近期开表 47 份；本次新增 1 份；已确认公开市场交易 67 笔；读取错误 0。
 
 ## 公开市场交易
 
 | 日期 | 股票 | 内部人 | 类型 | 股数 | 价格 | 金额 | 申报 |
 |---|---|---|---|---:|---:|---:|---|
+| 2026-12-28 | CBLL | Parvizi Josef | S 公开市场卖出 | 25,000 | $30.67 | $766,750 | [SEC](https://www.sec.gov/Archives/edgar/data/1861107/000119312526513794/xslF345X06/ownership.xml) |
 | 2026-12-22 | IQV | STAUB W RICHARD | S 公开市场卖出 | 7,228 | $271.45 | $1,962,041 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml) |
 | 2026-12-22 | IQV | STAUB W RICHARD | S 公开市场卖出 | 640 | $272.07 | $174,125 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml) |
 | 2026-12-21 | IQV | Grenfell Alistair | S 公开市场卖出 | 10,000 | $272.23 | $2,722,300 | [SEC](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081177/xslF345X06/wk-form4_1798063345.xml) |
@@ -58,7 +59,6 @@
 | 2026-12-14 | NVDA | Teter Timothy S. | S 公开市场卖出 | 4,629 | $127.28 | $589,177 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml) |
 | 2026-12-14 | NVDA | Teter Timothy S. | S 公开市场卖出 | 16,700 | $128.53 | $2,146,439 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml) |
 | 2026-12-14 | NVDA | Teter Timothy S. | S 公开市场卖出 | 9,134 | $129.16 | $1,179,758 | [SEC](https://www.sec.gov/Archives/edgar/data/1045810/000169684126000022/xslF345X06/wk-form4_1797458686.xml) |
-| 2026-12-14 | CBLL | Parvizi Josef | S 公开市场卖出 | 25,000 | $29.64 | $741,000 | [SEC](https://www.sec.gov/Archives/edgar/data/1861107/000119312526499365/xslF345X06/ownership.xml) |
 | 2026-12-10 | HTFL | Farquhar John C.M. | S 公开市场卖出 | 30,342 | $43.74 | $1,327,159 | [SEC](https://www.sec.gov/Archives/edgar/data/1464521/000146452126000178/xslF345X06/form4.xml) |
 | 2026-12-07 | ISRG | Brosius Mark | S 公开市场卖出 | 40 | $422.29 | $16,892 | [SEC](https://www.sec.gov/Archives/edgar/data/1035267/000201030026000043/xslF345X06/edgardoc.xml) |
 | 2026-12-07 | RXRX | Khan Najat | S 公开市场卖出 | 17,623 | $3.10 | $54,684 | [SEC](https://www.sec.gov/Archives/edgar/data/1601830/000160183026000159/xslF345X06/wk-form4_1796772505.xml) |
@@ -78,6 +78,7 @@
 
 ## 最近申报（含非市场交易）
 
+- 2026-12-29 · CBLL · Parvizi Josef · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526513794/xslF345X06/ownership.xml) **NEW**
 - 2026-12-28 · NVDA · HUDSON DAWN E · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000121988826000004/xslF345X06/wk-form4_1798494426.xml)
 - 2026-12-28 · NVDA · HUANG JEN HSUN · G 赠与 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1045810/000119764926000017/xslF345X06/wk-form4_1798494380.xml)
 - 2026-12-23 · IQV · STAUB W RICHARD · S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1478242/000162828026081179/xslF345X06/wk-form4_1798063516.xml)
@@ -97,7 +98,6 @@
 - 2026-12-17 · NTRA · Sheena Jonathan · S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1604821/000164664926000046/xslF345X06/form4-12172026_091204.xml)
 - 2026-12-17 · CBLL · Chao Xingjuan · S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526501460/xslF345X06/ownership.xml)
 - 2026-12-17 · CBLL · Woo Raymond · M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1861107/000119312526501454/xslF345X06/ownership.xml)
-- 2026-12-16 · ISRG · Widman Fredrik · M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, M 期权行权或转换, S 公开市场卖出 · [SEC 原始申报](https://www.sec.gov/Archives/edgar/data/1035267/000189797026000014/xslF345X06/edgardoc.xml)
 
 ## 解释规则
 

@@ -1,6 +1,6 @@
 # 专业基金行为 vs Serenity 同截止时间对比
 
-> 生成：2026-12-29T14:28:34+00:00。基金信号 261 条，其中有方向 123 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
+> 生成：2026-12-31T01:21:30+00:00。基金信号 281 条，其中有方向 132 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
 
 > 13F 一律从 SEC 申报日开始计算，不使用季度末日期。13D/13G 修订没有足够交易方向信息，保持中性。所有交易均为纸面评测。
 
@@ -113,9 +113,9 @@
 
 | 分组 | 成熟样本 | 方向命中率 | 平均超额 XBI | 方向调整后平均超额 | 最大回撤 | XBI最大回撤 |
 |---|---:|---:|---:|---:|---:|---:|
-| 专业基金 | 123 | 54% | -2.2% | +2.3% | -11.7% | -3.9% |
+| 专业基金 | 132 | 52% | -3.0% | +1.8% | -12.6% | -3.9% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 123 | 49% | -5.8% | +0.9% | -11.6% | -3.9% |
+| 固定种子随机组合 | 132 | 52% | -4.8% | +0.8% | -11.2% | -3.9% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -125,9 +125,9 @@
 
 | 分组 | 成熟样本 | 方向命中率 | 平均超额 XBI | 方向调整后平均超额 | 最大回撤 | XBI最大回撤 |
 |---|---:|---:|---:|---:|---:|---:|
-| 专业基金 | 11 | 45% | -7.9% | -7.9% | -21.3% | -5.0% |
+| 专业基金 | 12 | 42% | -12.7% | -12.7% | -25.3% | -5.5% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 11 | 36% | -3.2% | -3.2% | -16.8% | -5.0% |
+| 固定种子随机组合 | 12 | 8% | -20.6% | -20.6% | -26.4% | -5.5% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -139,7 +139,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | 专业基金 | 8 | 12% | -32.5% | -32.5% | -34.5% | -3.4% |
 | Serenity | 0 | — | — | — | — | — |
-| 固定种子随机组合 | 8 | 75% | +33.3% | +33.3% | -14.6% | -3.4% |
+| 固定种子随机组合 | 7 | 57% | +5.1% | +5.1% | -13.8% | -3.3% |
 | 两者都看多 | 0 | — | — | — | — | — |
 | 方向相反 | 0 | — | — | — | — | — |
 
@@ -175,8 +175,30 @@
 - 2026-10-27 · Atrium Therapeutics, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/2093101/000119312526432949/d134020dex991.htm)）
 - 2026-11-02 · Atrium Therapeutics, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/2093101/000119312526442601/d70523dex992.htm)）
 
+### CRBP · 2026-09-30 · 20日 · 专业基金
+- 2026-10-15 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526422437/crbp-ex99_1.htm)）
+
+### CRBP · 2026-09-30 · 60日 · 专业基金
+- 2026-10-15 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526422437/crbp-ex99_1.htm)）
+- 2026-11-16 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526462186/crbp-ex99_2.htm)）
+
+### CRBP · 2026-11-13 · 20日 · 专业基金
+- 2026-11-16 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526462186/crbp-ex99_2.htm)）
+
+### CRBP · 2026-11-16 · 20日 · 专业基金
+- 2026-11-16 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526462186/crbp-ex99_2.htm)）
+
 ### GH · 2026-11-16 · 20日 · 专业基金
 - 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
+
+### NRIX · 2026-11-16 · 20日 · 专业基金
+- 2026-12-15 · On December 13, 2026, Nurix Therapeutics, Inc., a Delaware corporation (the “Company”), issued a press release announcing the presentation at the 68th American Society of Hematology Annual Meeting and Exposition (the “ASH Annual Meeting”) of updated clinical data from the Phase 1a/1b study of the Company’s investigational Bruton’s tyrosine kinase (BTK) degrader bexobrutideg (NX-5948) in patients with relapsed or refractory chronic lymphocytic leukemia (CLL) and small lymphocytic lymphoma (SLL).（[来源](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/nrix-20261213.htm)）
+
+### NRIX · 2026-11-16 · 20日 · 专业基金
+- 2026-12-15 · On December 13, 2026, Nurix Therapeutics, Inc., a Delaware corporation (the “Company”), issued a press release announcing the presentation at the 68th American Society of Hematology Annual Meeting and Exposition (the “ASH Annual Meeting”) of updated clinical data from the Phase 1a/1b study of the Company’s investigational Bruton’s tyrosine kinase (BTK) degrader bexobrutideg (NX-5948) in patients with relapsed or refractory chronic lymphocytic leukemia (CLL) and small lymphocytic lymphoma (SLL).（[来源](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/nrix-20261213.htm)）
+
+### NRIX · 2026-11-16 · 20日 · 专业基金
+- 2026-12-15 · On December 13, 2026, Nurix Therapeutics, Inc., a Delaware corporation (the “Company”), issued a press release announcing the presentation at the 68th American Society of Hematology Annual Meeting and Exposition (the “ASH Annual Meeting”) of updated clinical data from the Phase 1a/1b study of the Company’s investigational Bruton’s tyrosine kinase (BTK) degrader bexobrutideg (NX-5948) in patients with relapsed or refractory chronic lymphocytic leukemia (CLL) and small lymphocytic lymphoma (SLL).（[来源](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/nrix-20261213.htm)）
 
 ### TEM · 2026-11-16 · 20日 · 专业基金
 - 2026-11-30 · Personalis shareholder vote（无链接）

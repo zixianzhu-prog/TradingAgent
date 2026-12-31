@@ -1,6 +1,6 @@
 # FDA 拒批信（CRL）原因分类
 
-> 460 封 openFDA 公开的 CRL（2020 年至今）。分类是规则代理，每条原因附信件原句；严重度：重 = 有效性不足或需要新试验，中 = 安全性或需补药理研究，轻 = 生产、可用性或资料格式。生成时间 2026-12-23。
+> 460 封 openFDA 公开的 CRL（2020 年至今）。分类是规则代理，每条原因附信件原句；严重度：重 = 有效性不足或需要新试验，中 = 安全性或需补药理研究，轻 = 生产、可用性或资料格式。生成时间 2026-12-30。
 
 ## 严重度与后来是否获批
 
@@ -13,7 +13,7 @@
 | redacted | 21 | 2 | 10% |
 
 原因出现次数：manufacturing 263，efficacy 105，pharmacology 54，safety 51，usability 35。
-要求新试验 60 封；工厂检查未通过 158 封；可对应上市公司 134 封。
+要求新试验 60 封；工厂检查未通过 158 封；可对应上市公司 133 封。
 
 ## 最近 25 封
 
@@ -47,7 +47,7 @@
 
 ## FDA 信件 vs 公司 8-K 公告
 
-对比了 25 封有上市公司 8-K 的信：9 封公司公告未提及 FDA 引用的至少一类原因；FDA 要求新试验的信里，2 封公司公告没有用"新试验 / 补做试验"的措辞（通常改说在研试验的数据）。关键词对比只能发现遗漏，不能证明披露完整。
+对比了 25 封有上市公司 8-K 的信：9 封公司公告未提及 FDA 引用的至少一类原因；FDA 要求新试验的信里，3 封公司公告没有用"新试验 / 补做试验"的措辞（通常改说在研试验的数据）。关键词对比只能发现遗漏，不能证明披露完整。
 
 | 日期 | 公司 | 药物 | FDA 原因 | 公司提到 | 公司未提 | FDA 要求新试验：公司措辞 | 8-K |
 |---|---|---|---|---|---|---|---|
@@ -57,10 +57,13 @@
 | 2026-05-29 | Cingulate Therapeutics, LLC (CING) | dexmethylphenidate hydrochloride extended-release tablets | manufacturing | efficacy, manufacturing | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1862150/000149315226026760/ex99-1.htm) |
 | 2026-04-23 | Grace Therapeutics U.S., Inc (GRCE) | Prescribing Information | manufacturing | manufacturing, pharmacology, efficacy, safety | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1444192/000114036126016324/ef20070593_ex99-1.htm) |
 | 2026-04-22 | AbbVie Inc (ABBV) | AGN-151586 for injection | manufacturing | efficacy, safety, manufacturing, pharmacology | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1551152/000155115226000013/abbv-20260331xexhibit991.htm) |
+| 2026-04-10 | Replimune, Inc (REPL) | the treatment of adult patients | efficacy | efficacy, safety, pharmacology | — | **未用** | [8-K](https://www.sec.gov/Archives/edgar/data/1737953/000110465926042141/tm2611633d1_ex99-1.htm) |
 | 2026-02-13 | Disc Medicine, Inc (IRON) | ? | efficacy | efficacy | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1816736/000119312526051504/iron-ex99_1.htm) |
+| 2026-02-07 | REGENXBIO, Inc (RGNX) | clemidsogene lanparvovee | efficacy | efficacy, safety | — | 用了 | [8-K](https://www.sec.gov/Archives/edgar/data/1590877/000119312526043342/rgnx-ex99_1.htm) |
 | 2026-01-30 | Aquestive Therapeutics Inc (AQST) | dibutepinephrine sublingual film | manufacturing, pharmacology | — | manufacturing, pharmacology |  | [8-K](https://www.sec.gov/Archives/edgar/data/1398733/000139873326000005/q12026-crlmeetingsupplem.htm) |
 | 2025-09-22 | Scholar Rock, Inc (SRRK) | SRK-015 | manufacturing | efficacy, safety, manufacturing | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1727196/000110465925092317/tm2526733d1_ex99-1.htm) |
 | 2025-08-18 | PTC Therapeutics, Inc (PTCT) | ? | efficacy, manufacturing | — | efficacy, manufacturing |  | [8-K](https://www.sec.gov/Archives/edgar/data/1070081/000155837025011658/tmb-20250819xex99d1.htm) |
+| 2025-07-30 | Regeneron Pharmaceuticals, Inc (REGN) | ? | manufacturing | efficacy | manufacturing |  | [8-K](https://www.sec.gov/Archives/edgar/data/872589/000087258925000017/exhibit991q22025.htm) |
 | 2025-07-21 | Replimune, Inc (REPL) | vusolimogene oderparepvec | efficacy | efficacy, safety | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1737953/000110465925069489/tm2521403d1_ex99-1.htm) |
 | 2025-07-09 | Capricor, Inc (CAPR) | deramiocel | efficacy, manufacturing | efficacy, manufacturing, safety | — | **未用** | [8-K](https://www.sec.gov/Archives/edgar/data/1133869/000155837025009186/capr-20250711xex99d1.htm) |
 | 2025-07-07 | Ultragenyx Pharmaceutical Inc (RARE) | rebisufligene etisparvovec | manufacturing | manufacturing | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1515673/000095017025095334/rare-20250711.htm) |
@@ -70,9 +73,6 @@
 | 2024-06-14 | Rocket Pharmaceuticals, Inc (RCKT) | marnetegragene autotemcel manufactured for Rocket Pharmaceuticals | manufacturing | manufacturing, efficacy, safety | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1281895/000114036124031749/ef20031912_ex99-1.htm) |
 | 2024-04-16 | Abeona Therapeutics, Inc (ABEO) | prademagene zamikeracel manufactured at your Cleveland | efficacy, manufacturing, usability | manufacturing | efficacy, usability |  | [8-K](https://www.sec.gov/Archives/edgar/data/318306/000149315224017768/ex99-1.htm) |
 | 2024-02-26 | Minerva Neurosciences, Inc (NERV) | ? | efficacy, manufacturing, pharmacology, safety | efficacy, safety, manufacturing, pharmacology | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1598646/000119312524047110/d795805dex991.htm) |
+| 2023-09-19 | ARS Pharmaceuticals, Inc (SPRY) | NEFFY | manufacturing, usability | — | manufacturing, usability |  | [8-K](https://www.sec.gov/Archives/edgar/data/1671858/000119312523241345/d557739dex991.htm) |
 | 2023-07-28 | Citius Pharmaceuticals, Inc (CTXR) | LYMPHIR | manufacturing | efficacy, safety | manufacturing |  | [8-K](https://www.sec.gov/Archives/edgar/data/1506251/000121390023061292/ea182624-8kex99i_citius.htm) |
 | 2023-01-18 | Eli Lilly and Company (LLY) | KISUNLA | efficacy, manufacturing, safety | — | efficacy, manufacturing, safety |  | [8-K](https://www.sec.gov/Archives/edgar/data/59478/000005947823000025/q422lillysalesandearningsp.htm) |
-| 2022-05-23 | Verrica Pharmaceuticals Inc (VRCA) | cantharidin topical solution | manufacturing | manufacturing | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1660334/000119312522159075/d306825d8k.htm) |
-| 2022-04-29 | Coherus BioSciences, Inc (CHRS) | LOQTORZI | manufacturing | — | manufacturing |  | [8-K](https://www.sec.gov/Archives/edgar/data/1512762/000155837022007404/chrs-20220503xex99d1.htm) |
-| 2021-11-26 | Fennec Pharmaceuticals, Inc (FENC) | PEDMARK | efficacy | manufacturing, safety | efficacy |  | [8-K](https://www.sec.gov/Archives/edgar/data/1211583/000110465921144174/tm2134077d1_ex99-1.htm) |
-| 2021-02-26 | CorMedix Inc (CRMD) | DEFENCATH | manufacturing | manufacturing, efficacy | — |  | [8-K](https://www.sec.gov/Archives/edgar/data/1410098/000121390021012383/ea136714ex99-1_cormedix.htm) |

@@ -1997,7 +1997,7 @@ CEO与CFO于2025年12月31日确认披露控制有效，PwC提供无保留意见
 
 ### management_governance: pass
 
-按 Serenity 规则：领导层连续，且无未结调查或未定继任。2026年11月的签名页列明 CEO 和 CFO；另有段落列明董事会主席，Iancovici 辞去的是董事职务。所给段落未披露未结调查或未定继任；Form 4 交易记录不能证明其后无人离任。
+按 Serenity 规则：领导层连续，且无未结调查或未定继任。CEO Chao Xingjuan 和 CFO Scott Blumberg 均在 2026 年 11 月 3 日的季报签名页确认在任；CEO 的 12 月 Form 4 再次列明"President and CEO"职衔。董事会主席 Robertson 在任；Iancovici 辞去的是普通董事席位，不涉及 CEO/CFO/主席职位。段落未披露任何未结调查或未定继任。另需注意：CEO 与董事 Parvizi 同为 ACP 2021 Trust 共同受托人，存在关联人重叠，三位内部人在同一时期按 10b5-1 计划集中出售股份。
 
 - 支持 [ev_1bc3c3769e7eb2ee](https://www.sec.gov/Archives/edgar/data/1861107/000119312526445555/cbll-20260930.htm) (primary-document): Xingjuan (Jane) Chao, Ph.D. President and Chief Executive Officer (Principal Executive Officer) Date: November 3, 2026 By: /s/ Scott Blumberg Scott Blumberg Chief Financial Officer (Principal Financial Officer)
 - 支持 [ev_2799d972a0b0fd63](https://www.sec.gov/Archives/edgar/data/1861107/000119312526163290/cbll-20260420.htm) (primary-document): Ms. Robertson currently serves as the Chair of the Board.
@@ -5685,97 +5685,108 @@ NAUT仅有一个报告分部（ReportableSegment），前瞻性声明明确围�
 
 ## NRIX · complete
 
-审查记录：`state/serenity-reviews/NRIX-claudecli-e6281f08d3bf9a6e60f7.json`
+审查记录：`state/serenity-reviews/NRIX-claude-590bccb5dcdc397301c7.json`
 
 ### supply_chain_map: partial
 
-证据列出了下游合作伙伴（Roche、Gilead、Sanofi、Pfizer）以及公司的 DEL-AI 平台和管线候选药物，构成基本链条。但上游原材料投入和制造合同方完全未披露，链条不完整。
+上游供应链部分可见：公司依赖第三方CMO（部分在中国）生产药物原料和成品，存在单一供应商集中风险。下游为授权合作伙伴（Sanofi、Gilead、Roche），通过协作许可协议而非商业销售产生收入。但具体原材料投入、CMO名称及下游患者/医院链条均未披露。
 
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): bexobrutideg (NX-5948), which is in late-stage clinical development under a co-development and co-commercialization collaboration with F. Hoffmann-La Roche Ltd. and Genentech, Inc. (Roche)
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential benefits of our arrangements with Gilead Sciences, Inc., Sanofi S.A., Seagen Inc. (now a part of Pfizer Inc.) and Roche
-- 缺口：上游原料供应商未披露
-- 缺口：制造外包合作方未命名
-- 证伪条件：若上游供应商高度集中则改变链条风险评估
+- 支持 [ev_58fade40ea0d15a3](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): The Company relies on single source manufacturers and suppliers for the supply of its drug candidates.
+- 支持 [ev_0a41dbe4b2f8a3a1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): We rely on and expect to continue to rely on third-party contract manufacturing organizations (CMOs) for both drug substance and finished drug product.
+- 支持 [ev_7990b7f500f01ab9](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): we rely on third parties located in China for some of our contract manufacturing
+- 支持 [ev_ede879e9392678bd](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Second Gilead Research Term Extension and a milestone under the Sanofi Agreement
+- 缺口：具体原材料名称及全球供应商数量
+- 缺口：CMO合作方名称
+- 缺口：商业化下游客户（医院、药房、支付方）
+- 缺口：从原材料到成品的完整物理供应链节点图
+- 证伪条件：披露具体原材料来源高度集中且有不可替代替代品，会支持该门槛升级为pass
+- 证伪条件：若CMO合同全部终止且无备用供应商，则supply chain map将更清晰但风险更高
 
 ### chokepoint_evidence: unknown
 
-证据仅提及 DEL-AI 平台的潜在优势，未提供供应集中度数据或替代壁垒量化信息，AI 相关性本身不构成卡口证据。
+证据中无任何特定供应节点集中或替代壁垒的记录。NRIX是靶向蛋白质降解临床阶段药企，专利段落仅描述竞争激烈的IP格局，明确指出'Many companies have filed, and continue to file, patent applications'，表明该领域不存在单一卡喉节点。没有任何证据表明NRIX控制了供应链中的稀缺物理节点。
 
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential advantages of our DEL-AI platform, our drug candidates and degrader antibody conjugates (DACs)
-- 缺口：全球 DEL 平台供应商市场份额
-- 缺口：蛋白降解赛道竞争格局数据
-- 缺口：替代技术转换成本量化
-- 证伪条件：若多家竞争对手拥有同等 DEL 平台能力则本门直接失败
+- 反证 [ev_f78d344713d4f3e7](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Many companies have filed, and continue to file, patent applications related to novel protein degradation therapies that target disease-causing proteins.
+- 反证 [ev_3c9b2e1f7eeac426](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Our competitors in both the United States and abroad, many of which have substantially greater resources and have made substantial investments in patent portfolios and competing technologies
+- 缺口：NRIX在蛋白质降解供应链中占据的具体节点
+- 缺口：全球替代供应商数量及切换周期
+- 缺口：任何物理投入或工艺的垄断/寡占证据
+- 证伪条件：若有证据显示NRIX是某关键蛋白降解工艺试剂/技术平台的唯一或极少数供应方，可支持此门槛
 
 ### customer_dependency: partial
 
-XBRL 确认四家合作方有活跃协议，Q3 2026 收入同比+8426%，证明里程碑付款正在触发。但所有收入为合作/授权性质，无商业化产品客户采用证据。
+证据列出了多个具名合作伙伴（Genzyme/Sanofi、Seagen、Gilead、Roche），并有里程碑付款记录，表明真实业务关系存在。但公司明确表示'do not expect to generate any revenue from the sale of products in the near future'，所有收入来自授权合作，而非商业产品客户采用，因此仅为partial。
 
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential benefits of our arrangements with Gilead Sciences, Inc., Sanofi S.A., Seagen Inc. (now a part of Pfizer Inc.) and Roche
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 673,064,000 for 2026-06-01 to 2026-08-31
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Same quarter a year earlier (2025-06-01 to 2025-08-31): 7,894,000, a change of +8426.3%
-- 缺口：各协议触发里程碑的具体条款
-- 缺口：商业化产品客户采用数据不存在
-- 缺口：各合作方收入贡献占比未拆分
-- 证伪条件：若主要合作方正式终止协议则该门降级为 fail
+- 支持 [ev_ede879e9392678bd](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Second Gilead Research Term Extension and a milestone under the Sanofi Agreement
+- 支持 [ev_49915277b2ad2444](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Roche Collaboration Agreement
+- 支持 [ev_a9d5045bdab6d0ed](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Collaboration and License Agreement, dated September 6, 2023, by and between the Registrant and Seagen Inc.
+- 支持 [ev_6f07d587c350f33e](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Fifth Amendment to Collaboration and License Agreement, dated November 3, 2023, by and between the Registrant and Genzyme Corporation
+- 反证 [ev_31f4b8d8799257df](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): do not expect to generate any revenue from the sale of products in the near future
+- 缺口：任何商业产品客户的披露
+- 缺口：合作方对NRIX技术的依赖程度（排他性、续签条款）
+- 缺口：各合作方收入贡献的量化拆分
+- 证伪条件：若任一主要合作方（Sanofi、Gilead、Roche）已终止或公开缩减协议，则应降级
 
-### pure_play: partial
+### pure_play: pass
 
-证据显示公司专注于 DEL-AI 平台、蛋白降解和 DAC，XBRL 中仅出现一个业务板块标识，无多元化业务迹象。但无明确的板块收入拆分，无法确认主题收入敞口百分比。
+证据明确显示公司仅作为单一报告业务段运营，所有收入均来自协作许可安排，属于靶向蛋白质降解单一主题的纯Play。
 
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the extent to which our scientific approach, our DEL-AI platform, protein degradation, antibody-drug conjugation, and DACs may potentially address a broad range of diseases
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): R&D expense (ResearchAndDevelopmentExpense): 79,260,000 for 2026-06-01 to 2026-08-31
-- 缺口：明确的业务板块收入拆分表
-- 缺口：非药物发现业务是否存在的披露
-- 证伪条件：若存在未披露的非相关业务板块则纯玩级别将下调
+- 支持 [ev_dec9ea681453f9da](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): The Company operates and manages its business as one reportable and operating segment.
+- 支持 [ev_4364c698653de8b7](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Our revenue to date has been generated from payments received pursuant to collaboration and license arrangements with strategic partners.
+- 证伪条件：若公司进行与蛋白质降解无关的多元化收购或业务扩张，则需重新评估
 
 ### multi_node_control: unknown
 
-证据提及 DEL-AI 平台和 DAC 两个技术节点，但无公司在这两个节点拥有独家控制或排他性供给能力的陈述，技术多样性不等于供应链节点控制。
+证据中无任何NRIX控制供应链多个连接节点的记录。公司外包全部制造业务，明确表示'do not own or operate, and currently have no plans to establish, any manufacturing facilities'，仅控制IP/研发节点，不具备多节点整合特征。
 
-- 支持 [ev_0f48273267db8c6a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): the potential advantages of our DEL-AI platform, our drug candidates and degrader antibody conjugates (DACs)
-- 缺口：各节点市场份额或独占性证据
-- 缺口：节点间物理依存关系描述
-- 缺口：与竞争对手节点控制对比
-- 证伪条件：若 DAC 或 DEL 平台已被多家竞争方同等商业化则多节点控制论点不成立
+- 反证 [ev_27d4e3e4115452d4](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): We do not own or operate, and currently have no plans to establish, any manufacturing facilities.
+- 缺口：任何垂直整合两个以上供应链节点的证据
+- 缺口：对上游原材料或下游配送渠道的控制权披露
+- 证伪条件：若有证据显示NRIX收购了CMO或建立自有制造能力，则可重新评估
 
 ### earnings_validation: partial
 
-10-Q（截至 2026-08-31）提供实际财务数据：单季收入 $6.73 亿（同比+8426%），净利润 $5.50 亿，年初至今经营现金流 +$4.47 亿，期末现金 $7.20 亿，均为已提交 SEC 的申报数据，有力支撑合作进展的论点。公司属于合作/里程碑驱动模式，当前财务表现符合此业务模型的正面验证标准。
+10-Q（2026年10月13日）披露了截至2026年8月31日的实际财务结果：Q3 2026净利润5.498亿美元，九个月净利润3.731亿美元，经营活动现金净流入4.471亿美元，期末现金及有价证券达11亿美元，充分覆盖临床运营需求，管理层确认短期运营资金充足。
 
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Revenue (RevenueFromContractWithCustomerExcludingAssessedTax): 673,064,000 for 2026-06-01 to 2026-08-31; form 10-Q filed 2026-10-13
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Net income (loss) (NetIncomeLoss): 549,807,000 for 2026-06-01 to 2026-08-31; form 10-Q filed 2026-10-13
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Cash and equivalents (CashAndCashEquivalentsAtCarryingValue): 720,242,000 for as of 2026-08-31; form 10-Q filed 2026-10-13
-- 支持 [ev_00a7bd40a68d3412](https://data.sec.gov/api/xbrl/companyfacts/CIK0001549595.json) (sec-companyfacts): Operating cash flow (NetCashProvidedByUsedInOperatingActivities): 447,144,000 for 2025-12-01 to 2026-08-31 (year-to-date total as reported)
-- 缺口：收入来源拆分（哪家合作方触发了里程碑）
-- 缺口：下一个里程碑节点的披露
+- 支持 [ev_822395910d7b25c0](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Net income (loss) $ 549,807 $ ( 86,421 ) $ 373,098 $ ( 186,236 )
+- 支持 [ev_ff79757e937eb1ba](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): As of August 31, 2026, the Company had cash, cash equivalents and marketable securities of $ 1.1 billion
+- 支持 [ev_32122ee5dd736a52](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Net cash provided by operating activities was $447.1 million for the nine months ended August 31, 2026
+- 支持 [ev_6111dc7aba23b98a](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): Cash, cash equivalents and restricted cash at end of period $ 721,024 $ 79,406
+- 反证 [ev_1e8dac93021e404b](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): will need substantial additional funding to support its continuing operations and pursue its long-term business plan
+- 缺口：Roche大额交易对净利润的一次性影响分解（$45.6M递延合作资金入账是否为主要驱动）
+- 缺口：调整后运营亏损（剔除一次性合作收入）
 - 缺口：通过需要直接相关的原始披露及完整证据
-- 证伪条件：若 Q3 大额收入为一次性里程碑且后续无可见管线里程碑则持续性受质疑
+- 证伪条件：若Q3 2026净利润主要源于Roche单一交易的一次性确认，则可持续性需降级评估
 
 ### counter_thesis: partial
 
-10-Q 披露了临床失败风险、融资需求风险和监管风险，但均为通用风险因素措辞，不构成具体反例证据。核心反论（bexobrutideg 对 Roche 单一合作方高度依赖、里程碑型收入不可重复性）可从证据结构推断，但无具体竞争对手夺取市场份额或客户流失的引用事实。
+证据涵盖了供应端（中国CMO集中风险、关税影响）和IP替代风险（竞争性专利申请密集）。但需求端替代路径（竞品药物方案）、地缘政治对临床试验的影响、以及估值压力均未在证据中出现。对冲层次不完整，仅为partial。
 
-- 支持 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): We have never generated revenue from product sales and may never be profitable.
-- 支持 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): If serious adverse events, undesirable side effects or unexpected characteristics are identified during the development of any drug candidates we may develop, we may need to abandon or limit our further clinical development of those drug candidates.
-- 反证 [ev_a802f63fbe58b9c1](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): We will need substantial additional funding. If we are unable to raise capital when needed, we may be required to delay, limit, reduce or terminate our research or product development programs
-- 缺口：竞争对手蛋白降解平台具体进展对比
-- 缺口：bexobrutideg 竞争 BTK 降解剂数据
-- 缺口：Roche 协议终止条款具体披露
-- 缺口：估值相对于管线 rNPV 的合理性压测
-- 证伪条件：若 bexobrutideg 关键临床试验失败则论文核心依据被推翻
-- 证伪条件：若 Roche 触发协议终止则 Q3 里程碑收入模式不可重复
-- 证伪条件：若竞争降解剂已获批并侵蚀 BTK 市场则需重评估
+- 支持 [ev_913b99c3bd9a502f](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): in April 2025, the United States announced extensive tariffs on goods imported from China, where certain of our third-party manufacturers and suppliers are located
+- 支持 [ev_f78d344713d4f3e7](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Many companies have filed, and continue to file, patent applications related to novel protein degradation therapies that target disease-causing proteins.
+- 支持 [ev_9c939ea40138cead](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): Our systems for complying with current good manufacturing practices (cGMPs), manufacturing process development with our third-party manufacturers and scale-up are at an early stage.
+- 反证 [ev_1e8dac93021e404b](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000049/nrix-20260831.htm) (primary-document): will need substantial additional funding to support its continuing operations and pursue its long-term business plan
+- 缺口：竞争性蛋白质降解疗法已进入同一适应症的具体证据
+- 缺口：估值压力分析（P/S、市值与管线价值对比）
+- 缺口：主要合作伙伴（Sanofi/Gilead/Roche）终止协议的风险情景
+- 缺口：临床失败概率及其对收入的影响
+- 证伪条件：若竞争对手的蛋白质降解候选药物在相同适应症取得更好的临床数据，则thesis受到实质性冲击
+- 证伪条件：若Roche/Gilead/Sanofi任一终止主要协议，则收入基础显著受损
 
-### management_governance: unknown
+### management_governance: partial
 
-提供的证据（XBRL 财务数据、10-Q 封面和风险因素）中无任何关于管理层身份、任期、薪酬结构、董事会构成或公司治理问题的信息，无法对该门作出任何方向性判断。
+证据显示截至2025年11月30日披露控制和内控均有效，历史上2021财年发现的重大缺陷已于2022年完成整改。但董事会构成、高管继任计划、薪酬结构、独立性等核心治理细节均未出现在证据中，无法做出全面评估。
 
-- 缺口：管理层姓名及任期信息
-- 缺口：董事会独立性和构成
-- 缺口：是否存在未解决监管调查或继任风险
-- 缺口：高管薪酬与股东利益对齐情况
-- 证伪条件：若存在 SEC 调查、关键高管离职或重大利益冲突则该门降至 pending 或 fail
+- 支持 [ev_3e34a7185a92cef3](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): the CEO and CFO have concluded that our disclosure controls and procedures were effective as of November 30, 2025
+- 支持 [ev_ef262a63327904e3](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): our management concluded that our internal control over financial reporting was effective as of November 30, 2025
+- 支持 [ev_a4a5d6c6d51e1f8e](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): during the year ended November 30, 2022, the material weaknesses was remediated
+- 反证 [ev_64a0924fe54bdfc2](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm) (primary-document): we previously identified material weaknesses in our internal control over financial reporting for the fiscal year ended November 30, 2021
+- 缺口：董事会独立性及构成（独立董事比例、关键委员会成员）
+- 缺口：CEO/CFO任期及继任计划
+- 缺口：是否存在未披露的监管调查或诉讼
+- 缺口：高管持股及激励结构与股东利益一致性
+- 证伪条件：若出现新的未整改重大缺陷，则应降级为pending
+- 证伪条件：若有证据显示关键高管在无继任人情况下离职，则应标记为pending
 
 ## NTRA · complete
 

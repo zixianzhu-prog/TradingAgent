@@ -1,6 +1,6 @@
-Weekly research update - 2026-12-29
+Weekly research update - 2026-12-30
 
-Paper portfolio: 23 of 60 trading days, +0.33% vs XBI +0.09%. Paper only; every ticket needs human approval; no broker connection.
+Paper portfolio: 25 of 60 trading days, +nan% vs XBI +nan%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
@@ -15,11 +15,11 @@ What changed this week
 
 Paper tickets today
 
-- TEM: paper buy 1.0%, price $65.79, limit $65.19
-- CAI: paper starter 0.5%, price $16.94, limit $31.54; below the safety floor $22.30 (20-day -6% vs XBI -2%)
-- SDGR: paper starter 1.0%, price $24.24, limit $30.42; below the safety floor $26.14 (20-day -1% vs XBI -2%)
-- SOPH: paper starter 0.5%, price $6.40, limit $9.25; below the safety floor $7.11 (20-day -2% vs XBI -2%)
-- CERT: paper starter 1.0%, price $10.72, limit $16.79; below the safety floor $14.52 (20-day -2% vs XBI -2%)
+- TEM: paper buy 1.0%, price $64.84, limit $65.19
+- CAI: paper starter 0.5%, price $16.63, limit $31.54; below the safety floor $22.30 (20-day -9% vs XBI -3%)
+- SDGR: paper starter 1.0%, price $24.96, limit $30.42; below the safety floor $26.14 (20-day -4% vs XBI -3%)
+- SOPH: paper starter 0.5%, price $6.57, limit $9.25; below the safety floor $7.11 (20-day -1% vs XBI -3%)
+- CERT: paper starter 1.0%, price $10.86, limit $16.79; below the safety floor $14.52 (20-day -2% vs XBI -3%)
 - Backtest note: when a health-care company raised guidance and still fell 15%+ vs XBI within a month (83 cases, 2021-2025), it trailed XBI by a median 3% over the next year (all raises: 7%); 49% beat XBI. No better than the base, so the drop is not evidence of a bargain; those names stay at a starter position. Names that rose 15%+ after raising trailed by a median 16%, worse than the base (it survives the multiple-testing correction, though only at the margin), so this is a warning, not a rule. Guidance cuts (43 cases): after the next day's close they trailed XBI by a median 9% over a year, not clearly worse than raises; most of the damage is on the release day, so the exit trigger is kept but not sold as loss avoidance.
 
 Management changes (last 60 days)
@@ -39,13 +39,12 @@ New SEC filings (held or ticketed names)
 
 Research notes
 
-- Backtest ledger: 36 hypotheses tested; 9 nominally significant, 6 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
-- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 12 drug valuations (mostly oncology) and raise 15; reference only until you confirm this is the MIT paper you meant.
-- Monte Carlo around the drug rNPV (35 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, JANX, ZNTL, KROS, SPRO, BIOA; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
+- Backtest ledger: 38 hypotheses tested; 9 nominally significant, 6 survive a Benjamini-Hochberg correction at 10% FDR. Our rules are conservative 'do not buy on this event' rules, not proven buy signals.
+- Approval odds by therapeutic area (MIT Project ALPHA, Wong-Siah-Lo 2019) instead of BIO's average would lower 12 drug valuations (mostly oncology) and raise 13; reference only until you confirm this is the MIT paper you meant.
+- Monte Carlo around the drug rNPV (34 names): value above price in 60%+ of draws for AKBA, AVXL, OCGN, KROS, JANX, ZNTL, EQ, BIOA; peak-sales cases are mostly unverified, so treat this as a screen, not a call.
 
 Next two weeks
 
-- 2026-12-29 AVXL - earnings (estimated)
 - 2026-12-31 CBLL - trial primary completion (estimated): EEG Abnormalities in Adult ICU Patients With High Risk of Delirium
 - 2026-12-31 GH - trial primary completion (estimated): Screening for High Frequency Malignant Disease
 - 2026-12-31 HTFL - trial primary completion (estimated): Using CTA Measures to Define Cardiac Risk In NFL Alumni

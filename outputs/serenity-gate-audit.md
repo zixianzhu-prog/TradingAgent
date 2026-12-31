@@ -62,7 +62,7 @@
 | MGTX | watch | 41/100 | 68/100 | 52/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | MRNA | watch | 26/100 | 56/100 | 38/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NAUT | watch | 12/100 | 59/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| NRIX | watch | 33/100 | 68/100 | 47/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| NRIX | watch | 43/100 | 75/100 | 56/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NTRA | watch | 72/100 | 68/100 | 70/100 | customer_dependency | 无 | 是 |
 | NVCT | watch | 34/100 | 58/100 | 44/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | NVDA | revalidate | 5/100 | 76/100 | 33/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |

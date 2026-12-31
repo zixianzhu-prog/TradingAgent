@@ -1,6 +1,6 @@
 # 核心人物跟踪
 
-> 56 家公司、201 位核心人物（其中科研岗位 48 位，46 位近 3 年有以该公司署名的论文）；近期离职 0 起。
+> 58 家公司、213 位核心人物（其中科研岗位 50 位，49 位近 3 年有以该公司署名的论文）；近期离职 0 起。
 
 > 来源：SEC Form 3/4/5 申报人职务（近四个季度）+ 10-K 中的创始人；论文来自 PubMed（作者名与公司署名同时匹配）。LinkedIn 不允许自动抓取，下表每人附 LinkedIn 搜索链接，供人工关注。
 
@@ -147,10 +147,21 @@
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
 | Nadim Ahmed | President and CEO | 2026-02-25 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Nadim+Ahmed+Cullinan) |
-| Jennifer Michaelson | Chief Scientific Officer | 2026-09-10 | 9 | [Next-generation T cell engagers for cancer and autoimmune di](https://pubmed.ncbi.nlm.nih.gov/42558774/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jennifer+Michaelson+Cullinan) |
+| Jennifer Michaelson | Chief Scientific Officer | 2026-09-10 | 10 | [From borrowed to bespoke: B and plasma cell depletion in aut](https://pubmed.ncbi.nlm.nih.gov/43251415/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jennifer+Michaelson+Cullinan) |
 | Jeffrey Alan Jones | Chief Medical Officer | 2026-02-25 | 1 | [Zipalertinib in Patients With Epidermal Growth Factor Recept](https://pubmed.ncbi.nlm.nih.gov/40450572/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jeffrey+Alan+Jones+Cullinan) |
 | Mary Kay Fenton | Chief Financial Officer | 2026-07-02 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Mary+Kay+Fenton+Cullinan) |
 | Corrine Savill | Chief Business Officer | 2026-02-19 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Corrine+Savill+Cullinan) |
+
+## CRBP · Corbus Pharmaceuticals Holdings, Inc.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Yuval Cohen | Chief Executive Officer | 2026-08-10 | 2 | [Seventeen years since rimonabant's downfall: reassessing its](https://pubmed.ncbi.nlm.nih.gov/38887179/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Yuval+Cohen+Corbus) |
+| Leonardo Viana Nicacio | Chief Medical Officer | 2026-08-17 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leonardo+Viana+Nicacio+Corbus) |
+| Dominic Smethurst | Chief Medical Officer | 2026-03-04 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Dominic+Smethurst+Corbus) |
+| Nishant C Saxena | Chief Business Officer | 2026-08-12 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Nishant+C+Saxena+Corbus) |
+| Sean F. Moran | Chief Financial Officer | 2026-08-10 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sean+F.+Moran+Corbus) |
+| Ian Hodgson | Chief Operating Officer | 2026-02-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Ian+Hodgson+Corbus) |
 
 ## CYDY · CytoDyn Inc.
 
@@ -243,7 +254,7 @@
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 32 | [Multicenter Study of Retinal Dystrophies Caused by Variants ](https://pubmed.ncbi.nlm.nih.gov/43210165/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
+| Simeon Kohl | Chief Executive Officer | 2026-09-16 | 33 | [Variants Identified in the Rhodopsin Gene.](https://pubmed.ncbi.nlm.nih.gov/43257630/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Simeon+Kohl+Health) |
 | Benjamin Albert | CEO | 2026-09-11 | 30 | [Changes in whole-body static posture following a 12-session ](https://pubmed.ncbi.nlm.nih.gov/43200324/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Benjamin+Albert+Health) |
 | Daniel D. Burton | Chief Executive Officer | 2025-12-03 | 1 | [Small intestinal bacterial overgrowth in diabetic gastroente](https://pubmed.ncbi.nlm.nih.gov/38651669/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Daniel+D.+Burton+Health) |
 | Jason Alger | Chief Financial Officer | 2026-09-03 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jason+Alger+Health) |
@@ -262,6 +273,16 @@
 | Maria Sainz | President and CEO | 2026-04-01 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Maria+Sainz+Hyperfine) |
 | Thomas Teisseyre | Chief Operating Officer | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Thomas+Teisseyre+Hyperfine) |
 | Brett Hale | CFO and CAO | 2026-08-25 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Brett+Hale+Hyperfine) |
+
+## IMTX · Immatics N.V.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Jasuja Harpreet Singh | Chief Executive Officer | 2026-03-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jasuja+Harpreet+Singh+Immatics) |
+| Cedrik Michael Britten | Chief Medical Officer | 2026-03-18 | 8 | [PRAME-Specific T-Cell Therapy in Advanced Pediatric Nephrobl](https://pubmed.ncbi.nlm.nih.gov/42585654/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Cedrik+Michael+Britten+Immatics) |
+| Venkat Ramanan | Chief Financial Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Venkat+Ramanan+Immatics) |
+| Steffen Martin Walter | Chief Operating Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steffen+Martin+Walter+Immatics) |
+| Rainer Kramer | Chief Business Officer | 2026-03-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Rainer+Kramer+Immatics) |
 
 ## IRD · Opus Genetics, Inc.
 
@@ -300,6 +321,14 @@
 | Jasbir Seehra | CHIEF EXECUTIVE OFFICER | 2026-04-06 | 3 | [RKER-012, a modified ActRIIB-Fc ligand trap with BMP sparing](https://pubmed.ncbi.nlm.nih.gov/42422175/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jasbir+Seehra+Keros) |
 | Lorena Raquel Lerner | Chief Scientific Officer | 2026-08-20 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Lorena+Raquel+Lerner+Keros) |
 | Keith Regnante | CHIEF FINANCIAL OFFICER | 2026-02-26 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Keith+Regnante+Keros) |
+
+## KTTA · Pasithea Therapeutics Corp.
+
+| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
+|---|---|---|---:|---|---|
+| Tiago Marques | Chief Executive Officer | 2026-05-05 | 2 | [Immune alterations in recent-onset psychosis: a combined ana](https://pubmed.ncbi.nlm.nih.gov/43072533/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Tiago+Marques+Pasithea) |
+| Kartik Krishnan | Chief Medical Officer | 2026-05-05 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Kartik+Krishnan+Pasithea) |
+| Daniel H Schneiderman | Chief Financial Officer | 2026-05-05 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Daniel+H+Schneiderman+Pasithea) |
 
 ## MGNX · MACROGENICS INC
 
@@ -355,13 +384,13 @@
 |---|---|---|---:|---|---|
 | Jason Haas | Chief Financial Officer | 2026-05-11 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jason+Haas+Odyssey) |
 
-## OM · Outset Medical, Inc.
+## OMDA · Omada Health, Inc.
 
 | 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
 |---|---|---|---:|---|---|
-| Leslie Trigg | Chair and CEO | 2026-08-18 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Leslie+Trigg+Outset) |
-| Marc Nash | EVP Operations R&D & Service | 2026-05-19 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Marc+Nash+Outset) |
-| Renee Gaeta | Chief Financial Officer | 2026-08-18 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Renee+Gaeta+Outset) |
+| Sean P. Duffy | Chief Executive Officer | 2026-09-14 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Sean+P.+Duffy+Omada) |
+| Wei-Li Shao | President | 2026-09-14 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Wei-Li+Shao+Omada) |
+| Steven L. Cook | Chief Financial Officer | 2026-09-14 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Steven+L.+Cook+Omada) |
 
 ## PALI · PALISADE BIO, INC.
 
@@ -433,13 +462,6 @@
 | Jurgi Camblong | Executive Chairman | 2026-09-14 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Jurgi+Camblong+SOPHiA) |
 | Abhimanyu Verma | Chief Technology Officer | 2026-08-26 | 1 | [Antimicrobial Prophylaxis in Solid Organ and Hematopoietic S](https://pubmed.ncbi.nlm.nih.gov/42363442/) | [搜索](https://www.linkedin.com/search/results/people/?keywords=Abhimanyu+Verma+SOPHiA) |
 | George Cardoza | Chief Financial Officer | 2026-09-22 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=George+Cardoza+SOPHiA) |
-
-## SPRO · Spero Therapeutics, Inc.
-
-| 人物 | 职务 | 最近申报 | 近 3 年论文 | 最近一篇 | LinkedIn |
-|---|---|---|---:|---|---|
-| Debra Zack | Chief Medical Officer | 2026-08-06 | 0 | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Debra+Zack+Spero) |
-| Timothy Keutzer | Chief Operating Officer | 2026-02-09 | — | — | [搜索](https://www.linkedin.com/search/results/people/?keywords=Timothy+Keutzer+Spero) |
 
 ## SRZN · Surrozen, Inc./DE
 

@@ -1,8 +1,8 @@
 # 论文作者 → 专利发明人 → 公司（USPTO）
 
-生成：2026-12-23T19:00:40+00:00
+生成：2026-12-31T00:20:18+00:00
 
-检索 131 人；42 人是本公司专利的发明人；3 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
+检索 132 人；44 人是本公司专利的发明人；3 人是 10-K 所列授权方（大学/研究所）专利的发明人，即技术来自该实验室的直接证据。
 
 > 只有申请人是公司本身或 10-K 披露的授权方时才算同一人；其他同名记录只计数，不作为证据。
 
@@ -94,6 +94,17 @@
 | Jennifer Michaelson | scientist | 13 | 0 | 29 | PCTUS2026022602 CULLINAN THERAPEUTICS, INC.：MICA/B TARGETED T-CELL ENGAGERS；19472320 CULLINAN THERAPEUTICS, INC.：METHODS OF USE OF MULTI-SPECIFIC BINDING PROTEINS |
 | Jeffrey Alan Jones | scientist | 0 | 0 | 50 |  |
 
+## CRBP · Corbus Pharmaceuticals Holdings, Inc.
+
+10-K 授权方：Regents of the University of California
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Andrew F. Kolodziej | paper author | 9 | 0 | 41 | 19629313 Corbus Pharmaceuticals, Inc.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI；PCTUS2026020881 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR TREATING WEIGHT CONDI |
+| Yuval Cohen | paper author | 2 | 0 | 48 | 15924510 Teva Pharmaceuticals International GmbH：SALTS AND SOLID STATE FORMS OF VORTIOXETINE；PCTUS2015045070 TEVA PHARMACEUTICALS USA, INC.：SOLID STATE FORMS OF IBRUTINIB |
+| Barbara White | paper author | 1 | 0 | 25 | PCTUS2020043198 CORBUS PHARMACEUTICALS, INC.：COMPOSITIONS AND METHODS FOR ATTENUATING SIDE EFFE |
+| Dominic Smethurst | scientist | 0 | 0 | 1 |  |
+
 ## CYDY · CytoDyn Inc.
 
 
@@ -123,9 +134,8 @@
 
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
-| Ali Hariri | paper author | 1 | 0 | 10 | 17629166 Lexicon Pharmaceuticals, Inc.：USE OF SOTAGLIFLOZIN FOR THE TREATMENT OF PATIENTS |
-| Daniel K. Crawford | paper author | 0 | 0 | 47 |  |
-| Sumit Aggarwal | paper author | 0 | 0 | 4 |  |
+| Peter Ordentlich | paper author | 43 | 0 | 7 | 19458303 Syndax Pharmaceuticals, Inc.：COMBINATIONS OF MENIN INHIBITORS AND CYP3A4 INHIBI；19447470 Syndax Pharmaceuticals, Inc.：CSF-1R ANTIBODIES FOR THE TREATMENT OF CHRONIC GRA |
+| Timothy O'Toole | paper author | 0 | 0 | 34 |  |
 
 ## EQ · Equillium, Inc.
 
@@ -156,9 +166,8 @@
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
 | Darya Chudova | scientist | 49 | 0 | 1 | 19746150 GUARDANT HEALTH, INC.：MICROSATELLITE INSTABILITY DETECTION IN CELL-FREE ；19715866 GUARDANT HEALTH, INC.：COMPUTATIONAL MODELING OF LOSS OF FUNCTION BASED O |
-| Jennifer L. Yen | paper author | 16 | 0 | 5 | 19205685 GUARDANT HEALTH, INC.：VALIDATION OF A BIOINFORMATIC MODEL FOR CLASSIFYIN；18676221 GUARDANT HEALTH, INC.：HOMOLOGOUS RECOMBINATION REPAIR DEFICIENCY DETECTI |
-| Arielle L. Yablonovitch | paper author | 6 | 0 | 0 | 18676221 GUARDANT HEALTH, INC.：HOMOLOGOUS RECOMBINATION REPAIR DEFICIENCY DETECTI；17809516 GUARDANT HEALTH, INC.：HOMOLOGOUS RECOMBINATION REPAIR DEFICIENCY DETECTI |
-| M. Cai | paper author | 0 | 0 | 29 |  |
+| Victoria M. Raymond | paper author | 2 | 0 | 0 | PCTUS2025052633 GUARDANT HEALTH, INC.：SCREENING APPROACHES FOR HIGH CANCER RISK INDIVIDU；63712939 GUARDANT HEALTH, INC.：SCREENING APPROACHES FOR HIGH CANCER RISK INDIVIDU |
+| Sylvia Hu | paper author | 0 | 0 | 50 |  |
 
 ## GLUE · Monte Rosa Therapeutics, Inc.
 
@@ -182,6 +191,14 @@
 | 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
 |---|---|---:|---:|---:|---|
 | Francesco Padormo | paper author | 0 | 0 | 1 |  |
+
+## IMTX · Immatics N.V.
+
+10-K 授权方：Cancer Prevention and Research Institute of Texas；The University of Texas MD Anderson Center
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Cedrik Michael Britten | scientist | 0 | 0 | 3 |  |
 
 ## IRD · Opus Genetics, Inc.
 
@@ -216,6 +233,13 @@
 | Jennifer L. Lachey | paper author | 50 | 0 | 0 | 19415215 Keros Therapeutics, Inc.：ACTIVIN RECEPTOR TYPE II CHIMERAS AND METHODS OF U；19390938 Keros Therapeutics, Inc.：METHODS OF USING ACTIVIN RECEPTOR TYPE II VARIANTS |
 | Lorena Raquel Lerner | scientist | 8 | 0 | 42 | 19704732 Mythic Therapeutics, Inc.：ANTI-DLL3 ANTIBODIES AND METHODS OF USE；PCTUS2026027264 KEROS THERAPEUTICS, INC.：METHODS OF USING ACTIVIN RECEPTOR TYPE II VARIANTS |
 | Christopher Rovaldi | paper author | 0 | 0 | 7 |  |
+
+## KTTA · Pasithea Therapeutics Corp.
+
+
+| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
+|---|---|---:|---:|---:|---|
+| Kartik Krishnan | scientist | 7 | 0 | 13 | 19029941 FIVE PRIME THERAPEUTICS, INC.：FGFR2 INHIBITORS ALONE OR IN COMBINATION WITH IMMU；17818256 FIVE PRIME THERAPEUTICS, INC.：FGFR2 INHIBITORS ALONE OR IN COMBINATION WITH IMMU |
 
 ## MGNX · MACROGENICS INC
 
@@ -305,15 +329,6 @@
 |---|---|---:|---:|---:|---|
 | Zhenyu Xu | scientist | 28 | 0 | 22 | 19629843 Sophia Genetics S.A.：METHODS FOR DETECTING AND CHARACTERIZING MICROSATE；19545068 SOPHIA GENETICS S.A.：APPARATUS, SYSTEMS, AND METHODS FOR DETECTING INTR |
 | Philippe Menu | scientist | 0 | 0 | 2 |  |
-
-## SPRO · Spero Therapeutics, Inc.
-
-
-| 人物 | 身份 | 公司专利 | 授权方专利 | 仅同名 | 例子 |
-|---|---|---:|---:|---:|---|
-| David Melnick | paper author | 4 | 0 | 7 | 18646893 SPERO THERAPEUTICS, INC.：HUMAN EFFICACIOUS DOSE AND DOSAGE SCHEDULE OF SPR7；PCTUS2022047865 SPERO THERAPEUTICS, INC.：HUMAN EFFICACIOUS DOSE AND DOSAGE SCHEDULE OF SPR7 |
-| Debra Zack | scientist | 0 | 0 | 10 |  |
-| Suzanne S. Stokes | paper author | 0 | 0 | 4 |  |
 
 ## SRZN · Surrozen, Inc./DE
 

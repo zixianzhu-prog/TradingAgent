@@ -1,44 +1,21 @@
 # 生物安全与疫情雷达
 
-截至 2026-12-29。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
+截至 2026-12-30。来源：USAspending.gov, awarding sub-agency: Office of Assistant Secretary for Preparedness and Response；WHO Disease Outbreak News。
 
-近 90 天 ASPR/BARDA 合同动作 9 笔（≥500 万美元），合计 $96M，其中 2 家上市公司；近 60 天 WHO 疫情通报 16 条。合同是收款方的收入；疫情只是背景，不等于销售。
+近 90 天 ASPR/BARDA 合同动作 2 笔（≥500 万美元），合计 $19M，其中 0 家上市公司；近 60 天 WHO 疫情通报 0 条。合同是收款方的收入；疫情只是背景，不等于销售。
 疫情与合同按病原名称匹配，较粗：例如 Regeneron 的 Inmazeb 针对 Zaire 型埃博拉，对 Bundibugyo 型没有获批适应症，需逐一核对毒株。
 
 ## 政府应对合同
 
 | 日期 | 收款方 | 代码 | 金额 | 病原/用途 | 说明 |
 |---|---|---|---:|---|---|
-| 2026-09-30 | FRESENIUS KABI, LLC | Fresenius SE (XETRA: FRE) | $24.4M | — | [PROCUREMENT OF PHARMACEUTICALS - DOXYCYCLINE, SODIUM CHLORIDE, AND MET](https://www.usaspending.gov/award/CONT_AWD_75A50326C00007_7505_-NONE-_-NONE-) |
-| 2026-09-30 | D'S VENTURES, LLC | 非上市/未匹配 | $18.6M | — | [BULK PHARMACEUTICAL REPLENISHMENT](https://www.usaspending.gov/award/CONT_AWD_75A50326C00008_7505_-NONE-_-NONE-) |
 | 2026-12-17 | SHIONOGI INC | 非上市/未匹配 | $9.9M | antibiotic | [LATE-STAGE DEVELOPMENT, FDA MARKETING AUTHORIZATION, PROCUREMENT, AND ](https://www.usaspending.gov/award/CONT_AWD_75A50126C00004_7505_-NONE-_-NONE-) |
 | 2026-12-15 | INMAR RX SOLUTIONS INC | 非上市/未匹配 | $9.1M | — | [FUNDING ACTION- GLOVES DISPOSAL](https://www.usaspending.gov/award/CONT_AWD_75A50323C00025_7505_-NONE-_-NONE-) |
-| 2026-09-30 | ADVANCED TECHNOLOGY INTERNATIONAL | 非上市/未匹配 | $8.9M | — | [OT TASK ORDER 2](https://www.usaspending.gov/award/CONT_AWD_75A50123F61002_7505_75A50123D00005_7505) |
-| 2026-09-30 | HIKMA PHARMACEUTICALS USA INC. | Hikma (LSE: HIK) | $7.5M | — | [FY26 SNS PHARMACEUTICAL LOGISTIC REPLENISHMENT - DIAZEPAM](https://www.usaspending.gov/award/CONT_AWD_75A50326C00012_7505_-NONE-_-NONE-) |
-| 2026-09-30 | THE STRONGHOLD GROUP LLC | 非上市/未匹配 | $6.7M | — | [BULK PHARMACEUTICAL BUY FOR SNS WAREHOUSES (THE STRONGHOLD GROUP LLC)](https://www.usaspending.gov/award/CONT_AWD_75A50326C00011_7505_-NONE-_-NONE-) |
-| 2026-09-30 | SOUTHERNBELLE ROOM, LLC | 非上市/未匹配 | $6.2M | — | [BULK PHRAMA REPLENISHMENT 2](https://www.usaspending.gov/award/CONT_AWD_75A50326C00014_7505_-NONE-_-NONE-) |
-| 2026-09-30 | SPN SOLUTIONS INC | 非上市/未匹配 | $5.2M | — | [INFORMATION SYSTEMS OPERATIONS AND MAINTENANCE, SAMS DATA QUALITY AND ](https://www.usaspending.gov/award/CONT_AWD_75A50326F80019_7505_GS35F483DA_4732) |
 
 ## WHO 疫情通报
 
 | 日期 | 通报 | 有合同的应对方 |
 |---|---|---|
-| 2026-12-20 | [Middle East respiratory syndrome (MERS) - China](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638) | — |
-| 2026-12-19 | [Nipah virus infection-India](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634) | — |
-| 2026-12-18 | [Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636) | — |
-| 2026-12-18 | [Mpox clade Ia, Germany](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633) | — |
-| 2026-12-18 | [Yellow fever - WHO African Region](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637) | — |
-| 2026-12-15 | [WHO’s Global Public Health Intelligence Activities – 2025](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON635) | — |
-| 2026-12-04 | [Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632) | — |
-| 2026-12-03 | [Arboviral diseases (chikungunya, dengue, Zika) - Global](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631) | — |
-| 2026-11-24 | [Influenza A(H5N1) - United States of America](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629) | — |
-| 2026-11-23 | [Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628) | — |
-| 2026-11-20 | [Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630) | — |
-| 2026-11-17 | [Chikungunya virus disease - Switzerland](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON627) | — |
-| 2026-11-13 | [Middle East respiratory syndrome (MERS) – Qatar](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON626) | — |
-| 2026-11-06 | [Ebola disease caused by Bundibugyo virus - Democratic Republic of the Congo, Kenya and Nigeria](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON625) | — |
-| 2026-11-06 | [Yellow fever - WHO African Region](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON624) | — |
-| 2026-11-02 | [Shamonda virus in human - France](https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON623) | — |
 
 ## CDC 健康警报（HAN，近 365 天）
 
@@ -53,3 +30,5 @@
 | 2026-05-18 | 529 | [2026 Hantavirus Outbreak: Testing for Potential Infection](https://www.cdc.gov/han/php/notices/han00529.html) | — |
 | 2026-05-09 | 528 | [2026 Multi-country Hantavirus Cluster Linked to Cruise Ship](https://www.cdc.gov/han/php/notices/han00528.html) | — |
 | 2026-04-02 | 527 | [Medetomidine in the U.S. Illegal Fentanyl Supply Increasing Risk for Overdose and Severe Withdrawal Syndrome](https://www.cdc.gov/han/php/notices/han00527.html) | — |
+
+抓取问题：WHO: HTTPError

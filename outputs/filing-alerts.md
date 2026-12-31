@@ -1,10 +1,14 @@
 # SEC 新文件提醒
 
-检查时间：2026-12-29T14:40:19+00:00。关注 27 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
+检查时间：2026-12-31T01:41:27+00:00。关注 26 家（买入、试探仓、等待的单子和真实持仓）。只按表格类型和 8-K 条目分类，季报会读新闻稿判断指引方向；提醒只说明该去读哪份文件，不改动单子。
 
 | 日期 | 公司 | 关注原因 | 级别 | 文件 | 内容 |
 |---|---|---|---|---|---|
+| 2026-12-30 | CARL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1794546/000195917326009015/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
+| 2026-12-30 | CBLL | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526515648/xslF345X06/ownership.xml) | 内部人交易申报 |
+| 2026-12-30 | FRNM | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/2017526/000214474726000004/xslF345X06/wk-form4_1798679485.xml) | 内部人交易申报 |
 | 2026-12-29 | CARL | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000028/carl-20261222.htm) | 签订重大协议、新增债务、公开披露（Reg FD） |
+| 2026-12-29 | CBLL | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1861107/000119312526513794/xslF345X06/ownership.xml) | 内部人交易申报 |
 | 2026-12-28 | IAM | 等待 | 看 | [8-K](https://www.sec.gov/Archives/edgar/data/1997038/000119312526509234/iam-20261224.htm) | 其他事项 |
 | 2026-12-28 | CBLL | 等待 | 低 | [144](https://www.sec.gov/Archives/edgar/data/1861107/000195917326008996/xsl144X01/primary_doc.xml) | 内部人拟出售股票（Form 144） |
 | 2026-12-23 | BFLY | 等待 | 低 | [4](https://www.sec.gov/Archives/edgar/data/1804176/000110465926140705/xslF345X06/tm2632563-1_4seq1.xml) | 内部人交易申报 |
