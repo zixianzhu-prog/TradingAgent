@@ -1,13 +1,13 @@
 # NVIDIA 公司重大新闻与管理层事件影响
 
-生成时间：2026-12-31T00:12:15.064335+00:00
+生成时间：2026-12-31T17:38:07.766613+00:00
 
 > 本报告区分公司/监管正式披露与媒体报道。事件影响是情景分析；价格方向由独立市场模型验证，不代表因果证明或投资指令。
 
 ## 当前研究信号
 
 - NVIDIA 主题分：56/100；主题传导分：48/100。
-- NVDA 最新本地市场快照：$136.67；技术方向：hold；Kronos 五日预测：+3.54%
+- NVDA 最新本地市场快照：$134.24；技术方向：hold；Kronos 五日预测：+7.07%
 - Serenity 事件重审任务：18 项；受影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, regulatory_path, reputation_risk, valuation。
 
 ## 已确认事实
@@ -46,12 +46,12 @@
 - [Nvidia May Have a Big Problem (And No It Has Nothing to Do With the Jensen Huang Scandal or Violating Export Controls) - The Motley Fool](https://news.google.com/rss/articles/CBMi8AFBVV95cUxPaEpabmsyVWVDUERlcjI1RjEtMC1nX1JQMEozTHNjcW9LcjdSX2wxd0I0MjNOX2x5U2ZudWNrMHhTbWxtaF9RZUtkMm9nWWFQTUxONi1CXzZ3X0pUd1dQZEZpUDlqVHJfWWxhY2JDUjBEM3RFMURKakxtNmtPNU5LRV9sQWVwQkZsM1pucnEwR2xKdVgyUWV4aERzeVFkdTdkdEJTbU9taElSazBwNnpTSm1tSnJqME1IdmQyd0ltMWxIWHNmV3c3UHE5NEdYSUhmYkhKeFFmSlpHM1ItZTBwMXh5eHAzWFlxcE5Mdl9pcHk?oc=5) — The Motley Fool · Thu, 24 Dec 2026 18:00:02 GMT
 - [Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12 - Yahoo Finance](https://news.google.com/rss/articles/CBMikAFBVV95cUxPUjQ0QXNIUzBpbnVLc0pwaEp3blowUGF0RmJCTEkwalJQb0RiOHk1cVNMSXNEZkxrWnhPVzBJVXRYZXp0UWM4UVA0UVNHMUc3NTM3N29INDc0NENERmlrWE1OdHp2ZE54dFJlTi01T2hCMWItalNrQl9FX2RLWTFWRTdtUDBoU09vdEV4T0JtU2U?oc=5) — Yahoo Finance · Wed, 30 Dec 2026 19:00:36 GMT
 - [How Jensen Huang’s affair sparked a Chinese fashion craze - AFR](https://news.google.com/rss/articles/CBMipwFBVV95cUxOellMXzlHcTBCRGd0WEhZMjAtMlJsblZjYU1lZFZrVXJnU19VRHpPd0JfVDdZdVJGQlBsNnYzOGozYkhnU0ttOExZN1A4WEpfZ19FNm9iYndtc3dHNzFzX3JHNVJSQ0hXS0VRNFdRZEF4MGJ4X19QOEZxSWM3em5YclZBQ3I2YkZxZEFiQ01FSXVhLUFGU0d3SEpsNDVraG1aYjJzUGJqZw?oc=5) — AFR · Wed, 30 Dec 2026 18:00:00 GMT
+- [Jensen Huang Is Back but Nvidia Faces a New Problem: Canceled GPU Orders and Customers Eyeing Google Chips - International Business Times Australia](https://news.google.com/rss/articles/CBMimAFBVV95cUxQbFY3RzdkMmxiZm1VZ21JSkVrb1NhQVBqdl9kVWxXUkduZXhSTGhBQ1JPeHhQRS10MlpDcVQ4VThTV1pPUGFyZnZ2MzJIRUtyNUZrNURmQ2oxYV8zeEE1MXVOT1pENFlrZXNiRWlhZjI4cUZEbGhlZjl0QktLdkdCZHU2cGlTNkYxYzZMNjhyQlhaOHhMaEI0Qg?oc=5) — International Business Times Australia · Wed, 30 Dec 2026 11:38:36 GMT
 - [A Spy Warning, Trump’s Silence and the Undoing of Nvidia CEO Jensen Huang - The New York Times](https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ1JFbTVZb3JoRnpLWmltam1hQmpkUHV3QV9fb3dOVkhSM2RLWnRxUklZLTJQd1dNVU1rMjZCWlJUR21lNmhRWXlZRFNjaG1vVmVYY1VKa3l6dS1rc1FRX3E0S1QySFJ2aEI1UE5QTmY5aTVVWi1kSk5rVlhPMU9IaVFRU2xwVEExQWNER2lyZWtZRFBU?oc=5) — The New York Times · Wed, 30 Dec 2026 10:18:27 GMT
 - [NVIDIA (NVDA) CEO Jensen Huang Reportedly Assists Megaspeed in Establishing AI Chip Distribution Channels - Moomoo](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMGhWX3dXX3E5TF9KeFkyOEdKZGtXTE1BMVFHdFFLWk9QWm9JU0NtbzBFeW5saER6aXZJbXlsV01VOWxEd0tKdlBtQVNPSUdWZGpIdzd5amN1OUhrM2ZIdk9NVktFNzNReU50Vjlkc3l2MTRSVlFNOHMxT00wN0hxOHUyUzA3aVZsN0V5Z3lPUHE4RVEyQzE2RkFDeW9TU3NoM2p1eE9XbllCTnZ1QTdLbExhLVlQUmNv?oc=5) — Moomoo · Wed, 30 Dec 2026 10:00:24 GMT
 - [Jensen Huang Takes His Own Phone to China. Chevron's CEO Won't: His Devices Come Back Loaded With Unknown Software - Yahoo Finance](https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ0VHc0lrM3pmc1FCdzVJMzF0dlVpNTNOZTRRN28wQm1CRkNjQk0xbk1NTGtlVGpiMGlmd2dHLWlJdG1IaFdlTFc3d05ydXEzd3E2QjhqeVVTR1VSemFhY3NpbDFFWGlhTE9iRDVnUGs3WV9wUzd5d1piM2pWektrVVdjVzRtU2ZLTUYzUU9oYTRtWGs?oc=5) — Yahoo Finance · Tue, 29 Dec 2026 21:30:06 GMT
 - [Jensen Huang's Affair With Alice Huang Reportedly Helped Open a Pipeline of Chips Worth Billions to Get to China - Yahoo News Singapore](https://news.google.com/rss/articles/CBMifkFVX3lxTE1ac1p2R1FfRTk1RUc2YjFVZTdjY290cjJ5Vlk3MERzMFN4RU1Lb0hpR0daaVFnTFBsZEdoVnhoc0RCSjhacnplYThwRzRnMjlpRmd4RnBIVDdLc3hUSUk5WGJMZ19BMlhSVDhlbTBsaFd3cExzcXdSZURURlNvUQ?oc=5) — Yahoo News Singapore · Tue, 29 Dec 2026 20:36:01 GMT
 - [Inside Jensen Huang’s lavish five-city affair with alleged Chinese spy — luxury hotels, whiskey and billion-dollar chip deals - New York Post](https://news.google.com/rss/articles/CBMijAJBVV95cUxORGg5dGFTdUNkaTI1TV9aRnJEOTJHRlc4MG1lOFVLY0ZNZ1VpdDFvWHpMaTZ0bGowcmdmVDN4OWhDWDN6SC1OTWxmeE9mbkY4Mnd0ZU9UTVBHMUIxMnpOUGdsQmg5OEZSanVqMFdILTRla0NHaFdoQVJ1TVBIc2lRVEJPMENUeVBHMGRJa3ZBSm0ybVlSLUVVWlRQbkx4d1ZTck83T2JLSEVTZXdLLUd0VGJJZzRqaDkzOG9RczJsY0JWbUIydUdtM1hLeEhDOUw3Smx2VC16ZnE4Tm5rVnBsYXpESkloNWY1ckhZMHMtNFJVSUg0c2UtdmIwV04zSlhaaHBWMlRXcGVvRlVx?oc=5) — New York Post · Tue, 29 Dec 2026 18:20:00 GMT
 - [Nvidia CEO Jensen Huang Gives Away 933,000 Shares Worth $132 Million; Who Gets Them and Why It Matters - International Business Times Australia](https://news.google.com/rss/articles/CBMigwFBVV95cUxNdlBzNnY5OWpTR0UwMDFBTXVzemZrak5EUDFiRDNUbWE2NHNFamVIWTcxUXRjNlh3U09qbnFhOVVzZmQ1NkFDdUJwc21xbE1aNUwwQ1dRdE1NVUotVVVlOGdYdEFneUdyazZzaWtOeDlFTlBCUTdsN19JVFpOZHFyVVY2QQ?oc=5) — International Business Times Australia · Tue, 29 Dec 2026 02:48:46 GMT
-- [Jensen Huang Was Pounding “Large Glasses” of Whiskey Onstage Right Before Scandal Broke - Yahoo Finance](https://news.google.com/rss/articles/CBMiogFBVV95cUxQR21DY2VuanAwc19kWkY2TmJPUjlXMFVwdk9kbDVIaXk1QWJoU1lsWmVUaEIxTUtHc2dVU3B6ZDRNeUdNc29KR2lYeTNVT0dGajh2aExJVnFSZ0lhZXhaT040eGJaWXplWUpVVTF4YVI5QlQyQ3VXSklIci1yeHUwbVdSSk4yeE5EblIwdWRoYlZYS0RwMm9vbm90S29QZ0tWZGc?oc=5) — Yahoo Finance · Thu, 24 Dec 2026 18:50:46 GMT
 
-市场快照文件：`outputs/nvidia-market/run-20261230-191212.json`
+市场快照文件：`outputs/nvidia-market/run-20261231-123804.json`

@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2026-12-30。OpenAlex 论文 818 篇，PubMed 独立记录 40 条；目标研究机构相关 34 篇，直接公司提及 3 篇。
+> 截至 2026-12-31。OpenAlex 论文 844 篇，PubMed 独立记录 40 条；目标研究机构相关 34 篇，直接公司提及 3 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -13,7 +13,7 @@
 | 2026-12-23 | Novel therapeutic platforms | [Quantitative Cryogenic Orbitrap Secondary Ion Mass Spectrometry for Structural Characterization of Lipid Nanoparticles](https://doi.org/10.1002/adma.76239) | University of Nottingham, Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology | — | 60 |
 | 2026-12-22 | Protein and antibody design | [Evaluating variant effect prediction across viruses](https://doi.org/10.1038/s41592-026-03256-x) | Harvard University, Future House, Inc., Broad Institute | — | 58 |
 | 2026-12-07 | Novel therapeutic platforms | [NF1 modulates microtubule repair and sensitivity to antibody–drug conjugates](https://doi.org/10.1038/s43018-026-01233-z) | Inserm, Université Paris-Saclay, Institut Gustave Roussy | — | 55 |
-| 2026-11-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 54 |
+| 2026-12-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 55 |
 | 2026-12-21 | AI drug discovery | [Machine Learning Unveils Proteomic Signatures of Recurrent Bone Stress Injuries in Female Athletes](https://doi.org/10.1093/jbmr/zjag181) | University of Oregon, Oregon Center For Applied Science (United States), Boston Children's Hospital | — | 54 |
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
 | 2026-12-28 | Medical imaging and clinical decision AI | [Artificial Intelligence in COPD: New Venues to Study a Complex Disease](https://doi.org/10.23866/brnrev:2019-0014) | Brigham and Women's Hospital, Harvard University | — | 52 |
@@ -25,6 +25,9 @@
 | 2026-11-30 | AI drug discovery | [Generative pseudo-force fields for molecular generation](https://doi.org/10.1088/2632-2153/aec2a2) | Berlin Institute for the Foundations of Learning and Data, Technische Universität Berlin, Freie Universität Berlin | — | 45 |
 | 2026-12-02 | Protein and antibody design | [uSort-M: Scalable Isolation of User-Defined Sequences from Diverse Pooled Libraries](https://doi.org/10.1021/acssynbio.6c00404) | Stanford University, Chan Zuckerberg Biohub San Francisco | — | 45 |
 | 2026-12-03 | Novel therapeutic platforms | [Allele-selective meganuclease editing of P23H rhodopsin in adRP pigs induces rod function and restores morphology](https://doi.org/10.1172/jci.insight.211539) | University of Louisville, National Institutes of Health, National Eye Institute | — | 45 |
+| 2026-12-30 | Novel therapeutic platforms | [pH-driven dynamics and mechanisms of LNP-mediated siRNA delivery](https://doi.org/10.1038/s41467-026-80221-4) | Institute for Research in Biomedicine, Barcelona Institute of Science and Technology, Lyon 1 Université | — | 45 |
+| 2026-12-30 | AI drug discovery | [Rapid peptide mapping of monoclonal antibodies with direct infusion mass spectrometry](https://doi.org/10.1038/s42004-026-02260-8) | University of Wisconsin–Madison, Morgridge Institute for Research, AbbVie (United States) | — | 44 |
+| 2026-12-30 | Medical imaging and clinical decision AI | [A subspecialty diagnostic system powered by self-supervised learning for cervical histopathology](https://doi.org/10.1038/s41467-026-79121-4) | Tsinghua Shenzhen International Graduate School, Tsinghua University, Jinhua Central Hospital | — | 44 |
 | 2026-11-24 | AI drug discovery | [Optimized conformal selection: powerful selective inference after data-dependent score construction](https://doi.org/10.1093/jrsssb/qkag139) | Stanford University, University of Pennsylvania | — | 43 |
 | 2026-11-27 | AI drug discovery | [Composable physicochemical intelligence guides catalyst discovery for chemical synthesis](https://doi.org/10.21203/rs.3.rs-11778774/v1) | Tsinghua University, National University of Singapore, Wanhua Chemical (China) | — | 43 |
 | 2026-12-02 | Protein and antibody design | [A general framework for modelling realistic protein evolution in time](https://doi.org/10.1038/s41586-026-11370-1) | University of California, Berkeley, Howard Hughes Medical Institute, Innovative Genomics Institute | — | 43 |
@@ -33,9 +36,6 @@
 | 2026-12-17 | Precision oncology and clinical genomics | [Cell-Free DNA as a Window Into the Tumor Microenvironment During Radiotherapy](https://doi.org/10.1016/j.semradonc.2026.151078) | Mayo Clinic, Institute for Stem Cell Biology and Regenerative Medicine, Stanford University | — | 43 |
 | 2026-12-18 | Novel therapeutic platforms | [Targeting the sweet coat: glycan-directed chimeric antigen receptor-T cell therapies for cancer](https://doi.org/10.1038/s12276-026-01913-x) | Harvard University, Massachusetts General Hospital, Mass General Brigham | — | 43 |
 | 2026-12-18 | Novel therapeutic platforms | [Revealing the hidden proteome with AlphaNovo](https://doi.org/10.64898/2026.12.17.774742) | Max Planck Institute of Biochemistry, Howard Hughes Medical Institute, Harvard University | — | 43 |
-| 2026-12-18 | Protein and antibody design | [Quantitative mapping of antigen specificity in adaptive immune repertoire embedding spaces](https://doi.org/10.1038/s44488-026-00038-4) | Oslo University Hospital, University of Oslo, Sapienza University of Rome | — | 43 |
-| 2026-11-23 | Novel therapeutic platforms | [A prime-editing-based strategy for pooled protein tagging and subcellular localization mapping](https://doi.org/10.1038/s41556-026-02110-8) | Children's Hospital of Philadelphia, University of Pennsylvania, Rutgers, The State University of New Jersey | — | 42 |
-| 2026-11-24 | AI drug discovery | [ZipAEr: A compressive convolutional autoencoder for high-dimensional spatial omics data at subcellular resolution](https://doi.org/10.1186/s12859-026-06682-y) | The University of Texas at San Antonio Health Science Center, Washington University in St. Louis, United States Department of Veterans Affairs | — | 42 |
 
 ## 下一验证步骤
 

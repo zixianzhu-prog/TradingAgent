@@ -17,18 +17,18 @@
 | ATRC | watch | 34/100 | 58/100 | 44/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | AVXL | watch | 10/100 | 58/100 | 29/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | BDSX | watch | 33/100 | 65/100 | 46/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| BFLY | watch | 77/100 | 68/100 | 73/100 | 无 | 无 | 是 |
+| BFLY | watch | 82/100 | 62/100 | 74/100 | 无 | 无 | 是 |
 | BIO | watch | 7/100 | 29/100 | 16/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | BRKR | watch | 77/100 | 66/100 | 73/100 | 无 | 无 | 是 |
 | CAI | research-ready | 95/100 | 66/100 | 83/100 | 无 | 无 | 是 |
-| CARL | research-ready | 95/100 | 64/100 | 83/100 | 无 | 无 | 是 |
+| CARL | research-ready | 90/100 | 64/100 | 80/100 | 无 | 无 | 是 |
 | CBIO | watch | 31/100 | 64/100 | 44/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| CBLL | research-ready | 90/100 | 62/100 | 79/100 | 无 | 无 | 是 |
+| CBLL | research-ready | 95/100 | 63/100 | 82/100 | 无 | 无 | 是 |
 | CCLD | watch | 24/100 | 48/100 | 34/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | CERT | watch | 80/100 | 63/100 | 73/100 | 无 | 无 | 是 |
 | CGEM | watch | 24/100 | 54/100 | 36/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | CLPT | watch | 21/100 | 48/100 | 32/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| CV | watch | 48/100 | 72/100 | 58/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| CV | watch | 72/100 | 61/100 | 68/100 | 无 | 无 | 是 |
 | DCTH | watch | 27/100 | 57/100 | 39/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | DDD | watch | 14/100 | 34/100 | 22/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | DROR | watch | 19/100 | 56/100 | 34/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
@@ -38,8 +38,8 @@
 | GEHC | watch | 69/100 | 57/100 | 64/100 | supply_chain_map | 无 | 是 |
 | GENB | watch | 69/100 | 54/100 | 63/100 | customer_dependency, earnings_validation | 无 | 是 |
 | GH | watch | 43/100 | 66/100 | 52/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| GLUE | research-ready | 90/100 | 64/100 | 80/100 | 无 | 无 | 是 |
-| GRAL | research-ready | 90/100 | 66/100 | 80/100 | 无 | 无 | 是 |
+| GLUE | research-ready | 95/100 | 64/100 | 83/100 | 无 | 无 | 是 |
+| GRAL | research-ready | 95/100 | 68/100 | 84/100 | 无 | 无 | 是 |
 | GSK | watch | 21/100 | 40/100 | 29/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | HCAT | watch | 36/100 | 68/100 | 49/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | HIMS | watch | 14/100 | 39/100 | 24/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
@@ -52,7 +52,7 @@
 | IMTX | watch | 5/100 | 42/100 | 20/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | IQV | reject | 61/100 | 76/100 | 67/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | IRD | watch | 43/100 | 64/100 | 51/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| IRTC | watch | 48/100 | 76/100 | 59/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| IRTC | watch | 77/100 | 69/100 | 74/100 | 无 | 无 | 是 |
 | ISRG | watch | 69/100 | 72/100 | 70/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | JANX | watch | 38/100 | 62/100 | 48/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | KALA | watch | 19/100 | 40/100 | 27/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
@@ -62,7 +62,7 @@
 | MGTX | watch | 41/100 | 68/100 | 52/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | MRNA | watch | 26/100 | 56/100 | 38/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | NAUT | watch | 12/100 | 59/100 | 31/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| NRIX | watch | 43/100 | 75/100 | 56/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| NRIX | watch | 82/100 | 73/100 | 78/100 | 无 | 无 | 是 |
 | NTRA | watch | 72/100 | 68/100 | 70/100 | customer_dependency | 无 | 是 |
 | NVCT | watch | 34/100 | 58/100 | 44/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | NVDA | revalidate | 5/100 | 76/100 | 33/100 | supply_chain_map, customer_dependency, earnings_validation | counter_thesis, customer_dependency, earnings_validation, management_governance | 是 |
@@ -84,7 +84,7 @@
 | RNLXY | watch | 7/100 | 23/100 | 13/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | RXRX | watch | 90/100 | 67/100 | 81/100 | 无 | 无 | 是 |
 | RYTM | watch | 14/100 | 42/100 | 25/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
-| SCTX | watch | 19/100 | 72/100 | 40/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
+| SCTX | watch | 35/100 | 80/100 | 53/100 | supply_chain_map, customer_dependency | 无 | 是 |
 | SDGR | research-ready | 90/100 | 60/100 | 78/100 | 无 | 无 | 是 |
 | SGMT | watch | 17/100 | 71/100 | 39/100 | supply_chain_map, customer_dependency, earnings_validation | 无 | 是 |
 | SOPH | research-ready | 90/100 | 65/100 | 80/100 | 无 | 无 | 是 |

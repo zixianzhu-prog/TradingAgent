@@ -1,6 +1,6 @@
 # rNPV 下单区间（无收入的药物开发公司）
 
-生成时间：2026-12-31T01:20:58+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
+生成时间：2026-12-31T17:41:11+00:00。成功率与阶段时长：BIO, Informa Pharma Intelligence & QLS, Clinical Development Success Rates 2011-2020 (2021)。
 峰值销售是未核实的分析师先验（熊 150 / 基准 500 / 牛 1500 百万美元），除非标注了来源；“现价隐含峰值销售”是反推结果，用来判断市场假设是否合理。
 
 | 代码 | 阶段 | 获批概率 | 距上市(年) | 现价 | 下单上限 | 安全底线 | 状态 | 现价隐含峰值销售 | 备注 |
@@ -28,7 +28,7 @@
 | ELOX | 2 | 15% | 6.4 | $13.00 | $8.57 | $5.54 | above | $429M | today's price implies 34.3% of 5,000 patients at $250,000 a year |
 | EQ | 2 | 15% | 6.4 | $0.92 | $0.78 | $0.36 | above | $619M | existing revenue $49M a year is not in the model；lead trial NCT05589610 is completed: check its result before using the range |
 | FATE | 2 | 15% | 6.4 | $0.86 | $0.00 | $0.00 | above | $2,280M | today's price implies 35.8% of 21,250 patients at $300,000 a year |
-| GLUE | 2 | 15% | 6.4 | $9.65 | $2.79 | $2.38 | above | $6,393M | existing revenue $218M a year is not in the model |
+| GLUE | 2 | 15% | 6.4 | $9.65 | $6.76 | $2.94 | above | $6,393M | discovery platform: one-asset rNPV understates it, so the order range is net cash $6.76 a share; today the market pays $247M for the pipeline and platform (1.5 years of burn)；existing revenue $218M a year is not in the model |
 | KROS | 2 | 15% | 6.4 | $10.61 | $12.45 | $10.67 | below-floor | $138M | existing revenue $244M a year is not in the model |
 | MGNX | 2 | 15% | 6.4 | $1.62 | $0.00 | $0.00 | above | $3,198M | existing revenue $150M a year is not in the model；cash lasts about 5 months: a share sale is near, expect dilution；range not used for orders until the company has raised money；today's price implies 687741.9% of 3 patients at $155,000 a year |
 | PALI | 2 | 15% | 6.4 | $0.90 | $0.53 | $0.35 | above | $1,217M | today's price implies 15.3% of 209,701 patients at $38,000 a year |
@@ -40,8 +40,8 @@
 | KTTA | 1 | 8% | 9.4 | $6.85 | $0.26 | $0.00 | above | $7,041M |  |
 | NVCT | 1 | 8% | 9.4 | $17.80 | $0.82 | $0.45 | above | $16,245M |  |
 | STRO | 1 | 8% | 9.4 | $7.81 | $0.00 | $0.00 | above | $9,669M | existing revenue $102M a year is not in the model；today's price implies 20.1% of 240,000 patients at $200,000 a year |
-| FRNM | — | — | — | $10.25 | $1.62 | $0.21 | above | — | 净现金法：没有可建模的经常性收入，业务按零计算；里程碑和分成不计价 |
+| FRNM | — | — | — | $10.44 | $1.62 | $0.21 | above | — | 净现金法：没有可建模的经常性收入，业务按零计算；里程碑和分成不计价 |
 
 单一管线的药物开发公司用 rNPV 区间下单；平台型公司用净现金区间（管线和平台按零计算：限价 = 每股净现金，底线 = 扣除两年现金消耗后的每股现金），rNPV 只作参考。
 
-未估值：SRZN（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）；NRIX（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）
+未估值：SRZN（no live own clinical trial (none, or all terminated): rNPV needs a clinical asset）

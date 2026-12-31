@@ -1,6 +1,6 @@
 # USPTO 专利受让独立核验
 
-> 待核验 15 家；已由官方记录核验 9 家；官方记录 52 条。
+> 待核验 15 家；已由官方记录核验 9 家；官方记录 47 条。
 
 > SEC 中的专利/许可说法只负责建立队列。只有 USPTO Assignment Center/Open Data Portal 的受让记录才能把独立核验改为通过。
 
@@ -16,7 +16,7 @@
 | HURA · TuHURA Biosciences, Inc./NV | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | IRD · Opus Genetics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | IRTC · IRTC | 1 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
-| OABI · OABI | 6 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
+| OABI · OABI | 7 | pending-official-search | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | ODTX · Odyssey Therapeutics, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | PRME · Prime Medicine, Inc. | 1 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
 | RXRX · Recursion Pharmaceuticals | 8 | verified | [按受让人检索](https://assignmentcenter.uspto.gov/search/intellectualProperty/search) |
@@ -42,7 +42,6 @@
 |---|---|---|---|---|---|---|
 | ALEC | 19542026 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-05-19 | [074695/0213](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74695/213) |
 | ALEC | 63979679 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-02-13 | [073782/0694](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) |
-| ALEC | 63911900 | ANTI-AMYLOID BETA PEPTIDE ANTIBODIES AND METHODS OF USE THER | ALECTOR LLC | BIENLY, THUNGA; BROWN, ERIC; NIVITCHANYONG, TARANGSRI; ROSEN | 2026-02-13 | [073782/0694](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73782/694) |
 | ANTX | PCTUS2025046302 | BORON HETEROCYCLE CONTAINING COMPOUNDS AS ENPP INHIBITORS AN | AN2 THERAPEUTICS, INC. | PHARMARON, INC. | 2026-10-19 | [076430/0011](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76430/11) |
 | ANTX | 63816415 | USE OF A BENZOXABOROLE COMPOUND FOR TREATING CHAGAS DISEASE | AN2 THERAPEUTICS, INC. | CHANDA, SANJAY; HERNANDEZ, VINCENT S.; STEFANAKIS, RIANNA; A | 2025-08-05 | [071938/0087](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71938/87) |
 | BDSX | 18730197 | SENSITIVE AND ACCURATE FEATURE VALUES FROM DEEP MALDI SPECTR | BIODESIX, INC. | KOC, MATTHEW; RODER, HEINRICH | 2024-07-19 | [068033/0359](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/68033/359) |
@@ -65,18 +64,14 @@
 | ODTX | 19497133 | ANTI-TRAILR2 ANTIGEN-BINDING PROTEINS AND USES THEREOF | ODYSSEY THERAPEUTICS, INC. | ODYSSEY THERAPEUTICS GMBH | 2025-12-24 | [073311/0961](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/73311/961) |
 | PRME | 63914011 | GENOME EDITING COMPOSITIONS AND METHODS FOR TREATMENT OF ALP | PRIME MEDICINE, INC. | HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA | 2026-02-27 | [073927/0780](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73927/780) |
 | PRME | 63914011 | GENOME EDITING COMPOSITIONS AND METHODS FOR TREATMENT OF ALP | PRIME MEDICINE, INC. | HARVEY, TYLER; KOSHELEVA, EKATERINA ALEXEEVNA | 2026-07-08 | [075204/0928](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/75204/928) |
-| PRME | PCTUS2025052253 | BUILDING BLOCKS FOR GAINAC-BASED LIPIDS | PRIME MEDICINE, INC. | GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0722](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/722) |
 | PRME | PCTUS2025052273 | UNIVERSAL LNP COMPOSITIONS | PRIME MEDICINE, INC. | HATIT, MARINE; GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0643](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/643) |
+| PRME | PCTUS2025052253 | BUILDING BLOCKS FOR GAINAC-BASED LIPIDS | PRIME MEDICINE, INC. | GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0722](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/722) |
 | PRME | 19476304 | LIPID NANOPARTICLE (LNP) DELIVERY SYSTEMS AND FORMULATIONS | PRIME MEDICINE, INC. | HATIT, MARINE; GURUGE, CHARITHA; LAI, LI | 2026-05-05 | [074565/0322](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/74565/322) |
 | RXRX | 19571048 | GENERATING BINDING FREE ENERGY UTILIZING INTELLIGENT RESTRAI | RECURSION PHARMACEUTICALS, INC. | WU, ZHIYI; KOENIG, GERHAD; COSSINS, BENJAMIN PHILIP | 2026-03-18 | [074118/0256](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74118/256) |
 | RXRX | 19571048 | GENERATING BINDING FREE ENERGY UTILIZING INTELLIGENT RESTRAI | RECURSION PHARMACEUTICALS, INC. | WU, ZHIYI; KOENIG, GERHARD; COSSINS, BENJAMIN PHILIP | 2026-04-10 | [076018/0470](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76018/470) |
 | RXRX | 19539879 | GENERATING DIVERSE AND NOVEL MOLECULAR STRUCTURES USING A GE | RECURSION PHARMACEUTICALS, INC. | BENGIO, EMMANUEL; ROY, JULIEN; CRETU, MIRUNA TEODORA | 2026-05-11 | [074619/0682](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/74619/682) |
 | RXRX | 63960177 | METHODS OF TREATING FAMILIAL ADENOMATOUS POLYPOSIS | RECURSION PHARMACEUTICALS, INC. | SHANKARAN, HARISH; SU, YING; ROWLEY, SHANE DOUGLAS | 2026-01-21 | [073537/0717](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73537/717) |
 | RXRX | 19436903 | UTILIZING MOLECULAR DYNAMICS SIMULATION MODELS TO DETERMINE  | RECURSION PHARMACEUTICALS, INC. | THALER, STEPHAN; WU, ZHIYI; BARTLETT, GAIL JOY; TOSSOU, PRUD | 2026-01-06 | [073383/0442](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73383/442) |
-| RXRX | 19430684 | AROMATIC HETEROCYCLIC COMPOUND, PHARMACEUTICAL COMPOSITION,  | GT APEIRON THERAPEUTICS LIMITED | GU, XIAOHUI; BAI, HAIYUN | 2026-01-08 | [073410/0449](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73410/449) |
-| RXRX | 19430684 | AROMATIC HETEROCYCLIC COMPOUND, PHARMACEUTICAL COMPOSITION,  | EXSCIENTIA AI LIMITED | BESNARD, JÉRÉMY; BARBEAU, OLIVIER RÉMI | 2026-01-08 | [073410/0479](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73410/479) |
-| RXRX | 19430684 | AROMATIC HETEROCYCLIC COMPOUND, PHARMACEUTICAL COMPOSITION,  | EXSCIENTIA AI LIMITED | GT APEIRON THERAPEUTICS LIMITED | 2026-01-08 | [073410/0507](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73410/507) |
-| RXRX | 19430684 | AROMATIC HETEROCYCLIC COMPOUND, PHARMACEUTICAL COMPOSITION,  | RECURSION PHARMACEUTICALS, INC. | EXSCIENTIA AI LIMITED | 2026-01-08 | [073410/0524](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/73410/524) |
 | TECX | 63617398 | RELAXIN-2 FUSION PROTEIN ANALOGS AND METHODS OF USING SAME | TECTONIC THERAPEUTIC, INC. | GRUSWITZ, FRANZ | 2024-05-16 | [067433/0216](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/216) |
 | TECX | 63617398 | RELAXIN-2 FUSION PROTEIN ANALOGS AND METHODS OF USING SAME | TECTONIC THERAPEUTIC, INC. | DIENER, JOHN; MUSLIN, ANTHONY J.; ALVES, WASHINGTON; KNIHTIL | 2024-05-16 | [067433/0204](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/67433/204) |
 | TECX | 63617398 | RELAXIN-2 FUSION PROTEIN ANALOGS AND METHODS OF USING SAME | TECTONIC OPERATING COMPANY, INC. | ALPINE MERGER SUBSIDIARY, INC.; TECTONIC THERAPEUTIC, INC. | 2024-11-14 | [069261/0712](https://assignmentcenter.uspto.gov/ipas/search/api/v2/public/download/patent/69261/712) |

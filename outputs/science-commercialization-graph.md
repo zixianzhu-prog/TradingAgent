@@ -1,14 +1,14 @@
 # 科研到商业化证据链
 
-> 已连接 76 家公司；合作或公司收入信号 16 家；研究者/公司关系 39 家；公司披露技术归属 26 家；USPTO 独立核验 9 家；13D/13G 重要股东 59 家；完整链路 0 家。
+> 已连接 77 家公司；合作或公司收入信号 16 家；研究者/公司关系 40 家；公司披露技术归属 26 家；USPTO 独立核验 9 家；13D/13G 重要股东 59 家；完整链路 0 家。
 
 > 这是可审计研究漏斗，不是股票评分。技术相似、论文提及或合作公告都不能单独证明知识产权、客户收入或买入价值。
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 110 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
-| RXRX | 1 | 2 | 18 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
-| ALEC | 1 | 5 | 6 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
+| NTRA | 1 | 112 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| RXRX | 1 | 2 | 14 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
+| ALEC | 1 | 5 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
@@ -79,6 +79,7 @@
 | INBX | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | LSTA | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | MGX | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
+| NTLA | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | science-linked |
 | SPRO | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | VIR | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | commercial-signal-with-ownership-gap |
 | XBIO | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | evidence-fragment |
@@ -96,13 +97,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：664 papers since 2023-12-31 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
+- [OpenAlex author affiliation](https://doi.org/10.1038/s41467-026-79121-4) · researcher_company_affiliation：Bin Hu is affiliated with Jinhua Central Hospital on A subspecialty diagnostic system powered by self-supervised learning for cervical histopathology
+- [OpenAlex author affiliation](https://doi.org/10.1038/s41467-026-79121-4) · researcher_company_affiliation：Hanzhong Liu is affiliated with The Central Hospital of Xiao gan on A subspecialty diagnostic system powered by self-supervised learning for cervical histopathology
 - [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Baicheng Guo is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 - [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Mingliang Ying is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 - [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaoxiao Cai is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 - [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Cang Li is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 - [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaojun Chen is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Lin Chen is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Jie Yin is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
 
 ## RXRX · Recursion Pharmaceuticals
 

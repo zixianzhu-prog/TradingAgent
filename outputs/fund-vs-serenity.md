@@ -1,6 +1,6 @@
 # 专业基金行为 vs Serenity 同截止时间对比
 
-> 生成：2026-12-31T01:21:30+00:00。基金信号 281 条，其中有方向 132 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
+> 生成：2026-12-31T17:41:40+00:00。基金信号 281 条，其中有方向 132 条；信号当日或之前存在 Serenity 评级 32 条；事后 10 个交易日内 0 条。
 
 > 13F 一律从 SEC 申报日开始计算，不使用季度末日期。13D/13G 修订没有足够交易方向信息，保持中性。所有交易均为纸面评测。
 
@@ -187,9 +187,6 @@
 
 ### CRBP · 2026-11-16 · 20日 · 专业基金
 - 2026-11-16 · Corbus Pharmaceuticals Holdings, Inc.（[来源](https://www.sec.gov/Archives/edgar/data/1595097/000119312526462186/crbp-ex99_2.htm)）
-
-### GH · 2026-11-16 · 20日 · 专业基金
-- 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
 
 ### NRIX · 2026-11-16 · 20日 · 专业基金
 - 2026-12-15 · On December 13, 2026, Nurix Therapeutics, Inc., a Delaware corporation (the “Company”), issued a press release announcing the presentation at the 68th American Society of Hematology Annual Meeting and Exposition (the “ASH Annual Meeting”) of updated clinical data from the Phase 1a/1b study of the Company’s investigational Bruton’s tyrosine kinase (BTK) degrader bexobrutideg (NX-5948) in patients with relapsed or refractory chronic lymphocytic leukemia (CLL) and small lymphocytic lymphoma (SLL).（[来源](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/nrix-20261213.htm)）

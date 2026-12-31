@@ -53,13 +53,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 7.0% | 2.3% | n/a | 4.7x | $2119.8M | -7.9% |
+| bear | 35% | 7.0% | 2.3% | n/a | 4.7x | $2119.8M | -8.0% |
 | base | 45% | 12.3% | 1.5% | n/a | 8.6x | $2693.3M | 10.5% |
 | bull | 20% | 18.5% | 0.8% | n/a | 14.8x | $3529.7M | 31.4% |
 
 **默认期望财富口径：11.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：8.2%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $65.19（相对当前 -6.3%）；悲观达到门槛所需价格 $77.92（相对当前 12.0%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $65.06（相对当前 -6.5%）；悲观达到门槛所需价格 $77.68（相对当前 11.7%）。
 
 权重依据：Analyst-set conservative priors reflecting premium valuation and unresolved debt/dilution evidence; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (tem-20260930.htm): convertible senior notes, net $1,174.9M less cash and cash equivalents $590.5M and restricted cash $4.8M. Marketable equity securities ($259.2M) are not counted as cash because their price moves. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -404,7 +404,7 @@
 
 **默认期望财富口径：2.7%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-0.8%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $30.64（相对当前 -36.8%）；悲观达到门槛所需价格 $33.00（相对当前 -31.9%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $30.62（相对当前 -36.8%）；悲观达到门槛所需价格 $32.97（相对当前 -32.0%）。
 
 权重依据：Analyst-set priors reflecting a ~15x sales valuation; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (htfl-20260930x10q.htm): no borrowings or notes on the balance sheet (only operating leases); cash and short-term investments are net cash. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -431,13 +431,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 40% | 9.4% | 6.3% | n/a | 4.4x | $170.6M | -9.0% |
+| bear | 40% | 9.4% | 6.4% | n/a | 4.4x | $170.6M | -9.0% |
 | base | 45% | 16.2% | 4.2% | n/a | 8.6x | $230.0M | 10.9% |
-| bull | 15% | 23.0% | 2.1% | n/a | 14.8x | $306.0M | 32.8% |
+| bull | 15% | 23.0% | 2.1% | n/a | 14.8x | $306.0M | 32.7% |
 
 **默认期望财富口径：10.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：6.2%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $24.90（相对当前 -4.8%）；悲观达到门槛所需价格 $27.62（相对当前 5.7%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $24.87（相对当前 -4.9%）；悲观达到门槛所需价格 $27.58（相对当前 5.5%）。
 
 权重依据：Analyst-set downside-skewed priors reflecting widening losses and funding needs; not empirical probabilities. 净负债假设：SEC 10-Q 2026-09-30 (cbll-20260930.htm): no borrowings or notes on the balance sheet (only operating leases); cash and marketable securities are net cash. Verified by Claude 2026-12-07. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -486,7 +486,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.4x, SIBN 4.9x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2026-12-30): 3.4x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.3x, SIBN 4.8x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2026-12-31): 3.3x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -495,13 +495,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 12.5% | 6.0% | n/a | 3.4x | $129.3M | -6.2% |
-| base | 45% | 29.3% | 4.0% | n/a | 3.4x | $259.3M | 8.9% |
+| bear | 35% | 12.5% | 6.1% | n/a | 3.3x | $129.3M | -6.7% |
+| base | 45% | 29.3% | 4.1% | n/a | 3.3x | $259.3M | 8.3% |
 | bull | 20% | 36.4% | 2.0% | n/a | 4.2x | $338.6M | 21.8% |
 
-**默认期望财富口径：8.2%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：6.2%。
+**默认期望财富口径：7.7%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：5.7%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $15.74（相对当前 -13.0%）；悲观达到门槛所需价格 $22.30（相对当前 23.3%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $15.26（相对当前 -15.6%）；悲观达到门槛所需价格 $21.64（相对当前 19.6%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: long-term debt $15.4M less cash $35.9M and short-term investments $24.0M. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -528,13 +528,13 @@
 
 | 情景 | 主观权重 | 收入CAGR | 年稀释 | 终值利润率 | 终值倍数 | 五年收入 | 每股年化回报敏感度 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| bear | 35% | 3.7% | 11.8% | n/a | 4.4x | $199.8M | -27.3% |
-| base | 45% | 3.7% | 7.9% | n/a | 8.6x | $199.8M | -18.2% |
-| bull | 20% | 12.4% | 3.9% | n/a | 14.8x | $299.6M | -1.7% |
+| bear | 35% | 3.7% | 12.2% | n/a | 4.4x | $199.8M | -27.6% |
+| base | 45% | 3.7% | 8.1% | n/a | 8.6x | $199.8M | -18.4% |
+| bull | 20% | 12.4% | 4.1% | n/a | 14.8x | $299.6M | -1.8% |
 
-**默认期望财富口径：-15.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-18.1%。
+**默认期望财富口径：-16.1%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：-18.3%。
 
-排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $21.63（相对当前 -79.2%）；悲观达到门槛所需价格 $35.71（相对当前 -65.6%）。
+排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $21.38（相对当前 -79.4%）；悲观达到门槛所需价格 $35.12（相对当前 -66.2%）。
 
 权重依据：Analyst-set priors for a screen-found AI company; not empirical probabilities. Growth and multiples are replaced by sourced calibration. 净负债假设：SEC XBRL 2026-09-30: cash, cash equivalents and short-term investments $787.6M (the filing's own total); no debt tagged. Illustrative per-share exclusion test, not a DCF or target price. Growth, dilution, probabilities and terminal multiples are analyst-set assumptions, not evidence-generated forecasts. Passing cannot upgrade a company; failing can only keep it from upgrade.
 
@@ -728,7 +728,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/)
 
 ### IRTC 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 6.0x, PODD 3.0x, TNDM 1.1x, BSX 3.1x; 2026-12-30): 3.1x; bull = top quartile of the same comparables (3.8x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 5.9x, PODD 3.0x, TNDM 1.1x, BSX 3.1x; 2026-12-31): 3.1x; bull = top quartile of the same comparables (3.8x)（行业：Healthcare Products）。
 
 增速来源：起点 14.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 

@@ -1,6 +1,6 @@
 # 管理层变化
 
-检查时间：2026-12-31T00:09:18+00:00。关注 27 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
+检查时间：2026-12-31T17:34:57+00:00。关注 27 家（单子、真实持仓和深审队列），近 60 天。来源：8-K Item 5.02 原文、Form 3（新任高管或董事的首次申报）、公司官网管理层页面。只按措辞分类，原文逐字引用；CEO、CFO、总裁离任为"高"，会重新打开治理门槛，需人工读原文。
 
 | 日期 | 公司 | 关注原因 | 级别 | 变化 | 背景核查 | 来源 | 原文 |
 |---|---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000128685826000002/xslF345X06/wk-form3_1794524847.xml) | SAYER KEVIN R, Director (Form 3: first insider filing) |
 | 2026-11-12 | GH | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1576280/000170766226000006/xslF345X06/wk-form3_1794521168.xml) | PARKS ROBERT, Chief Accounting Officer (Form 3: first insider filing) |
 | 2026-11-13 | IRTC | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000096/irtc-20261111.htm) | Under the Plan, each eligible employee, which includes the Company’s named executive officers, is permitted to elect to defer receipt of up to 80% of such employee’s base salary and up to 100% of such employee’s annual bonus, and each eligible non-employee director is permitted to elect to defer receipt of up to 100% o |
+| 2026-11-16 | BRKR | 深审队列 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1109354/000119312526461982/brkr-20261112.htm) | Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (d) Election of New Director On November 13, 2026, the Board of Directors (the “Board”) of Bruker Corporation (the “Company”) approved an increase in the number of directors |
 | 2026-11-18 | GEHC | 等待 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1932393/000216457626000003/xslF345X06/wk-form3_1795042904.xml) | Sandy Neal Joseph, CEO, Patient Care Solutions (Form 3: first insider filing) |
 | 2026-12-03 | BFLY | 等待 | 低 | 新任 | — | [8-K 5.02](https://www.sec.gov/Archives/edgar/data/1804176/000180417626000046/bfly-20261130.htm) | On November 30, 2026, the Board of Directors (the “Board”) of Butterfly Network, Inc. (the “Company”) appointed Patricia Carrolo to the Board, effective on December 11, 2026 (the “Effective Date”). |
 | 2026-12-07 | SOPH | 模拟试探仓 | 低 | 新任 | — | [Form 3](https://www.sec.gov/Archives/edgar/data/1840706/000184070626000370/xslF345X06/wk-form3_1796678634.xml) | Truesdell John, Chief Growth Officer (Form 3: first insider filing) |

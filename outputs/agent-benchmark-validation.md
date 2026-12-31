@@ -6,9 +6,9 @@
 
 | 后续交易日 | 股票-日期观察 | 独立预测日 | Agent股票 | XBI | 超额XBI | 持有期最大回撤 | XBI最大回撤 | 方向命中 | 状态 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | 488 | 34 | -0.20% | +0.02% | -0.21% | -1.70% | -0.70% | +51.02% | 可进行描述性评估 |
-| 5 | 425 | 30 | -0.53% | +1.04% | -1.57% | -5.17% | -2.27% | +56.94% | 可进行描述性评估 |
-| 20 | 187 | 15 | -1.75% | +4.23% | -5.98% | -10.81% | -3.50% | +49.20% | 可进行描述性评估 |
+| 1 | 504 | 35 | -0.24% | -0.02% | -0.22% | -1.69% | -0.72% | +49.80% | 可进行描述性评估 |
+| 5 | 456 | 32 | -0.67% | +0.77% | -1.43% | -5.02% | -2.31% | +56.80% | 可进行描述性评估 |
+| 20 | 218 | 17 | -2.31% | +2.72% | -5.03% | -10.94% | -3.92% | +49.08% | 可进行描述性评估 |
 | 60 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 | 120 | 0 | 0 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 等待数据 | 样本不足 |
 
@@ -18,21 +18,21 @@
 
 | 后续交易日 | 信号 | 有效预测日 | 平均IC | IC标准差 | t值 | IC>0占比 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 综合分 | 31 | -0.032 | 0.364 | -0.49 | 42% |
-| 1 | 新闻分 | 27 | -0.027 | 0.308 | -0.45 | 48% |
-| 1 | 技术分 | 31 | -0.029 | 0.426 | -0.38 | 55% |
-| 1 | Kronos分 | 31 | +0.055 | 0.274 | +1.12 | 55% |
-| 1 | 20日动量基线 | 31 | -0.041 | 0.378 | -0.61 | 52% |
-| 5 | 综合分 | 27 | -0.018 | 0.361 | -0.25 | 48% |
+| 1 | 综合分 | 32 | -0.032 | 0.358 | -0.51 | 41% |
+| 1 | 新闻分 | 28 | -0.031 | 0.303 | -0.54 | 46% |
+| 1 | 技术分 | 32 | -0.022 | 0.421 | -0.30 | 56% |
+| 1 | Kronos分 | 32 | +0.039 | 0.285 | +0.77 | 53% |
+| 1 | 20日动量基线 | 32 | -0.028 | 0.380 | -0.41 | 53% |
+| 5 | 综合分 | 29 | +0.002 | 0.356 | +0.04 | 52% |
 | 5 | 新闻分 | 25 | -0.030 | 0.280 | -0.53 | 40% |
-| 5 | 技术分 | 27 | -0.025 | 0.363 | -0.36 | 48% |
-| 5 | Kronos分 | 27 | +0.160 | 0.252 | +3.31 | 78% |
-| 5 | 20日动量基线 | 27 | -0.068 | 0.353 | -1.00 | 37% |
-| 20 | 综合分 | 12 | -0.340 | 0.174 | -6.78 | 8% |
-| 20 | 新闻分 | 11 | -0.290 | 0.249 | -3.86 | 18% |
-| 20 | 技术分 | 12 | -0.213 | 0.189 | -3.91 | 17% |
-| 20 | Kronos分 | 12 | +0.010 | 0.208 | +0.17 | 42% |
-| 20 | 20日动量基线 | 12 | -0.164 | 0.262 | -2.17 | 25% |
+| 5 | 技术分 | 29 | -0.002 | 0.360 | -0.03 | 52% |
+| 5 | Kronos分 | 29 | +0.155 | 0.244 | +3.41 | 79% |
+| 5 | 20日动量基线 | 29 | -0.064 | 0.347 | -0.99 | 38% |
+| 20 | 综合分 | 14 | -0.293 | 0.200 | -5.49 | 14% |
+| 20 | 新闻分 | 13 | -0.255 | 0.243 | -3.79 | 15% |
+| 20 | 技术分 | 14 | -0.164 | 0.215 | -2.85 | 29% |
+| 20 | Kronos分 | 14 | -0.008 | 0.197 | -0.15 | 36% |
+| 20 | 20日动量基线 | 14 | -0.111 | 0.284 | -1.46 | 36% |
 | 60 | 全部信号 | 0 | 等待数据 | — | — | — |
 | 120 | 全部信号 | 0 | 等待数据 | — | — | — |
 
@@ -42,9 +42,9 @@
 
 | 后续交易日 | 有效预测日 | 高分1/3减低分1/3平均收益 | 价差>0占比 |
 | ---: | ---: | ---: | ---: |
-| 1 | 31 | -0.30% | 42% |
-| 5 | 27 | -1.18% | 52% |
-| 20 | 12 | -6.66% | 8% |
+| 1 | 32 | -0.29% | 41% |
+| 5 | 29 | -1.02% | 55% |
+| 20 | 14 | -5.84% | 7% |
 | 60 | 0 | 等待数据 | — |
 | 120 | 0 | 等待数据 | — |
 
@@ -54,15 +54,15 @@
 
 | 后续交易日 | 决策 | 观察 | 预测日 | 平均超额XBI | 90%区间 |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 1 | research-ready | 171 | 28 | +0.10% | [-0.57%, +0.69%] |
-| 1 | watch | 296 | 34 | -0.40% | [-1.18%, +0.37%] |
-| 1 | reject | 21 | 21 | -0.07% | [-0.78%, +0.53%] |
-| 5 | research-ready | 143 | 24 | -0.64% | [-2.25%, +0.92%] |
-| 5 | watch | 264 | 30 | -2.31% | [-3.98%, -0.49%] |
-| 5 | reject | 18 | 18 | +1.98% | [+0.71%, +3.13%] |
-| 20 | research-ready | 38 | 9 | -9.54% | [-15.79%, -3.77%] |
-| 20 | watch | 144 | 15 | -5.54% | [-8.55%, -2.20%] |
-| 20 | reject | 5 | 5 | +8.50% | [+5.32%, +11.29%] |
+| 1 | research-ready | 178 | 29 | +0.08% | [-0.56%, +0.66%] |
+| 1 | watch | 304 | 35 | -0.40% | [-1.13%, +0.32%] |
+| 1 | reject | 22 | 22 | -0.04% | [-0.70%, +0.55%] |
+| 5 | research-ready | 157 | 26 | -0.68% | [-2.11%, +0.78%] |
+| 5 | watch | 280 | 32 | -2.09% | [-3.75%, -0.41%] |
+| 5 | reject | 19 | 19 | +2.02% | [+0.78%, +3.12%] |
+| 20 | research-ready | 52 | 11 | -7.05% | [-12.55%, -2.34%] |
+| 20 | watch | 160 | 17 | -4.89% | [-7.84%, -1.67%] |
+| 20 | reject | 6 | 6 | +8.98% | [+5.99%, +11.33%] |
 | 60 | 等待数据 | 0 | 0 | 等待数据 | — |
 | 120 | 等待数据 | 0 | 0 | 等待数据 | — |
 
@@ -538,6 +538,9 @@
 ### GH · 2026-12-01 · 5日
 - 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（newswire (BioSpace), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
 
+### GH · 2026-12-01 · 20日
+- 2026-12-30 · Guardant Health to Participate in the 45th Annual J.P. Morgan Healthcare Conference（newswire (The Joplin Globe), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMikwJBVV95cUxOMWpxMXJ2NnREbmFkMVRzdDA5djNkOXd3bTYxczJsVDJ6UGVwSFA4ZXpGNnVzbWV4Y0FXSzNNZTM0dnZxcmk4N2V4UHNKa2dvR2wwM1FVbkJWS0NKbXM0eUpBVGJZakhEakQzT1YwZEdyLVh1cnVfYVRTaWNuV0ZWWHI5M0dNcURwTlkwZHZlZXBfSWpNb01oQnFTSnJlWmJEMTZDMXlzS2NLLXdhemZ3dmRYbS13cVlEY1ZmaVlkdEQwbVFXcm9PNDFoMkQ5cnRoZmUxUFdTdGJLM2pIZ3czX05UN2JScm1zblVnNWVrRy1fQ0s5N2h4dkdTU3llX1pmR05WS19fUkliTXRHczBSNUNWQQ?oc=5)）
+
 ### NVDA · 2026-12-01 · 1日
 - 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
 - 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
@@ -554,8 +557,30 @@
 - 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
 - 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
 
+### NVDA · 2026-12-01 · 20日
+- 2026-12-01 · Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)）
+- 2026-12-01 · NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex)）
+- 2026-12-01 · NVIDIA Open Models Advance Frontier for Enterprises and Industries（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)）
+- 2026-12-01 · NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers)）
+- 2026-12-01 · NVIDIA and US Technology Leaders Make Agents Faster and Safer（NVIDIA News，[来源](https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer)）
+- 2026-12-01 · The Jensen Huang and Nvidia controversy: A timeline of the scandal, resignation and congressional probe - Fox Business（Fox Business，[来源](https://news.google.com/rss/articles/CBMivwFBVV95cUxQaXZEdkg2c205UDNYMmU0V29iSFR1VTFmcVdseldyMTNwVGd6czBvSkNsNVZ6dWJFQ2t2cnZrRElmZnFGdGdsQ2ViRjN5R3RCVXlRejBsSTNva25OSkxjZWlYcEhWM1VGU2RnN3JYcWJJSmZKSmtKMUpORElPZjJvWEJOTzB0UTN4NjBfbGVydWF6djFTYUFpUkREWW4zZnBoanlUNE81eXJ2LVNjb2NsWVB1cGt3d19TNlFhSXVDRdIBxAFBVV95cUxOajdDaVA2OFR1YXF6emVxZE1lWVl3UzFCYTQ4ejVFWlhReHZrU2RFdVh4NE1KSS12VmRWSjQ1Q1VRaUVyMU5jbTV5TmhBZFN2VFhwX0dzYlpTLTE1RVFEbklQRno0b2dEMi0xWnhUWldDTFFDX2JYblRsQVBmQ3A3eDJuSjNEQVlMV1FLMS1WNDlXUi1OTjYtRXhoMndVQlJ2WklESDRiajZMRlZTcS14RFdIRjZXdFUzNDljUmU4cGdlUGlF?oc=5)）
+- 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
+
+### TEM · 2026-12-01 · 20日
+- 2026-12-02 · Jacob Mercer: Tempus AI Studies Selected for SABCS 2026 Poster Spotlight Presentations（newswire (Oncodaily), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMia0FVX3lxTE0yQV9zbjFTdUtfY0VqWF9TZ3lUU0tGOTdGUHVKSUhrNEtDTGNDRjJCUUMwSW1FZEVtWHp0WDE4eVFKcHZxT05XbWlyNjJlQzhybDVLTnpXTVU5Yk5zcGIxbWg5djhRdHAwaGNN?oc=5)）
+
+### CAI · 2026-12-02 · 20日
+- 2026-12-04 · Caris Life Sciences to Present Featured Research at the 2026 San Antonio Breast Cancer Symposium（newswire (PR Newswire), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdHJKSkEzSFZoRTFsUnFGUG1jamg0dVRUQVdDakxTdjZhQi1md1BKenpielRLWkthU0c5WkhNTG11RkRQNG9PT1hhYWltNHBLNzFjOWpQU0d2eDZFNUktYVFwV1Rvc2dab0piV0dXTFdHZmEtQjdycUVXVlNFTDVHWWF4OXpSRjNNLXpIQlVKanV4NEprdnpUQlQtSWNhd1RmVV82VDNZdVJNT04zaVh2TkpsX3NPd21xeE9KWHBsNGtZNS1IVDkxblBiRXV6NjFFNWc0Z2N1c0E1NHVNc3VxeTR1d29GQ00?oc=5)）
+- 2026-12-29 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WBOC TV), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxOX1pjSm95Y2ljUjI2a2kwM0xzcXBVYjJDYkZWSlgydzZCZGZ1T2I2QmdVTVktTXBVek5SSWd2RGV5X0lpVDNBS194VlRaWmZ0TFB6azZGUEdoazVEUnFLdjRqTy1jNk5rMmY0QUptLVdyTENNd29Cd1Y0OXdPWU53V05wQ05hZDMwcGtLbW5DMzA1eGlLeE1TYnIzMFBMVGlicHBCWGlqWUxqa1VFUUpLR1RpenhDM0w0Z2t4LWpUSjJBSzVraWhGVGN1aTViWEJQY3FqWW8tajFaRUY2dnpIT2U3anBEb3lQUWwtQy1YZGNMaGVWQTZqN0Y1bkN1a1lWb0lBczZYMUxDbzItdjU0T1JsakZYY21wWDZhTXdaY3FUT3pla3V5dEo2bw?oc=5)）
+
 ### GH · 2026-12-02 · 5日
 - 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（newswire (BioSpace), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
+
+### GH · 2026-12-02 · 20日
+- 2026-12-30 · Guardant Health to Participate in the 45th Annual J.P. Morgan Healthcare Conference（newswire (The Joplin Globe), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMikwJBVV95cUxOMWpxMXJ2NnREbmFkMVRzdDA5djNkOXd3bTYxczJsVDJ6UGVwSFA4ZXpGNnVzbWV4Y0FXSzNNZTM0dnZxcmk4N2V4UHNKa2dvR2wwM1FVbkJWS0NKbXM0eUpBVGJZakhEakQzT1YwZEdyLVh1cnVfYVRTaWNuV0ZWWHI5M0dNcURwTlkwZHZlZXBfSWpNb01oQnFTSnJlWmJEMTZDMXlzS2NLLXdhemZ3dmRYbS13cVlEY1ZmaVlkdEQwbVFXcm9PNDFoMkQ5cnRoZmUxUFdTdGJLM2pIZ3czX05UN2JScm1zblVnNWVrRy1fQ0s5N2h4dkdTU3llX1pmR05WS19fUkliTXRHczBSNUNWQQ?oc=5)）
+
+### NVDA · 2026-12-02 · 20日
+- 2026-12-12 · Nvidia Cuts Jensen Huang’s Salary to $1 After Affair Scandal and Brief Resignation - Yahoo Finance（Yahoo Finance，[来源](https://news.google.com/rss/articles/CBMinAFBVV95cUxNUVdpLTN2OGtDTDNzM0ZPaTRRV3lOWGowdHM3UzBZelZJWW1JQmtHX3JOU2RjLTg1VVpOVmlCRGhUd3QwTmFmUEZLRTctS1dVR25mMER4cFBYMU5LUXJ1VlM3cW5ENkFQZUlrZEJIZVkxOG1DTzl2X3EtUjR3MXlnUlNwSFVYc1pweEJCMjRmQUpBanU5Y0dFbDVrLTI?oc=5)）
 
 ### GH · 2026-12-03 · 5日
 - 2026-12-07 · Guardant Health Highlights Depth of Breast Cancer Research with 29 Abstracts at the 2026 San Antonio Breast Cancer Symposium（newswire (BioSpace), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbFI4OU5TUWNHTFNmQVc2aHdSaldxRDhRYVJsZnBSSXQ1bTRzcUxrN0dkTEY2cmN6ZGlOQVo2OHZTaHFNOU1HZnhlUnhRMVh3UXVUNFItVnlqSVhaUGRobXR5dWlna3JVRFlRTHZ0d3RnSjV0NWhoUDZfUGJTQkFnUkoyOU1aZXdqY2Zfc18wTzlDdjhrUzBWOHpoS0FuZnczTm9ObDVERjZVclo1cVNGX2JsWjZxX2pDMEZtak1YSWZDU2Ffak9aazFpbjF4aG5SVHh5Zy1nM1VHVFc3ZlZvVXNYNUdVSTktQnU0SXVRUnlRay16LWFv?oc=5)）
@@ -580,3 +605,9 @@
 
 ### CAI · 2026-12-18 · 1日
 - 2026-12-18 · Caris Life Sciences to Present Six Oncology Studies Utilizing Proprietary Multimodal Data at the AACR Annual Meeting 2026（newswire (WFMZ.com), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMiqwJBVV95cUxQNFBmUmN2cDIxT1h0SDlOazRrZTVJb0NvMjB1NkxNbTc5Q0l2Y3ZPam1vZmJ6MVZZLW9BUEpYMWVSMktLbU40NVZYTW8zSHMzV2ROdnBFNnFDa2h4Uk04aVZBMFpuUFZSREpVd05Day03cmFvZDlqN0pHamd4cHFFaXJwWnBvc3MtU2xwS2NMUFlucXo2b29Zc19RLVNPWTA0Umd4bHdWZHIzanY2TUViSFpwbXRfenBlMlI2eGNTcm5jVjVfMHhFYXladlNjMWNqaTJHQ1MtcFVCNC1NREFrdVdVYzNvd0lxV09neTBOQnk3RkMwUVdGdnZHMzZqLTRmQnVST1NoWHNxNU10S3gxSHd4YmZlaDZ2b1k3YkI3eXFZdXhRR0VnZU9vaw?oc=5)）
+
+### GH · 2026-12-22 · 5日
+- 2026-12-30 · Guardant Health to Participate in the 45th Annual J.P. Morgan Healthcare Conference（newswire (The Joplin Globe), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMikwJBVV95cUxOMWpxMXJ2NnREbmFkMVRzdDA5djNkOXd3bTYxczJsVDJ6UGVwSFA4ZXpGNnVzbWV4Y0FXSzNNZTM0dnZxcmk4N2V4UHNKa2dvR2wwM1FVbkJWS0NKbXM0eUpBVGJZakhEakQzT1YwZEdyLVh1cnVfYVRTaWNuV0ZWWHI5M0dNcURwTlkwZHZlZXBfSWpNb01oQnFTSnJlWmJEMTZDMXlzS2NLLXdhemZ3dmRYbS13cVlEY1ZmaVlkdEQwbVFXcm9PNDFoMkQ5cnRoZmUxUFdTdGJLM2pIZ3czX05UN2JScm1zblVnNWVrRy1fQ0s5N2h4dkdTU3llX1pmR05WS19fUkliTXRHczBSNUNWQQ?oc=5)）
+
+### GH · 2026-12-30 · 1日
+- 2026-12-30 · Guardant Health to Participate in the 45th Annual J.P. Morgan Healthcare Conference（newswire (The Joplin Globe), not SEC-verified，[来源](https://news.google.com/rss/articles/CBMikwJBVV95cUxOMWpxMXJ2NnREbmFkMVRzdDA5djNkOXd3bTYxczJsVDJ6UGVwSFA4ZXpGNnVzbWV4Y0FXSzNNZTM0dnZxcmk4N2V4UHNKa2dvR2wwM1FVbkJWS0NKbXM0eUpBVGJZakhEakQzT1YwZEdyLVh1cnVfYVRTaWNuV0ZWWHI5M0dNcURwTlkwZHZlZXBfSWpNb01oQnFTSnJlWmJEMTZDMXlzS2NLLXdhemZ3dmRYbS13cVlEY1ZmaVlkdEQwbVFXcm9PNDFoMkQ5cnRoZmUxUFdTdGJLM2pIZ3czX05UN2JScm1zblVnNWVrRy1fQ0s5N2h4dkdTU3llX1pmR05WS19fUkliTXRHczBSNUNWQQ?oc=5)）

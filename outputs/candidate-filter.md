@@ -2,15 +2,15 @@
 
 > 92 家有 Serenity 门槛审阅的公司中，39 家通过全部检查，进入深审名单。首个未通过的检查：ai_product 38, hard_evidence 2, tradable 11, survivable 2, value_chain 0。
 
-## 深审队列（市值 ≤ $20B，按 Serenity 完整度取前 15）
+## 深审队列（市值 ≤ $20B，按 Serenity 完整度取前 20）
 
 | 公司 | 轨道 | 产业链位置 | AI 判断 | 硬证据 | Serenity 完整度 |
 |---|---|---|---|---|---:|
 | CAI · Caris Life Sciences, Inc. | ai | Diagnostics | AI is core (medical_decision) | revenue $1,048M a year | 95 |
-| CARL · CARLSMED, INC. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $86M a year | 95 |
+| CBLL · Ceribell, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $109M a year | 95 |
+| GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $167M a year | 95 |
 | SOPH · SOPHiA GENETICS SA | ai | Diagnostics | AI is core (medical_decision) | revenue $77M a year | 90 |
-| CBLL · Ceribell, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $109M a year | 90 |
-| GRAL · GRAIL, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $167M a year | 90 |
+| CARL · CARLSMED, INC. | ai | Imaging & devices | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $86M a year | 90 |
 | HTFL · Heartflow, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $239M a year | 90 |
 | RXRX · RECURSION PHARMACEUTICALS, INC. | ai | Diagnostics | AI is core (research_development) | revenue $74M a year; registered clinical trial | 90 |
 | OABI · OmniAb, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $40M a year | 87 |
@@ -18,11 +18,16 @@
 | FRNM · Freenome, Inc. | ai | Diagnostics | AI is core (research_development) | FDA-cleared AI device | 85 |
 | IAM · Iambic Therapeutics, Inc. | ai | Clinical data & software | AI is core (research_development) | revenue $46M a year; pharma deal or IND; registered clinical trial | 85 |
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
-| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $123M a year | 77 |
+| BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $123M a year | 82 |
+| NRIX · Nurix Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $84M a year | 82 |
 | HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $801M a year | 77 |
 | BRKR · BRUKER CORP | ai | Imaging & devices | AI is feature (research_development) | FDA-cleared AI device; revenue $3,513M a year | 77 |
+| IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $854M a year | 77 |
+| ODTX · Odyssey Therapeutics, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 77 |
+| CV · CapsoVision, Inc | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $14M a year | 72 |
+| GENB · Generate Biomedicines, Inc. | ai | Diagnostics | AI is core (research_development) | revenue $17M a year; pharma deal or IND | 69 |
 
-通过但不在队列（大公司作对标，或完整度排在后面）：GLUE, ODTX, GEHC, GENB, ISRG, PBLS, XRAY, PRCT, CV, IRTC, NRIX, IRD, MGTX, JANX, NVCT, CBIO, DCTH, MRNA, RMD, CGEM, TECX, MDT, ALEC, PHG
+通过但不在队列（大公司作对标，或完整度排在后面）：GLUE, GEHC, ISRG, PBLS, XRAY, PRCT, IRD, MGTX, JANX, NVCT, CBIO, DCTH, MRNA, RMD, CGEM, TECX, MDT, ALEC, PHG
 
 ## 未通过
 
