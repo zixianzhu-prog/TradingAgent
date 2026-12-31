@@ -3,6 +3,9 @@
 Every ticket is frozen in state/daily-snapshots/ the day it is issued. This page only reads those snapshots:
   * Agent picks: each company from the first day it appeared as a paper buy or starter, bought at the next close.
   * Control (pre-registered 2026-12-20): each company from the first day it appeared as "wait" (never a buy before).
+  * AI-medicine pool (pre-registered 2026-12-31): each company from the first day it passed the candidate filter, picks
+    included, the live version of the backtest's candidate pool. Compared only with picks first visible on or after
+    the pool's first snapshot, so both groups cover the same days: picks minus pool is the selection part.
   * Funds: 13F new positions (state/fund-13f-history.json) made public since FUND_START, bought at the
     next close after the 13F went public.
 All measured to the latest close as excess return over XBI over the same days. Figures are interim until 120
@@ -49,6 +52,18 @@ def first_days(snap_dir: Path = SNAPS) -> tuple[dict, dict, dict, str | None]:
     return picks, waits, latest, start
 
 
+def first_pool_days(snap_dir: Path = SNAPS) -> dict:
+    pool = {}
+    for path in sorted(snap_dir.glob("*.json")):
+        try:
+            snap = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for t in snap.get("pool") or []:
+            pool.setdefault(t, {"ticker": t, "visible": snap.get("date") or path.stem, "action": "pool", "limit": None})
+    return pool
+
+
 def measure(row: dict, series: dict, xbi: dict) -> dict:
     xdays = sorted(d for d in xbi if d > row["visible"])
     if not series or not xdays:
@@ -73,7 +88,8 @@ def summary(rows: list[dict]) -> dict:
             "matured": sum(1 for r in rows if (r.get("sessions") or 0) >= HORIZON)}
 
 
-def build(px: dict, funds: list[dict], picks: dict, waits: dict, latest: dict, start: str | None, paper: dict | None) -> dict:
+def build(px: dict, funds: list[dict], picks: dict, waits: dict, latest: dict, start: str | None, paper: dict | None,
+          pool: dict | None = None) -> dict:
     xbi = px.get("XBI", {})
     rows = [{**r, "now": latest.get(r["ticker"]), **measure(r, px.get(r["ticker"], {}), xbi)}
             for r in sorted(picks.values(), key=lambda r: (r["visible"], r["ticker"]))]
@@ -83,6 +99,15 @@ def build(px: dict, funds: list[dict], picks: dict, waits: dict, latest: dict, s
     out = {"generatedAt": datetime.now(timezone.utc).isoformat(), "since": start, "horizon": HORIZON, "minN": MIN_N,
            "agent": summary(rows), "waits": summary(wrows), "funds": summary(frows),
            "picks": rows, "waitRows": wrows, "fundCount": len(frows)}
+    if pool:
+        pstart = min(r["visible"] for r in pool.values())
+        prow = [{**r, "now": latest.get(r["ticker"]), **measure(r, px.get(r["ticker"], {}), xbi)}
+                for r in sorted(pool.values(), key=lambda r: (r["visible"], r["ticker"]))]
+        same = [r for r in rows if r["visible"] >= pstart]
+        a, p = summary(same), summary(prow)
+        out["pool"] = {"since": pstart, **p, "agentSamePeriod": a,
+                       "selection": round(a["median"] - p["median"], 4) if a["median"] is not None and p["median"] is not None else None}
+        out["poolRows"] = prow
     if paper:
         out["paper"] = {k: paper.get(k) for k in ("status", "excessXbi", "minimumSessions")}
         out["paper"]["sessions"] = (paper.get("agent") or {}).get("sessions")
@@ -119,6 +144,11 @@ def render(o: dict) -> str:
              f"| Agent 模拟买入/试探仓 | {a['n']} | {pct(a['median'])} | {pct(a['hit'])[1:] if a['hit'] is not None else '—'} | {a['matured']} |",
              f"| 对照：等待中的公司 | {w['n']} | {pct(w['median'])} | {pct(w['hit'])[1:] if w['hit'] is not None else '—'} | {w['matured']} |",
              f"| 专业基金同期新建仓 | {f['n']} | {pct(f['median'])} | {pct(f['hit'])[1:] if f['hit'] is not None else '—'} | {f['matured']} |", ""]
+    if o.get("pool"):
+        p, s = o["pool"], o["pool"]["agentSamePeriod"]
+        lines += [f"AI 医疗候选池对照（{p['since']} 起，预注册于 2026-12-31）：每家通过候选过滤器的公司从第一次出现的下一个收盘价起算，"
+                  f"共 {p['n']} 家，至今中位数相对 XBI {pct(p['median'])}；同期第一次出现的 Agent 买入/试探仓 {s['n']} 家，{pct(s['median'])}；"
+                  f"差值（选股部分）{pct(p.get('selection'))}。满 120 个交易日、两组各至少 {o['minN']} 个成熟样本再读。", ""]
     if o.get("paper") and o["paper"].get("excessXbi") is not None:
         p = o["paper"]
         lines += [f"纸面组合（按限价单成交、含止盈规则）：相对 XBI {pct(p['excessXbi'])}，状态：{p.get('status')}。", ""]
@@ -137,10 +167,11 @@ def main() -> None:
     picks, waits, latest, start = first_days()
     hist = json.loads(FUNDS.read_text(encoding="utf-8"))
     funds = [e for e in hist.get("events", []) if e["visible"] >= FUND_START and e.get("ticker")]
-    tickers = sorted(set(picks) | set(waits) | {e["ticker"] for e in funds})
+    pool = first_pool_days()
+    tickers = sorted(set(picks) | set(waits) | set(pool) | {e["ticker"] for e in funds})
     px = fetch_prices(tickers, FUND_START)
     paper = json.loads(PAPER.read_text(encoding="utf-8")) if PAPER.exists() else None
-    out = build(px, funds, picks, waits, latest, start, paper)
+    out = build(px, funds, picks, waits, latest, start, paper, pool)
     OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     OUT_MD.write_text(render(out), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("since", "agent", "waits", "funds")}, ensure_ascii=False))

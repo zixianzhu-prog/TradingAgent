@@ -2,6 +2,15 @@
 set -eu
 
 PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# Integrity check: on 2026-12-29 this script was silently replaced by an old copy (no SEC contact check, TradingAgents on,
+# steps missing). Run only the committed version; SKIP_INTEGRITY_CHECK=1 runs a deliberate uncommitted edit.
+if [ "${SKIP_INTEGRITY_CHECK:-0}" != "1" ] && command -v git >/dev/null 2>&1 && git -C "$PROJECT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+  if ! git -C "$PROJECT_DIR" diff --quiet HEAD -- run-daily-investment-agent.sh scripts/run_daily_scheduled.sh; then
+    echo "Daily agent stopped: run-daily-investment-agent.sh or scripts/run_daily_scheduled.sh differs from the committed version." >&2
+    echo "Check 'git diff HEAD -- run-daily-investment-agent.sh'; restore with 'git checkout HEAD -- <file>', or commit the change." >&2
+    exit 2
+  fi
+fi
 AGENT_MODE=${AGENT_MODE:-collect}
 case "$AGENT_MODE" in
   collect|deep) ;;
@@ -468,8 +477,8 @@ PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/real_portfolio.py || not
 if [ "$AGENT_MODE" = "deep" ]; then
   PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/candidate_filter.py --model "${CLAUDE_EXTRACT_MODEL:-sonnet}" \
     || note_fail "Candidate filter failed; keeping the last result"
-  # A queued company needs a citation-checked memo before the rubric re-grades can read it; up to SERENITY_MEMO_MAX (default 3) new ones per run.
-  NEW_MEMOS=$(python3 -c "import json,os;c=json.load(open('state/serenity-claude-citations.json'))['companies'];q=json.load(open('state/candidate-filter.json')).get('deepReview',[]);print(' '.join([t for t in q if t not in c][:int(os.environ.get('SERENITY_MEMO_MAX','3'))]))" 2>/dev/null || true)
+  # A queued company needs a citation-checked memo before the rubric re-grades can read it; up to SERENITY_MEMO_MAX (default 5) new ones per run.
+  NEW_MEMOS=$(python3 -c "import json,os;c=json.load(open('state/serenity-claude-citations.json'))['companies'];q=json.load(open('state/candidate-filter.json')).get('deepReview',[]);print(' '.join([t for t in q if t not in c][:int(os.environ.get('SERENITY_MEMO_MAX','5'))]))" 2>/dev/null || true)
   if [ -n "$NEW_MEMOS" ]; then
     PYTHONPATH=scripts python3 scripts/claude_serenity_memo.py --tickers $NEW_MEMOS --model "${CLAUDE_REVIEW_MODEL:-sonnet}" \
       || note_fail "Serenity memo for new queue names failed"
@@ -481,10 +490,10 @@ fi
 PYTHONPATH=scripts ai-fund-lab/.venv/bin/python scripts/ticket_ledger.py || note_fail "ticket ledger skipped"
 write_status "finishing"  # the final page build shows any soft failures recorded so far
 # Is every source on schedule? A stale price, ticket, gate or news feed puts a red alert at the top of the page.
-# New names reach the hard filter only after a Serenity review. Each deep run reviews up to SERENITY_NEW_MAX (default 3)
+# New names reach the hard filter only after a Serenity review. Each deep run reviews up to SERENITY_NEW_MAX (default 5)
 # queued companies that have none yet (screen shortlist, small caps, new listings). Set RUN_CLAUDE_SERENITY_REVIEW=0 to skip.
 if [ "$AGENT_MODE" = "deep" ] && [ "${RUN_CLAUDE_SERENITY_REVIEW:-1}" = "1" ]; then
-  if PYTHONPATH=scripts python3 scripts/claude_serenity_review.py --source all --new-only --max "${SERENITY_NEW_MAX:-3}" \
+  if PYTHONPATH=scripts python3 scripts/claude_serenity_review.py --source all --new-only --max "${SERENITY_NEW_MAX:-5}" \
        --model "${CLAUDE_REVIEW_MODEL:-sonnet}"; then
     ./scripts/finalize_codex_serenity.sh state/serenity-claude-queue-response.json || note_fail "Import of new Serenity reviews failed"
   fi

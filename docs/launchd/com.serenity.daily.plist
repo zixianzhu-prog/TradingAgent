@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily run at 09:07 local time. No secrets here: scripts/run_daily_scheduled.sh reads them from the Keychain.
+     Install:   cp docs/launchd/com.serenity.daily.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.serenity.daily.plist
+     Remove:    launchctl unload ~/Library/LaunchAgents/com.serenity.daily.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.serenity.daily</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>/Users/rezz/Documents/Codex/2026-10-27/x20-wps-highlight/scripts/run_daily_scheduled.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>7</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/serenity-daily-launchd.log</string>
+  <key>StandardErrorPath</key><string>/tmp/serenity-daily-launchd.log</string>
+</dict>
+</plist>

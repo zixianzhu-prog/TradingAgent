@@ -283,9 +283,20 @@ def signal_candidates(signals: dict, known: set[str]) -> list[dict]:
     return list(out.values())
 
 
-def build(screen: dict, fetch: bool, price_fn=prices, signals: dict | None = None) -> dict:
+def keep_platform_label(rows: list[dict], previous: dict[str, str]) -> None:
+    """A company that drops off the AI screen and comes back through an 8-K signal gets its label from the SIC code,
+    which cannot tell a discovery platform from a one-drug developer. Keep the earlier platform label
+    (GLUE 2026-12-30: "Drug discovery" -> "Drug developer" moved its order range from net cash to one-asset rNPV)."""
+    for r in rows:
+        if r["segment"] == "Drug developer" and previous.get(r["ticker"]) == "Drug discovery":
+            r["segment"] = "Drug discovery"
+
+
+def build(screen: dict, fetch: bool, price_fn=prices, signals: dict | None = None,
+          previous: dict[str, str] | None = None) -> dict:
     candidates = {r["ticker"]: r for r in screen["companies"] if r.get("ticker")}
     extra = signal_candidates(signals or {}, set(candidates))
+    keep_platform_label(extra, previous or {})
     candidates.update({r["ticker"]: r for r in extra})
     screen = {**screen, "companies": screen["companies"] + extra}
     ciks = {}
@@ -378,7 +389,13 @@ def main() -> None:
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     signals = json.loads(SIGNALS.read_text(encoding="utf-8")) if SIGNALS.exists() else None
-    payload = build(json.loads(SCREEN.read_text(encoding="utf-8")), fetch=not args.offline, signals=signals)
+    previous = {}
+    if OUTPUT.exists():
+        try:
+            previous = {r["ticker"]: r.get("segment") for r in json.loads(OUTPUT.read_text(encoding="utf-8")).get("companies", [])}
+        except (ValueError, KeyError):
+            previous = {}
+    payload = build(json.loads(SCREEN.read_text(encoding="utf-8")), fetch=not args.offline, signals=signals, previous=previous)
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(report(payload), encoding="utf-8")
     print(f"{len(payload['companies'])} companies under $1B: {payload['byStage']}; skipped {len(payload['skipped'])}")

@@ -69,3 +69,10 @@ def test_first_patient_dosed_is_a_stage_signal_and_unknown_kinds_are_skipped():
     out = scs.signal_candidates(sig, set())
     assert [r["ticker"] for r in out] == ["AAA"]
     assert out[0]["signals"][0]["text"].startswith("First patient dosed: AB-101")
+
+
+def test_signal_row_keeps_an_earlier_platform_label():
+    rows = [{"ticker": "GLUE", "segment": "Drug developer"}, {"ticker": "NEW", "segment": "Drug developer"},
+            {"ticker": "DEV", "segment": "Drug developer"}]
+    scs.keep_platform_label(rows, {"GLUE": "Drug discovery", "DEV": "Drug developer"})
+    assert [r["segment"] for r in rows] == ["Drug discovery", "Drug developer", "Drug developer"]

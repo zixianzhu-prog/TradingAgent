@@ -69,11 +69,12 @@ def test_registered_studies_count_any_phase(monkeypatch, tmp_path):
 
 def test_queue_keeps_slots_for_names_never_regraded():
     import candidate_filter as cf
-    passed = [{"ticker": f"T{i}", "track": "ai", "marketCapM": 500} for i in range(17)] + [{"ticker": "NEW", "track": "ai", "marketCapM": 900}]
-    regraded = {f"T{i}" for i in range(17)}
+    n = cf.QUEUE_SIZE
+    passed = [{"ticker": f"T{i}", "track": "ai", "marketCapM": 500} for i in range(n + 2)] + [{"ticker": "NEW", "track": "ai", "marketCapM": 900}]
+    regraded = {f"T{i}" for i in range(n + 2)}
     q = cf.deep_review_queue(passed, regraded)
-    assert q[:15] == [f"T{i}" for i in range(15)] and q[15:] == ["NEW"]
-    assert cf.deep_review_queue(passed) == [f"T{i}" for i in range(15)]   # old behaviour without the re-grade set
+    assert q[:n] == [f"T{i}" for i in range(n)] and q[n:] == ["NEW"]
+    assert cf.deep_review_queue(passed) == [f"T{i}" for i in range(n)]   # old behaviour without the re-grade set
 
 
 def test_micro_tradability_requires_source_and_20_day_volume():
@@ -87,7 +88,7 @@ def test_micro_tradability_requires_source_and_20_day_volume():
 
 def test_ties_at_the_cut_off_go_to_incumbents():
     import candidate_filter as cf
-    passed = [{"ticker": f"T{i:02d}", "track": "ai", "marketCapM": 500, "completeness": 90} for i in range(14)]
+    passed = [{"ticker": f"T{i:02d}", "track": "ai", "marketCapM": 500, "completeness": 90} for i in range(cf.QUEUE_SIZE - 1)]
     tied = [{"ticker": t, "track": "ai", "marketCapM": 500, "completeness": 77} for t in ("BFLY", "HNGE")]
     incumbents = {"HNGE"}
     ordered = passed + sorted(tied, key=lambda c: (-c["completeness"], c["ticker"] not in incumbents, c["ticker"]))

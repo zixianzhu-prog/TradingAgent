@@ -65,6 +65,8 @@ def snapshot(state: Path, day: str) -> dict:
         "mgmt": [{k: e.get(k) for k in ("id", "ticker", "date", "kind", "level", "quote", "url", "source")} for e in mgmt],
         "highFilings": [{k: a.get(k) for k in ("ticker", "form", "date", "label", "url", "accession")} for a in alerts],
         "researchReady": sorted(t for t, c in companies.items() if c.get("serenity") == "research-ready"),
+        # AI-medicine candidate pool (passed the candidate filter): the live benchmark for the agent's picks (pre-registered 2026-12-31)
+        "pool": sorted(t for t, c in companies.items() if c.get("pass")),
         "tickets": {t["ticker"]: {"action": t.get("action"), "limit": t.get("limitPrice"), "price": t.get("price")} for t in tickets},
         "gates": {t: {g: {"status": v.get("status"), "reason": (v.get("reason") or "")[:140]} for g, v in (cites.get(t) or {}).get("gates", {}).items()}
                   for t in sorted(watched) if t in cites},

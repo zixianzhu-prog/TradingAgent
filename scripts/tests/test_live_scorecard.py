@@ -20,3 +20,20 @@ def test_measure_from_next_close():
     s = {"2026-11-30": 9, "2026-12-01": 10, "2026-12-02": 12}
     m = ls.measure({"visible": "2026-11-30"}, s, xbi)
     assert m["entry"] == "2026-12-01" and m["excess"] == 0.1 and m["sessions"] == 1
+
+
+def test_pool_group_compares_only_picks_from_the_same_period(tmp_path):
+    snaps = [("2026-11-30", {"tickets": {"A": {"action": "buy"}}}),
+             ("2026-12-01", {"tickets": {"A": {"action": "buy"}, "B": {"action": "buy"}}, "pool": ["A", "B", "C"]})]
+    for d, s in snaps:
+        (tmp_path / f"{d}.json").write_text(json.dumps({"date": d, **s}))
+    picks, waits, latest, start = ls.first_days(tmp_path)
+    pool = ls.first_pool_days(tmp_path)
+    assert {t: r["visible"] for t, r in pool.items()} == {"A": "2026-12-01", "B": "2026-12-01", "C": "2026-12-01"}
+    days = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"]
+    px = {"XBI": dict(zip(days, [100, 100, 100, 100])), "A": dict(zip(days, [10, 10, 10, 13])),
+          "B": dict(zip(days, [10, 10, 10, 12])), "C": dict(zip(days, [10, 10, 10, 9]))}
+    out = ls.build(px, [], picks, waits, latest, start, None, pool)
+    assert out["pool"]["agentSamePeriod"]["n"] == 1  # A was a pick before the pool began; only B counts
+    assert out["pool"]["n"] == 3 and out["pool"]["median"] == 0.2 and out["pool"]["selection"] == 0.0
+    assert "候选池对照" in ls.render(out)
