@@ -76,7 +76,7 @@
 | QTI · QT IMAGING HOLDINGS, INC. | market value $26M, $0.1M a day |
 | RMTX · Remix Therapeutics, Inc. | AI is none (none) |
 | RNA · Atrium Therapeutics, Inc. | market value $141M, $2.0M a day |
-| RNLXY · Renalytix plc | market value $47M, $0.0M a day |
+| RNLXY · Renalytix plc | market value $46M, $0.0M a day |
 | RYTM · RHYTHM PHARMACEUTICALS, INC. | AI is marketing (none) |
 | SCTX · Scribe Therapeutics, Inc. | AI is feature (research_development) |
 | SDGR · Schrodinger | AI is feature (research_development) |

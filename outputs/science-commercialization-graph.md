@@ -6,9 +6,9 @@
 
 | 公司 | 科研 | 研究者/公司 | 专利/许可 | 融资 | 13D/G股东 | 药企付费/合作 | IND/临床 | SEC收入 | 当前结论 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| NTRA | 1 | 112 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
+| NTRA | 1 | 119 | 0 | 0 | 8 | 0 | 0 | 1 | commercial-signal-with-ownership-gap |
 | RXRX | 1 | 2 | 14 | 1 | 8 | 0 | 3 | 1 | ownership-and-company-revenue-verified |
-| ALEC | 1 | 5 | 5 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
+| ALEC | 1 | 5 | 6 | 1 | 8 | 2 | 0 | 0 | ownership-and-pharma-validated |
 | TECX | 0 | 0 | 17 | 1 | 3 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | IRD | 0 | 0 | 8 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | ABCL | 1 | 6 | 3 | 1 | 2 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
@@ -17,7 +17,7 @@
 | ELOX | 1 | 2 | 2 | 1 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | HURA | 1 | 1 | 9 | 1 | 2 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | PRME | 0 | 0 | 11 | 1 | 3 | 0 | 0 | 0 | science-linked |
-| IONS | 0 | 11 | 0 | 3 | 0 | 0 | 0 | 0 | science-linked |
+| IONS | 0 | 12 | 0 | 2 | 0 | 0 | 0 | 0 | science-linked |
 | SDGR | 1 | 1 | 2 | 1 | 6 | 0 | 2 | 1 | ownership-and-company-revenue-verified |
 | ANTX | 0 | 0 | 4 | 0 | 8 | 0 | 1 | 0 | clinical-signal-with-ownership-gap |
 | BIOA | 1 | 3 | 0 | 1 | 8 | 0 | 0 | 0 | science-linked |
@@ -97,13 +97,13 @@
 
 **已核验证据**
 - [OpenAlex company institution](https://doi.org/10.1038/s41591-024-03254-6) · company_authored_research：664 papers since 2023-12-31 list Natera (United States) as an author institution; most cited: ctDNA-based molecular residual disease and survival in resectable colorectal cancer
-- [OpenAlex author affiliation](https://doi.org/10.1038/s41467-026-79121-4) · researcher_company_affiliation：Bin Hu is affiliated with Jinhua Central Hospital on A subspecialty diagnostic system powered by self-supervised learning for cervical histopathology
-- [OpenAlex author affiliation](https://doi.org/10.1038/s41467-026-79121-4) · researcher_company_affiliation：Hanzhong Liu is affiliated with The Central Hospital of Xiao gan on A subspecialty diagnostic system powered by self-supervised learning for cervical histopathology
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Baicheng Guo is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Mingliang Ying is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaoxiao Cai is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Cang Li is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
-- [OpenAlex author affiliation](https://doi.org/10.3389/fradi.2026.1921130) · researcher_company_affiliation：Xiaojun Chen is affiliated with Jinhua Central Hospital on Development and validation of a radiomics-based model for the preoperative prediction of microvascular invasion in hepatocellular carcinoma
+- [OpenAlex author affiliation](https://doi.org/10.32604/or.2026.089593) · researcher_company_affiliation：Andrés Coca Pelaz is affiliated with Hospital Universitario Central de Asturias on Epigenetic Dysregulation in Thyroid Cancer: From Molecular Mechanisms to Precision Oncology
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Lulu Gai is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Haiming Cao is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Yudong Yan is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Kaifeng Wang is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Wenzheng LYU is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
+- [OpenAlex author affiliation](https://doi.org/10.3389/fmed.2026.2036289) · researcher_company_affiliation：Xiaoxiao Li is affiliated with Shengli Oilfield Central Hospital on Single-phase contrast-enhanced MRI habitat radiomics for predicting invasive upstaging in biopsy-diagnosed ductal carcinoma in situ
 
 ## RXRX · Recursion Pharmaceuticals
 
@@ -306,6 +306,7 @@
 - 缺经 SEC/XBRL 核验的收入证据
 
 **已核验证据**
+- [OpenAlex author affiliation](https://doi.org/10.36348/sjodr.2026.v11i12.006) · researcher_company_affiliation：Swapna Honwad is affiliated with KMCT Group of Educational Institutions on Liquid Biopsy in Cancer Diagnosis: Emerging Biomarkers, Clinical Applications and Future Perspectives
 - [OpenAlex author affiliation](https://doi.org/10.3390/app162412184) · researcher_company_affiliation：Ahmed Abdulhasan Al-Fatlawi is affiliated with University of Information Technology and Communications on Hierarchical Communication-Efficient Federated Learning for Multimodal Medical Report Generation with Missing Modalities
 - [OpenAlex author affiliation](https://doi.org/10.1007/s11547-026-02321-x) · researcher_company_affiliation：Tadashi Watabe is affiliated with Institute for Radiation Sciences, The University of Osaka on Delayed phase imaging in abdominal CT: current clinical impact and future directions from dual-energy to photon-counting technologies
 - [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefaan S. P. Hessmann is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
@@ -313,7 +314,6 @@
 - [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Stefan Gugler is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
 - [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Michael Plainer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
 - [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Klaus Robert Müller is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
-- [OpenAlex author affiliation](https://doi.org/10.1088/2632-2153/aec2a2) · researcher_company_affiliation：Niklas W. A. Gebauer is affiliated with Berlin Institute for the Foundations of Learning and Data on Generative pseudo-force fields for molecular generation
 
 ## SDGR · Schrodinger
 
@@ -348,7 +348,7 @@
 - [SEC 10-K](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · license：In October 2023, we announced an exclusive license agreement with the University of Georgia Research Foundation to advance the development of AN2-502998, originally discovered by researchers at Anacor, in close collaboration with the University of Georgia.
 - [SEC filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526110693/antx-20251231.htm) · exclusive_license：We have sublicensed certain patents from Anacor that are owned, maintained and prosecuted by GlaxoSmithKline plc (“GSK”).
 - [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/76430/11) · uspto_assignment：USPTO recorded assignment 076430/0011 from PHARMARON, INC. to AN2 THERAPEUTICS, INC. on 2026-10-19
-- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71938/87) · uspto_assignment：USPTO recorded assignment 071938/0087 from CHANDA, SANJAY; HERNANDEZ, VINCENT S.; STEFANAKIS, RIANNA; ALLEY, DICKON; LUNDE, CHRIS to AN2 THERAPEUTICS, INC. on 2025-08-05
+- [USPTO Assignment Center](https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71938/57) · uspto_assignment：USPTO recorded assignment 071938/0057 from BOYER, SERGE; HERNANDEZ, VINCENT S.; IRONSIDE, MIKE to AN2 THERAPEUTICS, INC. on 2025-08-05
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000183194226000048/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Commodore Capital LP reported beneficial ownership of 9.9% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000110465926127408/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Coastlands Capital LP reported beneficial ownership of 9.99% on SCHEDULE 13G/A.
 - [SEC beneficial ownership filing](https://www.sec.gov/Archives/edgar/data/1880438/000119312526461157/xslSCHEDULE_13G_X02/primary_doc.xml) · schedule_13g：Eric Easom reported beneficial ownership of 6.2% on SCHEDULE 13G/A.

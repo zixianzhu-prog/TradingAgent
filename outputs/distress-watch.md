@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2026-12-31。
+检查日期：2027-01-01。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the
@@ -12,8 +12,12 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 
 | 公司 | 动作 | 在限价以内 | 提醒 | 现金跑道（月） | 收入增速 |
 |---|---|---|---|---:|---:|
+| CV | wait | — | 持续经营存疑 | — | +1% |
+| GENB | wait | — | 持续经营存疑、收入下滑 | 19 | -56% |
 | IRD | wait | 否 | 收入下滑 | 21 | -63% |
+| NRIX | wait | — | 持续经营存疑 | — | +54% |
 | OABI | wait | 否 | 收入下滑 | — | -29% |
+| ODTX | wait | — | 收入下滑 | 30 | -100% |
 | ABCL | wait | 否 | — | — | +19% |
 | BFLY | wait | 否 | — | 35 | +19% |
 | BRKR | wait | 否 | — | — | +2% |
@@ -26,10 +30,11 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | GH | wait | 否 | — | 132 | +33% |
 | GLUE | wait | 否 | — | 42 | +64% |
 | GRAL | wait | 否 | — | 30 | +4% |
-| HNGE | starter | 否 | — | — | +51% |
+| HNGE | wait | 否 | — | — | +51% |
 | HTFL | wait | 否 | — | 65 | +40% |
 | IAM | wait | — | — | 52 | +142% |
 | IQV | avoid | — | — | — | +6% |
+| IRTC | wait | 否 | — | — | +15% |
 | ISRG | wait | 否 | — | — | +21% |
 | NTRA | wait | 否 | — | — | +34% |
 | RDNT | wait | 否 | — | — | +12% |

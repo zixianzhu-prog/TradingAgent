@@ -486,7 +486,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/)
 
 ### CARL 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.3x, SIBN 4.8x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2026-12-31): 3.3x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, spine and orthopedic implant makers (GMED 3.3x, SIBN 4.9x, SYK 4.2x, ZBH 2.3x, ATEC 1.4x; 2027-01-01): 3.3x; bull = top quartile of the same comparables (4.2x)（行业：Healthcare Products）。
 
 增速来源：起点 64.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -728,7 +728,7 @@
 - 官方来源：[来源 1](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000093/irtcq32026ex991pressrelease.htm) · [来源 2](https://www.sec.gov/Archives/edgar/data/1388658/000138865826000094/)
 
 ### IRTC 五年数值情景（sales终值法）
-终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 5.9x, PODD 3.0x, TNDM 1.1x, BSX 3.1x; 2026-12-31): 3.1x; bull = top quartile of the same comparables (3.8x)（行业：Healthcare Products）。
+终值倍数来源：bear = lower of Healthcare Products price/sales 4.36x (Damodaran January 2026) and the comparable median; base = median price/sales of its own comparables, wearable monitoring and cardiac device makers (DXCM 6.0x, PODD 3.0x, TNDM 1.1x, BSX 3.2x; 2027-01-01): 3.1x; bull = top quartile of the same comparables (3.9x)（行业：Healthcare Products）。
 
 增速来源：起点 14.9%（latest quarter year over year），start = the company's own reported growth; bear/base fade to Damodaran industry fundamental growth, bull to the industry's 5-year revenue CAGR；行业基本增速 7.2%，行业 5 年收入 CAGR 18.4%。
 
@@ -739,9 +739,9 @@
 |---|---:|---:|---:|---:|---:|---:|---:|
 | bear | 35% | 8.0% | 5.1% | n/a | 3.1x | $1254.8M | -3.5% |
 | base | 45% | 10.3% | 3.1% | n/a | 3.1x | $1393.6M | 0.5% |
-| bull | 20% | 17.0% | 0.0% | n/a | 3.8x | $1872.4M | 14.7% |
+| bull | 20% | 17.0% | 0.0% | n/a | 3.9x | $1872.4M | 15.3% |
 
-**默认期望财富口径：2.9%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.0%。
+**默认期望财富口径：3.1%。** 先对每个情景的稀释后终值财富取期望，再年化，符合期望财富定义。直接加权三个年化率仅作分布辅助：2.1%。
 
 排除性安全边际：基准≥12%、悲观≥-10%且输入已核验。当前结果：未通过；输入核验：否。基准达到门槛所需价格 $61.51（相对当前 -41.7%）；悲观达到门槛所需价格 $149.81（相对当前 42.0%）。
 

@@ -2,36 +2,36 @@
 
 > 记录系统在每次运行时知道什么、排名如何变化、哪些事件让 Serenity 门槛失效。它是审计轨迹，不是预测能力证明。
 
-覆盖 16 家公司；保留 54 个不同状态快照；本次 16 家发生变化，共 17 个字段变化。
+覆盖 16 家公司；保留 55 个不同状态快照；本次 16 家发生变化，共 16 个字段变化。
 
 ## 本次变化
 
 ### TEM
-- `forecastReturn`：`0.076781` → `0.094416`
+- `forecastReturn`：`0.094416` → `None`
 ### SDGR
-- `forecastReturn`：`0.058122` → `0.05099`
+- `forecastReturn`：`0.05099` → `None`
 ### RXRX
-- `forecastReturn`：`0.057838` → `0.057388`
+- `forecastReturn`：`0.057388` → `None`
 ### ABCL
-- `forecastReturn`：`0.052724` → `0.01226`
+- `forecastReturn`：`0.01226` → `None`
 ### CERT
-- `forecastReturn`：`0.049592` → `0.069497`
+- `forecastReturn`：`0.069497` → `None`
 ### NTRA
-- `forecastReturn`：`0.025604` → `0.01496`
+- `forecastReturn`：`0.01496` → `None`
 ### SOPH
-- `forecastReturn`：`0.039784` → `0.052417`
+- `forecastReturn`：`0.052417` → `None`
 ### GH
-- `forecastReturn`：`0.023432` → `0.023179`
+- `forecastReturn`：`0.023179` → `None`
 ### GEHC
-- `forecastReturn`：`0.034419` → `0.047224`
+- `forecastReturn`：`0.047224` → `0.033789`
 ### RDNT
-- `forecastReturn`：`0.055068` → `0.057655`
+- `forecastReturn`：`0.057655` → `0.063811`
 ### ISRG
-- `forecastReturn`：`0.021771` → `0.036534`
+- `forecastReturn`：`0.036534` → `0.02503`
 ### IQV
-- `forecastReturn`：`0.007515` → `0.01069`
+- `forecastReturn`：`0.01069` → `0.006049`
 ### NVDA
-- `forecastReturn`：`0.001121` → `0.026256`
+- `forecastReturn`：`0.026256` → `-0.004287`
 - 关联事件：NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee；影响门槛：counter_thesis, earnings_validation, management_governance, reputation_risk
 - 关联事件：NVIDIA Announces Expanded National Security and Export Controls Compliance Programs；影响门槛：integration_execution, valuation
 - 关联事件：NVIDIA Announces Financial Results for Third Quarter Fiscal 2027；影响门槛：cash_generation, cash_runway, clinical_validation, counter_thesis, customer_dependency, dilution, earnings_validation, falsifiers, integration_execution, management_governance, partner_economics, reputation_risk, valuation
@@ -51,52 +51,51 @@
 - 关联事件：NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing；影响门槛：customer_dependency, integration_execution, partner_economics, valuation
 - 关联事件：Nvidia CEO Jensen Huang’s image tarnished by board investigation and affair, analysts say - Los Angeles Times；影响门槛：counter_thesis, management_governance, reputation_risk
 ### HTFL
-- `forecastReturn`：`0.029504` → `0.032404`
+- `forecastReturn`：`0.032404` → `0.042249`
 ### CBLL
-- `completenessScore`：`90` → `95`
-- `forecastReturn`：`0.003957` → `0.009761`
+- `forecastReturn`：`0.009761` → `0.003922`
 ### CAI
-- `forecastReturn`：`-0.039342` → `-0.026908`
+- `forecastReturn`：`-0.026908` → `0.05988`
 
 ## 当前记忆
 
 | 股票 | 排名 | Serenity | 完整度 | 估值 | 融资风险 | 5日环境 |
 |---|---:|---|---:|---|---|---:|
-| TEM | 1 | research-ready | 85 | premium; execution-sensitive | low | +9.44% |
-| SDGR | 2 | research-ready | 90 | premium; execution-sensitive | medium | +5.10% |
-| CERT | 3 | watch | 80 | growth valuation; requires continued validation | low | +6.95% |
-| NTRA | 4 | watch | 72 | premium; execution-sensitive | low | +1.50% |
-| RXRX | 5 | watch | 90 | pipeline optionality; revenue multiple not decision-useful | medium | +5.74% |
-| SOPH | 6 | research-ready | 90 | growth valuation; requires continued validation | high | +5.24% |
-| GH | 7 | watch | 43 | premium; execution-sensitive | low | +2.32% |
-| ABCL | 8 | watch | 53 | pipeline optionality; revenue multiple not decision-useful | medium | +1.23% |
-| GEHC | None | watch | 69 | not obviously premium on sales; inspect quality and dilution | low | +4.72% |
-| RDNT | None | research-ready | 85 | not obviously premium on sales; inspect quality and dilution | low | +5.77% |
-| ISRG | None | watch | 69 | premium; execution-sensitive | low | +3.65% |
-| IQV | None | reject | 61 | not obviously premium on sales; inspect quality and dilution | low | +1.07% |
-| NVDA | None | revalidate | 5 | premium; execution-sensitive | low | +2.63% |
-| HTFL | None | research-ready | 90 | premium; execution-sensitive | low | +3.24% |
-| CBLL | None | research-ready | 95 | premium; execution-sensitive | high | +0.98% |
-| CAI | None | research-ready | 95 | growth valuation; requires continued validation | low | -2.69% |
+| TEM | 1 | research-ready | 85 | premium; execution-sensitive | low | — |
+| SDGR | 2 | research-ready | 90 | premium; execution-sensitive | medium | — |
+| CERT | 3 | watch | 80 | growth valuation; requires continued validation | low | — |
+| NTRA | 4 | watch | 72 | premium; execution-sensitive | low | — |
+| RXRX | 5 | watch | 90 | pipeline optionality; revenue multiple not decision-useful | medium | — |
+| SOPH | 6 | research-ready | 90 | growth valuation; requires continued validation | high | — |
+| GH | 7 | watch | 43 | premium; execution-sensitive | low | — |
+| ABCL | 8 | watch | 53 | pipeline optionality; revenue multiple not decision-useful | medium | — |
+| GEHC | None | watch | 69 | not obviously premium on sales; inspect quality and dilution | low | +3.38% |
+| RDNT | None | research-ready | 85 | not obviously premium on sales; inspect quality and dilution | low | +6.38% |
+| ISRG | None | watch | 69 | premium; execution-sensitive | low | +2.50% |
+| IQV | None | reject | 61 | not obviously premium on sales; inspect quality and dilution | low | +0.60% |
+| NVDA | None | revalidate | 5 | premium; execution-sensitive | low | -0.43% |
+| HTFL | None | research-ready | 90 | premium; execution-sensitive | low | +4.22% |
+| CBLL | None | research-ready | 95 | premium; execution-sensitive | high | +0.39% |
+| CAI | None | research-ready | 95 | growth valuation; requires continued validation | low | +5.99% |
 
 ## 决策引用记忆
 
-- **TEM：** `mem_1f912cf5a00e`, `mem_f3047466ac1f`, `mem_4645d21f8a09`, `mem_4c3ac2405117`, `mem_d449d54f4cea`, `mem_e214ccf554ba`
-- **SDGR：** `mem_08d0beb8ae36`, `mem_d7409eb7f180`, `mem_1881bdf5663f`, `mem_14bcb974f442`, `mem_65727fdfa92e`, `mem_2aed53c08779`
-- **CERT：** `mem_9716a8476261`, `mem_8e7729b470a7`, `mem_9c26e964c49e`, `mem_67efaeb20a61`, `mem_4d37d6c3a192`, `mem_8bd53f153ab3`
-- **NTRA：** `mem_abcb75d693e5`, `mem_c72c64a041bb`, `mem_4aa4df572dae`, `mem_d58e0be3eb10`, `mem_f9ad7cdb7ef1`, `mem_8c939a16512e`
-- **RXRX：** `mem_1e003c2c2a6a`, `mem_796975290c26`, `mem_4109ca0ee4fa`, `mem_bfbb03566358`, `mem_5073b531a6bc`, `mem_41b8321a9561`
-- **SOPH：** `mem_bdc5e327f0b8`, `mem_67adcf1bce2e`, `mem_9fdd929ccde9`, `mem_43c1a30a902a`, `mem_5ee895d32c82`, `mem_3397ed31026f`
-- **GH：** `mem_b1d69635d3ba`, `mem_f776df745f4f`, `mem_7ca3c4c11e45`, `mem_ebe8211c470f`, `mem_3c44ee117674`, `mem_1091a48d5f76`
-- **ABCL：** `mem_aefbfd9e6b2b`, `mem_d96018c9348a`, `mem_089b6540b2d3`, `mem_27c417e1a4fa`, `mem_0c31eb75f533`, `mem_7cc2f4be0139`
-- **GEHC：** `mem_06c3c412b50a`, `mem_62de0a6fe442`, `mem_ed4c4183c556`, `mem_d61d1c454acf`, `mem_318864bb2778`, `mem_7d3900c7b772`
-- **RDNT：** `mem_20ae214d4661`, `mem_87a3ecb0a0fb`, `mem_962e42552623`, `mem_4b1b8a42a1d9`, `mem_d50dc7a3e500`, `mem_46882aba0e5a`
-- **ISRG：** `mem_cf7374835519`, `mem_c2d0b38e7bdf`, `mem_4437c75c3fc7`, `mem_4cb6cfdc02e5`, `mem_352674529894`, `mem_c4458318755f`
-- **IQV：** `mem_057eba525d98`, `mem_4d092213a4ee`, `mem_6b5d9f20c75b`, `mem_1c2548d191fc`, `mem_32d432e86d3d`, `mem_c5d707be7858`
-- **NVDA：** `mem_6ac47025840c`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_5e7c151c28dd`, `mem_673b5bbef4c9`, `mem_bd8bed337798`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_202f8ddebb54`, `mem_d6431821612b`, `mem_6888a63988ed`, `mem_5159bd284e74`, `mem_90d4523b3386`, `mem_4c36f37f15c4`, `mem_50e52b87d8c6`, `mem_357257f17019`, `mem_f3a3ce4c2913`, `mem_9be1024d2ae0`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_c6de3c0908d7`, `mem_1a0a2fd5509f`, `mem_b0755f27896c`
-- **HTFL：** `mem_9c51af276efe`, `mem_96341927af15`, `mem_b4ccc7ce7f8c`, `mem_e82a436342eb`, `mem_350a3ad686b5`, `mem_7d7a9f1a3524`
-- **CBLL：** `mem_37d2eb417c60`, `mem_19b2ea2b2f50`, `mem_cc0560e6d954`, `mem_71e33322e634`, `mem_d1ea2925460d`, `mem_b27410f0345d`
-- **CAI：** `mem_a2f4349544f7`, `mem_9b3d785255fe`, `mem_06c169b9b11f`, `mem_6d752e66e896`, `mem_6f9fdc56f957`, `mem_f970e8833ed9`
+- **TEM：** `mem_9aa60f94ad13`, `mem_f3047466ac1f`, `mem_4645d21f8a09`, `mem_4c3ac2405117`, `mem_d449d54f4cea`, `mem_e214ccf554ba`
+- **SDGR：** `mem_d7cda87f4d1d`, `mem_d7409eb7f180`, `mem_1881bdf5663f`, `mem_14bcb974f442`, `mem_65727fdfa92e`, `mem_2aed53c08779`
+- **CERT：** `mem_e8595ae8fa83`, `mem_8e7729b470a7`, `mem_9c26e964c49e`, `mem_67efaeb20a61`, `mem_4d37d6c3a192`, `mem_8bd53f153ab3`
+- **NTRA：** `mem_853a40376f0b`, `mem_c72c64a041bb`, `mem_4aa4df572dae`, `mem_d58e0be3eb10`, `mem_f9ad7cdb7ef1`, `mem_8c939a16512e`
+- **RXRX：** `mem_f4c73826a399`, `mem_796975290c26`, `mem_4109ca0ee4fa`, `mem_bfbb03566358`, `mem_5073b531a6bc`, `mem_41b8321a9561`
+- **SOPH：** `mem_73277682f171`, `mem_67adcf1bce2e`, `mem_9fdd929ccde9`, `mem_43c1a30a902a`, `mem_5ee895d32c82`, `mem_3397ed31026f`
+- **GH：** `mem_86c560fd22f2`, `mem_f776df745f4f`, `mem_7ca3c4c11e45`, `mem_ebe8211c470f`, `mem_3c44ee117674`, `mem_1091a48d5f76`
+- **ABCL：** `mem_ff61d288d27e`, `mem_d96018c9348a`, `mem_089b6540b2d3`, `mem_27c417e1a4fa`, `mem_0c31eb75f533`, `mem_7cc2f4be0139`
+- **GEHC：** `mem_640374ba4637`, `mem_62de0a6fe442`, `mem_ed4c4183c556`, `mem_d61d1c454acf`, `mem_318864bb2778`, `mem_7d3900c7b772`
+- **RDNT：** `mem_ca9a289011f7`, `mem_87a3ecb0a0fb`, `mem_962e42552623`, `mem_4b1b8a42a1d9`, `mem_d50dc7a3e500`, `mem_46882aba0e5a`
+- **ISRG：** `mem_aadaa4081ba7`, `mem_c2d0b38e7bdf`, `mem_4437c75c3fc7`, `mem_4cb6cfdc02e5`, `mem_352674529894`, `mem_c4458318755f`
+- **IQV：** `mem_7da8519ff0dc`, `mem_4d092213a4ee`, `mem_6b5d9f20c75b`, `mem_1c2548d191fc`, `mem_32d432e86d3d`, `mem_c5d707be7858`
+- **NVDA：** `mem_cb70b2246061`, `mem_4b356174c4a4`, `mem_5ec2b63ee470`, `mem_12e3dcb1dc70`, `mem_5e7c151c28dd`, `mem_673b5bbef4c9`, `mem_bd8bed337798`, `mem_d67004df9dcc`, `mem_77a5893e9e6e`, `mem_202f8ddebb54`, `mem_d6431821612b`, `mem_6888a63988ed`, `mem_5159bd284e74`, `mem_90d4523b3386`, `mem_4c36f37f15c4`, `mem_50e52b87d8c6`, `mem_357257f17019`, `mem_f3a3ce4c2913`, `mem_9be1024d2ae0`, `mem_c8255d955688`, `mem_e205baf97f1f`, `mem_c6de3c0908d7`, `mem_1a0a2fd5509f`, `mem_b0755f27896c`
+- **HTFL：** `mem_7cb358f9cc75`, `mem_96341927af15`, `mem_b4ccc7ce7f8c`, `mem_e82a436342eb`, `mem_350a3ad686b5`, `mem_7d7a9f1a3524`
+- **CBLL：** `mem_b2ad6aed1287`, `mem_19b2ea2b2f50`, `mem_cc0560e6d954`, `mem_71e33322e634`, `mem_d1ea2925460d`, `mem_b27410f0345d`
+- **CAI：** `mem_daec32cb97b0`, `mem_9b3d785255fe`, `mem_06c169b9b11f`, `mem_6d752e66e896`, `mem_6f9fdc56f957`, `mem_f970e8833ed9`
 
 ## 已实现表现反思
 
