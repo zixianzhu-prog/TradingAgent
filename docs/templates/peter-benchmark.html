@@ -62,7 +62,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
 
 <main>
   <header>
-    <div class="eyebrow">AI-medicine research agent · benchmark update · Dec 29, 2026</div>
+    <div class="eyebrow">AI-medicine research agent · benchmark update · Jan 2, 2027</div>
     <h1>Our top choices, side by side with the top biotech funds</h1>
     <p class="lede">The agent and the leading specialist funds independently land on many of the same companies. On the last six historical dates, graded after every rule had been frozen, the agent’s buys within its price limit returned +1.1% against XBI while the specialist funds’ new positions returned −9.5%. Across all 28 quarterly dates the agent ranks fourth of 29 against the funds, and taking profit at its own limit adds to that.</p>
     <div class="kpis">
@@ -73,15 +73,41 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
     </div>
   </header>
 
+  <section id="steps">
+    <div class="eyebrow">How we got here</div>
+    <h2>Nine steps, each written down before its result was read</h2>
+    <div class="chips">
+      <span class="chip"><b>40</b> quarterly dates, 2016–2025</span>
+      <span class="chip"><b>≈1,100</b> company-dates graded from the filings of the time</span>
+      <span class="chip"><b>≈4,000</b> new positions from 26 specialist funds</span>
+      <span class="chip"><b>38</b> hypotheses logged first, one multiple-testing ledger</span>
+    </div>
+    <p>Why it took longer than planned: every company on every date had to be read from the filings available then, with a model quoting sentences and code grading them, and that grading is rate-limited, so the largest rounds ran for days. Each round was written into the decision log before its results were computed, and data problems found on the way (stock splits, multi-class share counts, securities filed under unusual tags) were fixed and logged before going on.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Step</th><th>What we tested</th><th>What we found</th><th>What it changed</th></tr></thead>
+      <tbody>
+        <tr><td><b>1</b></td><td>The research gates alone, on 10 historical dates</td><td>Research-ready names trailed XBI, though they did better than the “watch” names</td><td>Gates rank what to research; they are not a buy signal</td></tr>
+        <tr><td><b>2</b></td><td>A scorecard for 26 specialist funds since 2018 (13F new positions)</td><td>Median new position −8.4% vs XBI over 120 trading days; copying all 26 funds returned +5.0% a year vs XBI +8.0%</td><td>Beating XBI is hard for the best-known funds too; we compare against them on the same terms</td></tr>
+        <tr class="me"><td><b>3</b></td><td>Gates plus the agent’s price limit, rebuilt from the data of each date</td><td>Gates alone −14.9% vs funds −7.4%; adding the price limit brought the agent to about 0%, second of 29</td><td>Price discipline is the agent’s strongest rule</td></tr>
+        <tr><td><b>4</b></td><td>Froze every rule and added 18 quarterly dates as a clean test</td><td>The first 12 new dates failed (−35.6%): “cheap” companies that were failing, two went bankrupt within months</td><td>Kept them in the sample; a pre-registered distress filter did not pass its test, so the buy rule stayed unchanged</td></tr>
+        <tr class="me"><td><b>5</b></td><td>A corrected price limit (trailing four-quarter revenue), written down before the last six dates were graded</td><td>2024–2025 buys within the limit +1.1%, +6.2% with the corrected limit; funds −9.5%; buying above the limit −26.0%</td><td>Corrected limit passed its pre-set bar; switched on for live tickets on Dec 24</td></tr>
+        <tr class="me"><td><b>6</b></td><td>The agent’s existing sell rule: take profit after five days above the limit</td><td>2024–2025 median pick +1.1% → +11.3%; as a portfolio since April 2024, +49.6% a year vs XBI +20.9%</td><td>Take-profit kept; over 2019–2026 the portfolio is close to XBI and ahead of copying the funds</td></tr>
+        <tr class="me"><td><b>7</b></td><td>Picking skill within AI medicine, separated from the sector</td><td>The AI-medicine field trailed XBI (−6.3%); the agent’s buys beat the same date’s candidates by 9.9% on average, on 14 of 18 dates; cheapest fifth +10.2%, most expensive −7.9%</td><td>Cross-checked with the open-source alphalens-reloaded; same direction in every version, not yet significant</td></tr>
+        <tr><td><b>8</b></td><td>More history: 2016–2018 dates and wider candidate lists (≈380 more company-dates)</td><td>All buys within the limit combined: 86 picks, −4.3% vs funds −7.0%; within vs above the limit −4.3% vs −16.2%</td><td>Agent still ahead of the funds, by less and not significantly; price discipline holds</td></tr>
+        <tr class="me"><td><b>9</b></td><td>Live record: every ticket frozen daily since Nov 30</td><td>Agent’s paper buys +1.6% vs XBI; specialist funds’ new positions −3.2%</td><td>From here the live record decides; reading fixed at 120 trading days</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
 
   <section>
     <div class="eyebrow">Today · Live tickets</div>
     <h2>What the agent says now about its research-ready companies</h2>
     <div class="wrap"><table>
       <thead><tr><th>Company</th><th>Action</th><th class="n">Price</th><th class="n">Limit</th><th class="n">vs limit</th><th>Specialist holders (★ top five)</th><th>Distress check</th></tr></thead>
-      <tbody><tr class="me"><td><b>TEM</b></td><td>Paper buy</td><td class="n">$64.76</td><td class="n">$65.19</td><td class="n pos">-1%</td><td>Casdin, Deerfield</td><td>clear</td></tr><tr class="me"><td><b>CAI</b></td><td>Starter</td><td class="n">$16.70</td><td class="n">$31.54</td><td class="n pos">-47%</td><td>OrbiMed, Rock Springs</td><td>clear</td></tr><tr class="me"><td><b>SOPH</b></td><td>Starter</td><td class="n">$6.48</td><td class="n">$9.25</td><td class="n pos">-30%</td><td>—</td><td>clear</td></tr><tr class="me"><td><b>SDGR</b></td><td>Starter</td><td class="n">$23.92</td><td class="n">$30.42</td><td class="n pos">-21%</td><td>—</td><td>clear</td></tr><tr><td><b>CBLL</b></td><td>Wait</td><td class="n">$30.98</td><td class="n">$24.90</td><td class="n">+24%</td><td>Redmile, ★ Perceptive, Adage Capital</td><td>clear</td></tr><tr><td><b>GLUE</b></td><td>Wait</td><td class="n">$9.08</td><td class="n">$6.76</td><td class="n">+34%</td><td>Vestal Point, TCG Crossover Management, ★ Baker Bros, Casdin</td><td>clear</td></tr><tr><td><b>RDNT</b></td><td>Wait</td><td class="n">$63.77</td><td class="n">$45.21</td><td class="n">+41%</td><td>★ RTW, Adage Capital</td><td>clear</td></tr><tr><td><b>HTFL</b></td><td>Wait</td><td class="n">$43.84</td><td class="n">$30.64</td><td class="n">+43%</td><td>Rock Springs, ★ RTW</td><td>clear</td></tr><tr><td><b>CARL</b></td><td>Wait</td><td class="n">$27.21</td><td class="n">$15.74</td><td class="n">+73%</td><td>—</td><td>clear</td></tr><tr><td><b>GRAL</b></td><td>Wait</td><td class="n">$89.96</td><td class="n">$21.63</td><td class="n">+316%</td><td>Casdin, ★ Baker Bros, ★ Perceptive</td><td>clear</td></tr><tr><td><b>IAM</b></td><td>Wait</td><td class="n">$21.60</td><td class="n">$3.58</td><td class="n">+503%</td><td>—</td><td>clear</td></tr><tr><td><b>FRNM</b></td><td>Wait</td><td class="n">$10.43</td><td class="n">$1.62</td><td class="n">+544%</td><td>★ Perceptive, ★ RA Capital, ★ Cormorant, Rock Springs, ★ RTW, ★ Baker Bros</td><td>clear</td></tr></tbody>
+      <tbody><tr class="me"><td><b>TEM</b></td><td>Paper buy</td><td class="n">$64.15</td><td class="n">$65.06</td><td class="n pos">-1%</td><td>Casdin, Deerfield</td><td>clear</td></tr><tr class="me"><td><b>CAI</b></td><td>Starter</td><td class="n">$16.48</td><td class="n">$31.54</td><td class="n pos">-48%</td><td>OrbiMed, Rock Springs</td><td>clear</td></tr><tr class="me"><td><b>SOPH</b></td><td>Starter</td><td class="n">$6.30</td><td class="n">$9.25</td><td class="n pos">-32%</td><td>—</td><td>clear</td></tr><tr class="me"><td><b>SDGR</b></td><td>Starter</td><td class="n">$24.06</td><td class="n">$30.42</td><td class="n pos">-21%</td><td>—</td><td>clear</td></tr><tr><td><b>CBLL</b></td><td>Wait</td><td class="n">$30.82</td><td class="n">$24.87</td><td class="n">+24%</td><td>Redmile, ★ Perceptive, Adage Capital</td><td>clear</td></tr><tr><td><b>GLUE</b></td><td>Wait</td><td class="n">$9.63</td><td class="n">$6.76</td><td class="n">+42%</td><td>Vestal Point, TCG Crossover Management, ★ Baker Bros, Casdin</td><td>clear</td></tr><tr><td><b>RDNT</b></td><td>Wait</td><td class="n">$58.17</td><td class="n">$45.21</td><td class="n">+29%</td><td>★ RTW, Adage Capital</td><td>clear</td></tr><tr><td><b>HTFL</b></td><td>Wait</td><td class="n">$43.15</td><td class="n">$30.62</td><td class="n">+41%</td><td>Rock Springs, ★ RTW</td><td>clear</td></tr><tr><td><b>CARL</b></td><td>Wait</td><td class="n">$24.96</td><td class="n">$15.26</td><td class="n">+64%</td><td>—</td><td>clear</td></tr><tr><td><b>GRAL</b></td><td>Wait</td><td class="n">$83.20</td><td class="n">$21.38</td><td class="n">+289%</td><td>Casdin, ★ Baker Bros, ★ Perceptive</td><td>clear</td></tr><tr><td><b>IAM</b></td><td>Wait</td><td class="n">$17.93</td><td class="n">$3.58</td><td class="n">+401%</td><td>—</td><td>clear</td></tr><tr><td><b>FRNM</b></td><td>Wait</td><td class="n">$10.64</td><td class="n">$1.62</td><td class="n">+557%</td><td>★ Perceptive, ★ RA Capital, ★ Cormorant, Rock Springs, ★ RTW, ★ Baker Bros</td><td>clear</td></tr></tbody>
     </table></div>
-    <p class="muted">Closing prices of 2026-12-28. Paper buys and starters are sized at 1–2% and each needs a human approval; the rest wait for the price to come within the limit. Since Dec 24 the limits use trailing four-quarter revenue (the corrected formula that passed its pre-set test).</p>
+    <p class="muted">Closing prices of 2026-12-31. Paper buys and starters are sized at 1–2% and each needs a human approval; the rest wait for the price to come within the limit. Since Dec 24 the limits use trailing four-quarter revenue (the corrected formula that passed its pre-set test).</p>
     <p class="muted">Outside the agent’s circle of competence: drug companies whose revenue is falling or under $20M a year, where value sits in the clinical pipeline (three tickets, IRD, ODTX and OABI, and 23 companies in the candidate pool, including Moderna). The agent’s revenue-based price limit does not fit them, so it marks them and tracks their clinical events instead of pricing them. Moderna is the example: research-ready at every graded date since 2024 but far above a revenue-based limit as its sales fell by half, it rose about 7.7-fold in 2026 (+670%) on its oncology pipeline. That kind of binary clinical bet is left to the specialist biotech funds in this comparison.</p>
   </section>
   <section>
@@ -109,7 +135,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td><b>FRNM</b></td><td>Perceptive</td><td>Took Freenome public through its own SPAC and invested in the private placement; its CIO Adam Stone: “Freenome has built one of the most differentiated platforms we’ve seen in cancer diagnostics by combining multiomics with AI to tackle one of healthcare’s biggest unmet needs.” (8-K, Jul 2026)</td></tr>
         <tr><td><b>FRNM</b></td><td>RA Capital</td><td>Bought the Series F preferred; managing partner Peter Kolchinsky sits on the board (424B3, Aug 2026)</td></tr>
         <tr><td><b>GLUE</b></td><td>Casdin, Cormorant</td><td>Named among the “leading investors” before the IPO (424B4, Jun 2021)</td></tr>
-        <tr><td><b>CAI</b></td><td>OrbiMed</td><td>Lender to the company since 2023 (term loan, 424B4, Jun 2025)</td></tr>
+        <tr class="me"><td><b>CAI</b></td><td>OrbiMed</td><td>Lender to the company since 2023 (term loan, 424B4, Jun 2025)</td></tr>
       </tbody>
     </table></div>
     <p class="muted">Several funds are insiders with board seats or financing roles, not just buyers. The agent reached these companies from public filings alone.</p>
@@ -256,27 +282,7 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
         <tr><td><b>Research gates</b></td><td>For each historical date, the agent reads only the 10-K and 10-Q filed on or before that date. A model may only quote sentences; each quote is checked word for word against the filing, and code — not the model — decides pass or fail against the Serenity rubric (supply chain, customers, reported results, counter-case). All four pass = research-ready.</td></tr>
         <tr><td><b>Price limit</b></td><td>The same five-year scenario formula as today’s tickets, rebuilt from SEC data available on that date: revenue run rate, growth fading to the industry’s, the AI-medicine peer multiple of that year, dilution and net debt. A buy needs research-ready <i>and</i> a price within the limit.</td></tr>
         <tr><td><b>Same scorecard as the funds</b></td><td>Every specialist-fund new position since 2018 (from 13F, measured from the day the filing went public) and every agent pick: return against XBI over the next 120 trading days, share beating XBI, and drawdown.</td></tr>
-        <tr><td><b>Rules written first</b></td><td>Each hypothesis is written into a dated decision log before its results are computed. Every test ever run sits in one ledger with a multiple-testing correction (32 tests; 5 survive). A rule is not changed on data that has already been seen.</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <section>
-    <div class="eyebrow">6 · What we found and what we changed</div>
-    <h2>A promising first result failed its out-of-sample test, and we traced why</h2>
-    <div class="wrap"><table>
-      <thead><tr><th>Date</th><th>Finding</th><th>What we did</th></tr></thead>
-      <tbody>
-        <tr><td>Dec 16</td><td>On the first 10 historical dates, the gates alone lagged the funds (−14.9% vs −7.4%), but gates plus the price limit came out near 0%, second of 29.</td><td>Froze every rule and added 18 more quarterly dates, so the result could be tested on data graded after the rules were fixed.</td></tr>
-        <tr><td>Dec 18</td><td>On the first 12 new dates, picks within the limit returned −35.6% (13 picks), worse than the funds (−8.3%, p = 0.018). The earlier result did not hold.</td><td>Read every losing pick. The worst were companies that looked deeply “cheap” because they were failing: Babylon and HTG Molecular went bankrupt within months; Outset Medical, Butterfly and Marpai fell 30–110 points behind XBI.</td></tr>
-        <tr><td>Dec 18</td><td>Tested three pre-registered filters on all 28 dates: distress (going-concern warning, under 12 months of cash, falling revenue, price over 70% below the limit), falling price, and high-risk executive departures.</td><td>Together they did not help, and on the six unseen dates the direction reversed, so the buy rule was not changed. Individually, going-concern warnings (−53%), short cash runway (−36%) and falling revenue (−45%) did flag losers, but that was learned after looking, so it cannot count as proof.</td></tr>
-        <tr><td>Dec 18</td><td>Data problems found on the way: a SPAC shell’s going-concern boilerplate attributed to Freenome; securities filed under unusual tags left out of cash for GRAL and GLUE.</td><td>Fixed before any forward result exists, and logged.</td></tr>
-        <tr><td>Dec 20</td><td>Every result so far held each pick for 120 days regardless of what happened.</td><td>Replayed the agent’s own sell rules day by day on the same buys (rules written down first): the median pick went from −4.8% to +3.5% against XBI. The distress sale now runs on live tickets as a review prompt.</td></tr>
-        <tr><td>Dec 29</td><td>Wider candidate lists (350 more company-dates, graded under the frozen rules): the 15 new buys within the limit came in at −24.9% vs the funds’ −6.2%, hit by diagnostics names in the 2021–22 sell-off (Biodesix, CareDx, GeneDx).</td><td>Read once, as fixed in advance; it goes against the agent. Combined with everything else the agent is still slightly ahead of the funds (−4.3% vs −7.0%), not significantly. Rules unchanged.</td></tr>
-        <tr><td>Dec 27</td><td>Picking skill without beating XBI: within AI medicine, the agent’s buys beat the same date’s candidates on 14 of 18 dates (+9.9% on average) and cheaper names did better on 15 of 22 dates.</td><td>Not significant by the bar set in advance (p 0.17 and 0.15); stated as consistent evidence, not proof.</td></tr>
-        <tr><td>Dec 27</td><td>The earliest history, 2016–2018, graded under the frozen rules: few AI-medicine companies filed then. Of the 11 research-ready picks, Simulations Plus (7) was taken private in 2026 and has no price history; Veracyte (4) was always above its limit and then beat XBI by a median of 60% over 120 trading days.</td><td>No picks within the limit, so no comparison with the funds; a fast grower the price rule missed. Rules unchanged.</td></tr>
-        <tr><td>Dec 22</td><td>The last six dates (2024–2025), graded after the corrected limit was written down: the agent’s buys within the limit +1.1% (corrected limit +6.2%) vs the funds’ −9.5%.</td><td>Read exactly as pre-registered. Take-profit at the limit is kept; the distress sale failed on these dates and was demoted to a reminder. All historical data is now used; the live record decides from here.</td></tr>
-        <tr><td>Dec 18 →</td><td>Two honest ways forward remain.</td><td>(1) A narrow distress reminder (the three checks above) now runs daily on every ticket, reminder only, logged to an append-only record for a forward test. (2) A corrected limit formula (trailing-twelve-month revenue, complete cash) was written down before the last six 2024–2025 dates were graded; those dates are being graded now and will test it once.</td></tr>
+        <tr><td><b>Rules written first</b></td><td>Each hypothesis is written into a dated decision log before its results are computed. Every test ever run sits in one ledger with a multiple-testing correction (38 tests; 6 survive). A rule is not changed on data that has already been seen.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -285,16 +291,16 @@ footer { font-size: 13.5px; color: var(--muted); display: grid; gap: 8px; border
     <div class="eyebrow">Live record</div>
     <h2>Since November every ticket is frozen daily; so far the agent’s buys are ahead of the funds and of its own wait list</h2>
     <div class="kpis">
-      <div class="kpi"><b>+1.2%</b><span>agent’s paper buys and starters vs XBI, median of 6 companies</span></div>
-      <div class="kpi"><b>−0.1%</b><span>companies the agent said to wait on (25), same days</span></div>
-      <div class="kpi"><b>−3.3%</b><span>specialist funds’ new positions public since Nov 1 (114)</span></div>
+      <div class="kpi"><b>+1.6%</b><span>agent’s paper buys and starters vs XBI, median of 6 companies</span></div>
+      <div class="kpi"><b>−0.5%</b><span>companies the agent said to wait on (26), same days</span></div>
+      <div class="kpi"><b>−3.2%</b><span>specialist funds’ new positions public since Nov 1 (114)</span></div>
     </div>
     <div class="wrap"><table>
       <thead><tr><th>Ticket</th><th>First issued</th><th>Action</th><th class="n">vs XBI to date</th></tr></thead>
-      <tbody><tr><td>CAI</td><td>11/30</td><td>Starter</td><td class="n neg">−4.1%</td></tr><tr><td>CERT</td><td>11/30</td><td>Starter</td><td class="n pos">+1.3%</td></tr><tr><td>HNGE</td><td>11/30</td><td>Starter</td><td class="n pos">+23.0%</td></tr><tr><td>SDGR</td><td>11/30</td><td>Buy</td><td class="n neg">−9.6%</td></tr><tr><td>SOPH</td><td>11/30</td><td>Buy</td><td class="n pos">+1.1%</td></tr><tr><td>TEM</td><td>11/30</td><td>Buy</td><td class="n pos">+7.6%</td></tr></tbody>
+      <tbody><tr><td>CAI</td><td>11/30</td><td>Starter</td><td class="n neg">−3.1%</td></tr><tr><td>CERT</td><td>11/30</td><td>Starter</td><td class="n pos">+2.0%</td></tr><tr><td>HNGE</td><td>11/30</td><td>Starter</td><td class="n pos">+26.0%</td></tr><tr><td>SDGR</td><td>11/30</td><td>Buy</td><td class="n neg">−6.7%</td></tr><tr><td>SOPH</td><td>11/30</td><td>Buy</td><td class="n pos">+1.2%</td></tr><tr><td>TEM</td><td>11/30</td><td>Buy</td><td class="n pos">+9.0%</td></tr></tbody>
     </table></div>
-    <p><b>The rule at work:</b> the best live call so far, HNGE (+23.0% vs XBI), now trades above the agent’s limit, so the agent stops adding and takes the profit if it stays there for five advice days. Its limit moved down on Dec 24, when live tickets switched to trailing four-quarter revenue; under the old formula it would still be a buy. Across all 6 live tickets: 4 beat XBI, median +1.2%, average +3.2%.</p>
-    <p class="muted">18 trading days so far, so these are interim numbers, not a result. The reading was fixed in advance: at 120 trading days with at least 15 picks per group. How long that takes: if the live gap is like 2024–2025 (+6.2% vs −9.5%), about 100 picks give an 80% chance of a significant result; if it is like the full 28 dates (−3.2% vs −9.0%), about 400. At about six new picks a quarter, the live record will show direction long before it shows significance.</p>
+    <p><b>The rule at work:</b> the best live call so far, HNGE (+26.0% vs XBI), now trades above the agent’s limit, so the agent stops adding and takes the profit if it stays there for five advice days. Its limit moved down on Dec 24, when live tickets switched to trailing four-quarter revenue; under the old formula it would still be a buy. Across all 6 live tickets: 4 beat XBI, median +1.6%, average +4.7%.</p>
+    <p class="muted">21 trading days so far, so these are interim numbers, not a result. The reading was fixed in advance: at 120 trading days with at least 15 picks per group. How long that takes: if the live gap is like 2024–2025 (+6.2% vs −9.5%), about 100 picks give an 80% chance of a significant result; if it is like the full 28 dates (−3.2% vs −9.0%), about 400. At about six new picks a quarter, the live record will show direction long before it shows significance.</p>
   </section>
 
   <section>
