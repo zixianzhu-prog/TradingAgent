@@ -282,3 +282,23 @@ def test_guidance_direction_cases_from_codex_t43():
     assert g("We reduced our total leverage ratio to 3.0x and our outlook for adjusted EBITDA is unchanged.") != "lowered"
     assert g("What are you assuming at the lower and upper end of your guidance?") is None
     assert g("Raises full-year 2026 revenue guidance to $78 million to $80 million.") == "raised"
+
+
+def test_small_cap_net_cash_row_without_peak_sales(tmp_path, monkeypatch):
+    import json
+    (tmp_path / "state").mkdir()
+    w = lambda name, obj: (tmp_path / "state" / name).write_text(json.dumps(obj))
+    w("rnpv-valuations.json", {"companies": [{"ticker": "IAM", "rangeUsable": True, "netCashOnly": True, "platform": True, "phase": None,
+                                              "orderRange": {"price": 17.9, "upper": 3.58, "floor": 1.2, "status": "above", "gapToUpper": 4.0, "method": "net cash"}}]})
+    w("serenity-review-status.json", {"companies": {"IAM": {"claudeMemo": "citation-checked"}}})
+    w("serenity-auto-assessments.json", {"companies": [{"ticker": "IAM", "review_path": "state/serenity-reviews/IAM-claude-x.json"}]})
+    w("serenity-gate-results.json", {"companies": []})
+    w("serenity-claude-verdicts.json", {"companies": []})
+    w("small-cap-stage.json", {"companies": [{"ticker": "IAM", "company": "Iambic"}]})
+    monkeypatch.setattr(ot, "ROOT", tmp_path)
+    monkeypatch.setattr(ot, "SMALL_CAPS", tmp_path / "state/small-cap-stage.json")
+    monkeypatch.setattr(ot, "EVENTS", tmp_path / "state/none.json")
+    rows = ot.small_cap_rows(set())
+    assert [r["ticker"] for r in rows] == ["IAM"] and rows[0]["rnpv"]["impliedPeakSalesM"] is None
+    t = ot.ticket(rows[0], {**CTX, "small": {"IAM": {"marketCapM": 877}}}, 100_000, date(2026, 12, 30))
+    assert t["action"] == "wait" and t["limitPrice"] == 3.58

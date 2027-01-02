@@ -382,7 +382,7 @@ def small_cap_rows(covered: set[str]) -> list[dict]:
         rows.append({"ticker": t, "company": small[t]["company"], "rank": None, "serenityReviewed": True,
                      "gateDecision": g.get("decision", "unreviewed"), "evidence": g.get("substantiatedScore", 0),
                      "openEvents": events.get(t, []), "lowEvidence": False, "orderRange": dict(r["orderRange"]),
-                     "rnpv": {"phase": r["phase"], "impliedPeakSalesM": r["impliedPeakSalesM"], "platform": False},
+                     "rnpv": {"phase": r.get("phase"), "impliedPeakSalesM": r.get("impliedPeakSalesM"), "platform": bool(r.get("netCashOnly"))},
                      "serenityVerdict": verdicts.get(t), "falsifiers": [], "source": "small-cap"})
     return rows
 
@@ -567,7 +567,7 @@ def ticket(row: dict, ctx: dict, portfolio: float, today: date) -> dict:
         if note:
             action, reasons = "wait", [note]
         elif rn.get("platform"):
-            action, reasons = "wait", [f"No valuation range: discovery platform, a one-asset rNPV understates it; today's price implies ${rn['impliedPeakSalesM']:,.0f}M peak sales for the lead asset"]
+            action, reasons = "wait", [f"No valuation range: discovery platform, a one-asset rNPV understates it" + (f"; today's price implies ${rn['impliedPeakSalesM']:,.0f}M peak sales for the lead asset" if rn.get("impliedPeakSalesM") else "")]
         else:
             action, reasons = "wait", ["No valuation range (no 5-year scenario model), so no limit price"]
     elif o["status"] == "in-range":

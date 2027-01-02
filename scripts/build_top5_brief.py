@@ -95,7 +95,7 @@ def rnpv_range(r: dict | None) -> dict | None:
 def rnpv_summary(r: dict | None) -> dict | None:
     if not r:
         return None
-    return {"phase": r["phase"], "impliedPeakSalesM": r["impliedPeakSalesM"], "rangeUsable": r.get("rangeUsable"),
+    return {"phase": r.get("phase"), "impliedPeakSalesM": r.get("impliedPeakSalesM"), "rangeUsable": r.get("rangeUsable"),
             "platform": r.get("platform"), "upper": r["orderRange"]["upper"], "floor": r["orderRange"]["floor"]}
 
 
