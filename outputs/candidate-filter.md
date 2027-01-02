@@ -20,8 +20,8 @@
 | RDNT · RadNet, Inc. | ai | Imaging & devices | AI is core (medical_decision) | FDA-cleared AI device; revenue $2,553M a year | 85 |
 | BFLY · Butterfly Network, Inc. | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $123M a year | 82 |
 | NRIX · Nurix Therapeutics, Inc. | ai | Drug discovery | AI is core (research_development) | revenue $84M a year | 82 |
-| HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $801M a year | 77 |
 | BRKR · BRUKER CORP | ai | Imaging & devices | AI is feature (research_development) | FDA-cleared AI device; revenue $3,513M a year | 77 |
+| HNGE · Hinge Health, Inc. | ai | Imaging & devices | AI is core (clinical_workflow) | revenue $801M a year | 77 |
 | IRTC · iRhythm Holdings, Inc. | ai | Clinical data & software | AI is core (clinical_workflow) | FDA-cleared AI device; revenue $854M a year | 77 |
 | ODTX · Odyssey Therapeutics, Inc. | ai | Diagnostics | AI is core (research_development) | registered clinical trial | 77 |
 | CV · CapsoVision, Inc | ai | Imaging & devices | AI is feature (clinical_workflow) | FDA-cleared AI device; revenue $14M a year | 72 |

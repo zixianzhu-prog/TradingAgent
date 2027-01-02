@@ -1,6 +1,6 @@
 # 新兴信号雷达
 
-截至：2027-01-01T17:31:23.451421+00:00　近 3 天 vs 前 21 天基线（实际基线 21.0 天）
+截至：2027-01-02T19:22:00.545148+00:00　近 3 天 vs 前 21 天基线（实际基线 21.0 天）
 
 > 不预设主题：统计每个词和短语的提及量，找出突然暴增、出现在多个独立来源的话题。纯统计方法，不使用语言模型，可按历史日期回放。信号只代表“有人开始大量讨论”，不代表利好或利空。
 
@@ -8,62 +8,43 @@
 
 | # | 话题 | 状态 | 确认 | 近期/基线文章 | 暴增倍数 | z 值 | 来源数 | 权威来源 | 首次出现 |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 1 | worth | 新话题 | 已确认 | 7/7 | 4.2× | 4.4 | 7 | 是 | 2026-12-29 |
-| 2 | nvda | 已跟踪主题 | 单日 | 7/11 | 3.4× | 3.7 | 4 | 否 | 2026-12-30 |
-| 3 | amd | 新话题 | 单日 | 4/1 | 4.2× | 3.5 | 5 | 否 | 2026-12-29 |
-| 4 | luxury | 新话题 | 单日 | 4/0 | 4.7× | 3.8 | 3 | 否 | 2026-12-29 |
-| 5 | jan | 新话题 | 单日 | 4/1 | 4.2× | 3.5 | 3 | 否 | 2026-12-30 |
-| 6 | million nvidia | 已跟踪主题 | 单日 | 4/3 | 3.5× | 3.0 | 4 | 否 | 2026-12-30 |
+| 1 | injury | 新话题 | 单日 | 7/4 | 5.1× | 5.1 | 2 | 是 | 2026-12-31 |
+| 2 | million nvidia | 已跟踪主题 | 已确认 | 6/4 | 4.4× | 4.3 | 6 | 否 | 2026-12-30 |
+| 3 | metabolic | 新话题 | 单日 | 6/8 | 3.3× | 3.4 | 2 | 是 | 2026-12-31 |
+| 4 | acute（单一来源主导） | 新话题 | 单日 | 6/8 | 3.3× | 3.4 | 2 | 是 | 2026-12-31 |
 
-## 1. worth
+## 1. injury
 
-相关词：much
+- [One Prediction Model for Many Definitions of a Composite Endpoint: Component-Based Prediction of Major Adverse Kidney Events after Acute Kidney Injury](https://www.medrxiv.org/content/10.64898/2027.01.01.27371870v1?rss=1) — medRxiv, 2027-01-02
+- [Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study](https://www.medrxiv.org/content/10.64898/2026.12.31.26371834v1?rss=1) — medRxiv, 2027-01-02
+- [Blood Pressure Variability Exacerbates Cerebrovascular Injury and Cognitive Decline](https://www.medrxiv.org/content/10.64898/2026.12.31.26371848v1?rss=1) — medRxiv, 2027-01-02
+- [Clodronate Liposome Administration Exacerbates Ischemic Brain Injury With Myeloid Alterations Resembling Those Observed in Diabetes](https://www.biorxiv.org/content/10.64898/2026.12.30.777621v1?rss=1) — bioRxiv, 2027-01-01
+- [Early Continuous Electroencephalography Neuromonitoring Features Improve Prognostication of Early Favorable Outcomes after Pediatric Severe Traumatic Brain Injury](https://www.medrxiv.org/content/10.64898/2026.12.30.26371809v1?rss=1) — medRxiv, 2027-01-01
+- [The Ras-homologous GTPase RAC1 promotes anticancer drug-induced subacute organ injury in vivo](https://www.biorxiv.org/content/10.64898/2026.12.30.777291v1?rss=1) — bioRxiv, 2026-12-31
 
-- [How much is your proteomic classifier worth? A controlled audit of data leakage in machine learning on clinical proteogenomics](https://www.biorxiv.org/content/10.64898/2026.12.30.777591v1?rss=1) — bioRxiv, 2027-01-01
-- [How much information do cycle threshold values add to PCR test counts in infectious disease surveillance?](https://www.medrxiv.org/content/10.64898/2026.12.31.26371818v1?rss=1) — medRxiv, 2027-01-01
-- [Prediction: Nvidia Stock Will Be Worth This Much by Year-End 2027 - The Motley Fool](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQ3lHM0M0TEJBQmd6cU9jc0lrVTJKZXBwRF82QU5JS1JsSE1OSnBiY1loYW9vQ0dLTXNzNFNhenZ5eHVLbkJtMjhSbDhSUmU3QU9QYjRYc3o0TGU5SGRsREVmOFR2QmZGNTVpRGhuVk9TRi1Ec0pwUWEtcS1Qdkc4dEdnT0ZTWTc2bW5GNWlTaklqNVBuODRCQnBEQjNPemNKSmZGTGhlakFUeDg?oc=5) — The Motley Fool, 2026-12-31
-- [Jensen Huang Makes $126M Stock Donation. What His Nvidia Holdings Are Worth Now. - Barron's](https://news.google.com/rss/articles/CBMiggFBVV95cUxPdnl5NDByOTk0dzNqTEtfZjFOWV9DejdFQ0RPSlgycnZNNjBBQWVFU0x6Y0M1RFVGX0NvVVI3MG52OUcwa3hobWFUYUdRcmsxTnhOLVEwU0Y4X2JrajcwZEg0NEp4YVVKVkotQnB6aUtXTWN4Y3lka3hubmdGYklzcnJn?oc=5) — Barron's, 2026-12-30
-- [Prediction: A $10,000 Investment in Nvidia Right Now Could Be Worth This Much by the End of 2027 in a Best-Case Scenario - Nasdaq](https://news.google.com/rss/articles/CBMitgFBVV95cUxNYm8wd2pyVUlncGVPMThMdElPd1Z3dlVwOVB0bDYxTmJ4ZGwzVXlPakdERDhTSHBtTDJ5cmFxM0k1c0dSSWtmR0N0SXRocnJZem44NUVRYVhHTEc1Sk4tQXZqU0FUdGp4ZGZfTHk5bk1BMDJRNUdWNXFXLVBEZmtyQ0tnRWdmXzZ2TEZ3SXhGUEhQNkM2eHNtR1hiOXpmRFlVUnZ6NFljMnBpZEpoU1N2N3VZN1V2dw?oc=5) — Nasdaq, 2026-12-30
-- [Prediction: A $10,000 Investment in Nvidia Right Now Could Be Worth This Much by the End of 2027 in a Best-Case Scenario - The Motley Fool](https://news.google.com/rss/articles/CBMi8gFBVV95cUxObU9Kb000NTZYRk5US2FPYkhsaG5ocWdzal9sNVRkdVNnamkxQm82dUpCRlVTWk9Pekh1ZkpDZXdtczR5NWJtbkZlR0xYT1MyT1lxTDJta0ZLUWF5QWFVSUVRLWtOX3hSMjdlbE5PN2xuTkVjdEhnUi1FMzlRdWtDQWRCeE8tUUlHWEdXVHN2NzlFT2k3RzF3eFNNN3pfM25BTkd4dGpoNlFOdDlGZUpKMWxhNFJQbUFkSFNURWxTLUZDWUZMWlVrMk1DbEpjbnU1UlRESW42bjBvd3NyQ2wwbE80eGtGVE85VThoVV9qejB3Zw?oc=5) — The Motley Fool, 2026-12-30
+## 2. million nvidia
 
-## 2. nvda
-
-相关词：nvda stock
-
-- [NVIDIA Is Down 27% in 2026 as the Megaspeed Chip Probe Hangs Over the Stock. What Will It Take to Get NVDA Stock Back to $175? - 24/7 Wall St.](https://news.google.com/rss/articles/CBMi-gFBVV95cUxPaUJpVVl6Z3RWbVpvajhhdG1oUlRsdTJIRVl5djVia2V0WnZ6RDdyTlZ4MGlNd2ZHa0ZaX0RybmhFN1l6dXA2dU5YMHNQX2JSdDBUWi1vUUgxS1B5aWl4aUxWMTM5WTNjUzJiTGljZWdNeGdqaElPOHc3YkRHOG5sOXJ6aGhrazl2TGZoVTJYZmxJZ2JCazZpMTRtMlVmN0RkLUdkelVuZ3pHRmk4Q1pXanBudG0wSE1QclZTN29MMm1oazN5X3hBUDE1eVlUWk9pdlZPelFkTEZtd2VUUDhBWlBvdzFaS25PX2ZWN2N2VGxoU3JZWmFwcnFn?oc=5) — 24/7 Wall St., 2026-12-31
-- [What Is Nvidia (NVDA) CEO Jensen Huang Set To Tell Congress On AI? - Yahoo Finance](https://news.google.com/rss/articles/CBMilwFBVV95cUxNSE4wNTJxRU4xMVB6QW52YldKYzJRTS1Wakt4WXlVcVhFVlhLRE40RVN2M2JoMnVlcWJKWkFQbHd3QndwVkdqNkYxbEVmY0phVFpWVG9NZXJNakV4dWRPcVV4Vmg5Snh1MktYMERnT0ktWTd4SFlNcEdJbVVUMVNtUE15Nmtid09xWFh6Q2t2OHUzZVAyVUhZ?oc=5) — Yahoo Finance, 2026-12-31
-- [Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12 - Yahoo Finance](https://news.google.com/rss/articles/CBMikAFBVV95cUxPUjQ0QXNIUzBpbnVLc0pwaEp3blowUGF0RmJCTEkwalJQb0RiOHk1cVNMSXNEZkxrWnhPVzBJVXRYZXp0UWM4UVA0UVNHMUc3NTM3N29INDc0NENERmlrWE1OdHp2ZE54dFJlTi01T2hCMWItalNrQl9FX2RLWTFWRTdtUDBoU09vdEV4T0JtU2U?oc=5) — Yahoo Finance, 2026-12-30
-- [Jensen Huang Wants Nvidia to Get Paid for the Same AI Chip for Years. Here’s the Catch for NVDA Stock. - The Globe and Mail](https://news.google.com/rss/articles/CBMikgJBVV95cUxOZmI0cDlpN09BZnF1SF9iYWVvekN1dGdjV3ptVWV2QVVfc0pfYk5WQVBSNEhSLUNLLUJfY3FHcTcwci0zM09aSF9JVDVXSmNhbWE3VUtpVUp4b3ZiOWdxcFZVSHZMVGNfQkNNY1IxV0VJczlUekY0UU1Pd2FjNFJRcVZyNjJRZ0FiZWdPV0NlWk4tQ3d1QVY5WHU0OVhxczlwME5ZSW1GOXNPNWRGRjRqY3JBamJlSDdSdzFwTUxJLXhHMWJHdGJ4V3FoUF9KWWpib1VMenlHQnI0LUpneWVaNHRESVZmUFBETGg5aE5tb0M4ZkUwQ3kzbFZMNUg5S0JYM2pfX2k3YU5ERk43cWxLVU53?oc=5) — The Globe and Mail, 2026-12-30
-- [Jensen Huang Wants Nvidia to Get Paid for the Same AI Chip for Years. Here's the Catch for NVDA Stock. - 24/7 Wall St.](https://news.google.com/rss/articles/CBMi2wFBVV95cUxOWVRIUWpWMFZhblhvRFZOVFY3SGxrWkhzVm5DQXRsWmhUZGdqQXN1VDdNMmQwWUtzYnRNTXdiOXZZZWlibjduX0pxZnVaWUZWU1lsZURkcS1rVDNQSjJNT2pic3RsdVFTUExZZC1kTTVQQzB6U3RXZU5sM1dlSVBwZ0RMXzR6VmlJck0yd3AzOWVzUS1yNG51YkNac3Z2SkozdDlSa0IxcnFLbmlGU3RkcjVsd3RQSEMzZ3NFSko5VklzWWFvQWRMcllYU281V0dnd28zVVd1dEREeE0?oc=5) — 24/7 Wall St., 2026-12-30
-- [NVIDIA (NVDA) CEO Jensen Huang Reportedly Assists Megaspeed in Establishing AI Chip Distribution Channels - Moomoo](https://news.google.com/rss/articles/CBMiuAFBVV95cUxNMGhWX3dXX3E5TF9KeFkyOEdKZGtXTE1BMVFHdFFLWk9QWm9JU0NtbzBFeW5saER6aXZJbXlsV01VOWxEd0tKdlBtQVNPSUdWZGpIdzd5amN1OUhrM2ZIdk9NVktFNzNReU50Vjlkc3l2MTRSVlFNOHMxT00wN0hxOHUyUzA3aVZsN0V5Z3lPUHE4RVEyQzE2RkFDeW9TU3NoM2p1eE9XbllCTnZ1QTdLbExhLVlQUmNv?oc=5) — Moomoo, 2026-12-30
-
-## 3. amd
-
-相关词：google
-
-- [NVIDIA Taps Jensen Huang’s Supply-Chain Playbook Again By Throwing $6.1 Billion At Samsung For Dedicated AI Chip FC-BGA Lines, Leaving AMD & Broadcom Searching For Scraps - Wccftech](https://news.google.com/rss/articles/CBMilgJBVV95cUxOR2dUQUw3dU1USE1LUzBHU2d3NUJEX2xKMVBILWVtWk92bXY2enprXzFraDZEMU1rRWQxcFVfNEIwaVlHQjYzbHAwbUttOFg5MkF6cUx3dXhrVXNfbU9DbE16cGhlS3FEbkw1RUE0SXl3SkNBS3pkOFd3akFGZGxOcnZKYlJudWxoRnBrVmJUdHR2VE5iRXZydmxKbFlBV2RoR0tBZFczdFJpTUFSZzAyckhiNzVHczUtSmZVNk1GdlBnYkE5eW13R29NX0p1d0hrcHpSajZRQmlMVUtTSHJLcTNwMW02TGhkdy0yRnVlV19rejZHMUpLSFJqbEh4Tk1ORHZ1T19LMmt6amdzeF9DVmtIVXRGUdIBmwJBVV95cUxNbDlsZWRwaTFBZk5JWW03UzhybnE5R1h3VnJsOHVWTFBJdGZoU2RvNHFsVzBScWo1eVdXVi1UZTQ5OXBCbmQ1aFZnVW5pejhiNkZCbURoMGUtd2dnSUhoU1p6YUxYY2xsN0o3UGVoazhqUFpsajkyMkwtY09pczNOV3N6U2NGU29jeXJBU0FoWDFtTWoxMFFnX2llYmdNSm11TVdQSFRHM3lYaWdYYWpPM0RZRkZBWjlURUpON0RNVThFN3BJRFhJR3lnaFpXcFp0cGw2cmFpeXJhdHZxTmtsYi1MYVp5UjJUQTNmQWNGdTBNekdPWkZuZHRPcS04N21malRBTmJCOW9lcC13R3BQbXR4RXVBdmxMcDdz?oc=5) — Wccftech, 2026-12-31
-- [Nvidia Rivals Google and AMD Can Win Big From the Huang Turmoil in 2027 - Barron's](https://news.google.com/rss/articles/CBMie0FVX3lxTE9XU3FzcjgtS3VHOHR5dDl6Z1ZZLVhZNGFWQWk5cmJxNk5mQkhnTEpRQ2ZUR1VtSFhKem12SFQxNDdhdWJZUV9BR2NTdVUySnVSQ1dNMFByQk9sb0dOaEVlYzRHdWVwMEE5aF9rR2N6d1gzUUJMQzhQUzhNOA?oc=5) — Barron's, 2026-12-30
-- [Jensen Huang Is Back but Nvidia Faces a New Problem: Canceled GPU Orders and Customers Eyeing Google Chips - International Business Times Australia](https://news.google.com/rss/articles/CBMimAFBVV95cUxQbFY3RzdkMmxiZm1VZ21JSkVrb1NhQVBqdl9kVWxXUkduZXhSTGhBQ1JPeHhQRS10MlpDcVQ4VThTV1pPUGFyZnZ2MzJIRUtyNUZrNURmQ2oxYV8zeEE1MXVOT1pENFlrZXNiRWlhZjI4cUZEbGhlZjl0QktLdkdCZHU2cGlTNkYxYzZMNjhyQlhaOHhMaEI0Qg?oc=5) — International Business Times Australia, 2026-12-30
-- [Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout - Yahoo Finance](https://news.google.com/rss/articles/CBMinwFBVV95cUxQbENyMGZya3p3WTBwcDVlVUdDejNIZnB0UFBOcThsWnhMakZnbFh5QXo5aDhacE9tLTg5RXVVR2NNemhNcE05N2thZ2ZqV2JjX01lS1FGRldKLVRmbmVJbi1RTl91VUhWWkFSUEp2QTBsQXM2WFNBVHhnclJMOThIZ1RyMi1LaVVfcHlTRUVNT1pCUENUM2xBWk5pR2dJdkk?oc=5) — Yahoo Finance, 2026-12-29
-- [Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout - TradingView](https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMGtmdnFDX0hnRkt2QVFiNW1oOG9vbmdRd0FDUXA5dW1ZYlROT0gxM2ZWa2ljTUl0b3EwMmpweUVXMVFjSV9tcmRhSlF1Sk9rM3hIRFcxeGtKZ2ljNV9WV2hibERKQjJwRVcyREVZWkg2cW9WZlBxbmk3elF4eEtkQzhkR2lzd3hVRlhMckxzWDJKVndsUXB3Smtqa2ZhRjNzR2g0eW1nWW1MU25laFFfTWpiT3RnMFNTSjNBUFQ1aF9CMl8yQ3pxUUxzWmpjQVpXNjJlUg?oc=5) — TradingView, 2026-12-29
-
-## 4. luxury
-
-- [The untold story of Jensen Huang-Alice Huang: 5 cities, 2 continents, luxury hotels, wine dates and $820 mn Nvidia deal - Livemint](https://news.google.com/rss/articles/CBMiggJBVV95cUxPVkNtZUFYY2JHSW9JTkJrTENicmhTNjJES1laQlBOR1NkSWdrYy1XSmg3cVZYNm0yV2VCdlZMVm45N2FYR2k4cHBoTHZTT2h4OFFVb0RYYUtFZmEyLWRBelJvU3NfTDlnbkRWeVRuSGp0SGVrU0xRRklhOXE1WW1raXFpMGJ0X1h4LXMwZUZIY3d5ZHVkRDU2dTlTdmoyWENDcjhNTHBaUVFoOU9RWjUweGpDRDdralowT3lUQy0wVWVfVFFEMkNkQWpYNTM3bm9LcF8yTjh3VHY5TDVHdkM3eUhXZ3AxMzFzRVZJdGNYdzRacV9NN1ZWNkd5Z0JpXzJJX1HSAYcCQVVfeXFMTzcwZzJCUlFEN2pSVVo2bVNBZ1VCRDBMeTBLMzlCb1Z6RTdxLTY3M2psN0c2Nk1PQjF6YWNjTTh1T2pUZUVLUDZuUi1HWkJ5NlR3Wm1XUjgxQ3VoRmNYMVVVZ0xtcUVVamFoaDZHenQtdk5mNG5Zd0FabzdXdVFJRXVyZ21TUnFvSllPVFZSN3JZQzYwMUJlYm5iSVQybkJFRFFKY3VvVV9iNFN1eXhTMF9xbV9Wa1pOeHhYMkFFSG1MQ0Fobl84Ny1jdzNoMUtXSElOWHVqZDZNQ25KVXNqZmJOeHF4WDBKV2Z1eWNVb2M1U0Q0VUpGR2RVU1Uwd1F3TUpvS3RrODA?oc=5) — Livemint, 2026-12-31
-- [Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: ‘We had a short celebration’ - Yahoo](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYjJFVlN3VVloOWhDT3hQajN6QjFIMjQ3Nk5scWdraUsxRVBrUkxodnU4dnFtcV81d0JDc1Rvckw1ME4wTUJsQktNXzU3TTRNYkF0OUtJY1lnRmNSQm00V05KZXIwdmVYaFl5LUozVDlkeXowYmJyWU45VEdmQmZQTmdpSVRCcF9Pck40?oc=5) — Yahoo, 2026-12-30
-- [Nvidia boss Jensen Huang flew to China with Trump, then met suspected spy lover at luxury hotel: 'We had a short celebration' - New York Post](https://news.google.com/rss/articles/CBMi8wFBVV95cUxNbnZ4UmRpaEgwSmpGYzBZcUhPQ29QTzlXNkdmdmItbVpxRWdtOHgwbG9ZYzZwN2VPSXI2Z1hNQzRFcnctbGg3VlBmQ2ZqOVZDS2RMclJUWkNlWUlkTTA1S2NrOWFCenNhOFNzTE1zeHZYZm5ndE9IbmZMdGtCaW1Xd0E2ZXVSdFJEZ0pWb0MzSzAtSEtCSzhMQVktNE5yeHRmSXZEeDI2eHlaeHUzYWNIQ1B3UzhpRW56RmxYeUJqVzB1NFA3Q0JzQnh1emFFelNrQ1NiU19hb0ducTNWTFVVYTBES0hqcUhRc0lDektZdUJGNnM?oc=5) — New York Post, 2026-12-30
-- [Inside Jensen Huang’s lavish five-city affair with alleged Chinese spy — luxury hotels, whiskey and billion-dollar chip deals - New York Post](https://news.google.com/rss/articles/CBMijAJBVV95cUxORGg5dGFTdUNkaTI1TV9aRnJEOTJHRlc4MG1lOFVLY0ZNZ1VpdDFvWHpMaTZ0bGowcmdmVDN4OWhDWDN6SC1OTWxmeE9mbkY4Mnd0ZU9UTVBHMUIxMnpOUGdsQmg5OEZSanVqMFdILTRla0NHaFdoQVJ1TVBIc2lRVEJPMENUeVBHMGRJa3ZBSm0ybVlSLUVVWlRQbkx4d1ZTck83T2JLSEVTZXdLLUd0VGJJZzRqaDkzOG9RczJsY0JWbUIydUdtM1hLeEhDOUw3Smx2VC16ZnE4Tm5rVnBsYXpESkloNWY1ckhZMHMtNFJVSUg0c2UtdmIwV04zSlhaaHBWMlRXcGVvRlVx?oc=5) — New York Post, 2026-12-29
-
-## 5. jan
-
-- [I'm Calling It: Nvidia Will Be a Very Different Stock After Jan. 3, 2027 for 1 Reason - Nasdaq](https://news.google.com/rss/articles/CBMiqwFBVV95cUxQd29raTNBWXE1ZGh3SDZfUTBBUmFHZUNCQTRVWG9PVG9qSWVMSmNyLWZXSHViSE42VGJaT1Rwb1B0ZVFmazdqYlpJaWNoVFBjNjNQV04tc3RFVTJxeExhQWZNYjVwU1dfWXpSc3NDcnh1TDFaVHNNMFRlSkpCamY5WjcxeFZEVzJJTkVBOW8xSzF6d2hLNlQtSWVmRHQzWjg4TXdJNHRqYWpsTE0?oc=5) — Nasdaq, 2026-12-30
-- [I'm Calling It: Nvidia Will Be a Very Different Stock After Jan. 3, 2027 for 1 Reason - The Motley Fool](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNcGhKZnRGVHllMEE3ZDFsTVlQNzdNS3FTWnR4UUtYSmRfeG9xalR1SVQtVlRaa0Yybk11WkZEdy1JWGsxbkREOWpSNmhpX2pKODhnREpDS0ZQYkh4UVNDMng5bFJMRHNMcWozaVJIamtWbHZmU3FGemxNRHRIRGYtT1FSZXBjd1BnVHRDSW5YMXZSNENKM1ByYk8zTzZ4T2U0VHNyOGxuTTJTTnBYRm5DQ2EwWWpBVXRSMjh4Smh6WTBxYVE?oc=5) — The Motley Fool, 2026-12-30
-- [Should You Buy Nvidia Stock Before Jan. 5? - Yahoo Finance](https://news.google.com/rss/articles/CBMikAFBVV95cUxPV3hEcVptNjJQNzlOdFJ3amU2U3N3eGNYc3JyUzZPLXYzRmVFNHc5aG1tR3MtN2NFR2hEVFFLU2VmR1BxRHpTaEZSU1hjcHNTd0tqRFZ0OFg3SXNaWm1nTk1COEkzQzQ1bVFDdm9ld0x6RmIySGtiYjFNQmRTQzZReE1veDItdmszRnFOUGs1cTE?oc=5) — Yahoo Finance, 2026-12-30
-- [Should You Buy Nvidia Stock Before Jan. 5? - The Motley Fool](https://news.google.com/rss/articles/CBMiiwFBVV95cUxORVFuY21lT3F0N19VN3YyWFA0aGp6eWZVbXZQWExSbVJoZEhhNFJaMTc5SFRCekJjcjFtR0RYd1cwWG5ZZFU1YnRuQXBMRm03S0RQV3lRNW5XeE50UGR1M1NPcDFmNEl4N21sdGtsTGhrYjdpQzNwMk1LYUJhSDFZMDF4Q1lVcUZGWFNR?oc=5) — The Motley Fool, 2026-12-30
-
-## 6. million nvidia
-
+- [Where did Jensen Huang's $126 million Nvidia stock donation go? His foundation and a donor-advised fund - Nacionale](https://news.google.com/rss/articles/CBMixgFBVV95cUxPVkFCdk5NbGhvSlZSVWJZVkhyZmJEdm9yTTVlUHFNNE1kcVNVS3M3SkNPTUt3cm55VWN5X0t5em5YSkFOQ09ISlA1TVJoZ01yY1dEMUxQa01FR242R0M2UlozR1loQWh3bEgtR3VPVGR2VW5iQk9DMWRqMXQ3cjlJU2Jtc2pzU0J2QmlYZUdPRGE4QmZpWlRxTVpFZ0pJeThVb2QxM2ZYYzFhX0VRdUJoVHNmYmt1RVFJQ0pVLTVUVmhSN0NPalE?oc=5) — Nacionale, 2027-01-01
 - [Jensen Huang Gave Away $126 Million in Nvidia Stock in One Day, but the Public May Never See Where Some Went - International Business Times Australia](https://news.google.com/rss/articles/CBMikgFBVV95cUxOZWNPTE53QzR3TlFUdXRyVEVKNVRqdzluWVMyaUhFb19TWHVnY3F6RHRLMDduS3pDcWNhNkFJYmNlNWg5NVI3NDRpUG1XWndFNmhmM3VCZUYyQk5GbUVHQURpMGJjako1ckMwUzJVWjE2NXNEZGRYejhWMWFLVmpXOFlwQzRsM1MxSVpmTEMtRmRsZw?oc=5) — International Business Times Australia, 2027-01-01
 - [Jensen Huang donated $126 million in Nvidia stock in one day. Here's where the shares went - Fortune](https://news.google.com/rss/articles/CBMingFBVV95cUxPcHFuYmRHeXNmekxwWE5ibEhvOFpZMWlhNDJBc1BBSG0wX1pabFlyUlVUbXIxdWp2SHg1a2JZYzYxWlM1RVlwN3BxQ2dfMjNMalU5ODJIQ2pOeTloZE1XSFhjbWc1Zko1Nm5SM2ZWNmlhTUdyYXVReXNGT01Nd0VHc2dtbXhMSUM2Q2hGRGFHcDA4YVlEZXA3TlpfSlRBdw?oc=5) — Fortune, 2027-01-01
+- [Jensen Huang donated $126 million in Nvidia stock in a single day, including $42 million to an unnamed donor-advised fund - Yahoo Finance UK](https://news.google.com/rss/articles/CBMiiAFBVV95cUxOek12MzZFRDB2Z2wwRVlGdTgxcHdJNG9DOUduYW5qTDhTSW5RUHpFVmI4b19BeFlFaXZwdDRkZGo0cC1FM3VibnluazFCYXR2b2ZVYmRBS3g0X1FPUkZMY19ZcEh2dW5YZWcza2FRNXJyWldvc3dxazNza0xjRnZCalNUVjd1bEZB?oc=5) — Yahoo Finance UK, 2027-01-01
 - [Jensen Huang Gives Away $126 Million of Nvidia Stock in a Single Day - TradingView](https://news.google.com/rss/articles/CBMixgFBVV95cUxNOTZNU0NXWDlkeDhpOGhXTzkycG1UOVhrVXAzZzlfLWFtVTdRNldjclVOWlZiQWswMmdOUG41cEFTaTRxVWc1UHhYSVpKMVdnRmtrc0phd3pVVV9YbjBId0tydzkza2NXNFg0Zzk0dHRKdVg1bHZjVi1MS25INmNlakpITWNPTzV4bW9DdVl5aTNMOWxLcHBodzFGOVZpM1JXUWtROVdQX051MXlJd2FfY1cyVk5qT1pLVFdKUjFYUUprYmNvOFE?oc=5) — TradingView, 2026-12-30
-- [Jensen Huang gives away $126 million in Nvidia shares. His family still holds $115 billion - CTech by Calcalist](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBibl82MmNoX21IbnR4LXE1VkF0T2NjSF80dUg5OWFZN2F0RFpybmlxT21mV0pjYnFpYzdvX0RvWVZCeEVUejVIX2NUakJ0VTNDazVqTWNqSWg3NjBwTC1yY0h0Qml6ZE0?oc=5) — CTech by Calcalist, 2026-12-30
+- [Jensen Huang Gives Away $126 Million of Nvidia Stock in a Single Day - Yahoo Finance](https://news.google.com/rss/articles/CBMilwFBVV95cUxQQW9iRVRvTU1QLUtJQVR1ZlFyY1pfbXNKZjU4ajlXVzBQblRYN3QyU0pPMnZUYkVqYlRFU3NiSlRMdmtneDlKZHcwQ1VSdTM4WGlWVld5QXJRTzh1TVRUX2xqOURRNkNYTUo0Rk5BeTRMQ2Z3R1F3QTZzTGE1WkM1T0JxaXEtTjNCNzRPeTJmaGlkcGVYU0o4?oc=5) — Yahoo Finance, 2026-12-30
+
+## 3. metabolic
+
+- [ATG7 links lipid stress to metabolic rewiring](https://www.biorxiv.org/content/10.64898/2026.12.30.777499v1?rss=1) — bioRxiv, 2027-01-02
+- [The Metabolic Neck: Opportunistic CT Angiography Measures and Calculated Cardiovascular Risk in Patients with Acute Neurological Presentations](https://www.medrxiv.org/content/10.64898/2026.12.30.26371805v1?rss=1) — medRxiv, 2027-01-01
+- [Respiro-fermentative metabolism is supported by populations of mitochondria with distinct metabolic activities](https://www.biorxiv.org/content/10.64898/2026.12.30.777475v1?rss=1) — bioRxiv, 2026-12-31
+- [Patient-derived retinal organoids reveal synaptic, photoreceptor, and metabolic alterations in ITM2B-related retinal dystrophy](https://www.biorxiv.org/content/10.64898/2026.12.28.777102v1?rss=1) — bioRxiv, 2026-12-31
+- [Ferroptosis-related transcriptional heterogeneity and inferred adipose immune signatures in polyendocrine metabolic ovarian syndrome](https://www.biorxiv.org/content/10.64898/2026.12.28.777119v1?rss=1) — bioRxiv, 2026-12-31
+- [Metabolic determinants of insulin clearance within and between individuals: An IMI DIRECT study](https://www.medrxiv.org/content/10.64898/2026.12.29.26371609v1?rss=1) — medRxiv, 2026-12-31
+
+## 4. acute
+
+- [One Prediction Model for Many Definitions of a Composite Endpoint: Component-Based Prediction of Major Adverse Kidney Events after Acute Kidney Injury](https://www.medrxiv.org/content/10.64898/2027.01.01.27371870v1?rss=1) — medRxiv, 2027-01-02
+- [Urine Output and Foundation Models for Predicting Recovery from Acute Kidney Injury: A Cohort Study](https://www.medrxiv.org/content/10.64898/2026.12.31.26371834v1?rss=1) — medRxiv, 2027-01-02
+- [The Metabolic Neck: Opportunistic CT Angiography Measures and Calculated Cardiovascular Risk in Patients with Acute Neurological Presentations](https://www.medrxiv.org/content/10.64898/2026.12.30.26371805v1?rss=1) — medRxiv, 2027-01-01
+- [Single-Cell Functional Precision Profiling Identifies Small Molecule SYK Inhibitors as Dual Modulators of Leukemic and Immune Responses in Acute Myeloid Leukemia](https://www.biorxiv.org/content/10.64898/2026.12.30.777380v1?rss=1) — bioRxiv, 2026-12-31
+- [Tabular Foundation Model versus Conventional Machine Learning for Predicting Acute Kidney Injury after Myocardial Infarction across Training-Set Sizes: A Multicohort and Simulation Study](https://www.medrxiv.org/content/10.64898/2026.12.29.26371718v1?rss=1) — medRxiv, 2026-12-31
+- [Long-Term Outcomes After Adjunctive Yiqi Fumai for Acute Decompensated Ischemic Heart Failure: Extended Follow-Up of ACT-ADIHF](https://www.medrxiv.org/content/10.64898/2026.12.28.26371649v1?rss=1) — medRxiv, 2026-12-31

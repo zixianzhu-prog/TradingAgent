@@ -1,6 +1,6 @@
 # 公开观点人工核验队列
 
-> 生成：2027-01-01T17:40:00+00:00。扫描 23 条；可映射候选 0 条；新增 0 条；待核验 0 条。
+> 生成：2027-01-02T19:29:38+00:00。扫描 25 条；可映射候选 0 条；新增 0 条；待核验 0 条。
 
 > 这里只负责发现，不判断观点方向，也不自动形成买卖信号。必须打开原始来源，确认确切原文、发布时间、股票、方向和证伪条件后，才能写入 opinion-calls.json 并开始前瞻计分。
 
@@ -13,18 +13,18 @@
 | 评论者 | RSS 返回 |
 |---|---:|
 | brad-loncar | 2 |
-| adam-feuerstein | 12 |
+| adam-feuerstein | 14 |
 | peter-kolchinsky | 9 |
 
 以下内容被发现，但未提到当前深审公司，因此不能冒充可计分的个股观点：
 
 - 2026-12-10 · Brad Loncar · [NewYorkBIO Unites Life Sciences + Capital Markets at Summit: NYSE Content Update](https://news.google.com/rss/articles/CBMipwFBVV95cUxOMmRYSGRfa2hkT1hDTUFtcy05ejNhRFpRUkpwMnZPbGV3VjNIX1dWRVA0bDhqa1E1dkJjT2lkc1VqZnlDOEc3YTlHSThhTWVoSm1oVHd5V3NyY2hrcUZXR0lRQTY0RWV6MGJuS0NheDNSRS1INlFGQWtVOTBLbng1RTZRU0pTcS1aNUU2Mnh0X0lHUUp0Y05ZU2VyMHM1TkdZallTWkVFVQ?oc=5)
-- 2026-11-18 · Brad Loncar · [Roivant CEO Matt Gline: AI Won't Cure All Disease, and Biotech Is a "Wood Chipper for Souls"](https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xWW5ZQTBqQUV0VkwzSUdDRzVjMkVYQm44b0k0VFY2T1BVaGo4N3NmSG5ReEdLOEhmTEFzY1paTWNkS3JTcjNuTnUzWUIySmJHTjlzaWVBUkxFZUE?oc=5)
+- 2026-12-11 · Brad Loncar · [OrbiMed's Carl Gordon Says Biotech's Fall Slide Was Just Mood — and 2027 Belongs to Deal Makers](https://news.google.com/rss/articles/CBMiW0FVX3lxTE9JS1VrYU1nc1U3ZjVmTFZyVUpoU0ZINTU2V3lFQ2VlOEJJem1NeTY1MnBTa3dpRmN1bFpiUThURjZ5cjkycVlkM0JNODJWalNuX1JaZDdWNzZVOVE?oc=5)
 - 2026-12-10 · Adam Feuerstein · [A nontraditional outlook for biotech in 2027](https://news.google.com/rss/articles/CBMiigFBVV95cUxQWUE3YVprQmFtRWpHWGVCSUNScnF5RU5sQkdGYjVvVXoxZ1k3bkVjOWpraG91aURCczRzRUFzTjJCREl0clluWGdfVnk2dzBJTlBMMDFOdUxGc3o2c1RSc21wUnJBSHJXVjM4S3lvSW5vUDUxcXUxeTVHeU13cjZWWWpqNUt6RURlNnc?oc=5)
 - 2026-12-16 · Adam Feuerstein · [Best Biopharma CEO of 2026? It’s no contest](https://news.google.com/rss/articles/CBMihAFBVV95cUxOTW8wSy12M2Z3bllvT3gxR3hxRXdqd3FhQXA3RGJZbnFVVXRxLWZHV0dJeFRQaEZVU3c5aHFoWFEzNW8wMXNyWkxGdFp3QjI0YzlOQWZZRFduUDJVT0ZtR2ZUWjdlYnFWQTZ3bEtpVVA1R0kxazRCWnpfRGZzd0x1Vl9mMms?oc=5)
 - 2026-12-30 · Adam Feuerstein · [Biotech's Record Year: Feuerstein Says 2027 Hinges on Moderna's Next Readout, a Caretaker FDA and a Democratic Congress](https://news.google.com/rss/articles/CBMiW0FVX3lxTE5yRzBFWmFvOWY4aWd6MW1tZ1RVUkRzNUY1QzV5b0c0OEhqVlFvak1XWjZ1R3JsSHRjZnpmeG41WjhhR29qSkJhMDFJZFAyMGZYelEtUkFyLWk2TVk?oc=5)
 - 2026-12-17 · Adam Feuerstein · [The Worst Biopharma CEO of 2026 lost her job, and for good reason](https://news.google.com/rss/articles/CBMijAFBVV95cUxOektwdWVCZ3F3d0RZRWJ3dTAzMUljdmpYN2kzeEpmZWVzNEJfUEt5T0diUjItcElhd3JRVkMyemNQc0p2cFBmMnBDOWZ4QnpzTTJNY1pmZkt3M3VCdUU2UG8tVnp5cDNMdTRRd184cWVyRUY1VHBFZXo1LW1rZnRwdjFLS3Vqd3J5YkRhSg?oc=5)
-- 2026-12-30 · Adam Feuerstein · [The Year That Was in Biotech and What’s Ahead in 2027｜The Bio Report](https://news.google.com/rss/articles/CBMiX0FVX3lxTE11SllqZVhNeWdjNl91MmR6Z3FJX09DY01jR3lnRWFJeTdSTV9FeTl2LTI0UHVXS09yajhfOXBmMDZJUjFlbTZRUG1IcnhvbmVfUFJzNlhxeDNuZkJ0WUpV?oc=5)
+- 2026-12-04 · Adam Feuerstein · [FDA Has No One to Settle the Argument, and Biotech Is Paying for It](https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DS2JGNTFvQU5TWTVFellWa1BkOGJ4SHJ4MTdPZjJiUEFtWEVtSHVkOGdhQkVwS01tM1BEeFE5b1htcGhTNkNjTTBPenF6TWxJQlpGNHAxOUhTZkk?oc=5)
 - 2026-11-20 · Adam Feuerstein · [FDA rejects Capricor Therapeutics' Duchenne therapy, a decision that was a long time coming](https://news.google.com/rss/articles/CBMif0FVX3lxTE9Nakdta19TM0VQMjFkMU5pcHJVajVsY2hsRDdlb3RkbEFSYm1TaERxR0RMSHdjbXhvNF9SUDhwZUxGM2VPdGxKSnZ3VjhKa29Hc3dEenZPSF8tU0RBZzBnaW1KWU5SR1R0Z3BJZ0luaEFGV3dMUi1KanpUcVkxbEE?oc=5)
 
 ## 人工核验后需要记录

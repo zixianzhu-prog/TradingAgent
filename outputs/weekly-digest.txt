@@ -1,14 +1,11 @@
-Weekly research update - 2027-01-01
+Weekly research update - 2027-01-02
 
 Paper portfolio: 26 of 60 trading days, +0.27% vs XBI -0.01%. Paper only; every ticket needs human approval; no broker connection.
 
 What changed this week
 
 - BRKR: new ticket, wait
-- CV: no longer on the ticket list
-- HNGE: wait -> paper starter
-- IRTC: no longer on the ticket list
-- ODTX: no longer on the ticket list
+- GENB: new ticket, wait
 - TEM: wait -> paper buy
 
 Paper tickets today
@@ -48,10 +45,10 @@ Next two weeks
 New private companies (Form D)
 
 - Pathos AI, Inc.: $237.5M sold; board/officers include Eric Lefkofsky (TEM), Ryan Fukushima (TEM)
-- REVBIO, INC.: $15.0M sold; board/officers include BRIAN HESS (OpenAlex, institution match), Brian Hess (OpenAlex, institution match)
 - MediBeacon Inc.: $13.3M sold; board/officers include Richard Dorshow (OpenAlex, institution match), Richard Dorshow (OpenAlex, institution match)
 - SYNDEVRX INC: $13.0M sold; board/officers include Bradley J Carver (OpenAlex, institution match)
 - Adela, Inc.: $12.0M sold; board/officers include Daniel Diniz De Carvalho (OpenAlex, institution match)
+- Lungpacer Medical, Inc.: $12.0M sold; board/officers include Viral Thakkar (OpenAlex, institution match), Viral Thakkar (OpenAlex, institution match)
 
 Needs your input
 

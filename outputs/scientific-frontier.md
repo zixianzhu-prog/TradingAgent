@@ -1,6 +1,6 @@
 # 前沿科研信号与公司候选
 
-> 截至 2027-01-01。OpenAlex 论文 881 篇，PubMed 独立记录 32 条；目标研究机构相关 36 篇，直接公司提及 3 篇。
+> 截至 2027-01-02。OpenAlex 论文 887 篇，PubMed 独立记录 32 条；目标研究机构相关 36 篇，直接公司提及 3 篇。
 
 > 论文和技术重合只产生研究候选，不证明公司拥有知识产权、客户、收入或供应链瓶颈；必须再经过 Serenity 原始证据审查。
 
@@ -8,13 +8,13 @@
 |---|---|---|---|---|---:|
 | 2026-11-27 | AI drug discovery | [Generating proteins with computationally predicted functions and multiple states via multimodal diffusion](https://doi.org/10.1038/s42256-026-01329-2) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology, Harvard University | — | 71 |
 | 2026-12-21 | Protein and antibody design | [Boltz-1: democratizing biomolecular interaction modeling](https://doi.org/10.1038/s41592-026-03389-z) | MIT Computer Science and Artificial Intelligence Laboratory, Massachusetts Institute of Technology | — | 66 |
+| 2026-12-30 | Precision oncology and clinical genomics | [Circulating tumor DNA: Technological advances and clinical applications in breast cancer](https://doi.org/10.1016/j.mtadv.2026.101112) | Second Affiliated Hospital of Zhejiang University, Zhejiang University, First Affiliated Hospital of Fujian Medical University | NTRA (候选) | 65 |
 | 2026-12-29 | AI drug discovery | [Evolutionary Exploration of Drug-like Chemical Space Utilizing Generative AI and Virtual Screening](https://doi.org/10.1021/acs.jcim.6c02905) | Zuse Institute Berlin, Franklin University, St. Jude Children's Research Hospital | — | 64 |
 | 2026-11-27 | AI drug discovery | [Expanding antimicrobial chemical space by engineering drug safety](https://doi.org/10.1038/s41467-026-78959-y) | Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology, Vidyasirimedhi Institute of Science and Technology | — | 60 |
 | 2026-12-23 | Novel therapeutic platforms | [Quantitative Cryogenic Orbitrap Secondary Ion Mass Spectrometry for Structural Characterization of Lipid Nanoparticles](https://doi.org/10.1002/adma.76239) | University of Nottingham, Koch Institute for Integrative Cancer Research At MIT, Massachusetts Institute of Technology | — | 60 |
 | 2026-12-22 | Protein and antibody design | [Evaluating variant effect prediction across viruses](https://doi.org/10.1038/s41592-026-03256-x) | Harvard University, Future House, Inc., Broad Institute | — | 58 |
 | 2026-12-07 | Novel therapeutic platforms | [NF1 modulates microtubule repair and sensitivity to antibody–drug conjugates](https://doi.org/10.1038/s43018-026-01233-z) | Inserm, Université Paris-Saclay, Institut Gustave Roussy | — | 55 |
 | 2026-12-30 | AI drug discovery | [MVCBench: a multimodal benchmark for drug-induced virtual cell phenotypes](https://doi.org/10.1038/s41467-026-80303-3) | University of Macau, University of Florida, Macao Polytechnic University | NVDA (直接) | 55 |
-| 2026-12-30 | Precision oncology and clinical genomics | [Circulating tumor DNA: Technological advances and clinical applications in breast cancer](https://doi.org/10.1016/j.mtadv.2026.101112) | Second Affiliated Hospital of Zhejiang University, Zhejiang University, First Affiliated Hospital of Fujian Medical University | NTRA (候选) | 55 |
 | 2026-12-21 | AI drug discovery | [Machine Learning Unveils Proteomic Signatures of Recurrent Bone Stress Injuries in Female Athletes](https://doi.org/10.1093/jbmr/zjag181) | University of Oregon, Oregon Center For Applied Science (United States), Boston Children's Hospital | — | 54 |
 | 2026-12-01 | Protein and antibody design | [Identification of Proteomic Subtypes with Differential Responses to Immune Checkpoint Inhibition in Cutaneous Melanoma](https://doi.org/10.1158/1078-0432.ccr-26-2295) | Icahn School of Medicine at Mount Sinai, Fred Hutch Cancer Center, University of Michigan | — | 52 |
 | 2026-12-28 | Medical imaging and clinical decision AI | [Artificial Intelligence in COPD: New Venues to Study a Complex Disease](https://doi.org/10.23866/brnrev:2019-0014) | Brigham and Women's Hospital, Harvard University | — | 52 |

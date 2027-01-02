@@ -1,6 +1,6 @@
 # 模拟订单条件（研究用，需人工确认）
 
-生成：2027-01-01T17:41；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
+生成：2027-01-02T19:31；假设组合规模 $100,000。只在模拟盘执行，真实交易关闭。
 
 > 规则对每家公司相同：动作由 Serenity 结论和价格相对下单区间决定；仓位按 Serenity 分档（试探 1%、标准 5%、单只上限 10%），再按单日回撤、日成交额和现金跑道下调；只在财报、客户或合作披露验证后加仓；不设紧止损，论点被证伪才退出。
 
@@ -24,17 +24,17 @@
 | **等待** | ABCL | $11.23 | $2.44 | $1.43 | — | Price $11.23 is 360% above net cash $2.44 a share: the market pays $2,849M for the pipeline and platform (17.5 years of burn) |
 | **等待** | IRD | $5.64 | $2.33 | $0.65 | — | Price $5.64 is 142% above the rNPV base value $2.33; it implies $3,202M peak sales for the lead asset |
 | **等待** | GLUE | $9.63 | $6.76 | $2.94 | — | Price $9.63 is 42% above net cash $6.76 a share: the market pays $245M for the pipeline and platform (1.5 years of burn) |
+| **等待** | IAM | $17.93 | $3.58 | $1.20 | — | Price $17.93 is 401% above net cash $3.58 a share: the market pays $702M for the business (12.1 years of burn) |
+| **等待** | ODTX | $16.59 | $6.78 | $0.29 | — | Price $16.59 is 145% above net cash $6.78 a share: the market pays $472M for the business (3.0 years of burn) |
 | **等待** | GRAL | $83.20 | $21.38 | $20.74 | — | Price $83.2 is 289% above $21.38; it implies 51% growth a year against 4% in the base case |
 | **等待** | CARL | $24.96 | $15.26 | $12.78 | — | Price $24.96 is 64% above $15.26; it implies 34% growth a year against 29% in the base case |
 | **等待** | OABI | $4.60 | $0.33 | $0.33 | — | Price $4.6 is 1294% above $0.33; it implies 38% growth a year against -29% in the base case |
 | **等待** | FRNM | $10.64 | $1.62 | $0.21 | — | Price $10.64 is 557% above net cash $1.62 a share: the market pays $1,006M for the business (12.9 years of burn) |
-| **等待** | IAM | $17.93 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **等待** | BFLY | $5.11 | $2.95 | $2.43 | — | Price $5.11 is 73% above $2.95; it implies 29% growth a year against 12% in the base case |
 | **等待** | NRIX | $15.27 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **等待** | HNGE | $130.89 | $128.35 | $75.79 | — | Price $130.89 is 2% above $128.35; it implies 18% growth a year against 23% in the base case |
 | **等待** | BRKR | $55.89 | $26.90 | $26.79 | — | Price $55.89 is 108% above $26.9; it implies 15% growth a year against 2% in the base case |
 | **等待** | IRTC | $120.66 | $61.51 | $61.51 | — | Price $120.66 is 96% above $61.51; it implies 23% growth a year against 10% in the base case |
-| **等待** | ODTX | $16.59 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **等待** | CV | $6.08 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **等待** | GENB | $11.27 | — | — | — | No valuation range (no 5-year scenario model), so no limit price |
 | **回避** | IQV | $272.96 | — | — | — | Serenity verdict is reject: a gate is contradicted by a primary source |

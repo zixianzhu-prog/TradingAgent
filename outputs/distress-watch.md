@@ -1,6 +1,6 @@
 # 濒危提醒（只提醒，单子不变）
 
-检查日期：2027-01-01。
+检查日期：2027-01-02。
 
 Three checks from SEC filings, the ones that caught losers in the buy-layer backtest:
   - the latest 10-K/10-Q (filed within 12 months) has "substantial doubt" and "going concern" in one sentence; only the
@@ -17,7 +17,7 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | IRD | wait | 否 | 收入下滑 | 21 | -63% |
 | NRIX | wait | — | 持续经营存疑 | — | +54% |
 | OABI | wait | 否 | 收入下滑 | — | -29% |
-| ODTX | wait | — | 收入下滑 | 30 | -100% |
+| ODTX | wait | 否 | 收入下滑 | 30 | -100% |
 | ABCL | wait | 否 | — | — | +19% |
 | BFLY | wait | 否 | — | 35 | +19% |
 | BRKR | wait | 否 | — | — | +2% |
@@ -32,7 +32,7 @@ close to outputs/distress-ledger.jsonl (append-only), so the rule can be tested 
 | GRAL | wait | 否 | — | 30 | +4% |
 | HNGE | wait | 否 | — | — | +51% |
 | HTFL | wait | 否 | — | 65 | +40% |
-| IAM | wait | — | — | 52 | +142% |
+| IAM | wait | 否 | — | 52 | +142% |
 | IQV | avoid | — | — | — | +6% |
 | IRTC | wait | 否 | — | — | +15% |
 | ISRG | wait | 否 | — | — | +21% |

@@ -1,6 +1,6 @@
 # 前沿趋势投资研究 Agent：演示结果
 
-生成时间：2027-01-01 12:36:40 EST
+生成时间：2027-01-02 14:26:20 EST
 
 > 研究与 dry-run 演示，不构成投资建议；未连接券商，未产生任何成交。
 
@@ -8,7 +8,7 @@
 
 - 主题：前沿生物科技、AI 临床研究与 mRNA 供应链
 - 当日趋势评分：56/100（emerging）
-- 证据：125 条近期匹配内容，来自 66 个独立来源
+- 证据：141 条近期匹配内容，来自 72 个独立来源
 - 正式研究触发门槛：70；评分用于排列研究优先级，不代表新闻真实性或上涨概率
 
 ## 2. 公司证据门槛
@@ -22,27 +22,41 @@
 
 | 股票 | 收盘价 | MA20 | MA50 | ATR14 | 技术方向 | Kronos 5日 | 研究动作 |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
-| GEHC | $79.07 | 79.43 | 79.85 | 1.40 | hold | +3.38% | hold |
-| RDNT | $58.17 | 65.57 | 70.27 | 2.72 | hold | +6.38% | hold |
-| ISRG | $430.44 | 420.30 | 430.94 | 9.72 | hold | +2.50% | hold |
-| IQV | $272.96 | 266.83 | 265.46 | 5.30 | buy | +0.60% | hold |
-| NVDA | $134.85 | 134.68 | 160.98 | 6.09 | hold | -0.43% | hold |
-| HTFL | $43.15 | 43.19 | 48.70 | 1.55 | hold | +4.22% | hold |
-| CBLL | $30.82 | 30.41 | 28.71 | 0.97 | buy | +0.39% | paper intent |
-| CAI | $16.48 | 16.93 | 22.04 | 0.87 | hold | +5.99% | hold |
+| TEM | $64.15 | 62.85 | 66.11 | 3.66 | hold | +7.23% | hold |
+| SDGR | $24.06 | 24.29 | 26.07 | 1.39 | hold | +4.81% | hold |
+| RXRX | $2.88 | 2.99 | 3.22 | 0.19 | hold | +1.39% | hold |
+| CERT | $10.64 | 10.74 | 10.98 | 0.36 | hold | +6.41% | hold |
+| NTRA | $307.75 | 307.36 | 329.47 | 11.57 | hold | +1.73% | hold |
+| SOPH | $6.30 | 6.61 | 6.95 | 0.34 | hold | +3.22% | hold |
+| GH | $174.37 | 170.44 | 164.81 | 6.00 | buy | +1.86% | paper intent |
+| GEHC | $79.07 | 79.43 | 79.85 | 1.40 | hold | +2.58% | hold |
+| RDNT | $58.17 | 65.57 | 70.27 | 2.72 | hold | +6.18% | hold |
+| ISRG | $430.44 | 420.30 | 430.94 | 9.72 | hold | +2.44% | hold |
+| IQV | $272.96 | 266.83 | 265.46 | 5.30 | buy | +0.47% | hold |
+| NVDA | $134.85 | 134.68 | 160.98 | 6.09 | hold | +0.52% | hold |
+| HTFL | $43.15 | 43.19 | 48.70 | 1.55 | hold | +2.38% | hold |
+| CBLL | $30.82 | 30.41 | 28.71 | 0.97 | hold | -0.07% | hold |
+| CAI | $16.48 | 16.93 | 22.04 | 0.87 | hold | +5.71% | hold |
 
 ## 4. 新闻与市场综合研究评分
 
 | 股票 | 新闻关联度 | 来源可靠度 | 新闻情绪 | 新闻评分 | 技术评分 | Kronos评分 | 综合分 | 置信度 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| GEHC | 0 | 0 | +0.00 | 0 | 44 | 67 | 29 | low |
-| RDNT | 0 | 0 | +0.00 | 0 | 0 | 82 | 16 | low |
-| ISRG | 0 | 0 | +0.00 | 0 | 20 | 63 | 20 | low |
-| IQV | 0 | 0 | +0.00 | 0 | 56 | 53 | 30 | low |
-| NVDA | 24 | 10 | +0.00 | 25 | 0 | 48 | 21 | low |
-| HTFL | 0 | 0 | +0.00 | 0 | 0 | 71 | 14 | insufficient |
-| CBLL | 0 | 0 | +0.00 | 0 | 100 | 52 | 45 | insufficient |
-| CAI | 0 | 0 | +0.00 | 0 | 0 | 80 | 16 | insufficient |
+| TEM | 0 | 0 | +0.00 | 0 | 0 | 86 | 17 | low |
+| SDGR | 0 | 0 | +0.00 | 0 | 0 | 74 | 15 | low |
+| RXRX | 0 | 0 | +0.00 | 0 | 0 | 57 | 11 | low |
+| CERT | 0 | 0 | +0.00 | 0 | 24 | 82 | 25 | low |
+| NTRA | 0 | 0 | +0.00 | 0 | 0 | 59 | 12 | low |
+| SOPH | 0 | 0 | +0.00 | 0 | 0 | 66 | 13 | low |
+| GH | 0 | 0 | +0.00 | 0 | 91 | 59 | 44 | low |
+| GEHC | 0 | 0 | +0.00 | 0 | 44 | 63 | 28 | low |
+| RDNT | 0 | 0 | +0.00 | 0 | 0 | 81 | 16 | low |
+| ISRG | 0 | 0 | +0.00 | 0 | 20 | 62 | 19 | low |
+| IQV | 0 | 0 | +0.00 | 0 | 56 | 52 | 30 | low |
+| NVDA | 24 | 10 | +0.00 | 25 | 0 | 53 | 22 | low |
+| HTFL | 0 | 0 | +0.00 | 0 | 0 | 62 | 12 | insufficient |
+| CBLL | 0 | 0 | +0.00 | 0 | 100 | 50 | 45 | insufficient |
+| CAI | 0 | 0 | +0.00 | 0 | 0 | 79 | 16 | insufficient |
 
 综合分 = 新闻评分45% + 技术评分35% + Kronos方向评分20%。
 这是透明的MVP研究优先级，不是收益概率；新闻证据不足时置信度会保持低。
@@ -51,6 +65,13 @@
 
 | 股票 | 供应链图 | 卡位证据 | 客户依赖 | 纯业务暴露 | 财报验证 | Serenity结论 |
 | --- | --- | --- | --- | --- | --- | --- |
+| TEM | pass | partial | pass | partial | pass | research-ready |
+| SDGR | pass | partial | pass | pass | pass | research-ready |
+| RXRX | pass | partial | pass | pass | pass | watch |
+| CERT | pass | partial | pass | partial | pass | watch |
+| NTRA | pass | partial | partial | partial | pass | watch |
+| SOPH | pass | partial | pass | pass | pass | research-ready |
+| GH | partial | unknown | partial | partial | partial | watch |
 | GEHC | partial | partial | pass | partial | pass | watch |
 | RDNT | pass | partial | pass | partial | pass | research-ready |
 | ISRG | partial | partial | partial | partial | pass | watch |
@@ -160,7 +181,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 | 股票 | 数量 | 参考价 | 止损参考 | 止盈参考 | 成交 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| CBLL | 516 | $30.82 | $28.88 | $34.69 | 否（dry-run） |
+| GH | 83 | $174.37 | $162.36 | $198.39 | 否（dry-run） |
 
 仓位由单笔风险 1%、单仓上限 20%、总敞口上限 60% 和现金约束共同决定。
 这些是市场模型单独产生的技术面订单意图；新闻综合分尚未授权触发交易。
@@ -168,7 +189,7 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 
 ## 7. 结论
 
-- 保持观察、等待更多公司相关新闻证据：GEHC, RDNT, ISRG, IQV, NVDA, HTFL, CBLL, CAI
+- 保持观察、等待更多公司相关新闻证据：TEM, SDGR, RXRX, CERT, NTRA, SOPH, GH, GEHC, RDNT, ISRG, IQV, NVDA, HTFL, CBLL, CAI
 - 该结论只改变研究优先级，不等于买入建议，也不会自动下单。
 - 下一道正式门槛是财报/估值验证和滚动样本外回测。
 
@@ -179,21 +200,21 @@ Serenity 方法把新闻和模型信号当作假设起点，而不是买入依�
 | 主题 | 股票 | 主题分 | 传导分 | 结论 |
 | --- | --- | ---: | ---: | --- |
 | NVIDIA 公司重大新闻 | NVDA | 56 | 48 | watch |
-| AI 医疗与智能药物研发 | TEM | 34 | 32 | weak-link |
-| AI 医疗与智能药物研发 | SDGR | 34 | 31 | weak-link |
-| AI 医疗与智能药物研发 | RXRX | 34 | 31 | weak-link |
-| AI 医疗与智能药物研发 | CERT | 34 | 30 | weak-link |
-| AI 医疗与智能药物研发 | NTRA | 34 | 29 | weak-link |
-| AI 医疗与智能药物研发 | SOPH | 34 | 29 | weak-link |
-| AI 医疗与智能药物研发 | GH | 34 | 28 | weak-link |
-| AI 医疗与智能药物研发 | ABCL | 34 | 24 | weak-link |
-| AI 医疗与智能药物研发 | GEHC | 34 | 8 | weak-link |
+| AI 医疗与智能药物研发 | TEM | 49 | 47 | watch |
+| AI 医疗与智能药物研发 | SDGR | 49 | 44 | watch |
+| AI 医疗与智能药物研发 | RXRX | 49 | 44 | watch |
+| AI 医疗与智能药物研发 | CERT | 49 | 43 | watch |
+| AI 医疗与智能药物研发 | NTRA | 49 | 42 | watch |
+| AI 医疗与智能药物研发 | SOPH | 49 | 41 | watch |
+| AI 医疗与智能药物研发 | GH | 49 | 40 | watch |
+| AI 医疗与智能药物研发 | ABCL | 49 | 34 | weak-link |
+| AI 医疗与智能药物研发 | GEHC | 49 | 12 | weak-link |
 
 这些股票只进入候选研究池；进入行情、估值或订单流程前仍需单独验证。
 
 ## 9. 审计文件
 
-- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20270101-123705.json`
+- 市场与模型原始 JSON：`outputs/ai-medicine-market/run-20270102-142649.json`
 - 每日公司新闻评分：`trend-agent/reports/daily/company-news/company-news-scores.json`
 - 每日趋势评分：`trend-agent/reports/daily/trends/latest-trends.json`
 - Serenity 门槛：`state/serenity-auto-assessments.json`
