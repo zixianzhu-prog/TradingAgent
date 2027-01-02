@@ -424,7 +424,10 @@ def main() -> None:
             if r["ticker"] not in modeled and any(w in (r.get("segment") or "") for w in ("drug discovery", "antibody discovery"))}
     # The deep-review queue's drug-discovery companies get the same treatment (their counter-thesis gate needs a valuation).
     flt = json.loads((ROOT / "state/candidate-filter.json").read_text(encoding="utf-8")) if (ROOT / "state/candidate-filter.json").exists() else {}
-    small_tickers = {r["ticker"] for r in json.loads(SMALL.read_text(encoding="utf-8")).get("companies", [])} if SMALL.exists() else set()
+    # Only the small-cap screen's drug companies are valued by inputs(); a small-cap row in another segment still needs
+    # the queue paths below (IAM 2026-12-30: it entered the small-cap screen as "Clinical data & software" and lost its range).
+    small_tickers = {r["ticker"] for r in json.loads(SMALL.read_text(encoding="utf-8")).get("companies", [])
+                     if r.get("segment") in DRUG_SEGMENTS} if SMALL.exists() else set()
     for t in flt.get("deepReview", []):
         c = (flt.get("companies") or {}).get(t) or {}
         if t not in modeled and t not in small_tickers and c.get("segment") in DRUG_SEGMENTS:

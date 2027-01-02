@@ -1187,6 +1187,9 @@ def rnpv_cell(r: dict | None, money) -> str:
     if not r:
         return "—"
     o = r["orderRange"]
+    if r.get("netCashOnly"):
+        # Net-cash rows (no sales model: FRNM, IAM) have no implied peak sales.
+        return f"net cash ${o['upper']:.2f} a share: business counted at zero" if o.get("upper") is not None else "net cash: not available"
     implied = f'<span class="muted-note">price implies {money(r["impliedPeakSalesM"])} peak sales (phase {r["phase"]})</span>'
     import rnpv_valuation as rv
     line = rv.implied_share_text(r)

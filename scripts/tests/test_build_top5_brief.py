@@ -210,3 +210,9 @@ def test_mature_company_keeps_its_own_multiple():
             {"ticker": "P2", "price": 90.0, "shares": 100e6, "quarterly_revenue_m": 250.0}]
     out = cm.calibrate(rows, snap)["companies"]["GEHC"]
     assert out["base"] == round(cm.price_to_sales(rows[0]), 2) and out["bull"] <= 1.5 * out["base"] + 0.01 and out["bear"] < out["base"]
+
+
+def test_rnpv_cell_shows_net_cash_rows_without_peak_sales():
+    import build_top5_brief as b
+    row = {"netCashOnly": True, "orderRange": {"upper": 3.58, "sharesM": 48.9}, "platform": True}
+    assert b.rnpv_cell(row, lambda v: f"${v}") == "net cash $3.58 a share: business counted at zero"
